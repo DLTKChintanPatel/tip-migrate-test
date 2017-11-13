@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.sql.Clob;
@@ -25,6 +26,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static net.sf.saxon.exslt.Date.date;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -76,14 +78,13 @@ public class SupplierMasterDAO {
     
     public List<SupplierListResultDTO> getSupplierList(String businessUnit,String parentBU, String queryRequest){
         
-        String isoSQL = "YYYY-MM-DD HH24:MI:SS";
         StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER, \n");     //  0              
         sql.append("G_VENDOR.V_NAME, \n");              //  1
         sql.append("G_VENDOR.V_STATUS, \n");            //  2
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR.V_LAST_REC, '");   //  3
-            sql.append(isoSQL); // 3
+            sql.append(DateUtils.oracleISOSql); // 3
             sql.append("') AS V_LAST_REC, \n"); //3
         } else {
             sql.append("CONVERT(VARCHAR(19), G_VENDOR.V_LAST_REC, 20) AS V_LAST_REC, \n"); //  3
@@ -106,7 +107,7 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR.SUPPLIER_MTSN, \n");       // 19
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR.DOCK_DATE, '");    // 20
-            sql.append(isoSQL); // 20
+            sql.append(DateUtils.oracleISOSql); // 20
             sql.append("') AS DOCK_DATE, \n"); // 20
         } else {
             sql.append("CONVERT(VARCHAR(19), G_VENDOR.DOCK_DATE, 20) AS DOCK_DATE, \n"); // 20
@@ -134,14 +135,14 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR.HOST_ORGANIZATION, \n");   // 41
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR.HOST_LAST_IMPORT_DATE, '");//42
-            sql.append(isoSQL); // 42
+            sql.append(DateUtils.oracleISOSql); // 42
             sql.append("') AS LAST_IMPORT_DATE, \n"); //42
         } else {
             sql.append("CONVERT(VARCHAR(19), G_VENDOR.HOST_LAST_IMPORT_DATE, 20) AS LAST_IMPORT_DATE, \n");
         }
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR.DATE_LAST_LOGIN, '");// 43
-            sql.append(isoSQL); // 43
+            sql.append(DateUtils.oracleISOSql); // 43
             sql.append("') AS LAST_LOGIN_DATE, \n"); //43
         } else {
             sql.append("CONVERT(VARCHAR(19), G_VENDOR.DATE_LAST_LOGIN, 20) AS LAST_LOGIN_DATE, \n");
@@ -162,14 +163,14 @@ public class SupplierMasterDAO {
         sql.append("SR_STAT_CHANGE.NEW_STATUS, \n");    // 57
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR_SURVEY.SURVEY_LAST, '");  // 58
-            sql.append(isoSQL); // 58
+            sql.append(DateUtils.oracleISOSql); // 58
             sql.append("') AS SURVEY_LAST, \n"); // 58
         } else {
             sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.SURVEY_LAST, 20) AS SURVEY_LAST, \n");
         }
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR_SURVEY.SURVEY_NEXT, '");  // 59
-            sql.append(isoSQL); // 59
+            sql.append(DateUtils.oracleISOSql); // 59
             sql.append("') AS SURVEY_NEXT, \n"); // 59
         } else {
             sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.SURVEY_NEXT, 20) AS SURVEY_NEXT, \n");
@@ -180,7 +181,7 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR_SURVEY.SURVEY_BY, \n");    // 63
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("to_char(G_VENDOR_SURVEY.S_FOLLOW_DUE, '"); //64
-            sql.append(isoSQL); // 64
+            sql.append(DateUtils.oracleISOSql); // 64
             sql.append("') AS S_FOLLOW_DUE, \n"); //64
         } else {
             sql.append("CONVERT(VARCHAR(19), G_VENDOR_SURVEY.S_FOLLOW_DUE, 20) AS S_FOLLOW_DUE, \n");
@@ -213,9 +214,9 @@ public class SupplierMasterDAO {
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n");
 
         if(parentBU != null && parentBU.length() > 0){
-            sql.append(" AND ((G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE) OR G_VENDOR.BUSINESS_UNIT = :parentBU)");
+            sql.append(" AND ((G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE) OR G_VENDOR.BUSINESS_UNIT = :parentBU) ");
         } else {
-            sql.append(" AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       
+            sql.append(" AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE) ");       
         }
         
         //Must Start with and 
@@ -232,7 +233,6 @@ public class SupplierMasterDAO {
         }
         List<Object[]> queryResponse = query.list();
         List<SupplierListResultDTO> response = new ArrayList();
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         Date date;
         for(Object item[] : queryResponse){
             SupplierListResultDTO supplier = new SupplierListResultDTO();
@@ -240,15 +240,7 @@ public class SupplierMasterDAO {
             supplier.setSupplier((String)item[0]);
             supplier.setSupplierName((String)item[1]);
             supplier.setMRP_Status((String)item[2]);
-            date = null;
-            try {               
-                if ( ! StringHelper.isNullorEmpty((String)item[3]) ) {
-                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[3],dtf)).atZone(ZoneId.of("Z"));
-                    date = Date.from(zdt.toInstant());
-                }
-            } catch (DateTimeParseException e) {
-                date = null;
-            }
+            date = DateUtils.getDateFromISOString((String)item[3]);
             supplier.setLastReceipt(date);
             supplier.setBusinessCode((String)item[4]);
             supplier.setLaborType((String)item[5]);
@@ -266,15 +258,7 @@ public class SupplierMasterDAO {
             supplier.setNumericGoal((item[17] != null)?((BigDecimal)item[17]) : null);
             supplier.setSupplierType((String)item[18]);
             supplier.setSupplierMtsn((item[19] != null )?((BigDecimal)item[19]).longValueExact():0L);
-            date = null;
-            try {               
-                if ( ! StringHelper.isNullorEmpty((String)item[20]) ) {
-                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[20],dtf)).atZone(ZoneId.of("Z"));
-                    date = Date.from(zdt.toInstant());
-                }
-            } catch (DateTimeParseException e) {
-                date = null;
-            }
+            date = DateUtils.getDateFromISOString((String)item[20]);
             supplier.setDateReceivedOnDock(date);
             supplier.setRStatus((String)item[21]);
             supplier.setLastMonthRated((item[23] != null)?((BigDecimal)item[23]) : null);
@@ -289,15 +273,7 @@ public class SupplierMasterDAO {
             supplier.setSupplierStatus((String)item[34]);
             supplier.setAppliesToFRACAS((String)item[35]);
             supplier.setParentSupplierID((String)item[36]);
-            date = null;
-            try {               
-                if ( ! StringHelper.isNullorEmpty((String)item[43]) ) {
-                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[43],dtf)).atZone(ZoneId.of("Z"));
-                    date = Date.from(zdt.toInstant());
-                }
-            } catch (DateTimeParseException e) {
-                date = null;
-            }
+            date = DateUtils.getDateFromISOString((String)item[43]);
             supplier.setDateSupplierLastLoggedIn(date);
             supplier.setSupplierLimitedToToolManufacturing((String)item[44]);
             supplier.setSubtierType((String)item[46]);
@@ -307,40 +283,15 @@ public class SupplierMasterDAO {
             supplier.setRatingLetterContactFirstName((String)item[54]);
             supplier.setRatingLetterContactLastName((String)item[55]);
             supplier.setPrintGroup((String)item[56]);
-            date = null;
-            try {               
-                if ( ! StringHelper.isNullorEmpty((String)item[58]) ) {
-                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[58],dtf)).atZone(ZoneId.of("Z"));
-                    date = Date.from(zdt.toInstant());
-                }
-            } catch (DateTimeParseException e) {
-                date = null;
-            }
+            date = DateUtils.getDateFromISOString((String)item[58]);
             supplier.setDateLastSurveyed(date);
-            date = null;
-            try {               
-                if ( ! StringHelper.isNullorEmpty((String)item[59]) ) {
-                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[59],dtf)).atZone(ZoneId.of("Z"));
-                    date = Date.from(zdt.toInstant());
-                }
-            } catch (DateTimeParseException e) {
-                date = null;
-            }
+            date = DateUtils.getDateFromISOString((String)item[59]);
             supplier.setDateSurveyDue(date);
             supplier.setSurveyType((String)item[60]);
             supplier.setSurveyApprovedClass((String)item[61]);
             supplier.setSurveyRequired((String)item[62]);
             supplier.setSurveyBy((String)item[63]);
-            date = null;
-            try {               
-                if ( ! StringHelper.isNullorEmpty((String)item[64]) ) {
-                    ZonedDateTime zdt = (LocalDateTime.parse((String)item[64],dtf)).atZone(ZoneId.of("Z"));
-                    date = Date.from(zdt.toInstant());
-                }
-            //Date date = format.parse(item[63], DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-            } catch (DateTimeParseException e) {
-                date = null;
-            }
+            date = DateUtils.getDateFromISOString((String)item[64]);
             supplier.setDateFollowupDue(date); // from item[64]
             supplier.setSiteCode((String)item[65]);
             
@@ -353,30 +304,11 @@ public class SupplierMasterDAO {
     public SiteDetailsResultDTO getSiteDetails(String businessUnit,String VNumber, String siteCode){
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append( 
-                "SELECT DISTINCT G_VENDOR_SITES.* \n" +
-                    "FROM G_VENDOR \n" +
-                    "Left JOIN G_VENDOR_SITES ON \n" +
-                    "    (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n" +
-                    "    AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n" +
-                    "LEFT JOIN G_VENDOR_REPORT_SETUP ON \n" +
-                    "    (G_VENDOR.BUSINESS_UNIT = G_VENDOR_REPORT_SETUP.BUSINESS_UNIT) \n" +
-                    "    AND (G_VENDOR.V_NUMBER = G_VENDOR_REPORT_SETUP.SUPPLIER) \n" +
-                    "LEFT JOIN SR_STAT_CHANGE ON \n" +
-                    "     (G_VENDOR.V_NUMBER = SR_STAT_CHANGE.V_NUMBER) \n"+
-                    "     AND G_VENDOR.BUSINESS_UNIT = SR_STAT_CHANGE.BUSINESS_UNIT \n" +
-                    "LEFT JOIN G_VENDOR_SURVEY ON \n" +
-                    "   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n" +
-                    "   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n" +
-                    "WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n" +
-                        "AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n" +
-                        "AND G_VENDOR.V_NUMBER = :VNumber \n" +
-                        "AND SR_STAT_CHANGE.NEW_STATUS = 'A' \n"+
-                        "AND SR_STAT_CHANGE.SITE_CODE = G_VENDOR_SITES.SITE_CODE \n" +
-                        "AND SR_STAT_CHANGE.C_DATETIME = (SELECT MAX(C_DATETIME) FROM SR_STAT_CHANGE WHERE BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT AND V_NUMBER = G_VENDOR.V_NUMBER AND SITE_CODE = G_VENDOR_SITES.SITE_CODE) \n"+
-                        "AND G_VENDOR_SITES.SITE_CODE = :siteCode \n" +
-                        "AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n" + 
-                        " AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       
+        sql.append("SELECT G_VENDOR_SITES.*  \n");
+        sql.append("FROM G_VENDOR_SITES \n");
+        sql.append("WHERE G_VENDOR_SITES.V_NUMBER = :VNumber \n");
+        sql.append("AND G_VENDOR_SITES.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND G_VENDOR_SITES.SITE_CODE = :siteCode");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -447,20 +379,49 @@ public class SupplierMasterDAO {
     
     public List<PartStatusResponseDTO> getPartStatusList(String businessUnit, String supplierNumber, String siteCode){
         
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append( 
-        "SELECT SR_PART_NUMBER_STATUS.*, \n" +
-                "G_ITEM_MASTER.PART_DESC, \n" +
-                "G_ITEM_MASTER.COMM_REF_NUM \n" +
-                "FROM \n" +
-                "G_ITEM_MASTER, \n" +
-                "SR_PART_NUMBER_STATUS \n" +
-                "WHERE \n" +
-                    "SR_PART_NUMBER_STATUS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND \n" +
-                    "SR_PART_NUMBER_STATUS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND \n" +
-                    "SR_PART_NUMBER_STATUS.BUSINESS_UNIT = :businessUnit AND \n" +
-                    "SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER = :supplierNumber AND \n" +
-                    "SR_PART_NUMBER_STATUS.SITE_CODE = :siteCode \n");
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT S.SUPPLIER_NUMBER, \n");             // 0
+        sql.append("       S.PART_NUMBER, \n");                 // 1
+        sql.append("       S.SUPPLIER_STATUS, \n");             // 2
+        sql.append("       S.SITE_CODE, \n");                   // 3
+        sql.append("       S.WHO_MODIFIED, \n");                // 4
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("       to_char(S.DATE_MODIFIED, '");    // 5
+            sql.append(DateUtils.oracleISOSql); 
+            sql.append("') AS DATE_MODIFIED, \n");              // 5
+        } else {
+            sql.append("       CONVERT(VARCHAR(19), S.DATE_MODIFIED, 20) AS DATE_MODIFIED, \n");
+        }
+        sql.append("       S.HOST_MRP_TYPE, \n");               // 6
+        sql.append("       S.HOST_ORGANIZATION, \n");           // 7
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("       to_char(S.HOST_LAST_IMPORT_DATE, '");   // 8
+            sql.append(DateUtils.oracleISOSql); // 64
+            sql.append("') AS HOST_LAST_IMPORT_DATE, \n");             // 8
+        } else {
+            sql.append("       CONVERT(VARCHAR(19), S.HOST_LAST_IMPORT_DATE, 20) AS HOST_LAST_IMPORT_DATE, \n");
+        } 
+        sql.append("       S.BUSINESS_UNIT, \n");               // 9
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append("       to_char(S.EFFECTIVE_FROM, '");   // 10
+            sql.append(DateUtils.oracleISOSql); // 64
+            sql.append("') AS EFFECTIVE_FROM, \n");             // 10
+            sql.append("       to_char(S.EFFECTIVE_TO, '");     // 11
+            sql.append(DateUtils.oracleISOSql); // 64
+            sql.append("') AS EFFECTIVE_TO, \n");               // 11
+        } else {
+            sql.append("       CONVERT(VARCHAR(19), S.EFFECTIVE_FROM, 20) AS EFFECTIVE_FROM, \n"); // 10
+            sql.append("       CONVERT(VARCHAR(19), S.EFFECTIVE_TO, 20) AS EFFECTIVE_TO, \n"); // 11
+        }           
+        sql.append("       S.SR_PART_NUMBER_STATUS_PK, \n");    // 12
+        sql.append("       G_ITEM_MASTER.PART_DESC, \n");       // 13
+        sql.append("       G_ITEM_MASTER.COMM_REF_NUM \n");     // 14
+        sql.append("FROM SR_PART_NUMBER_STATUS S \n");
+        sql.append("LEFT OUTER JOIN G_ITEM_MASTER ON S.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
+        sql.append("     AND S.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT  \n");
+        sql.append("WHERE S.BUSINESS_UNIT = :businessUnit  \n");
+        sql.append("AND S.SUPPLIER_NUMBER = :supplierNumber  \n");
+        sql.append("AND S.SITE_CODE = :siteCode \n");
                                         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -469,6 +430,7 @@ public class SupplierMasterDAO {
         query.setParameter("siteCode", siteCode);
         List<Object[]> queryResponse = query.list();
         List<PartStatusResponseDTO> response = new ArrayList();
+        Date date;
         for(Object item[] : queryResponse){
             PartStatusResponseDTO partStatus = new PartStatusResponseDTO();
             
@@ -478,10 +440,13 @@ public class SupplierMasterDAO {
             partStatus.setPartDesc((String)item[13]);
             partStatus.setCommRefNum((String)item[14]);
             partStatus.setSupplierStatus((String)item[2]);
-            partStatus.setEffectiveFrom((Date)item[10]);
-            partStatus.setEffectiveTo((Date)item[11]);
+            date = DateUtils.getDateFromISOString((String)item[10]);
+            partStatus.setEffectiveFrom(date);
+            date = DateUtils.getDateFromISOString((String)item[11]);
+            partStatus.setEffectiveTo(date);
             partStatus.setWhoModified((String)item[4]);
-            partStatus.setDateModified((Date)item[5]);
+            date = DateUtils.getDateFromISOString((String)item[5]);
+            partStatus.setDateModified(date);
             partStatus.setHostOrganization((String)item[7]);
             partStatus.setBusinessUnit((String)item[9]);
             partStatus.setSrPartNumberStatusPk(((BigDecimal)item[12]).longValueExact());
