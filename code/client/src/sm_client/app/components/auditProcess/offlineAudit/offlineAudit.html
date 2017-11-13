@@ -189,7 +189,7 @@
             <div class="panel panel-default">
                 <div class="panel-heading text-center">Criteria Results</div>
                 <div class="panel-body">
-                    <textarea class="form-control" rows="5" id="criteriaResults"></textarea>
+                    <textarea style="width:100%;" rows="5" id="criteriaResults"></textarea>
                 </div>
             </div>
             <div class="panel panel-default">
@@ -222,7 +222,7 @@
             <div class="panel panel-default">
                 <div class="panel-heading text-center">Auditor's Remarks</div>
                 <div class="panel-body">
-                    <textarea class="form-control" rows="5" id="auditRemarks"></textarea>
+                    <textarea style="width:100%;" rows="5" id="auditRemarks"></textarea>
                 </div>
             </div>
             <script>
@@ -255,6 +255,10 @@
 
                      $('.form-control').on('change', function(){
                         var selected = $(this).find("option:selected").val();
+                        if(tableRow != null){
+                            saveCriteriaRow(tableRow);
+                        }
+                        tableRow = null;
                         $('#selectAudit').hide();
                         openCriteria();
                         openIdentification();
@@ -287,13 +291,14 @@
                            
 
                             var getCriteria = store.get("criteria");
-                                getCriteria.onsuccess = function(){
+                            getCriteria.onsuccess = function(){
 
-                                    key = getCriteria.result.criteriaDetailsResponseListDTO[id].amResult.resultMtsn;
-                                
-                                        $('#criteriaInstructions').text(getCriteria.result.criteriaDetailsResponseListDTO[id].memo.instructionText);
-                                        $('#criteriaResults').text(getCriteria.result.criteriaDetailsResponseListDTO[id].memo.resultText);
-                                    }
+                                key = getCriteria.result.criteriaDetailsResponseListDTO[id].amResult.resultMtsn;
+                                $('#criteriaInstructions').text("");
+                                $('#criteriaResults').val("");
+                                $('#criteriaInstructions').text(getCriteria.result.criteriaDetailsResponseListDTO[id].memo.instructionText);
+                                $('#criteriaResults').val(getCriteria.result.criteriaDetailsResponseListDTO[id].memo.resultText);
+                            }
                             
                                 
                         }
@@ -350,7 +355,9 @@
                                 var getCriteria = store.get("criteria");
 
                                 getCriteria.onsuccess = function(){
-    
+                                    if(tableRow != null){
+                                        saveCriteriaRow(tableRow);
+                                   }
                                 }
 
                                 var getRemarks = store.get("auditRemarks");
@@ -378,8 +385,7 @@
 
                             getCriteria.onsuccess = function(){
                                 var criteriaData =  getCriteria.result;
-        
-                                criteriaData.criteriaDetailsResponseListDTO[row].amResult.pfCode = $('#passFail'+row).val()
+                                criteriaData.criteriaDetailsResponseListDTO[row].amResult.pfCode = $('#passFail'+row).val();
                                 criteriaData.criteriaDetailsResponseListDTO[row].memo.resultText = $('#criteriaResults').val();
                                 var updatePassFail = store.put(criteriaData,"criteria");
                             }
@@ -456,9 +462,9 @@
                                     for(var a=0;a< $('#criteriaCodes tr').length;a++){
                                         for(var i=0;i<getCriteria.result.passFailCodesListDTO.length;i++){
                                             $('#passFail'+a).append('<option>'+ getCriteria.result.passFailCodesListDTO[i].pfCode +'</option>'); 
-                                            }
+                                        }
 
-                                            $('#passFail'+a).val(getCriteria.result.criteriaDetailsResponseListDTO[a].amResult.pfCode);
+                                        $('#passFail'+a).val(getCriteria.result.criteriaDetailsResponseListDTO[a].amResult.pfCode);
                                     
                                     }
                                     var tableLength = $('#criteriaCodes').length;
