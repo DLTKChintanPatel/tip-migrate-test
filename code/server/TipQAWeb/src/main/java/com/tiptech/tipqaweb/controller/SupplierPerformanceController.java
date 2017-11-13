@@ -15,16 +15,20 @@ import com.tiptech.tipqadatamodel.dto.SupplierPerformanceResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateCommodityRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
+import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.SupplierMonthlyResultService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceCronService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceReportService;
 import com.tiptech.tipqaservices.service.SupplierPerformanceService;
+import com.tiptech.tipqaservices.service.SupplierRatingAgentService;
 import com.tiptech.tipqaservices.service.SupplierRatingService;
+import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,6 +66,9 @@ public class SupplierPerformanceController {
     @Autowired
     SupplierPerformanceReportService supplierPerformanceReportService;
 
+    @Autowired
+    SupplierRatingAgentService supplierRatingAgentService;
+
     /** SupplierRIDelivery,
      * SupplierRIQuality,
      * SupplierPODelivery,
@@ -90,6 +97,45 @@ public class SupplierPerformanceController {
         }
     }
 
+        @RequestMapping(value = "/SupplierPerformance/calculateSupplierRatingExecutor", method = RequestMethod.PUT)
+    public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRatingExecutor(@RequestBody SupplierPerformanceRequestDTO req){
+        SupplierPerformanceResponseDTO response = new SupplierPerformanceResponseDTO();
+        try {
+
+            supplierRatingAgentService.startCron(req);
+            //response = supplierPerformanceCronService.calculateSupplierRating(req);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("Supplier Performance Results");
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SupplierPerformanceResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+
+        @RequestMapping(value = "/SupplierPerformance/calculateSupplierRatingScheduled", method = RequestMethod.PUT)
+    public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRatingScheduled(@RequestBody SupplierPerformanceRequestDTO req){
+        SupplierPerformanceResponseDTO response = new SupplierPerformanceResponseDTO();
+        try {
+
+            supplierRatingAgentService.startScheduled(req);
+            //response = supplierPerformanceCronService.calculateSupplierRating(req);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("Supplier Performance Results");
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SupplierPerformanceResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
+
+
+
+    
     @RequestMapping(value = "/SupplierPerformance/calculateSupplierRatingCron", method = RequestMethod.PUT)
     public @ResponseBody SupplierPerformanceResponseDTO calculateSupplierRatingCron(@RequestBody SupplierPerformanceRequestDTO req){
         SupplierPerformanceResponseDTO response;

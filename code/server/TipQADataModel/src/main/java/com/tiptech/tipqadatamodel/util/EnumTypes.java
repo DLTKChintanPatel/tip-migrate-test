@@ -66,9 +66,19 @@ public final class EnumTypes {
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_MONTH_TYPE {
-        PREVIOUS,
-        SPECIFIC,
-        RANGE
+        PREVIOUS ("P"),
+        SPECIFIC ("S"),
+        RANGE ("R");
+        
+        private final String value;
+        private SUPPLIER_PERFORMANCE_BY_MONTH_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+        
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE {
@@ -122,4 +132,13 @@ public final class EnumTypes {
         COMMODITY,
         ALL
     };
+
+    public static enum SUPPLIER_PERFORMANCE_SCHEDULE_TYPE {
+        MINUTES,
+        HOURS,
+        DAYS        
+    };
+    
+
+
 }

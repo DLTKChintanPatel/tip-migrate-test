@@ -182,6 +182,11 @@ public class DateUtils {
         return result;
     }
     
+    public static Date getPreviousMonthYear(Date date) {
+        Date previousMonth = addOrSubtractMonths(date, -1);
+        return previousMonth;
+    }
+    
     public static Date getDateFromISOString(String iso) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         Date date;

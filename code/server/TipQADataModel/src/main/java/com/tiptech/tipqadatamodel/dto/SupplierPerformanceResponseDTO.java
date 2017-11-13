@@ -96,4 +96,10 @@ public class SupplierPerformanceResponseDTO extends BaseDTO {
         this.blendRates = blendRates;
     }
 
+    @Override
+    public String toString() {
+        return "SupplierPerformanceResponseDTO{" + "spRatingResult=" + spRatingResult + ", riDeliveries=" + riDeliveries + ", riQualities=" + riQualities + ", poDeliveries=" + poDeliveries + ", caTransactions=" + caTransactions + ", ncLineRecords=" + ncLineRecords + ", supplierQualitativeRecords=" + supplierQualitativeRecords + ", blendRates=" + blendRates + '}';
+    }
+    
+    
 }

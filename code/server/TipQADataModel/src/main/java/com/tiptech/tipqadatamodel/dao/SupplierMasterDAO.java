@@ -30,6 +30,7 @@ import static net.sf.saxon.exslt.Date.date;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -199,10 +200,13 @@ public class SupplierMasterDAO {
         sql.append("LEFT JOIN G_VENDOR_SURVEY ON \n");
         sql.append("   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n");
         sql.append("   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n");
-        if ( queryRequest.contains("SR_P_CODES") ) {
-            sql.append("LEFT OUTER JOIN SR_P_CODES ON \n");
-            sql.append("   (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) \n");
-            sql.append("   AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
+        if (!StringUtils.isEmpty(queryRequest) && ( queryRequest != null ))
+        {
+            if ( queryRequest.contains("SR_P_CODES") ) {
+                sql.append("LEFT OUTER JOIN SR_P_CODES ON \n");
+                sql.append("   (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) \n");
+                sql.append("   AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
+            }
         }
         sql.append(" WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n");
         sql.append(" AND SR_STAT_CHANGE.NEW_STATUS = 'A' \n");
@@ -216,8 +220,9 @@ public class SupplierMasterDAO {
         }
         
         //Must Start with and 
-        if(queryRequest != null){
-           sql.append(queryRequest);
+        if (!StringUtils.isEmpty(queryRequest) && ( queryRequest != null ))
+        {
+           sql.append(queryRequest);         
         }
         logger.log(Level.DEBUG, "SupplierMasterDAO: " + sql.toString());
         Session session = sessionFactory.getCurrentSession();
@@ -669,6 +674,62 @@ public class SupplierMasterDAO {
         }
         
     }
-    
+        
+    public List<String> getVNumbers(String businessUnit,String parentBU, String queryRequest){
+        
+        StringBuilder sql = new StringBuilder(8192);
+        sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER \n");     //  0              
+        sql.append("FROM G_VENDOR \n");
+        sql.append("Left JOIN G_VENDOR_SITES ON \n");
+        sql.append("    (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n");
+        sql.append("    AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN G_VENDOR_REPORT_SETUP ON \n");
+        sql.append("    (G_VENDOR.BUSINESS_UNIT = G_VENDOR_REPORT_SETUP.BUSINESS_UNIT) \n");
+        sql.append("    AND (G_VENDOR.V_NUMBER = G_VENDOR_REPORT_SETUP.SUPPLIER) \n");
+        sql.append("LEFT JOIN SR_STAT_CHANGE ON \n");
+        sql.append("     (G_VENDOR.V_NUMBER = SR_STAT_CHANGE.V_NUMBER) \n");
+        sql.append("     AND G_VENDOR.BUSINESS_UNIT = SR_STAT_CHANGE.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_VENDOR_SURVEY ON \n");
+        sql.append("   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n");
+        sql.append("   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n");
+        if (!StringUtils.isEmpty(queryRequest) && ( queryRequest != null ))
+        {
+            if ( queryRequest.contains("SR_P_CODES") ) {
+                sql.append("LEFT OUTER JOIN SR_P_CODES ON \n");
+                sql.append("   (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) \n");
+                sql.append("   AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
+            }
+        }
+        sql.append(" WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n");
+        sql.append(" AND SR_STAT_CHANGE.NEW_STATUS = 'A' \n");
+        sql.append("    AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("    AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n");
+
+        if(parentBU != null && parentBU.length() > 0){
+            sql.append(" AND ((G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE) OR G_VENDOR.BUSINESS_UNIT = :parentBU)");
+        } else {
+            sql.append(" AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       
+        }
+        
+        //Must Start with and 
+        if (!StringUtils.isEmpty(queryRequest) && ( queryRequest != null ))
+        {
+           sql.append(queryRequest);         
+        }
+        logger.log(Level.DEBUG, "SupplierMasterDAO: " + sql.toString());
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        if(parentBU != null){
+            query.setParameter("parentBU", parentBU);
+        }
+        List<String> queryResponse = query.list();
+        List<String> response = new ArrayList<String>();
+        for(String item : queryResponse){
+            response.add(item);
+        }
+        
+        return response;
+    }
     
 }
