@@ -20,6 +20,7 @@ class CaListController extends CorrectiveActionController {
         }else{
             this.qyeryButton = false;
         }
+        this.parentScope = $scope.$parent.$parent.vm;
         this.gridConfigName = "";
         this.caListConfigGenericName = this.enums.CORRECTIVE_ACTION_LIST_GENERIC_NAME;
         this.caTypeListConfigGenericName = 'catypelist';
@@ -82,7 +83,7 @@ class CaListController extends CorrectiveActionController {
                         if (!data.message || data.messageType === 'INFO') {
                             this.domain.setDomainData(data);
                             let rowData = data.caResults;
-                            super.setHeaderInfo(rowData);
+                            super.setHeaderInfo(rowData, this.parentScope);
                         }
                     });
                 }
@@ -199,7 +200,7 @@ class CaListController extends CorrectiveActionController {
     };
 
     navigateToIdentificationTab(caRecord) {
-        super.setHeaderInfo(caRecord);
+        super.setHeaderInfo(caRecord, this.parentScope);
         this.navigateToIdentification();
     }
 
@@ -217,7 +218,7 @@ class CaListController extends CorrectiveActionController {
             modLinkFrom: '',
             canumber: 'CA-NEW'
         }
-        super.setHeaderInfo(newCaRecord);
+        super.setHeaderInfo(newCaRecord, this.parentScope);
         let dataGrid = getGridInstance(this.caTypeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData(0);
         angular.element('#CaTypeSelect').modal('hide');
