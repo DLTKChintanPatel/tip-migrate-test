@@ -726,7 +726,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.isCaViewOnly = true;
                 this.isFromCaUIConfig = true;
             }
-            else if(this.caRecord){
+            else if(this.caRecord && this.caRecord.casn){
                 if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 } 
