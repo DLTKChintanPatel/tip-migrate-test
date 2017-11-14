@@ -39,7 +39,9 @@ class SupplierQueryController extends SupplierMasterController {
             MRP_STATUS_BLANK:18,
             MRP_STATUS_A:19,
             MRP_STATUS_D:20,
-            MRP_STATUS_U:21 
+            MRP_STATUS_U:21, 
+            TEXT_EQUALS:22, 
+            CONTAINED_IN_LIST:23
         };
 
         this.ColumnEnum = {
@@ -51,7 +53,7 @@ class SupplierQueryController extends SupplierMasterController {
             G_VENDOR_PARENT_V_NUMBER:6,
             G_VENDOR_SUPPLIER_STATUS:7,
             G_VENDOR_V_STATUS:8,
-            G_PROCESS_CODES_PROCESS_CODE:9,
+            SR_P_CODES_PROCESS_CODE:9,
             SR_COMMODITY_STATUS_COMM_REF_NUM:10,
             G_VENDOR_SITES_CITY:11,
             G_VENDOR_SITES_STATE:12,
@@ -1010,28 +1012,32 @@ getVNumbers(query) {
 
 populateCodes() {
     this.smFilterOperationsLineItem.filterOperationsList = [];
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:1, name: 'Which starts with', group: "- TEXT -", template:"col like 'snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:2, name: 'Which contains', group: "- TEXT -", template:"col like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:3, name: 'Which is not blank', group: "- TEXT -", template:"(col is not null or col != '')"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:4, name: 'Which is blank', group: "- TEXT -", template:"(col is null or col = '')"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:5, name: 'Does not contain', group: "- TEXT -", template:"col not like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:6, name: 'Ends with', group: "- TEXT -", template:"col like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:7, name: 'Does not end with', group: "- TEXT -", template:"col not like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:8, name: 'Equals', group: "- NUMERIC -", template:"col = snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:9, name: 'Is less than', group: "- NUMERIC -", template:"col < snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:10, name: 'Is greater than', group: "- NUMERIC -", template:"col > snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:11, name: 'Is less than or equal to', group: "- NUMERIC -", template:"col <= snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:12, name: 'Is greater than or equal', group: "- NUMERIC -", template:"col >= snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:13, name: 'Is not equal to', group: "- NUMERIC -", template:"col != snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:14, name: 'Is before', group: "- DATE -", template:"col < 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:15, name: 'Is after', group: "- DATE -", template:"col > 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:16, name: 'Is on', group: "- DATE -", template:"col = 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:17, name: 'Is between', group: "- DATE -", template:"col BETWEEN 'snip' AND 'snip1'"});
+
+    
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:1, name: this.vari[0].TextWhichStartsWith, group: "- TEXT -", template:"col like 'snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:2, name: this.vari[0].TextWhichContains, group: "- TEXT -", template:"col like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:3, name: this.vari[0].TextWhichIsNotBlank, group: "- TEXT -", template:"(col is not null or col != '')"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:4, name: this.vari[0].TextWhichIsBlank, group: "- TEXT -", template:"(col is null or col = '')"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:5, name: this.vari[0].TextDoesNotContain, group: "- TEXT -", template:"col not like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:6, name: this.vari[0].TextEndsWith, group: "- TEXT -", template:"col like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:7, name: this.vari[0].TextDoesNotEndWith, group: "- TEXT -", template:"col not like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:8, name: this.vari[0].NumericEquals, group: "- NUMERIC -", template:"col = snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:9, name: this.vari[0].NumericIsLessThan, group: "- NUMERIC -", template:"col < snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:10, name: this.vari[0].NumericIsGreaterThan, group: "- NUMERIC -", template:"col > snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:11, name: this.vari[0].NumericIsLessThanOrEqualTo, group: "- NUMERIC -", template:"col <= snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:12, name: this.vari[0].NumericIsGreaterThanOrEqual, group: "- NUMERIC -", template:"col >= snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:13, name: this.vari[0].NumericIsNotEqualTo, group: "- NUMERIC -", template:"col != snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:14, name: this.vari[0].DateIsBefore, group: "- DATE -", template:"col < 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:15, name: this.vari[0].DateIsAfter, group: "- DATE -", template:"col > 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:16, name: this.vari[0].DateIsOn, group: "- DATE -", template:"col = 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:17, name: this.vari[0].DateIsBetween, group: "- DATE -", template:"col BETWEEN 'snip' AND 'snip1'"});
     this.smFilterOperationsLineItem.filterOperationsList.push({id:18, name: '', group: "- MRP Status -", template:"col = ''"});
     this.smFilterOperationsLineItem.filterOperationsList.push({id:19, name: 'A', group: "- MRP Status -", template:"col = 'A'"});
     this.smFilterOperationsLineItem.filterOperationsList.push({id:20, name: 'D', group: "- MRP Status -", template:"col = 'D'"});
     this.smFilterOperationsLineItem.filterOperationsList.push({id:21, name: 'U', group: "- MRP Status -", template:"col = 'U'"}); 
-    this.smSupplierInformationLineItem.supplierInformationList = [];
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:22, name: this.vari[0].TextEquals, group: "- TEXT -", template:"col = 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:23, name: this.vari[0].TextContainedInList, group: "- TEXT -", template:"col IN (snip)"});
+   this.smSupplierInformationLineItem.supplierInformationList = [];
     this.smSupplierInformationLineItem.supplierInformationList.push({id:1,name:'Supplier Name', group: "- Supplier Information -",column: 'G_VENDOR.V_NAME'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:2,name:'Supplier Number', group: "- Supplier Information -",column: 'G_VENDOR.V_NUMBER'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:3,name:'Supplier Type', group: "- Supplier Information -",column: 'G_VENDOR.V_TYPE'});
@@ -1041,7 +1047,7 @@ populateCodes() {
     this.smSupplierInformationLineItem.supplierInformationList.push({id:7,name:'Supplier Status', group: "- Supplier Information -",column: 'G_VENDOR.SUPPLIER_STATUS'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name:'MRP Status', group: "- Supplier Information -",column: 'G_VENDOR.V_STATUS'});
         
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name:'Process Code', group: "- Relation Information -",column: 'G_PROCESS_CODES.PROCESS_CODE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name:'Process Code', group: "- Relation Information -",column: 'SR_P_CODES.PROCESS_CODE'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name:'Commodity Code', group: "- Relation Information -",column: 'SR_COMMODITY_STATUS.COMM_REF_NUM'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:11,name:'City', group: "- Relation Information -",column: 'G_VENDOR_SITES.CITY'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:12,name:'State', group: "- Relation Information -",column: 'G_VENDOR_SITES.STATE'});
@@ -1080,25 +1086,28 @@ populateCodes() {
     this.smDataLabels.smCapabilityCode = "Capability Code";
 
     this.smFilterOperationsLineItem.filterOperationsTextList = [];
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:1, name: 'Which starts with', group: "- TEXT -", template:"col not like 'snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:2, name: 'Which contains', group: "- TEXT -", template:"col like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:3, name: 'Which is not blank', group: "- TEXT -", template:"(col is not null or col != '')"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:4, name: 'Which is blank', group: "- TEXT -", template:"(col is null or col = '')"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:5, name: 'Does not contain', group: "- TEXT -", template:"col not like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:6, name: 'Ends with', group: "- TEXT -", template:"col like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:7, name: 'Does not end with', group: "- TEXT -", template:"col not like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:1, name: this.vari[0].TextWhichStartsWith, group: "- TEXT -", template:"col not like 'snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:2, name: this.vari[0].TextWhichContains, group: "- TEXT -", template:"col like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:3, name: this.vari[0].TextWhichIsNotBlank, group: "- TEXT -", template:"(col is not null or col != '')"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:4, name: this.vari[0].TextWhichIsBlank, group: "- TEXT -", template:"(col is null or col = '')"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:5, name: this.vari[0].TextDoesNotContain, group: "- TEXT -", template:"col not like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:6, name: this.vari[0].TextEndsWith, group: "- TEXT -", template:"col like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:7, name: this.vari[0].TextDoesNotEndWith, group: "- TEXT -", template:"col not like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:22, name: this.vari[0].TextEquals, group: "- TEXT -", template:"col = 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:23, name: this.vari[0].TextContainedInList, group: "- TEXT -", template:"col in ('snip')"});
     this.smFilterOperationsLineItem.filterOperationsNumericList = [];
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:8, name: 'Equals', group: "- NUMERIC -", template:"col = snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:9, name: 'Is less than', group: "- NUMERIC -", template:"col < snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:10, name: 'Is greater than', group: "- NUMERIC -", template:"col > snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:11, name: 'Is less than or equal to', group: "- NUMERIC -", template:"col <= snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:12, name: 'Is greater than or equal', group: "- NUMERIC -", template:"col >= snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:13, name: 'Is not equal to', group: "- NUMERIC -", template:"col != snip"});
+
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:8, name: this.vari[0].NumericEquals, group: "- NUMERIC -", template:"col = snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:9, name: this.vari[0].NumericIsLessThan, group: "- NUMERIC -", template:"col < snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:10, name: this.vari[0].NumericIsGreaterThan, group: "- NUMERIC -", template:"col > snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:11, name: this.vari[0].NumericIsLessThanOrEqualTo, group: "- NUMERIC -", template:"col <= snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:12, name: this.vari[0].NumericIsGreaterThanOrEqual, group: "- NUMERIC -", template:"col >= snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:13, name: this.vari[0].NumericIsNotEqualTo, group: "- NUMERIC -", template:"col != snip"});
     this.smFilterOperationsLineItem.filterOperationsDateList = [];
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:14, name: 'Is before', group: "- DATE -", template:"col < 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:15, name: 'Is after', group: "- DATE -", template:"col > 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:16, name: 'Is on', group: "- DATE -", template:"col = 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:17, name: 'Is between', group: "- DATE -", template:"col BETWEEN 'snip' AND 'snip1'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:14, name: this.vari[0].DateIsBefore, group: "- DATE -", template:"col < 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:15, name: this.vari[0].DateIsAfter, group: "- DATE -", template:"col > 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:16, name: this.vari[0].DateIsOn, group: "- DATE -", template:"col = 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:17, name: this.vari[0].DateIsBetween, group: "- DATE -", template:"col BETWEEN 'snip' AND 'snip1'"});
      
     this.smFilterOperationsLineItem.filterOperationsMRPStatusList = [];
     this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:18, name: 'is blank', group: "- MRP Status -", template:"col is blank or col is null"});
@@ -1179,7 +1188,7 @@ onColumnChange(bindValue,id) {
             this.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
             this.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
             this.ColumnEnum.G_VENDOR_SUPPLIER_STATUS,
-            this.ColumnEnum.G_PROCESS_CODES_PROCESS_CODE,
+            this.ColumnEnum.SR_P_CODES_PROCESS_CODE,
             this.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM,
             this.ColumnEnum.G_VENDOR_SITES_CITY,
             this.ColumnEnum.G_VENDOR_SITES_STATE,
@@ -1402,6 +1411,19 @@ parametizeString(str0,str1,str2){
     return str2.split(str0).join(str1);
 }
 
+commaSeparatedStringToSQLStrings(input){
+   //return input.split(',').map(word => `'${word.trim()}'`).join(',');
+   var array = input.split(',');
+
+   array = array.map(function (el) {
+    return el.trim();
+   });
+   //array.map(s => s.trim());
+   var result =  array.length ? ( "'" + array.join("', '") + "'" ) : '';
+   $log.info("comma separated SQL strings " + result);
+   return result;
+}
+
 /**Draw red asterisk after field label */
 drawAsterisks() {
             ;
@@ -1463,12 +1485,17 @@ builderQuery() {
         ( operationValue == self.OperationEnum.MRP_STATUS_D)     ||
         ( operationValue == self.OperationEnum.MRP_STATUS_U)) {
 
-            if (( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
+        if (( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
+            ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
+            self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
+            angular.element('#warningMess').modal('show');
+            whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
+        } else if (( columnValue == self.ColumnEnum.SR_P_CODES_PROCESS_CODE) || 
                 ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
-                self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
+                self.warningMessage = self.vari[0]['PROCESS_CODE_OPERATION_NOT_SUPPORTED']
                 angular.element('#warningMess').modal('show');
                 whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
-            }
+        }
                     whereClause = whereClause + " AND " + clause;
 ///                        $log.info( "whereClause " + whereClause);                
           } else if ( operationValue > 1000) {
@@ -1480,9 +1507,14 @@ builderQuery() {
                     full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
                 } else if ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM){
                     full = self.parametizeString('ccsnip',full,self.vari[0]['COMMODITY_CLAUSE']);
-                }
-                if (operationValue == self.OperationEnum.DATE_IS_BETWEEN) {
+                } else if (( columnValue == self.ColumnEnum.SR_P_CODES_PROCESS_CODE) ||
+                           ( columnValue == self.ColumnEnum.SR_P_CODES_STATUS)){
+                    full = self.parametizeString('pcsnip',full,self.vari[0]['PROCESS_CODE_CLAUSE']);
+                } else if (operationValue == self.OperationEnum.DATE_IS_BETWEEN) {
                     full = self.parametizeString('snip1',criteriaValue,full);
+                } else if ( operationValue == self.OperationEnum.CONTAINED_IN_LIST ){
+                    full = self.parametizeString('snip',self.commaSeparatedStringToSQLStrings(criteriaValue),clause);
+                    
                 }
                 whereClause = whereClause + " AND " + full;
 //              $log.info( "whereClause " + whereClause);   
