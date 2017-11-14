@@ -15,6 +15,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caRecord = this.caIdentificationData.caResults;
         this.userData = this.dataService.getUser().getUserData();
         this.standardTextGridContainer = 'standardTextGridContainer';
+        this.parentScope = $scope.$parent.$parent.vm;
         this.scope = {};
         this.location =  $location;
         this.scope = {};
@@ -915,15 +916,15 @@ class caDiscrepancyController extends CorrectiveActionController {
         if(this.isFromCaUIConfig == false){
             if(this.userData.restrictSupplier){
                 if( !this.userData.menuAccessMap.PSfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                    this.warningMessage = this.vari[0].YOU_ARE_NOT_AUTHORIZED_CA;
                     this.$state.go('error', { data: this.warningMessage });
                 } else if( this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
-            else if(!this.userData.restrictSupplier){PSfrmCaProcess1
+            else if(!this.userData.restrictSupplier){
                 if( !this.userData.menuAccessMap.CAfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                    this.warningMessage = this.vari[0].YOU_ARE_NOT_AUTHORIZED_CA;
                     this.$state.go('error', { data: this.warningMessage });
                 } else if(this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
                     this.setScreenViewOnly();
@@ -974,6 +975,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             businessUnit: this.userData.businessUnit,   
             loginId: this.userData.loginId
         }
+        $log.info("processToWCA:params", params);
         this.processCa(params).then(data => {
                 let message = data.message;
                 if (message) {
@@ -987,7 +989,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 } else {
                     this.caIdentificationData.caResults = data.caRecord;
                     this.caIdentificationData.calineCaCo = data.calineCaCo;
-                    super.setHeaderInfo(data.caRecord);
+                    super.setHeaderInfo(data.caRecord, this.parentScope);
                     this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
                 }    
         }); 
@@ -1042,7 +1044,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
-                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
             }
@@ -1074,7 +1076,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result =>{
             if(result.message){
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
                 angular.element('#warningMess').modal('show');
             }
         });
