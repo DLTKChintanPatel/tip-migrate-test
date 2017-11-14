@@ -19,6 +19,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.traceGridContainer = 'traceGridContainer';
         this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
+        this.parentScope = $scope.$parent.$parent.vm;
         this.serialAssignGridData = [];
         this.location =  $location;
         this.scope = {};
@@ -799,7 +800,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
         this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
         this.ncRecord.nonconformPk = ncRecord.nonconformPk
-        super.setHeaderInfo(this.ncRecord);
+        super.setHeaderInfo(this.ncRecord, this.parentScope);
     }
 
     clickOkNcDescWarnModal(){
@@ -1095,7 +1096,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                 }else{
                                     this.domain.setNcData(ncData);
                                     this.ncRecord = ncData.ncRecord;
-                                    super.setHeaderInfo(this.ncRecord);
+                                    super.setHeaderInfo(this.ncRecord, this.parentScope);
                                     // this.eraseRedBorders();
                                     this.domain.setHighestLetter(this.scope.letterHighest);
                                     if(this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD'){
@@ -1472,7 +1473,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);            
             let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            super.setHeaderInfo(this.ncRecord);
+            super.setHeaderInfo(this.ncRecord, this.parentScope);
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 // this.setScreenViewOnly();
                 this.isNcViewOnly = true;

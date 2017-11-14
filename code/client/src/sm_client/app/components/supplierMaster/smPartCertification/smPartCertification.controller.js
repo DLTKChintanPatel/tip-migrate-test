@@ -90,7 +90,7 @@ class SmListController extends SupplierMasterController {
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowDeleting': 'vm.gridcanedit'
+            'editing.allowDeleting': false
         }
 
         gridConfig['customizeColumns'] = (columns) => {

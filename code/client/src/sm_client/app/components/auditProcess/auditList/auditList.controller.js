@@ -66,7 +66,7 @@ class AuditListController extends AuditProcessController {
         var params = { auditDTO: rowData, fromState: this.fromState };
         $log.info('navigateToAuditIdentification', params);
         //self.domain.setAuditIdetificationParams(rowData);
-        this.setHeaderInfo(rowData);
+        this.setHeaderInfo(rowData, this.parentScope);
         this.navigateToIdentification(params);
         //this.$state.go('app.auditprocess.auditidentification', params);
     }
@@ -102,11 +102,11 @@ class AuditListController extends AuditProcessController {
                 e.component.selectRowsByIndexes(0);
                 if (e.component.getSelectedRowsData(0)[0]) {
                     self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
-                    self.setHeaderInfo(e.component.getSelectedRowsData(0)[0]);
+                    self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
                 }
             } else if (lastSelectedRow){
                 e.component.selectRowsByIndexes(e.component.getRowIndexByKey(lastSelectedRow));
-                self.setHeaderInfo(lastSelectedRow);
+                self.setHeaderInfo(lastSelectedRow, this.parentScope);
             }
         }   
         this.gridConfig['selectedRowKeys'] = [1];
@@ -137,14 +137,6 @@ class AuditListController extends AuditProcessController {
             });
     }
 
-    setHeaderInfo(rowData){
-        this.parentScope.sequenceNumber = rowData.amSn;
-        this.parentScope.auditType = rowData.auditType;
-        this.parentScope.auditStatus = rowData.auditStatus;
-        this.parentScope.businessUnit = rowData.businessUnit;
-        this.parentScope.assignedTo = rowData.assignedTo;
-        this.parentScope.dateAuditDue = rowData.scheduledDate;
-    }
 }
 
 export default AuditListController;

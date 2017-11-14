@@ -936,9 +936,11 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     process() {
-        if(this.validateCaLines()){
-            this.processToWCA();
-        }
+        this.saveData().then(data => {
+            if(this.validateCaLines()){
+                this.processToWCA();
+            }  
+        });
     }
 
     validateCaLines() {

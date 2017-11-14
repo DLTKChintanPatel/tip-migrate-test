@@ -14,6 +14,7 @@ class AuditResultController extends AuditProcessController {
         this.gridConfig = null;
         this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
+        this.auditCriteriaGridData = [];
         var self = this;
         if (this.vari) {
             this.activate(self);
