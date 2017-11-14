@@ -52,7 +52,7 @@ class SupplierQueryController extends SupplierMasterController {
             G_VENDOR_SUPPLIER_STATUS:7,
             G_VENDOR_V_STATUS:8,
             G_PROCESS_CODES_PROCESS_CODE:9,
-            G_COMM_CODE_COMM_REF_NUM:10,
+            SR_COMMODITY_STATUS_COMM_REF_NUM:10,
             G_VENDOR_SITES_CITY:11,
             G_VENDOR_SITES_STATE:12,
             G_VENDOR_SITES_ZIP:13,
@@ -1042,7 +1042,7 @@ populateCodes() {
     this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name:'MRP Status', group: "- Supplier Information -",column: 'G_VENDOR.V_STATUS'});
         
     this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name:'Process Code', group: "- Relation Information -",column: 'G_PROCESS_CODES.PROCESS_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name:'Commodity Code', group: "- Relation Information -",column: 'G_COMM_CODE.COMM_REF_NUM'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name:'Commodity Code', group: "- Relation Information -",column: 'SR_COMMODITY_STATUS.COMM_REF_NUM'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:11,name:'City', group: "- Relation Information -",column: 'G_VENDOR_SITES.CITY'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:12,name:'State', group: "- Relation Information -",column: 'G_VENDOR_SITES.STATE'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:13,name:'Zip', group: "- Relation Information -",column: 'G_VENDOR_SITES.ZIP'});
@@ -1180,7 +1180,7 @@ onColumnChange(bindValue,id) {
             this.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
             this.ColumnEnum.G_VENDOR_SUPPLIER_STATUS,
             this.ColumnEnum.G_PROCESS_CODES_PROCESS_CODE,
-            this.ColumnEnum.G_COMM_CODE_COMM_REF_NUM,
+            this.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM,
             this.ColumnEnum.G_VENDOR_SITES_CITY,
             this.ColumnEnum.G_VENDOR_SITES_STATE,
             this.ColumnEnum.G_VENDOR_SITES_ZIP,
@@ -1463,7 +1463,8 @@ builderQuery() {
         ( operationValue == self.OperationEnum.MRP_STATUS_D)     ||
         ( operationValue == self.OperationEnum.MRP_STATUS_U)) {
 
-            if ( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
+            if (( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
+                ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
                 self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
                 angular.element('#warningMess').modal('show');
                 whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
@@ -1474,13 +1475,16 @@ builderQuery() {
             full = self.parametizeString('snip',self.getSRCategory(operationValue),clause);
             whereClause = whereClause + " AND " + full;
           } else {
-          full = self.parametizeString('snip',criteriaValue,clause);
-          if ( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
-              full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
-          }
-          if (operationValue == self.OperationEnum.DATE_IS_BETWEEN)
-            full = self.parametizeString('snip1',criteriaValue,full);
-          whereClause = whereClause + " AND " + full;
+                full = self.parametizeString('snip',criteriaValue,clause);
+                if ( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
+                    full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
+                } else if ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM){
+                    full = self.parametizeString('ccsnip',full,self.vari[0]['COMMODITY_CLAUSE']);
+                }
+                if (operationValue == self.OperationEnum.DATE_IS_BETWEEN) {
+                    full = self.parametizeString('snip1',criteriaValue,full);
+                }
+                whereClause = whereClause + " AND " + full;
 //              $log.info( "whereClause " + whereClause);   
           }     
     });
