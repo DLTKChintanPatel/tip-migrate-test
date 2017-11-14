@@ -14,6 +14,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncPwadmin = this.ncIdentificationData.ncPwadminObject
         this.ncRecord = this.ncIdentificationData.ncRecord;
         this.userData = this.dataService.getUser().getUserData();
+        this.parentScope = $scope.$parent.$parent.vm;
         this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         this.loginIdContainer = 'loginIdContainer';
         this.scope = {};
@@ -569,7 +570,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                                 }else{
                                     this.domain.setNcData(ncData);
                                     this.ncRecord = ncData.ncRecord;
-                                    super.setHeaderInfo(this.ncRecord);
+                                    super.setHeaderInfo(this.ncRecord, this.parentScope);
                                     // this.eraseRedBorders();
                                     // Based on NC status change the state
                                     this.changeState();     
@@ -629,7 +630,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.assingViewDataSources(this.generalView, this.adminDrawerView);            
             let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            super.setHeaderInfo(this.ncRecord);
+            super.setHeaderInfo(this.ncRecord, this.parentScope);
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 // this.setScreenViewOnly();
                 this.isNcViewOnly = true;
@@ -800,7 +801,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
         this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
         this.ncRecord.nonconformPk = ncRecord.nonconformPk
-        super.setHeaderInfo(this.ncRecord);
+        super.setHeaderInfo(this.ncRecord, this.parentScope);
     }
 
     getLoginIdGridConfig() {
