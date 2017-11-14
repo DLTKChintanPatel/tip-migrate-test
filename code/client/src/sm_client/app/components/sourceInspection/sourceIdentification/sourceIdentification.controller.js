@@ -14,6 +14,7 @@ class SourceIdentificationController extends SourceInspectionController {
         this.sourceIdentificationService = sourceIdentificationService;
         this.activate();
         this.sourceIdentificationGridContainer = 'sourceIdentificationGridContainer';
+        this.parentScope = $scope.$parent.$parent.vm;
         this.initUISortingOptions();
         //this.sourceIdentificationGridConfig = this.listGetGridConfig();
         this.siIdentificationData = this.domain.getDomainData();

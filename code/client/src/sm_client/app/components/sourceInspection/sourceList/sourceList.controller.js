@@ -15,6 +15,7 @@ class SourceListController extends SourceInspectionController {
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.qyeryButton = this.internalUser;
         this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
+        this.parentScope = $scope.$parent.$parent.vm;
         if (this.vari) {
             //    $log.info("this.vari", this.vari );
             this.sourceListGridConfig = this.listGridConfig(this.vari);
@@ -109,7 +110,7 @@ class SourceListController extends SourceInspectionController {
                                 this.domain.setDomainData(data);
                                 this.siResultData = data;
                                 this.domain.setResultData(this.siResultData);
-                                super.setHeaderInfo(this.siResultData.riRecord);
+                                super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
                                 this.loadSIListGrid();
                             }
                         }
@@ -382,7 +383,7 @@ class SourceListController extends SourceInspectionController {
     navigateToIdentificationTab(rowData) {
         var params = {auditDTO: rowData, fromState: this.fromState};
         $log.info('navigateToAuditIdentification', params);
-        super.setHeaderInfo(rowData);
+        super.setHeaderInfo(rowData, this.parentScope);
         this.navigateToIdentification(params);
     }
 

@@ -20,6 +20,15 @@ class AuditProcessController extends ComponentController{
         $log.info("this.vari", this.vari);
     }
 
+    setHeaderInfo(rowData, thisScope){
+        thisScope.sequenceNumber = rowData.amSn;
+        thisScope.auditType = rowData.auditType;
+        thisScope.auditStatus = rowData.auditStatus;
+        thisScope.businessUnit = rowData.businessUnit;
+        thisScope.assignedTo = rowData.assignedTo;
+        thisScope.dateAuditDue = rowData.scheduledDate;
+    }
+
     navigateToIdentification(params) {
         this.$state.go('app.auditprocess.auditidentification', params);
     }
