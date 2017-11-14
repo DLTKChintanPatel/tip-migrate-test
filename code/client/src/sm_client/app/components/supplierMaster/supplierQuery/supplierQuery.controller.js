@@ -1193,6 +1193,7 @@ onColumnChange(bindValue,id) {
             this.ColumnEnum.SR_P_CODES_STATUS
         ];
         var dates = [];
+        var numeric = [];
         var mrpStatus = [this.ColumnEnum.G_VENDOR_V_STATUS];
         let columnname = this.lookUpUIElementById[id];
         $log.info("columnname: " + columnname);
@@ -1462,6 +1463,11 @@ builderQuery() {
         ( operationValue == self.OperationEnum.MRP_STATUS_D)     ||
         ( operationValue == self.OperationEnum.MRP_STATUS_U)) {
 
+            if ( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
+                self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
+                angular.element('#warningMess').modal('show');
+                whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
+            }
                     whereClause = whereClause + " AND " + clause;
 ///                        $log.info( "whereClause " + whereClause);                
           } else if ( operationValue > 1000) {
@@ -1469,6 +1475,9 @@ builderQuery() {
             whereClause = whereClause + " AND " + full;
           } else {
           full = self.parametizeString('snip',criteriaValue,clause);
+          if ( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
+              full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
+          }
           if (operationValue == self.OperationEnum.DATE_IS_BETWEEN)
             full = self.parametizeString('snip1',criteriaValue,full);
           whereClause = whereClause + " AND " + full;
