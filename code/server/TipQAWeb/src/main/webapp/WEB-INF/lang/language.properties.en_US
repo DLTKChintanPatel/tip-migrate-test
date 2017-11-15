@@ -688,7 +688,7 @@ D5_CORRECTIVE_ACTION_DESCRIPTION = D5 Corrective Action Description
 D7_PREVENTIVE_ACTION_DESCRIPTION = D7 Preventive Action Description
 ENTER_CAUSE_CODE_WARN = Please enter a Cause Code in letter
 ENTER_CA_CODE_WARN = Please enter a Corrective Action Code in letter
-CHECK_RCA_VERIFIED_WARN  = Please mark the 'RCA Verified' checkbox in letter
+CHECK_RCA_VERIFIED_WARN  = Please mark the 'RCA Defined' checkbox in letter
 CHECK_CA_VERIFIED_WARN  = Please mark the 'CA Verified' checkbox in letter
 INSERT_TASK_PLAN_WARN = Please enter a valid Task Plan for line item which requires detailed task planning.
 
@@ -782,10 +782,10 @@ DETAIL_TASK_PLAN = Detail Task Planning Required for this Line Item
 RCA_DEFINED = RCA Defined
 RCA_PERFORMED_BY = RCA Performed By
 DATE_RCA_DEFINED =  Date RCA Defined
-PCA_DEFINED = CA Defined
-PCA_PERFORMED_BY = CA Performed By
+PCA_DEFINED = CA Verified
+PCA_PERFORMED_BY = CA Verified By
 REINSPECTION_RESULTS = Re-inspection Result
-DATE_PCA_COMPLETE = Date CA Defined
+DATE_PCA_COMPLETE = Date CA Verified
 TASK_PLANNING = Task Planning
 TYPE = Type
 CA_NUMBER = CA Number
@@ -925,7 +925,7 @@ DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE = Defect Qty must be greater than or equal
 ASSIGN_LOT_TRACEBILITY = Assign Lot, Date or Heat Code traceability
 SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY = Serial Numbers cannot be more than Lot Quantity
 TASK_PLAN_REQUIRED = Detail Task Planning Required for this line item
-NCNUMBER = Non-Conformance Number
+NCNUMBER = NC Number
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of all quantities must be less than or equal to Nonconformance Quantity
 ASSIGN_LOT_TRACEBILLITY = Lot Traceability assignment is required
 SUBTIER_SUPPLIER = Sub-tier Supplier
@@ -1307,7 +1307,9 @@ SAVE_QUERY_MODAL_DESC = Name this query and save it for quick access from the to
 DELETE_QUERY_MODAL_TITLE = Delete Query
 DELETE_QUERY_MODAL_DESC = Are you sure you want to delete the selected query?
 MARK_AS_DEFAULT = Mark as default
-
+PART_NUMBER_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_PART_NUMBER_STATUS, G_VENDOR, G_VENDOR_SITES WHERE pnsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_PART_NUMBER_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_PART_NUMBER_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
+COMMODITY_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_COMMODITY_STATUS, G_VENDOR, G_VENDOR_SITES WHERE ccsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
+PART_NUMBER_OPERATION_NOT_SUPPORTED = Operation Not Supported for Commodity or Part Number
 #Letter Distribution
 LETTER_DISTRIBUTION = Letter Distribution
 END_YEAR_MONTH_PER_THESH = End Year/Month Percentage Threshold
@@ -1482,3 +1484,8 @@ INFORMATION = Information
 DUPLICATE_CHART_ON_DASHBOARD = Chart already added to dashboard
 QIC_CODE = QIC Code
 QIC_WEIGHT = QIC Weight
+
+##Warning Error Text
+# CA
+YOU_ARE_NOT_AUTHORIZED_CA = You are not authorized to access Corrective Action at status 'NEW'.
+ERROR_SAVING_UI_LAYOUT = Error saving UI Layout. The layout was not saved. Error is: 
