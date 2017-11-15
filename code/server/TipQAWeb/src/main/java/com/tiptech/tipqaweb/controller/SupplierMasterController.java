@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueriesResponseDTO;
@@ -158,6 +159,19 @@ public class SupplierMasterController {
             logger.error(e.getMessage(),e);
             response = new SupplierListResponseDTO();
             //response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+ 
+    @RequestMapping(value = "/supplierMaster/getVNumbers", method = RequestMethod.PUT)
+    public @ResponseBody List<String> getVNumbers(@RequestBody SupplierListRequestDTO req){
+        List<String> response = null;
+        try {
+            response = supplierMasterService.getVNumbers(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response = new ArrayList<String> ();
         }
         return response;
     }

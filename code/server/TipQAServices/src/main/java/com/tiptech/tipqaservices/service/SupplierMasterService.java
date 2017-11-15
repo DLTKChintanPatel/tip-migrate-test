@@ -269,7 +269,14 @@ public class SupplierMasterService {
         
         return response;
     }
-    
+
+    public List<String> getVNumbers(SupplierListRequestDTO req){
+        
+        SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
+        List<String> temp = supplierMasterDAO.getVNumbers(req.getBusinessUnit(),siteCode.getParentBU(),req.getQueryRequirements());
+        return temp;
+    }
+
     public SupplierBySiteCodeResponseDTO getSupplierBySiteCode(SupplierBySiteCodeRequestDTO req){
         SupplierBySiteCodeResponseDTO siteCode = new SupplierBySiteCodeResponseDTO();
         SupplierBySiteCodeDTO  temp = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());

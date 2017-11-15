@@ -30,6 +30,8 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class SupplierPerformanceCronService {
     
+    public static final String EPOQUE = "1899-12-30";
+    
     final static Logger logger = LogManager.getLogger(SupplierPerformanceCronService.class);
 
     @Autowired
@@ -40,6 +42,12 @@ public class SupplierPerformanceCronService {
     
     @Autowired
     private SupplierPerformanceCronDAO supplierPerformanceCronDAO;
+    
+    @Autowired
+    private SupplierPerformanceService supplierPerformanceService;
+
+    public SupplierPerformanceCronService() {
+    }
     
     
     
@@ -71,8 +79,44 @@ public class SupplierPerformanceCronService {
             logger.debug(supplierMonthlyResultOptions.supplierMonthlyResultConfig.calcTypeSet);
             logger.debug(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum);
             logger.debug(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns);
+            
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum))
+                request.setSupplier(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum);
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum))
+                request.setPartNumber(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum);
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode))
+                request.setPartNumber(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode);
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp))
+                request.setPrintGroup(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp);
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm))
+                request.setRatingMonth(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm);
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy))
+                request.setRatingYear(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy);
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM))
+                request.setRatingEndMonth(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM);
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY))
+                request.setRatingEndYear(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY);
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef))
+                request.setSrCategoryCommodity(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef);
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber))
+                request.setSrCategoryPartNumber(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber);
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode))
+                request.setSiteCode(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode);
+            
+            request.setSrCategoryCommodity(supplierMonthlyResultOptions.supplierMonthlyResultConfig.includeChildSuppliers);
+            if ("ALL".equalsIgnoreCase(supplierMonthlyResultOptions.supplierMonthlyResultConfig.ratingType)){
+                request.setRatingByCommodityCode(Boolean.TRUE);
+                request.setRatingByPartNumber(Boolean.TRUE);
+                request.setRatingBySupplier(Boolean.FALSE);
+            }
+          //  if (!EPOQUE.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.dateLess)){
+          //  }
+          //  if (!EPOQUE.equals(supplierMonthlyResultOptions.supplierMonthlyResultConfig.dateGreater)){
+          //  }
+            
+            spResponse = supplierPerformanceService.calculateSupplierRating(request);
         }
-        
+     
         return spResponse;
     }
     
