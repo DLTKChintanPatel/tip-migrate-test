@@ -1254,7 +1254,8 @@ REASON_STATUS_CHANGED_BLANK_WARN = Reason Status Change can not be left blank.
 MRP_DESCRIPTION = MRP Description
 
 #smProcessCapability.html
-PROCESS_DESC = Process Desc
+PROCESS_CAPABILITY = Process Capability
+PROCESS_DESC = Process Description
 CAPABILITY_DESCRIPTION = Capability Description
 DUPLICATE_PROCESS_CODE_ERROR = Duplicate process code already exist.
 PROCESS_SPECIFICATION = Specification
@@ -1279,7 +1280,7 @@ DEPARTMENT = Department
 OWNER = Owner
 
 #smQualitativeAnalysis.html
-ENTER_RANK_IN_RANGE = Please enter Rank in between 0 and 100.
+ENTER_RANK_IN_RANGE = Please enter Rank in between 1 and 100.
 TOTAL_WEIGHT = Total Weight
  
 #smAccociatedTiers.html
@@ -1310,7 +1311,9 @@ DELETE_QUERY_MODAL_DESC = Are you sure you want to delete the selected query?
 MARK_AS_DEFAULT = Mark as default
 PART_NUMBER_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_PART_NUMBER_STATUS, G_VENDOR, G_VENDOR_SITES WHERE pnsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_PART_NUMBER_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_PART_NUMBER_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
 COMMODITY_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_COMMODITY_STATUS, G_VENDOR, G_VENDOR_SITES WHERE ccsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
+PROCESS_CODE_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_P_CODES, G_VENDOR, G_VENDOR_SITES WHERE pcsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_P_CODES.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
 PART_NUMBER_OPERATION_NOT_SUPPORTED = Operation Not Supported for Commodity or Part Number
+PROCESS_CODE_OPERATION_NOT_SUPPORTED = Operation Not Supported for Process Code or Capability Code
 #Letter Distribution
 LETTER_DISTRIBUTION = Letter Distribution
 END_YEAR_MONTH_PER_THESH = End Year/Month Percentage Threshold
@@ -1328,6 +1331,27 @@ REPORT_OPTION = Report Option
 SUPPLIER_LEVEL = Supplier Level
 SITE_CODE_LEVEL = Site Code Level
 SHOW_PRINTER_OPTIONS = Show Printer Options
+
+TextWhichStartsWith = Which starts with
+TextWhichContains = Which contains
+TextWhichIsNotBlank = Which is not blank
+TextWhichIsBlank = Which is blank
+TextDoesNotContain = Does not contain
+TextEndsWith = Ends with
+TextDoesNotEndWith = Does not end with
+NumericEquals = Equals
+NumericIsLessThan = Is less than
+NumericIsGreaterThan = Is greater than
+NumericIsLessThanOrEqual to = Is less than or equal to
+NumericIsGreaterThanOrEqual = Is greater than or equal
+NumericIsNotEqualTo = Is not equal to
+DateIsBefore = Is before
+DateIsAfter = Is after
+DateIsOn = Is on
+DateIsBetween = Is between
+TextEquals = Equals
+TextContainedInList = Contained in List
+
 
 # Supplier Comm Admin
 SUPPLIER_COMM_ADMIN = Supplier Communication Admin

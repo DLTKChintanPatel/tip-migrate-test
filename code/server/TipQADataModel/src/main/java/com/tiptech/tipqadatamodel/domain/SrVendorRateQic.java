@@ -15,12 +15,12 @@ import java.math.BigDecimal;
 
 public class SrVendorRateQic implements java.io.Serializable {
     private String supplierNumber;
+    private String siteCode;
     private String qicCode;
     private long qicWeight;
     private long qicRank;
     private String businessUnit;
     private String srCategory;
-    private BigDecimal qicScore;
     private long ratingMonth;
     private long ratingYear;
     
@@ -32,6 +32,14 @@ public class SrVendorRateQic implements java.io.Serializable {
 
     public void setSupplierNumber(String supplierNumber) {
         this.supplierNumber = supplierNumber;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
 
     public String getQicCode() {
@@ -72,14 +80,6 @@ public class SrVendorRateQic implements java.io.Serializable {
 
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
-    }
-
-    public BigDecimal getQicScore() {
-        return qicScore;
-    }
-
-    public void setQicScore(BigDecimal qicScore) {
-        this.qicScore = qicScore;
     }
 
     public long getRatingMonth() {
