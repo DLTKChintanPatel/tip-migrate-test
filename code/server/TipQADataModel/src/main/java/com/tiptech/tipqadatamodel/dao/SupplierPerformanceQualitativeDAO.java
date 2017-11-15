@@ -44,28 +44,31 @@ public class SupplierPerformanceQualitativeDAO {
         Criteria cr = session.createCriteria(SrQicRanks.class);
         cr.add(Restrictions.eq("supplierNumber", supplierNumber));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<SrQicRanks> results = cr.list();
-        List<SrQicRanks> response = new ArrayList<>();
-
-        for(int i=0;i<=results.size()-1 && results.size() > 0;i++){
-            if(response.isEmpty()){
-                response.add(results.get(i));
-            }
-            else{
-                boolean isExist = false;
-                for(int j =0; (j<=(response.size()-1)) && !isExist;j++){
-                    if(results.get(i).getBusinessUnit().equals(response.get(j).getBusinessUnit()) && results.get(i).getQicCode().equals(response.get(j).getQicCode()) && results.get(i).getQicWeight() == response.get(j).getQicWeight() && results.get(i).getSrCategory().equals(response.get(j).getSrCategory()) && results.get(i).getSupplierNumber().equals(response.get(j).getSupplierNumber())){
-                        isExist = true;
-                    }
-                    else{
-                        if(j == (response.size()-1)){
-                            response.add(results.get(i));
-                        }
-                    }
-                }
-            }
-        }
-        return response;        
+        List<SrQicRanks> result = cr.list();
+        return result;
+        
+//        List<SrQicRanks> results = cr.list();
+//        List<SrQicRanks> response = new ArrayList<>();
+//
+//        for(int i=0;i<=results.size()-1 && results.size() > 0;i++){
+//            if(response.isEmpty()){
+//                response.add(results.get(i));
+//            }
+//            else{
+//                boolean isExist = false;
+//                for(int j =0; (j<=(response.size()-1)) && !isExist;j++){
+//                    if(results.get(i).getBusinessUnit().equals(response.get(j).getBusinessUnit()) && results.get(i).getQicCode().equals(response.get(j).getQicCode()) && results.get(i).getQicWeight() == response.get(j).getQicWeight() && results.get(i).getSrCategory().equals(response.get(j).getSrCategory()) && results.get(i).getSupplierNumber().equals(response.get(j).getSupplierNumber())){
+//                        isExist = true;
+//                    }
+//                    else{
+//                        if(j == (response.size()-1)){
+//                            response.add(results.get(i));
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//        return response;        
     }
     
     public List<SrVendorRateQic> getSupplierQualitativeRatingRecords(String supplierNumber, String businessUnit, String rYr, String rMnt) {
