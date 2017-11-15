@@ -15,6 +15,7 @@ class NcListController extends NonconformanceController {
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
+        this.parentScope = $scope.$parent.$parent.vm;
         if(this.internalUser){
             this.qyeryButton = true;
         }else{
@@ -86,7 +87,7 @@ class NcListController extends NonconformanceController {
                         //     // super.setHeaderInfo(rowData.revision, rowData.caStatus, rowData.whoModified, rowData.dateModified, rowData.caWhoResp, rowData.businessUnit, rowData.canumber);
                         // }
                         this.domain.setNcData(data);
-                        super.setHeaderInfo(data.ncRecord);
+                        super.setHeaderInfo(data.ncRecord, this.parentScope);
                     });
                 }
             }
@@ -236,7 +237,7 @@ class NcListController extends NonconformanceController {
         }
         let params = { ncDTO: rowData, fromState: this.fromState };
         $log.info('navigateToCaIdentification', params);
-        super.setHeaderInfo(rowData.ncRecord);
+        super.setHeaderInfo(rowData.ncRecord, this.parentScope);
         this.navigateToIdentification(params);
     }
 

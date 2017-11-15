@@ -35,12 +35,13 @@ class SourceInspectionController extends ComponentController{
 
                           
     }
-    //Set the header information using jQuery. 
-    setHeaderInfo(rowData) {
-        $("#headerSequence").text(rowData.receiverNum);
-        $("#headerStatus").text(rowData.inspOrigin);
-        $("#headerRevisedBy").text(rowData.whoResp);
-        $("#headerInspectionQty").text(rowData.lotQty);
+    //Set the header information. 
+    setHeaderInfo(rowData, thisScope) {
+        thisScope.receiverNum = rowData.receiverNum;
+        thisScope.inspStatus = rowData.inspStatus;
+        thisScope.whoResp = rowData.whoResp;
+        thisScope.whoModified = rowData.whoModified;
+        thisScope.lotQty = rowData.lotQty;
     }
     navigateToIdentification(params) {
        // this.$state.go('app.auditprocess.auditidentification', params);

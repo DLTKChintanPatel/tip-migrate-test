@@ -14,6 +14,7 @@ class AuditTypeListController extends AuditProcessController {
         this.auditTypeListService = auditTypeListService;
         this.fromState = $stateParams.fromState;
         var self = this;
+        this.parentScope = $scope.$parent.$parent.vm;
         this.parent = AuditProcessController;
 
         if (this.vari) {
@@ -57,7 +58,7 @@ class AuditTypeListController extends AuditProcessController {
         this.gridConfig['columnResizingMode'] = 'widget';
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
-            super.setHeaderInfo(e.data.auditTypeCode, 'NA', 'NA', this.dataService.getUser().getUserData().businessUnit);
+            super.setHeaderInfo(e.data, this.parentScope);
             this.navigateToIdentificationTab(e.data, this.fromState);
         }
         this.gridConfig['onContentReady'] = (e) => {

@@ -75,7 +75,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowDeleting': false,
             'editing.allowAdding': false,
         }
         gridConfig['customizeColumns'] = (columns) => {

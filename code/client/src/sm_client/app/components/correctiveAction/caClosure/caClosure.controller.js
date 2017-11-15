@@ -20,6 +20,7 @@ class CaClosureController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
         this.isFromCaUIConfig = false;
+        this.parentScope = $scope.$parent.$parent.vm;
         $scope.$on('tip:logout', (event) => {
             $log.info("caClosure tip:logout");
             this.removeOrAddListeners(false);
@@ -360,7 +361,7 @@ class CaClosureController extends CorrectiveActionController {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
          if(this.isFromCaUIConfig == false){
-            if(!this.restrictSupplier.restrictSupplier){
+            if(!this.userData.restrictSupplier){
                 if(!this.userData.menuAccessMap.CAfrmCaProcess1){
                     this.warningMessage = "You are not authorized to access Closure Tab";
                     this.$state.go('error', { data: this.warningMessage });
@@ -472,7 +473,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
-                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCL') && (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCL') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
             }

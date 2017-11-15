@@ -14,6 +14,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.caCodesGridContainer = 'caCodesGridContainer';
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
+        this.parentScope = $scope.$parent.$parent.vm;
         this.gridCanEdit = true;
         this.canCompleteReopen = true;
         this.canAddFollowupComments = true;

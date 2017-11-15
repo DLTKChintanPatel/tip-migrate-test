@@ -14,6 +14,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncIdentificationService = ncIdentificationService;
         this.traceByLotGridContainer = 'traceByLotGridContainer';
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
+        this.parentScope = $scope.$parent.$parent.vm;
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
         this.isFromNcUIConfig = false;
@@ -49,7 +50,7 @@ class NcIdentificationController extends NonconformanceController {
             this.isTraceByNone = true;
             this.isTraceByLotDateHeat = false;
             this.isTraceBySerial = false;
-            super.emptyHeaderInfo();
+            super.emptyHeaderInfo(this.parentScope);
         }
         this.lookUp = {};
         this.ncRecord = {};
@@ -225,7 +226,7 @@ class NcIdentificationController extends NonconformanceController {
                                     }else{
                                         this.domain.setNcData(ncData);
                                         this.ncRecord = ncData.ncRecord;
-                                        super.setHeaderInfo(this.ncRecord);
+                                        super.setHeaderInfo(this.ncRecord, this.parentScope);
                                         this.formatDate();
                                         this.eraseRedBorders();
                                         if(this.isNcUpdating){
@@ -330,7 +331,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
         this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
         this.ncRecord.nonconformPk = ncRecord.nonconformPk
-        super.setHeaderInfo(this.ncRecord);
+        super.setHeaderInfo(this.ncRecord, this.parentScope);
     }
 
      /**Set scrren in view only mode */
@@ -911,26 +912,26 @@ class NcIdentificationController extends NonconformanceController {
                 dataSourceName: "ncRecord",
                 bindValue: "mfgPartNumber",
             },
-            {
-                id: "ncFactoryCode",
-                elementType: "input",
-                displayLabelID: "FACTORY_CODE",
-                isVisible: true,
-                drawRedBorder: false,
-                isReadOnly: true,
-                dataSourceName: "ncRecord",
-                bindValue: "ncFactoryCode",
-            },
-            {
-                id: "processCode",
-                elementType: "input",
-                displayLabelID: "PROCESS_CODE",
-                isVisible: true,
-                drawRedBorder: false,
-                isReadOnly: true,
-                dataSourceName: "ncRecord",
-                bindValue: "processCode",
-            }
+            // {
+            //     id: "ncFactoryCode",
+            //     elementType: "input",
+            //     displayLabelID: "FACTORY_CODE",
+            //     isVisible: true,
+            //     drawRedBorder: false,
+            //     isReadOnly: true,
+            //     dataSourceName: "ncRecord",
+            //     bindValue: "ncFactoryCode",
+            // },
+            // {
+            //     id: "processCode",
+            //     elementType: "input",
+            //     displayLabelID: "PROCESS_CODE",
+            //     isVisible: true,
+            //     drawRedBorder: false,
+            //     isReadOnly: true,
+            //     dataSourceName: "ncRecord",
+            //     bindValue: "processCode",
+            // }
             
 
         ];

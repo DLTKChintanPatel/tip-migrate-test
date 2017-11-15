@@ -47,7 +47,7 @@ class smStatusUpdateService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'statusDescription',
-                caption: lang.DESCRIPTION
+                caption: lang.MRP_DESCRIPTION
             }, 
             {
                 alignment: 'center',

@@ -1798,6 +1798,10 @@ class DataService {
     addGDmVendorRel(params){
         return this.doPut('/sm/addGDmVendorRel', params);
     }
+
+    getVNumbers(params){
+        return this.doPut('/supplierMaster/getVNumbers', params);
+    }
     
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

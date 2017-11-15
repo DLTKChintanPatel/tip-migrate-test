@@ -20,6 +20,7 @@ class ncDispositionController extends NonconformanceController {
         this.traceGridContainer = 'traceGridContainer';
         this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
+        this.parentScope = $scope.$parent.$parent.vm;
         this.serialAssignGridData = [];
         this.scope = {};
         this.location =  $location;
@@ -640,7 +641,7 @@ class ncDispositionController extends NonconformanceController {
         this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
         this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
         this.ncRecord.nonconformPk = ncRecord.nonconformPk
-        super.setHeaderInfo(this.ncRecord);
+        super.setHeaderInfo(this.ncRecord, this.parentScope);
     }
 
     saveDataWhenNavigatingLetter(){
@@ -787,7 +788,7 @@ class ncDispositionController extends NonconformanceController {
                                 }else{
                                     this.domain.setNcData(ncData);
                                     this.ncRecord = ncData.ncRecord;
-                                    super.setHeaderInfo(this.ncRecord);
+                                    super.setHeaderInfo(this.ncRecord, this.parentScope);
                                     // this.eraseRedBorders();
                                     this.changeState();
                                 }
@@ -1227,7 +1228,7 @@ class ncDispositionController extends NonconformanceController {
                 this.makeScreenReadOnly();
                 this.isFirstLoad = true;
             }
-            super.setHeaderInfo(this.ncRecord);
+            super.setHeaderInfo(this.ncRecord, this.parentScope);
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 // this.setScreenViewOnly();
                 this.isNcViewOnly = true;

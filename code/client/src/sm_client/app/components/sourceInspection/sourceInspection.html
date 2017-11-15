@@ -10,18 +10,28 @@
     </ul>
 </div>
 
-<h4 class="page-title">
-    <span class="page-title"><i class="glyphicon glyphicon-check"></i></span>
-    {{vm.vari[0].SOURCE_INSPECTION}}
-    <span id="headerAuditType" class="blue-text"></span>
-    <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
-    <div class="header-menu detail-wrapper collapse">
-        <p>{{vm.vari[0].SEQENCE}} <span id="headerSequence" class="blue-text"></span></p>
-        <p>{{vm.vari[0].STATUS}} <span id="headerStatus" class="blue-text"></span></p>
-        <p>{{vm.vari[0].REVISED_BY}} <span id="headerRevisedBy" class="blue-text"></span></p>
-        <p>{{vm.vari[0].INSPECTION_QTY}} <span id="headerInspectionQty" class="blue-text"></span></p>
+<h4 class="header-contents" style="margin: 0px;">
+    <div class="hidden-xs" style="display: inline-block;">
+        <span><i class="glyphicon glyphicon-check"></i></span>
+    </div>
+    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].SEQENCE}}">{{vm.vari[0].SEQENCE}} : &nbsp;</div>
+    <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.receiverNum}}">{{vm.receiverNum}}</div>
+    <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}} : &nbsp;</div>
+    <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.inspStatus]}}">{{vm.inspStatus}}</div>
+    <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
+    <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.whoResp}}">{{vm.whoResp}}</div>
+    <div class="hidden-xs" style="display: inline-block;">
+        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
     </div>
 </h4>
+<div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+    <p>{{vm.vari[0].SEQENCE}} <span class="blue-text">{{vm.receiverNum}}</span></p>
+    <p>{{vm.vari[0].STATUS}} <span class="blue-text">{{vm.inspStatus}}</span></p>
+    <p>{{vm.vari[0].REVISED_BY}} <span class="blue-text">{{vm.whoModified}}</span></p>
+    <p>{{vm.vari[0].INSPECTION_QTY}} <span class="blue-text">{{vm.lotQty}}</span></p>
+</div>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="auditList" role="presentation"  ui-sref-active="active" style="max-width:7em">
