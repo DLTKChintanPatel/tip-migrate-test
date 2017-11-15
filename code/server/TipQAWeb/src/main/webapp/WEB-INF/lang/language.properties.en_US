@@ -1253,7 +1253,8 @@ SUPPLIER_STATUS_BLANK_WARN = Supplier status can not be left blank.
 REASON_STATUS_CHANGED_BLANK_WARN = Reason Status Change can not be left blank.
 
 #smProcessCapability.html
-PROCESS_DESC = Process Desc
+PROCESS_CAPABILITY = Process Capability
+PROCESS_DESC = Process Description
 CAPABILITY_DESCRIPTION = Capability Description
 DUPLICATE_PROCESS_CODE_ERROR = Duplicate process code already exist.
 PROCESS_SPECIFICATION = Specification
@@ -1278,7 +1279,7 @@ DEPARTMENT = Department
 OWNER = Owner
 
 #smQualitativeAnalysis.html
-ENTER_RANK_IN_RANGE = Please enter Rank in between 0 and 100.
+ENTER_RANK_IN_RANGE = Please enter Rank in between 1 and 100.
 TOTAL_WEIGHT = Total Weight
  
 #smAccociatedTiers.html
