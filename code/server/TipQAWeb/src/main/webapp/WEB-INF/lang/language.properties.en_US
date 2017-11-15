@@ -1251,6 +1251,7 @@ DATE_ADDED = Date added
 REASON_STATUS_CHANGED = Reason Status Changed
 SUPPLIER_STATUS_BLANK_WARN = Supplier status can not be left blank.
 REASON_STATUS_CHANGED_BLANK_WARN = Reason Status Change can not be left blank.
+MRP_DESCRIPTION = MRP Description
 
 #smProcessCapability.html
 PROCESS_DESC = Process Desc
