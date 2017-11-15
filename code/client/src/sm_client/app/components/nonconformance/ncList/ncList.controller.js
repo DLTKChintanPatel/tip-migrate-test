@@ -109,6 +109,7 @@ class NcListController extends NonconformanceController {
                 if (data) {
                     this.domain.setNcType({});
                     this.domain.setNcData(data);
+                    super.setHeaderInfo(data.ncRecord);
                     this.navigateToIdentificationTab(data);
                 }
                 // }

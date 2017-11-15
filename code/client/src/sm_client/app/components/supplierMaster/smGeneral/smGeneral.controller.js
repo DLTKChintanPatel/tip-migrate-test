@@ -498,11 +498,11 @@ class SmGeneralController extends SupplierMasterController {
             isValid = isValid ? false : isValid;
         }
 
-        if(this.lookUpUIElementById["subtierType"].isRequired && !this.smRecord.supplierName){
+        if(this.lookUpUIElementById["subtierType"].isRequired && !this.smRecord.subtierType){
             isValid = false;
         }
 
-        if(this.lookUpUIElementById["srCategory"].isRequired && !this.smRecord.supplierName){
+        if(this.lookUpUIElementById["srCategory"].isRequired && !this.smRecord.srCategory){
             isValid = false;
         }
         
@@ -521,12 +521,12 @@ class SmGeneralController extends SupplierMasterController {
         }else{
             this.lookUpUIElementById["supplier"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["subtierType"].isRequired && !this.smRecord.smSupplier){
+        if(this.lookUpUIElementById["subtierType"].isRequired && !this.smRecord.subtierType){
             this.lookUpUIElementById["subtierType"].drawRedBorder = true;
         }else{
             this.lookUpUIElementById["subtierType"].drawRedBorder = false;
         }
-        if(this.lookUpUIElementById["srCategory"].isRequired && !this.smRecord.smSupplier){
+        if(this.lookUpUIElementById["srCategory"].isRequired && !this.smRecord.srCategory){
             this.lookUpUIElementById["srCategory"].drawRedBorder = true;
         }else{
             this.lookUpUIElementById["srCategory"].drawRedBorder = false;
@@ -811,13 +811,17 @@ getSupplierSubtiers(){
     subtierTypeTransform(subtierType) {
         
         if (subtierType == 'P'){
-            this.smLineItem.subtierType = 'Primary';        
+            this.smLineItem.subtierType = 'Primary';  
+            this.smRecord.subtierType = 'P'      
         } else if (subtierType == 'S') {
-            this.smLineItem.subtierType = 'Sub-tier';          
+            this.smLineItem.subtierType = 'Sub-tier'; 
+            this.smRecord.subtierType = 'S'         
         } else if (subtierType == 'B') {
-            this.smLineItem.subtierType = 'Both';        
+            this.smLineItem.subtierType = 'Both';   
+            this.smRecord.subtierType = 'B'     
         } else {
-            this.smLineItem.subtierType = '';                    
+            this.smLineItem.subtierType = '';   
+            this.smRecord.subtierType = ''                 
         }
       
     }
@@ -854,36 +858,46 @@ getSupplierSubtiers(){
         this.dataService.getGVendor(gVendorRequestDto)
                 .then(data => {
                     //this.smRecord = {};
-                    this.smRecord.supplier = data.data.vnumber;
-                    this.smRecord.supplierName = data.data.vname;
-                    this.smRecord.mrp_Status = data.data.mrp_Status;
-                    this.smRecord.parentSupplierID = data.data.parentVNumber;
-                    //this.smLineItem.lastReceipt = data.data.vLastRec;
-                    this.smRecord.poYearToDate = data.data.poYrToDateAmt;
-                    this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
-                    this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
-                    this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
-                    this.smRecord.attachmentGrp = data.data.attachmentGrp;
-                    this.smLineItem.vtype = data.data.vtype;
-                    this.smRecord.supplierMtsn = data.data.supplierMtsn;
-                    this.smRecord.appliesToFracas = data.data.appliesToFracas;
-                    this.smRecord.fromHost = data.data.fromHost;
-                    this.smRecord.vstatus = data.data.vstatus;
-                    this.smRecord.rstatus = data.data.rstatus;
-                    this.smRecord.supplierStatus = data.data.supplierStatus;
-                    this.smRecord.businessUnit = data.data.businessUnit;
-                    this.smRecord.dateLastLogin = data.data.dateLastLogin;
-                    this.smRecord.lastReceipt = data.data.VLastRec;
-                    
-                    //this.smLineItem.dateLastLogin = data.data.dateLastLogin;
-                    this.subtierTypeTransform(data.data.subtierType);
-                    this.smRecord.dateLastLogin = this.smRecord.dateLastLogin? this.frmtDateToDate(data.data.dateLastLogin) : null;
-                    this.smRecord.lastReceipt = this.smRecord.lastReceipt ? this.frmtDateToDate(data.data.vlastRec) : null;         
-                    $log.info("yo");
-                    this.initAttachmentBars();
-                    this.loadMemoText();
-                    super.setHeaderInfo(this.smRecord);
+                    if(data.data.message){
+                        this.warningMessage = data.data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.orignalSmRecord = angular.copy(data);
+                        this.assignDataTosmRecord(data);
+                    }
                 });
+    }
+
+    assignDataTosmRecord(data){
+        this.smRecord.supplier = data.data.vnumber;
+        this.smRecord.supplierName = data.data.vname;
+        this.smRecord.mrp_Status = data.data.mrp_Status;
+        this.smRecord.parentSupplierID = data.data.parentVNumber;
+        //this.smLineItem.lastReceipt = data.data.vLastRec;
+        this.smRecord.poYearToDate = data.data.poYrToDateAmt;
+        this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
+        this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
+        this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
+        this.smRecord.attachmentGrp = data.data.attachmentGrp;
+        this.smLineItem.vtype = data.data.vtype;
+        this.smRecord.supplierMtsn = data.data.supplierMtsn;
+        this.smRecord.appliesToFracas = data.data.appliesToFracas;
+        this.smRecord.fromHost = data.data.fromHost;
+        this.smRecord.vstatus = data.data.vstatus;
+        this.smRecord.rstatus = data.data.rstatus;
+        this.smRecord.supplierStatus = data.data.supplierStatus;
+        this.smRecord.businessUnit = data.data.businessUnit;
+        this.smRecord.dateLastLogin = data.data.dateLastLogin;
+        this.smRecord.lastReceipt = data.data.VLastRec;
+        
+        //this.smLineItem.dateLastLogin = data.data.dateLastLogin;
+        this.subtierTypeTransform(data.data.subtierType);
+        this.smRecord.dateLastLogin = this.smRecord.dateLastLogin? this.frmtDateToDate(data.data.dateLastLogin) : null;
+        this.smRecord.lastReceipt = this.smRecord.lastReceipt ? this.frmtDateToDate(data.data.vlastRec) : null;         
+        this.initAttachmentBars();
+        this.loadMemoText();
+        super.setHeaderInfo(this.smRecord);
     }
 
     clickAdd() {
@@ -895,56 +909,62 @@ getSupplierSubtiers(){
     
     emptySiteInfo(){
         
-                this.smRecord.supplier = '';        
-                this.smRecord.srCategory = this.smLineItem.src[0];
-                this.smRecord.supplierName = '';
-                this.smRecord.vstatus = 'U';
-                this.smRecord.mrp_Status = '';
-                this.smRecord.parentSupplierID = '';
-                this.smRecord.poYearToDate = 0;
-                this.smRecord.previousYearPOTotal = 0;
-                this.smRecord.subtierType = 'P';
-                this.smRecord.appliesToFracas = 'F';
-                this.smRecord.supplierLimitedToToolManufacturing = 'F';
-                this.smRecord.isSmUpdating = 'F';
-                this.smRecord.isSmCreating = 'T';
-                this.smRecord.isCommentsRevised = 'F';
-                this.smRecord.supplierMtsn = 0;
-                this.smRecord.attachmentGrp = 0;
-                this.smRecord.vtype = this.smLineItem.smSupplierType[0];
-                this.smRecord.pymntYrToDateAmt = 0;
-                this.smRecord.comments = ''; 
-                this.smRecord.lastReceipt = null;      
-                this.smRecord.dateLastLogin = null;   
-                this.smRecord.supplierStatus = '';  
-                this.smRecord.siteCode = ''; 
-                
-            }
+        this.smRecord.supplier = '';        
+        this.smRecord.srCategory = this.smLineItem.src[0];
+        this.smRecord.supplierName = '';
+        this.smRecord.vstatus = 'U';
+        this.smRecord.mrp_Status = '';
+        this.smRecord.parentSupplierID = '';
+        this.smRecord.poYearToDate = 0;
+        this.smRecord.paymentYearToDate = 0;
+        this.smRecord.previousYearPOTotal = 0;
+        this.smRecord.subtierType = 'P';
+        this.smRecord.appliesToFracas = 'F';
+        this.smRecord.supplierLimitedToToolManufacturing = 'F';
+        this.smRecord.isSmUpdating = 'F';
+        this.smRecord.isSmCreating = 'T';
+        this.smRecord.isCommentsRevised = 'F';
+        this.smRecord.supplierMtsn = 0;
+        this.smRecord.attachmentGrp = 0;
+        this.smRecord.vtype = this.smLineItem.smSupplierType[0];
+        this.smRecord.pymntYrToDateAmt = 0;
+        this.smRecord.comments = ''; 
+        this.smRecord.lastReceipt = null;      
+        this.smRecord.dateLastLogin = null;   
+        this.smRecord.supplierStatus = '';  
+        this.smRecord.siteCode = ''; 
         
-            setDefaultValues(){
-                this.smRecord.supplier = 'NEW';
-                this.smRecord.vstatus = 'U';
-                this.smRecord.rstatus = 'I';
-                this.smRecord.businessUnit = this.userData.businessUnit;
-                this.smRecord.attachmentGrp = 0;
-                this.smRecord.appliesToFracas = 'F';
-                this.smRecord.supplierStatus = 'U';   
-                this.smRecord.fromHost = 'F';
-                this.smRecord.subtierType = 'P'
-                this.smRecord.toolMfgOnly = 'F';
-                this.smRecord.supplierStatus = 'U';
-                
-                this.initAttachmentBars();
-                this.setHeaderInfo(this.smRecord);    
-            }
+    }
         
-            clearFields(){
-                this.emptySiteInfo();
-                this.setDefaultValues();
-                this.smRecord.isSmUpdating = "F";
-                this.smRecord.isSmCreating = "T";
-                this.smRecord.isCommentsRevised = "F";            
-            }
+    setDefaultValues(){
+        this.smRecord.supplier = 'NEW';
+        this.smRecord.vstatus = 'U';
+        this.smRecord.rstatus = 'I';
+        this.smRecord.businessUnit = this.userData.businessUnit;
+        this.smRecord.attachmentGrp = 0;
+        this.smRecord.appliesToFracas = 'F';  
+        this.smRecord.fromHost = 'F';
+        this.smRecord.toolMfgOnly = 'F';
+        this.smRecord.supplierStatus = 'U';
+
+        this.subtierTypeTransform(this.smRecord.subtierType);
+        this.initAttachmentBars();
+        this.setHeaderInfo(this.smRecord);    
+    }
+
+    clearFields(){
+        this.emptySiteInfo();
+        this.setDefaultValues();
+        this.updateViews();
+        this.smRecord.isSmUpdating = "F";
+        this.smRecord.isSmCreating = "T";
+        this.smRecord.isCommentsRevised = "F";            
+    }
+
+    cancelClick(){
+        this.assignDataTosmRecord(this.orignalSmRecord);
+        this.smRecord.isCommentsRevised = "F"
+    }
         
     onNotificationRatingChange(bindValue,id) {
 
