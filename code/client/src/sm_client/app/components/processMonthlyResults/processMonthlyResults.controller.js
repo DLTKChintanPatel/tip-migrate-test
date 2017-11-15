@@ -136,6 +136,9 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.ncRate = data.spRatingResult.ncRate;
                         this.domain.ncRate.activeAbbr = data.spRatingResult.ncRate.activity = 'NC' ? 'A' : data.spRatingResult.ncRate.activity[0];
                         this.domain.supplierQualitativeRecords = data.supplierQualitativeRecords;
+                        for(var i=0; i < this.domain.supplierQualitativeRecords.length; i++ ){
+                            this.domain.supplierQualitativeRecords[i].qicScore = ((this.domain.supplierQualitativeRecords[i].qicWeight * this.domain.supplierQualitativeRecords[i].qicRank)/100);
+                        } 
                         this.domain.qualitativeRate = data.spRatingResult.qualitativeRate;
                         this.domain.settings = data.spRatingResult.spSettings;
 

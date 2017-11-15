@@ -283,33 +283,6 @@ class SupplierQueryController extends SupplierMasterController {
         return gridConfig;   
     }
 
-    getCaTypeListGrid() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.caListService.getCaTypeListGridColumns(this.vari[0]);
-        gridConfig['editing'] =  {
-            mode: 'row'
-        }
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);
-            var dataGrid = getGridInstance(this.caTypeListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
-                e.component.selectRowsByIndexes(0);
-                // this.caType = e.component.getSelectedRowsData(0)[0];
-                // if(this.caType){
-                //     this.getCA(this.caType);
-                // }
-            }         
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);           
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
-        return gridConfig;
-    }
-
      loadSMListGrid() {
          let query = this.domain.getQuery()
          if(!(Object.keys(query).length === 0 && query.constructor === Object)){
@@ -335,55 +308,11 @@ class SupplierQueryController extends SupplierMasterController {
         return this.supplierQueryService.getSmData(rowData); 
     }
 
-    createCA(){
-        //Clear domain data
-        this.caTypeListGridConfig = this.getCaTypeListGrid();
-        this.caListService.getCaTypeList()
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }else{
-                    this.caTypeListGridData = data.caTypes;
-                    // this.domain.setCAList(this.caListGridData);
-                }
-            });
-        angular.element('#CaTypeSelect').modal('show');
-        // this.domain.setDomainData([]);
-        // this.navigateToIdentificationTab();  
-    };
-
     navigateToGeneralTab(smRecord) {
         super.setHeaderInfo(smRecord);
         this.navigateToGeneral(smRecord);
     }
 
-    caTypeSelectOKClick() {
-        $log.info('Submit CA type');
-        let newCaRecord = {
-            revision: 1,
-            caStatus: 'NA',
-            whoModified: 'NA',
-            dateModified: 'NA',
-            caWhoResp: this.userData.loginId,
-            caSupplier: this.userData.restrictSupplier,
-            siteCode: this.userData.restrictSupplierSite,
-            businessUnit: this.businessUnit,
-            modLinkFrom: '',
-            canumber: 'CA-NEW'
-        }
-        super.setHeaderInfo(newCaRecord);
-        let dataGrid = getGridInstance(this.caTypeListGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData(0);
-        angular.element('#CaTypeSelect').modal('hide');
-        if(selectedRows.length > 0){
-            let caType = selectedRows[0];
-            this.domain.clear();
-            this.domain.setCaType(caType);
-
-            this.navigateToIdentification();
-        }
-    }
         initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
             connectWith: '#SMSurveyResultsParentId .tipitem',
