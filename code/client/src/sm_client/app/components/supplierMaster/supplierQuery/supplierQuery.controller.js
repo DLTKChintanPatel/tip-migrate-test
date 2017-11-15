@@ -16,6 +16,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.smListGridContainer = 'smListGridContainer';
         this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
+        this.vnumbers = [];
 
         this.OperationEnum = {
             STARTS_WITH:1,
@@ -51,7 +52,7 @@ class SupplierQueryController extends SupplierMasterController {
             G_VENDOR_SUPPLIER_STATUS:7,
             G_VENDOR_V_STATUS:8,
             G_PROCESS_CODES_PROCESS_CODE:9,
-            G_COMM_CODE_COMM_REF_NUM:10,
+            SR_COMMODITY_STATUS_COMM_REF_NUM:10,
             G_VENDOR_SITES_CITY:11,
             G_VENDOR_SITES_STATE:12,
             G_VENDOR_SITES_ZIP:13,
@@ -94,11 +95,13 @@ class SupplierQueryController extends SupplierMasterController {
         this.isSmSupplierQueryViewOnly = false; 
         this.gridCanEdit = true;
         this.activate();
+        this.loadUILayout();     
         this.loadGVendor(); 
         this.initUISortingOptions();
         this.isQueryBuilderExpanded = false;
         // this.populateCodes();
-        this.bindDataToScreen();        
+        this.bindDataToScreen();
+        //this.loadUILayout();     
 
         //if (this.domain.getQuery()){
         //    this.loadSupplierList(this.domain.getQuery());
@@ -122,7 +125,7 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     configureSavedQueryData(data) {
-        let savedQueries = data.savedQueries;
+        let savedQueries = data.data.savedQueries;
         let self = this;
 
         self.savedQueries = [];
@@ -185,7 +188,9 @@ class SupplierQueryController extends SupplierMasterController {
         if (self.currentQueryId) {
             self.onChangeOfSavedQueryDropdown();
         } else {
+            //self.loadSupplierList(" AND  G_VENDOR.V_NUMBER  IN ('')");
             self.clearFilters();
+            
         }
     }
 
@@ -359,7 +364,7 @@ class SupplierQueryController extends SupplierMasterController {
         //let smType = this.smRecord.smType
         let params = {
             loginId : this.userData.loginId,
-            screenName : 'smSurveyResults',
+            screenName : 'supplierQuery',
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
@@ -438,19 +443,27 @@ class SupplierQueryController extends SupplierMasterController {
 
     defaultSavedQuery(query){
 
-        if(query) {
-        let subString = query.slice(5,22);
-        if(subString == "G_VENDOR.V_NUMBER"){
-            let arrStr = query.split(/[%%]/);
-            let suppliers = arrStr[1].split(",");
             if (this.internalUser) {
                 console.log("Setting suppliers for the internal user.");
-                this.userData.suppliers = suppliers;
+                let userData = this.dataService.getUser().getUserData();
+                let request = {
+                        "businessUnit": userData.businessUnit,
+                        "queryRequirements": query
+            
+                }
+                this.vnumbers = this.dataService.getVNumbers(request)
+                     .then(data => {
+                         $log.info('Received: ', data);
+                         this.userData.suppliers = data.data;
+                         var result =  this.userData.suppliers.length ? ( "'" + this.userData.suppliers.join("', '") + "'" ) : '';
+                         query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
+             
+                     });
+                
+            } else {
+                var result =  this.userData.suppliers.length ? ( "'" + this.userData.suppliers.join("', '") + "'" ) : '';
+                query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";    
             }
-            var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
-            query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
-        }
-        }
         return query;
     }
 
@@ -525,6 +538,7 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     onChangeOfSavedQueryDropdown() {
+        this.defaultUiFields();
         this.clearFilters();
         this.currentQuery = this.findSavedQueryById(this.currentQueryId);
         this.prepareQuantityViewUiFields();
@@ -618,6 +632,24 @@ class SupplierQueryController extends SupplierMasterController {
             }
         }
 }
+
+getVNumbers(query) {
+
+    let userData = this.dataService.getUser().getUserData();
+    let request = {
+            "businessUnit": userData.businessUnit,
+            "queryRequirements": query
+
+    }
+    this.vnumbers = this.dataService.getVNumbers(request)
+         .then(data => {
+             $log.info('Received: ', data);
+             this.vnumbers = data.data;
+         });
+         $log.info('vnumbers: ', this.vnumbers);
+}
+
+
 
     defaultUiFields() {
         this.adminDrawerView = [
@@ -939,7 +971,7 @@ populateCodes() {
     this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name:'MRP Status', group: "- Supplier Information -",column: 'G_VENDOR.V_STATUS'});
         
     this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name:'Process Code', group: "- Relation Information -",column: 'G_PROCESS_CODES.PROCESS_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name:'Commodity Code', group: "- Relation Information -",column: 'G_COMM_CODE.COMM_REF_NUM'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name:'Commodity Code', group: "- Relation Information -",column: 'SR_COMMODITY_STATUS.COMM_REF_NUM'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:11,name:'City', group: "- Relation Information -",column: 'G_VENDOR_SITES.CITY'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:12,name:'State', group: "- Relation Information -",column: 'G_VENDOR_SITES.STATE'});
     this.smSupplierInformationLineItem.supplierInformationList.push({id:13,name:'Zip', group: "- Relation Information -",column: 'G_VENDOR_SITES.ZIP'});
@@ -1077,7 +1109,7 @@ onColumnChange(bindValue,id) {
             this.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
             this.ColumnEnum.G_VENDOR_SUPPLIER_STATUS,
             this.ColumnEnum.G_PROCESS_CODES_PROCESS_CODE,
-            this.ColumnEnum.G_COMM_CODE_COMM_REF_NUM,
+            this.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM,
             this.ColumnEnum.G_VENDOR_SITES_CITY,
             this.ColumnEnum.G_VENDOR_SITES_STATE,
             this.ColumnEnum.G_VENDOR_SITES_ZIP,
@@ -1090,6 +1122,7 @@ onColumnChange(bindValue,id) {
             this.ColumnEnum.SR_P_CODES_STATUS
         ];
         var dates = [];
+        var numeric = [];
         var mrpStatus = [this.ColumnEnum.G_VENDOR_V_STATUS];
         let columnname = this.lookUpUIElementById[id];
         $log.info("columnname: " + columnname);
@@ -1212,7 +1245,7 @@ getDefaultQuery(){
     var suppliers =  userData.suppliers;
     var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
     if(result == ""){
-        //defQyery = this.builderQuery();
+        defQyery = this.builderQuery();
         defQyery = this.defaultSavedQuery(defQyery);
     }else{
         defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";   
@@ -1223,8 +1256,13 @@ getDefaultQuery(){
 }
 
 clearFilters() {
-    while(this.quantityView.length)
-        this.deleteRow(this.quantityView[2].id);
+    $log.info("clear");
+    try {
+        while(this.quantityView.length)
+            this.deleteRow(this.quantityView[2].id);
+    } catch (e) {
+        // do nothing. this catch block is added so that the app doesnt break.
+    }
 }
 
 getSRCategory(id) {
@@ -1354,16 +1392,28 @@ builderQuery() {
         ( operationValue == self.OperationEnum.MRP_STATUS_D)     ||
         ( operationValue == self.OperationEnum.MRP_STATUS_U)) {
 
+            if (( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
+                ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
+                self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
+                angular.element('#warningMess').modal('show');
+                whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
+            }
                     whereClause = whereClause + " AND " + clause;
 ///                        $log.info( "whereClause " + whereClause);                
           } else if ( operationValue > 1000) {
             full = self.parametizeString('snip',self.getSRCategory(operationValue),clause);
             whereClause = whereClause + " AND " + full;
           } else {
-          full = self.parametizeString('snip',criteriaValue,clause);
-          if (operationValue == self.OperationEnum.DATE_IS_BETWEEN)
-            full = self.parametizeString('snip1',criteriaValue,full);
-          whereClause = whereClause + " AND " + full;
+                full = self.parametizeString('snip',criteriaValue,clause);
+                if ( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
+                    full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
+                } else if ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM){
+                    full = self.parametizeString('ccsnip',full,self.vari[0]['COMMODITY_CLAUSE']);
+                }
+                if (operationValue == self.OperationEnum.DATE_IS_BETWEEN) {
+                    full = self.parametizeString('snip1',criteriaValue,full);
+                }
+                whereClause = whereClause + " AND " + full;
 //              $log.info( "whereClause " + whereClause);   
           }     
     });

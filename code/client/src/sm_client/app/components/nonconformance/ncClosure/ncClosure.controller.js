@@ -14,6 +14,7 @@ class ncClosureController extends NonconformanceController {
         this.ncData = this.domain.getNcData();
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject:this.domain.getNcType();
+        this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.standardDispoGridContainer = 'standardDispoGridContainer'
         this.serialAssignGridContainer = 'serialAssignGridContainer';
@@ -452,7 +453,7 @@ class ncClosureController extends NonconformanceController {
                             } else {
                                 this.domain.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                super.setHeaderInfo(this.ncRecord);
+                                super.setHeaderInfo(this.ncRecord, this.parentScope);
                                 // this.eraseRedBorders();
                                 this.changeState();
                             }
@@ -687,7 +688,7 @@ class ncClosureController extends NonconformanceController {
                 this.setScreenViewOnly();
                 this.isFirstLoad = true;
             }
-            super.setHeaderInfo(this.ncRecord);
+            super.setHeaderInfo(this.ncRecord, this.parentScope);
             if(this.domain.getIsStateFromNcUIConfig() == true){
                 // this.setScreenViewOnly();
                 this.isNcViewOnly = true;
@@ -811,13 +812,13 @@ class ncClosureController extends NonconformanceController {
 
     updateNcRecordFieldAfterReassign(ncRecord) {
         this.ncRecord.whoModified = ncRecord.whoModified,
-            this.ncRecord.dateModified = ncRecord.dataModified,
-            this.ncRecord.revision = ncRecord.revision,
-            this.ncRecord.nextEscDate = ncRecord.nextEscDate,
-            this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
-            this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
-            this.ncRecord.nonconformPk = ncRecord.nonconformPk
-        super.setHeaderInfo(this.ncRecord);
+        this.ncRecord.dateModified = ncRecord.dataModified,
+        this.ncRecord.revision = ncRecord.revision,
+        this.ncRecord.nextEscDate = ncRecord.nextEscDate,
+        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
+        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
+        this.ncRecord.nonconformPk = ncRecord.nonconformPk
+        super.setHeaderInfo(this.ncRecord, this.parentScope);
     }
 
     /** Save UI layout configuration into the database */

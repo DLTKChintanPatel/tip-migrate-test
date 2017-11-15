@@ -14,6 +14,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.ncTaskCodesGridContainer = 'ncTaskCodesGridContainer';
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
+        this.parentScope = $scope.$parent.$parent.vm;
         this.canCompleteReopen = true;
         this.userData = this.dataService.getUser().getUserData();
         this.recordIsViewOnly = $stateParams.recordIsViewOnly != null ? $stateParams.recordIsViewOnly: true;//fromState Params
@@ -680,7 +681,7 @@ class NcTaskPlanController extends NonconformanceController {
                             this.recordIsViewOnly = true;
                             this.addDeleteDisable = true;
                             this.reSeqDisable = true;
-                            super.setHeaderInfo(this.ncRecord);
+                            super.setHeaderInfo(this.ncRecord, this.parentScope);
                         }
                         this.ncTaskPlanGridData = this.decideRowEditOrNot(data.ncTaskPlans);
                         this.resetRevisionFlag();

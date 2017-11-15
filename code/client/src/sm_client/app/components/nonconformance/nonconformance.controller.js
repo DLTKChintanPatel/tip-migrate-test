@@ -21,35 +21,35 @@ class NonconformanceController extends ComponentController {
 
     }
 
-    //Set the header information using jQuery. 
-    setHeaderInfo(ncRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
-        if(ncRecord){
-            $("#headerRevision").text(ncRecord.revision);
-            $("#headerStatus").text(ncRecord.ncStatus);
-            $("#headerRevisedBy").text(ncRecord.whoModified);
-            $("#headerDateRevised").text(ncRecord.dateModified);
-            $("#headerAssignedTo").text(ncRecord.ncWhoResp);
-            $("#headerBusinessUnit").text(ncRecord.businessUnit);
-            $("#headerGeneratedFrom").text(ncRecord.modLinkFrom? ncRecord.modLinkFrom : '' + ' ' + this.getPaddedSn(ncRecord.modLinkSn));
-            $("#headerNcNumber").text(ncRecord.ncnumber);
-            $("#seqNumber").text(ncRecord.modLinkSn)
-            $("#module").text(ncRecord.modLinkFrom)
-            $("#headerNcNumberHead").text(ncRecord.ncnumber);
+    //Set the header information 
+    setHeaderInfo(rowData, thisScope) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+        if(rowData){
+            thisScope.revision = rowData.revision;
+            thisScope.ncStatus = rowData.ncStatus;
+            thisScope.whoModified = rowData.whoModified;
+            thisScope.dateModified = rowData.dateModified;
+            thisScope.ncWhoResp = rowData.ncWhoResp;
+            thisScope.ncSupplier = rowData.ncSupplier;
+            thisScope.siteCode = rowData.siteCode;
+            thisScope.businessUnit = rowData.businessUnit
+            thisScope.modLinkFrom = rowData.modLinkFrom? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
+            thisScope.ncnumber = rowData.ncnumber;
+            thisScope.ncsn = rowData.ncsn;
         }
     }
 
-    emptyHeaderInfo() { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
-        $("#headerRevision").text("");
-        $("#headerStatus").text("");
-        $("#headerRevisedBy").text("");
-        $("#headerDateRevised").text("");
-        $("#headerAssignedTo").text("");
-        $("#headerBusinessUnit").text("");
-        $("#headerGeneratedFrom").text("");
-        $("#headerNcNumber").text("");
-        $("#seqNumber").text("")
-        $("#module").text("")
-        $("#headerNcNumberHead").text("");
+    emptyHeaderInfo(thisScope) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+        thisScope.revision = "";
+        thisScope.ncStatus = "";
+        thisScope.whoModified = "";
+        thisScope.dateModified = "";
+        thisScope.ncWhoResp = "";
+        thisScope.ncSupplier = "";
+        thisScope.siteCode = "";
+        thisScope.businessUnit = "";
+        thisScope.modLinkFrom = "";
+        thisScope.ncnumber = "";
+        thisScope.ncsn = "";
     }
 
     getPaddedSn(ncsn) {

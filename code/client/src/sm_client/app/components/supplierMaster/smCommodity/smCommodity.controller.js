@@ -63,13 +63,13 @@ activate() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smCommodityService.getListGridColumns(vari[0]);
         gridConfig['selection'] =  { mode: 'multiple'};
-        //gridConfig['editing'] =  { mode: 'cell'};
-        gridConfig['editing'] =  { mode: 'row', editEnabled: true};
+        gridConfig['editing'] =  { mode: 'cell'};
+        //gridConfig['editing'] =  { mode: 'row', editEnabled: true};
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit'
+            'editing.allowDeleting': false, 
+            'editing.allowAdding': false
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
