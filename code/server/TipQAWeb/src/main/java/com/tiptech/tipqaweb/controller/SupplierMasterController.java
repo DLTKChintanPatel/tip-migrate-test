@@ -881,6 +881,7 @@ public class SupplierMasterController {
         try {
             result = supplierMasterService.getGVendor(req);
         } catch (Exception e){
+            result = new GVendorResultDTO();
             logger.error(e.getMessage(),e);
             result.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }

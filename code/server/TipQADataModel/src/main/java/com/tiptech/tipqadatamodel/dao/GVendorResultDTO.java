@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
@@ -16,7 +17,7 @@ import java.util.Date;
  *
  * @author jmc
  */
-public class GVendorResultDTO {
+public class GVendorResultDTO extends BaseDTO{
     private long GVendorPk;
      private String VNumber;
      private String VName;
@@ -72,8 +73,6 @@ public class GVendorResultDTO {
      private Date dateLastLogin;
      private String toolMfgOnly;
      private String subtierType;
-     private String message;
-     
      
 
     public GVendorResultDTO() {
@@ -453,16 +452,5 @@ public class GVendorResultDTO {
 
     public void setSubtierType(String subtierType) {
         this.subtierType = subtierType;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
-  
-    
-     
+    }   
 }

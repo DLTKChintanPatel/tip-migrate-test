@@ -1278,7 +1278,7 @@ DEPARTMENT = Department
 OWNER = Owner
 
 #smQualitativeAnalysis.html
-ENTER_RANK_IN_RANGE = Please enter Rank in between 0 and 100.
+ENTER_RANK_IN_RANGE = Please enter Rank in between 1 and 100.
 TOTAL_WEIGHT = Total Weight
  
 #smAccociatedTiers.html
