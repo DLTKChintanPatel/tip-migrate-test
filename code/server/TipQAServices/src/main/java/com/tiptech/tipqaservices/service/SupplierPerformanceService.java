@@ -383,8 +383,9 @@ public class SupplierPerformanceService {
                                 supplierPerformanceNonconformanceService.executeNcSiteRating(srSetup, 
                                             nonconformances, supplierSite.getSiteCode(), spSiteRatingResult);
                                 
-                                spSiteRatingResult.setQualitativeRate(spSupplierRatingResult.getQualitativeRate());
-
+                                supplierPerformanceQicService.executeQicSiteRating(spSupplierSearch, 
+                                            request, qualitativeRecords, supplierSite.getSiteCode(), spSiteRatingResult);
+                                
                                 carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, supplierSite.getSiteCode());
                                 
                                 supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 

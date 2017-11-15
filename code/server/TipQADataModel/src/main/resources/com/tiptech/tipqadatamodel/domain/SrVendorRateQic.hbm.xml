@@ -5,22 +5,23 @@
     <class name="com.tiptech.tipqadatamodel.domain.SrVendorRateQic" optimistic-lock="version" table="SR_VENDOR_RATE_QIC">
         <composite-id>
             <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
-            <key-property name="srCategory" column="SR_CATEGORY" type="string" length="30"/>
             <key-property name="supplierNumber" column="SUPPLIER_NUMBER" type="string" length="30"/>
+            <key-property name="siteCode" column="SITE_CODE" type="string" length="15"/>
             <key-property name="qicCode" column="QIC_CODE" type="string" length="10"/>
             <key-property name="ratingYear" column="R_YR" type="long" length="10"/>
             <key-property name="ratingMonth" column="R_MNT" type="long" length="10"/>
         </composite-id>
+        <property name="srCategory" type="string">
+          <column length="30" name="SR_CATEGORY" not-null="true">
+            <comment>Supplier Rating Category Type: Essentially this is a Supplier type. This is used to divide up the modules Setup Parameters into different supplier
+                    types.</comment>
+          </column>
+        </property>
         <property name="qicWeight" type="long">
             <column name="QIC_WEIGHT" not-null="true" precision="10" scale="0"/>
         </property>
         <property name="qicRank" type="long">
             <column name="QIC_RANK" not-null="true" precision="10" scale="0"/>
-        </property>
-        <property name="qicScore" type="big_decimal">
-            <column name="QIC_SCORE" not-null="true" precision="10" scale="2">
-                <comment>Calculate QIC Score (Weight * Rank)/ 100</comment>
-            </column>
         </property>
     </class>
 </hibernate-mapping>
