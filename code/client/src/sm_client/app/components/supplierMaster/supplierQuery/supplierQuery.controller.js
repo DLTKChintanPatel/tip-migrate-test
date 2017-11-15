@@ -125,7 +125,7 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     configureSavedQueryData(data) {
-        let savedQueries = data.data.savedQueries;
+        let savedQueries = data.savedQueries; //changed from data.data.savedQueries to data.savedQueries
         let self = this;
 
         self.savedQueries = [];
