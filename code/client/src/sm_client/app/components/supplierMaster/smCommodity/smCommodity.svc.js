@@ -39,12 +39,12 @@ class smCommodityService {
 
     getListGridColumns(lang){
          let columns = [
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            },
+            // {
+            //     allowEditing: false,
+            //     alignment: 'center',
+            //     dataField: 'siteCode',
+            //     caption: lang.SITE_CODE
+            // },
             {
                 alignment: 'center',
                 dataField: 'commRefNum',

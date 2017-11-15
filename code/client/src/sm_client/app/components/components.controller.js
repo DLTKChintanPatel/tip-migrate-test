@@ -71,7 +71,7 @@ class ComponentController {
             // }
         }
 
-        if(this.name != "" && this.name != "suppliermaster" && this.name != "ncCreateForm"){
+        if(this.name != "" && this.name != "suppliermaster" && this.name != "ncCreateForm" || this.name == "sourceInspection" || this.name == "correctiveaction" || this.name == "nonconformance" || this.name == "auditprocess"){
             this.getUserSavedQuery();
         }      
 

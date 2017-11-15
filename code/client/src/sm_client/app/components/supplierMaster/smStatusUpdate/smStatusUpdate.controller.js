@@ -208,7 +208,7 @@ class SmStatusUpdateController extends SupplierMasterController {
                         this.smSupplierStatusGridData = data.supplierSupplierStatus;
                     }
                 }else{
-                    this.smSupplierStatusGridData = data.supplierSupplierStatus;
+                    this.loadStatusCodeList();
                 }
         });
     }
