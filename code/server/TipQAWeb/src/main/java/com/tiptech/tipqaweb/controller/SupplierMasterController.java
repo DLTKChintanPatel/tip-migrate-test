@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelResultDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
@@ -772,12 +773,12 @@ public class SupplierMasterController {
     
     @RequestMapping(value = "/sm/getDmDocument", method = RequestMethod.PUT)
     public @ResponseBody DmDocumentResultDTO getDmDocument(@RequestBody DmDocumentRequestDTO req){
-        DmDocumentResultDTO result = new DmDocumentResultDTO();
+        DmDocumentResultDTO result = null;
         try {
             result = supplierMasterService.getDmDocument(req);
         } catch (Exception e){
             logger.error(e.getMessage(),e);
-            //DmDocumentResultDTO result = new DmDocumentResultDTO();
+            result = new DmDocumentResultDTO();
             result.setMessage("Service failed due to unexpected exception." + e.getMessage());
             result.setSuccess(Boolean.FALSE);
         }
@@ -871,6 +872,20 @@ public class SupplierMasterController {
         } catch (Exception e){
             logger.error(e.getMessage(),e);
             result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
+    }
+
+    @RequestMapping(value = "/sm/deleteGDmVendorRel", method = RequestMethod.PUT)
+    public @ResponseBody GDmVendorRelResultDTO deleteGDmVendorRel(@RequestBody DmDocumentSaveRequestDTO req){
+        GDmVendorRelResultDTO result = new GDmVendorRelResultDTO();
+        try {
+            boolean success = supplierMasterService.deleteGDmVendorRel(req);
+            result.setSuccess(success);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result.setSuccess(Boolean.FALSE);
         }
         return result;
     }

@@ -20,7 +20,8 @@ public class GDmVendorRelResultDTO {
      private String whoModified;
      private Date dateModified;
      private String dmsnBusinessUnit;
-     private String message;
+     private String message;     
+     private boolean success;
 
     public GDmVendorRelResultDTO() {
     }
@@ -97,5 +98,23 @@ public class GDmVendorRelResultDTO {
         this.message = message;
     }
      
-     
+    
+    /**
+     * Get the value of success
+     *
+     * @return the value of success
+     */
+    public boolean isSuccess() {
+        return success;
+    }
+
+    /**
+     * Set the value of success
+     *
+     * @param success new value of success
+     */
+    public void setSuccess(boolean success) {
+        this.success = success;
+    }
+    
 }
