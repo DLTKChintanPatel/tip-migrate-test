@@ -1798,7 +1798,11 @@ class DataService {
     addGDmVendorRel(params){
         return this.doPut('/sm/addGDmVendorRel', params);
     }
-
+    
+    deleteGDmVendorRel(params){
+        return this.doPut('/sm/deleteGDmVendorRel', params);
+    }
+    
     getVNumbers(params){
         return this.doPut('/supplierMaster/getVNumbers', params);
     }
