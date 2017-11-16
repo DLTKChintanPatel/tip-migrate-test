@@ -1180,6 +1180,19 @@ public class SupplierMasterService {
         return new DMRepositoryResultDTO();
     }
 
+    public Boolean deleteGDmVendorRel(DmDocumentSaveRequestDTO req) throws Exception {
+        
+        Boolean success = false;
+    
+        GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(),
+                                                                    req.getSupplier(),
+                                                                    req.getSiteCode(),
+                                                                    req.getBusinessUnit());
+        success = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel);
+        
+        return success;
+    }
+
     public ZNextIdResultDTO getZNextId(ZNextIdRequestDTO req){
         
         ZNextIdResultDTO response = null;
