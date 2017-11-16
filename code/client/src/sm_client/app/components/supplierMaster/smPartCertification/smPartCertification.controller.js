@@ -39,21 +39,6 @@ class SmListController extends SupplierMasterController {
             self.loadSupplierCertification();                
         });
 
-        this.partNumberList = [
-            {
-                partNumber:"DDD001"
-            },
-            {
-                partNumber:"NJP001"
-            },
-            {
-                partNumber:"ANDY001"
-            },
-            {
-                partNumber:"BADRI001"
-            }
-        ]
-
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
             if(self.suppliermasterSelectedRow){

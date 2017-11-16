@@ -898,7 +898,7 @@ getSupplierSubtiers(){
         this.smRecord.lastReceipt = this.smRecord.lastReceipt ? this.frmtDateToDate(data.data.vlastRec) : null;         
         this.initAttachmentBars();
         this.loadMemoText();
-        super.setHeaderInfo(this.smRecord);
+        super.setHeaderInfo(data.data);
     }
 
     clickAdd() {
