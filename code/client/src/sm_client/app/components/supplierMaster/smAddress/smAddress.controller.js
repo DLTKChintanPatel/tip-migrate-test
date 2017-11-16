@@ -22,10 +22,6 @@ class SmAddressController extends SupplierMasterController {
             self.getSiteDetails();    
         });  
            
-        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
-            self.getSiteDetails();    
-        });  
-           
    
         
         let userData = this.dataService.getUser().getUserData();
@@ -606,7 +602,7 @@ class SmAddressController extends SupplierMasterController {
         this.smRecord.siteCode = 'N/A';
         this.smRecord.businessUnit = this.userData.businessUnit;
         this.smRecord.useForReports = 'F';
-        this.smRecord.rStatus = 'I';
+        this.smRecord.RStatus = 'I';
         this.smRecord.iacDCageCode = 'F';
         this.smRecord.iacLbAnsiTi220 = 'F';
         this.smRecord.iacLdDoDaac = 'F';
@@ -625,6 +621,8 @@ class SmAddressController extends SupplierMasterController {
         this.smRecord.codeUsedForUid = 'F';
         this.smRecord.codeUsedForUid = 'F';
         this.smRecord.gvendorSitesPk = 0;
+        this.smRecord.supplier = this.domain.currentSupplierNumber;
+        this.smRecord.supplierName = this.domain.currentSupplier.supplierName;
 
         let srConfigurationReRequestDTO = {
             businessUnit: this.userData.businessUnit,

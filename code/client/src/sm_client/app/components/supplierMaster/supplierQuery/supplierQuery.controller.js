@@ -17,6 +17,8 @@ class SupplierQueryController extends SupplierMasterController {
         this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = [];
+        this.domain.setSupplierSelected(false);
+        $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
 
         this.OperationEnum = {
             STARTS_WITH:1,
@@ -268,6 +270,8 @@ class SupplierQueryController extends SupplierMasterController {
             this.smRowData = e.data;
             if(this.smRowData){
                 this.domain.setSmRecord(this.smRowData);
+                this.domain.setSupplierSelected(true);
+                $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
                 this.navigateToGeneralTab(this.smRowData);
                 this.domain.currentSupplierNumber = this.smRowData.supplier;
             }
@@ -288,15 +292,21 @@ class SupplierQueryController extends SupplierMasterController {
          if(!(Object.keys(query).length === 0 && query.constructor === Object)){
             this.smListGridData = this.supplierQueryService.getSupplierListData(this.domain.getQuery())
                 .then(data => {
-                    $log.info('Received: ', data);
+                    $log.info('loadSMListGrid Received: ', data);
                     if (data.message) {
                         this.$state.go('error', { data: data.message });                    
                     }else{
                         this.smListGridData = data.supplierListResponseDTO;
                     // this.caPwadmin = data.caPwadmin;
                     // this.domain.setCaPwadmin(this.caPwadmin);
-                        // this.domain.setCAList(this.smListGridData);
-                        this.domain.setDomainData(this.smListGridData);  
+                        // this.domain.setCAList(this.smListGridData); 
+                        this.domain.setDomainData(this.smListGridData);
+                        $log.info("loadSMListGrid smListGridData: " + this.smListGridData.length); 
+                        if (this.smListGridData.length > 0) {
+                            this.domain.setSupplierSelected(true);
+                        } else {
+                            this.domain.setSupplierSelected(false);
+                        }
                         this.loadUILayout();   
                     }
                 });
@@ -360,7 +370,7 @@ class SupplierQueryController extends SupplierMasterController {
         
     }
 
-        loadUILayout(){
+    loadUILayout(){
         //let smType = this.smRecord.smType
         let params = {
             loginId : this.userData.loginId,
@@ -573,6 +583,7 @@ class SupplierQueryController extends SupplierMasterController {
                     this.$state.go('error', { data: data.message });                    
                 }
                 this.smListGridData = data.supplierListResponseDTO;
+                $log.info("loadSupplierList smListGridData: " + this.smListGridData.length);
                 if(this.smListGridData){
                     for(var i=0; i < this.smListGridData.length; i++){
                         this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
@@ -585,11 +596,13 @@ class SupplierQueryController extends SupplierMasterController {
                     this.domain.setSupplierList(this.smListGridData);
                     if (this.smListGridData.length){
                         this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
+                        this.domain.setSupplierSelected(true);
                     } else {
                         this.domain.setCurrentSupplier('UNKNOWN'); 
+                        this.domain.setSupplierSelected(false);
                     }
                 }
-                $log.info('RESULTS: ', this.smListGridData);
+                $log.info('loadSupplierList RESULTS: ', this.smListGridData);
             });
         
         //this.loadUILayout();    

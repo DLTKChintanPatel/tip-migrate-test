@@ -14,6 +14,7 @@ class SupplierMasterService {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new SupplierMasterService(dataService);
     }
+
 }
 
 SupplierMasterService.factory.$inject = ['dataService'];
