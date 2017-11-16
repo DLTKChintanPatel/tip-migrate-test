@@ -645,6 +645,7 @@ public class SupplierMasterService {
                     //Don't do anything when process code is coming from MBU
                     this.updateGHostVendorProcess(supplierCapability, req);
                 }
+                response.setSuccess(success);
             }
         }
         responseList = supplierProcessCapabilityDAO.getCapabilitiesBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList);

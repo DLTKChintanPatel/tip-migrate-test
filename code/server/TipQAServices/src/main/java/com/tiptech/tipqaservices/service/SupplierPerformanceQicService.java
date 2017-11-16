@@ -45,17 +45,12 @@ public class SupplierPerformanceQicService {
     }
     
     private void calculateQicResult(List<SrVendorRateQic> qicRateList, SpQualitative qualitativeRating) {
-        qualitativeRating.setTotalScore(BigDecimal.ZERO);
-        qicRateList.forEach((qic) -> {
-            qualitativeRating.setTotalScore(qualitativeRating.getTotalScore()
-                    .add((BigDecimal.valueOf(qic.getQicRank()).multiply(BigDecimal.valueOf(qic.getQicWeight())))
-                            .divide(BigDecimal.valueOf(100L), 2, BigDecimal.ROUND_HALF_UP)));
-        });
-                
-        //Total Score = Sum of qicScore in qicRankList (List<SrQicRanks>s)
-//        qualitativeRating.setTotalScore(qicRateList.stream()
-//                                    .map(SrVendorRateQic::getQicScore)
-//                                    .reduce(BigDecimal.ZERO, BigDecimal::add));
+
+        //Total Score = Average of calculated qicScore in List<SrVendorRateQic>
+        BigDecimal totalScore = qicRateList.stream()
+                .map(SrVendorRateQic::getQicScore)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        qualitativeRating.setTotalScore(totalScore.divide(BigDecimal.valueOf(qicRateList.size()), 2, BigDecimal.ROUND_HALF_UP));        
     }
     
     private List<SrVendorRateQic> calculateQicSupplierRating(SpSupplierSearch spSupplierSearch, 
