@@ -43,11 +43,7 @@ class SourceListController extends SourceInspectionController {
         if(this.domain.getSIAuth()){
             this.siUserAuth = this.domain.getSIAuth();
         }
-        if(this.domain.getSIList().length > 0){
-            this.siListGridData = this.domain.getSIList();
-        }else{
             this.loadSIListGrid();
-        }
     }
 
     listGridConfig(){
@@ -72,19 +68,14 @@ class SourceListController extends SourceInspectionController {
             let defer = this.getSiIdentification(e.data);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
-                if (data.message) {                    
-                    this.$state.go('error', { data: data.message }); 
-                }else{
-                    if(data){
+                if (!data.message || data.messageType === 'INFO') {  
                         this.domain.setDomainData(data);
                         this.siResultData = data;
                         this.domain.setResultData(this.siResultData);
-                        this.navigateBasedOnStatus(e.data, this.fromState);
-                        this.loadSIListGrid();
-                    }
+                        super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
+                        this.navigateBasedOnStatus(e.data, this.fromState);            
                 }
-            });
-           
+            });           
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);            
@@ -103,16 +94,11 @@ class SourceListController extends SourceInspectionController {
                     let defer = this.getSiIdentification(this.siRowData);
                     defer.then(data => {
                         $log.info('Received Selected Row Data: ', data);
-                        if (data.message) {                    
-                            this.$state.go('error', { data: data.message }); 
-                        } else {
-                            if (data) {
+                        if (!data.message || data.messageType === 'INFO') {  
                                 this.domain.setDomainData(data);
                                 this.siResultData = data;
                                 this.domain.setResultData(this.siResultData);
-                                super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
-                                this.loadSIListGrid();
-                            }
+                                super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);               
                         }
                     });
                 }
