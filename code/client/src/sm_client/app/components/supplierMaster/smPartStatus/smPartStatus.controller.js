@@ -58,7 +58,7 @@ class SmPartStatusController extends SupplierMasterController {
         //gridConfig['editing'] = { mode: 'row', editEnabled: true };
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowUpdating': 'vm.gridcanedit'
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
@@ -340,8 +340,22 @@ class SmPartStatusController extends SupplierMasterController {
 
     saveData() {
         this.gridInstance.saveEditData();
+        let saveRequestDTO = {
+            "supplierNumber": this.newRow.supplierNumber,
+            "siteCode": this.newRow.siteCode,
+            "supplierStatus": this.newRow.supplierStatus,
+            "businessUnit": this.newRow.businessUnit,
+            "partNumber": this.newRow.partNumber,
+            "whoModified": this.newRow.whoModified,
+            "hostOrganization": this.newRow.hostOrganization,
+            "dateModified": this.newRow.dateModified ? this.dateToFrmtDate(this.newRow.dateModified) : null,
+            "effectiveTo": this.newRow.effectiveTo ? this.dateToFrmtDate(this.newRow.effectiveTo) : null,
+            "effectiveFrom": this.newRow.effectiveFrom ? this.dateToFrmtDate(this.newRow.effectiveFrom) : null,
+            "isSmUpdating": this.newRow.isSmUpdating,
+            "isSmCreating": this.newRow.isSmCreating
+        };
 
-        this.smPartStatusGridData = this.dataService.savePartStatus(this.newRow)
+        this.smPartStatusGridData = this.dataService.savePartStatus(saveRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
