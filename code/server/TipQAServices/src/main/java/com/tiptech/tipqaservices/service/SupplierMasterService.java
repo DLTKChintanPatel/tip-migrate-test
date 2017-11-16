@@ -303,30 +303,47 @@ public class SupplierMasterService {
               response.setMessage("VENDOR_NOT_FOUND");
               response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
+            if ( ! smRecord.getSubtierType().equals(request.getSubtierType()) ) {
+                if ( "P".equals(request.getSubtierType()) ) {
+                    // check if it is allowed, i.e., not in use as a subtier
+                    int count = gVendorDAO.getSubtierParentCount(smRecord.getGVendorPk());
+                    if ( count > 0 ) {
+                        response.setMessage("SUBTIER_TYPE_CHILD_WARNING_MESSAGE");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    }
+                }
+                if ( "S".equals(request.getSubtierType()) ) {
+                    int count = gVendorDAO.getSubtierChildCount(smRecord.getVNumber(),smRecord.getBusinessUnit());
+                    if ( count > 0 ) {
+                        response.setMessage("SUBTIER_TYPE_PARENT_WARNING_MESSAGE");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    }
+                }
+            }
         }else if("T".equalsIgnoreCase(request.getIsSmCreating())){
             smRecord = new GVendor(); 
             canSave = true;
         }
         
-        if("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())){
+        if( ("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating())) && StringHelper.isNullorEmpty(response.getMessage()) ) {
             BeanUtils.copyProperties(request, smRecord);
             //this.initializeOrUpdateSM(request, smRecord);
-                if("T".equalsIgnoreCase(request.getIsSmUpdating())){
-                    String[] excludedProperties = {"isCommentsRevised"};
-                    canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false, excludedProperties) || 
-                               ("T".equalsIgnoreCase(request.getIsCommentsRevised())));
-                }
+            if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+                String[] excludedProperties = {"isCommentsRevised"};
+                canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false, excludedProperties) || 
+                           ("T".equalsIgnoreCase(request.getIsCommentsRevised())));
+            }
                 // Insert/update record into CORRECT/history table.
                 if(canSave){
                     isSuccess = gVendorDAO.updateSmRecord(smRecord);//
                     if(isSuccess){
                         response.setSmRecord(smRecord);
                     }
-                }else{
+                } else{
                     response.setSmRecord(originalSmRecord);
                 }
                  
-            }
+        }
         response.setIsSuccess(isSuccess);
         return response;
     }

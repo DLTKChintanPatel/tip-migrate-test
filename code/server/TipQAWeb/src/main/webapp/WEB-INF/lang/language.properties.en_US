@@ -629,6 +629,8 @@ PO_DELIVERY_WEIGHTS_WARNING_MESSAGE = PO Delivery weights total should be 100
 QUALITATIVE_WEIGHTS_WARNING_MESSAGE = Qualitative weights total to 100
 SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE = Supplier category is modified. Do you want to save?
 NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE = You are not authorized to access SR Setup
+SUBTIER_TYPE_CHILD_WARNING_MESSAGE = Warning: This supplier is currently associated as a sub-tier to other suppliers. The Association(s) must be removed before making this change.
+SUBTIER_TYPE_PARENT_WARNING_MESSAGE = Warning: This supplier is currently associated as a primary to other suppliers. The Association(s) must be removed before making this change.
 
 #CORRECTIVE ACTION
 #caList.html
