@@ -10,7 +10,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
-import static com.sun.corba.se.spi.presentation.rmi.StubAdapter.request;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCronDAO;
 import com.tiptech.tipqadatamodel.domain.SupplierMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;

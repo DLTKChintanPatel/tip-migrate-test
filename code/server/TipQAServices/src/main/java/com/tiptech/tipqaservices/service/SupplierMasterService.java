@@ -59,7 +59,7 @@ import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
-import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryRequestDTO;
