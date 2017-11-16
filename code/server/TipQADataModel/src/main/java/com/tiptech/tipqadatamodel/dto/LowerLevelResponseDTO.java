@@ -65,7 +65,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String workOrder;
     private String llDesignRevision;
     private String allowRevDifference;
-    private String shelfLifeTimeSensitive;
+    private String traceByShelfLife;
     private Long lifeCycleDuration;
     private String timeControlledItem;
     private String softwareRequired;
@@ -142,7 +142,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.workOrder = (String) queryResult[43];
         this.llDesignRevision = (String) queryResult[44];
         this.allowRevDifference = (String) queryResult[45];
-        this.shelfLifeTimeSensitive = (String) queryResult[46];
+        this.traceByShelfLife = (String) queryResult[46];
         this.lifeCycleDuration = queryResult[47]!=null ?((BigDecimal)queryResult[47]).longValue() : 0L;
         this.timeControlledItem = (String) queryResult[48];
         this.softwareRequired = (String) queryResult[49];
@@ -549,12 +549,12 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.allowRevDifference = allowRevDifference;
     }
 
-    public String getShelfLifeTimeSensitive() {
-        return shelfLifeTimeSensitive;
+    public String getTraceByShelfLife() {
+        return traceByShelfLife;
     }
 
-    public void setShelfLifeTimeSensitive(String shelfLifeTimeSensitive) {
-        this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
+    public void setTraceByShelfLife(String traceByShelfLife) {
+        this.traceByShelfLife = traceByShelfLife;
     }
 
     public Long getLifeCycleDuration() {

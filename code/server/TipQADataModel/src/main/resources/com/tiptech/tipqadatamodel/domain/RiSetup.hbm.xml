@@ -1069,9 +1069,6 @@
     <property name="useItemMasterCommRefNum" type="string">
       <column length="1" name="USE_ITEM_MASTER_COMM_REF_NUM" not-null="true"/>
     </property>
-    <property name="forceExpirDate" type="string">
-      <column length="1" name="FORCE_EXPIR_DATE" not-null="true"/>
-    </property>
     <property name="frcDefectCodeFailCrit" type="string">
       <column length="1" name="FRC_DEFECT_CODE_FAIL_CRIT" not-null="true"/>
     </property>

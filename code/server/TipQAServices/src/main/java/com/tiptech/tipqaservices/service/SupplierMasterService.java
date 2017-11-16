@@ -59,7 +59,7 @@ import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
-import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryRequestDTO;
@@ -1195,6 +1195,19 @@ public class SupplierMasterService {
         success = gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRel);
         
         return new DMRepositoryResultDTO();
+    }
+
+    public Boolean deleteGDmVendorRel(DmDocumentSaveRequestDTO req) throws Exception {
+        
+        Boolean success = false;
+    
+        GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(),
+                                                                    req.getSupplier(),
+                                                                    req.getSiteCode(),
+                                                                    req.getBusinessUnit());
+        success = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel);
+        
+        return success;
     }
 
     public ZNextIdResultDTO getZNextId(ZNextIdRequestDTO req){
