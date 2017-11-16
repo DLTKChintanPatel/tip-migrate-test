@@ -216,8 +216,8 @@
     <property name="lowerLineReplaceableUnit" type="string">
       <column length="1" name="LOWER_LINE_REPLACEABLE_UNIT"/>
     </property>
-    <property name="lowerShelfLifeTimeSens" type="string">
-      <column length="1" name="LOWER_SHELF_LIFE_TIME_SENS"/>
+    <property name="traceByShelfLife" type="string">
+      <column length="1" name="TRACE_BY_SHELF_LIFE"/>
     </property>
     <property name="lowerTimeControlledItem" type="string">
       <column length="1" name="LOWER_TIME_CONTROLLED_ITEM"/>

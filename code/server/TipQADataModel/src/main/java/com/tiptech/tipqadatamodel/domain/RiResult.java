@@ -53,64 +53,10 @@ public class RiResult  implements java.io.Serializable {
      private Long blankInstMtsn;
      private String defectLocation;
      private long instAttachmentGrp;
-
+     private String sampDiscontinue;
+     
     public RiResult() {
-    }
-
-	
-    public RiResult(long riResultPk, String businessUnit, long revision, String originatingBusinessUnit, String intCritType, String faiComplete, long resultAttachmentGrp, long instAttachmentGrp) {
-        this.riResultPk = riResultPk;
-        this.businessUnit = businessUnit;
-        this.revision = revision;
-        this.originatingBusinessUnit = originatingBusinessUnit;
-        this.intCritType = intCritType;
-        this.faiComplete = faiComplete;
-        this.resultAttachmentGrp = resultAttachmentGrp;
-        this.instAttachmentGrp = instAttachmentGrp;
-    }
-    public RiResult(long riResultPk, Long risn, String critCode, Long critRev, BigDecimal passQty, BigDecimal failQty, String gageSn, String loginId, String measurements, String skillLevel, String operationStatus, Long resultMtsn, Long critSn, Date revisionDate, String critType, Long critCodeOrder, Long critGroupOrder, BigDecimal aql, String planCode, String inspectionLevel, BigDecimal sampleSize, BigDecimal rejectQty, Long percentQty, String businessUnit, long revision, String isTextRevised, String originatingBusinessUnit, String defectCode, Long childNcsn, BigDecimal cp, BigDecimal cpk, BigDecimal mean, BigDecimal stddev, String faiResultTrace, String intCritType, String faiComplete, long resultAttachmentGrp, String blankCritDesc, String blankClassification, Long blankInstMtsn, String defectLocation, long instAttachmentGrp) {
-       this.riResultPk = riResultPk;
-       this.risn = risn;
-       this.critCode = critCode;
-       this.critRev = critRev;
-       this.passQty = passQty;
-       this.failQty = failQty;
-       this.gageSn = gageSn;
-       this.loginId = loginId;
-       this.measurements = measurements;
-       this.skillLevel = skillLevel;
-       this.operationStatus = operationStatus;
-       this.resultMtsn = resultMtsn;
-       this.critSn = critSn;
-       this.revisionDate = revisionDate;
-       this.critType = critType;
-       this.critCodeOrder = critCodeOrder;
-       this.critGroupOrder = critGroupOrder;
-       this.aql = aql;
-       this.planCode = planCode;
-       this.inspectionLevel = inspectionLevel;
-       this.sampleSize = sampleSize;
-       this.rejectQty = rejectQty;
-       this.percentQty = percentQty;
-       this.businessUnit = businessUnit;
-       this.revision = revision;
-       this.isTextRevised = isTextRevised;
-       this.originatingBusinessUnit = originatingBusinessUnit;
-       this.defectCode = defectCode;
-       this.childNcsn = childNcsn;
-       this.cp = cp;
-       this.cpk = cpk;
-       this.mean = mean;
-       this.stddev = stddev;
-       this.faiResultTrace = faiResultTrace;
-       this.intCritType = intCritType;
-       this.faiComplete = faiComplete;
-       this.resultAttachmentGrp = resultAttachmentGrp;
-       this.blankCritDesc = blankCritDesc;
-       this.blankClassification = blankClassification;
-       this.blankInstMtsn = blankInstMtsn;
-       this.defectLocation = defectLocation;
-       this.instAttachmentGrp = instAttachmentGrp;
+        super();
     }
    
     public long getRiResultPk() {
@@ -408,9 +354,13 @@ public class RiResult  implements java.io.Serializable {
         this.instAttachmentGrp = instAttachmentGrp;
     }
 
+    public String getSampDiscontinue() {
+        return sampDiscontinue;
+    }
 
-
-
+    public void setSampDiscontinue(String sampDiscontinue) {
+        this.sampDiscontinue = sampDiscontinue;
+    }
 }
 
 
