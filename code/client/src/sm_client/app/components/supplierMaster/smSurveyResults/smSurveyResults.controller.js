@@ -11,17 +11,25 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.smSurveyResultsService = smSurveyResultsService;
-        this.activate();
         this.initUISortingOptions();
-        this.loadSMSurveyResultsData();
-        this.userData = this.dataService.getUser().getUserData();
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
-     
-        this.isSmViewOnly = this.internalUser;
-        this.isSmSurveyViewOnly = false;
+        this.isSmViewOnly = !this.internalUser;
+        this.activate();        
+        this.loadSurveyResults();
+    }
+    
+    activate() {
+        super.activate();
+        this.lookUp = {};
+        this.smRecord = {};
+        this.smSurveyResultsData = this.domain.getDomainData();
+        this.smPwadmin = this.domain.getSmPwadmin();
+        this.initAttachmentBars();
+        this.loadUILayout();   
+    }
 
+    loadSurveyResults() {
         if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode){
-            
             let vendorSurveyRequestDTO = {
                     businessUnit: this.userData.businessUnit,
                     siteCode: this.domain.smRecords.smResults.siteCode,
@@ -32,31 +40,22 @@ class SmSurveyResultsController extends SupplierMasterController {
                     this.smRecord = data.data; 
                     this.smRecord.isSmUpdating = "T";
                     this.smRecord.isSmCreating = "F";
-                    this.smRecord.isCommentsRevised = "F";            
+                    this.smRecord.isCommentsRevised = "F";  
+                    this.smRecord.isAttachmentRevised = "F";  
+                    this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;  
                     this.loadMemoText();
-                    this.loadUILayout();    
-                    this.initAttachmentBars();
-                    this.formatDateForDB();
+                    this.formatDateForScreen();
                     if (this.isSmViewOnly)
                     {
                         this.setScreenViewOnly();
                     }
+                    this.updateViews();
                 });      
         } else {
-                this.smRecord.isSmUpdating = "F";
-                this.smRecord.isSmCreating = "T";
-                this.emptySiteInfo();
+            this.smRecord.isSmUpdating = "F";
+            this.smRecord.isSmCreating = "T";
+            this.emptySiteInfo();
         }    
-    }
-    
-    activate() {
-        super.activate();
-        this.userData = this.dataService.getUser().getUserData();
-        this.lookUp = {};
-        this.smRecord = {};
-        this.smSurveyResultsData = this.domain.getDomainData();
-        this.smPwadmin = this.domain.getSmPwadmin();
-        this.initAttachmentBars();
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -70,6 +69,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 }).join(', ');
             }
         }
+        
         this.sortableOptionsCriticalView = {
             connectWith: '#SMSurveyResultsParentId .tipitem',
             'ui-floating': true,
@@ -79,19 +79,18 @@ class SmSurveyResultsController extends SupplierMasterController {
                 }).join(', ');
             }
         }
+
+        this.sortableOptionsSMDrawer = {
+            disabled : true
+        }
+        this.sortableOptionsCriticalView = {
+            disabled : true
+        }
     }
-    // loadUILayout() {
 
-    //     this.defaultUiFields();
-    //     let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-    //     this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-    //     this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);      
-    // }
-
-    assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
+    assingViewDataSources(criticalView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(adminDrawerView);
-        
     }
 
     defaultUiFields() {
@@ -115,9 +114,10 @@ class SmSurveyResultsController extends SupplierMasterController {
                 elementType: "input",
                 displayLabelID: "SURVEY_BY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
+                maxlength: 80,
                 dataSourceName: "smRecord",
                 bindValue: "surveyBy"
             },
@@ -144,7 +144,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 bindValue: "surveyNext"
             },
             {
-                id: "SFollowDue",
+                id: "sfollowDue",
                 elementType: "date",
                 displayLabelID: "DATE_FOLLOW_UP_DUE",
                 isVisible: true,
@@ -152,7 +152,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "SFollowDue"
+                bindValue: "sfollowDue"
             },   
             {
                 id: "pcntMaxWeighted",
@@ -170,14 +170,15 @@ class SmSurveyResultsController extends SupplierMasterController {
                 elementType: "input",
                 displayLabelID: "SURVEY_TYPE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
+                maxlength: 10,
                 dataSourceName: "smRecord",
                 bindValue: "surveyType"
             },
             {
-                id: "SFollowDone",
+                id: "sfollowDone",
                 elementType: "date",
                 displayLabelID: "DATE_FOLLOW_UP_COMPLETED",
                 isVisible: true,
@@ -185,7 +186,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "SFollowDone"
+                bindValue: "sfollowDone"
             },
             {
                 id: "pcntPassed",
@@ -206,6 +207,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
+                maxlength: 1,
                 dataSourceName: "smRecord",
                 bindValue: "surveyReq"
             },
@@ -217,6 +219,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
+                maxlength: 10,
                 dataSourceName: "smRecord",
                 bindValue: "appClass"
             }, 
@@ -241,7 +244,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "comments",
-                width: "col-xs-12 col-sm-12 col-md-12",
+                width: "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
                 attachmentSettingsName: "commentsAttachSettings",
                 attachmentSaveEventName: "saveCommentsAttachments",
                 ngChangeEventName: "updateCommentsText" 
@@ -260,49 +263,17 @@ class SmSurveyResultsController extends SupplierMasterController {
             allowProprietary: false,
             canShowProprietary: false,
             businessUnit: "",
-            attachmentGrp: this.smRecord.attachmentGrp,
-            viewingDoc: false
-        };
-        this.standardTextAttachSettings = {
-            isViewOnly: true,
-            moduleType: "SR",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
             attachmentGrp: 0,
             viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);
-        this.setupAttachBars(this.standardTextAttachSettings);
-    }
-
-
-    loadSMSurveyResultsData() {   
-        this.bindDataToScreen();             
-    }
-
-    processSurveyResults( path ) {
-        this.location.path( path );
-    };
-
-     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
-    bindDataToScreen() {
-        //this.smRecord = this.smSurveyResultsData.smResults? this.smSurveyResultsData.smResults : this.smRecord;
-       // this.formatDateForScreen();
-        this.loadUILayout();
-    }
-
-    navigateToSurveyResults(params) {
-        this.$state.go('app.suppliermaster.smsurveyresults', params);
     }
 
     saveData() {
         if(this.validateRequiredField()){
             this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.userData.businessUnit;
-            this.formatDateForScreen();
             let smRecordParams = angular.copy(this.smRecord);
+            this.formatDateForDB(smRecordParams);            
             this.smSurveyResultsService.saveSmSurveyResults(smRecordParams)
                 .then(data => {
                     $log.info('Received: ', data);
@@ -320,17 +291,12 @@ class SmSurveyResultsController extends SupplierMasterController {
                         this.eraseRedBorders();
                         this.assingViewDataSources(this.criticalView, this.adminDrawerView);
                     }
+                    this.smRecord.isCommentsRevised = "F";  
+                    this.smRecord.isAttachmentRevised = "F";  
                 });
         }else{
             this.drawRedBorders();
         }
-    }
-
-    /**Set scrren in view only mode */
-    setScreenViewOnly() {
-        this.isCaViewOnly = true;
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);   
     }
 
     /**Validate required fields */
@@ -366,92 +332,26 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.lookUpUIElementById["certificationFlag"].drawRedBorder = false;
     }
 
-    /**Draw red asterisk after field label */
-    drawAsterisks() {
-            ;
-    }
-
-    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    /** Load default UI layout. Layout saving feature is not available for this screen */
     loadUILayout(){
-        let smType = this.smRecord.smType
-        let params = {
-            loginId : this.userData.loginId,
-            screenName : 'smSurveyResults',
-            typeCode: smType,
-            businessUnit: this.userData.businessUnit
-        }
-        super.loadUILayout(params).then(result =>{
-            if(result && angular.isString(result.layoutObject)){
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if(uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    if(uiLayoutObj.criticalView) {
-                        this.criticalView = uiLayoutObj.criticalView;
-                    }
-                    if(uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
-                    }
-                } else {
-                    this.defaultUiFields();                
-                }
-            }
-            else{
-                this.defaultUiFields();
-                $log.info("using default UI Layout for screen:"+params.screenName+" type:"+smType);
-                if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
-                }
-            }
-            this.assingViewDataSources(this.criticalView, this.adminDrawerView);
-            let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            if(this.smRecord){
-                if(this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW'){
-                    this.setScreenViewOnly();
-                } 
-            }
-            this.drawAsterisks();
-            if (this.isSmViewOnly)
-            {
-                this.setScreenViewOnly();
-            }
-            this.applyMenuItemAccess();
-        });
-        this.formatDateForDB();
+        this.defaultUiFields();
+        this.assingViewDataSources(this.criticalView, this.adminDrawerView);
+        let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
+        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         if (this.isSmViewOnly)
         {
             this.setScreenViewOnly();
         }
-}
-    
-    /** Save UI layout configuration into the database */
-    saveConfiguration() {
-        let smType = this.smRecord.smType
+        this.applyMenuItemAccess();
+    }
 
-        let criticalView = this.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
-
-        let uiLayout = {criticalView: criticalView, quantityView: quantityView, standardView: standardView, adminDrawerView: adminDrawerView};
-        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
-        
-        let params = {
-            loginId : this.userData.loginId,
-            screenName : this.name,
-            typeCode: smType,
-            businessUnit: this.userData.businessUnit,
-            layoutObject: uiLayoutString
-        }
-        $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result =>{
-            if(result.message){
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                angular.element('#warningMess').modal('show');
-            }
-        });
+    updateViews(){
+        $log.info('updateViews');
+        this.assingViewDataSources(this.criticalView, this.adminDrawerView);
     }
 
 emptySiteInfo(){
-    
+
             // SurveyResultsTab
             this.smRecord.supplier = '';
             this.smRecord.siteCode = '';
@@ -462,8 +362,8 @@ emptySiteInfo(){
             this.smRecord.surveyType = '';
             this.smRecord.surveyReq = '';
             this.smRecord.surveyBy = '';
-            this.smRecord.SFollowDue = null;
-            this.smRecord.SFollowDone = null;
+            this.smRecord.sfollowDue = null;
+            this.smRecord.sfollowDone = null;
             this.smRecord.appClass = '';
             this.smRecord.certificationFlag = '';
             this.smRecord.amsn = 0;
@@ -499,13 +399,6 @@ emptySiteInfo(){
             this.smRecord.isSmCreating = "T";
             this.smRecord.isCommentsRevised = "F";            
         }
-        
-        updateViews(){
-            $log.info('updateViews');
-            this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
-            this.loadMemoText();
-            this.assingViewDataSources(this.criticalView, this.adminDrawerView);
-        }
     
         loadMemoText(){
             let userData = this.dataService.getUser().getUserData();
@@ -536,34 +429,6 @@ emptySiteInfo(){
             this.smRecord.isCommentsRevised = "T";
             
         }
-    
-        appendStandardText() {
-            this.smRecord.descriptionText = (this.smRecord.descriptionText || '') + '\n' + (this.standardTextModalValue || '');
-            this.updateCommentsText();
-    
-            if (this.standardTextAttachSettings.attachmentGrp != 0) {
-                var copyAttachmentsDTO = {
-                    copyFromAttachmentDTO: {},
-                    copyToAttachmentDTO: {}
-                };
-    
-                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardTextAttachSettings.moduleType;
-                copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
-                copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
-                copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
-    
-                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.commentsAttachSettings.moduleType;
-                copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
-                copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.commentsAttachSettings.businessUnit;
-                copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.commentsAttachSettings.attachmentGrp;
-    
-                this.dataService.copyAttachments(copyAttachmentsDTO)
-                    .then(result => {
-                        this.smRecord.attachmentGrp = this.commentsAttachSettings.attachmentGrp = result.data;
-                        this.smRecord.isAttachmentRevised = 'T';
-                    });
-            }
-        }
         
     frmtDateToDate(strDate) {
         let date = new Date(strDate);
@@ -582,37 +447,18 @@ emptySiteInfo(){
     }
 
     /** Convert all string date into javascript object to display in UI*/
-    formatDateForScreen(){
-        this.smRecord.surveyLast = this.smRecord.surveyLast? this.dateToFrmtDate(this.smRecord.surveyLast) : null;
-        this.smRecord.surveyNext = this.smRecord.surveyNext ? this.dateToFrmtDate(this.smRecord.surveyNext) : null;
-        this.smRecord.SFollowDue = this.smRecord.SFollowDue ? this.dateToFrmtDate(this.smRecord.SFollowDue) : null;
-        this.smRecord.SFollowDone = this.smRecord.SFollowDone ? this.dateToFrmtDate(this.smRecord.SFollowDone) : null;
+    formatDateForDB(smRecordParams){
+        smRecordParams.surveyLast = smRecordParams.surveyLast? this.dateToFrmtDate(smRecordParams.surveyLast) : null;
+        smRecordParams.surveyNext = smRecordParams.surveyNext ? this.dateToFrmtDate(smRecordParams.surveyNext) : null;
+        smRecordParams.sfollowDue = smRecordParams.sfollowDue ? this.dateToFrmtDate(smRecordParams.sfollowDue) : null;
+        smRecordParams.sfollowDone = smRecordParams.sfollowDone ? this.dateToFrmtDate(smRecordParams.sfollowDone) : null;
     }
-    formatDateForDB(){
+
+    formatDateForScreen(){
         this.smRecord.surveyLast = this.smRecord.surveyLast? this.frmtDateToDate(this.smRecord.surveyLast) : null;
         this.smRecord.surveyNext = this.smRecord.surveyNext ? this.frmtDateToDate(this.smRecord.surveyNext) : null;
-        this.smRecord.SFollowDue = this.smRecord.SFollowDue ? this.frmtDateToDate(this.smRecord.SFollowDue) : null;
-        this.smRecord.SFollowDone = this.smRecord.SFollowDone ? this.frmtDateToDate(this.smRecord.SFollowDone) : null;   
-    }
-
-    setVisibility(){
-
-        if (this.isSmViewOnly)
-        {
-            this.lookUpUIElementById["surveyLast"].isReadOnly = true;
-            this.lookUpUIElementById["surveyNext"].isReadOnly = true;
-            this.lookUpUIElementById["surveyType"].isReadOnly = true;
-            this.lookUpUIElementById["surveyReq"].isReadOnly = true;
-            this.lookUpUIElementById["surveyBy"].isReadOnly = true;
-            this.lookUpUIElementById["SFollowDue"].isReadOnly = true;
-            this.lookUpUIElementById["SFollowDone"].isReadOnly = true;
-            this.lookUpUIElementById["appClass"].isReadOnly = true;
-            this.lookUpUIElementById["amsn"].isReadOnly = true;
-            this.lookUpUIElementById["pcntMaxWeighted"].isReadOnly = true;
-            this.lookUpUIElementById["pcntPassed"].isReadOnly = true;
-            this.lookUpUIElementById["comments"].isReadOnly = true;
-            this.lookUpUIElementById["certificationFlag"].isReadOnly = true;
-        }
+        this.smRecord.sfollowDue = this.smRecord.sfollowDue ? this.frmtDateToDate(this.smRecord.sfollowDue) : null;
+        this.smRecord.sfollowDone = this.smRecord.sfollowDone ? this.frmtDateToDate(this.smRecord.sfollowDone) : null;   
     }
 
     applyMenuItemAccess() {
@@ -624,7 +470,7 @@ emptySiteInfo(){
     }
 
     setScreenViewOnly() {
-        this.isSmSurveyViewOnly = true;
+        this.isSmViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
     }    
