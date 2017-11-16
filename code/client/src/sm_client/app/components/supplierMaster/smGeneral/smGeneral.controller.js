@@ -9,13 +9,14 @@ class SmGeneralController extends SupplierMasterController {
         super('smGeneral', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
         
         //
-        //this.vari = this.dataService.returnLanguage();        
+        //this.vari = this.dataService.returnLanguage();   
         
         this.stateParams = $stateParams;
         this.location =  $location;
         this.smGeneralService = smGeneralService;
         this.smFilterOperationsLineItem = {};
         this.isSmGeneralViewOnly = false;
+        $log.info("smGeneralService.supplierSelected: " + this.domain.supplierSelected);
         
        // this.smGeneralData = this.domain.getDomainData();
        // this.smRecord = this.smGeneralData.smResults;

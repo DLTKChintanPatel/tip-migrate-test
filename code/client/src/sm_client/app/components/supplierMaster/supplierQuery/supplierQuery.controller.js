@@ -17,6 +17,8 @@ class SupplierQueryController extends SupplierMasterController {
         this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = [];
+        this.domain.setSupplierSelected(false);
+        $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
 
         this.OperationEnum = {
             STARTS_WITH:1,
@@ -125,7 +127,7 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     configureSavedQueryData(data) {
-        let savedQueries = data.data.savedQueries;
+        let savedQueries = data.savedQueries; //changed from data.data.savedQueries to data.savedQueries
         let self = this;
 
         self.savedQueries = [];
@@ -268,6 +270,8 @@ class SupplierQueryController extends SupplierMasterController {
             this.smRowData = e.data;
             if(this.smRowData){
                 this.domain.setSmRecord(this.smRowData);
+                this.domain.setSupplierSelected(true);
+                $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
                 this.navigateToGeneralTab(this.smRowData);
                 this.domain.currentSupplierNumber = this.smRowData.supplier;
             }

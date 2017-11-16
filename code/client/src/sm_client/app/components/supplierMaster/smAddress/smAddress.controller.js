@@ -621,6 +621,8 @@ class SmAddressController extends SupplierMasterController {
         this.smRecord.codeUsedForUid = 'F';
         this.smRecord.codeUsedForUid = 'F';
         this.smRecord.gvendorSitesPk = 0;
+        this.smRecord.supplier = this.domain.currentSupplierNumber;
+        this.smRecord.supplierName = this.domain.currentSupplier.supplierName;
 
         let srConfigurationReRequestDTO = {
             businessUnit: this.userData.businessUnit,
