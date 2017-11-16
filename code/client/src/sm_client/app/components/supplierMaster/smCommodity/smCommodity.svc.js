@@ -70,18 +70,21 @@ class smCommodityService {
             {            
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.RECEIVED_BY
+                caption: lang.RECEIVED_BY,
+                allowEditing: false
             },
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType: 'date',
-                caption: lang.DATE_RECEIVED
+                caption: lang.DATE_RECEIVED,
+                allowEditing: false
             },
             {            
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BU
+                caption: lang.BU,
+                allowEditing: false
             }
         ];
         return columns;

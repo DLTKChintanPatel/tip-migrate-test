@@ -22,7 +22,9 @@ class SmCommodityController extends SupplierMasterController {
         this.smDomainData.smLine =  {};
         this.gridCanEdit = true;
         this.isSmCommodityViewOnly = false;
-    
+        this.comodityCodeList = [];
+        this.supplierStatusList1 = [];
+        this.smCommodityGridData = []
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });   
@@ -44,7 +46,7 @@ class SmCommodityController extends SupplierMasterController {
                 self.smCommodityGridConfig = self.getListGridConfig(self.vari);
             });
         }
-
+        this.loadSMCommodityGrid();
         this.loadSupplierStatusList();
         this.loadCommCodeList();
         this.activate(); 
@@ -54,12 +56,10 @@ class SmCommodityController extends SupplierMasterController {
 
 activate() {
     super.activate();   
-    this.loadSMCommodityGrid();
     this.applyMenuItemAccess();
 }
     
   getListGridConfig(vari){
-    let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smCommodityService.getListGridColumns(vari[0]);
         gridConfig['selection'] =  { mode: 'multiple'};
@@ -68,8 +68,8 @@ activate() {
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',  
-            'editing.allowDeleting': false, 
-            'editing.allowAdding': false
+            'editing.allowDeleting': 'vm.gridcanedit',//false, 
+            'editing.allowAdding': 'vm.gridcanedit'//false
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
@@ -94,20 +94,25 @@ activate() {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            self.domain.setDomainData(e.data);
+            this.domain.setDomainData(e.data);
+        }
+
+        gridConfig['onRowInserting'] = (e) => {
+            $log.info('onRowInserting', e);
         }
         gridConfig['customizeColumns'] = (columns) =>  {
+            let self1 = this;
             $.each(columns, function (index, col) {
                 if (col.dataField === 'supplierStatus') {
                     col.lookup = {
-                        dataSource: self.supplierStatusList.supplierStatusCodes,
+                        dataSource: self1.supplierStatusList1.supplierStatusCodes,
                         valueExpr: 'supplierStatus',
                         displayExpr: 'supplierStatus'
                     }
                 }
                 if (col.dataField === 'commRefNum') {
                     col.lookup = {
-                        dataSource: self.commCodeList,
+                        dataSource: self1.comodityCodeList,
                         valueExpr: 'commRefNum',
                         displayExpr: 'commRefNum'
                     }
@@ -155,25 +160,12 @@ activate() {
             
         }
 
-        gridConfig['rowUpdating'] = (e) => {
-                $.each(e, function (index, col) {
-                    if (col.dataField === 'hostOrganization') {
-                        col.lookup = {
-                            dataSource: this.hostOrganizationList,
-                            valueExpr: 'pfCode',
-                            displayExpr: 'pfCode'
-                        }
-                    }
-                }
-            )
-        }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smCommodityGridContainer, this.smCommodityGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smCommodityGridContainer, this.smCommodityGenericName, this.gridConfigList, this.vari[0]);        
         return gridConfig;   
     }
 
     loadCommCodeList() {
-        this.supplierStatusList = [];
         let codeRequestDTO = {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit
@@ -184,14 +176,13 @@ activate() {
             if (data.message) {
                 this.$state.go('error', { data: data.message });                    
             }else{
-                this.commCodeList = data.data.commCodeList;
+                this.comodityCodeList = data.data.commCodeList;
             }
         });
     }
 
 
     loadSupplierStatusList() {
-        this.supplierStatusList = [];
         let baseSupplierRequestDTO = {
             loginId: this.userData.loginId,
             statusCodeType: 'SUPPLIER',
@@ -203,7 +194,7 @@ activate() {
             if (data.message) {
                 this.$state.go('error', { data: data.message });                    
             }else{
-                this.supplierStatusList = data.data;
+                this.supplierStatusList1 = data.data;
             }
         });
     }
