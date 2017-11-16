@@ -252,8 +252,8 @@ class SupplierMasterController extends ComponentController{
     getSupplierSites(){
         if(this.domain.smRecords){
             let selectedRows = this.domain.getSmRecord();
-            //if(selectedRows && !this.domain.siteCodes){
-                if(selectedRows){
+            if(selectedRows && !this.domain.siteCodes){ //If site code is already exist in domain, then don't call server to get sitecode every time we go to different tab in supplier master
+                // if(selectedRows){
                     let params = {
                     supplierNumber: selectedRows.supplier,
                     businessUnit: this.userData.businessUnit,

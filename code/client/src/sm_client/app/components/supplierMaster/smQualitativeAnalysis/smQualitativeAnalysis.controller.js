@@ -126,7 +126,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         gridConfig['onRowUpdating'] = (e) =>{
             $log.info('onRowUpdating', e);
             e.cancel = true;
-            if(e.newData.rank != null && e.newData.rank >= 0 && e.newData.rank <= 100){
+            if(e.newData.rank != null && e.newData.rank > 0 && e.newData.rank <= 100){
                 e.cancel = false;
                 e.key.rank = e.newData.rank;
                 e.key.score = (e.key.qicWeight/100)*e.key.rank;
