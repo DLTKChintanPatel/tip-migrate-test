@@ -40,7 +40,7 @@ import 'angular-ui-sortable';
 let supplierMaster = angular.module('app.suppliermaster', [
     'ui.router',
     'ui.bootstrap',
-   supplierQuery.name,
+    supplierQuery.name,
     smGeneral.name,
     smAddress.name,
     smCurrentRating.name,

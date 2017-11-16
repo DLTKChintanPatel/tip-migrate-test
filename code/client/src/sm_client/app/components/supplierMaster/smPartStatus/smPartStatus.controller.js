@@ -50,7 +50,6 @@ class SmPartStatusController extends SupplierMasterController {
     }
 
     getListGridConfig() {
-        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smPartStatusService.getListGridColumns(this.vari[0]);
         gridConfig['selection'] = { mode: 'multiple' };
@@ -84,33 +83,34 @@ class SmPartStatusController extends SupplierMasterController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            self.domain.setDomainData(e.data);
+            this.domain.setDomainData(e.data);
         }
         gridConfig['customizeColumns'] = (columns) => {
+            let self1 = this;
             $.each(columns, function (index, col) {
                 if (col.dataField === 'supplierStatus') {
                     col.lookup = {
-                        dataSource: self.supplierStatusList.supplierStatusCodes,
+                        dataSource: self1.supplierStatusList.supplierStatusCodes,
                         valueExpr: 'supplierStatus',
                         displayExpr: 'supplierStatus'
                     }
                 }
                 if (col.dataField === 'hostOrganization') {
                     col.lookup = {
-                        dataSource: self.hostOrganizationList,
+                        dataSource: self1.hostOrganizationList,
                         valueExpr: 'name',
                         displayExpr: 'name'
                     }
                 }
                 if (col.dataField === 'effectiveTo') {
-                    if (self.effectiveDateToFlag == 'F') {
+                    if (self1.effectiveDateToFlag == 'F') {
                         col.allowEditing = false;
                     } else {
                         col.allowEditing = true;
                     }
                 }
                 if (col.dataField === 'effectiveFrom') {
-                    if (self.effectiveDateFromFlag == 'F') {
+                    if (self1.effectiveDateFromFlag == 'F') {
                         col.allowEditing = false;
                     } else {
                         col.allowEditing = true;
@@ -270,7 +270,7 @@ class SmPartStatusController extends SupplierMasterController {
     loadSMPartStatusGrid() {
         let partStatusRequestDTO = {
             businessUnit: this.userData.businessUnit,
-            supplierNumber: this.domain.smRecords.smResults.supplier,
+            supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
         };
         this.smPartStatusGridData = this.dataService.getPartStatusList(partStatusRequestDTO)

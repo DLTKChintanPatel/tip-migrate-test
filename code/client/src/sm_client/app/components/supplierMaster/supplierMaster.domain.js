@@ -13,6 +13,7 @@ class SupplierMasterDomain {
          this.siteCodes = null;
          this.currentSiteCode = null;
          this.smRatingHistory = {};
+         this.supplierSelected = true;
     }
 
     setSupplierList(supplierList) {
@@ -21,6 +22,14 @@ class SupplierMasterDomain {
 
     getSupplierList(){
         return this.supplierList;
+    }
+
+    setSupplierSelected(value) {
+        this.supplierSelected = value;
+    }
+
+    getSupplierSelected() {
+        return this.supplierSelected;
     }
 
     clear() {
