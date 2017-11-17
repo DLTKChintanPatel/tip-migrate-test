@@ -175,16 +175,15 @@ class SupplierMasterController extends ComponentController{
         }
     }
 
-            //Set the header information using jQuery. 
-    setHeaderInfo(smRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
-                $("#headerRevision").text(smRecord.supplier);
-                $("#headerStatus").text(smRecord.supplierStatus);
-                //$("#headerRevisedBy").text(smRecord.whoModified);
+    //Set the header information using jQuery. 
+    setHeaderInfo(smRecord) { 
+                $("#headerMrpStatus").text(smRecord.mrp_Status);
+                $("#headerSuppStatus").text(smRecord.supplierStatus);
                 $("#headerBusinessUnit").text(smRecord.businessUnit);
                 $("#headerSupplierMaster").text(smRecord.supplier + '       ' + smRecord.supplierName );
                 $("#headerSupplierCode").text(smRecord.siteCode);
-                $("#headerSupplierName").text(smRecord.supplierName);
-            }
+                $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
+    }
         
             
     navigateToGeneral(params) {
