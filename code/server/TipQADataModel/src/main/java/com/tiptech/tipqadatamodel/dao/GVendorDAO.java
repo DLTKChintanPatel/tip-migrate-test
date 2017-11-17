@@ -16,6 +16,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.type.IntegerType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -152,6 +153,25 @@ public class GVendorDAO {
             subtierSuppliers.add((String) obj);
         }
         return subtierSuppliers;
+    }
+    
+    public int getSubtierParentCount(long vendor_pk) {
+        String sql = "select count(1) as cnt from g_vendor_subtiers where g_vendor_pk = :pk";
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+        query.setParameter("pk", vendor_pk);
+        int cnt = (Integer) query.uniqueResult();
+        return cnt;
+    }
+    
+    public int getSubtierChildCount(String v_num, String busunit) {
+        String sql = "select count(1) as cnt from g_vendor_subtiers where g_vendor_sites_pk in (select G_VENDOR_SITES_PK from G_VENDOR_SITES where v_number = :vnum and business_unit = :busu)";
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+        query.setParameter("vnum", v_num);
+        query.setParameter("busu", busunit);
+        int cnt = (Integer) query.uniqueResult();
+        return cnt;
     }
 
     public Boolean updateSmRecord(GVendor smRecord) throws Exception{

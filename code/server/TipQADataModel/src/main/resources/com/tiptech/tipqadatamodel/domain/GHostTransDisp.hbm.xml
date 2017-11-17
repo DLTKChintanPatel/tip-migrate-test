@@ -108,5 +108,10 @@
     <property name="inspId" type="java.lang.Long">
       <column name="INSP_ID" precision="10" scale="0"/>
     </property>
+    <property name="shelfLifeExpire" type="timestamp">
+      <column length="7" name="SHELF_LIFE_EXPIRE">
+        <comment>Date Shelf Life Expiration: The date, according to the Shelf Life Expiration in Days, a product will expire.</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

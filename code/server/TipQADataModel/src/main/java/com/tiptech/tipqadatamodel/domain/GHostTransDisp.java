@@ -35,45 +35,11 @@ public class GHostTransDisp  implements java.io.Serializable {
      private Date dateModified;//Added in issue 31427/31018
      private String heatCode;//Added in issue 31427/31018
      private Long inspId;//Added in issue 31427/31277
-     
+     private Date shelfLifeExpire;
 
     public GHostTransDisp() {
+        super();
         setNcsn(0L);
-    }
-
-	
-    public GHostTransDisp(long GHostTransDispPk, long transId, String businessUnit, String moduleCode, String qaOrderNumber) {
-        this.GHostTransDispPk = GHostTransDispPk;
-        this.transId = transId;
-        this.businessUnit = businessUnit;
-        this.moduleCode = moduleCode;
-        this.qaOrderNumber = qaOrderNumber;
-    }
-    public GHostTransDisp(long GHostTransDispPk, long transId, String businessUnit, String moduleCode, String qaOrderNumber, String transtat, String serialNum, String lotCode, String dateCode, String disposition, BigDecimal quantity, Long hostInspId, Long hostSerialLotSubKey, BigDecimal hostTransQty, String ncnumber, String ardNumber, String systemLot, String hostOrderNumber, String paymentDisp, Long ncsn, Long gHostTransPk, Date dateModified, String heatCode, Long inspId) {
-       this.GHostTransDispPk = GHostTransDispPk;
-       this.transId = transId;
-       this.businessUnit = businessUnit;
-       this.moduleCode = moduleCode;
-       this.qaOrderNumber = qaOrderNumber;
-       this.transtat = transtat;
-       this.serialNum = serialNum;
-       this.lotCode = lotCode;
-       this.dateCode = dateCode;
-       this.disposition = disposition;
-       this.quantity = quantity;
-       this.hostInspId = hostInspId;
-       this.hostSerialLotSubKey = hostSerialLotSubKey;
-       this.hostTransQty = hostTransQty;
-       this.ncnumber = ncnumber;
-       this.ardNumber = ardNumber;
-       this.systemLot = systemLot;
-       this.hostOrderNumber = hostOrderNumber;
-       this.paymentDisp = paymentDisp;
-       this.ncsn = ncsn;
-       this.gHostTransPk = gHostTransPk;
-       this.dateModified = dateModified;
-       this.heatCode = heatCode;
-       this.inspId = inspId;
     }
    
     public long getGHostTransDispPk() {
@@ -248,6 +214,12 @@ public class GHostTransDisp  implements java.io.Serializable {
     public void setinspId(Long inspId) {
         this.inspId = inspId;
     }
+
+    public Date getShelfLifeExpire() {
+        return shelfLifeExpire;
+    }
+
+    public void setShelfLifeExpire(Date shelfLifeExpire) {
+        this.shelfLifeExpire = shelfLifeExpire;
+    }   
 }
-
-

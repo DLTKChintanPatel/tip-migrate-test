@@ -58,7 +58,7 @@ public class SnLowerLevel  implements java.io.Serializable {
      private String workOrder;
      private String llDesignRevision;
      private String allowRevDifference;
-     private String shelfLifeTimeSensitive;
+     private String traceByShelfLife;
      private Long lifeCycleDuration;
      private String timeControlledItem;
      private String softwareRequired;
@@ -86,114 +86,7 @@ public class SnLowerLevel  implements java.io.Serializable {
      private String ecpNumber;
 
     public SnLowerLevel() {
-    }
-
-	
-    public SnLowerLevel(long snLowerLevelPk, long llUlsn, long llsn, String businessUnit, long llOrder, long attachmentGrp, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String traceByHeatCode, String traceByTraceCode, String uidConfirmed, String llComponentRelease, String traceByUid, String traceByWorkOrder, String allowRevDifference, String shelfLifeTimeSensitive, String timeControlledItem, String softwareRequired, String itemType, String softwareType, String lineReplaceableUnit, long componentId, long componentRev, String whoModified, Date dateModified, String qaConfirmed, String customerReportable) {
-        this.snLowerLevelPk = snLowerLevelPk;
-        this.llUlsn = llUlsn;
-        this.llsn = llsn;
-        this.businessUnit = businessUnit;
-        this.llOrder = llOrder;
-        this.attachmentGrp = attachmentGrp;
-        this.traceBySerialNumber = traceBySerialNumber;
-        this.traceByLotCode = traceByLotCode;
-        this.traceByDateCode = traceByDateCode;
-        this.traceByReceiverNumber = traceByReceiverNumber;
-        this.traceByHeatCode = traceByHeatCode;
-        this.traceByTraceCode = traceByTraceCode;
-        this.uidConfirmed = uidConfirmed;
-        this.llComponentRelease = llComponentRelease;
-        this.traceByUid = traceByUid;
-        this.traceByWorkOrder = traceByWorkOrder;
-        this.allowRevDifference = allowRevDifference;
-        this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-        this.timeControlledItem = timeControlledItem;
-        this.softwareRequired = softwareRequired;
-        this.itemType = itemType;
-        this.softwareType = softwareType;
-        this.lineReplaceableUnit = lineReplaceableUnit;
-        this.componentId = componentId;
-        this.componentRev = componentRev;
-        this.whoModified = whoModified;
-        this.dateModified = dateModified;
-        this.qaConfirmed = qaConfirmed;
-        this.customerReportable = customerReportable;
-    }
-    public SnLowerLevel(long snLowerLevelPk, long llUlsn, String llSerialNumber, String llPartNumber, String llCustCode, long llsn, String llPartRevision, BigDecimal ulRev, Long risn, Long llCustMtsn, String llRefDesignator, String businessUnit, long llOrder, long attachmentGrp, String lotCode, String dateCode, String receiverNumber, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String heatCode, String traceCode, String traceByHeatCode, String traceByTraceCode, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String storedUid, BigDecimal llQuantity, String llQtyType, String llComponentFindNumber, Long llComponentLnNumber, String llComponentType, String llMakeBuy, Date llEffectStartDate, Date llEffectEndDate, String llComponentRelease, Date llComponentReleaseDate, String llComponentBomConfigId, String traceByUid, String rawUid, String concatenatedUid, String traceByWorkOrder, String workOrder, String llDesignRevision, String allowRevDifference, String shelfLifeTimeSensitive, Long lifeCycleDuration, String timeControlledItem, String softwareRequired, String itemType, String softwareType, String softwareCscName, String softwareVersion, String removedLlSerialNumber, String buildComment, String lineReplaceableUnit, long componentId, long componentRev, String whoModified, Date dateModified, String qaConfirmed, Date dateQaConfirmed, String whoQaConfirmed, String drawingRev, String drawingNumber, String supplier, Long faiNumber, String customerReportable, String llPartPlanner, String phantomNextAssembly, String ecpNumber) {
-       this.snLowerLevelPk = snLowerLevelPk;
-       this.llUlsn = llUlsn;
-       this.llSerialNumber = llSerialNumber;
-       this.llPartNumber = llPartNumber;
-       this.llCustCode = llCustCode;
-       this.llsn = llsn;
-       this.llPartRevision = llPartRevision;
-       this.ulRev = ulRev;
-       this.risn = risn;
-       this.llCustMtsn = llCustMtsn;
-       this.llRefDesignator = llRefDesignator;
-       this.businessUnit = businessUnit;
-       this.llOrder = llOrder;
-       this.attachmentGrp = attachmentGrp;
-       this.lotCode = lotCode;
-       this.dateCode = dateCode;
-       this.receiverNumber = receiverNumber;
-       this.traceBySerialNumber = traceBySerialNumber;
-       this.traceByLotCode = traceByLotCode;
-       this.traceByDateCode = traceByDateCode;
-       this.traceByReceiverNumber = traceByReceiverNumber;
-       this.heatCode = heatCode;
-       this.traceCode = traceCode;
-       this.traceByHeatCode = traceByHeatCode;
-       this.traceByTraceCode = traceByTraceCode;
-       this.uidConfirmed = uidConfirmed;
-       this.dateConfirmed = dateConfirmed;
-       this.whoConfirmed = whoConfirmed;
-       this.storedUid = storedUid;
-       this.llQuantity = llQuantity;
-       this.llQtyType = llQtyType;
-       this.llComponentFindNumber = llComponentFindNumber;
-       this.llComponentLnNumber = llComponentLnNumber;
-       this.llComponentType = llComponentType;
-       this.llMakeBuy = llMakeBuy;
-       this.llEffectStartDate = llEffectStartDate;
-       this.llEffectEndDate = llEffectEndDate;
-       this.llComponentRelease = llComponentRelease;
-       this.llComponentReleaseDate = llComponentReleaseDate;
-       this.llComponentBomConfigId = llComponentBomConfigId;
-       this.traceByUid = traceByUid;
-       this.rawUid = rawUid;
-       this.concatenatedUid = concatenatedUid;
-       this.traceByWorkOrder = traceByWorkOrder;
-       this.workOrder = workOrder;
-       this.llDesignRevision = llDesignRevision;
-       this.allowRevDifference = allowRevDifference;
-       this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-       this.lifeCycleDuration = lifeCycleDuration;
-       this.timeControlledItem = timeControlledItem;
-       this.softwareRequired = softwareRequired;
-       this.itemType = itemType;
-       this.softwareType = softwareType;
-       this.softwareCscName = softwareCscName;
-       this.softwareVersion = softwareVersion;
-       this.removedLlSerialNumber = removedLlSerialNumber;
-       this.buildComment = buildComment;
-       this.lineReplaceableUnit = lineReplaceableUnit;
-       this.componentId = componentId;
-       this.componentRev = componentRev;
-       this.whoModified = whoModified;
-       this.dateModified = dateModified;
-       this.qaConfirmed = qaConfirmed;
-       this.dateQaConfirmed = dateQaConfirmed;
-       this.whoQaConfirmed = whoQaConfirmed;
-       this.drawingRev = drawingRev;
-       this.drawingNumber = drawingNumber;
-       this.supplier = supplier;
-       this.faiNumber = faiNumber;
-       this.customerReportable = customerReportable;
-       this.llPartPlanner = llPartPlanner;
-       this.phantomNextAssembly = phantomNextAssembly;
-       this.ecpNumber = ecpNumber;
+        super();
     }
    
     public long getSnLowerLevelPk() {
@@ -525,13 +418,15 @@ public class SnLowerLevel  implements java.io.Serializable {
     public void setAllowRevDifference(String allowRevDifference) {
         this.allowRevDifference = allowRevDifference;
     }
-    public String getShelfLifeTimeSensitive() {
-        return this.shelfLifeTimeSensitive;
+
+    public String getTraceByShelfLife() {
+        return traceByShelfLife;
+    }
+
+    public void setTraceByShelfLife(String traceByShelfLife) {
+        this.traceByShelfLife = traceByShelfLife;
     }
     
-    public void setShelfLifeTimeSensitive(String shelfLifeTimeSensitive) {
-        this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-    }
     public Long getLifeCycleDuration() {
         return this.lifeCycleDuration;
     }
