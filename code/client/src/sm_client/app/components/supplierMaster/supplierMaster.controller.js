@@ -127,16 +127,18 @@ class SupplierMasterController extends ComponentController{
     }
 
     selectSupplierByIndex(index, element) {
-
         this.deep = this.deepCopy(this.domain.supplierList);
-        this.domain.setCurrentSupplier(this.deep[index]);  
-        this.domain.setSupplierList(this.deep);
-        this.setHeaderInfo(this.deep[index]);
-        this.getCurrentSupplierSites(this.deep[index].supplier).then(data => {
-            this.selectSiteCodeByIndex(0, element);
-        })
-        
-        // this.scope.$broadcast('SUPPLIER_CHANGED');
+        let newSup = this.deep[index];
+        if ( this.domain.currentSupplierName != newSup.supplier  ||
+            this.domain.supplierBusinessUnit != newSup.businessUnit ) {
+            this.domain.setCurrentSupplier(newSup);  
+            this.domain.setSupplierList(this.deep);
+            this.setHeaderInfo(newSup);
+            this.getCurrentSupplierSites(newSup.supplier, newSup.businessUnit).then(data => {
+                this.selectSiteCodeByIndex(0, element);
+                this.scope.$broadcast('SUPPLIER_CHANGED');
+            })
+       }
     
     }
 
@@ -225,10 +227,10 @@ class SupplierMasterController extends ComponentController{
         this.scope.$broadcast('SITE_CODE_CHANGED');
     }
 
-    getCurrentSupplierSites(supplier){
+    getCurrentSupplierSites(supplier,businessUnit){
         let params = {
             supplierNumber: supplier,
-            businessUnit: this.userData.businessUnit,
+            businessUnit: businessUnit,
             loginId: this.userData.loginId,
         }
         return this.dataService.getSupplierSites(params)
@@ -255,7 +257,7 @@ class SupplierMasterController extends ComponentController{
                 // if(selectedRows){
                     let params = {
                     supplierNumber: selectedRows.supplier,
-                    businessUnit: this.userData.businessUnit,
+                    businessUnit: selectedRows.businessUnit,
                     loginId: this.userData.loginId,
                 }
                 this.dataService.getSupplierSites(params)

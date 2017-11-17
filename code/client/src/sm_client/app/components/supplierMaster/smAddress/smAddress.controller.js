@@ -666,7 +666,7 @@ class SmAddressController extends SupplierMasterController {
     getSiteDetails(){
     
         let siteDetailsRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.domain.supplierBusinessUnit,
             siteCode: this.domain.currentSiteCode,
             supplierNumber: this.domain.currentSupplierNumber
         };
