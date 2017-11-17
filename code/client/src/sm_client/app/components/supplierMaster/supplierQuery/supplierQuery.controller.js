@@ -259,6 +259,7 @@ class SupplierQueryController extends SupplierMasterController {
                     super.setHeaderInfo(this.smRowData);
                     super.getSupplierSites();
                     this.domain.currentSupplierNumber = this.smRowData.supplier;
+                    this.domain.supplierBusinessUnit = this.smRowData.businessUnit;
                 }
             }         
         }
@@ -274,6 +275,7 @@ class SupplierQueryController extends SupplierMasterController {
                 $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
                 this.navigateToGeneralTab(this.smRowData);
                 this.domain.currentSupplierNumber = this.smRowData.supplier;
+                this.domain.supplierBusinessUnit = this.smRowData.businessUnit;
             }
         }
         gridConfig['onRowRemoving'] = (e) => {
@@ -565,7 +567,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.markAsDefault = bool;
     }
 
-   getSRCategoryList(){
+    getSRCategoryList(){
         let userData = this.dataService.getUser().getUserData();
         let listRequest = {
             "businessUnit": userData.businessUnit,
@@ -644,7 +646,7 @@ class SupplierQueryController extends SupplierMasterController {
                 }).join(', ');
             }
         }
-}
+    }
 
 getVNumbers(query) {
 
@@ -1065,142 +1067,142 @@ populateCodes() {
 loadGVendor(){
     let gVendorRequestDto = {
         vnumber: this.domain.currentSupplierNumber,
-        businessUnit: this.userData.businessUnit
+        businessUnit: this.domain.supplierBusinessUnit
     };
     this.dataService.getGVendor(gVendorRequestDto)
-            .then(data => {
-                this.smRecord.supplier = data.data.vnumber;
-                this.smRecord.supplierName = data.data.vname;
-                this.smRecord.mrp_Status = data.data.mrp_Status;
-                this.smRecord.parentSupplierID = data.data.parentVNumber;
-                this.smRecord.poYearToDate = data.data.poYrToDateAmt;
-                this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
-                this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
-                this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
-                this.smRecord.attachmentGrp = data.data.attachmentGrp;
-                this.smLineItem.vtype = data.data.vtype;
-                this.smRecord.supplierMtsn = data.data.supplierMtsn;
-                this.smRecord.appliesToFracas = data.data.appliesToFracas;
-                this.smRecord.fromHost = data.data.fromHost;
-                this.smRecord.vstatus = data.data.vstatus;
-                this.smRecord.rstatus = data.data.rstatus;
-                this.smRecord.supplierStatus = data.data.supplierStatus;
-                this.smRecord.businessUnit = data.data.businessUnit;
-                this.smRecord.dateLastLogin = data.data.dateLastLogin;
-                this.smRecord.lastReceipt = data.data.VLastRec;
+        .then(data => {
+            this.smRecord.supplier = data.data.vnumber;
+            this.smRecord.supplierName = data.data.vname;
+            this.smRecord.mrp_Status = data.data.mrp_Status;
+            this.smRecord.parentSupplierID = data.data.parentVNumber;
+            this.smRecord.poYearToDate = data.data.poYrToDateAmt;
+            this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
+            this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
+            this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
+            this.smRecord.attachmentGrp = data.data.attachmentGrp;
+            this.smLineItem.vtype = data.data.vtype;
+            this.smRecord.supplierMtsn = data.data.supplierMtsn;
+            this.smRecord.appliesToFracas = data.data.appliesToFracas;
+            this.smRecord.fromHost = data.data.fromHost;
+            this.smRecord.vstatus = data.data.vstatus;
+            this.smRecord.rstatus = data.data.rstatus;
+            this.smRecord.supplierStatus = data.data.supplierStatus;
+            this.smRecord.businessUnit = data.data.businessUnit;
+            this.smRecord.dateLastLogin = data.data.dateLastLogin;
+            this.smRecord.lastReceipt = data.data.VLastRec;
 
-                super.setHeaderInfo(this.smRecord);
-            });
-  }
+            super.setHeaderInfo(this.smRecord);
+        });
+}
 
 
 onOperationChange(bindValue,id) {
-        let menu = this.lookUpUIElementById[id];
+    let menu = this.lookUpUIElementById[id];
 
-        if (( menu.dataSource[menu.bindValue] == this.OperationEnum.IS_NOT_BLANK )    ||
-            ( menu.dataSource[menu.bindValue] == this.OperationEnum.IS_BLANK )        ||
-            ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_BLANK) ||
-            ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_A)     ||
-            ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_D)     ||
-            ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_U)     ||           
-            ( menu.dataSource[menu.bindValue] > 1000 )) {
-            this.lookUpUIElementById[id+1].isReadOnly = true;
-            this.lookUpUIElementById[id+1].bindValue = "";
-        } else {
-            this.lookUpUIElementById[id+1].isReadOnly = false;
-           }
+    if (( menu.dataSource[menu.bindValue] == this.OperationEnum.IS_NOT_BLANK )    ||
+        ( menu.dataSource[menu.bindValue] == this.OperationEnum.IS_BLANK )        ||
+        ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_BLANK) ||
+        ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_A)     ||
+        ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_D)     ||
+        ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_U)     ||           
+        ( menu.dataSource[menu.bindValue] > 1000 )) {
+        this.lookUpUIElementById[id+1].isReadOnly = true;
+        this.lookUpUIElementById[id+1].bindValue = "";
+    } else {
+        this.lookUpUIElementById[id+1].isReadOnly = false;
+        }
 
-    }
+}
 
 
 onColumnChange(bindValue,id) {
-        var text = [
-            this.ColumnEnum.G_VENDOR_V_NAME,
-            this.ColumnEnum.G_VENDOR_V_NUMBER,
-            this.ColumnEnum.G_VENDOR_V_TYPE,
-            this.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
-            this.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
-            this.ColumnEnum.G_VENDOR_SUPPLIER_STATUS,
-            this.ColumnEnum.G_PROCESS_CODES_PROCESS_CODE,
-            this.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM,
-            this.ColumnEnum.G_VENDOR_SITES_CITY,
-            this.ColumnEnum.G_VENDOR_SITES_STATE,
-            this.ColumnEnum.G_VENDOR_SITES_ZIP,
-            this.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER,
-            this.ColumnEnum.G_VENDOR_SITES_ENTID_UN_DUNS,
-            this.ColumnEnum.G_VENDOR_SITES_ENTID_D_CAGE_CODE,
-            this.ColumnEnum.G_VENDOR_BUSINESS_UNIT,
-            this.ColumnEnum.G_VENDOR_SITES_SITE_CODE,
-            this.ColumnEnum.G_VENDOR_SITES_HOST_SITE_ID,
-            this.ColumnEnum.SR_P_CODES_STATUS
-        ];
-        var dates = [];
-        var numeric = [];
-        var mrpStatus = [this.ColumnEnum.G_VENDOR_V_STATUS];
-        let columnname = this.lookUpUIElementById[id];
-        $log.info("columnname: " + columnname);
+    var text = [
+        this.ColumnEnum.G_VENDOR_V_NAME,
+        this.ColumnEnum.G_VENDOR_V_NUMBER,
+        this.ColumnEnum.G_VENDOR_V_TYPE,
+        this.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
+        this.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
+        this.ColumnEnum.G_VENDOR_SUPPLIER_STATUS,
+        this.ColumnEnum.G_PROCESS_CODES_PROCESS_CODE,
+        this.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM,
+        this.ColumnEnum.G_VENDOR_SITES_CITY,
+        this.ColumnEnum.G_VENDOR_SITES_STATE,
+        this.ColumnEnum.G_VENDOR_SITES_ZIP,
+        this.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER,
+        this.ColumnEnum.G_VENDOR_SITES_ENTID_UN_DUNS,
+        this.ColumnEnum.G_VENDOR_SITES_ENTID_D_CAGE_CODE,
+        this.ColumnEnum.G_VENDOR_BUSINESS_UNIT,
+        this.ColumnEnum.G_VENDOR_SITES_SITE_CODE,
+        this.ColumnEnum.G_VENDOR_SITES_HOST_SITE_ID,
+        this.ColumnEnum.SR_P_CODES_STATUS
+    ];
+    var dates = [];
+    var numeric = [];
+    var mrpStatus = [this.ColumnEnum.G_VENDOR_V_STATUS];
+    let columnname = this.lookUpUIElementById[id];
+    $log.info("columnname: " + columnname);
 
-        if ( columnname.dataSource[columnname.bindValue] == this.ColumnEnum.G_VENDOR_SR_CATEGORY){
-           this.lookUpUIElementById[id+2].elementType = "QBinput";
-           this.lookUpUIElementById[id+2].isReadOnly = true;
-           this.lookUpUIElementById[id+1].dropdownselection = "src";
-           this.lookUpUIElementById[id+2].bindValue = "";
-           return;
-        }       
-        let a = text.indexOf(columnname.dataSource[columnname.bindValue]) 
-        if ( a != -1){
-           this.lookUpUIElementById[id+2].elementType = "QBinput";
-           this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsTextList";
-       
-           this.lookUpUIElementById[id+2].isReadOnly = false;
-           return;
+    if ( columnname.dataSource[columnname.bindValue] == this.ColumnEnum.G_VENDOR_SR_CATEGORY){
+        this.lookUpUIElementById[id+2].elementType = "QBinput";
+        this.lookUpUIElementById[id+2].isReadOnly = true;
+        this.lookUpUIElementById[id+1].dropdownselection = "src";
+        this.lookUpUIElementById[id+2].bindValue = "";
+        return;
+    }       
+    let a = text.indexOf(columnname.dataSource[columnname.bindValue]) 
+    if ( a != -1){
+        this.lookUpUIElementById[id+2].elementType = "QBinput";
+        this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsTextList";
+    
+        this.lookUpUIElementById[id+2].isReadOnly = false;
+        return;
 
-        }
-        a = numeric.indexOf(columnname.dataSource[columnname.bindValue]) 
-        if ( a != -1){
-           this.lookUpUIElementById[id+2].elementType = "number";
-           this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsNumericList";
-           this.lookUpUIElementById[id+2].isReadOnly = false;
-           return;
-        }   
-        a = dates.indexOf(columnname.dataSource[columnname.bindValue]) 
-        if ( a != -1){
-           this.lookUpUIElementById[id+2].elementType = "date";
-           this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsDateList";
-           this.lookUpUIElementById[id+2].isReadOnly = false;
-           return;
-        }
-        a = mrpStatus.indexOf(columnname.dataSource[columnname.bindValue]) 
-        if ( a != -1){
-           this.lookUpUIElementById[id+2].elementType = "QBinput";
-           this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsMRPStatusList";
-           this.lookUpUIElementById[id+2].isReadOnly = true;
-           this.lookUpUIElementById[id+2].bindValue = "";
-           return;
-        }
-        
-        
     }
+    a = numeric.indexOf(columnname.dataSource[columnname.bindValue]) 
+    if ( a != -1){
+        this.lookUpUIElementById[id+2].elementType = "number";
+        this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsNumericList";
+        this.lookUpUIElementById[id+2].isReadOnly = false;
+        return;
+    }   
+    a = dates.indexOf(columnname.dataSource[columnname.bindValue]) 
+    if ( a != -1){
+        this.lookUpUIElementById[id+2].elementType = "date";
+        this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsDateList";
+        this.lookUpUIElementById[id+2].isReadOnly = false;
+        return;
+    }
+    a = mrpStatus.indexOf(columnname.dataSource[columnname.bindValue]) 
+    if ( a != -1){
+        this.lookUpUIElementById[id+2].elementType = "QBinput";
+        this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsMRPStatusList";
+        this.lookUpUIElementById[id+2].isReadOnly = true;
+        this.lookUpUIElementById[id+2].bindValue = "";
+        return;
+    }
+    
+    
+}
 
 deleteRow(id) {
-        var index = -1;
-        var i;
-        for (i in this.quantityView) {
-            if (this.quantityView[i].id == id) {
-                index = i;
-                break;
-            }
-        }
-        
-        if (index !== -1) {
-            for (var j = index-2; j <= index; j++) {
-                if (this.quantityView[j].dataSource && this.quantityView[j].bindValue) {
-                    delete this.quantityView[j].dataSource[this.quantityView[j].bindValue];
-                }
-            }
-            this.quantityView.splice(index-2, 3);
+    var index = -1;
+    var i;
+    for (i in this.quantityView) {
+        if (this.quantityView[i].id == id) {
+            index = i;
+            break;
         }
     }
+    
+    if (index !== -1) {
+        for (var j = index-2; j <= index; j++) {
+            if (this.quantityView[j].dataSource && this.quantityView[j].bindValue) {
+                delete this.quantityView[j].dataSource[this.quantityView[j].bindValue];
+            }
+        }
+        this.quantityView.splice(index-2, 3);
+    }
+}
 
 
 newQuery() {
@@ -1349,7 +1351,7 @@ drawAsterisks() {
             ;
 }
 
-captureQuery() {
+    captureQuery() {
         let thizQueryData = {};
         var self = this;
         
@@ -1376,47 +1378,47 @@ captureQuery() {
 
        $log.info("we captured the query " + thizQueryData.queryCondition[0].tempCondition );
        return  thizQueryData;
-}
+    }
 
-builderQuery() {
-    //if ( start == 0 ) return " AND  G_VENDOR.V_NUMBER  IN ('')";
+    builderQuery() {
+        //if ( start == 0 ) return " AND  G_VENDOR.V_NUMBER  IN ('')";
 
-    var column;
-    var template;
-    var clause = '';
-    var whereClause = '';
-    var full;
+        var column;
+        var template;
+        var clause = '';
+        var whereClause = '';
+        var full;
 
-    let queryData = this.captureQuery();
-    var self = this;
-    queryData.queryCondition.forEach(function (element, index) {
-    
-        let columnValue = element.columnValue;
-        let operationValue = element.operationValue;
-        let criteriaValue = element.criteriaValue;
-        column = self.getColumn(columnValue);
-        template = self.getTemplate(operationValue);
-        clause = self.parametizeString('col',column,template);
-//              $log.info( "clause " + clause);
-    if (( operationValue == self.OperationEnum.IS_NOT_BLANK )    ||
-        ( operationValue == self.OperationEnum.IS_BLANK )        ||
-        ( operationValue == self.OperationEnum.MRP_STATUS_BLANK) ||
-        ( operationValue == self.OperationEnum.MRP_STATUS_A)     ||
-        ( operationValue == self.OperationEnum.MRP_STATUS_D)     ||
-        ( operationValue == self.OperationEnum.MRP_STATUS_U)) {
+        let queryData = this.captureQuery();
+        var self = this;
+        queryData.queryCondition.forEach(function (element, index) {
+        
+            let columnValue = element.columnValue;
+            let operationValue = element.operationValue;
+            let criteriaValue = element.criteriaValue;
+            column = self.getColumn(columnValue);
+            template = self.getTemplate(operationValue);
+            clause = self.parametizeString('col',column,template);
+    //              $log.info( "clause " + clause);
+            if (( operationValue == self.OperationEnum.IS_NOT_BLANK )    ||
+                ( operationValue == self.OperationEnum.IS_BLANK )        ||
+                ( operationValue == self.OperationEnum.MRP_STATUS_BLANK) ||
+                ( operationValue == self.OperationEnum.MRP_STATUS_A)     ||
+                ( operationValue == self.OperationEnum.MRP_STATUS_D)     ||
+                ( operationValue == self.OperationEnum.MRP_STATUS_U)) {
 
-            if (( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
-                ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
-                self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
-                angular.element('#warningMess').modal('show');
-                whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
-            }
-                    whereClause = whereClause + " AND " + clause;
-///                        $log.info( "whereClause " + whereClause);                
-          } else if ( operationValue > 1000) {
-            full = self.parametizeString('snip',self.getSRCategory(operationValue),clause);
-            whereClause = whereClause + " AND " + full;
-          } else {
+                    if (( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
+                        ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
+                        self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
+                        angular.element('#warningMess').modal('show');
+                        whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
+                    }
+                            whereClause = whereClause + " AND " + clause;
+        ///                        $log.info( "whereClause " + whereClause);                
+            } else if ( operationValue > 1000) {
+                full = self.parametizeString('snip',self.getSRCategory(operationValue),clause);
+                whereClause = whereClause + " AND " + full;
+            } else {
                 full = self.parametizeString('snip',criteriaValue,clause);
                 if ( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
                     full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
@@ -1427,76 +1429,76 @@ builderQuery() {
                     full = self.parametizeString('snip1',criteriaValue,full);
                 }
                 whereClause = whereClause + " AND " + full;
-//              $log.info( "whereClause " + whereClause);   
-          }     
-    });
-return whereClause;
-}
+        //              $log.info( "whereClause " + whereClause);   
+            }     
+        });
+        return whereClause;
+    }
 
-validateQueryBuilderRequiredFields() {
-    let isValid = true;
-    try {   
-        
-    var columnname;
-    let queryData = this.captureQuery();
-    let columnValue;
-    let operationValue;
-    let criteriaValue;
-    let indexModulo3;
-    for (let i = 0; i < queryData.queryCondition.length; i++) {
+    validateQueryBuilderRequiredFields() {
+        let isValid = true;
+        try {   
+            
+        var columnname;
+        let queryData = this.captureQuery();
+        let columnValue;
+        let operationValue;
+        let criteriaValue;
+        let indexModulo3;
+        for (let i = 0; i < queryData.queryCondition.length; i++) {
 
-            columnValue = queryData.queryCondition[i].columnValue;
-            operationValue = queryData.queryCondition[i].operationValue;
-            criteriaValue = queryData.queryCondition[i].criteriaValue;
-            let objectLength = Object.keys(queryData.queryCondition[i]).length;
-            indexModulo3 = objectLength%4;
-            if (indexModulo3 === 0 || indexModulo3 === 1) {
-                isValid = false;
-                break;
-            } else if (indexModulo3 === 2) {
-                if (( operationValue == this.OperationEnum.IS_NOT_BLANK )    ||
-                ( operationValue == this.OperationEnum.IS_BLANK )        ||
-                ( operationValue == this.OperationEnum.MRP_STATUS_BLANK) ||
-                ( operationValue == this.OperationEnum.MRP_STATUS_A)     ||
-                ( operationValue == this.OperationEnum.MRP_STATUS_D)     ||
-                ( operationValue == this.OperationEnum.MRP_STATUS_U)     &&
-                (columnValue)) {
-                    continue;
+                columnValue = queryData.queryCondition[i].columnValue;
+                operationValue = queryData.queryCondition[i].operationValue;
+                criteriaValue = queryData.queryCondition[i].criteriaValue;
+                let objectLength = Object.keys(queryData.queryCondition[i]).length;
+                indexModulo3 = objectLength%4;
+                if (indexModulo3 === 0 || indexModulo3 === 1) {
+                    isValid = false;
+                    break;
+                } else if (indexModulo3 === 2) {
+                    if (( operationValue == this.OperationEnum.IS_NOT_BLANK )    ||
+                    ( operationValue == this.OperationEnum.IS_BLANK )        ||
+                    ( operationValue == this.OperationEnum.MRP_STATUS_BLANK) ||
+                    ( operationValue == this.OperationEnum.MRP_STATUS_A)     ||
+                    ( operationValue == this.OperationEnum.MRP_STATUS_D)     ||
+                    ( operationValue == this.OperationEnum.MRP_STATUS_U)     &&
+                    (columnValue)) {
+                        continue;
+                    } else {
+                        isValid = false;
+                        break;
+                    }
+                } else if (indexModulo3  === 3) {
+                    if (( columnValue )    &&
+                        ( operationValue ) &&
+                        ( criteriaValue ))  {
+                        continue;
+                    } else {
+                        isValid = false;
+                        break;
+                    }
                 } else {
                     isValid = false;
                     break;
                 }
-            } else if (indexModulo3  === 3) {
-                if (( columnValue )    &&
-                    ( operationValue ) &&
-                    ( criteriaValue ))  {
-                    continue;
-                } else {
-                    isValid = false;
-                    break;
-                }
-            } else {
-                isValid = false;
-                break;
-            }
-    }
-    }   catch (e) {
-        isValid = false;
-    }
-    
-    if(!isValid){
-        try {
-            this.drawRedBorders();    
-        } catch (e) {
-            // do nothing. this catch block is added so that the app doesnt break.
         }
-        // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-        // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-        // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
-        angular.element('#warningMess').modal('show');
+        }   catch (e) {
+            isValid = false;
+        }
+        
+        if(!isValid){
+            try {
+                this.drawRedBorders();    
+            } catch (e) {
+                // do nothing. this catch block is added so that the app doesnt break.
+            }
+            // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+            // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+            // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            angular.element('#warningMess').modal('show');
+        }
+        return isValid;    
     }
-    return isValid;    
-}
 }
 export default SupplierQueryController;
