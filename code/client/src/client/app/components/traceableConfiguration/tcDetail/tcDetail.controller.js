@@ -860,7 +860,7 @@ class TcDetailController extends TraceableConfigurationController {
          }
          if(angular.isArray(e.oldData.lotCodeList)){
             if(e.oldData.lotCodeList.length > 1){
-                if(e.oldData.lotCodeList[0].lotCode == e.newData.lotCode || e.oldData.lotCodeList[1].lotCode == e.newData.lotCode){
+                if(e.oldData.lotCodeList[0] == e.newData.lotCode || e.oldData.lotCodeList[1] == e.newData.lotCode){
                     e.oldData.validateLotCode = false;
                 }
             }
@@ -952,8 +952,6 @@ class TcDetailController extends TraceableConfigurationController {
                         e.editorElement.dxSelectBox({
                             dataSource: e.row.data.lotCodeList,
                             value: e.value,
-                            valueExpr: 'lotCode',
-                            displayExpr: 'lotCode',
                             onValueChanged: function (ea) { e.setValue(ea.value); }
                         });
                         e.cancel = true;
@@ -976,8 +974,8 @@ class TcDetailController extends TraceableConfigurationController {
                                                     e.row.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
                                                     e.row.oldData.isAutoPopulated = true;
                                                 }
-                                                data.lotCode[0] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
-                                                data.lotCode[1] ? e.row.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
+                                                data.lotCode[0] ? e.row.oldData.lotCodeList.push(data.lotCode[0]) : "";
+                                                data.lotCode[1] ? e.row.oldData.lotCodeList.push(data.lotCode[1]) : "";
                                             }
                                         }
                                         if (data.message && this.warningMessageTrigger) {
@@ -1027,8 +1025,8 @@ class TcDetailController extends TraceableConfigurationController {
                                     if (e.oldData) {
                                         e.oldData.lotCode = data.lotCode ? data.lotCode[0] : "";
                                     }
-                                data.lotCode[0] ? e.oldData.lotCodeList.push({ lotCode: data.lotCode[0] }) : "";
-                                data.lotCode[1] ? e.oldData.lotCodeList.push({ lotCode: data.lotCode[1] }) : "";
+                                data.lotCode[0] ? e.oldData.lotCodeList.push(data.lotCode[0]) : "";
+                                data.lotCode[1] ? e.oldData.lotCodeList.push(data.lotCode[1]) : "";
                                 }
                          }
                          if(data.message && this.warningMessageTrigger){
