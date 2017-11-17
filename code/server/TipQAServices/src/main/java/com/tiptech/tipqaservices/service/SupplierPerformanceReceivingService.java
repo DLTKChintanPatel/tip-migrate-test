@@ -203,6 +203,8 @@ public class SupplierPerformanceReceivingService {
         List<SupplierRIDelivery> resultList = getSupplierRIDeliveryRecords(spSupplierSearch, 
                 srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
         
+        resultList.sort(Comparator.comparing(SupplierRIDelivery::toString));
+        
         String prevReceiverNum = "";
         if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
 
@@ -210,7 +212,7 @@ public class SupplierPerformanceReceivingService {
                 SrDelivery delivery = new SrDelivery();
                 
                 if (!prevReceiverNum.equals(dto.getReceiverNum())) {
-                    srDeliveryDAO.deleteSrDelivery(dto.getReceiverNum(), request.getBusinessUnit());
+                    srDeliveryDAO.deleteSrDelivery(dto.getReceiverNum(), dto.getBusinessUnit());
                 }
                 
 //                String excludedProperties = null;
