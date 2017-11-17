@@ -291,5 +291,8 @@ public class SupplierDelivery {
         this.srCategoryRev = srCategoryRev;
     }
 
-    
+    @Override
+    public String toString() {
+        return this.receiverNum + this.businessUnit;
+    }
 }
