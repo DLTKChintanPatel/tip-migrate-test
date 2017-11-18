@@ -244,9 +244,9 @@ public class SupplierMasterService {
  
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
         
-        SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
+        SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
 
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(),siteCode.getParentBU(),req.getQueryRequirements());
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(),buInfo.getParentBU(),req.getQueryRequirements());
         
         for(SupplierListResultDTO result : temp){
             if(result.getBusinessUnit().equals(req.getBusinessUnit()))
@@ -264,7 +264,7 @@ public class SupplierMasterService {
         
         response.setSupplierListResponseDTO(temp);
         response.setBusinessUnit(req.getBusinessUnit());
-        response.setActivateSupplierBySiteCode(siteCode.getActivateSupplierBySiteCode());
+        response.setActivateSupplierBySiteCode(buInfo.getActivateSupplierBySiteCode());
         
         
         return response;
