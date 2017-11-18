@@ -152,6 +152,31 @@ public class DateUtils {
         return diffDays;
     };
     
+    /* this returns business days (monday to friday) between from and to dates */
+    public static long businessDaysBetweenDates(Date fromDate, Date toDate){
+        Calendar fromCal = Calendar.getInstance();
+        fromCal.setTime(fromDate);
+        int fromWeek = fromCal.get(Calendar.DAY_OF_WEEK);
+        fromCal.add(Calendar.DAY_OF_WEEK, -fromWeek + 1);
+
+        Calendar toCal = Calendar.getInstance();
+        toCal.setTime(toDate);
+        int toWeek = toCal.get(Calendar.DAY_OF_WEEK);
+        toCal.add(Calendar.DAY_OF_WEEK, -toWeek + 1);
+
+        //end Saturday to start Saturday 
+        long days = (toCal.getTimeInMillis() - fromCal.getTimeInMillis())/(1000 * 60 * 60 * 24);
+        long daysWithoutSunday = days - (days * 2 / 7);
+
+        if (fromWeek == Calendar.SUNDAY) {
+            fromWeek = Calendar.MONDAY;
+        }
+        if (toWeek == Calendar.SUNDAY) {
+            toWeek = Calendar.MONDAY;
+        }
+        return daysWithoutSunday - fromWeek + toWeek;
+    }
+    
     //Add or subtract months to a Date. Add (+)months, Subtract (-)months
     public static Date addOrSubtractMonths(Date date, int months) {
         Calendar cal = Calendar.getInstance();
