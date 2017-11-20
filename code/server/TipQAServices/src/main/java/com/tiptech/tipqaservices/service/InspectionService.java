@@ -1626,7 +1626,8 @@ public class InspectionService {
                     }
                     //todo: if serials, attribute, measure, piece change then:
                     ipNumResult.setDateModified(currentDBDate);
-                    PropertyHelper.copyProperties(inspectionSaveCritDTO, ipNumResult, PropertyHelper.getNullPropertyNames(inspectionSaveCritDTO));
+                     //Using spring framework's bean util instead of apache. Do not need to ignore null property from source to destination.
+                    org.springframework.beans.BeanUtils.copyProperties(inspectionSaveCritDTO, ipNumResult);     
                     if (inspectionSaveCritDTO.isIsNewMeasurement()) {
                         ipNumResult.setNumResultSn(0);
                         ipNumResult.setCritSn(inspectionSaveCritDTO.getCritSN());
