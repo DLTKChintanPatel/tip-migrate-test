@@ -21,7 +21,7 @@ class SmAddressController extends SupplierMasterController {
             //self variable is a workaround to access scope variable in events
             self.getSiteDetails();    
         });  
-           
+  
    
         
         let userData = this.dataService.getUser().getUserData();
@@ -107,7 +107,7 @@ class SmAddressController extends SupplierMasterController {
                 displayLabelID: "IAC_D_CAGE_CODE",
                 isVisible: true,
                 isReadOnly: false,
-                isRequired: true,
+                isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "entidDCageCode",
@@ -140,7 +140,7 @@ class SmAddressController extends SupplierMasterController {
                 displayLabelID: "IAC_LD_DO_DAAC",
                 isVisible: true,
                 isReadOnly: false,
-                isRequired: true,
+                isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "entidLdDoDaac",
@@ -173,7 +173,7 @@ class SmAddressController extends SupplierMasterController {
                 displayLabelID: "IAC_UN_DUNS",
                 isVisible: true,
                 isReadOnly: false,
-                isRequired: true,
+                isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "entidUnDuns",
@@ -415,12 +415,12 @@ class SmAddressController extends SupplierMasterController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
-                        this.smRecord = this.smAddressData.smResults = angular.copy(data.smRecord);
                         this.formatDate();
                         this.eraseRedBorders();
                         this.assingViewDataSources(this.criticalView, this.adminDrawerView);
                     }
-                // this.setHeaderInfo(this.smRecord);                        
+                    this.domain.siteCodes = null;
+                    super.getSupplierSites();
                 });
         }else{
             this.drawRedBorders();
@@ -603,7 +603,7 @@ class SmAddressController extends SupplierMasterController {
         this.smRecord.siteCode = 'N/A';
         this.smRecord.businessUnit = this.userData.businessUnit;
         this.smRecord.useForReports = 'F';
-        this.smRecord.RStatus = 'I';
+        this.smRecord.rstatus = 'A';
         this.smRecord.iacDCageCode = 'F';
         this.smRecord.iacLbAnsiTi220 = 'F';
         this.smRecord.iacLdDoDaac = 'F';
@@ -634,7 +634,6 @@ class SmAddressController extends SupplierMasterController {
                     this.smRecord.dfltIntQualContactLoginId = data.data.dfltIntQualContactLoginId; 
                     this.smRecord.dfltIntQualContactApprvlGroup = data.data.dfltIntQualContactApprvlGroup;    
                 });      
-        this.setHeaderInfo(this.smRecord);    
     }
 
     applyMenuItemAccess() {
@@ -654,20 +653,11 @@ class SmAddressController extends SupplierMasterController {
         this.lookUpUIElementById["siteCode"].isReadOnly = false;
         
     }  
-
-    setHeaderInfo(smRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
-        $("#headerRevision").text(smRecord.supplier);
-        $("#headerStatus").text(smRecord.supplierStatus);
-        //$("#headerRevisedBy").text(smRecord.whoModified);
-        $("#headerBusinessUnit").text(smRecord.businessUnit);
-        $("#headerSupplierMaster").text(smRecord.supplier + '       ' + smRecord.supplierName );
-        $("#headerSupplierName").text(smRecord.supplierName);
-    }
-    
+ 
     getSiteDetails(){
     
         let siteDetailsRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.domain.supplierBusinessUnit,
             siteCode: this.domain.currentSiteCode,
             supplierNumber: this.domain.currentSupplierNumber
         };

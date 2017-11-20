@@ -127,16 +127,18 @@ class SupplierMasterController extends ComponentController{
     }
 
     selectSupplierByIndex(index, element) {
-
         this.deep = this.deepCopy(this.domain.supplierList);
-        this.domain.setCurrentSupplier(this.deep[index]);  
-        this.domain.setSupplierList(this.deep);
-        this.setHeaderInfo(this.deep[index]);
-        this.getCurrentSupplierSites(this.deep[index].supplier).then(data => {
-            this.selectSiteCodeByIndex(0, element);
-        })
-        
-        // this.scope.$broadcast('SUPPLIER_CHANGED');
+        let newSup = this.deep[index];
+        if ( this.domain.currentSupplierName != newSup.supplier  ||
+            this.domain.supplierBusinessUnit != newSup.businessUnit ) {
+            this.domain.setCurrentSupplier(newSup);  
+            this.domain.setSupplierList(this.deep);
+            this.setHeaderInfo(newSup);
+            this.getCurrentSupplierSites(newSup.supplier, newSup.businessUnit).then(data => {
+                this.selectSiteCodeByIndex(0, element);
+                this.scope.$broadcast('SUPPLIER_CHANGED');
+            })
+       }
     
     }
 
@@ -176,14 +178,13 @@ class SupplierMasterController extends ComponentController{
     }
 
     //Set the header information using jQuery. 
-    setHeaderInfo(smRecord) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
-        $("#headerRevision").text(smRecord.supplier);
-        $("#headerStatus").text(smRecord.supplierStatus);
-        //$("#headerRevisedBy").text(smRecord.whoModified);
-        $("#headerBusinessUnit").text(smRecord.businessUnit);
-        $("#headerSupplierMaster").text(smRecord.supplier + '       ' + smRecord.supplierName );
-        $("#headerSupplierCode").text(smRecord.siteCode);
-        $("#headerSupplierName").text(smRecord.supplierName);
+    setHeaderInfo(smRecord) { 
+                $("#headerMrpStatus").text(smRecord.mrp_Status);
+                $("#headerSuppStatus").text(smRecord.supplierStatus);
+                $("#headerBusinessUnit").text(smRecord.businessUnit);
+                $("#headerSupplierMaster").text(smRecord.supplier + '       ' + smRecord.supplierName );
+                $("#headerSupplierCode").text(smRecord.siteCode);
+                $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
     }
         
             
@@ -226,10 +227,10 @@ class SupplierMasterController extends ComponentController{
         this.scope.$broadcast('SITE_CODE_CHANGED');
     }
 
-    getCurrentSupplierSites(supplier){
+    getCurrentSupplierSites(supplier,businessUnit){
         let params = {
             supplierNumber: supplier,
-            businessUnit: this.userData.businessUnit,
+            businessUnit: businessUnit,
             loginId: this.userData.loginId,
         }
         return this.dataService.getSupplierSites(params)
@@ -256,7 +257,7 @@ class SupplierMasterController extends ComponentController{
                 // if(selectedRows){
                     let params = {
                     supplierNumber: selectedRows.supplier,
-                    businessUnit: this.userData.businessUnit,
+                    businessUnit: selectedRows.businessUnit,
                     loginId: this.userData.loginId,
                 }
                 this.dataService.getSupplierSites(params)

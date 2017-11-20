@@ -37,7 +37,8 @@ class SmGeneralController extends SupplierMasterController {
         let self = this;                
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
-                self.loadGVendor();    
+                self.loadGVendor();  
+                self.loadSMGeneralData();  
            });  
         
 
@@ -462,6 +463,7 @@ class SmGeneralController extends SupplierMasterController {
                         // this.domain.setSMList(this.caListGridData);
                     }
                     this.domain.currentSupplierNumber = data.smRecord.vnumber;
+                    this.domain.supplierBusinessUnit = data.smRecord.businessUnit;
                     this.loadGVendor();
                     this.formatDate();
                     this.eraseRedBorders();
@@ -854,7 +856,7 @@ getSupplierSubtiers(){
     loadGVendor(){
         let gVendorRequestDto = {
             vnumber: this.domain.currentSupplierNumber,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.domain.supplierBusinessUnit
         };
         this.dataService.getGVendor(gVendorRequestDto)
                 .then(data => {
