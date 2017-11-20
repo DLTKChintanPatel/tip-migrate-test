@@ -260,143 +260,94 @@ public class SupplierPerformanceService {
                 BaseVendorRate baseVendorRate = supplierPerformanceDAO.getSupplierRating(spSupplierSearch,
                         request.getRatingMonth(), request.getRatingYear(), request.getBusinessUnit(), null);
                 
-                List<SrDelivery> srDeliveries = new ArrayList<>();
-                
                 spSupplierSearch.setDebugMode(request.getDebugMode());
                 spSupplierSearch.setRatingExists(!isNull(baseVendorRate));
-                if (!spSupplierSearch.isRatingExists() || request.getDebugMode()) {
-                    List<GVendorSites> supplierSites = null;
-                    if ("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
-                        supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit());
-                    }
-                    
-//                    executeRatingModules(spSupplierSearch, request, srSetup, 
-//                            spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList,
-//                            startDateOfMonth, endDateOfMonth, firstResultPopulated, spResponse);
-//                    firstResultPopulated = true;
+                
+                /* Supplier Rating start */
+                List<SrDelivery> srDeliveries = new ArrayList<>();
+                
+                riDeliveries = supplierPerformanceReceivingService.executeRIDeliveryRating(
+                        spSupplierSearch, request, srSetup, spSupplierRatingResult, 
+                        srDeliveries, childBusinessUnitList, businessUnitMBUList,
+                        startDateOfMonth, endDateOfMonth);
 
-                    riDeliveries = supplierPerformanceReceivingService.executeRIDeliveryRating(
-                            spSupplierSearch, request, srSetup, spSupplierRatingResult, 
-                            srDeliveries, childBusinessUnitList, businessUnitMBUList,
-                            startDateOfMonth, endDateOfMonth);
-                    
-                    riQualities = supplierPerformanceRIQualityService.executeRIQualityRating(
-                            spSupplierSearch, srSetup, spSupplierRatingResult, 
-                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                riQualities = supplierPerformanceRIQualityService.executeRIQualityRating(
+                        spSupplierSearch, srSetup, spSupplierRatingResult, 
+                        childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
 
-                    poDeliveries = supplierPerformancePoService.executePoDeliveryRating(
-                            spSupplierSearch, request, srSetup, spSupplierRatingResult, 
-                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-                    
-                    caTransactions = supplierPerformanceCaService.executeCaRating(
-                            spSupplierSearch, srSetup, spSupplierRatingResult, 
-                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-                    
-                    nonconformances = supplierPerformanceNonconformanceService.executeNcRating(
-                            spSupplierSearch, srSetup, spSupplierRatingResult, 
-                            childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-                    
-                    qualitativeRecords = supplierPerformanceQicService.executeQicRating(spSupplierSearch, 
-                            request, spSupplierRatingResult);
-                    
-                    carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, null);
-                    
-                    blendRates = supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
-                            request, srSetup, spSupplierRatingResult, false, "");
+                poDeliveries = supplierPerformancePoService.executePoDeliveryRating(
+                        spSupplierSearch, request, srSetup, spSupplierRatingResult, 
+                        childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
 
-                    
-                    saveVendorRating(spSupplierSearch, request, spSupplierRatingResult, srSetup, null);
-                    
-                    /* Qualitative rating can't be updated once insetred */
-                    if (!spSupplierSearch.isRatingExists() && !isNull(qualitativeRecords) 
-                            && !isNull(spSupplierRatingResult.getBaseVendorRate())
-                            && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber())) {
-                        saveVendorRateQic(qualitativeRecords);                        
-                    }
-                    
-                    if (!isNull(supplierSites) && !supplierSites.isEmpty()) {
-                        for (GVendorSites supplierSite : supplierSites) {
-                            if (!supplierSite.getSiteCode().equals(gBusinessUnit.getDefaultSiteCode())) {
-                                SpRatingResult spSiteRatingResult = new SpRatingResult();
-                                
-                                supplierPerformanceReceivingService.executeRISiteDeliveryRating(
-                                            spSupplierSearch, request, srSetup, 
-                                            riDeliveries, srDeliveries, supplierSite.getSiteCode(), spSiteRatingResult);
-                                
-                                supplierPerformanceRIQualityService.executeRISiteQualityRating(
-                                            spSupplierSearch.getCalcType(), request, srSetup, 
-                                            riQualities, supplierSite.getSiteCode(), spSiteRatingResult);
-                                
-                                supplierPerformancePoService.executePoSiteDeliveryRating(
-                                            spSupplierSearch, request, srSetup, 
-                                            poDeliveries, supplierSite.getSiteCode(), spSiteRatingResult);
-                                
-                                supplierPerformanceCaService.executeCaSiteRating(srSetup, caTransactions, 
-                                            supplierSite.getSiteCode(), spSiteRatingResult);
-                                
-                                supplierPerformanceNonconformanceService.executeNcSiteRating(srSetup, 
-                                            nonconformances, supplierSite.getSiteCode(), spSiteRatingResult);
-                                
-                                supplierPerformanceQicService.executeQicSiteRating(spSupplierSearch, 
-                                            request, qualitativeRecords, supplierSite.getSiteCode(), spSiteRatingResult);
-                                
-                                carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, supplierSite.getSiteCode());
-                                
-                                supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
-                                        request, srSetup, spSupplierRatingResult, true, supplierSite.getSiteCode());
-                                
-                                saveVendorRating(spSupplierSearch, request, spSiteRatingResult, srSetup, supplierSite.getSiteCode());
-                            }    
-                        }
-                    }    
+                caTransactions = supplierPerformanceCaService.executeCaRating(
+                        spSupplierSearch, srSetup, spSupplierRatingResult, 
+                        childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+
+                nonconformances = supplierPerformanceNonconformanceService.executeNcRating(
+                        spSupplierSearch, srSetup, spSupplierRatingResult, 
+                        childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+
+                qualitativeRecords = supplierPerformanceQicService.executeQicRating(spSupplierSearch, 
+                        request, spSupplierRatingResult);
+
+                carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, null);
+
+                blendRates = supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
+                        request, srSetup, spSupplierRatingResult, false, "");
+
+
+                saveVendorRating(spSupplierSearch, request, spSupplierRatingResult, srSetup, null);
+
+                /* Qualitative rating can't be updated once insetred */
+                if (!spSupplierSearch.isRatingExists() && !isNull(qualitativeRecords) 
+                        && !isNull(spSupplierRatingResult.getBaseVendorRate())
+                        && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber())) {
+                    saveVendorRateQic(qualitativeRecords);                        
                 }
-                else {  /* If rating already exists, bypass recalculation and return back the existing results to the client 
-                           We don't need to do this in cron */
-                    if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.UI.equals(request.getProcessType()) && !firstResultPopulated) {
-                        spSupplierRatingResult.setBaseVendorRate(baseVendorRate);
+                /* Supplier Rating end*/
 
-                        SrVendorRateActivity srVendorRateActivity = supplierPerformanceDAO.getSupplierRatingActivity(baseVendorRate, spSupplierSearch);
-                        spSupplierRatingResult.setSrVendorRateActivity(srVendorRateActivity);
-
-                        SrVendorRateQm srVendorRateQm = supplierPerformanceDAO.getSupplierRatingQm(baseVendorRate, spSupplierSearch);
-                        spSupplierRatingResult.setSrVendorRateQm(srVendorRateQm);
-
-//                        executeRatingModules(spSupplierSearch, request, srSetup, 
-//                                spSupplierRatingResult, childBusinessUnitList, businessUnitMBUList,
-//                                startDateOfMonth, endDateOfMonth, firstResultPopulated, spResponse);
-//                        firstResultPopulated = true;
-                    
-                        riDeliveries = supplierPerformanceReceivingService.executeRIDeliveryRating(
-                                spSupplierSearch, request, srSetup, spSupplierRatingResult, 
-                                srDeliveries, childBusinessUnitList, businessUnitMBUList,
-                                startDateOfMonth, endDateOfMonth);
-
-                        riQualities = supplierPerformanceRIQualityService.executeRIQualityRating(
-                                spSupplierSearch, srSetup, spSupplierRatingResult, 
-                                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-
-                        poDeliveries = supplierPerformancePoService.executePoDeliveryRating(
-                                spSupplierSearch, request, srSetup, spSupplierRatingResult, 
-                                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-                    
-                        caTransactions = supplierPerformanceCaService.executeCaRating(
-                                spSupplierSearch, srSetup, spSupplierRatingResult, 
-                                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-
-                        nonconformances = supplierPerformanceNonconformanceService.executeNcRating(
-                                spSupplierSearch, srSetup, spSupplierRatingResult, 
-                                childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-
-                        qualitativeRecords = supplierPerformanceQicService.executeQicRating(spSupplierSearch, 
-                                request, spSupplierRatingResult);
-
-                        carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, null);
-                        
-                        blendRates = supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
-                                request, srSetup, spSupplierRatingResult, false, "");
-                        
-                    }
+                /* Supplier Site Rating start */
+                List<GVendorSites> supplierSites = null;
+                if ("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+                    supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit());
                 }
+
+                if (!isNull(supplierSites) && !supplierSites.isEmpty()) {
+                    for (GVendorSites supplierSite : supplierSites) {
+                        if (!supplierSite.getSiteCode().equals(gBusinessUnit.getDefaultSiteCode())) {
+                            SpRatingResult spSiteRatingResult = new SpRatingResult();
+
+                            supplierPerformanceReceivingService.executeRISiteDeliveryRating(
+                                        spSupplierSearch, request, srSetup, 
+                                        riDeliveries, srDeliveries, supplierSite.getSiteCode(), spSiteRatingResult);
+
+                            supplierPerformanceRIQualityService.executeRISiteQualityRating(
+                                        spSupplierSearch.getCalcType(), request, srSetup, 
+                                        riQualities, supplierSite.getSiteCode(), spSiteRatingResult);
+
+                            supplierPerformancePoService.executePoSiteDeliveryRating(
+                                        spSupplierSearch, request, srSetup, 
+                                        poDeliveries, supplierSite.getSiteCode(), spSiteRatingResult);
+
+                            supplierPerformanceCaService.executeCaSiteRating(srSetup, caTransactions, 
+                                        supplierSite.getSiteCode(), spSiteRatingResult);
+
+                            supplierPerformanceNonconformanceService.executeNcSiteRating(srSetup, 
+                                        nonconformances, supplierSite.getSiteCode(), spSiteRatingResult);
+
+                            supplierPerformanceQicService.executeQicSiteRating(spSupplierSearch, 
+                                        request, qualitativeRecords, supplierSite.getSiteCode(), spSiteRatingResult);
+
+                            carryOverPriorMonthRating(spSupplierSearch, request, spSiteRatingResult, supplierSite.getSiteCode());
+
+                            supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
+                                    request, srSetup, spSiteRatingResult, true, supplierSite.getSiteCode());
+
+                            saveVendorRating(spSupplierSearch, request, spSiteRatingResult, srSetup, supplierSite.getSiteCode());
+                        }    
+                    }
+                }    
+                /* Supplier Site Rating end */
 
                 /* Return only the first rating result (Only Vendor level, no Site level) back to the client */
                 if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.UI.equals(request.getProcessType())
