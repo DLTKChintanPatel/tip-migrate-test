@@ -246,7 +246,7 @@ public class SupplierMasterService {
         
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
 
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(),buInfo.getParentBU(),req.getQueryRequirements());
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(), buInfo, req.getQueryRequirements());
         
         for(SupplierListResultDTO result : temp){
             if(result.getBusinessUnit().equals(req.getBusinessUnit()))

@@ -76,7 +76,47 @@ public class SupplierMasterDAO {
         return response;
     }
     
-    public List<SupplierListResultDTO> getSupplierList(String businessUnit,String parentBU, String queryRequest){
+    private void getRatingInfo(SupplierListResultDTO supplier, SupplierBySiteCodeDTO buInfo) {
+        StringBuilder sql = new StringBuilder(8192);
+        sql.append("select vr.overall, \n"); 
+        sql.append("       vr.o_3_month,  \n");
+        sql.append("       vr.o_6_month,  \n");
+        sql.append("       vr.o_12_month,  \n");
+        sql.append("       vr.q_overall,  \n");
+        sql.append("       vr.q_3_month,  \n");
+        sql.append("       vr.q_6_month,  \n");
+        sql.append("       vr.q_12_month  \n");
+        sql.append("from sr_vendor_rate vr  \n");
+        sql.append("where vr.v_number = :supplier \n");
+        sql.append("and vr.business_unit = :bu \n");
+        if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
+            sql.append("and vr.site_code = :site \n");
+        }
+        sql.append("order by vr.r_yr desc, vr.r_mnt desc\n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("bu", supplier.getBusinessUnit());
+        query.setParameter("supplier", supplier.getSupplier());
+        if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
+            query.setParameter("site", supplier.getSiteCode());
+        }
+        List<Object[]> queryResponse = query.list();
+        if ( queryResponse.size() > 0 ) {
+            Object[] item = queryResponse.get(0);
+            supplier.setOverall1Month((item[0] != null)?((BigDecimal)item[0]) : null);
+            supplier.setOverall3Month((item[1] != null)?((BigDecimal)item[1]) : null);
+            supplier.setOverall6Month((item[2] != null)?((BigDecimal)item[2]) : null);
+            supplier.setOverall12Month((item[3] != null)?((BigDecimal)item[3]) : null);
+            supplier.setQuality1Month((item[4] != null)?((BigDecimal)item[4]) : null);
+            supplier.setQuality3Month((item[5] != null)?((BigDecimal)item[5]) : null);
+            supplier.setQuality6Month((item[6] != null)?((BigDecimal)item[6]) : null);
+            supplier.setQuality12Month((item[7] != null)?((BigDecimal)item[7]) : null);
+        }
+        
+    }
+    
+    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, String queryRequest){
         
         StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER, \n");     //  0              
@@ -170,7 +210,7 @@ public class SupplierMasterDAO {
             }
         }
         sql.append(" WHERE G_VENDOR.R_STATUS = 'A' \n");
-        if ( StringUtils.isEmpty(parentBU) ) {
+        if ( StringUtils.isEmpty(buInfo.getParentBU()) ) {
             sql.append(" AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
         } else {
             sql.append(" AND (G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
@@ -189,8 +229,8 @@ public class SupplierMasterDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
-        if ( !StringUtils.isEmpty(parentBU) ) {
-            query.setParameter("parentBU", parentBU);
+        if ( !StringUtils.isEmpty(buInfo.getParentBU()) ) {
+            query.setParameter("parentBU", buInfo.getParentBU());
         }
         List<Object[]> queryResponse = query.list();
         List<SupplierListResultDTO> response = new ArrayList();
@@ -209,12 +249,12 @@ public class SupplierMasterDAO {
             supplier.setDeliveryRating((String)item[7]);
             supplier.setPriceRating((String)item[8]);
             supplier.setOtherRating((String)item[9]);
-            supplier.setOverall1Month((item[10] != null)?((BigDecimal)item[10]) : null);
-            supplier.setOverall3Month((item[11] != null)?((BigDecimal)item[11]) : null);
-            supplier.setOverall12Month((item[12] != null)?((BigDecimal)item[12]) : null);
-            supplier.setQuality1Month((item[13] != null)?((BigDecimal)item[13]) : null);
-            supplier.setQuality3Month((item[14] != null)?((BigDecimal)item[14]) : null);
-            supplier.setQuality12Month((item[15] != null)?((BigDecimal)item[15]) : null);
+//            supplier.setOverall1Month((item[10] != null)?((BigDecimal)item[10]) : null);
+//            supplier.setOverall3Month((item[11] != null)?((BigDecimal)item[11]) : null);
+//            supplier.setOverall12Month((item[12] != null)?((BigDecimal)item[12]) : null);
+//            supplier.setQuality1Month((item[13] != null)?((BigDecimal)item[13]) : null);
+//            supplier.setQuality3Month((item[14] != null)?((BigDecimal)item[14]) : null);
+//            supplier.setQuality12Month((item[15] != null)?((BigDecimal)item[15]) : null);
             supplier.setPerGoal((item[16] != null)?((BigDecimal)item[16]) : null);
             supplier.setNumericGoal((item[17] != null)?((BigDecimal)item[17]) : null);
             supplier.setSupplierType((String)item[18]);
@@ -224,8 +264,8 @@ public class SupplierMasterDAO {
             supplier.setRStatus((String)item[21]);
             supplier.setLastMonthRated((item[23] != null)?((BigDecimal)item[23]) : null);
             supplier.setLastYearRated((item[24] != null)?((BigDecimal)item[24]) : null);
-            supplier.setOverall6Month((item[26] != null)?((BigDecimal)item[26]) : null);
-            supplier.setQuality6Month((item[27] != null)?((BigDecimal)item[27]) : null);
+//            supplier.setOverall6Month((item[26] != null)?((BigDecimal)item[26]) : null);
+//            supplier.setQuality6Month((item[27] != null)?((BigDecimal)item[27]) : null);
             supplier.setBusinessUnit((String)item[28]);
             supplier.setSrCategory((String)item[30]);
             supplier.setPoYearToDate((item[31] != null)?((BigDecimal)item[31]) : null);
@@ -242,6 +282,8 @@ public class SupplierMasterDAO {
             supplier.setQualityContactPhone((String)item[51]);
             supplier.setQualityContactEmail((String)item[52]);
             supplier.setSiteCode((String)item[53]);
+            
+            getRatingInfo(supplier, buInfo);
             
            response.add(supplier);
         }
