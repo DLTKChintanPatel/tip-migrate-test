@@ -1466,10 +1466,6 @@ drawAsterisks() {
     });
 return whereClause;
 }
-            }     
-        });
-        return whereClause;
-    }
 
     validateQueryBuilderRequiredFields() {
         let isValid = true;
