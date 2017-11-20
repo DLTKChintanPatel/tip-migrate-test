@@ -30,13 +30,13 @@ class SmReportSetupController extends SupplierMasterController {
         }
 
 
-        if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode) {
-
+        if (this.domain.currentSupplierNumber && this.domain.supplierBusinessUnit && this.domain.currentSiteCode) {
+            $log.info("getting report setup info")
             let vendorReportSetupRequestDTO = {
-                businessUnit: this.userData.businessUnit,
-                siteCode: this.domain.smRecords.smResults.siteCode,
-                supplierNumber: this.domain.smRecords.smResults.supplier,
-                rStatus: this.domain.smRecords.smResults.rstatus
+                businessUnit: this.domain.supplierBusinessUnit,
+                siteCode: this.domain.currentSiteCode,
+                supplierNumber: this.domain.currentSupplierNumber,
+                rStatus: "A"
             };
             this.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
                 .then(data => {
@@ -53,6 +53,25 @@ class SmReportSetupController extends SupplierMasterController {
             this.emptySiteInfo();
             this.setDefaultValues();
         }
+
+        $scope.$on('SITE_CODE_CHANGED', (event) => {
+            $log.info("smReportSetup SITE_CODE_CHANGED");
+            let vendorReportSetupRequestDTO = {
+                businessUnit: this.domain.supplierBusinessUnit,
+                siteCode: this.domain.currentSiteCode,
+                supplierNumber: this.domain.currentSupplierNumber,
+                rStatus: "A"
+            };
+            this.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
+                .then(data => {
+                    this.smRecord = data.data;
+                    this.smRecord.isSmUpdating = "T";
+                    this.smRecord.isSmCreating = "F";
+                    this.smRecord.isCommentsRevised = "F";
+                    this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
+                    this.loadUILayout();
+                });
+        });
     }
 
     activate() {
@@ -90,10 +109,10 @@ class SmReportSetupController extends SupplierMasterController {
     //     this.defaultUiFields();
     //     let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
     //     this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-    //     this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);      
+    //     this.assignViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);      
     // }
 
-    assingViewDataSources(criticalView, adminDrawerView) {
+    assignViewDataSources(criticalView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(adminDrawerView);
 
@@ -273,7 +292,7 @@ class SmReportSetupController extends SupplierMasterController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.eraseRedBorders();
-                        this.assingViewDataSources(this.criticalView, this.adminDrawerView);
+                        this.assignViewDataSources(this.criticalView, this.adminDrawerView);
                     }
                 });
         } else {
@@ -333,7 +352,7 @@ class SmReportSetupController extends SupplierMasterController {
             loginId: this.userData.loginId,
             screenName: 'smReportSetup',
             typeCode: smType,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.domain.supplierBusinessUnit
         }
         super.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
@@ -357,7 +376,7 @@ class SmReportSetupController extends SupplierMasterController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assingViewDataSources(this.criticalView, this.adminDrawerView);
+            this.assignViewDataSources(this.criticalView, this.adminDrawerView);
             let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if (this.smRecord) {
@@ -469,7 +488,7 @@ class SmReportSetupController extends SupplierMasterController {
         $log.info('updateViews');
         this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
         this.loadMemoText();
-        this.assingViewDataSources(this.criticalView, this.adminDrawerView);
+        this.assignViewDataSources(this.criticalView, this.adminDrawerView);
     }
 
     setScreenViewOnly() {

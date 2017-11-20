@@ -151,7 +151,7 @@ class SmStatusUpdateController extends SupplierMasterController {
             loginId : this.userData.loginId,
             supplierNumber : this.suppliermasterSelectedRow.supplier,
             siteCode : this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode(): null,            
-            businessUnit : this.userData.businessUnit,
+            businessUnit : this.domain.supplierBusinessUnit,
             masterBusinessUnit : this.userData.masterBusinessUnit,
             manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
             defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode

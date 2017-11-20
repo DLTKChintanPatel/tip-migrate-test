@@ -439,7 +439,7 @@ class SmGeneralController extends SupplierMasterController {
                 smRecordParms.attachmentGrp = this.smRecord.attachmentGrp;
                 smRecordParms.supplierStatus = this.smRecord.supplierStatus;   
                 smRecordParms.fromHost = this.smRecord.fromHost;
-                this.domain.setCurrentSiteCode('');        
+                this.domain.setCurrentSiteCode(''); 
                }                  
     
             this.smGeneralService.saveSmGeneral(smRecordParms)
@@ -462,8 +462,7 @@ class SmGeneralController extends SupplierMasterController {
                        // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
                         // this.domain.setSMList(this.caListGridData);
                     }
-                    this.domain.currentSupplierNumber = data.smRecord.vnumber;
-                    this.domain.supplierBusinessUnit = data.smRecord.businessUnit;
+                    this.domain.setCurrentSupplier(this.smrecord);
                     this.loadGVendor();
                     this.formatDate();
                     this.eraseRedBorders();

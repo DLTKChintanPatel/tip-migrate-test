@@ -37,9 +37,9 @@ class SmSurveyResultsController extends SupplierMasterController {
         var curSite = this.domain.getCurrentSiteCode();
         if (this.domain.smRecords.smResults && curSite) {
             let vendorSurveyRequestDTO = {
-                    businessUnit: this.domain.smRecords.smResults.businessUnit,
+                    businessUnit: this.domain.supplierBusinessUnit,
                     siteCode: curSite,
-                    supplierNumber: this.domain.smRecords.smResults.supplier
+                    supplierNumber: this.domain.currentSupplierName
             };
             this.dataService.getSurveyRecord(vendorSurveyRequestDTO)
                 .then(data => {
@@ -278,7 +278,7 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     saveData() {
         if(this.validateRequiredField()){
-            this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.userData.businessUnit;
+            this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.domain.supplierBusinessUnit;
             let smRecordParams = angular.copy(this.smRecord);
             this.formatDateForDB(smRecordParams);   
             smRecordParams.siteCode = this.domain.currentSiteCode;

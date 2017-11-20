@@ -201,7 +201,7 @@ activate() {
 
      loadSMCommodityGrid() {
         let commodityRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.domain.supplierBusinessUnit,
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
         };

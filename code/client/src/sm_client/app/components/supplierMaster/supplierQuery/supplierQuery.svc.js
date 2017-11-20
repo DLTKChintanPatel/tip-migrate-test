@@ -321,22 +321,22 @@ class supplierQueryService {
             {
                 alignment: 'center',
                 dataField: 'quality1Month',
-                caption: lang.OVERALL_1_MONTH
+                caption: lang.QUALITY_1_MONTH
             },
             {
                 alignment: 'center',
                 dataField: 'quality3Month',
-                caption: lang.OVERALL_3_MONTH
+                caption: lang.QUALITY_3_MONTH
             },
             {
                 alignment: 'center',
                 dataField: 'quality6Month',
-                caption: lang.OVERALL_6_MONTH
+                caption: lang.QUALITY_6_MONTH
             },
             {
                 alignment: 'center',
                 dataField: 'quality12Month',
-                caption: lang.OVERALL_12_MONTH
+                caption: lang.QUALITY_12_MONTH
             },
             {
                 alignment: 'center',

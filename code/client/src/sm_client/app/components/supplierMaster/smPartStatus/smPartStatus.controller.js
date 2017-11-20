@@ -269,7 +269,7 @@ class SmPartStatusController extends SupplierMasterController {
 
     loadSMPartStatusGrid() {
         let partStatusRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.domain.supplierBusinessUnit,
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
         };

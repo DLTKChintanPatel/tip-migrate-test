@@ -86,7 +86,7 @@ class SmRatingHistoryController extends SupplierMasterController {
         let params = {
             supplier: this.domain.currentSupplierNumber,
             siteCode: this.domain.getCurrentSiteCode(),
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.domain.supplierBusinessUnit,
             securityGroups: this.userData.securityGroups
         }
         this.smRatingHistoryGridData = this.smRatingHistoryService.getSMRatingHistoryData(params)
