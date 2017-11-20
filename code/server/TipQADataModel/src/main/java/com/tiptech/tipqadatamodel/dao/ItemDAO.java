@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -386,9 +387,7 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("component", llPartNumber));
-        if (llComponentBomConfigID == null) {
-            cr.add(Restrictions.isNull("lLComponentBomConfigId"));
-        } else {
+        if(!StringHelper.isNullorEmpty(llComponentBomConfigID)) {
             cr.add(Restrictions.eq("lLComponentBomConfigId", llComponentBomConfigID));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
