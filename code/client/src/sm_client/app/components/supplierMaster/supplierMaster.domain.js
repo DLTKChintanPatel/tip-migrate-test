@@ -127,6 +127,7 @@ class SupplierMasterDomain {
     setCurrentSupplier(currentSupplier){
         this.currentSupplier = currentSupplier;
         this.currentSupplierNumber = this.currentSupplier.supplier;
+        this.supplierBusinessUnit = this.currentSupplier.businessUnit;
     }
 
     static factory () {

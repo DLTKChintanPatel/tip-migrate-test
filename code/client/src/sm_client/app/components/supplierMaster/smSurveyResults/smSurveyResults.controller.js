@@ -16,6 +16,11 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.isSmViewOnly = !this.internalUser;
         this.activate();        
         this.loadSurveyResults();
+
+        $scope.$on('SITE_CODE_CHANGED', (event) => {
+            $log.info("ncIdent SITE_CODE_CHANGED");
+            this.loadSurveyResults();
+        });
     }
     
     activate() {
@@ -29,14 +34,16 @@ class SmSurveyResultsController extends SupplierMasterController {
     }
 
     loadSurveyResults() {
-        if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode){
+        var curSite = this.domain.getCurrentSiteCode();
+        if (this.domain.smRecords.smResults && curSite) {
             let vendorSurveyRequestDTO = {
-                    businessUnit: this.userData.businessUnit,
-                    siteCode: this.domain.smRecords.smResults.siteCode,
+                    businessUnit: this.domain.smRecords.smResults.businessUnit,
+                    siteCode: curSite,
                     supplierNumber: this.domain.smRecords.smResults.supplier
             };
             this.dataService.getSurveyRecord(vendorSurveyRequestDTO)
                 .then(data => {
+                    $log.info("loadSurveyResults: " + data);
                     this.smRecord = data.data; 
                     this.smRecord.isSmUpdating = "T";
                     this.smRecord.isSmCreating = "F";
@@ -152,7 +159,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "sfollowDue"
+                bindValue: "SFollowDue"
             },   
             {
                 id: "pcntMaxWeighted",
@@ -186,7 +193,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "sfollowDone"
+                bindValue: "SFollowDone"
             },
             {
                 id: "pcntPassed",
@@ -273,7 +280,8 @@ class SmSurveyResultsController extends SupplierMasterController {
         if(this.validateRequiredField()){
             this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
-            this.formatDateForDB(smRecordParams);            
+            this.formatDateForDB(smRecordParams);   
+            smRecordParams.siteCode = this.domain.currentSiteCode;
             this.smSurveyResultsService.saveSmSurveyResults(smRecordParams)
                 .then(data => {
                     $log.info('Received: ', data);
@@ -302,11 +310,14 @@ class SmSurveyResultsController extends SupplierMasterController {
     /**Validate required fields */
     validateRequiredField() {
         let isValid = true;
+        if(!this.domain.currentSiteCode) {
+            isValid = false;
+        }
         if(this.lookUpUIElementById["certificationFlag"].isRequired && !this.smRecord.certificationFlag){
-            isValid = isValid ? false : isValid;
+            isValid = false;
         }
         if(!this.smRecord.skipLotUseSupplier){
-            isValid = isValid ? false : isValid;
+            isValid = false;
         }
         if(!isValid){
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
