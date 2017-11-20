@@ -99,6 +99,7 @@ class SmAddressController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "dfltIntQualContactLoginId",
+                ngBlurEventName: "validateInternalContact"
             },
             {
                 id: "entidDCageCode",
@@ -419,7 +420,7 @@ class SmAddressController extends SupplierMasterController {
                         this.eraseRedBorders();
                         this.assingViewDataSources(this.criticalView, this.adminDrawerView);
                     }
-                this.setHeaderInfo(this.smRecord);                        
+                // this.setHeaderInfo(this.smRecord);                        
                 });
         }else{
             this.drawRedBorders();
@@ -677,7 +678,22 @@ class SmAddressController extends SupplierMasterController {
                 this.smRecord.isSmCreating = "F";
                 this.loadUILayout();    
         });
-    }      
+    }
+    
+    validateInternalContact(){
+        if(this.smRecord.dfltIntQualContactLoginId){
+            let params ={
+                loginId: this.smRecord.dfltIntQualContactLoginId,
+                businessUnit: this.userData.businessUnit,
+            }
+            this.smAddressService.validateInternalContact(params).then(data =>{
+                if(data.message.includes("Invalid")){
+                    this.warningMessage = this.vari[0].INVALID_INTERNAL_CONTACT
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+    }
 }
 
 export default SmAddressController;
