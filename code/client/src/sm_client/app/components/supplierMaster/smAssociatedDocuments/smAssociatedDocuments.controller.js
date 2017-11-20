@@ -8,8 +8,8 @@ import ComponentController from '../../components.controller';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
-    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $uibModal, restService) {
-        super('smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $uibModal);
+    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, restService) {
+        super('smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
 
         this.location = $location;
         this.restService = restService;
@@ -25,8 +25,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smDomainData = {};
         this.smRecord = {};
         var thisScope = $scope;
-        this.$uibModal = $uibModal;
-
+     
         $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         });
@@ -48,11 +47,10 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smAssociatedDocumentsService.getListGridColumns(this.vari[0]);
         gridConfig['selection'] = { mode: 'single' };
-        gridConfig['editing'] = { mode: 'row', editEnabled: true };
-        gridConfig['bindingOptions'] = {
+        gridConfig['editing'] =  { mode: 'row', editEnabled: false};
+        gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false
+            'editing.allowAdding': 'vm.gridcanedit'
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
@@ -71,26 +69,52 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-            if (e.selectedRowsData.length) {
+          /*   if (e.selectedRowsData.length) {
                 this.currentIndex = this.smAssociatedDocumentsGridData.indexOf(e.selectedRowsData[0]);
-            }
+            } */
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+
+            var dmsn = e.data.dmsn;
+            if (dmsn===undefined){
+                e.cancel = true;
+                return;                                
+            }
+
             self.domain.setDomainData(e.data);
             let dmDocumentDownloadRequestDTO = {
-                dmsn: e.data.dmsn,
-                docRev: e.data.docRev,
-                fileName: e.data.documentIdentifier,
-                businessUnit: this.userData.businessUnit
+               dmsn: e.data.dmsn,
+               docRev: e.data.docRev,
+               fileName: e.data.documentIdentifier,
+               businessUnit: this.userData.businessUnit
             };
             this.showDocument(dmDocumentDownloadRequestDTO);
 
         }
         gridConfig['customizeColumns'] = (columns) => {
         }
+                
         gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
+            $log.info('onRowRemoving', e);            
+            this.rowToDelete = e.data;
+            let dmDocumentSaveRequestDTO = {
+                businessUnit: this.userData.businessUnit,
+                dmsn: this.rowToDelete.dmsn,
+                siteCode: this.domain.currentSiteCode,
+                supplier: this.domain.currentSupplierNumber
+            }
+
+            
+            this.dataService.deleteGDmVendorRel(dmDocumentSaveRequestDTO)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }
+                $log.info('row deleted');
+            });    
+    
         }
         gridConfig['onInitNewRow'] = (e) => {
 
@@ -109,6 +133,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             e.data.dmTypeCode = 'DM';
             e.component.columnOption("dmTypeCode", "allowEditing", false);
 
+            e.data.dmsn = undefined;
             this.newRow = e.data;
             this.newRow.supplierNumber = this.domain.currentSupplierNumber;
             this.newRow.siteCode = this.domain.currentSiteCode;
@@ -125,13 +150,18 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
-
-            this.validateDmsn(e.data.dmsn);
-        }
+            
+            var dmsn = e.data.dmsn;
+            if (dmsn===undefined){
+                e.cancel = true;                                
+            } else {
+                this.validateDmsn(dmsn);
+            }
+}
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
-
-        }
+            this.loadSMAssociatedDocumentsGrid();
+       }
 
         gridConfig['rowUpdating'] = (e) => {
             $.each(e, function (index, col) {
@@ -170,6 +200,13 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
     validateDmsn(dmsn) {
 
+        if (dmsn === undefined){
+            this.warningMessage = "Invalid DMSN";
+            angular.element('#warningMess').modal('show');
+            this.loadSMAssociatedDocumentsGrid();
+            return;
+        }
+
         let associatedDocumentsRequestDTO = {
             businessUnit: this.userData.businessUnit,
             dmsn: dmsn
@@ -184,10 +221,10 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                     if (!data.data.success) {
                         this.warningMessage = "Invalid DMSN";
                         angular.element('#warningMess').modal('show');
-                        this.loadSMAssociatedDocumentsGrid();
                     } else {
                         this.addVendorRel(dmsn);
                     }
+                    this.loadSMAssociatedDocumentsGrid();
                 }
             });
     }
@@ -290,57 +327,10 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         };
     }
 
-    showModal(modalSettings) {
-
-        var modalController = function (thisScope, $uibModalInstance) {
-            thisScope.modalHeader = modalSettings.modalHeader;
-            thisScope.modalMessage = modalSettings.modalMessage;
-            thisScope.canShowCancel = modalSettings.canShowCancel;
-            thisScope.modalOkText = modalSettings.modalOkText;
-            thisScope.modalCancelText = modalSettings.modalCancelText;
-
-            thisScope.ok = function () {
-                $uibModalInstance.close('ok');
-            };
-
-            thisScope.cancel = function () {
-                $uibModalInstance.dismiss('cancel');
-            };
-        };
-
-        modalController.$inject = ['$scope', '$uibModalInstance'];
-
-        return this.$uibModal.open({
-            animation: true,
-            templateUrl: 'modalMessage.html',
-            controller: modalController,
-            size: 'sm',
-            backdrop: 'static'
-        });
-
-    }
-
     showDocument(data) {
-        var message = '?';
-
-
-        var modalSettings = this.getDefaultModalSettings();
-        modalSettings.modalHeader = "Warning:";
-        modalSettings.canShowCancel = true;
-
-        if (message != '') {
-            message = message + '\n\nDo you wish to open and view this document?';
-            modalSettings.modalMessage = message;
-            let modalInstance = this.showModal(modalSettings);
-
-            modalInstance.result.then(() => {
-                this.docData = this.downloadFile(data);
-            }, () => {
-                angular.element('#docData').modal('show');
-            });
-        } else {
-            this.downloadFile(data);
-        }
+        //this.warningMessage = "Do you want to download file?";
+        //angular.element('#warningMess').modal('show');
+        this.downloadFile(data);
     }
 
     downloadFile(data) {

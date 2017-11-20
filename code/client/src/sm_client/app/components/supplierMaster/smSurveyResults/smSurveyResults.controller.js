@@ -52,6 +52,11 @@ class SmSurveyResultsController extends SupplierMasterController {
                     this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;  
                     this.loadMemoText();
                     this.formatDateForScreen();
+                    if(data.data.supplier==null){
+                        this.smRecord.isSmUpdating = "F";
+                        this.smRecord.isSmCreating = "T";
+                        this.emptySiteInfo();                                    
+                    }
                     if (this.isSmViewOnly)
                     {
                         this.setScreenViewOnly();
@@ -278,8 +283,9 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     saveData() {
         if(this.validateRequiredField()){
-            this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.domain.supplierBusinessUnit;
-            let smRecordParams = angular.copy(this.smRecord);
+            this.smRecord.siteCode = this.domain.currentSiteCode;
+            this.smRecord.supplier = this.domain.currentSupplierNumber;
+            this.smRecord.businessUnit = this.domain.supplierBusinessUnit;let smRecordParams = angular.copy(this.smRecord);
             this.formatDateForDB(smRecordParams);   
             smRecordParams.siteCode = this.domain.currentSiteCode;
             this.smSurveyResultsService.saveSmSurveyResults(smRecordParams)
@@ -376,14 +382,14 @@ emptySiteInfo(){
             this.smRecord.sfollowDue = null;
             this.smRecord.sfollowDone = null;
             this.smRecord.appClass = '';
-            this.smRecord.certificationFlag = '';
+            this.smRecord.certificationFlag = 'F';
             this.smRecord.amsn = 0;
             this.smRecord.pcntMaxWeighted = 0;
             this.smRecord.pcntPassed = 0;
             this.smRecord.surveyMtsn = 0;
             this.smRecord.attachmentGrp = 0;
-            this.smRecord.skipLotUseSupplier = '';
-            this.smRecord.isCommentsRevised = "F";            
+            this.smRecord.skipLotUseSupplier = 'F';
+            this.smRecord.isCommentsRevised = 'F';            
         }
     
         setDefaultValues(){
