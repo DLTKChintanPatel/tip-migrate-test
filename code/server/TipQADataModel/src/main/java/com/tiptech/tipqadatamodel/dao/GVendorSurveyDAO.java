@@ -7,6 +7,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -23,6 +25,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GVendorSurveyDAO")
 @Transactional
 public class GVendorSurveyDAO {
+    final static Logger logger = LogManager.getLogger(GVendorSurveyDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
         
@@ -69,10 +73,12 @@ public class GVendorSurveyDAO {
        }
        GVendorSurvey surveyList = (GVendorSurvey) cr.uniqueResult();
        
+       logger.debug("GVendorSurvey: " + surveyList.toString());
        return surveyList;
     }
     
     public Boolean createOrUpdateVendorSurvey(GVendorSurvey vendorSurvey){
+        logger.debug("GVendorSurvey: " + vendorSurvey.toString());
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;

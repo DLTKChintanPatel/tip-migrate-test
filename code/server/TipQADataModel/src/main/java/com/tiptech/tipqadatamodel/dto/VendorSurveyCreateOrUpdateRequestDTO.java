@@ -32,10 +32,10 @@ public class VendorSurveyCreateOrUpdateRequestDTO {
     private String surveyBy;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date SFollowDue;
+    private Date sfollowDue;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date SFollowDone;
+    private Date sfollowDone;
     private String appClass;
     private String certificationFlag;
     private Long amsn;
@@ -112,19 +112,19 @@ public class VendorSurveyCreateOrUpdateRequestDTO {
     public void setSurveyBy(String surveyBy) {
         this.surveyBy = surveyBy;
     }
-    public Date getSFollowDue() {
-        return this.SFollowDue;
+    public Date getSfollowDue() {
+        return this.sfollowDue;
     }
     
-    public void setSFollowDue(Date SFollowDue) {
-        this.SFollowDue = SFollowDue;
+    public void setSfollowDue(Date SFollowDue) {
+        this.sfollowDue = SFollowDue;
     }
-    public Date getSFollowDone() {
-        return this.SFollowDone;
+    public Date getSfollowDone() {
+        return this.sfollowDone;
     }
     
-    public void setSFollowDone(Date SFollowDone) {
-        this.SFollowDone = SFollowDone;
+    public void setSfollowDone(Date SFollowDone) {
+        this.sfollowDone = SFollowDone;
     }
     public String getAppClass() {
         return this.appClass;

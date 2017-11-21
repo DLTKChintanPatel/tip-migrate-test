@@ -122,21 +122,36 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
 //        cr.add(Restrictions.eq("businessUnit", businessUnit));
 //        List<SrPCodes> capabilityCodes = cr.list();
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT SR_P_CODES.PROCESS_CODE, SR_P_CODES.ADD_DATE, SR_P_CODES.ATTACHMENT_GRP, SR_P_CODES.LOGIN_ID, SR_P_CODES.SUPPLIER_NUMBER, SR_P_CODES.BUSINESS_UNIT, SR_P_CODES.ORIG_BUSINESS_UNIT, SR_P_CODES.PROCESS_MTSN, SR_P_CODES.R_STATUS, SR_P_CODES.SITE_CODE, SR_P_CODES.SR_P_CODES_PK, SR_P_CODES.STATUS ,G_PROCESS_CODES.PROCESS_DESC, SR_P_CODE_STATUS.STATUS_DESC, G_PROCESS_CODES.PROCESS_SPEC, G_PROCESS_CODES.PROCESS_S_REV, G_PROCESS_CODES.PROCESS_CATEGORY, G_PROCESS_CODES.PROCESS_INT_S, G_PROCESS_CODES.PROCESS_INT_S_REV\n" +
-                "        FROM SR_P_CODES\n" +
-                "        LEFT JOIN SR_P_CODE_STATUS ON\n" +
-                "          (SR_P_CODES.STATUS = SR_P_CODE_STATUS.STATUS_CODE) AND\n" +
-                "          (SR_P_CODE_STATUS.BUSINESS_UNIT in (:BUSINESS_UNIT_LIST))\n" +
-                "        LEFT JOIN G_PROCESS_CODES ON\n" +
-                "          (SR_P_CODES.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE) AND\n" +
-                "          (G_PROCESS_CODES.BUSINESS_UNIT in (:BUSINESS_UNIT_LIST))\n" +
-                "        WHERE \n" +
-                "          SR_P_CODES.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND \n" +
-                "          SR_P_CODES.R_STATUS = 'A' AND \n" +
-                "          SR_P_CODES.BUSINESS_UNIT = :BUSINESS_UNIT AND \n" +
-                "          SUPPLIER_NUMBER = :SUPPLIER AND \n" +
-                "          SITE_CODE = :SUPPLIER_SITE \n" +
-                "          ORDER BY SR_P_CODES.SR_P_CODES_PK DESC");
+        sql.append("SELECT SR_P_CODES.PROCESS_CODE, \n");
+        sql.append("SR_P_CODES.ADD_DATE, \n");
+        sql.append("SR_P_CODES.ATTACHMENT_GRP, \n");
+        sql.append("SR_P_CODES.LOGIN_ID, \n");
+        sql.append("SR_P_CODES.SUPPLIER_NUMBER, \n");
+        sql.append("SR_P_CODES.BUSINESS_UNIT, \n");
+        sql.append("SR_P_CODES.ORIG_BUSINESS_UNIT, \n");
+        sql.append("SR_P_CODES.PROCESS_MTSN, \n");
+        sql.append("SR_P_CODES.R_STATUS, \n");
+        sql.append("SR_P_CODES.SITE_CODE, \n");
+        sql.append("SR_P_CODES.SR_P_CODES_PK, \n");
+        sql.append("SR_P_CODES.STATUS, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_DESC, \n");
+        sql.append("SR_P_CODE_STATUS.STATUS_DESC, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_SPEC, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_S_REV, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_CATEGORY, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_INT_S, \n");
+        sql.append("G_PROCESS_CODES.PROCESS_INT_S_REV \n");
+        sql.append("FROM SR_P_CODES\n" );
+        sql.append("LEFT JOIN SR_P_CODE_STATUS ON SR_P_CODES.STATUS = SR_P_CODE_STATUS.STATUS_CODE \n");
+        sql.append("    AND SR_P_CODE_STATUS.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n");
+        sql.append("    AND SR_P_CODE_STATUS.R_STATUS = 'A' \n");
+        sql.append("LEFT JOIN G_PROCESS_CODES ON SR_P_CODES.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE  \n");
+        sql.append("    AND G_PROCESS_CODES.BUSINESS_UNIT = SR_P_CODES.ORIG_BUSINESS_UNIT \n");
+        sql.append("WHERE SR_P_CODES.R_STATUS = 'A' \n");
+        sql.append("AND SR_P_CODES.BUSINESS_UNIT = :BUSINESS_UNIT \n");
+        sql.append("AND SUPPLIER_NUMBER = :SUPPLIER \n");
+        sql.append("AND SITE_CODE = :SUPPLIER_SITE \n");
+        sql.append("ORDER BY SR_P_CODES.SR_P_CODES_PK DESC");
        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

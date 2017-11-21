@@ -30,10 +30,10 @@ public class GVendorSurvey  implements java.io.Serializable {
      private String surveyBy;
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date SFollowDue;
+     private Date sfollowDue;
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date SFollowDone;
+     private Date sfollowDone;
      private String appClass;
      private String certificationFlag;
      private Long amsn;
@@ -56,7 +56,7 @@ public class GVendorSurvey  implements java.io.Serializable {
         this.attachmentGrp = attachmentGrp;
         this.skipLotUseSupplier = skipLotUseSupplier;
     }
-    public GVendorSurvey(long GVendorSurveyPk, String supplier, String siteCode, String businessUnit, Date surveyLast, Date surveyNext, String surveyType, String surveyReq, String surveyBy, Date SFollowDue, Date SFollowDone, String appClass, String certificationFlag, Long amsn, BigDecimal pcntMaxWeighted, BigDecimal pcntPassed, Long surveyMtsn, long attachmentGrp, String skipLotUseSupplier) {
+    public GVendorSurvey(long GVendorSurveyPk, String supplier, String siteCode, String businessUnit, Date surveyLast, Date surveyNext, String surveyType, String surveyReq, String surveyBy, Date sFollowDue, Date sFollowDone, String appClass, String certificationFlag, Long amsn, BigDecimal pcntMaxWeighted, BigDecimal pcntPassed, Long surveyMtsn, long attachmentGrp, String skipLotUseSupplier) {
        this.GVendorSurveyPk = GVendorSurveyPk;
        this.supplier = supplier;
        this.siteCode = siteCode;
@@ -66,8 +66,8 @@ public class GVendorSurvey  implements java.io.Serializable {
        this.surveyType = surveyType;
        this.surveyReq = surveyReq;
        this.surveyBy = surveyBy;
-       this.SFollowDue = SFollowDue;
-       this.SFollowDone = SFollowDone;
+       this.sfollowDue = sFollowDue;
+       this.sfollowDone = sFollowDone;
        this.appClass = appClass;
        this.certificationFlag = certificationFlag;
        this.amsn = amsn;
@@ -141,19 +141,19 @@ public class GVendorSurvey  implements java.io.Serializable {
     public void setSurveyBy(String surveyBy) {
         this.surveyBy = surveyBy;
     }
-    public Date getSFollowDue() {
-        return this.SFollowDue;
+    public Date getSfollowDue() {
+        return this.sfollowDue;
     }
     
-    public void setSFollowDue(Date SFollowDue) {
-        this.SFollowDue = SFollowDue;
+    public void setSfollowDue(Date sFollowDue) {
+        this.sfollowDue = sFollowDue;
     }
-    public Date getSFollowDone() {
-        return this.SFollowDone;
+    public Date getSfollowDone() {
+        return this.sfollowDone;
     }
     
-    public void setSFollowDone(Date SFollowDone) {
-        this.SFollowDone = SFollowDone;
+    public void setSfollowDone(Date sFollowDone) {
+        this.sfollowDone = sFollowDone;
     }
     public String getAppClass() {
         return this.appClass;
