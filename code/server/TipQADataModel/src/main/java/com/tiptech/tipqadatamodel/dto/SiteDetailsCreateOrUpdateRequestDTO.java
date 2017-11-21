@@ -523,7 +523,7 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
     public void setDfltIntQualContactLoginId(String dfltIntQualContactLoginId) {
         this.dfltIntQualContactLoginId = dfltIntQualContactLoginId;
     }
-    
+
     public String getRStatus() {
         return RStatus;
     }
@@ -532,5 +532,6 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
         this.RStatus = RStatus;
     }
 
+    
     
 }

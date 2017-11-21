@@ -29,10 +29,10 @@ public class GCommCodeDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<GCommCode> getCommCodeList (String businessUnit){
+     public List<GCommCode> getCommCodeList (List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCommCode.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<GCommCode> commCodes = cr.list();   
         return commCodes;
       }

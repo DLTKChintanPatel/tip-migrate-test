@@ -229,13 +229,17 @@ public class SiteDetailsResultDTO {
     public void setContact2Email(String contact2Email) {
         this.contact2Email = contact2Email;
     }
+
     public String getRStatus() {
         return this.RStatus;
     }
-    
+
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
+
+
+    
     public String getAdd4() {
         return this.add4;
     }
