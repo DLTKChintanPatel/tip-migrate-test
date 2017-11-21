@@ -14,9 +14,9 @@ class NcListController extends NonconformanceController {
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
-        this.internalUser = (this.userData.restrictSupplier == null? true:false);
+        this.internalUserOrAdmin = (this.userData.restrictSupplier == null? true:false);
         this.parentScope = $scope.$parent.$parent.vm;
-        if(this.internalUser){
+        if(this.internalUserOrAdmin){
             this.qyeryButton = true;
         }else{
             this.qyeryButton = false;

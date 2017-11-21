@@ -15,7 +15,7 @@ class smAddressService {
     }
 
     validateInternalContact(params){
-        return this.dataService.validateAssignToData(params, true).then(result => result.data);
+        return this.dataService.validateAssignToData(params).then(result => result.data);
     }
 
     static factory(dataService) {

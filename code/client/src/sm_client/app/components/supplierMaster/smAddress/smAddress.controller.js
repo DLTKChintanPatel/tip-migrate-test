@@ -677,9 +677,10 @@ class SmAddressController extends SupplierMasterController {
                 businessUnit: this.userData.businessUnit,
             }
             this.smAddressService.validateInternalContact(params).then(data =>{
-                if(data.message.includes("Invalid")){
+                if(data.message && data.message.includes("Invalid")){
                     this.warningMessage = this.vari[0].INVALID_INTERNAL_CONTACT
                     angular.element('#warningMess').modal('show');
+                    this.smRecord.dfltIntQualContactLoginId = ""
                 }
             });
         }
