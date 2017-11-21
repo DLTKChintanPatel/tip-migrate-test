@@ -58,11 +58,6 @@
                 (This is not a required field within the system.)</comment>
       </column>
     </property>
-    <property name="shelfLifeExpire" type="timestamp">
-      <column length="7" name="SHELF_LIFE_EXPIRE">
-        <comment>Date Shelf Life Expiration: The date, according to the Shelf Life Expiration in Days, a product will expire.</comment>
-      </column>
-    </property>
     <property name="transtat" type="string">
       <column length="1" name="TRANSTAT">
         <comment>Interface Transaction Status: R - Received (into interface table)P - Processing (via the TIPQA Interface Process)C - Completed (transaction by TIPQA

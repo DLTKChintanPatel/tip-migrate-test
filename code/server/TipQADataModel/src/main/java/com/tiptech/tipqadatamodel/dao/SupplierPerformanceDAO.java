@@ -216,7 +216,7 @@ public class SupplierPerformanceDAO {
     public void saveVendorRating(SpSupplierSearch spSupplierSearch, 
             SpRatingResult spRatingResult) throws Exception {
         
-        if (spSupplierSearch.isRatingExists() && spSupplierSearch.isDebugMode()) {
+        if (spSupplierSearch.isRatingExists()) {
             updateVendorRate(spSupplierSearch, spRatingResult);
         }
         else {

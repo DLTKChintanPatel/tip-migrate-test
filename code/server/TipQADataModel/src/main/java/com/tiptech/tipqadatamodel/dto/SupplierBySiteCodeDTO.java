@@ -13,7 +13,8 @@ public class SupplierBySiteCodeDTO {
     
     String activateSupplierBySiteCode;
     String buIsMaster;
-
+    String parentBU;
+    
     public String getActivateSupplierBySiteCode() {
         return activateSupplierBySiteCode;
     }
@@ -37,7 +38,5 @@ public class SupplierBySiteCodeDTO {
     public void setParentBU(String parentBU) {
         this.parentBU = parentBU;
     }
-    String parentBU;
-            
-    
+   
 }

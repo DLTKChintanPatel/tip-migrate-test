@@ -1,33 +1,44 @@
-package com.tiptech.tipqadatamodel.domain;
+package com.tiptech.tipqadatamodel.dto;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
 public class VendorSurveyResponseDTO {
-
-
-     private long GVendorSurveyPk;
-     private String supplier;
-     private String siteCode;
-     private String businessUnit;
-     private Date surveyLast;
-     private Date surveyNext;
-     private String surveyType;
-     private String surveyReq;
-     private String surveyBy;
-     private Date SFollowDue;
-     private Date SFollowDone;
-     private String appClass;
-     private String certificationFlag;
-     private Long amsn;
-     private BigDecimal pcntMaxWeighted;
-     private BigDecimal pcntPassed;
-     private Long surveyMtsn;
-     private long attachmentGrp;
-     private String skipLotUseSupplier;
-     private String message;
+    private long GVendorSurveyPk;
+    private String supplier;
+    private String siteCode;
+    private String businessUnit;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date surveyLast;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date surveyNext;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date sfollowDue;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date sfollowDone;
+    private String surveyType;
+    private String surveyReq;
+    private String surveyBy;
+    private String appClass;
+    private String certificationFlag;
+    private Long amsn;
+    private BigDecimal pcntMaxWeighted;
+    private BigDecimal pcntPassed;
+    private Long surveyMtsn;
+    private long attachmentGrp;
+    private String skipLotUseSupplier;
+    private String message;
 
     public VendorSurveyResponseDTO() {
     }
@@ -44,8 +55,8 @@ public class VendorSurveyResponseDTO {
         this.setSurveyType(gVendorSurvey.getSurveyType());
         this.setSurveyReq(gVendorSurvey.getSurveyReq());
         this.setSurveyBy(gVendorSurvey.getSurveyBy());
-        this.setSFollowDue(gVendorSurvey.getSFollowDue());
-        this.setSFollowDone(gVendorSurvey.getSFollowDone());
+        this.setSfollowDue(gVendorSurvey.getSFollowDue());
+        this.setSfollowDone(gVendorSurvey.getSFollowDone());
         this.setCertificationFlag(gVendorSurvey.getCertificationFlag());
         this.setPcntMaxWeighted(gVendorSurvey.getPcntMaxWeighted());
         this.setPcntPassed(gVendorSurvey.getPcntPassed());
@@ -117,20 +128,23 @@ public class VendorSurveyResponseDTO {
     public void setSurveyBy(String surveyBy) {
         this.surveyBy = surveyBy;
     }
-    public Date getSFollowDue() {
-        return this.SFollowDue;
+
+    public Date getSfollowDue() {
+        return sfollowDue;
     }
-    
-    public void setSFollowDue(Date SFollowDue) {
-        this.SFollowDue = SFollowDue;
+
+    public void setSfollowDue(Date sfollowDue) {
+        this.sfollowDue = sfollowDue;
     }
-    public Date getSFollowDone() {
-        return this.SFollowDone;
+
+    public Date getSfollowDone() {
+        return sfollowDone;
     }
-    
-    public void setSFollowDone(Date SFollowDone) {
-        this.SFollowDone = SFollowDone;
+
+    public void setSfollowDone(Date sfollowDone) {
+        this.sfollowDone = sfollowDone;
     }
+
     public String getAppClass() {
         return this.appClass;
     }

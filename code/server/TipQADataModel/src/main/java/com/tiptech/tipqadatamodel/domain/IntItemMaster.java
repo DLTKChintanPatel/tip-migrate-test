@@ -53,7 +53,7 @@ public class IntItemMaster  implements java.io.Serializable {
      private String prvntWoCloseIncompConfig;
      private String prvntWoCloseDeviceConfig;
      private String prvntWoCloseRoutedQty;
-     private String shelfLifeTimeSensitive;
+     private String traceByShelfLife;
      private Long lifeCycleDuration;
      private String timeControlledItem;
      private String softwareRequired;
@@ -82,120 +82,7 @@ public class IntItemMaster  implements java.io.Serializable {
      private Clob errorMsg;
 
     public IntItemMaster() {
-    }
-
-	
-    public IntItemMaster(long intItemMasterPk, long intItemMasterSn, String partNumber, String businessUnit, String transType, String RStatus, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String itemMake, String itemBuy, String inspRequired, String riPlanningRequired, String itemCfeGfe, String proprietary, String configurationRequired, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String shelfLifeTimeSensitive, String timeControlledItem, String softwareRequired, String hazmatControlled, String traceByHeatCode, String itemType, String softwareType, String traceByTraceCode, String traceByUid, String traceByWorkOrder, String autoGenSerialNumber, String serialNumberUniqueness, String mslLevel, String cotsItem, String lineReplaceableUnit, String externallyManaged) {
-        this.intItemMasterPk = intItemMasterPk;
-        this.intItemMasterSn = intItemMasterSn;
-        this.partNumber = partNumber;
-        this.businessUnit = businessUnit;
-        this.transType = transType;
-        this.RStatus = RStatus;
-        this.traceBySerialNumber = traceBySerialNumber;
-        this.traceByLotCode = traceByLotCode;
-        this.traceByDateCode = traceByDateCode;
-        this.traceByReceiverNumber = traceByReceiverNumber;
-        this.itemMake = itemMake;
-        this.itemBuy = itemBuy;
-        this.inspRequired = inspRequired;
-        this.riPlanningRequired = riPlanningRequired;
-        this.itemCfeGfe = itemCfeGfe;
-        this.proprietary = proprietary;
-        this.configurationRequired = configurationRequired;
-        this.prvntWoCloseOpenIp = prvntWoCloseOpenIp;
-        this.prvntWoCloseOpenNc = prvntWoCloseOpenNc;
-        this.prvntWoCloseMissingConfig = prvntWoCloseMissingConfig;
-        this.prvntWoCloseIncompConfig = prvntWoCloseIncompConfig;
-        this.prvntWoCloseDeviceConfig = prvntWoCloseDeviceConfig;
-        this.prvntWoCloseRoutedQty = prvntWoCloseRoutedQty;
-        this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-        this.timeControlledItem = timeControlledItem;
-        this.softwareRequired = softwareRequired;
-        this.hazmatControlled = hazmatControlled;
-        this.traceByHeatCode = traceByHeatCode;
-        this.itemType = itemType;
-        this.softwareType = softwareType;
-        this.traceByTraceCode = traceByTraceCode;
-        this.traceByUid = traceByUid;
-        this.traceByWorkOrder = traceByWorkOrder;
-        this.autoGenSerialNumber = autoGenSerialNumber;
-        this.serialNumberUniqueness = serialNumberUniqueness;
-        this.mslLevel = mslLevel;
-        this.cotsItem = cotsItem;
-        this.lineReplaceableUnit = lineReplaceableUnit;
-        this.externallyManaged = externallyManaged;
-    }
-    public IntItemMaster(long intItemMasterPk, long intItemMasterSn, String partNumber, String businessUnit, String partDesc, String partDesc2, String partBuyer, String partPlanner, BigDecimal partStdCost, String classCode, String invCode, String prodGroup, String commRefNum, String partRevision, String transType, String factoryCode, Long shelfLife, String RStatus, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String unitOfMeasure, String modelNumber, String itemMake, String itemBuy, String inspRequired, String riPlanningRequired, String partGroup, String partCriticalityCode, String itemCfeGfe, String proprietary, String countryCode, String drawingNumber, String partFamily, String configurationRequired, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String shelfLifeTimeSensitive, Long lifeCycleDuration, String timeControlledItem, String softwareRequired, String hazmatControlled, String msdsNumber, String nationalStockNumber, String traceByHeatCode, String itemType, String softwareType, String traceByTraceCode, String traceByUid, String traceByWorkOrder, String autoGenSerialNumber, String endingSerialNumber, String lastSerialNumberUsed, String patternNumber, String serialNumberUniqueness, String startingSerialNumber, String mslLevel, String productSubgroup, String cotsItem, String designAuthority, String lineReplaceableUnit, String externallyManaged, Boolean errorCode, Clob errorMsg) {
-       this.intItemMasterPk = intItemMasterPk;
-       this.intItemMasterSn = intItemMasterSn;
-       this.partNumber = partNumber;
-       this.businessUnit = businessUnit;
-       this.partDesc = partDesc;
-       this.partDesc2 = partDesc2;
-       this.partBuyer = partBuyer;
-       this.partPlanner = partPlanner;
-       this.partStdCost = partStdCost;
-       this.classCode = classCode;
-       this.invCode = invCode;
-       this.prodGroup = prodGroup;
-       this.commRefNum = commRefNum;
-       this.partRevision = partRevision;
-       this.transType = transType;
-       this.factoryCode = factoryCode;
-       this.shelfLife = shelfLife;
-       this.RStatus = RStatus;
-       this.traceBySerialNumber = traceBySerialNumber;
-       this.traceByLotCode = traceByLotCode;
-       this.traceByDateCode = traceByDateCode;
-       this.traceByReceiverNumber = traceByReceiverNumber;
-       this.unitOfMeasure = unitOfMeasure;
-       this.modelNumber = modelNumber;
-       this.itemMake = itemMake;
-       this.itemBuy = itemBuy;
-       this.inspRequired = inspRequired;
-       this.riPlanningRequired = riPlanningRequired;
-       this.partGroup = partGroup;
-       this.partCriticalityCode = partCriticalityCode;
-       this.itemCfeGfe = itemCfeGfe;
-       this.proprietary = proprietary;
-       this.countryCode = countryCode;
-       this.drawingNumber = drawingNumber;
-       this.partFamily = partFamily;
-       this.configurationRequired = configurationRequired;
-       this.prvntWoCloseOpenIp = prvntWoCloseOpenIp;
-       this.prvntWoCloseOpenNc = prvntWoCloseOpenNc;
-       this.prvntWoCloseMissingConfig = prvntWoCloseMissingConfig;
-       this.prvntWoCloseIncompConfig = prvntWoCloseIncompConfig;
-       this.prvntWoCloseDeviceConfig = prvntWoCloseDeviceConfig;
-       this.prvntWoCloseRoutedQty = prvntWoCloseRoutedQty;
-       this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-       this.lifeCycleDuration = lifeCycleDuration;
-       this.timeControlledItem = timeControlledItem;
-       this.softwareRequired = softwareRequired;
-       this.hazmatControlled = hazmatControlled;
-       this.msdsNumber = msdsNumber;
-       this.nationalStockNumber = nationalStockNumber;
-       this.traceByHeatCode = traceByHeatCode;
-       this.itemType = itemType;
-       this.softwareType = softwareType;
-       this.traceByTraceCode = traceByTraceCode;
-       this.traceByUid = traceByUid;
-       this.traceByWorkOrder = traceByWorkOrder;
-       this.autoGenSerialNumber = autoGenSerialNumber;
-       this.endingSerialNumber = endingSerialNumber;
-       this.lastSerialNumberUsed = lastSerialNumberUsed;
-       this.patternNumber = patternNumber;
-       this.serialNumberUniqueness = serialNumberUniqueness;
-       this.startingSerialNumber = startingSerialNumber;
-       this.mslLevel = mslLevel;
-       this.productSubgroup = productSubgroup;
-       this.cotsItem = cotsItem;
-       this.designAuthority = designAuthority;
-       this.lineReplaceableUnit = lineReplaceableUnit;
-       this.externallyManaged = externallyManaged;
-       this.errorCode = errorCode;
-       this.errorMsg = errorMsg;
+        super();
     }
    
     public long getIntItemMasterPk() {
@@ -492,13 +379,15 @@ public class IntItemMaster  implements java.io.Serializable {
     public void setPrvntWoCloseRoutedQty(String prvntWoCloseRoutedQty) {
         this.prvntWoCloseRoutedQty = prvntWoCloseRoutedQty;
     }
-    public String getShelfLifeTimeSensitive() {
-        return this.shelfLifeTimeSensitive;
+
+    public String getTraceByShelfLife() {
+        return traceByShelfLife;
+    }
+
+    public void setTraceByShelfLife(String traceByShelfLife) {
+        this.traceByShelfLife = traceByShelfLife;
     }
     
-    public void setShelfLifeTimeSensitive(String shelfLifeTimeSensitive) {
-        this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-    }
     public Long getLifeCycleDuration() {
         return this.lifeCycleDuration;
     }

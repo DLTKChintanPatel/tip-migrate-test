@@ -155,5 +155,10 @@
     <property name="hostOrderNumber" type="string">
       <column length="20" name="HOST_ORDER_NUMBER"/>
     </property>
+    <property name="shelfLifeExpire" type="timestamp">
+      <column length="7" name="SHELF_LIFE_EXPIRE">
+        <comment>Date Shelf Life Expiration: The date, according to the Shelf Life Expiration in Days, a product will expire.</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

@@ -8,10 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dao.GVendorRequestDTO;
 import com.tiptech.tipqadatamodel.dao.GVendorResultDTO;
-import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
-import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GUserSettings;
-import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
@@ -32,6 +29,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelResultDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsCreateOrUpdateResponseDTO;
@@ -52,7 +50,6 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueriesResponseDTO;
@@ -78,7 +75,6 @@ import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.PartValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
-import com.tiptech.tipqaservices.dto.SrCategoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertParamsResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
@@ -95,11 +91,9 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.SupplierCategoryService;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
-import static com.tiptech.tipqaweb.controller.AttachmentController.logger;
 import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -107,12 +101,10 @@ import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -304,7 +296,7 @@ public class SupplierMasterController {
     }
     
     @RequestMapping(value = "/supplierMaster/getSiteDetails", method = RequestMethod.PUT)
-    public @ResponseBody SiteDetailsResultDTO getSiteDeteails(@RequestBody SiteDetailsRequestDTO req){
+    public @ResponseBody SiteDetailsResultDTO getSiteDetails(@RequestBody SiteDetailsRequestDTO req){
         SiteDetailsResultDTO response = null;                                                         
         try {
             response = supplierMasterService.getSiteDetails(req);
@@ -772,12 +764,12 @@ public class SupplierMasterController {
     
     @RequestMapping(value = "/sm/getDmDocument", method = RequestMethod.PUT)
     public @ResponseBody DmDocumentResultDTO getDmDocument(@RequestBody DmDocumentRequestDTO req){
-        DmDocumentResultDTO result = new DmDocumentResultDTO();
+        DmDocumentResultDTO result = null;
         try {
             result = supplierMasterService.getDmDocument(req);
         } catch (Exception e){
             logger.error(e.getMessage(),e);
-            //DmDocumentResultDTO result = new DmDocumentResultDTO();
+            result = new DmDocumentResultDTO();
             result.setMessage("Service failed due to unexpected exception." + e.getMessage());
             result.setSuccess(Boolean.FALSE);
         }
@@ -871,6 +863,20 @@ public class SupplierMasterController {
         } catch (Exception e){
             logger.error(e.getMessage(),e);
             result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return result;
+    }
+
+    @RequestMapping(value = "/sm/deleteGDmVendorRel", method = RequestMethod.PUT)
+    public @ResponseBody GDmVendorRelResultDTO deleteGDmVendorRel(@RequestBody DmDocumentSaveRequestDTO req){
+        GDmVendorRelResultDTO result = new GDmVendorRelResultDTO();
+        try {
+            boolean success = supplierMasterService.deleteGDmVendorRel(req);
+            result.setSuccess(success);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            result.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            result.setSuccess(Boolean.FALSE);
         }
         return result;
     }

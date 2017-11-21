@@ -239,8 +239,8 @@
     <property name="allowRevDifference" type="string">
       <column length="1" name="ALLOW_REV_DIFFERENCE" not-null="true"/>
     </property>
-    <property name="shelfLifeTimeSensitive" type="string">
-      <column length="1" name="SHELF_LIFE_TIME_SENSITIVE" not-null="true"/>
+    <property name="traceByShelfLife" type="string">
+      <column length="1" name="TRACE_BY_SHELF_LIFE" not-null="true"/>
     </property>
     <property name="lifeCycleDuration" type="java.lang.Long">
       <column name="LIFE_CYCLE_DURATION" precision="10" scale="0"/>

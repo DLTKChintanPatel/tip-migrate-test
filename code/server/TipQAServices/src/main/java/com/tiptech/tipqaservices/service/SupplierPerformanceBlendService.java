@@ -137,7 +137,8 @@ public class SupplierPerformanceBlendService {
         ncRate.setNcLotsEval(ncRate.getNcLotsEval().add(vendorBlend.getNcOverallLots()));
 
         //qualitative
-        blendRate.getQaulitativeRate().setTotalScore(blendRate.getQaulitativeRate().getTotalScore().add(vendorBlend.getQmiOverall()));
+        SpQualitative qualitative = blendRate.getQualitativeRate();
+        qualitative.setTotalScore(qualitative.getTotalScore().add(vendorBlend.getQmiOverall()));
     }
     
     private void calculateRiDeliveryBlendRate(SrSetup srSetup, SpBlendRate blendRate) {
@@ -234,6 +235,15 @@ public class SupplierPerformanceBlendService {
         }
     }
    
+    private void calculateQualitativeBlendRate(int ratingMonths, SpBlendRate blendRate) {
+        SpQualitative spQualitative = blendRate.getQualitativeRate();
+        BigDecimal qicScore = BigDecimal.ZERO;
+        if (ratingMonths > 0) {
+            qicScore = spQualitative.getTotalScore().divide(BigDecimal.valueOf(ratingMonths), 2, BigDecimal.ROUND_HALF_UP);
+        }
+        spQualitative.setTotalScore(qicScore);
+    }
+
     private void setBlendMonthSummary(SpBlendMonthSummary blendMonthSummary, SpBlendMonthMatrix blendMonthMatrix) {
         blendMonthSummary.setDeliverySummary(blendMonthMatrix.getReceivingDeliveryRate().add(blendMonthMatrix.getPoLineDeliveryRate()));
 
@@ -303,7 +313,7 @@ public class SupplierPerformanceBlendService {
         blendMonthMatrix.setDpmoResult(blendRate.getRiQuality().getDpmo());
         blendMonthMatrix.setNcResult(blendRate.getNcRate().getFinalRating());
         blendMonthMatrix.setCaResult(blendRate.getCaRate().getResult());
-        blendMonthMatrix.setQualitativeResult(blendRate.getQaulitativeRate().getTotalScore());
+        blendMonthMatrix.setQualitativeResult(blendRate.getQualitativeRate().getTotalScore());
         
         /* Delivery Ratings */
         blendMonthMatrix.setReceivingDeliveryRate(SpBlendRate.calculate(blendMonthMatrix.getRiDeliveryResult(), blendMonthMatrix.getReceivingDeliveryWeight()));
@@ -363,7 +373,7 @@ public class SupplierPerformanceBlendService {
         SpPoDelivery blendPoDelivery = blendRate.getPoDelivery();
         SpCaRate blendCaRate = blendRate.getCaRate();
         SpNcRate blendNcRate = blendRate.getNcRate();
-        SpQualitative blendQualitative = blendRate.getQaulitativeRate();
+        SpQualitative blendQualitative = blendRate.getQualitativeRate();
         SpRIDelivery resultRiDelivery = spSupplierRatingResult.getRiDelivery();
         SpRIQuality resultRiQuality = spSupplierRatingResult.getRiQuality();
         SpPoDelivery resultPoDelivery = spSupplierRatingResult.getPoDelivery();
@@ -425,6 +435,7 @@ public class SupplierPerformanceBlendService {
             calculatePoDeliveryBlendRate(srSetup, blendRate);
             calculateCaBlendRate(srSetup, blendMonth, blendRate);
             calculateNcBlendRate(srSetup, blendRate);
+            calculateQualitativeBlendRate(ratingMonthsFound, blendRate);
         }
         
         setBlendMonthMatrix(blendMonth, srSetup, spSupplierRatingResult);

@@ -20,31 +20,31 @@ public class VendorSurveyCreateOrUpdateRequestDTO {
     private long GVendorSurveyPk;
     private String supplier;
     private String siteCode;
-     private String businessUnit;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date surveyLast;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date surveyNext;
-     private String surveyType;
-     private String surveyReq;
-     private String surveyBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date SFollowDue;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date SFollowDone;
-     private String appClass;
-     private String certificationFlag;
-     private Long amsn;
-     private BigDecimal pcntMaxWeighted;
-     private BigDecimal pcntPassed;
-     private Long surveyMtsn;
-     private long attachmentGrp;
-     private String skipLotUseSupplier;
-     private String comments;
+    private String businessUnit;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date surveyLast;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date surveyNext;
+    private String surveyType;
+    private String surveyReq;
+    private String surveyBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date SFollowDue;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date SFollowDone;
+    private String appClass;
+    private String certificationFlag;
+    private Long amsn;
+    private BigDecimal pcntMaxWeighted;
+    private BigDecimal pcntPassed;
+    private Long surveyMtsn;
+    private long attachmentGrp;
+    private String skipLotUseSupplier;
+    private String comments;
 
     public VendorSurveyCreateOrUpdateRequestDTO() {
     }

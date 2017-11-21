@@ -59,71 +59,11 @@ public class IpResultAudit  implements java.io.Serializable {
      private Long blankInstMtsn;
      private Long ipResultPk;
      private long instAttachmentGrp;
+     private String sampDiscontinue;
 
     public IpResultAudit() {
+        super();
     }
-
-	
-    public IpResultAudit(long ipResultAuditPk, String businessUnit, long revision, String originatingBusinessUnit, String intCritType, long resultAttachmentGrp, long instAttachmentGrp) {
-        this.ipResultAuditPk = ipResultAuditPk;
-        this.businessUnit = businessUnit;
-        this.revision = revision;
-        this.originatingBusinessUnit = originatingBusinessUnit;
-        this.intCritType = intCritType;
-        this.resultAttachmentGrp = resultAttachmentGrp;
-        this.instAttachmentGrp = instAttachmentGrp;
-    }
-    public IpResultAudit(long ipResultAuditPk, Long ipsn, String critCode, Long critRev, BigDecimal passQty, BigDecimal failQty, String gageSn, String loginId, String measurements, String skillLevel, String operationStatus, Long resultMtsn, Long critSn, Date revisionDate, String critType, Long critCodeOrder, Long critGroupOrder, BigDecimal aql, String planCode, String inspectionLevel, BigDecimal sampleSize, BigDecimal rejectQty, Long percentQty, String businessUnit, String defectLocation, String defectCode, Long childNcsn, long revision, String isTextRevised, String originatingBusinessUnit, String faiResultTrace, String faiComplete, String processSpec, String processCategory, String specialProcess, String customerApproval, String intCritType, String causeCode, BigDecimal cp, BigDecimal cpk, BigDecimal mean, BigDecimal stddev, long resultAttachmentGrp, String blankCritDesc, String blankClassification, Long blankInstMtsn, Long ipResultPk, long instAttachmentGrp) {
-       this.ipResultAuditPk = ipResultAuditPk;
-       this.ipsn = ipsn;
-       this.critCode = critCode;
-       this.critRev = critRev;
-       this.passQty = passQty;
-       this.failQty = failQty;
-       this.gageSn = gageSn;
-       this.loginId = loginId;
-       this.measurements = measurements;
-       this.skillLevel = skillLevel;
-       this.operationStatus = operationStatus;
-       this.resultMtsn = resultMtsn;
-       this.critSn = critSn;
-       this.revisionDate = revisionDate;
-       this.critType = critType;
-       this.critCodeOrder = critCodeOrder;
-       this.critGroupOrder = critGroupOrder;
-       this.aql = aql;
-       this.planCode = planCode;
-       this.inspectionLevel = inspectionLevel;
-       this.sampleSize = sampleSize;
-       this.rejectQty = rejectQty;
-       this.percentQty = percentQty;
-       this.businessUnit = businessUnit;
-       this.defectLocation = defectLocation;
-       this.defectCode = defectCode;
-       this.childNcsn = childNcsn;
-       this.revision = revision;
-       this.isTextRevised = isTextRevised;
-       this.originatingBusinessUnit = originatingBusinessUnit;
-       this.faiResultTrace = faiResultTrace;
-       this.faiComplete = faiComplete;
-       this.processSpec = processSpec;
-       this.processCategory = processCategory;
-       this.specialProcess = specialProcess;
-       this.customerApproval = customerApproval;
-       this.intCritType = intCritType;
-       this.causeCode = causeCode;
-       this.cp = cp;
-       this.cpk = cpk;
-       this.mean = mean;
-       this.stddev = stddev;
-       this.resultAttachmentGrp = resultAttachmentGrp;
-       this.blankCritDesc = blankCritDesc;
-       this.blankClassification = blankClassification;
-       this.blankInstMtsn = blankInstMtsn;
-       this.ipResultPk = ipResultPk;
-       this.instAttachmentGrp = instAttachmentGrp;
-    }
-   
     public long getIpResultAuditPk() {
         return this.ipResultAuditPk;
     }
@@ -461,9 +401,13 @@ public class IpResultAudit  implements java.io.Serializable {
         this.instAttachmentGrp = instAttachmentGrp;
     }
 
+    public String getSampDiscontinue() {
+        return sampDiscontinue;
+    }
 
-
-
+    public void setSampDiscontinue(String sampDiscontinue) {
+        this.sampDiscontinue = sampDiscontinue;
+    }
 }
 
 

@@ -98,5 +98,8 @@ public class SrVendorRateQic implements java.io.Serializable {
         this.ratingYear = ratingYear;
     }
     
+    public BigDecimal getQicScore() {
+        return BigDecimal.valueOf((qicRank * qicWeight) / 100L);
+    }
     
 }

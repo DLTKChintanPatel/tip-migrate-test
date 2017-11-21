@@ -28,7 +28,7 @@ public class SpBlendRate {
     
     private SpNcRate ncRate;
     private SpCaRate caRate;
-    private SpQualitative qaulitativeRate;
+    private SpQualitative qualitativeRate;
 
     public SpBlendRate() {
         this.riDelivery = new SpRIDelivery(); 
@@ -36,7 +36,7 @@ public class SpBlendRate {
         this.poDelivery = new SpPoDelivery(); 
         this.ncRate = new SpNcRate(); 
         this.caRate = new SpCaRate(); 
-        this.qaulitativeRate = new SpQualitative(); 
+        this.qualitativeRate = new SpQualitative(); 
     }
 
     public String getMessage() {
@@ -87,12 +87,12 @@ public class SpBlendRate {
         this.caRate = caRate;
     }
 
-    public SpQualitative getQaulitativeRate() {
-        return qaulitativeRate;
+    public SpQualitative getQualitativeRate() {
+        return qualitativeRate;
     }
 
-    public void setQaulitativeRate(SpQualitative qaulitativeRate) {
-        this.qaulitativeRate = qaulitativeRate;
+    public void setQualitativeRate(SpQualitative qualitativeRate) {
+        this.qualitativeRate = qualitativeRate;
     }
     
     public static BigDecimal calculate(BigDecimal rate, BigDecimal weight) {

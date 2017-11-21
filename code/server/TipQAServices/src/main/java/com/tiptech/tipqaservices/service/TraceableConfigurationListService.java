@@ -312,7 +312,7 @@ public class TraceableConfigurationListService {
                         newSnLowerLevel.setTraceByHeatCode("F");
                         newSnLowerLevel.setTraceByLotCode("F");
                         newSnLowerLevel.setAllowRevDifference("T");
-                        newSnLowerLevel.setShelfLifeTimeSensitive("F");
+                        newSnLowerLevel.setTraceByShelfLife("F");
                         newSnLowerLevel.setTimeControlledItem("F");
                         newSnLowerLevel.setSoftwareRequired("F");
                         newSnLowerLevel.setItemType("E");

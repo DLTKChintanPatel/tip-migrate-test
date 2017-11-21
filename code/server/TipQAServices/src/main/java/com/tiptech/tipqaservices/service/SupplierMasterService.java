@@ -59,7 +59,7 @@ import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
-import com.tiptech.tipqadatamodel.domain.VendorSurveyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryRequestDTO;
@@ -244,9 +244,9 @@ public class SupplierMasterService {
  
     public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
         
-        SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
+        SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
 
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(),siteCode.getParentBU(),req.getQueryRequirements());
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(), buInfo, req.getQueryRequirements());
         
         for(SupplierListResultDTO result : temp){
             if(result.getBusinessUnit().equals(req.getBusinessUnit()))
@@ -264,7 +264,7 @@ public class SupplierMasterService {
         
         response.setSupplierListResponseDTO(temp);
         response.setBusinessUnit(req.getBusinessUnit());
-        response.setActivateSupplierBySiteCode(siteCode.getActivateSupplierBySiteCode());
+        response.setActivateSupplierBySiteCode(buInfo.getActivateSupplierBySiteCode());
         
         
         return response;
@@ -303,30 +303,47 @@ public class SupplierMasterService {
               response.setMessage("VENDOR_NOT_FOUND");
               response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
+            if ( ! smRecord.getSubtierType().equals(request.getSubtierType()) ) {
+                if ( "P".equals(request.getSubtierType()) ) {
+                    // check if it is allowed, i.e., not in use as a subtier
+                    int count = gVendorDAO.getSubtierParentCount(smRecord.getGVendorPk());
+                    if ( count > 0 ) {
+                        response.setMessage("SUBTIER_TYPE_CHILD_WARNING_MESSAGE");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    }
+                }
+                if ( "S".equals(request.getSubtierType()) ) {
+                    int count = gVendorDAO.getSubtierChildCount(smRecord.getVNumber(),smRecord.getBusinessUnit());
+                    if ( count > 0 ) {
+                        response.setMessage("SUBTIER_TYPE_PARENT_WARNING_MESSAGE");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    }
+                }
+            }
         }else if("T".equalsIgnoreCase(request.getIsSmCreating())){
             smRecord = new GVendor(); 
             canSave = true;
         }
         
-        if("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())){
+        if( ("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating())) && StringHelper.isNullorEmpty(response.getMessage()) ) {
             BeanUtils.copyProperties(request, smRecord);
             //this.initializeOrUpdateSM(request, smRecord);
-                if("T".equalsIgnoreCase(request.getIsSmUpdating())){
-                    String[] excludedProperties = {"isCommentsRevised"};
-                    canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false, excludedProperties) || 
-                               ("T".equalsIgnoreCase(request.getIsCommentsRevised())));
-                }
+            if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+                String[] excludedProperties = {"isCommentsRevised"};
+                canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false, excludedProperties) || 
+                           ("T".equalsIgnoreCase(request.getIsCommentsRevised())));
+            }
                 // Insert/update record into CORRECT/history table.
                 if(canSave){
                     isSuccess = gVendorDAO.updateSmRecord(smRecord);//
                     if(isSuccess){
                         response.setSmRecord(smRecord);
                     }
-                }else{
+                } else{
                     response.setSmRecord(originalSmRecord);
                 }
                  
-            }
+        }
         response.setIsSuccess(isSuccess);
         return response;
     }
@@ -645,6 +662,7 @@ public class SupplierMasterService {
                     //Don't do anything when process code is coming from MBU
                     this.updateGHostVendorProcess(supplierCapability, req);
                 }
+                response.setSuccess(success);
             }
         }
         responseList = supplierProcessCapabilityDAO.getCapabilitiesBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList);
@@ -1178,6 +1196,19 @@ public class SupplierMasterService {
         success = gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRel);
         
         return new DMRepositoryResultDTO();
+    }
+
+    public Boolean deleteGDmVendorRel(DmDocumentSaveRequestDTO req) throws Exception {
+        
+        Boolean success = false;
+    
+        GDmVendorRel gDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(),
+                                                                    req.getSupplier(),
+                                                                    req.getSiteCode(),
+                                                                    req.getBusinessUnit());
+        success = gDmVendorRelDAO.deleteGDmVendorRel(gDmVendorRel);
+        
+        return success;
     }
 
     public ZNextIdResultDTO getZNextId(ZNextIdRequestDTO req){

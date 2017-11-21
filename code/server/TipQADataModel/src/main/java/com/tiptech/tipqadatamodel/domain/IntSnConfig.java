@@ -74,7 +74,7 @@ public class IntSnConfig  implements java.io.Serializable {
      private String lowerDrawingNumber;
      private Long lowerLifeCycleDuration;
      private String lowerLineReplaceableUnit;
-     private String lowerShelfLifeTimeSens;
+     private String traceByShelfLife;
      private String lowerTimeControlledItem;
      private String lowerSoftwareRequired;
      private String lowerItemType;
@@ -90,103 +90,7 @@ public class IntSnConfig  implements java.io.Serializable {
      private Clob errorMsg;
 
     public IntSnConfig() {
-    }
-
-	
-    public IntSnConfig(long intSnConfigPk, long intSnConfigId, String businessUnit, String upperPn, String lowerPn, String transType, String RStatus, String traceByHeatCode, String traceByDateCode, String traceByLotCode, String traceByTraceCode, String traceByReceiverNumber, String traceBySerialNumber, String traceByWorkOrder, String traceByUid) {
-        this.intSnConfigPk = intSnConfigPk;
-        this.intSnConfigId = intSnConfigId;
-        this.businessUnit = businessUnit;
-        this.upperPn = upperPn;
-        this.lowerPn = lowerPn;
-        this.transType = transType;
-        this.RStatus = RStatus;
-        this.traceByHeatCode = traceByHeatCode;
-        this.traceByDateCode = traceByDateCode;
-        this.traceByLotCode = traceByLotCode;
-        this.traceByTraceCode = traceByTraceCode;
-        this.traceByReceiverNumber = traceByReceiverNumber;
-        this.traceBySerialNumber = traceBySerialNumber;
-        this.traceByWorkOrder = traceByWorkOrder;
-        this.traceByUid = traceByUid;
-    }
-    public IntSnConfig(long intSnConfigPk, long intSnConfigId, String businessUnit, String operation, String upperPn, String upperSn, String upperRevision, String lowerPn, String lowerSn, String lowerRevision, String programCode, String transType, String RStatus, String upperHeatCode, String upperDateCode, String upperTraceCode, String upperLotCode, String upperWorkOrder, String lowerHeatCode, String lowerDateCode, String lowerTraceCode, String lowerLotCode, String lowerWorkOrder, String traceByHeatCode, String traceByDateCode, String traceByLotCode, String traceByTraceCode, String traceByReceiverNumber, String traceBySerialNumber, String traceByWorkOrder, String traceByUid, String upperDrawingRev, String upperDrawingNumber, String upperSystemVersion, String upperSystemRevision, String upperReceiverNumber, BigDecimal upperQuantity, Date upperConfigEffDate, Long upperConfigMtsn, String upperLineReplaceableUnit, String lowerCustCode, Long lowerCustMtsn, String lowerRefDesignator, Long lowerOrder, String lowerReceiverNumber, BigDecimal lowerQuantity, String lowerQtyType, String lowerComponentFindNumber, Long lowerComponentLnNumber, String lowerComponentType, String lowerMakeBuy, Date lowerEffectStartDate, Date lowerEffectEndDate, Date lowerComponentReleaseDate, String lowerComponentBomConfigId, String lowerSoftwareCscName, String lowerSoftwareVersion, String lowerBuildComment, String lowerDrawingRev, String lowerDrawingNumber, Long lowerLifeCycleDuration, String lowerLineReplaceableUnit, String lowerShelfLifeTimeSens, String lowerTimeControlledItem, String lowerSoftwareRequired, String lowerItemType, String lowerSoftwareType, Long lowerComponentId, Long lowerComponentRev, String lowerComponentRelease, String upperCustomerReportable, String lowerCustomerReportable, String lowerPhantomNextAssembly, String ecpNumber, Boolean errorCode, Clob errorMsg) {
-       this.intSnConfigPk = intSnConfigPk;
-       this.intSnConfigId = intSnConfigId;
-       this.businessUnit = businessUnit;
-       this.operation = operation;
-       this.upperPn = upperPn;
-       this.upperSn = upperSn;
-       this.upperRevision = upperRevision;
-       this.lowerPn = lowerPn;
-       this.lowerSn = lowerSn;
-       this.lowerRevision = lowerRevision;
-       this.programCode = programCode;
-       this.transType = transType;
-       this.RStatus = RStatus;
-       this.upperHeatCode = upperHeatCode;
-       this.upperDateCode = upperDateCode;
-       this.upperTraceCode = upperTraceCode;
-       this.upperLotCode = upperLotCode;
-       this.upperWorkOrder = upperWorkOrder;
-       this.lowerHeatCode = lowerHeatCode;
-       this.lowerDateCode = lowerDateCode;
-       this.lowerTraceCode = lowerTraceCode;
-       this.lowerLotCode = lowerLotCode;
-       this.lowerWorkOrder = lowerWorkOrder;
-       this.traceByHeatCode = traceByHeatCode;
-       this.traceByDateCode = traceByDateCode;
-       this.traceByLotCode = traceByLotCode;
-       this.traceByTraceCode = traceByTraceCode;
-       this.traceByReceiverNumber = traceByReceiverNumber;
-       this.traceBySerialNumber = traceBySerialNumber;
-       this.traceByWorkOrder = traceByWorkOrder;
-       this.traceByUid = traceByUid;
-       this.upperDrawingRev = upperDrawingRev;
-       this.upperDrawingNumber = upperDrawingNumber;
-       this.upperSystemVersion = upperSystemVersion;
-       this.upperSystemRevision = upperSystemRevision;
-       this.upperReceiverNumber = upperReceiverNumber;
-       this.upperQuantity = upperQuantity;
-       this.upperConfigEffDate = upperConfigEffDate;
-       this.upperConfigMtsn = upperConfigMtsn;
-       this.upperLineReplaceableUnit = upperLineReplaceableUnit;
-       this.lowerCustCode = lowerCustCode;
-       this.lowerCustMtsn = lowerCustMtsn;
-       this.lowerRefDesignator = lowerRefDesignator;
-       this.lowerOrder = lowerOrder;
-       this.lowerReceiverNumber = lowerReceiverNumber;
-       this.lowerQuantity = lowerQuantity;
-       this.lowerQtyType = lowerQtyType;
-       this.lowerComponentFindNumber = lowerComponentFindNumber;
-       this.lowerComponentLnNumber = lowerComponentLnNumber;
-       this.lowerComponentType = lowerComponentType;
-       this.lowerMakeBuy = lowerMakeBuy;
-       this.lowerEffectStartDate = lowerEffectStartDate;
-       this.lowerEffectEndDate = lowerEffectEndDate;
-       this.lowerComponentReleaseDate = lowerComponentReleaseDate;
-       this.lowerComponentBomConfigId = lowerComponentBomConfigId;
-       this.lowerSoftwareCscName = lowerSoftwareCscName;
-       this.lowerSoftwareVersion = lowerSoftwareVersion;
-       this.lowerBuildComment = lowerBuildComment;
-       this.lowerDrawingRev = lowerDrawingRev;
-       this.lowerDrawingNumber = lowerDrawingNumber;
-       this.lowerLifeCycleDuration = lowerLifeCycleDuration;
-       this.lowerLineReplaceableUnit = lowerLineReplaceableUnit;
-       this.lowerShelfLifeTimeSens = lowerShelfLifeTimeSens;
-       this.lowerTimeControlledItem = lowerTimeControlledItem;
-       this.lowerSoftwareRequired = lowerSoftwareRequired;
-       this.lowerItemType = lowerItemType;
-       this.lowerSoftwareType = lowerSoftwareType;
-       this.lowerComponentId = lowerComponentId;
-       this.lowerComponentRev = lowerComponentRev;
-       this.lowerComponentRelease = lowerComponentRelease;
-       this.upperCustomerReportable = upperCustomerReportable;
-       this.lowerCustomerReportable = lowerCustomerReportable;
-       this.lowerPhantomNextAssembly = lowerPhantomNextAssembly;
-       this.ecpNumber = ecpNumber;
-       this.errorCode = errorCode;
-       this.errorMsg = errorMsg;
+        super();
     }
    
     public long getIntSnConfigPk() {
@@ -623,13 +527,15 @@ public class IntSnConfig  implements java.io.Serializable {
     public void setLowerLineReplaceableUnit(String lowerLineReplaceableUnit) {
         this.lowerLineReplaceableUnit = lowerLineReplaceableUnit;
     }
-    public String getLowerShelfLifeTimeSens() {
-        return this.lowerShelfLifeTimeSens;
+
+    public String getTraceByShelfLife() {
+        return traceByShelfLife;
+    }
+
+    public void setTraceByShelfLife(String traceByShelfLife) {
+        this.traceByShelfLife = traceByShelfLife;
     }
     
-    public void setLowerShelfLifeTimeSens(String lowerShelfLifeTimeSens) {
-        this.lowerShelfLifeTimeSens = lowerShelfLifeTimeSens;
-    }
     public String getLowerTimeControlledItem() {
         return this.lowerTimeControlledItem;
     }
