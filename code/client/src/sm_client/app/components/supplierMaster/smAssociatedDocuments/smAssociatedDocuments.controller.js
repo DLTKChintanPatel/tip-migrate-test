@@ -182,7 +182,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
     loadSMAssociatedDocumentsGrid() {
         let associatedDocumentsRequestDTO = {
-            businessUnit: this.doamin.supplierBusinessUnit,
+            businessUnit: this.domain.supplierBusinessUnit,
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
         };
