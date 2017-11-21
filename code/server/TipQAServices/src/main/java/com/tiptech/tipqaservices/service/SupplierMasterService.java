@@ -481,7 +481,7 @@ public class SupplierMasterService {
        return response;
     }
     
-        public SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails (SiteDetailsCreateOrUpdateRequestDTO request)throws Exception {
+        public SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails(SiteDetailsCreateOrUpdateRequestDTO request)throws Exception {
         
         SiteDetailsCreateOrUpdateResponseDTO response = new SiteDetailsCreateOrUpdateResponseDTO();
         
@@ -1035,7 +1035,8 @@ public class SupplierMasterService {
         
          CommCodeListResponseDTO response = new CommCodeListResponseDTO();
          List<GCommCode> commCodeList = null;
-         commCodeList = gCommCodeDAO.getCommCodeList(req.getBusinessUnit());
+         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+         commCodeList = gCommCodeDAO.getCommCodeList(buList);
          response.setCommCodeList(commCodeList);
          
          return response;

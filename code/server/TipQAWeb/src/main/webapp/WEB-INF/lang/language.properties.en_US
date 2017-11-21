@@ -1154,6 +1154,7 @@ IAC_D_CAGE_CODE = D - Cage Code
 IAC_LD_DO_DAAC = LD - DoDAAC
 IAC_UN_DUNS = UN - DUNS
 NEW = New
+INVALID_INTERNAL_CONTACT = Please enter valid Internal Contact
 
 #smCurrentRating.html
 CURRENT_RATING = Current Rating
