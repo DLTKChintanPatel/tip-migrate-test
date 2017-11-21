@@ -327,9 +327,9 @@ class SmListController extends SupplierMasterController {
         }
         let params = {
             loginId : this.userData.loginId,
-            supplierNumber : this.suppliermasterSelectedRow.supplier,
+            supplierNumber : this.domain.currentSupplierNumber,
             siteCode : this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            businessUnit : this.userData.businessUnit,
+            businessUnit : this.domain.supplierBusinessUnit,
             masterBusinessUnit : this.userData.masterBusinessUnit,
             manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
             defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode

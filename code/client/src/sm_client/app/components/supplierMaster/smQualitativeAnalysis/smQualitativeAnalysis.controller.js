@@ -69,12 +69,13 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             }
         }
         else{
+            // Not sure on this one...
             this.siteCode = this.userData.businessUnitObj.defaultSiteCode
         }
         let params = {
             supplierNumber : this.domain.currentSupplierNumber,
             siteCode : this.siteCode,            
-            businessUnit : this.userData.businessUnit,
+            businessUnit : this.domain.supplierBusinessUnit,
             srCategory : this.domain.getCurrentSupplier().srCategory
         }
         this.smQAService.getQualitativeAnanlysisData(params).then(data => {

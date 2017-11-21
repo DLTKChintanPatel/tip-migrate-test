@@ -126,8 +126,26 @@ class SupplierMasterDomain {
 
     setCurrentSupplier(currentSupplier){
         this.currentSupplier = currentSupplier;
-        this.currentSupplierNumber = this.currentSupplier.supplier;
-        this.supplierBusinessUnit = this.currentSupplier.businessUnit;
+        this.setCurrentSupplierNumber(this.currentSupplier.supplier);
+        this.setSupplierBusinessUnit(this.currentSupplier.businessUnit);
+    }
+
+    setCurrentSupplierNumber(supplierNumber) {
+        this.currentSupplierNumber = supplierNumber;
+        $log.info("currentSupplierNumber: " + this.currentSupplierNumber);
+    }
+
+    getCurrentSupplierNumber() {
+        return this.currentSupplierNumber;
+    }
+
+    setSupplierBusinessUnit(bu) {
+        this.supplierBusinessUnit = bu;
+        $log.info("supplierBusinessUnit: " + this.supplierBusinessUnit);
+    }
+
+    getSupplierBusinessUnit() {
+        return this.supplierBusinessUnit;
     }
 
     static factory () {

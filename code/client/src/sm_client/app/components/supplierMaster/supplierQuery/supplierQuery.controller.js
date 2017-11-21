@@ -260,8 +260,8 @@ class SupplierQueryController extends SupplierMasterController {
                     this.domain.setSmRecord(this.smRowData);
                     super.setHeaderInfo(this.smRowData);
                     super.getSupplierSites();
-                    this.domain.currentSupplierNumber = this.smRowData.supplier;
-                    this.domain.supplierBusinessUnit = this.smRowData.businessUnit;
+                    this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
+                    this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
                 }
             }         
         }
@@ -275,9 +275,9 @@ class SupplierQueryController extends SupplierMasterController {
                 this.domain.setSmRecord(this.smRowData);
                 this.domain.setSupplierSelected(true);
                 $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
+                this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
+                this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
                 this.navigateToGeneralTab(this.smRowData);
-                this.domain.currentSupplierNumber = this.smRowData.supplier;
-                this.domain.supplierBusinessUnit = this.smRowData.businessUnit;
             }
         }
         gridConfig['onRowRemoving'] = (e) => {
@@ -1075,8 +1075,8 @@ populateCodes() {
 
 loadGVendor(){
     let gVendorRequestDto = {
-        vnumber: this.domain.currentSupplierNumber,
-        businessUnit: this.domain.supplierBusinessUnit
+        vnumber: this.domain.getCurrentSupplierNumber(),
+        businessUnit: this.domain.getSupplierBusinessUnit()
     };
     this.dataService.getGVendor(gVendorRequestDto)
         .then(data => {

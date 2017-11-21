@@ -163,7 +163,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
         let params = {
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.getCurrentSiteCode(),
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.domain.supplierBusinessUnit,
             loginId: this.userData.loginId
         }
         this.smProcessCapabilityService.loadProcessCapabilities(params)
@@ -180,7 +180,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
     loadCapabilityList() {
         let params = {
             loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.domain.supplierBusinessUnit
         }
         this.capabilityCodes = [];
         this.smProcessCapabilityService.getCapabilities(params)

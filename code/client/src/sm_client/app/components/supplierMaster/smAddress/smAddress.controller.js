@@ -601,7 +601,7 @@ class SmAddressController extends SupplierMasterController {
     setDefaultValues(){
         this.smRecord.vnumber = this.domain.currentSupplierNumber;
         this.smRecord.siteCode = 'N/A';
-        this.smRecord.businessUnit = this.userData.businessUnit;
+        this.smRecord.businessUnit = this.domain.supplierBusinessUnit;
         this.smRecord.useForReports = 'F';
         this.smRecord.rstatus = 'A';
         this.smRecord.iacDCageCode = 'F';
