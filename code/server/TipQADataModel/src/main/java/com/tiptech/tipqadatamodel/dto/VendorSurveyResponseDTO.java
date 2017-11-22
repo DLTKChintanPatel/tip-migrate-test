@@ -55,8 +55,8 @@ public class VendorSurveyResponseDTO {
         this.setSurveyType(gVendorSurvey.getSurveyType());
         this.setSurveyReq(gVendorSurvey.getSurveyReq());
         this.setSurveyBy(gVendorSurvey.getSurveyBy());
-        this.setSfollowDue(gVendorSurvey.getSFollowDue());
-        this.setSfollowDone(gVendorSurvey.getSFollowDone());
+        this.setSfollowDue(gVendorSurvey.getSfollowDue());
+        this.setSfollowDone(gVendorSurvey.getSfollowDone());
         this.setCertificationFlag(gVendorSurvey.getCertificationFlag());
         this.setPcntMaxWeighted(gVendorSurvey.getPcntMaxWeighted());
         this.setPcntPassed(gVendorSurvey.getPcntPassed());

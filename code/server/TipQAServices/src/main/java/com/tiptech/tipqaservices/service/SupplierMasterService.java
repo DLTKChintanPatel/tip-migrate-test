@@ -389,8 +389,8 @@ public class SupplierMasterService {
     }
     
     private void updateVendorSurveyMemoText(VendorSurveyCreateOrUpdateRequestDTO smRecord) {
-        if(smRecord.getIsCommentsRevised().equalsIgnoreCase("T")){
-            long mtsn = ( smRecord.getSurveyMtsn()== null? 0:smRecord.getSurveyMtsn());
+        if( "T".equalsIgnoreCase(smRecord.getIsCommentsRevised()) ){
+            long mtsn = ( smRecord.getSurveyMtsn() == null ? 0 : smRecord.getSurveyMtsn() );
             smRecord.setSurveyMtsn(memoService.saveMemo("SR", smRecord.getBusinessUnit(), smRecord.getComments(), mtsn));  
         }
     }
@@ -554,6 +554,7 @@ public class SupplierMasterService {
     public VendorSurveyCreateOrUpdateResponseDTO createOrUpdateVendorSurvey (VendorSurveyCreateOrUpdateRequestDTO request)throws Exception {
         
         VendorSurveyCreateOrUpdateResponseDTO response = new VendorSurveyCreateOrUpdateResponseDTO();
+        response.setIsSuccess(false);
         
         boolean isSuccess = false;
         boolean canSave = false;
@@ -561,36 +562,38 @@ public class SupplierMasterService {
         GVendorSurvey smRecord = null;
         GVendorSurvey originalSmRecord = new GVendorSurvey();
         
-        if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+        if( "T".equalsIgnoreCase(request.getIsSmUpdating()) ) {
             smRecord = gVendorSurveyDAO.getSurveyRecord(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode());
-            BeanUtils.copyProperties(smRecord, originalSmRecord);
-            this.updateVendorSurveyMemoText(request);
             if(smRecord == null){
               response.setMessage("VENDOR_NOT_FOUND");
               response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+              return response;
             }
-        }else if("T".equalsIgnoreCase(request.getIsSmCreating())){
+            BeanUtils.copyProperties(smRecord, originalSmRecord);
+            
+            
+        } else if( "T".equalsIgnoreCase(request.getIsSmCreating()) ) {
             smRecord = new GVendorSurvey(); 
             canSave = true;
         }
         
-        if("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())){
-            String[] excludedProperties = {"GVendorSurveyPk"};
-            BeanUtils.copyProperties(request, smRecord, excludedProperties);
-            if("T".equalsIgnoreCase(request.getIsSmUpdating())){
-                canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
-            }
-            // Insert/update record into the G_VENDOR_SURVEY table.
-            if(canSave){
-                isSuccess = gVendorSurveyDAO.createOrUpdateVendorSurvey(smRecord);
-                if(isSuccess){
-                    response.setSmRecord(smRecord);
-                }
-            }else{
-                response.setSmRecord(originalSmRecord);
-            }
-
+        this.updateVendorSurveyMemoText(request);
+        String[] excludedProperties = {"GVendorSurveyPk"};
+        BeanUtils.copyProperties(request, smRecord, excludedProperties);
+        
+        if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+            canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
         }
+        
+        if(canSave) {
+            isSuccess = gVendorSurveyDAO.createOrUpdateVendorSurvey(smRecord);
+            if(isSuccess){
+                response.setSmRecord(smRecord);
+            }
+        } else {
+            response.setSmRecord(originalSmRecord);
+        }
+        
         response.setIsSuccess(isSuccess);
         return response;
     }

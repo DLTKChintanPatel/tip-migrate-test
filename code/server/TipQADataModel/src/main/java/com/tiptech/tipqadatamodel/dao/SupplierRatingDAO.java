@@ -6,9 +6,9 @@ import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -155,7 +155,7 @@ public class SupplierRatingDAO {
         sql.append("AND (VR.V_NUMBER = :SUPPLIER) ");
 
 
-        if (request.getSiteCode()!=null) { // Only exclude site_code from select if null, empty means it's a rollup value
+        if ( !StringUtils.isEmpty(request.getSiteCode()) ) { // Only exclude site_code from select if null, empty means it's a rollup value
             sql.append("AND (VR.SITE_CODE = :SITE_CODE) ");
         }
 
