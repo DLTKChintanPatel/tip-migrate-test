@@ -334,6 +334,7 @@ class SmListController extends SupplierMasterController {
             manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
             defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
         }
+        // TODO manageSupplierBySiteCode should be from supplier BU, not user BU
         this.smPartCertificationService.getSMPartCertificationData(params)
             .then(data => {
                 $log.info('Received: ', data);
