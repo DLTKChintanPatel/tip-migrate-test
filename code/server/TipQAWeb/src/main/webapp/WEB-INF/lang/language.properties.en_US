@@ -1159,6 +1159,7 @@ NEW = New
 INVALID_INTERNAL_CONTACT = Please enter valid Internal Contact
 
 #smCurrentRating.html
+MANAGE_BY_SITE_ERR = Manage By Site Code requires a Site.
 CURRENT_RATING = Current Rating
 RATING_LAST_CALCULATED = Rating Last Calculated
 MONTH = Month

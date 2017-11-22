@@ -142,6 +142,7 @@ import java.util.stream.Collectors;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -774,12 +775,18 @@ public class SupplierMasterService {
     }
     
     public SupplierStatusListResponseDTO getSupplierStatusList(BaseSupplierRequestDTO req){
+        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        logger.debug("getSupplierStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode());
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty(req.getSiteCode()) ) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("MANAGE_BY_SITE_ERR");
+            return response;
+        }
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(req.getBusinessUnit());
         businessUnits.add(req.getMasterBusinessUnit());
         
-        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
-        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits, req.isManageSupplierBySiteCode());
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits);
         response.setSupplierStatusList(status); 
         return response;
     }
