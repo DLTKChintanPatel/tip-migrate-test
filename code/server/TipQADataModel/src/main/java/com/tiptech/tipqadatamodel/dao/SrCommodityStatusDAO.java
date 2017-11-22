@@ -6,7 +6,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
-import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -19,6 +18,9 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.type.DateType;
+import org.hibernate.type.LongType;
+import org.hibernate.type.StringType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -73,21 +75,38 @@ public class SrCommodityStatusDAO {
         public List<SrCommodityStatusResponseDTO> getCommodityStatusList(String businessUnit, String supplierNumber, String siteCode){
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append( 
-        "select  supplier_number, site_code, g_comm_code.comm_ref_num, comm_desc, supplier_status, \n" + 
-                "who_modified, date_modified, sr_commodity_status.business_unit, sr_commodity_status_pk \n" + 
-            "from g_comm_code, sr_commodity_status \n" +
-            "where g_comm_code.business_unit = sr_commodity_status.business_unit and \n" +
-                  "g_comm_code.comm_ref_num = sr_commodity_status.comm_ref_num and \n" +
-                  "sr_commodity_status.business_unit = :businessUnit and \n" +
-                  "sr_commodity_status.supplier_number = :supplierNumber and \n" +
-                  "sr_commodity_status.site_code = :siteCode" );
+        sql.append("select s.supplier_number,  \n");
+        sql.append("       s.site_code,  \n");
+        sql.append("       s.comm_ref_num,  \n");
+        sql.append("       g.comm_desc,  \n");
+        sql.append("       s.supplier_status, \n");
+        sql.append("       s.who_modified,  \n");
+        sql.append("       s.date_modified,  \n");
+        sql.append("       s.business_unit,  \n");
+        sql.append("       s.sr_commodity_status_pk  \n");
+        sql.append("from sr_commodity_status s \n");
+        sql.append("left join g_comm_code g on g.business_unit = s.business_unit \n");
+        sql.append("    and g.comm_ref_num = s.comm_ref_num  \n");
+        sql.append("where s.business_unit = :businessUnit  \n");
+        sql.append("and s.supplier_number = :supplierNumber  \n");
+        sql.append("and s.site_code = :siteCode ");
                   
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        SQLQuery query = session.createSQLQuery(sql.toString())
+                .addScalar("SUPPLIER_NUMBER", StringType.INSTANCE)
+                .addScalar("SITE_CODE", StringType.INSTANCE)
+                .addScalar("COMM_REF_NUM", StringType.INSTANCE)
+                .addScalar("COMM_DESC", StringType.INSTANCE)
+                .addScalar("SUPPLIER_STATUS", StringType.INSTANCE)
+                .addScalar("WHO_MODIFIED", StringType.INSTANCE)
+                .addScalar("DATE_MODIFIED", DateType.INSTANCE)
+                .addScalar("BUSINESS_UNIT", StringType.INSTANCE)
+                .addScalar("SR_COMMODITY_STATUS_PK", LongType.INSTANCE);
+        
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("supplierNumber", supplierNumber);
         query.setParameter("siteCode", siteCode);
+        
         List<Object[]> queryResponse = query.list();
         List<SrCommodityStatusResponseDTO> response = new ArrayList();
         for(Object item[] : queryResponse){
@@ -101,7 +120,7 @@ public class SrCommodityStatusDAO {
             commodityStatus.setWhoModified((String)item[5]);
             commodityStatus.setDateModified((Date)item[6]);
             commodityStatus.setBusinessUnit((String)item[7]);
-            commodityStatus.setSrCommodityStatusPk(((BigDecimal)item[8]).longValueExact());
+            commodityStatus.setSrCommodityStatusPk((Long)item[8]);
            response.add(commodityStatus);
         }
         

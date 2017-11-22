@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -51,39 +52,38 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
         return pnCerts;
     }
     
-    public List<SupplierPartCertificationDTO> getSupplierPartCertifications(String supplierNumber, String siteCode, String businessUnit, List<String> businessUnitList, boolean manageSupplierBySiteCode) { 
+    public List<SupplierPartCertificationDTO> getSupplierPartCertifications(String supplierNumber, String siteCode, String businessUnit, List<String> businessUnitList) { 
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("SELECT PNC.SUPPLIER_NUMBER,\n" +
-                    "  PNC.PART_NUMBER,\n" +
-                    "  IM.PART_DESC,\n" +
-                    "  PNC.CERTIFICATION_FLAG,\n" +
-                    "  PNC.LOGIN_ID,\n" +
-                    "  PNC.CHANGE_DATE,\n" +
-                    "  PNC.BUSINESS_UNIT,\n" +
-                    "  PNC.SITE_CODE,\n" +
-                    "  PNC.PN_CERT_MTSN,\n" +
-                    "  PNC.PN_CERT_ATTACHMENT_GRP,\n" +
-                    "  PNC.PN_CERT_REV_CODE,\n" +
-                    "  PNC.SKIP_LOT_APPROVED,\n" +
-                    "  PNC.MFG_PART_NUMBER,\n" +
-                    "  PNC.HOST_ORGANIZATION,\n" +
-                    "  PNC.SR_PN_CERT_PK\n" +
-                    "FROM SR_PN_CERT PNC\n" +
-                    "LEFT JOIN G_ITEM_MASTER IM\n" +
-                    "ON IM.PART_NUMBER = PNC.PART_NUMBER\n" +
-                    "AND IM.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST)\n" +
-                    "WHERE PNC.SUPPLIER_NUMBER = :SUPPLIER\n" +
-                    "AND PNC.BUSINESS_UNIT = :BUSINESS_UNIT\n");
-        if(manageSupplierBySiteCode){
-            sql.append(" AND PNC.SITE_CODE = :SITE_CODE \n");
+        sql.append("SELECT PNC.SUPPLIER_NUMBER,\n" );
+        sql.append("       PNC.PART_NUMBER,\n" );
+        sql.append("       IM.PART_DESC,\n" );
+        sql.append("       PNC.CERTIFICATION_FLAG,\n" );
+        sql.append("       PNC.LOGIN_ID,\n" );
+        sql.append("       PNC.CHANGE_DATE,\n" );
+        sql.append("       PNC.BUSINESS_UNIT,\n" );
+        sql.append("       PNC.SITE_CODE,\n" );
+        sql.append("       PNC.PN_CERT_MTSN,\n" );
+        sql.append("       PNC.PN_CERT_ATTACHMENT_GRP,\n" );
+        sql.append("       PNC.PN_CERT_REV_CODE,\n" );
+        sql.append("       PNC.SKIP_LOT_APPROVED,\n" );
+        sql.append("       PNC.MFG_PART_NUMBER,\n" );
+        sql.append("       PNC.HOST_ORGANIZATION,\n" );
+        sql.append("       PNC.SR_PN_CERT_PK\n" );
+        sql.append("FROM SR_PN_CERT PNC \n" );
+        sql.append("LEFT JOIN G_ITEM_MASTER IM ON IM.PART_NUMBER = PNC.PART_NUMBER \n");
+        sql.append("    AND IM.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n");
+        sql.append("WHERE PNC.SUPPLIER_NUMBER = :SUPPLIER \n");
+        sql.append("AND PNC.BUSINESS_UNIT = :BUSINESS_UNIT \n");
+        if( !StringUtils.isEmpty(siteCode) ) {
+            sql.append("AND PNC.SITE_CODE = :SITE_CODE \n");
         }
                 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        if (manageSupplierBySiteCode) {
+        if( !StringUtils.isEmpty(siteCode) ) {
             query.setParameter("SITE_CODE", siteCode);
         }
         query.setParameter("SUPPLIER", supplierNumber);

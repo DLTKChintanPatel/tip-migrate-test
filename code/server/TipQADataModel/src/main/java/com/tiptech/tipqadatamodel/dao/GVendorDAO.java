@@ -85,16 +85,31 @@ public class GVendorDAO {
     private List<SubtierSupplierListItemDTO> getSubtiers(String vid, String site, String bu, int level) {
         List<SubtierSupplierListItemDTO> tlist = new ArrayList();
         
-        StringBuilder sb = new StringBuilder(2000);
-        sb.append("select v.v_number, v.v_name, v.v_type, v.v_status, v.supplier_status, v.parent_v_number, v.sr_category, v.v_buss_code,\n" +
-                "    v.tool_mfg_only, v.subtier_type, v.business_unit, v.issuing_agency_code, \n" +
-                "    v.enterprise_identifier, v.g_vendor_pk, vs2.site_code\n" +
-                "from g_vendor_sites vs\n" +
-                "inner join g_vendor_subtiers vst on vst.G_VENDOR_SITES_PK = vs.G_VENDOR_SITES_PK\n" +
-                "inner join g_vendor v on v.G_VENDOR_PK = vst.G_VENDOR_PK\n" +
-                "left outer join g_vendor_sites vs2 on vs2.V_NUMBER = v.V_NUMBER and vs2.BUSINESS_UNIT = v.BUSINESS_UNIT\n" +
-                "where vs.v_number = :supplier and vs.business_unit = :bu and vs.site_code = :site" );
-        
+        StringBuilder sb = new StringBuilder(800);
+        sb.append("select v.v_number, \n");
+        sb.append("       v.v_name, \n");
+        sb.append("       v.v_type, \n");
+        sb.append("       v.v_status, \n");
+        sb.append("       v.supplier_status, \n");
+        sb.append("       v.parent_v_number, \n");
+        sb.append("       v.sr_category, \n");
+        sb.append("       v.v_buss_code, \n" );
+        sb.append("       v.tool_mfg_only, \n");
+        sb.append("       v.subtier_type, \n");
+        sb.append("       v.business_unit, \n");
+        sb.append("       v.issuing_agency_code, \n" );
+        sb.append("       v.enterprise_identifier, \n");
+        sb.append("       v.g_vendor_pk, \n");
+        sb.append("       vs2.site_code \n");
+        sb.append("from g_vendor_sites vs \n");
+        sb.append("inner join g_vendor_subtiers vst on vst.G_VENDOR_SITES_PK = vs.G_VENDOR_SITES_PK \n");
+        sb.append("inner join g_vendor v on v.G_VENDOR_PK = vst.G_VENDOR_PK \n");
+        sb.append("left outer join g_vendor_sites vs2 on vs2.V_NUMBER = v.V_NUMBER \n");
+        sb.append("and vs2.BUSINESS_UNIT = v.BUSINESS_UNIT \n");
+        sb.append("where vs.v_number = :supplier \n");
+        sb.append("and vs.business_unit = :bu \n");
+        sb.append("and vs.site_code = :site");
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("supplier", vid);

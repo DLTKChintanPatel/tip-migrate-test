@@ -40,6 +40,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 /**
  *
@@ -96,27 +97,37 @@ public class SupplierPartCertificationsService {
     }
     
     public SrPnCertListDTO getSupplierPartCertifications(BaseSupplierRequestDTO aRequest) {
+        SrPnCertListDTO response = new SrPnCertListDTO();
+        if ( aRequest.isManageSupplierBySiteCode() && StringUtils.isEmpty(aRequest.getSiteCode()) ) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("MANAGE_BY_SITE_ERR");
+            return response;
+        }
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(aRequest.getBusinessUnit());
         businessUnitList.add(aRequest.getMasterBusinessUnit());
-        List<SupplierPartCertificationDTO> results = partCertificationsDAO.getSupplierPartCertifications(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit(), businessUnitList, aRequest.isManageSupplierBySiteCode());       
+        List<SupplierPartCertificationDTO> results = partCertificationsDAO.getSupplierPartCertifications(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit(), businessUnitList);       
         List<SupplierPartCertificationDTO> partCertifications = new ArrayList();
         for(SupplierPartCertificationDTO pnCert: results){
             if (!exportLicenseSvc.exportRestricted(pnCert.getPartNumber(), "", true)) {            
                 partCertifications.add(pnCert);
             }
         }
-        SrPnCertListDTO response = new SrPnCertListDTO();
         response.setPnCertifications(partCertifications);
         return response;
     }
     
      public SrPnCertListDTO updateSupplierPartCertifications(SupplierPartCertificationListDTO req) throws Exception {
-         		
         SrPnCertListDTO response = new SrPnCertListDTO();
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty(req.getSiteCode()) ) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("MANAGE_BY_SITE_ERR");
+            return response;
+        }
+        
         List<SupplierPartCertificationDTO> responseList = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<SupplierPartCertificationDTO> pnCertificationFromDb = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList, req.isManageSupplierBySiteCode());       
+        List<SupplierPartCertificationDTO> pnCertificationFromDb = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList);       
         List<SupplierPartCertificationDTO> pnCertDto = req.getPartCertifications();
         
         /** Delete part certification **/
@@ -183,7 +194,7 @@ public class SupplierPartCertificationsService {
                 response.setRefreshGrid(true);
             }
         }
-        responseList = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList, req.isManageSupplierBySiteCode());       
+        responseList = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList);       
         response.setPnCertifications(responseList);
         return response;
     }
