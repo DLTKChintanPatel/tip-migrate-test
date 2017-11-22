@@ -156,12 +156,18 @@ class SmStatusUpdateController extends SupplierMasterController {
             manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
             defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
         }
+        // TODO wrong manageSupplierBySiteCode, should be from supplierBusinessUnit, not user
         this.smStatusUpdateService.loadSupplierStatus(request)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }else{
+                    if (data.message.indexOf("exception") >= 0) {
+                        this.warningMessage = data.message;
+                    } else {
+                        this.warningMessage = this.vari[0][data.message];
+                    }
+                    this.$state.go('error', { data:  this.warningMessage });                    
+                } else {
                     this.smSupplierStatusGridData = data.supplierStatusList;
                 }
             });
