@@ -114,7 +114,7 @@ public class HandHeldAssetManagementService {
             locationCodeObj.setBusinessUnit(businessUnit);
             isLocationCodeValid = validateLocationCode(locationCodeObj, req.getLocationCode());
             if(!isLocationCodeValid){
-                updateLocationAndCheckOutResponseObj.setMessage("Invalid Location Code");
+                updateLocationAndCheckOutResponseObj.setMessage(String.format("Invalid location code %s", req.getLocationCode()));
                 updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
                 return updateLocationAndCheckOutResponseObj;
             }
@@ -201,7 +201,7 @@ public class HandHeldAssetManagementService {
             locationCodeObj.setBusinessUnit(businessUnit);
             isLocationCodeValid = validateLocationCode(locationCodeObj, req.getLocationCode());
             if(!isLocationCodeValid){
-                updateLocationAndCheckOutResponseObj.setMessage("Invalid Location Code");
+                updateLocationAndCheckOutResponseObj.setMessage(String.format("Invalid location code %s", req.getLocationCode()));
                 updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
                 return updateLocationAndCheckOutResponseObj;
             }

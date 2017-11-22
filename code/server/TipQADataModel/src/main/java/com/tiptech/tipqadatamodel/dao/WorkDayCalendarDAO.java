@@ -28,11 +28,12 @@ public class WorkDayCalendarDAO {
         if (offset > 0) {
             cr.add(Restrictions.gt("calendarDate", startDate));
             cr.addOrder(Order.asc("calendarDate"));
+            cr.setMaxResults(offset);
         } else {           
             cr.add(Restrictions.lt("calendarDate", startDate));
             cr.addOrder(Order.desc("calendarDate"));
+            cr.setMaxResults(Math.abs(offset));
         }
-        cr.setMaxResults(offset);
         
         return (List<GWorkDays>) cr.list();
     }    

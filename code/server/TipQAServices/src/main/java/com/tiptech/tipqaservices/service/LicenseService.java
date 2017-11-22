@@ -35,7 +35,7 @@ import org.apache.logging.log4j.Logger;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "7.10.0"; 
+    public static final String TARGET_TIPQA_VERSION = "7.9.6"; 
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     

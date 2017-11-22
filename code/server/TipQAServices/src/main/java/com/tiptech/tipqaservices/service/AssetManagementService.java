@@ -5,10 +5,12 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GTransactionAuditDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GTransactionAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -111,6 +113,10 @@ public class AssetManagementService {
 
     @Autowired
     private IpToolUsageService ipToolUsageService;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
 
     /**
      *
@@ -126,22 +132,24 @@ public class AssetManagementService {
     public AssetResponseDTO getAsset(AssetRequestDTO req) throws InstantiationException, IllegalAccessException, SQLException, Exception {
         AssetResponseDTO resp = new AssetResponseDTO();
         String validationResult = "";
-
+        boolean doContinue = true;
         GtMaster tool = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
         Date currentDate = new Date();
         if (isNull(tool)) {
-            validationResult = "Tool number doesn't exist in GT Master";
+            validationResult = String.format("Tool number %s doesn't exist in GT Master.", req.getToolNum());
         } else {
             if (tool.getCalDueDate() != null) {
                 if (currentDate.after(tool.getCalDueDate())) {
-                    validationResult = "Calibration on this tool is due. Cannot Check Out/Check In/Record Tool Usage.";
+                    validationResult = String.format("Calibration on tool %s is due. Cannot Check Out/Record Tool Usage.", req.getToolNum());
                 }
             }
-            if (validationResult.isEmpty()) {
+            if (StringHelper.isNullorEmpty(validationResult)) {
                 validationResult = validationService.validateAsset(req, tool);
+                if(!StringHelper.isNullorEmpty(validationResult)){
+                    doContinue = false;
+                }  
             }
-            if (validationResult.isEmpty()) {
-                resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            if (doContinue) {
                 resp.setToolNum(tool.getToolNum());
                 resp.setToolNumDesc(tool.getToolNumDesc());
                 resp.setCalDueDate(tool.getCalDueDate());
@@ -153,11 +161,12 @@ public class AssetManagementService {
                 resp.setStockRoomLocation(tool.getLocation());
                 resp.setLocationCode(tool.getLocationCode());
             }
-
         }
 
         if (!validationResult.isEmpty()) {
-            resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            if(doContinue){
+                resp.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            }
             resp.setMessage(validationResult);
         }
 
@@ -270,7 +279,7 @@ public class AssetManagementService {
                     gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
                     Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
                     if (!isInsertedInGTransactionAudit) {
-                        assetSave.setMessage("Entry in G Transaction Audit is Unsucessful");
+                        assetSave.setMessage("Entry in G Transaction Audit was failed.");
                     }
 
                 }
@@ -467,6 +476,8 @@ public class AssetManagementService {
     private void updateGtMaster(AssetSaveRequestDTO asset, String toolType, String stockRoom, ASSET_TRANSACTION_TYPE assetTranType) throws SQLException, Exception {
         Date currentDBDate = dateUtils.getCurrentDBDate();
         GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), toolType, stockRoom);
+        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(asset.getBusinessUnit());
+        GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), asset.getBusinessUnit(), buObject.getParentBu());
         //PropertyHelper.copyProperties(asset, gtMaster);
 
         long rev = !isNull(gtMaster.getToolNumRev()) ? gtMaster.getToolNumRev() : 0L;
@@ -486,12 +497,13 @@ public class AssetManagementService {
 
         if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE) {
             gtMaster.setLocationCode(!isNullorEmpty(asset.getLocationCode()) ? asset.getLocationCode() : gtMaster.getLocationCode());
-            gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster));
+            gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster, gtType));
             gtMaster.setEscCalibLoginid(null);
+            gtMaster.setEscTransDate(currentDBDate);
             gtMaster.setRecalcCalDue("F");
         } else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.UPDATE_LOCATION_EMPLOYEE) {
             gtMaster.setLocationCode(!isNullorEmpty(asset.getLocationCode()) ? asset.getLocationCode() : gtMaster.getLocationCode());
-            gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster));
+            gtMaster.setEscCalibDate(getEscCalibDate(asset, gtMaster, gtType));
             gtMaster.setEscCalibLoginid(null);
             gtMaster.setRecalcCalDue("F");
         } else if (assetTranType == EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE) {
@@ -503,30 +515,42 @@ public class AssetManagementService {
         toolDAO.saveGtMaster(gtMaster);
     }
 
-    private Date getEscCalibDate(AssetSaveRequestDTO asset, GtMaster gtMaster) {
+    private Date getEscCalibDate(AssetSaveRequestDTO asset, GtMaster gtMaster, GtType gtType) {
         int escNotifyCalib = 0;
-        int escNotifyTran = 0;
         Date escCalDate = null;
 
-        /**
-         * TODO!!! How do we get Master Business Unit?
-         */
-        GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), asset.getBusinessUnit(), null /*asset.getMasetBusinessUnit()*/);
         if (!isNull(gtType)) {
             Integer escNotifyCalibObj = gtType.getEscNotifyCalib();
             escNotifyCalib = (int)((escNotifyCalibObj != null) ? escNotifyCalibObj : 0);
-            Integer escNotifyTranObj = gtType.getEscNotifyTran();
-            escNotifyTran = (int)((escNotifyTranObj != null)? escNotifyTranObj : 0);
         }
-        if (!isNull(gtMaster.getCalDueDate()) && (escNotifyTran != 0)) {
+        if (!isNull(gtMaster.getCalDueDate())) {
             escCalDate = nextDateInRange.getNextDateInRange(gtMaster.getCalDueDate(), escNotifyCalib, asset.getBusinessUnit());
             if (gtMaster.getCalDueDate().compareTo(escCalDate) == 0) {
-                escCalDate = dateUtils.addDay(escCalDate, escNotifyTran);
+                escCalDate = dateUtils.addDay(escCalDate, escNotifyCalib);
             }
         }
 
         return escCalDate;
     }
+    
+    //For future use: Update EscNotifyTrans date in GT_MASTER
+//    private Date getEscTransectionDate(AssetSaveRequestDTO asset, GtMaster gtMaster, GtType gtType) {
+//        int escNotifyTran = 0;
+//        Date escCalDate = null;
+//
+//        if (!isNull(gtType)) {
+//            Integer escNotifyTranObj = gtType.getEscNotifyTran();
+//            escNotifyTran = (int)((escNotifyTranObj != null)? escNotifyTranObj : 0);
+//        }
+//        if (!isNull(gtMaster.getCalDueDate()) && (escNotifyTran != 0)) {
+//            escCalDate = nextDateInRange.getNextDateInRange(gtMaster.getCalDueDate(), escNotifyCalib, asset.getBusinessUnit());
+//            if (gtMaster.getCalDueDate().compareTo(escCalDate) == 0) {
+//                escCalDate = dateUtils.addDay(escCalDate, escNotifyTran);
+//            }
+//        }
+//
+//        return escCalDate;
+//    }
 
     private void insertOrUpdateGtToolUse(AssetSaveRequestDTO asset, String toolType, String stockRoom, ASSET_TRANSACTION_TYPE assetTranType) throws SQLException, Exception {
         Date currentDBDate = dateUtils.getCurrentDBDate();

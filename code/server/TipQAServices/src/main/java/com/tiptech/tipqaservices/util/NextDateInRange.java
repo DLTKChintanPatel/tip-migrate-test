@@ -16,11 +16,12 @@ public class NextDateInRange {
         Date nextDate = indexDate;
         
         List<GWorkDays> workDays = workDayCalendarDAO.getWorkDayCalendarDates(indexDate, offset, businessUnit);
-        
-        if (workDays != null && workDays.size() > 0 && offset <= workDays.size()) {
+        if(offset<0){
+            offset = Math.abs(offset);
+        } 
+        if (workDays != null && workDays.size() > 0 && offset <= workDays.size() && offset != 0) {
             nextDate = workDays.get(offset-1).getCalendarDate();
         }
-        
         return nextDate;
     };
 }
