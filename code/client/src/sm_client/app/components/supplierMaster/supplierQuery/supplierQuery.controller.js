@@ -1417,6 +1417,7 @@ drawAsterisks() {
             let columnValue = element.columnValue;
             let operationValue = element.operationValue;
             let criteriaValue = element.criteriaValue;
+            criteriaValue = criteriaValue.replace("'", "''", 'g');
             column = self.getColumn(columnValue);
             template = self.getTemplate(operationValue);
             clause = self.parametizeString('col',column,template);
@@ -1481,6 +1482,7 @@ return whereClause;
                 columnValue = queryData.queryCondition[i].columnValue;
                 operationValue = queryData.queryCondition[i].operationValue;
                 criteriaValue = queryData.queryCondition[i].criteriaValue;
+
                 let objectLength = Object.keys(queryData.queryCondition[i]).length;
                 indexModulo3 = objectLength%4;
                 if (indexModulo3 === 0 || indexModulo3 === 1) {
