@@ -587,7 +587,6 @@ class SupplierQueryController extends SupplierMasterController {
                     this.$state.go('error', { data: data.message });                    
                 }
                 this.smListGridData = data.supplierListResponseDTO;
-                $log.info("loadSupplierList smListGridData: " + this.smListGridData.length);
                 if(this.smListGridData){
                     for(var i=0; i < this.smListGridData.length; i++){
                         this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
