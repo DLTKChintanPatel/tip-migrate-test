@@ -2968,7 +2968,7 @@ public class NonconformanceService {
                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getLoginId());
                 if(isNull(gApprGroupsRecord)){
-                    response.setMessage("INVALID_APPR_GROUP");
+                    response.setMessage("Invalid Approval Group");
                 }
             }
         }
