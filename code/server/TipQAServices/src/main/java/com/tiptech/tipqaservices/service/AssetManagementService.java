@@ -137,6 +137,7 @@ public class AssetManagementService {
         Date currentDate = new Date();
         if (isNull(tool)) {
             validationResult = String.format("Tool number %s doesn't exist in GT Master.", req.getToolNum());
+            doContinue = false;
         } else {
             if (tool.getCalDueDate() != null) {
                 if (currentDate.after(tool.getCalDueDate())) {
