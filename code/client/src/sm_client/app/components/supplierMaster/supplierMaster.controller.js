@@ -265,7 +265,7 @@ class SupplierMasterController extends ComponentController{
                         $log.info('Received: ', data);
                         if(data.data.siteCodeList && data.data.siteCodeList.length > 0){
                             this.domain.setSiteCodeList(data.data.siteCodeList);
-                            this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);
+                            this.domain.setCurrentSiteCode(selectedRows.siteCode);
                             this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                    
                         }
                         else{
