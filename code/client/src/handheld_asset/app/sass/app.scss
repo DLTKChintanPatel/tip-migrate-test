@@ -8349,3 +8349,8 @@ button.close {
 .uppercase{
   text-transform: uppercase;
 }
+
+.big-cancel::-webkit-search-cancel-button{
+  height: 30px;
+  width: 30px;
+}

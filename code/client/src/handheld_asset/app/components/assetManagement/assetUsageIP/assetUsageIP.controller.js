@@ -61,7 +61,7 @@ class AssetUsageIPController extends AssetManagementController {
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
-                    $("#toolListIP").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center uppercase">')
+                    $("#toolListIP").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="big-cancel form-control placeholder-center uppercase">')
                 }
             }
         });

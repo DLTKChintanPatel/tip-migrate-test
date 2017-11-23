@@ -31,7 +31,7 @@ class UpdateLocationController extends AssetManagementController {
                e.preventDefault();
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
-                    $("#toolListUpdateLocation").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="form-control placeholder-center">')
+                    $("#toolListUpdateLocation").append('<input placeholder="Scan Tool '+temp+'" id="tool'+temp+'" class="big-cancel form-control placeholder-center">')
                 }
             }
         });

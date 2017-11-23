@@ -7,17 +7,17 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <input placeholder="Scan Badge" class="form-control" id="loginIdFieldWO" ng-model="vm.loginId" ng-change="vm.loginIdChanged()">
+            <input placeholder="Scan Badge" class="big-cancel form-control" id="loginIdFieldWO" ng-model="vm.loginId" ng-change="vm.loginIdChanged()">
         </div> 
     </div> 
     <div class="row">
         <div class="col-xs-12">
-            <input placeholder="Scan Work Order" class="form-control" id="workOrderField" ng-model="vm.workOrder" ng-disabled="vm.loginId ==''" ng-change="vm.onWorkOrderChange()">
+            <input placeholder="Scan Work Order" class="big-cancel form-control" id="workOrderField" ng-model="vm.workOrder" ng-disabled="vm.loginId ==''" ng-change="vm.onWorkOrderChange()">
         </div> 
     </div> 
     <div class="row">
         <div class="col-xs-8">
-            <input placeholder="Scan Step Order" class="form-control" id="stepOrderFieldWO" ng-model="vm.stepOrder" ng-disabled="vm.loginId =='' || vm.workOrder ==''">
+            <input placeholder="Scan Step Order" class="big-cancel form-control" id="stepOrderFieldWO" ng-model="vm.stepOrder" ng-disabled="vm.loginId =='' || vm.workOrder ==''">
         </div> 
     </div> 
     <div class="row">
@@ -32,12 +32,12 @@
     </div>
     <div id="toolListWO" class="scrollable-div-WO common-margin">
         <fieldset ng-disabled="vm.stepOrderSub == '' || vm.operationCode == ''">
-            <input placeholder="Scan Tool 1" id="tool1" class="form-control placeholder-center uppercase" >
-            <input placeholder="Scan Tool 2" id="tool2" class="form-control placeholder-center uppercase" >
-            <input placeholder="Scan Tool 3" id="tool3" class="form-control placeholder-center uppercase" >
-            <input placeholder="Scan Tool 4" id="tool4" class="form-control placeholder-center uppercase" >
-            <input placeholder="Scan Tool 5" id="tool5" class="form-control placeholder-center uppercase" >
-            <input placeholder="Scan Tool 6" id="tool6" class="form-control placeholder-center uppercase" >
+            <input placeholder="Scan Tool 1" id="tool1" class="big-cancel form-control placeholder-center uppercase" >
+            <input placeholder="Scan Tool 2" id="tool2" class="big-cancel form-control placeholder-center uppercase" >
+            <input placeholder="Scan Tool 3" id="tool3" class="big-cancel form-control placeholder-center uppercase" >
+            <input placeholder="Scan Tool 4" id="tool4" class="big-cancel form-control placeholder-center uppercase" >
+            <input placeholder="Scan Tool 5" id="tool5" class="big-cancel form-control placeholder-center uppercase" >
+            <input placeholder="Scan Tool 6" id="tool6" class="big-cancel form-control placeholder-center uppercase" >
         </fieldset>
     </div>
     <div class="row button-position" style="margin-top:10px">

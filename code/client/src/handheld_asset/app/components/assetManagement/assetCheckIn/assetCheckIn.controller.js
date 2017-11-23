@@ -112,7 +112,7 @@ class AssetCheckInController extends AssetManagementController {
                let temp = elementIdNumber + 3;
                 if($("#tool"+temp).length == 0){
                     this.maxElementId = temp;
-                    $("#toolListCheckIn").append('<input placeholder="Tool '+temp+' details" id="tool'+temp+'" class="form-control placeholder-center">')
+                    $("#toolListCheckIn").append('<input placeholder="Tool '+temp+' details" id="tool'+temp+'" class="big-cancel form-control placeholder-center">')
                 }
             }
     }
@@ -146,7 +146,7 @@ class AssetCheckInController extends AssetManagementController {
                         codes.push(data.statuses[i]);
                     }
                     this.toolStatuses = codes;
-                    this.toolStatus = "";
+                    this.toolStatus = "IE";
                     }
                 });
 
@@ -216,7 +216,7 @@ class AssetCheckInController extends AssetManagementController {
 
         this.assetCheckInService.getAsset(assetRequest).then(data => {
             if (data) {
-                if ((data.message) && data.message !== "") {
+                if (data.message && data.messageType == 'ERROR') {
                     if (data.message.indexOf("password") !== -1  && this.passwordAttempts < 3) {
                         this.showMessage(data.message);
                         $('#txtToolNumber').focus();
