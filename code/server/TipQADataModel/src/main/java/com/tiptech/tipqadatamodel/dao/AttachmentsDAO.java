@@ -311,7 +311,7 @@ public class AttachmentsDAO {
         //JPC 3/10/16 ID#31955  The condition that lgh describes above happens quite often. If the row count is zero but the operation is insert or moveGroup then do continue. 
         if (aRequest.getAttachmentGrp() != 0) {
             if (aRequest.getReuseAttachGrp() == true) {
-                canContinue = (aRequest.getUpdateKind() == UpdateKind.Insert);
+                canContinue = (aRequest.getUpdateKind() == UpdateKind.Insert) || (aRequest.getUpdateKind() == UpdateKind.Update);
             } else {
                 int rowCount = query.executeUpdate();
                 canContinue = (rowCount != 0) || (aRequest.getUpdateKind() == UpdateKind.Insert || aRequest.getUpdateKind() == UpdateKind.MoveGroup);
