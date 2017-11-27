@@ -1677,7 +1677,7 @@ class IpinspectiondetailController extends IpInspectionController {
                         this.isRowUpdated = true;
                         switch (this.data.ipSetup.toolNumbersEntered.toUpperCase()) {
                             case "P":
-                                e.newData.operationStatus = "";
+                                //e.newData.operationStatus = "";   //#35172- No need to clear operation status
                                 this.warningMessage = this.warningMessage.concat("This criteria does not have the required minimum number of tools recorded (".concat(e.key.minimumNumberToolsRequired).concat(").  Please record tools before continuing.  \n"));
                                 showMessageDialog = true;
                                 keepUserOnRow = true;
