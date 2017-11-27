@@ -469,12 +469,18 @@ class SupplierQueryController extends SupplierMasterController {
                      .then(data => {
                          $log.info('Received: ', data);
                          this.userData.suppliers = data.data;
+                         let i = 0;
+                         for ( i=0;i<this.userData.suppliers.length;i++)
+                            this.userData.suppliers[i] = this.userData.suppliers[i].replace("'", "''", 'g');
                          var result =  this.userData.suppliers.length ? ( "'" + this.userData.suppliers.join("', '") + "'" ) : '';
                          query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
              
                      });
                 
             } else {
+                let i = 0;
+                for ( i=0;i<this.userData.suppliers.length;i++)
+                   this.userData.suppliers[i] = this.userData.suppliers[i].replace("'", "''", 'g');
                 var result =  this.userData.suppliers.length ? ( "'" + this.userData.suppliers.join("', '") + "'" ) : '';
                 query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";    
             }

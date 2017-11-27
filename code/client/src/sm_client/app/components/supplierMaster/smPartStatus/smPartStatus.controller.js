@@ -269,7 +269,7 @@ class SmPartStatusController extends SupplierMasterController {
 
     loadSMPartStatusGrid() {
         let partStatusRequestDTO = {
-            businessUnit: this.domain.supplierBusinessUnit,
+            businessUnit: this.userData.businessUnit,
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
         };
@@ -380,7 +380,19 @@ class SmPartStatusController extends SupplierMasterController {
 
     }
 
-    checkPrerequisites() {
+    validateRequiredFields(smRecord) {
+        let requiredArray = [ 
+                              { field: this.vari[0]['PART_NUMBER'], text: this.vari[0]['PART_CERTIFICATION_BLANK_WARN']},
+                              { field: this.vari[0]['SM_SUPPLIER_STATUS'], text: this.vari[0]['SUPPLIER_STATUS_BLANK_WARN']},
+                              { field: this.vari[0]['HOST_ORGANIZATION'], text: this.vari[0]['HOST_ORGANIZATION_BLANK_WARN']}
+                            ];
+        var i;
+        for ( i = 0; i< requiredArray.length; i++ ){
+            if (smRecord.partNumber===undefined){
+                this.$state.go('error', { data: "SITE_CODE not set" });
+                angular.element('#SmTypeSelect').modal('show');
+            }
+        }
         if (this.domain.smRecords.smResults && angular.isObject(this.domain.smRecords.smResults.siteCode)) {
             this.$state.go('error', { data: "SITE_CODE not set" });
             angular.element('#SmTypeSelect').modal('show');
