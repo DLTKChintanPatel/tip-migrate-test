@@ -366,7 +366,7 @@ class SupplierQueryController extends SupplierMasterController {
         }
     }
 
-     assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
+    assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(standardView)
         this.assignUILayoutDataSources(quantityView);
@@ -585,7 +585,7 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     loadSupplierList(query) {
-       query = ( query? query:" AND  G_VENDOR.V_NUMBER  IN ('')" );
+        query = ( query? query:" AND  G_VENDOR.V_NUMBER  IN ('')" );
         this.smListGridData = this.supplierQueryService.getSupplierListData(query)
             .then(data => {
                 $log.info('Received: ', data);
