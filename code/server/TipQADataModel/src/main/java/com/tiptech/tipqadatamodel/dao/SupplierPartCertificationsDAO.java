@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -34,6 +36,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SupplierPartCertificationsDAO")
 @Transactional
 public class SupplierPartCertificationsDAO extends BaseDAO{
+    
+    final static Logger logger = LogManager.getLogger(SupplierPartCertificationsDAO.class);
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -73,12 +77,14 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
         sql.append("FROM SR_PN_CERT PNC \n" );
         sql.append("LEFT JOIN G_ITEM_MASTER IM ON IM.PART_NUMBER = PNC.PART_NUMBER \n");
         sql.append("    AND IM.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n");
+        sql.append("    AND IM.R_STATUS = 'A' \n");
         sql.append("WHERE PNC.SUPPLIER_NUMBER = :SUPPLIER \n");
         sql.append("AND PNC.BUSINESS_UNIT = :BUSINESS_UNIT \n");
         if( !StringUtils.isEmpty(siteCode) ) {
             sql.append("AND PNC.SITE_CODE = :SITE_CODE \n");
         }
                 
+        logger.debug("partCert: " + sql.toString());
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
