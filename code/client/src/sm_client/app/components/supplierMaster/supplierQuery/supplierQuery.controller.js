@@ -421,12 +421,18 @@ class SupplierQueryController extends SupplierMasterController {
                      .then(data => {
                          $log.info('Received: ', data);
                          this.userData.suppliers = data.data;
+                         let i = 0;
+                         for ( i=0;i<this.userData.suppliers.length;i++)
+                            this.userData.suppliers[i] = this.userData.suppliers[i].replace("'", "''", 'g');
                          var result =  this.userData.suppliers.length ? ( "'" + this.userData.suppliers.join("', '") + "'" ) : '';
                          query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
              
                      });
                 
             } else {
+                let i = 0;
+                for ( i=0;i<this.userData.suppliers.length;i++)
+                   this.userData.suppliers[i] = this.userData.suppliers[i].replace("'", "''", 'g');
                 var result =  this.userData.suppliers.length ? ( "'" + this.userData.suppliers.join("', '") + "'" ) : '';
                 query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";    
             }
@@ -1369,6 +1375,7 @@ drawAsterisks() {
             let columnValue = element.columnValue;
             let operationValue = element.operationValue;
             let criteriaValue = element.criteriaValue;
+            criteriaValue = criteriaValue.replace("'", "''", 'g');
             column = self.getColumn(columnValue);
             template = self.getTemplate(operationValue);
             clause = self.parametizeString('col',column,template);
@@ -1433,6 +1440,7 @@ return whereClause;
                 columnValue = queryData.queryCondition[i].columnValue;
                 operationValue = queryData.queryCondition[i].operationValue;
                 criteriaValue = queryData.queryCondition[i].criteriaValue;
+
                 let objectLength = Object.keys(queryData.queryCondition[i]).length;
                 indexModulo3 = objectLength%4;
                 if (indexModulo3 === 0 || indexModulo3 === 1) {

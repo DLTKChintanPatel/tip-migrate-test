@@ -34,6 +34,8 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource = {
         };
 
+        this.internalUser = (this.userData.restrictSupplier==null? true:false);    
+
         this.resultAttachSettings = {
             isViewOnly: true,
             moduleType: "AM",
@@ -470,6 +472,10 @@ class AuditResultController extends AuditProcessController {
             if (this.isRecordViewOnly) {
                 this.lookUpUIElementById[5].isReadOnly = true;
                 this.auditorsRemarksAttachSettings.isViewOnly = true;
+            }
+            if (this.internalUser) {
+                this.lookUpUIElementById[2].isReadOnly = false;
+                this.resultAttachSettings.isViewOnly = false;
             }
         });
     }
