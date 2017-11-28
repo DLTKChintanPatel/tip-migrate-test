@@ -72,10 +72,43 @@ class ViewMonthlyResultsService {
             }
         });
     }
+
+    getDefaultQueryResults() {
+        if ( this.defaultQuery == null ) {
+            let params = this.getParamBase();
+            this.dataService.getUserSavedQueries(params).then(data => {
+                let savedQueries = data.savedQueries; 
+                let self = this;
+        
+                self.defaultQuery = null;
+                if (savedQueries && savedQueries.length) {
+        
+                    for (let i = 0; i < savedQueries.length; i++) {
+                        let thizQuery = savedQueries[i];
+                        try {
+                            let queryDetails = JSON.parse(thizQuery.queryDetails);
+                            queryDetails.isDefault = thizQuery.isDefault;
+                            if ( queryDetails.isDefault ) {
+                                self.defaultQuery = queryDetails;
+                            }
+                        } catch (e) {
+                            // do nothing. this catch block is added so that the app doesnt break.
+                        }
+                    }
+                    if ( self.defaultQuery == null ) {
+                        queryDetails = JSON.parse(savedQueries[0].queryDetails)
+                        self.defaultQuery = queryDetails;
+                    }
+                }
+            });
+        }
+    }
+    
     getDefaultMonthlyResultsData(suppliers) {
+        loadDefaultQuery();
         if ( suppliers ) {
             let params = angular.merge(this.getParamBase(), this.resultsFilters);
-            params.supplier =suppliers;
+            params.supplier = suppliers;
             this.dataService.getMonthlyResultsLists(params).then(data => {
                 let message = data.data.message;
                 $log.info('message', message);
