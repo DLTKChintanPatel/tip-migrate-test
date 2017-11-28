@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.Date;
 
 /**
  *
@@ -21,6 +22,7 @@ public class AssetSaveRequestDTO extends BaseRequestDTO {
     private String toolCriticality;
     private Long priority;
     private String stockRoomLocation;
+    private Date dueDate;
     
     private String checkInComment;
     
@@ -105,6 +107,14 @@ public class AssetSaveRequestDTO extends BaseRequestDTO {
 
     public void setTransactionType(EnumTypes.ASSET_TRANSACTION_TYPE transactionType) {
         this.transactionType = transactionType;
+    }
+
+    public Date getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(Date dueDate) {
+        this.dueDate = dueDate;
     }
 
     @Override
