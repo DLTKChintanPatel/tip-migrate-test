@@ -469,14 +469,16 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     /**This function will update the properties in UI layout based on setup*/
     showHideFieldsBasedOnCaType(){
-        if(this.caType.disableTaskPlan === 'T'){
-            this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
-        }else{
-            this.lookUpUIElementById["detailTaskPlanReq"].isVisible = true;
+        if(this.caType){
+            if(this.caType.disableTaskPlan === 'T'){
+                this.lookUpUIElementById["detailTaskPlanReq"].isVisible = false;
+            }else{
+                this.lookUpUIElementById["detailTaskPlanReq"].isVisible = true;
+            }
+            this.caType.typeStyle === 'T'? this.lookUpUIElementById["causeDescription"].displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById["causeDescription"].displayLabelID = "ROOT_CAUSE_ANALYSIS";
+            this.caType.typeStyle === 'T'? this.lookUpUIElementById["correctiveActionDescription"].displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById["correctiveActionDescription"].displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
+            this.caType.typeStyle === 'T'? this.lookUpUIElementById["preventiveActionDescription"].displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById["preventiveActionDescription"].displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";        
         }
-        this.caType.typeStyle === 'T'? this.lookUpUIElementById["causeDescription"].displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById["causeDescription"].displayLabelID = "ROOT_CAUSE_ANALYSIS";
-        this.caType.typeStyle === 'T'? this.lookUpUIElementById["correctiveActionDescription"].displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById["correctiveActionDescription"].displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
-        this.caType.typeStyle === 'T'? this.lookUpUIElementById["preventiveActionDescription"].displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById["preventiveActionDescription"].displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";        
     }
 
     populateCodes() {
@@ -843,7 +845,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let caType = this.caRecord ? this.caRecord.caType : this.domain.getCaType().type
+        let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType()? this.domain.getCaType().type : null);
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,

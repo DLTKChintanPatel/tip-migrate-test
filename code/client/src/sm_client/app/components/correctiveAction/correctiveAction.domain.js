@@ -15,6 +15,7 @@ class CorrectiveActionDomain {
         AP.set(this, {});
         this.setCAList({});
         this.setDomainData({});
+        this.isStateFromCaUIConfig = false;
     }
 
     dumpToLog(){
