@@ -1325,6 +1325,10 @@ class DataService {
         return this.doPut('nc/getNcTypes', params);
     }
 
+    getSupplierList(params){
+        return this.doPut('find/supplierList', params);
+    }
+
     saveNcIdentification(params){
         return this.doPut('nc/createOrUpdate', params);
     }
@@ -1437,6 +1441,10 @@ class DataService {
 
     reassignNc(params){
         return this.doPut('nc/reassigNonconformance', params);
+    }
+
+    findAssigneeList(params){
+        return this.doPut('find/Assignee', params);
     }
 
     validateAssignToData(params){

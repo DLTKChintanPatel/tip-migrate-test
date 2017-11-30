@@ -14,6 +14,9 @@ class NcIdentificationController extends NonconformanceController {
         this.ncIdentificationService = ncIdentificationService;
         this.traceByLotGridContainer = 'traceByLotGridContainer';
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
+        this.supplierListGridContainer = 'supplierListGridContainer';
+        this.assigneeListGridContainer = 'assigneeListGridContainer';
+        this.supplierListGridData = [];
         this.parentScope = $scope.$parent.$parent.vm;
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
@@ -260,18 +263,18 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     reassignNcPrompt(){
-        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            if(this.ncType.reasCmntPrmpt == 'T'){
+        // if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+            if(this.ncType.reasCmntPrmpt == 'F' || !this.userData.restrictSupplier){
                 angular.element('#reassignModel').modal('show');
             }
             else{
                 this.reassignNc();
             }
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
-        }
+        // }
+        // else{
+        //     this.warningMessage = this.vari[0].SAVE_NC_FIRST
+        //     angular.element('#warningMess').modal('show');
+        // }
     }
 
     reassignCmntOkClick(){
@@ -280,20 +283,110 @@ class NcIdentificationController extends NonconformanceController {
                 $("#reassignCmntTextArea").css("border-color","red");
                 return
             }
-            else{
-                angular.element('#reassignModel').modal('hide');
-                this.reassignNc(); 
-            }
         }
-        else{
-            angular.element('#reassignModel').modal('hide');
-            this.reassignNc(); 
+        if(!this.userData.restrictSupplier && !this.newNcWhoResp){
+            $("#newAssignee").css("border-color","red");
+            return
         }
+        
+        angular.element('#reassignModel').modal('hide');
+        this.reassignNc(); 
+        
     }
 
     reassignCmntCancelClick(){
         this.reassignComntText ="";
         angular.element('#reassignModel').modal('hide');
+    }
+
+    findAssigneeModalClickCancel(){
+        angular.element('#findAssigneeModel').modal('hide');
+        angular.element('#reassignModel').modal('show');
+
+    }
+
+    findAssignee(){
+        angular.element('#reassignModel').modal('hide');
+        angular.element('#findAssigneeModel').modal('show');
+        this.assigneeListGridConfig = this.getAssigneeListGridConfig();
+        this.assigneeListGridData = [];
+        this.assigneeFindForm = {}
+        this.searchBy = 'personOrApprGroup';
+    }
+
+    queryToFindAssignee(){
+        openTab(event, 'findAssigneeQueryResult')
+        let params = {
+            isSearchByPerson: this.searchBy == 'personOrApprGroup'? true: false,
+            isSearchByCommCode: this.searchBy == 'commCode'? true: false,
+            isSearchByEndUsePartModelNumber: this.searchBy == 'endUsePartOrModelNum'?  true: false,
+            departmentNumber:this.assigneeFindForm.departmentNumber,
+            loginId: this.assigneeFindForm.loginId,
+            apprGrp: this.assigneeFindForm.apprGrp,
+            description: this.assigneeFindForm.description,
+            firstName: this.assigneeFindForm.firstName,
+            lastName: this.assigneeFindForm.lastName,
+            email: this.assigneeFindForm.email,
+            businessUnit: this.userData.businessUnit,
+            commodityCode: this.assigneeFindForm.commodityCode,
+            title: this.assigneeFindForm.title,
+            endUsePartNum: this.assigneeFindForm.endUsePartNum,
+        }
+        this.ncIdentificationService.findAssignee(params).then(data => {
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.assigneeListGridData = data.assigneeRecordList;
+            }
+        })
+    }
+
+    clearFieldsForAssigneeFindForm(){
+        this.assigneeFindForm = {}
+        this.assigneeRowData ={}
+    }
+
+    assigneeGridClickOK(){
+        if(this.assigneeRowData){
+            if(this.assigneeFindForm.apprGrp || this.assigneeFindForm.description){
+                this.newNcWhoResp = this.assigneeRowData.apprGrp;
+            }
+            else{
+                this.newNcWhoResp = this.assigneeRowData.loginId;
+            }
+        }
+        
+        this.clearFieldsForAssigneeFindForm();
+        angular.element('#findAssigneeModel').modal('hide');
+        angular.element('#reassignModel').modal('show');
+    }
+
+    getAssigneeListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = []
+        gridConfig['columns'] = this.ncIdentificationService.getAssigneeListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.supplierListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.assigneeRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.assigneeRowData = e.data;
+        }
+        return gridConfig; 
     }
 
 
@@ -324,12 +417,12 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     updateNcRecordFieldAfterReassign(ncRecord){
-        this.ncRecord.whoModified = ncRecord.whoModified,
-        this.ncRecord.dateModified = ncRecord.dataModified,
-        this.ncRecord.revision = ncRecord.revision,
-        this.ncRecord.nextEscDate = ncRecord.nextEscDate,
-        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
-        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
+        this.ncRecord.whoModified = ncRecord.whoModified
+        this.ncRecord.dateModified = ncRecord.dataModified
+        this.ncRecord.revision = ncRecord.revision
+        this.ncRecord.nextEscDate = ncRecord.nextEscDate
+        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId
+        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp
         this.ncRecord.nonconformPk = ncRecord.nonconformPk
         super.setHeaderInfo(this.ncRecord, this.parentScope);
     }
@@ -421,6 +514,18 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById["ncQtyInsp"].drawRedBorder = true;
         }else{
             this.lookUpUIElementById["ncQtyInsp"].drawRedBorder = false;
+        }
+
+        if(this.lookUpUIElementById["ncQtyNc"].isRequired && !this.ncRecord.ncQtyNc){
+            this.lookUpUIElementById["ncQtyNc"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["ncQtyNc"].drawRedBorder = false;
+        }
+
+        if(this.lookUpUIElementById["ncLotQty"].isRequired && !this.ncRecord.ncLotQty){
+            this.lookUpUIElementById["ncQtyNc"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["ncLotQty"].drawRedBorder = false;
         }
         
     }
@@ -860,14 +965,15 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncSupplier",
-                elementType: "dropdown",
+                elementType: this.userData.restrictSupplier? "dropdown": "dropdown1",
                 displayLabelID: "SUPPLIER",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncSupplier",
                 dropdownselection: "supplierList",
-                ngChangeEventName:"updateSiteCode"
+                ngChangeEventName: "updateSiteCode",
+                ngClickEventName: "openFindForm"
             },
             {
                 id: "releaseNum",
@@ -1392,12 +1498,117 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     updateSiteCode(){
-        this.ncRecord.siteCodeList = [];
-        let ncSupplier =  this.ncRecord.ncSupplier;
-        for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
-            this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
-          }
+        if(this.userData.restrictSupplier){
+            this.ncRecord.siteCodeList = [];
+            let ncSupplier =  this.ncRecord.ncSupplier;
+            for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
+                this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
+            }
+        }
+        else{
+            this.validateSupplierAndGetSiteCodes()
+        }
+    }
 
+    validateSupplierAndGetSiteCodes(){
+        if(this.ncRecord && this.ncRecord.ncSupplier){
+            let params ={ 
+                businessUnit: this.userData.businessUnit,
+                supplier: this.ncRecord.ncSupplier
+            }
+            this.ncIdentificationService.validateSupplier(params).then(data=>{
+                this.ncRecord.siteCodeList = data.siteCodeList;
+            })
+        }
+
+    }
+
+    openFindForm(){
+        angular.element('#supplierQuery').modal('show');
+        this.supplierListGridConfig = this.getSupplierListGridConfig();
+        this.supplierListGridData = [];
+        this.findForm ={}
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.supplierRowData = {}
+    }
+    
+    findSuppliers(){
+        openTab(event, 'findSupplierQueryResult')
+        this.supplierListGridData = [];
+        let params ={
+            supplier:this.findForm.supplier,
+            siteCode:this.findForm.siteCode,
+            supplierName: this.findForm.supplierName,
+            supplierName2: this.findForm.supplierName2,
+            srCategory: this.findForm.srCategory,
+            city: this.findForm.city,
+            state: this.findForm.state,
+            purchasingContact: this.findForm.purchasingContact,
+            qualityContact: this.findForm.qualityContact,
+            supplierType: this.findForm.supplierType,
+            dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
+            dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
+            certified: this.findForm.certified,
+            mrpStatus: this.findForm.mrpStatus,
+            mfgOnly: this.findForm.mfgOnly,
+            parentSupplierId: this.findForm. parentSupplierId,
+            businessUnit: this.userData.businessUnit
+        }
+        this.ncIdentificationService.getSupplierList(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.supplierListGridData = data.gVendorDataList;
+            }
+        });
+    }
+
+    getSupplierListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ncIdentificationService.getSupplierListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.supplierListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.supplierRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);
+            //On grid data update this event is getting fired with null selected data 
+
+            if(e.selectedRowsData.length > 0){
+                let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.selectedRowsData[0]);
+                
+            }
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.supplierRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    supplierGridClickOK(){
+        this.ncRecord.ncSupplier = this.supplierRowData.supplierNumber
+        this.validateSupplierAndGetSiteCodes();
+    }
+
+    supplierGridClickCancel(){
+        this.clearFields();
     }
 
     cleanup(eventType) {  

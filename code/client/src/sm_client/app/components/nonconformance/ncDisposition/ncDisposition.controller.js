@@ -611,7 +611,7 @@ class ncDispositionController extends NonconformanceController {
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             let params = {
                 businessUnit: this.userData.businessUnit,
-                supplierNumber: this.userData.restrictSupplier,
+                supplierNumber: this.ncRecord.ncSupplier,
                 ncsn: this.ncRecord.ncsn,
                 reassignComntText: this.reassignComntText
             }
@@ -777,8 +777,8 @@ class ncDispositionController extends NonconformanceController {
                             loginId:this.userData.loginId,
                             businessUnit:this.userData.businessUnit,
                             ncsn: data.ncRecord.ncsn,
-                            siteCode: this.userData.restrictSupplierSite,
-                            supplierNumber: this.userData.restrictSupplier,
+                            siteCode: data.ncRecord.siteCode,
+                            supplierNumber: data.ncRecord.ncSupplier,
                             securityGroups: this.userData.securityGroups
                         }
                         this.ncDispositionService.getNcRecord(reqParams).
