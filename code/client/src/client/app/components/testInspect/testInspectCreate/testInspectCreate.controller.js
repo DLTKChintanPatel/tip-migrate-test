@@ -883,8 +883,10 @@ class TestInspectCreateController extends TestInspectController {
                 this.dataObject.failureGrouping = response.data.failureGrouping;
 
                 this.dataObject.isFailChain = true;
-                this.dataObject.resultAttachmentGrp = 0;
-                this.dataObject.resultRemarks = '';
+                //As per discussion among njp, pre, jmw and Badri, carry forward result text and attachments in fail chain
+                this.resultAttachSettings.attachmentGrp = this.dataObject.resultAttachmentGrp;
+                // this.dataObject.resultRemarks = '';
+
                 this.dataObject.orderNum = null;
                 this.dataObject.inspPartRevision = '';
                 this.dataObject.isPass = true;                
@@ -913,8 +915,10 @@ class TestInspectCreateController extends TestInspectController {
                     this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
 
                     this.dataObject.isFailChain = true;
-                    this.dataObject.resultAttachmentGrp = 0;
-                    this.dataObject.resultRemarks = '';
+                    
+                    this.resultAttachSettings.attachmentGrp = this.dataObject.resultAttachmentGrp;
+                    // this.dataObject.resultRemarks = '';
+
                     this.dataObject.orderNum = null;
                     this.dataObject.inspPartRevision = '';
                     this.dataObject.isPass = true;

@@ -517,7 +517,7 @@ class testInspectCreateService {
                 businessUnit: "",
                 attachmentGrp: 0,
                 viewingDoc: false,
-                reuseAttachGrp: false
+                reuseAttachGrp: true
             },
             standardRemarkAttachSettings: {
                 isViewOnly: true,
