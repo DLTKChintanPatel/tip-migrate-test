@@ -243,7 +243,6 @@ IFRAME app.css -----------------------------------------------------------------
 #app-container{
   width:240px;
   height:600px;
-  position: relative;
 	/*height: 100%;*/
 	/*background-color: #EFEFEF;  */
 }
@@ -262,19 +261,8 @@ IFRAME app.css -----------------------------------------------------------------
 }
 
 .well-xsm {
-    position: relative;
-    left: 0;
-    top: 0;
     padding: 2px !important;
     border-radius: 3px !important;
-	  background-image: url(/img/HoneywellDolphin75.jpg);
-}
-
-.app-content {
-  z-index: 100;
-  position: absolute;
-  left: 0;
-  top: 0;
 }
 
 .dx-datagrid-headers .dx-row {
