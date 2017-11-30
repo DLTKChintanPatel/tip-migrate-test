@@ -217,7 +217,6 @@ OPERATION = Operation
 DRAWING_REVISION = Drawing Revision
 OPERATION_CODE = Operation Code
 INSPECTION_STYLE = Inspection Style
-COMMODITY_CODE = Commodity Code
 INSPECTION_TYPE = Inspection Type
 PART_CRITICALITY_CODE = Part Criticality Code
 DATE_INSPECTION_STARTED = Date Inspection Started
@@ -458,7 +457,6 @@ LOGIN_EXPIRED_RELOGIN= Your login session has expired.
 ACTIVE = Active
 CALENDER = Calender
 SUPPLIER_MASTER = Supplier Master
-PART_NUMBER = Part Number
 BOTH = Both
 WINDOW = Window
 SCALE = Scale
@@ -559,10 +557,8 @@ L_TO_TURN_LOOKUPS_ON = L to turn (L)ookups On
 V_TO_TURN_VALIDATIONS_ON = V to turn validations On
 N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES = N to turn validations On to allow (N)ull values
 LOCK = Lock
-PART_NUMBER = Part Number
 CAPABILITY = Capability
-SUPPLEIR_TYPE = Supplier Type
-COMMODITY_CODE = Commodity Code
+SUPPLIER_TYPE = Supplier Type
 PUT_STATUS_EFFECTIVE_FROM = Put Status Effective From
 PUT_STATUS_EFFECTIVE_TO = Put Status Effective To
 
@@ -773,7 +769,7 @@ EMERGENCY_RESPONSE_ACTION = Emergency Response Action
 CONTAINMENT_ACTION = Containment Action
 RISK_ASSESSMENT= Risk Assessment
 INSERT = Insert
-SUB_TIER_SUPPLIER = Sub-tier Supplier
+SUBTIER_SUPPLIER = Sub-tier Supplier
 ACTION_DUE_DATE = Action Due Date
 CAUSE_CODE = Cause Code
 CA_CODE = CA Code
@@ -930,7 +926,6 @@ TASK_PLAN_REQUIRED = Detail Task Planning Required for this line item
 NCNUMBER = NC Number
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of all quantities must be less than or equal to Nonconformance Quantity
 ASSIGN_LOT_TRACEBILLITY = Lot Traceability assignment is required
-SUBTIER_SUPPLIER = Sub-tier Supplier
 CAUSE_DESCRIPTION = Cause Description
 DISP_TASK_INSTR = Disposition Task Instruction
 RESULTS = Results
@@ -1098,6 +1093,11 @@ SM_PROCESS = Process
 SM_STATUS_UPDATE = Status Update
 SM_SUPPLIER_RECOVERY = Supplier Recovery
 SM_QUALITATIVE_ANALYSIS = QIC
+DUNS_NUMBER = DUNS Number
+CAGE_CODE = Cage Code
+HOST_ID = Host Id
+CAPABILITY_CODE = Capability Code
+PARENT_SUPPLIER = Parent Supplier
 
 #smReportSetup.html
 REPORT_SETUP_HINT =
@@ -1122,7 +1122,13 @@ SM_SEQUENCE_NUMBER = Sequence Number
 PERCENT_MAX_WEIGHTED_SCORE = % of Max Weighted Score
 PERCENT_QUALITY_PASSED = % of Quality Passed
 CERTIFIED_SUPPLIER = Certified Supplier
-
+SUPPLIER_INFO_GROUP = - Supplier Information -
+RELATION_INFO_GROUP = - Relation Information -
+PART_INFO_GROUP = - Part Information -
+TEXT_OP_GROUP = - TEXT -
+NUMERIC_OP_GROUP = - NUMERIC -
+DATE_OP_GROUP = - DATE -
+MRP_OP_GROUP = - MRP Status -
 
 #smList.html
 SM_SUPPLIER = Supplier
@@ -1147,10 +1153,8 @@ SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY = Supplier Limited to Tool Manufacturing On
 SM_DATE_SUPPLIER_LAST_LOGGED_IN = Date Supplier Last Logged In
 SM_COMMENTS = Comments
 SM_SUBTIER_WARNING = is currently associated as a sub-tier to other suppliers. The Association(s) must be removed before making this change
-SITE_CODE = Site Code
 
 #smAddress.html
-SITE_CODE = Site Code
 HOST_SITE_ID = Host Site ID
 ADDRESS = Address
 CITY = City
@@ -1176,6 +1180,7 @@ NEW = New
 INVALID_INTERNAL_CONTACT = Please enter valid Internal Contact
 
 #smCurrentRating.html
+MANAGE_BY_SITE_ERR = Manage By Site Code requires a Site.
 CURRENT_RATING = Current Rating
 RATING_LAST_CALCULATED = Rating Last Calculated
 MONTH = Month

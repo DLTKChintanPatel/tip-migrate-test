@@ -19,6 +19,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -35,8 +36,13 @@ public class SupplierRatingService {
     private SupplierRatingDAO supplierRatingDAO;
 
     public SupplierRatingDTO getCurrentRating(BaseSupplierRequestDTO request){
-        SupplierMonthlyResultRequestDTO monthlyResultRequest = new SupplierMonthlyResultRequestDTO();
         SupplierRatingDTO response = new SupplierRatingDTO();
+        if ( request.isManageSupplierBySiteCode() && StringUtils.isEmpty(request.getSiteCode()) ) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("MANAGE_BY_SITE_ERR");
+            return response;
+        }
+        SupplierMonthlyResultRequestDTO monthlyResultRequest = new SupplierMonthlyResultRequestDTO();
         
         List<String> supList = new ArrayList();
         if ( !StringHelper.isNullorEmpty(request.getSupplierNumber()) ) {
@@ -60,6 +66,12 @@ public class SupplierRatingService {
     }
 
     public SupplierRatingListDTO getRatingHistory(SupplierRatingHistoryRequestDTO request){
+        SupplierRatingListDTO response = new SupplierRatingListDTO();
+        if ( request.isManageSupplierBySiteCode() && StringUtils.isEmpty(request.getSiteCode()) ) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("MANAGE_BY_SITE_ERR");
+            return response;
+        }
         SupplierMonthlyResultRequestDTO monthlyResultRequest = new SupplierMonthlyResultRequestDTO();
         List<SupplierRatingDTO> historyList = new ArrayList<>();
         
@@ -80,7 +92,7 @@ public class SupplierRatingService {
             historyList.add(ratingDTO);
         }
 
-        SupplierRatingListDTO response = new SupplierRatingListDTO();
+        
         response.setSupplierRatingList(historyList);
 
         return response;

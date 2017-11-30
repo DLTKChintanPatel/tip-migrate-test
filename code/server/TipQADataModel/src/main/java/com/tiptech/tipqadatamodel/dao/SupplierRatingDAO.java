@@ -154,7 +154,6 @@ public class SupplierRatingDAO {
         sql.append("WHERE (VR.BUSINESS_UNIT = :BUSINESS_UNIT) ");
         sql.append("AND (VR.V_NUMBER = :SUPPLIER) ");
 
-
         if ( !StringUtils.isEmpty(request.getSiteCode()) ) { // Only exclude site_code from select if null, empty means it's a rollup value
             sql.append("AND (VR.SITE_CODE = :SITE_CODE) ");
         }

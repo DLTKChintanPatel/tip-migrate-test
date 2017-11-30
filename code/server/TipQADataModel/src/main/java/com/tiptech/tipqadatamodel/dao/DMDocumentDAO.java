@@ -42,18 +42,27 @@ public class DMDocumentDAO extends BaseDAO {
     private SessionFactory sessionFactory;
     
     public List<DmDocumentResultDTO> getDmDocumentList(String businessUnit, String supplier, String siteCode) {
-    StringBuilder sql = new StringBuilder(2048);
-        sql.append( 
-            "SELECT DM_DOCUMENT.* \n" +
-                "FROM DM_DOCUMENT, G_DM_VENDOR_REL, DM_RELEASED \n" +
-                "WHERE \n" +
-                  "DM_DOCUMENT.DMSN = G_DM_VENDOR_REL.DMSN AND \n" +
-                  "DM_DOCUMENT.DMSN = DM_RELEASED.DMSN AND \n" +
-                  "DM_DOCUMENT.BUSINESS_UNIT = G_DM_VENDOR_REL.BUSINESS_UNIT AND \n" +
-                  "DM_DOCUMENT.BUSINESS_UNIT = DM_RELEASED.BUSINESS_UNIT AND \n" +
-                  "G_DM_VENDOR_REL.BUSINESS_UNIT = :businessUnit AND \n" +
-                  "G_DM_VENDOR_REL.SUPPLIER = :supplier AND \n" +
-                  "G_DM_VENDOR_REL.SITE_CODE = :siteCode");
+    StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT DM_DOCUMENT.DMSN, \n");
+        sql.append("       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n");
+        sql.append("       DM_DOCUMENT.DOC_TITLE, \n");
+        sql.append("       DM_DOCUMENT.DOC_REV, \n");
+        sql.append("       DM_DOCUMENT.DM_STATUS, \n");
+        sql.append("       DM_DOCUMENT.DM_TYPE_CODE, \n");
+        sql.append("       DM_DOCUMENT.DM_CATEGORY, \n");
+        sql.append("       DM_DOCUMENT.DEPT_NUMBER, \n");
+        sql.append("       DM_DOCUMENT.DOC_AUTHOR, \n");
+        sql.append("       DM_DOCUMENT.OWNER, \n");
+        sql.append("       DM_DOCUMENT.DATE_MODIFIED, \n");
+        sql.append("       DM_DOCUMENT.FILENAME \n");
+        sql.append("FROM DM_DOCUMENT \n");
+        sql.append("INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n");
+        sql.append("    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
+        sql.append("INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n");
+        sql.append("    AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
+        sql.append("WHERE G_DM_VENDOR_REL.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND G_DM_VENDOR_REL.SUPPLIER = :supplier \n");
+        sql.append("AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -68,17 +77,17 @@ public class DMDocumentDAO extends BaseDAO {
             DmDocumentResultDTO document = new DmDocumentResultDTO();
             
             document.setDmsn(((BigDecimal)item[0]).longValueExact());
-            document.setDocumentIdentifier((String)item[25]);
-            document.setDocTitle((String)item[7]);
-            document.setDocRev((String)item[2]);
-            document.setDmStatus((String)item[3]);
-            document.setDmTypeCode((String)item[10]);
-            document.setDmCategory((String)item[8]);
-            document.setDeptNumber((String)item[9]);
-            document.setDocAuthor((String)item[5]);
-            document.setOwner((String)item[6]);
-            document.setDateModified((Date)item[18]);
-            document.setFilename((String)item[25]);
+            document.setDocumentIdentifier((String)item[1]);
+            document.setDocTitle((String)item[2]);
+            document.setDocRev((String)item[3]);
+            document.setDmStatus((String)item[4]);
+            document.setDmTypeCode((String)item[5]);
+            document.setDmCategory((String)item[6]);
+            document.setDeptNumber((String)item[7]);
+            document.setDocAuthor((String)item[8]);
+            document.setOwner((String)item[9]);
+            document.setDateModified((Date)item[10]);
+            document.setFilename((String)item[11]);
             
            response.add(document);
         }

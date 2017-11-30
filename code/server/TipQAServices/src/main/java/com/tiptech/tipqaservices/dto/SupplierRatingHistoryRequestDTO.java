@@ -13,6 +13,7 @@ public class SupplierRatingHistoryRequestDTO {
     private String businessUnit;
     private String masterBusinessUnit;
     private String siteCode;
+    private boolean manageSupplierBySiteCode;
 
     public String getSupplier() {
         return supplier;
@@ -44,6 +45,14 @@ public class SupplierRatingHistoryRequestDTO {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public boolean isManageSupplierBySiteCode() {
+        return manageSupplierBySiteCode;
+    }
+
+    public void setManageSupplierBySiteCode(boolean manageSupplierBySiteCode) {
+        this.manageSupplierBySiteCode = manageSupplierBySiteCode;
     }
     
     

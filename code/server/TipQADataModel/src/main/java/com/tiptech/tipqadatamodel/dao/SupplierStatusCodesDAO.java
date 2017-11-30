@@ -12,10 +12,10 @@ import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -97,7 +97,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         return isSuccess;
     }
     
-    public List<SupplierStatusDTO> getStatusBySupplier(String supplier, String siteCode, String businessUnit, List<String> businessUnits, boolean manageSupplierBySiteCode){
+    public List<SupplierStatusDTO> getStatusBySupplier(String supplier, String siteCode, String businessUnit, List<String> businessUnits){
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SC.V_NUMBER, ");
@@ -115,7 +115,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         sql.append(" VS.BUSINESS_UNIT IN :BUSINESS_UNIT_LIST WHERE ");
         sql.append(" SC.BUSINESS_UNIT = :BUSINESS_UNIT AND ");
         sql.append(" SC.V_NUMBER = :SUPPLIER ");
-        if(manageSupplierBySiteCode && siteCode != null){
+        if ( !StringUtils.isEmpty(siteCode) ) {
             sql.append("AND SC.SITE_CODE = :SITE_CODE ");
         }
         sql.append(" ORDER BY SC.C_DATETIME DESC");
@@ -125,7 +125,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
         query.setParameter("SUPPLIER", supplier);
-        if (manageSupplierBySiteCode && siteCode != null) {
+        if ( !StringUtils.isEmpty(siteCode) ) {
             query.setParameter("SITE_CODE", siteCode);
         }  
         List<Object[]> queryList = query.list();

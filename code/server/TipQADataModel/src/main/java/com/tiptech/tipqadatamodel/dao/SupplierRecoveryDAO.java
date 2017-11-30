@@ -12,6 +12,9 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -24,93 +27,139 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class SupplierRecoveryDAO {
     
+    final static Logger logger = LogManager.getLogger(SupplierRecoveryDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<SupplierRecoveryDetails> getSupplierRecoveryList(List<String> supplierNumberList, List<String> caNumberList, List<String> referenceDocumentList, 
-            List<String> documentTypeList, String businessUnit, String masterBusinessUnit){
+    public List<SupplierRecoveryDetails> getSupplierRecoveryList(List<String> supplierNumberList, List<String> caNumberList, List<String> refDocList, 
+            List<String> docTypeList, String businessUnit, String masterBusinessUnit){
+        
         List<SupplierRecoveryDetails> response = new ArrayList<>();
+        
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT CASN, CANUMBER, BUSINESS_UNIT, SUPPLIER, SITE_CODE, REFERENCE_DOCUMENT, DATE_ADDED, DOCUMENT_TYPE, DESCRIPTION, ENTERED_BY, LABOR_HOURS, LABOR_RATE, LABOR_COST, OTHER_COST, MATERIAL_COST, TOTAL_COST, RECOVERY_STATUS, PROCESSED_BY, DATE_PROCESSED, ITEM_MTSN, ITEM_ATTACHMENT_GRP, RECOVERED_AMOUNT, \n");
+        sql.append("SELECT CASN, \n");
+        sql.append("       CANUMBER, \n");
+        sql.append("       BUSINESS_UNIT, \n");
+        sql.append("       SUPPLIER, \n");
+        sql.append("       SITE_CODE, \n");
+        sql.append("       REFERENCE_DOCUMENT, \n");
+        sql.append("       DATE_ADDED, \n");
+        sql.append("       DOCUMENT_TYPE, \n");
+        sql.append("       DESCRIPTION, \n");
+        sql.append("       ENTERED_BY, \n");
+        sql.append("       LABOR_HOURS, \n");
+        sql.append("       LABOR_RATE, \n");
+        sql.append("       LABOR_COST, \n");
+        sql.append("       OTHER_COST, \n");
+        sql.append("       MATERIAL_COST, \n");
+        sql.append("       TOTAL_COST, \n");
+        sql.append("       RECOVERY_STATUS, \n");
+        sql.append("       PROCESSED_BY, \n");
+        sql.append("       DATE_PROCESSED, \n");
+        sql.append("       ITEM_MTSN, \n");
+        sql.append("       ITEM_ATTACHMENT_GRP, \n");
+        sql.append("       RECOVERED_AMOUNT, \n");
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("       (SELECT FIRSTNAME || ' ' || LASTNAME\n");
+            sql.append("       (SELECT FIRSTNAME || ' ' || LASTNAME ");
         } else {
-            sql.append("       (SELECT FIRSTNAME + ' ' + LASTNAME\n");
+            sql.append("       (SELECT FIRSTNAME + ' ' + LASTNAME ");
         }
-        sql.append("          FROM AC_IDS\n"
-                + "         WHERE (CA_SUPREC_POP_DETAIL.ENTERED_BY = AC_IDS.LOGINID))\n"
-                + "           AS ENTERED_BY_FULLNAME\n"
-                + "  FROM CA_SUPREC_POP_DETAIL\n"
-                + " WHERE (BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit))\n");
+        sql.append("FROM AC_IDS WHERE (CA_SUPREC_POP_DETAIL.ENTERED_BY = AC_IDS.LOGINID)) AS ENTERED_BY_FULLNAME \n");
+        sql.append("FROM CA_SUPREC_POP_DETAIL \n");
+        if ( StringUtils.isEmpty(masterBusinessUnit) ) {
+            sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
+        } else {
+            sql.append("WHERE (BUSINESS_UNIT = :businessUnit OR BUSINESS_UNIT = :masterBusinessUnit) \n");
+        }
+        sql.append("AND CA_SUPREC_POP_DETAIL.CASN IN \n");
+        sql.append("     (SELECT CASN FROM CORRECT WHERE CA_SUPREC_POP_DETAIL.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+        sql.append("      AND CA_STATUS = 'CLS') \n"); 
 
         if(supplierNumberList != null && supplierNumberList.size() > 0){
             if (supplierNumberList.size() > 1) {
-                sql.append("       AND (CA_SUPREC_POP_DETAIL.SUPPLIER IN (:supplierNumber))\n");
+                sql.append("AND (CA_SUPREC_POP_DETAIL.SUPPLIER IN (:supplierNumber)) \n");
             } else {
                 if (supplierNumberList.get(0).contains("%") || supplierNumberList.get(0).contains("_")){
-                    sql.append("       AND (CA_SUPREC_POP_DETAIL.SUPPLIER LIKE :supplierNumber)\n");
+                    sql.append("AND (CA_SUPREC_POP_DETAIL.SUPPLIER LIKE :supplierNumber) \n");
                 } else {
-                    sql.append("       AND (CA_SUPREC_POP_DETAIL.SUPPLIER = :supplierNumber)\n");
+                    sql.append("AND (CA_SUPREC_POP_DETAIL.SUPPLIER = :supplierNumber) \n");
                 }    
             }
         }
         if(caNumberList != null && caNumberList.size() > 0){
             if (caNumberList.size() > 1) {
-                sql.append("       AND (CA_SUPREC_POP_DETAIL.CANUMBER IN (:caNumber))\n");
+                sql.append("AND (CA_SUPREC_POP_DETAIL.CANUMBER IN (:caNumber)) \n");
             } else {
                 if (caNumberList.get(0).contains("%") || caNumberList.get(0).contains("_")){
-                    sql.append("       AND (CA_SUPREC_POP_DETAIL.CANUMBER LIKE :caNumber)\n");
+                    sql.append("AND (CA_SUPREC_POP_DETAIL.CANUMBER LIKE :caNumber) \n");
                 } else {
-                    sql.append("       AND (CA_SUPREC_POP_DETAIL.CANUMBER = :caNumber)\n");
+                    sql.append("AND (CA_SUPREC_POP_DETAIL.CANUMBER = :caNumber) \n");
                 }    
             }
         }
-        if(referenceDocumentList != null && referenceDocumentList.size() > 0){
-            if (referenceDocumentList.size() > 1) {
-                sql.append("       AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT IN (:referenceDocument))\n");
+        if(refDocList != null && refDocList.size() > 0){
+            if (refDocList.size() > 1) {
+                sql.append("AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT IN (:referenceDocument))\n");
             } else {
-                if (referenceDocumentList.get(0).contains("%") || referenceDocumentList.get(0).contains("_")){
-                    sql.append("       AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT LIKE :referenceDocument)\n");
+                if (refDocList.get(0).contains("%") || refDocList.get(0).contains("_")){
+                    sql.append("AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT LIKE :referenceDocument)\n");
                 } else {
-                    sql.append("       AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT = :referenceDocument)\n");
+                    sql.append("AND (CA_SUPREC_POP_DETAIL.REFERENCE_DOCUMENT = :referenceDocument)\n");
                 }    
             }    
         }
-        if(documentTypeList != null && documentTypeList.size() > 0){
-            if (documentTypeList.size() > 1) {
-                sql.append("       AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE IN (:documentType))\n");
+        if(docTypeList != null && docTypeList.size() > 0){
+            if (docTypeList.size() > 1) {
+                sql.append("AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE IN (:documentType))\n");
             } else {
-                if (documentTypeList.get(0).contains("%") || documentTypeList.get(0).contains("_")){
-                    sql.append("       AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE LIKE :documentType)\n");
+                if (docTypeList.get(0).contains("%") || docTypeList.get(0).contains("_")){
+                    sql.append("AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE LIKE :documentType)\n");
                 } else {
-                    sql.append("       AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE = :documentType)\n");
+                    sql.append("AND (CA_SUPREC_POP_DETAIL.DOCUMENT_TYPE = :documentType)\n");
                 }    
             }  
         }
-        sql.append("       AND CA_SUPREC_POP_DETAIL.CASN IN\n" +
-                   "               (SELECT CASN\n" +
-                   "                  FROM CORRECT\n" +
-                   "                 WHERE CA_SUPREC_POP_DETAIL.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n" +
-                   "                          AND CA_STATUS = 'CLS')"); 
-                       
+        
+        logger.debug("getSupplierRecoveryList: " + sql.toString());
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
-        if(supplierNumberList != null && supplierNumberList.size() > 0){
-            query.setParameterList("supplierNumber", supplierNumberList);
+        if ( !StringUtils.isEmpty(masterBusinessUnit) ) {
+            query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        }
+        if(supplierNumberList != null && supplierNumberList.size() > 0) {
+            if ( supplierNumberList.size() > 1 ) {
+                query.setParameterList("supplierNumber", supplierNumberList);
+            } else {
+                query.setParameter("supplierNumber", supplierNumberList.get(0));
+            }
         }
         if(caNumberList != null && caNumberList.size() > 0){
-            query.setParameterList("caNumber", caNumberList);
+            if ( caNumberList.size() > 1 ) {
+                query.setParameterList("caNumber", caNumberList);
+            } else {
+                query.setParameter("caNumber", caNumberList.get(0));
+            }
         }
-        if(referenceDocumentList != null && referenceDocumentList.size() > 0){
-            query.setParameterList("referenceDocument", referenceDocumentList);
+        if(refDocList != null && refDocList.size() > 0){
+            if ( refDocList.size() > 1 ) {
+                query.setParameterList("referenceDocument", refDocList);
+            } else {
+                query.setParameter("referenceDocument", refDocList.get(0));
+            }
         }
-        if(documentTypeList != null && documentTypeList.size() > 0){
-            query.setParameterList("documentType", documentTypeList);
+        if(docTypeList != null && docTypeList.size() > 0){
+            if ( docTypeList.size() > 1 ) {
+                query.setParameterList("documentType", docTypeList);
+            } else {
+                query.setParameter("documentType", docTypeList.get(0));
+            }
         }
         
         List<Object[]> queryResponse = query.list();
+        
         for(Object item[] : queryResponse){
             SupplierRecoveryDetails supRecovery = new SupplierRecoveryDetails();
             supRecovery.setCanumber((String)item[1]);
