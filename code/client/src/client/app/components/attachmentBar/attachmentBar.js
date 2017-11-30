@@ -279,6 +279,9 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
                     element.attachmentGrp = response.data.attachmentGrp;    
                 }, this);
                 // $scope.response = response.data;
+                if(thisScope.settings.reuseAttachGrp){
+                    thisScope.getFiles(thisScope.settings);                    
+                }
                 thisScope.saveParent({attachmentGrp: response.data.attachmentGrp});
             } else {  
                 var modalSettings = getDefaultModalSettings();
@@ -364,7 +367,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         document.body.removeChild(form);
     }; 
     
-    this.getFiles = function(settings) {
+    thisScope.getFiles = function(settings) {
         var request = {};
         
         request.moduleType = settings.moduleType;
@@ -387,12 +390,12 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
 .directive('attachmentbar', function() {
     
     function link(scope, element, attrs, attachCtrl) {
-        attachCtrl.getFiles(scope.settings);   
+        scope.getFiles(scope.settings);   
         
         scope.$watchCollection(function(scope) {return scope.settings},
             function(newValue, oldValue, scope) {
                 if (newValue) {
-                    attachCtrl.getFiles(scope.settings);
+                    scope.getFiles(scope.settings);
                 }
             }
         );
