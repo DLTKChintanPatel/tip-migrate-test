@@ -278,7 +278,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
                 thisScope.attachments.forEach(function(element, index, array) {
                     element.attachmentGrp = response.data.attachmentGrp;    
                 }, this);
-                // $scope.response = response.data;
+                //#35365 - Manually refresh the attachments if we reuse the attachment group
                 if(thisScope.settings.reuseAttachGrp){
                     thisScope.getFiles(thisScope.settings);                    
                 }
