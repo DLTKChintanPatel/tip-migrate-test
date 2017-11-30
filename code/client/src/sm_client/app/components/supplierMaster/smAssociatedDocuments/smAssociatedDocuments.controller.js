@@ -86,7 +86,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             let dmDocumentDownloadRequestDTO = {
                dmsn: e.data.dmsn,
                docRev: e.data.docRev,
-               fileName: e.data.documentIdentifier,
+               fileName: e.data.filename,
                businessUnit: this.userData.businessUnit
             };
             this.showDocument(dmDocumentDownloadRequestDTO);

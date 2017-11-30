@@ -40,7 +40,7 @@ class SupplierRecoveryController extends SupplierManagementController{
 
         if (!this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
             this.userCanEdit = false;
-            this.warningMessage = "You are not authorized to access View Monthly Results";
+            this.warningMessage = "You are not authorized to access Supplier Recovery";
             this.$state.go('error', { data: this.warningMessage });  
         } else if (this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType == "E") {
             this.userCanEdit = true;
@@ -163,10 +163,24 @@ class SupplierRecoveryController extends SupplierManagementController{
 
     createParamsAndLoadData() {
         let params = this.getParamBase();
+        let haveSupplier = false;
+        let bu = this.supplierMasterDomain.getSupplierBusinessUnit();
+        $log.info("createParamsAndLoadData-bu: " + bu);
+        if ( bu ) {
+            params.businessUnit = bu;
+        }
+        let supplier = this.supplierMasterDomain.getCurrentSupplierNumber();
+        $log.info("createParamsAndLoadData-supplier: " + supplier);
         let smRecord = this.supplierMasterDomain.getSmRecord();
-        if(smRecord && smRecord.supplier){
-            params.supplierList = [smRecord.supplier];   
-            this.loadData(params);            
+        if( supplier ) {
+            params.supplierList = [supplier];
+            haveSupplier = true;
+        } else if(smRecord && smRecord.supplier){
+            params.supplierList = [smRecord.supplier];  
+            haveSupplier = true; 
+        } 
+        if ( haveSupplier ) {
+            this.loadData(params);
         }
     }
 
@@ -208,7 +222,7 @@ class SupplierRecoveryController extends SupplierManagementController{
                 "supplierList" : [],
                 "caNumberList" : [],
                 "referenceDocumentList": [],
-                "docTypeLIst" : []
+                "docTypeList" : []
         } 
     }
 

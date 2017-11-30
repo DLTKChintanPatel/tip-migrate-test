@@ -15,6 +15,8 @@ class SupplierMasterController extends ComponentController{
             this.initLanguage($timeout);
         }  
         this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
+        
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });

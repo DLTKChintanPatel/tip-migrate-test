@@ -256,7 +256,7 @@ class smCauseCorrectiveActionController extends supplierMasterController {
               {
                 id: "subtierSupplier",
                 elementType: "dropdown",
-                displayLabelID: "SUB_TIER_SUPPLIER",
+                displayLabelID: "SUBTIER_SUPPLIER",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "smLineItem",

@@ -20,54 +20,6 @@ class SupplierQueryController extends SupplierMasterController {
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
 
-        this.OperationEnum = {
-            STARTS_WITH:1,
-            CONTAINS:2,
-            IS_NOT_BLANK:3,
-            IS_BLANK:4,
-            DOES_NOT_CONTAIN:5,
-            ENDS_WITH:6,
-            DOES_NOT_END_WITH:7,
-            EQUALS:8,
-            LESS_THAN:9,
-            GREATER_THAN:10,
-            LESS_THAN_OR_EQUAL:11,
-            GREATER_THAN_OR_EQUAL:12,
-            NOT_EQUAL:13,
-            DATE_BEFORE:14,
-            DATE_AFTER:15,
-            DATE_IS_ON:16,
-            DATE_IS_BETWEEN:17,
-            MRP_STATUS_BLANK:18,
-            MRP_STATUS_A:19,
-            MRP_STATUS_D:20,
-            MRP_STATUS_U:21, 
-            TEXT_EQUALS:22, 
-            CONTAINED_IN_LIST:23
-        };
-
-        this.ColumnEnum = {
-            G_VENDOR_V_NAME:1,
-            G_VENDOR_V_NUMBER:2,
-            G_VENDOR_V_TYPE:3,
-            G_VENDOR_SR_CATEGORY:4,
-            G_VENDOR_PARENT_V_NUMBER:5,
-            G_VENDOR_PARENT_V_NUMBER:6,
-            G_VENDOR_SUPPLIER_STATUS:7,
-            G_VENDOR_V_STATUS:8,
-            SR_P_CODES_PROCESS_CODE:9,
-            SR_COMMODITY_STATUS_COMM_REF_NUM:10,
-            G_VENDOR_SITES_CITY:11,
-            G_VENDOR_SITES_STATE:12,
-            G_VENDOR_SITES_ZIP:13,
-            SR_PART_NUMBER_STATUS_PART_NUMBER:14,
-            G_VENDOR_SITES_ENTID_UN_DUNS:15,
-            G_VENDOR_SITES_ENTID_D_CAGE_CODE:16,
-            G_VENDOR_BUSINESS_UNIT:17,
-            G_VENDOR_SITES_SITE_CODE:18,
-            G_VENDOR_SITES_HOST_SITE_ID:19,
-            SR_P_CODES_STATUS:20
-        };
        // this.smListGridConfig = this.getListGridConfig();
         //
         this.vari = this.dataService.returnLanguage();        
@@ -327,7 +279,7 @@ class SupplierQueryController extends SupplierMasterController {
         this.navigateToGeneral(smRecord);
     }
 
-        initUISortingOptions() {
+    initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
             connectWith: '#SMSurveyResultsParentId .tipitem',
             'ui-floating': true,
@@ -366,7 +318,7 @@ class SupplierQueryController extends SupplierMasterController {
         }
     }
 
-     assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
+    assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(standardView)
         this.assignUILayoutDataSources(quantityView);
@@ -469,19 +421,25 @@ class SupplierQueryController extends SupplierMasterController {
                      .then(data => {
                          $log.info('Received: ', data);
                          this.userData.suppliers = data.data;
+                         let i = 0;
+                         for ( i=0;i<this.userData.suppliers.length;i++)
+                            this.userData.suppliers[i] = this.userData.suppliers[i].replace("'", "''", 'g');
                          var result =  this.userData.suppliers.length ? ( "'" + this.userData.suppliers.join("', '") + "'" ) : '';
                          query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
              
                      });
                 
             } else {
+                let i = 0;
+                for ( i=0;i<this.userData.suppliers.length;i++)
+                   this.userData.suppliers[i] = this.userData.suppliers[i].replace("'", "''", 'g');
                 var result =  this.userData.suppliers.length ? ( "'" + this.userData.suppliers.join("', '") + "'" ) : '';
                 query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";    
             }
         return query;
     }
 
-     openSaveQueryModal() {
+    openSaveQueryModal() {
          let isValid = false;
          try {
             isValid = this.validateQueryBuilderRequiredFields();
@@ -497,7 +455,7 @@ class SupplierQueryController extends SupplierMasterController {
              this.newQueryName = this.currentQuery.queryName;
          }
         angular.element('#SaveQueryModal').modal('show');
-     }
+    }
 
     saveQuery() {
         let thizQueryData = {};
@@ -579,7 +537,7 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     loadSupplierList(query) {
-       query = ( query? query:" AND  G_VENDOR.V_NUMBER  IN ('')" );
+        query = ( query? query:" AND  G_VENDOR.V_NUMBER  IN ('')" );
         this.smListGridData = this.supplierQueryService.getSupplierListData(query)
             .then(data => {
                 $log.info('Received: ', data);
@@ -587,7 +545,6 @@ class SupplierQueryController extends SupplierMasterController {
                     this.$state.go('error', { data: data.message });                    
                 }
                 this.smListGridData = data.supplierListResponseDTO;
-                $log.info("loadSupplierList smListGridData: " + this.smListGridData.length);
                 if(this.smListGridData){
                     for(var i=0; i < this.smListGridData.length; i++){
                         this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
@@ -1108,12 +1065,12 @@ loadGVendor(){
 onOperationChange(bindValue,id) {
     let menu = this.lookUpUIElementById[id];
 
-    if (( menu.dataSource[menu.bindValue] == this.OperationEnum.IS_NOT_BLANK )    ||
-        ( menu.dataSource[menu.bindValue] == this.OperationEnum.IS_BLANK )        ||
-        ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_BLANK) ||
-        ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_A)     ||
-        ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_D)     ||
-        ( menu.dataSource[menu.bindValue] == this.OperationEnum.MRP_STATUS_U)     ||           
+    if (( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.IS_NOT_BLANK )    ||
+        ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.IS_BLANK )        ||
+        ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_BLANK) ||
+        ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_A)     ||
+        ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_D)     ||
+        ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_U)     ||           
         ( menu.dataSource[menu.bindValue] > 1000 )) {
         this.lookUpUIElementById[id+1].isReadOnly = true;
         this.lookUpUIElementById[id+1].bindValue = "";
@@ -1126,32 +1083,32 @@ onOperationChange(bindValue,id) {
 
 onColumnChange(bindValue,id) {
         var text = [
-            this.ColumnEnum.G_VENDOR_V_NAME,
-            this.ColumnEnum.G_VENDOR_V_NUMBER,
-            this.ColumnEnum.G_VENDOR_V_TYPE,
-            this.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
-            this.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
-            this.ColumnEnum.G_VENDOR_SUPPLIER_STATUS,
-            this.ColumnEnum.SR_P_CODES_PROCESS_CODE,
-            this.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM,
-            this.ColumnEnum.G_VENDOR_SITES_CITY,
-            this.ColumnEnum.G_VENDOR_SITES_STATE,
-            this.ColumnEnum.G_VENDOR_SITES_ZIP,
-            this.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER,
-            this.ColumnEnum.G_VENDOR_SITES_ENTID_UN_DUNS,
-            this.ColumnEnum.G_VENDOR_SITES_ENTID_D_CAGE_CODE,
-            this.ColumnEnum.G_VENDOR_BUSINESS_UNIT,
-            this.ColumnEnum.G_VENDOR_SITES_SITE_CODE,
-            this.ColumnEnum.G_VENDOR_SITES_HOST_SITE_ID,
-            this.ColumnEnum.SR_P_CODES_STATUS
+            this.enums.ColumnEnum.G_VENDOR_V_NAME,
+            this.enums.ColumnEnum.G_VENDOR_V_NUMBER,
+            this.enums.ColumnEnum.G_VENDOR_V_TYPE,
+            this.enums.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
+            this.enums.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
+            this.enums.ColumnEnum.G_VENDOR_SUPPLIER_STATUS,
+            this.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE,
+            this.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM,
+            this.enums.ColumnEnum.G_VENDOR_SITES_CITY,
+            this.enums.ColumnEnum.G_VENDOR_SITES_STATE,
+            this.enums.ColumnEnum.G_VENDOR_SITES_ZIP,
+            this.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER,
+            this.enums.ColumnEnum.G_VENDOR_SITES_ENTID_UN_DUNS,
+            this.enums.ColumnEnum.G_VENDOR_SITES_ENTID_D_CAGE_CODE,
+            this.enums.ColumnEnum.G_VENDOR_BUSINESS_UNIT,
+            this.enums.ColumnEnum.G_VENDOR_SITES_SITE_CODE,
+            this.enums.ColumnEnum.G_VENDOR_SITES_HOST_SITE_ID,
+            this.enums.ColumnEnum.SR_P_CODES_STATUS
         ];
         var dates = [];
         var numeric = [];
-        var mrpStatus = [this.ColumnEnum.G_VENDOR_V_STATUS];
+        var mrpStatus = [this.enums.ColumnEnum.G_VENDOR_V_STATUS];
         let columnname = this.lookUpUIElementById[id];
         $log.info("columnname: " + columnname);
 
-    if ( columnname.dataSource[columnname.bindValue] == this.ColumnEnum.G_VENDOR_SR_CATEGORY){
+    if ( columnname.dataSource[columnname.bindValue] == this.enums.ColumnEnum.G_VENDOR_SR_CATEGORY){
         this.lookUpUIElementById[id+2].elementType = "QBinput";
         this.lookUpUIElementById[id+2].isReadOnly = true;
         this.lookUpUIElementById[id+1].dropdownselection = "src";
@@ -1418,51 +1375,52 @@ drawAsterisks() {
             let columnValue = element.columnValue;
             let operationValue = element.operationValue;
             let criteriaValue = element.criteriaValue;
+            criteriaValue = criteriaValue.replace("'", "''", 'g');
             column = self.getColumn(columnValue);
             template = self.getTemplate(operationValue);
             clause = self.parametizeString('col',column,template);
     //              $log.info( "clause " + clause);
-            if (( operationValue == self.OperationEnum.IS_NOT_BLANK )    ||
-                ( operationValue == self.OperationEnum.IS_BLANK )        ||
-                ( operationValue == self.OperationEnum.MRP_STATUS_BLANK) ||
-                ( operationValue == self.OperationEnum.MRP_STATUS_A)     ||
-                ( operationValue == self.OperationEnum.MRP_STATUS_D)     ||
-                ( operationValue == self.OperationEnum.MRP_STATUS_U)) {
+            if (( operationValue == self.enums.OperationEnum.IS_NOT_BLANK )    ||
+                ( operationValue == self.enums.OperationEnum.IS_BLANK )        ||
+                ( operationValue == self.enums.OperationEnum.MRP_STATUS_BLANK) ||
+                ( operationValue == self.enums.OperationEnum.MRP_STATUS_A)     ||
+                ( operationValue == self.enums.OperationEnum.MRP_STATUS_D)     ||
+                ( operationValue == self.enums.OperationEnum.MRP_STATUS_U)) {
 
-        if (( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
-            ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
-            self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
-            angular.element('#warningMess').modal('show');
-            whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
-        } else if (( columnValue == self.ColumnEnum.SR_P_CODES_PROCESS_CODE) || 
-                ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
-                self.warningMessage = self.vari[0]['PROCESS_CODE_OPERATION_NOT_SUPPORTED']
-                angular.element('#warningMess').modal('show');
-                whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
-        }
+                    if (( columnValue == self.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
+                        ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
+                        self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
+                        angular.element('#warningMess').modal('show');
+                        whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
+                    } else if (( columnValue == self.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE) || 
+                            ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
+                            self.warningMessage = self.vari[0]['PROCESS_CODE_OPERATION_NOT_SUPPORTED']
+                            angular.element('#warningMess').modal('show');
+                            whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
+                    }
                     whereClause = whereClause + " AND " + clause;
 ///                        $log.info( "whereClause " + whereClause);                
-          } else if ( operationValue > 1000) {
-            full = self.parametizeString('snip',self.getSRCategory(operationValue),clause);
-            whereClause = whereClause + " AND " + full;
-          } else {
-                full = self.parametizeString('snip',criteriaValue,clause);
-                if ( columnValue == self.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
-                    full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
-                } else if ( columnValue == self.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM){
-                    full = self.parametizeString('ccsnip',full,self.vari[0]['COMMODITY_CLAUSE']);
-                } else if (( columnValue == self.ColumnEnum.SR_P_CODES_PROCESS_CODE) ||
-                           ( columnValue == self.ColumnEnum.SR_P_CODES_STATUS)){
-                    full = self.parametizeString('pcsnip',full,self.vari[0]['PROCESS_CODE_CLAUSE']);
-                } else if (operationValue == self.OperationEnum.DATE_IS_BETWEEN) {
-                    full = self.parametizeString('snip1',criteriaValue,full);
-                } else if ( operationValue == self.OperationEnum.CONTAINED_IN_LIST ){
-                    full = self.parametizeString('snip',self.commaSeparatedStringToSQLStrings(criteriaValue),clause);
-                    
-                }
+            } else if ( operationValue > 1000) {
+                full = self.parametizeString('snip',self.getSRCategory(operationValue),clause);
                 whereClause = whereClause + " AND " + full;
-//              $log.info( "whereClause " + whereClause);   
-          }     
+            } else {
+                    full = self.parametizeString('snip',criteriaValue,clause);
+                    if ( columnValue == self.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
+                        full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
+                    } else if ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM){
+                        full = self.parametizeString('ccsnip',full,self.vari[0]['COMMODITY_CLAUSE']);
+                    } else if (( columnValue == self.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE) ||
+                            ( columnValue == self.enums.ColumnEnum.SR_P_CODES_STATUS)){
+                        full = self.parametizeString('pcsnip',full,self.vari[0]['PROCESS_CODE_CLAUSE']);
+                    } else if (operationValue == self.enums.OperationEnum.DATE_IS_BETWEEN) {
+                        full = self.parametizeString('snip1',criteriaValue,full);
+                    } else if ( operationValue == self.enums.OperationEnum.CONTAINED_IN_LIST ){
+                        full = self.parametizeString('snip',self.commaSeparatedStringToSQLStrings(criteriaValue),clause);
+                        
+                    }
+                    whereClause = whereClause + " AND " + full;
+    //              $log.info( "whereClause " + whereClause);   
+            }     
     });
 return whereClause;
 }
@@ -1471,30 +1429,33 @@ return whereClause;
         let isValid = true;
         try {   
             
-        var columnname;
-        let queryData = this.captureQuery();
-        let columnValue;
-        let operationValue;
-        let criteriaValue;
-        let indexModulo3;
-        for (let i = 0; i < queryData.queryCondition.length; i++) {
+            var columnname;
+            let queryData = this.captureQuery();
+            let columnValue;
+            let operationValue;
+            let criteriaValue;
+            let indexModulo3;
+            for (let i = 0; i < queryData.queryCondition.length; i++) {
 
                 columnValue = queryData.queryCondition[i].columnValue;
                 operationValue = queryData.queryCondition[i].operationValue;
                 criteriaValue = queryData.queryCondition[i].criteriaValue;
+
                 let objectLength = Object.keys(queryData.queryCondition[i]).length;
                 indexModulo3 = objectLength%4;
                 if (indexModulo3 === 0 || indexModulo3 === 1) {
                     isValid = false;
                     break;
                 } else if (indexModulo3 === 2) {
-                    if (( operationValue == this.OperationEnum.IS_NOT_BLANK )    ||
-                    ( operationValue == this.OperationEnum.IS_BLANK )        ||
-                    ( operationValue == this.OperationEnum.MRP_STATUS_BLANK) ||
-                    ( operationValue == this.OperationEnum.MRP_STATUS_A)     ||
-                    ( operationValue == this.OperationEnum.MRP_STATUS_D)     ||
-                    ( operationValue == this.OperationEnum.MRP_STATUS_U)     &&
+                    if (( operationValue == this.enums.OperationEnum.IS_NOT_BLANK )    ||
+                    ( operationValue == this.enums.OperationEnum.IS_BLANK )        ||
+                    ( operationValue == this.enums.OperationEnum.MRP_STATUS_BLANK) ||
+                    ( operationValue == this.enums.OperationEnum.MRP_STATUS_A)     ||
+                    ( operationValue == this.enums.OperationEnum.MRP_STATUS_D)     ||
+                    ( operationValue == this.enums.OperationEnum.MRP_STATUS_U)     &&
                     (columnValue)) {
+                        continue;
+                    } else if ( columnValue == this.enums.ColumnEnum.G_VENDOR_SR_CATEGORY && operationValue ) {
                         continue;
                     } else {
                         isValid = false;
@@ -1513,7 +1474,8 @@ return whereClause;
                     isValid = false;
                     break;
                 }
-        }
+            } //for
+
         }   catch (e) {
             isValid = false;
         }
