@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.List;
+
 /**
  *
  * @author mob
@@ -13,6 +15,7 @@ public class SupplierNameResponseDTO extends BaseDTO {
     
     private String SupplierName;
     private String businessUnit;
+    private List<String> siteCodeList;
 
     public String getSupplierName() {
         return SupplierName;
@@ -29,6 +32,15 @@ public class SupplierNameResponseDTO extends BaseDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    public List<String> getSiteCodeList() {
+        return siteCodeList;
+    }
+
+    public void setSiteCodeList(List<String> siteCodeList) {
+        this.siteCodeList = siteCodeList;
+    }
+    
     
     
 }

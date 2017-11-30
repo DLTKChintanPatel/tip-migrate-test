@@ -945,7 +945,24 @@ REFERENCE_DOC = Reference Document
 SAVE_IDENTIFICATION_FIRST = Please save the data on Identification screen.
 DISPOSITION_CODE = Disposition Code
 ENDING_SERIAL_NUMBER = Ending Serial Number
-
+FIND_SUPPLIER_NUMBER = Find Supplier Number
+PURCHASING_CONTACT = Purchasing Contact
+QUALITY_CONTACT = Quality Contact
+MRP_STATUS = MRP Status
+PARENT_SUPPLIER_ID = Parent Supplier ID 
+NUMBER = Number
+NAME = Name
+SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY = Supplier Limted To Tool Manufacturing Only
+ISSUING_AGENCY_CODE = Issueing Agency Code
+ENTERPRIZE_IDENTIFIER = Enterprize Identifier
+DATE_LAST_SURVAYED_FROM = Date Last Survayed From
+DATE_LAST_SURVAYED_TO = To
+SUPPLIER_NAME_2 = Supplier Site Name
+END_USE_PART_MODEL_NUM = End Use Part/Model Number
+PERSON_APPR_GRP = Person/Approval Group
+ASSIGNEE_LOGINID_APPR_GRP = Assignee LoginID/Approval Group
+VIEW_PERSON_APPR_GRP = View Person/Approval Group
+DOC_REASSIGNMENTS =  Documents Reassignments
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results

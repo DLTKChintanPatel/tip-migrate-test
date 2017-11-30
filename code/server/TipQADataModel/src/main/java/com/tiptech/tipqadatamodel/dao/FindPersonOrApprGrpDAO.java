@@ -3,8 +3,10 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.FindApprGrpResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.SQLQuery;
@@ -191,5 +193,238 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             response.add(new ApprovalGroupToLoginDTO(queryResponse));
         }
         return response;
+    }
+    
+    public List<Object[]> findAssigneeByPerson(FindAssigneeRequestDTO req){
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("  SELECT DISTINCT ab.Dept_num,\n" +
+            "                  gd.Dept_Code,\n" +
+            "                  gd.Dept_Name,\n" +
+            "                  ac.loginid,\n" +
+            "                  ac.firstname,\n" +
+            "                  ac.lastname,\n" +
+            "                  ac.phone,\n" +
+            "                  ac.email,\n" +
+            "                  ab.business_unit\n" +
+            "    FROM AC_IDS AC, AC_IDS_BUM AB LEFT JOIN G_DEPARTMENTS GD ON GD.DEPT_NUMBER = AB.DEPT_NUM AND  GD.BUSINESS_UNIT= AB.BUSINESS_UNIT\n" +
+            "   WHERE (AB.LOGINID = AC.LOGINID) \n" +
+            "         AND (AC.LOGINID IS NOT NULL)\n");
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+            if(req.getLoginId().contains("%")){
+                sql.append(" AND (AC.LOGINID like :loginid) \n" );
+            }
+            else{   
+                sql.append(" AND (AC.LOGINID = :loginid) \n" );
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())){
+            if(req.getDepartmentNumber().contains("%")){
+                sql.append(" AND (AB.DEPT_NUM like :dept) \n"  );
+            }
+            else{   
+                sql.append(" AND (AB.DEPT_NUM = :dept) \n" );
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getFirstName())){
+            if(req.getFirstName().contains("%")){
+                sql.append(" AND ( (AC.FIRSTNAME) like :firstName) \n");
+            }
+            else{   
+                sql.append(" AND ( (AC.FIRSTNAME) = :firstName) \n" );
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getLastName())){
+            if(req.getLastName().contains("%")){
+                sql.append(" AND ( (AC.LASTNAME) like :lastName)\n" );
+            }
+            else{   
+                sql.append(" AND ( (AC.LASTNAME) = :lastName)\n"  );
+            }
+        }
+          
+        if(!StringHelper.isNullorEmpty(req.getEmail())){
+            if(req.getEmail().contains("%")){
+                sql.append(" AND ( (AC.EMAIL) like :email)\n" );
+            }
+            else{   
+                sql.append(" AND ( (AC.EMAIL) = :email)\n"  );
+            }
+        }
+          
+
+            sql.append(" AND (AB.BUSINESS_UNIT = :businessUnit)\n " +
+                " AND AB.ALLOW_BU_ACCESS = 'T'\n " +
+                " AND AC.R_STATUS = 'A'\n " +
+                " ORDER BY ab.dept_num  ");
+
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if(!isNullorEmpty(req.getLoginId())){
+            query.setParameter("loginid", req.getLoginId());
+        }
+        if(!isNullorEmpty(req.getDepartmentNumber())){
+            query.setParameter("dept", req.getDepartmentNumber());
+        }
+        if(!isNullorEmpty(req.getFirstName())){
+            query.setParameter("firstName", req.getFirstName());
+        }
+        if(!isNullorEmpty(req.getLastName())){
+            query.setParameter("lastName", req.getLastName());
+        }
+        if(!isNullorEmpty(req.getEmail())){
+            query.setParameter("email", req.getEmail());
+        }
+        
+        List<Object[]> queryResponseList = query.list();
+        return queryResponseList;
+    }
+    
+    public List<Object[]> findAssigneeByApprGroup(FindAssigneeRequestDTO req, List<String> businessUnitList){
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("   SELECT G_APPR_GROUPS.APPROVAL_GROUP,\n" +
+            " G_APPR_GROUPS.GROUP_NAME,\n" +
+            " G_APPR_GROUPS.FORCE_LOGINID_USE,\n" +
+            " G_APPR_GROUPS.BUSINESS_UNIT,\n" +
+            " G_APPR_GROUPS_TO_LOGIN_REL.LOGINID\n" +
+            "    FROM G_APPR_GROUPS\n" +
+            "         LEFT JOIN G_APPR_GROUPS_TO_LOGIN_REL\n " +
+            "             ON  (G_APPR_GROUPS.APPROVAL_GROUP =\n " +
+            "                 G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP)\n " +
+            "                AND (G_APPR_GROUPS.BUSINESS_UNIT =\n " +
+            "                 G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT)\n " +
+            " AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_ESCALATION = 'T')\n " +
+            " AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = 'NC')\n " +
+            "   WHERE  (G_APPR_GROUPS.R_STATUS = 'A')\n ");
+        
+        if(!isNullorEmpty(req.getApprGrp())){
+            if(req.getApprGrp().contains("%")){
+                sql.append("   AND (G_APPR_GROUPS.APPROVAL_GROUP like :apprGrp)\n ");
+            }
+            else{
+                sql.append("   AND (G_APPR_GROUPS.APPROVAL_GROUP = :apprGrp)\n ");
+            }
+        }
+        
+        if(!isNullorEmpty(req.getDescription())){
+            if(req.getDescription().contains("%")){
+                sql.append(" AND ( (G_APPR_GROUPS.GROUP_NAME) like :description)\n " );
+            }
+            else{
+                sql.append(" AND ( (G_APPR_GROUPS.GROUP_NAME) = :description)\n " );
+            }
+        }
+             
+         sql.append("   AND (G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnitList))\n " +
+            " ORDER BY G_APPR_GROUPS.APPROVAL_GROUP");
+
+         
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameterList("businessUnitList", businessUnitList);
+        if(!isNullorEmpty(req.getApprGrp())){
+            query.setParameter("apprGrp", req.getApprGrp());
+        }
+        
+        if(!isNullorEmpty(req.getDescription())){
+            query.setParameter("description", req.getDescription());
+        }
+        
+        List<Object[]> queryResponseList = query.list();
+        
+        return queryResponseList;
+            
+    }
+    
+    
+    
+    
+    public List<Object[]> findAssigneeByEndUserPartOrModelNum(FindAssigneeRequestDTO req){
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("    SELECT G_MODEL_TO_LOGINID_REL.MODEL_NUMBER, G_MODEL_TO_LOGINID_REL.LOGINID, G_MODEL_TO_LOGINID_REL.EMAIL_RECIPIENT ,\n" +
+                "         AC_IDS.FIRSTNAME,\n" +
+                "         AC_IDS.LASTNAME,\n" +
+                "         AC_IDS.PHONE,\n" +
+                "         AC_IDS_BUM.DEPT_NUM,\n" +
+                "         AC_IDS_BUM.PERSONNEL_TITLE\n" +
+                "         FROM G_MODEL_TO_LOGINID_REL  LEFT JOIN AC_IDS  ON AC_IDS.LOGINID = G_MODEL_TO_LOGINID_REL.LOGINID\n "+
+                " LEFT JOIN AC_IDS_BUM  ON AC_IDS_BUM.LOGINID = G_MODEL_TO_LOGINID_REL.LOGINID AND AC_IDS_BUM.BUSINESS_UNIT = G_MODEL_TO_LOGINID_REL.BUSINESS_UNIT \n" +
+                " LEFT JOIN G_MODEL_NUMBER ON G_MODEL_NUMBER.MODEL_NUMBER = G_MODEL_TO_LOGINID_REL.MODEL_NUMBER AND G_MODEL_NUMBER.BUSINESS_UNIT = G_MODEL_TO_LOGINID_REL.BUSINESS_UNIT \n"+
+                " WHERE    (G_MODEL_NUMBER.R_STATUS = 'A') \n"+
+                " AND (AC_IDS.R_STATUS = 'A') \n"+
+                "         AND (G_MODEL_NUMBER.R_STATUS = 'A')\n" +
+                "         AND (AC_IDS.R_STATUS = 'A')\n" +
+                "         AND (G_MODEL_TO_LOGINID_REL.BUSINESS_UNIT = :businessUnit)\n" );
+        if(!isNullorEmpty(req.getEndUsePartNum())){
+            if(req.getEndUsePartNum().contains("%")){
+                sql.append(" AND (G_MODEL_TO_LOGINID_REL.MODEL_NUMBER like :endUserPartModelNum)\n ");
+            }
+            else{
+                sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM = :endUserPartModelNum)\n ");
+            }
+        }
+        
+         if(!isNullorEmpty(req.getTitle())){
+            if(req.getTitle().contains("%")){
+                sql.append(" AND (AC_IDS_BUM.PERSONNEL_TITLE like :title ) \n" );
+            }
+            else{
+                sql.append(" AND (AC_IDS_BUM.PERSONNEL_TITLE = :title ) \n" );
+            }
+        }
+        
+        sql.append("ORDER BY G_MODEL_TO_LOGINID_REL.MODEL_NUMBER");
+         
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if(!isNullorEmpty(req.getTitle())){
+            query.setParameter("title", req.getTitle());
+        }
+        if(!isNullorEmpty(req.getEndUsePartNum())){
+            query.setParameter("endUserPartModelNum", req.getEndUsePartNum());
+        }
+        
+        List<Object[]> queryResponseList = query.list();
+        
+        return queryResponseList;
+            
+    }
+    
+    public List<Object[]> findAssigneeByCommodityCode(FindAssigneeRequestDTO req){
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("  SELECT G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM, G_COMM_CODE_TO_LOGIN_REL.LOGINID, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.PHONE ,AC_IDS_BUM.PERSONNEL_TITLE, G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT \n" +
+                "        FROM G_COMM_CODE_TO_LOGIN_REL LEFT JOIN AC_IDS ON AC_IDS.LOGINID = G_COMM_CODE_TO_LOGIN_REL.LOGINID LEFT JOIN AC_IDS_BUM ON AC_IDS_BUM.LOGINID = G_COMM_CODE_TO_LOGIN_REL.LOGINID AND AC_IDS_BUM.BUSINESS_UNIT = G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT \n" +
+                "   WHERE (AC_IDS.R_STATUS = 'A')\n");   
+        if(!isNullorEmpty(req.getCommodityCode())){
+            if(req.getCommodityCode().contains("%")){
+                sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM like :commodityCode)\n");
+            }
+            else{
+                sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM = :commodityCode)\n");
+            }
+        }
+            sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT = :businessUnit)\n" +
+                "ORDER BY G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM ");
+         
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if(!isNullorEmpty(req.getCommodityCode())){
+            query.setParameter("commodityCode", req.getCommodityCode());
+        }
+        
+        List<Object[]> queryResponseList = query.list();
+        
+        return queryResponseList;
+            
     }
 }

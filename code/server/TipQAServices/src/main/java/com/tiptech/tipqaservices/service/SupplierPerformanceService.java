@@ -787,9 +787,15 @@ public class SupplierPerformanceService {
         if (request.getSupplier().contentEquals("%") || !isNull(gVendor)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             if (!isNull(gVendor)) {
+                List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit());
+                List<String> siteCodes = new ArrayList<>();
+                for(GVendorSites gVendorSite : gVendorSitesList){
+                    siteCodes.add(gVendorSite.getSiteCode());
+                }
                 response.setMessage("Supplier Name");
                 response.setSupplierName(gVendor.getVName());
                 response.setBusinessUnit(gVendor.getBusinessUnit());
+                response.setSiteCodeList(siteCodes);
             }
         }
         else {
