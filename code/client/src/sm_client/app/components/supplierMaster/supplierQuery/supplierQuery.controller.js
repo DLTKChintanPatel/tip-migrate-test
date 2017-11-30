@@ -458,36 +458,9 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     saveQuery() {
-        let thizQueryData = {};
+        let thizQueryData = this.captureQuery();
         var self = this;
         
-        thizQueryData.queryName = this.newQueryName;
-        /*if (!this.savedQueries.length) {
-            thizQueryData.isDefault = true;
-        }*/
-        
-        // thizQueryData.sortOrder = this.savedQueries.length + 1;
-        thizQueryData.queryCondition = [];
-        let tempCondition = {};
-        this.quantityView.forEach(function (element, index) {
-            let key = "columnValue";
-            let indexModulo3 = index%3;
-            if (indexModulo3 === 1) {
-                key = "operationValue";
-            } else if (indexModulo3  === 2) {
-                key = "criteriaValue";
-            }
-
-            if (element.dataSource && element.dataSource[element.bindValue]) {
-                tempCondition[key] = element.dataSource[element.bindValue];
-            }
-
-            if (indexModulo3 === 2) {
-                thizQueryData.queryCondition.push(tempCondition);
-                tempCondition = {};
-            }
-        });
-
         let markAsDefault = this.markAsDefault ? 1 : 0;
         if (!this.savedQueries.length) {
             markAsDefault = 1;
@@ -1332,7 +1305,10 @@ drawAsterisks() {
 
     captureQuery() {
         let thizQueryData = {};
-        var self = this;
+        thizQueryData.queryName = this.newQueryName;
+        if ( !thizQueryData.queryName ) {
+            thizQueryData.queryName = "ad hoc";
+        }
         
         thizQueryData.queryCondition = [];
         let tempCondition = {};
@@ -1355,7 +1331,7 @@ drawAsterisks() {
             }
         });
 
-       $log.info("we captured the query " + thizQueryData.queryCondition[0].tempCondition );
+       $log.info("captureQuery " + JSON.stringify(thizQueryData) );
        return  thizQueryData;
     }
 
@@ -1369,61 +1345,64 @@ drawAsterisks() {
         var full;
 
         let queryData = this.captureQuery();
-        var self = this;
-        queryData.queryCondition.forEach(function (element, index) {
+        return JSON.stringify(queryData);
+        // var self = this;
+//         queryData.queryCondition.forEach(function (element, index) {
         
-            let columnValue = element.columnValue;
-            let operationValue = element.operationValue;
-            let criteriaValue = element.criteriaValue;
-            criteriaValue = criteriaValue.replace("'", "''", 'g');
-            column = self.getColumn(columnValue);
-            template = self.getTemplate(operationValue);
-            clause = self.parametizeString('col',column,template);
-    //              $log.info( "clause " + clause);
-            if (( operationValue == self.enums.OperationEnum.IS_NOT_BLANK )    ||
-                ( operationValue == self.enums.OperationEnum.IS_BLANK )        ||
-                ( operationValue == self.enums.OperationEnum.MRP_STATUS_BLANK) ||
-                ( operationValue == self.enums.OperationEnum.MRP_STATUS_A)     ||
-                ( operationValue == self.enums.OperationEnum.MRP_STATUS_D)     ||
-                ( operationValue == self.enums.OperationEnum.MRP_STATUS_U)) {
+//             let columnValue = element.columnValue;
+//             let operationValue = element.operationValue;
+//             let criteriaValue = element.criteriaValue;
+//             if ( criteriaValue ) {
+//                 criteriaValue = criteriaValue.replace("'", "''", 'g');
+//             }
+//             column = self.getColumn(columnValue);
+//             template = self.getTemplate(operationValue);
+//             clause = self.parametizeString('col',column,template);
+//     //              $log.info( "clause " + clause);
+//             if (( operationValue == self.enums.OperationEnum.IS_NOT_BLANK )    ||
+//                 ( operationValue == self.enums.OperationEnum.IS_BLANK )        ||
+//                 ( operationValue == self.enums.OperationEnum.MRP_STATUS_BLANK) ||
+//                 ( operationValue == self.enums.OperationEnum.MRP_STATUS_A)     ||
+//                 ( operationValue == self.enums.OperationEnum.MRP_STATUS_D)     ||
+//                 ( operationValue == self.enums.OperationEnum.MRP_STATUS_U)) {
 
-                    if (( columnValue == self.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
-                        ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
-                        self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
-                        angular.element('#warningMess').modal('show');
-                        whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
-                    } else if (( columnValue == self.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE) || 
-                            ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
-                            self.warningMessage = self.vari[0]['PROCESS_CODE_OPERATION_NOT_SUPPORTED']
-                            angular.element('#warningMess').modal('show');
-                            whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
-                    }
-                    whereClause = whereClause + " AND " + clause;
-///                        $log.info( "whereClause " + whereClause);                
-            } else if ( operationValue > 1000) {
-                full = self.parametizeString('snip',self.getSRCategory(operationValue),clause);
-                whereClause = whereClause + " AND " + full;
-            } else {
-                    full = self.parametizeString('snip',criteriaValue,clause);
-                    if ( columnValue == self.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
-                        full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
-                    } else if ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM){
-                        full = self.parametizeString('ccsnip',full,self.vari[0]['COMMODITY_CLAUSE']);
-                    } else if (( columnValue == self.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE) ||
-                            ( columnValue == self.enums.ColumnEnum.SR_P_CODES_STATUS)){
-                        full = self.parametizeString('pcsnip',full,self.vari[0]['PROCESS_CODE_CLAUSE']);
-                    } else if (operationValue == self.enums.OperationEnum.DATE_IS_BETWEEN) {
-                        full = self.parametizeString('snip1',criteriaValue,full);
-                    } else if ( operationValue == self.enums.OperationEnum.CONTAINED_IN_LIST ){
-                        full = self.parametizeString('snip',self.commaSeparatedStringToSQLStrings(criteriaValue),clause);
+//                     if (( columnValue == self.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
+//                         ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
+//                         self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
+//                         angular.element('#warningMess').modal('show');
+//                         whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
+//                     } else if (( columnValue == self.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE) || 
+//                             ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
+//                             self.warningMessage = self.vari[0]['PROCESS_CODE_OPERATION_NOT_SUPPORTED']
+//                             angular.element('#warningMess').modal('show');
+//                             whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
+//                     }
+//                     whereClause = whereClause + " AND " + clause;
+// ///                        $log.info( "whereClause " + whereClause);                
+//             } else if ( operationValue > 1000) {
+//                 full = self.parametizeString('snip',self.getSRCategory(operationValue),clause);
+//                 whereClause = whereClause + " AND " + full;
+//             } else {
+//                     full = self.parametizeString('snip',criteriaValue,clause);
+//                     if ( columnValue == self.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
+//                         full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
+//                     } else if ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM){
+//                         full = self.parametizeString('ccsnip',full,self.vari[0]['COMMODITY_CLAUSE']);
+//                     } else if (( columnValue == self.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE) ||
+//                             ( columnValue == self.enums.ColumnEnum.SR_P_CODES_STATUS)){
+//                         full = self.parametizeString('pcsnip',full,self.vari[0]['PROCESS_CODE_CLAUSE']);
+//                     } else if (operationValue == self.enums.OperationEnum.DATE_IS_BETWEEN) {
+//                         full = self.parametizeString('snip1',criteriaValue,full);
+//                     } else if ( operationValue == self.enums.OperationEnum.CONTAINED_IN_LIST ){
+//                         full = self.parametizeString('snip',self.commaSeparatedStringToSQLStrings(criteriaValue),clause);
                         
-                    }
-                    whereClause = whereClause + " AND " + full;
-    //              $log.info( "whereClause " + whereClause);   
-            }     
-    });
-return whereClause;
-}
+//                     }
+//                     whereClause = whereClause + " AND " + full;
+//     //              $log.info( "whereClause " + whereClause);   
+//             }     
+//         });
+//         return whereClause;
+    }
 
     validateQueryBuilderRequiredFields() {
         let isValid = true;
