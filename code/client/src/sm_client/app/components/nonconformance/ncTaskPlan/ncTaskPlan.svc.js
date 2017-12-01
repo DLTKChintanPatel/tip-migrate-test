@@ -68,7 +68,7 @@ class ncTaskPlanService {
     }
 
     validateAssignToDataForNc(request){
-        return this.dataService.validateAssignToDataForNc(request).then(result => result.data);
+        return this.dataService.validateAssignToData(request).then(result => result.data);
     }
 
     isTaskCompleteEditable(taskPlanType, request) {

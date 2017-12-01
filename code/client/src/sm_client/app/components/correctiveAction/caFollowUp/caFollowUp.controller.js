@@ -382,7 +382,9 @@ class CaFollowUpController extends CorrectiveActionController {
 
     /**This function will update the properties in UI layout based on setup*/
     showHideFieldsBasedOnCaType(){
-        this.caType.typeStyle === 'T'? this.lookUpUIElementById["effectivenessText"].displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById["effectivenessText"].displayLabelID = "EFFECTIVENESS_COMMENTS";
+        if(this.caType){
+            this.caType.typeStyle === 'T'? this.lookUpUIElementById["effectivenessText"].displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById["effectivenessText"].displayLabelID = "EFFECTIVENESS_COMMENTS";
+        }
     }
 
     /**Show task plan button if one or more ca line item has task planning enabled*/
@@ -534,7 +536,7 @@ class CaFollowUpController extends CorrectiveActionController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
-        let caType = this.caType.type
+        let caType = this.caType? this.caType.type : null;
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,

@@ -439,7 +439,7 @@ class SmGeneralController extends SupplierMasterController {
                 smRecordParms.attachmentGrp = this.smRecord.attachmentGrp;
                 smRecordParms.supplierStatus = this.smRecord.supplierStatus;   
                 smRecordParms.fromHost = this.smRecord.fromHost;
-                this.domain.setCurrentSiteCode('');        
+                this.domain.setCurrentSiteCode(''); 
                }                  
     
             this.smGeneralService.saveSmGeneral(smRecordParms)
@@ -462,8 +462,7 @@ class SmGeneralController extends SupplierMasterController {
                        // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
                         // this.domain.setSMList(this.caListGridData);
                     }
-                    this.domain.currentSupplierNumber = data.smRecord.vnumber;
-                    this.domain.supplierBusinessUnit = data.smRecord.businessUnit;
+                    this.domain.setCurrentSupplier(this.smrecord);
                     this.loadGVendor();
                     this.formatDate();
                     this.eraseRedBorders();
@@ -877,7 +876,6 @@ getSupplierSubtiers(){
         this.smRecord.supplierName = data.data.vname;
         this.smRecord.mrp_Status = data.data.mrp_Status;
         this.smRecord.parentSupplierID = data.data.parentVNumber;
-        //this.smLineItem.lastReceipt = data.data.vLastRec;
         this.smRecord.poYearToDate = data.data.poYrToDateAmt;
         this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
         this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
@@ -891,16 +889,16 @@ getSupplierSubtiers(){
         this.smRecord.rstatus = data.data.rstatus;
         this.smRecord.supplierStatus = data.data.supplierStatus;
         this.smRecord.businessUnit = data.data.businessUnit;
-        this.smRecord.dateLastLogin = data.data.dateLastLogin;
-        this.smRecord.lastReceipt = data.data.VLastRec;
         
-        //this.smLineItem.dateLastLogin = data.data.dateLastLogin;
         this.subtierTypeTransform(data.data.subtierType);
-        this.smRecord.dateLastLogin = this.smRecord.dateLastLogin? this.frmtDateToDate(data.data.dateLastLogin) : null;
-        this.smRecord.lastReceipt = this.smRecord.lastReceipt ? this.frmtDateToDate(data.data.vlastRec) : null;         
+        this.smRecord.dateLastLogin = data.data.dateLastLogin ? this.frmtDateToDate(data.data.dateLastLogin) : null;
+        this.smRecord.lastReceipt = data.data.vlastRec ? this.frmtDateToDate(data.data.vlastRec) : null;         
         this.initAttachmentBars();
         this.loadMemoText();
+        // super.setHeaderInfo(data.data);
     }
+
+
 
     clickAdd() {
         $log.info('clickAdd');

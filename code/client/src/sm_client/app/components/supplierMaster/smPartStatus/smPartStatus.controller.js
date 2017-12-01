@@ -33,8 +33,9 @@ class SmPartStatusController extends SupplierMasterController {
         this.smDomainData = {};
         this.smDomainData.smLine = {};
         this.gridCanEdit = true;
+        this.newRow = {};
 
-        this.checkPrerequisites();
+        //this.checkPrerequisites();
 
         this.loadSupplierStatusList();
         this.loadHostOrganizationList();
@@ -57,7 +58,7 @@ class SmPartStatusController extends SupplierMasterController {
         //gridConfig['editing'] = { mode: 'row', editEnabled: true };
         gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowUpdating': 'vm.gridcanedit'
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
@@ -153,11 +154,11 @@ class SmPartStatusController extends SupplierMasterController {
             }
 
             this.newRow = e.data;
-            this.newRow.supplierNumber = this.domain.smRecords.smResults.supplier;
-            this.newRow.siteCode = this.domain.smRecords.smResults.siteCode;
+            this.newRow.supplierNumber = this.domain.currentSupplierNumber;
+            this.newRow.siteCode = this.domain.currentSiteCode;
             this.newRow.isSmCreating = 'T';
             this.newRow.isSmUpdating = 'F';
-            this.newRow.srPartNumberStatusPk = null;
+            this.newRow.srPartNumberStatusPk = 0;
 
             this.newRow.dateModified = this.newRow.dateModified ? this.dateToFrmtDate(this.newRow.dateModified) : null;
             this.newRow.effectiveTo = this.newRow.effectiveTo ? this.dateToFrmtDate(this.newRow.effectiveTo) : null;
@@ -192,6 +193,40 @@ class SmPartStatusController extends SupplierMasterController {
             }
             )
         }
+
+        gridConfig['onRowUpdated'] = (e) => {
+            $log.info('onRowUpdated', e);
+            this.newRow.supplierNumber = this.domain.currentSupplierNumber;
+            this.newRow.siteCode = this.domain.currentSiteCode;
+            this.newRow.supplierStatus = e.key.supplierStatus;
+            this.newRow.businessUnit = e.key.businessUnit;
+            this.newRow.partNumber = e.key.partNumber;
+            this.newRow.whoModified = e.key.whoModified;
+            this.newRow.hostOrganization = e.key.hostOrganization;
+            this.newRow.dateModified = e.key.dateModified ? this.dateToFrmtDate(e.key.dateModified) : null;
+            this.newRow.effectiveTo = e.key.effectiveTo ? this.dateToFrmtDate(e.key.effectiveTo) : null;            
+            this.newRow.effectiveFrom = e.key.effectiveFrom ? this.dateToFrmtDate(e.key.effectiveFrom) : null;
+            this.newRow.isSmUpdating = 'T';
+            this.newRow.isSmCreating = 'F';
+            this.newRow.srPartNumberStatusPk = e.key.srPartNumberStatusPk; 
+           // $log.info('onRowUpdated', e);
+            
+        }
+
+        gridConfig['onRowInserting'] = (e) => {
+            $log.info('onRowInserting', e);
+        
+            this.newRow.partNumber = e.data.partNumber;
+            this.newRow.hostOrganization = e.data.hostOrganization;
+            this.newRow.supplierStatus = e.data.supplierStatus;
+            
+        }
+
+        gridConfig['onRowInserted'] = (e) => {
+            $log.info('onRowInserted', e);
+            this.loadSMPartStatusGrid();
+        }
+
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartStatusGridContainer, this.smPartStatusGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.gridConfigList, this.vari[0]);        
         return gridConfig;
@@ -201,7 +236,7 @@ class SmPartStatusController extends SupplierMasterController {
 
         let codeRequestDTO = {
             businessUnit: this.userData.businessUnit,
-            supplierNumber: this.domain.smRecords.smResults ? this.domain.smRecords.smResults.supplier : null
+            supplierNumber: this.domain.currentSupplierNumber
         }
         return this.dataService.getEffectiveDateFlags(codeRequestDTO)
             .then(data => {
@@ -339,18 +374,39 @@ class SmPartStatusController extends SupplierMasterController {
     }
 
     saveData() {
-        this.gridInstance.saveEditData();
+        //this.gridInstance.saveEditData();
+        
+        let index = this.smDomainData.smLine.length - 1;
 
-        this.smPartStatusGridData = this.dataService.savePartStatus(this.newRow)
+        /* if (!this.validateRequiredFields(this.newRow)){
+            return;
+        } */
+        let saveRequestDTO = {
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "siteCode": this.domain.currentSiteCode,
+            "supplierStatus": this.newRow.supplierStatus,
+            "businessUnit": this.newRow.businessUnit,
+            "partNumber": this.newRow.partNumber,
+            "whoModified": this.newRow.whoModified,
+            "hostOrganization": this.newRow.hostOrganization,
+            "dateModified": this.newRow.dateModified ? this.dateToFrmtDate(this.newRow.dateModified) : null,
+            "effectiveTo": this.newRow.effectiveTo ? this.dateToFrmtDate(this.newRow.effectiveTo) : null,
+            "effectiveFrom": this.newRow.effectiveFrom ? this.dateToFrmtDate(this.newRow.effectiveFrom) : null,
+            "isSmUpdating": this.newRow.srPartNumberStatusPk==0 ? 'F' : 'T',
+            "isSmCreating": this.newRow.srPartNumberStatusPk==0 ? 'T' : 'F'
+        };
+
+        this.smPartStatusGridData = this.dataService.savePartStatus(saveRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });
                     angular.element('#SmTypeSelect').modal('show');
                 } else {
+                    this.loadSMPartStatusGrid();
                 }
             });
-        this.loadSMPartStatusGrid();
+
     }
 
     clickDelete(){
@@ -366,15 +422,20 @@ class SmPartStatusController extends SupplierMasterController {
 
     }
 
-    checkPrerequisites() {
-        if (this.domain.smRecords.smResults && angular.isObject(this.domain.smRecords.smResults.siteCode)) {
-            this.$state.go('error', { data: "SITE_CODE not set" });
-            angular.element('#SmTypeSelect').modal('show');
-        }
-        if (this.domain.smRecords.smResults && angular.isObject(this.domain.smRecords.smResults.supplier)) {
-            this.$state.go('error', { data: "SUPPLIER not set" });
-            angular.element('#SmTypeSelect').modal('show');
-        }
+    validateRequiredFields(smRecord) {
+        
+            if (smRecord.partNumber===undefined){
+                this.warningMessage = this.vari[0]['PART_CERTIFICATION_BLANK_WARN']
+                angular.element('#warningMess').modal('show');
+                return false;
+            }
+            if (smRecord.supplierStatus===undefined){
+                this.warningMessage = this.vari[0]['SUPPLIER_STATUS_BLANK_WARN']
+                angular.element('#warningMess').modal('show');
+                return false;
+            }
+ 
+        return true;
     }
 
     dateToFrmtDate(dateObj) {

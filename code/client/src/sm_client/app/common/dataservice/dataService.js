@@ -1439,8 +1439,8 @@ class DataService {
         return this.doPut('nc/reassigNonconformance', params);
     }
 
-    validateAssignToDataForNc(params){
-        return this.doPut('nc/validateAssignTo', params);
+    validateAssignToData(params){
+            return this.doPut('nc/validateAssignTo', params);
     }
 
     getApprovalData(params){
@@ -1798,7 +1798,11 @@ class DataService {
     addGDmVendorRel(params){
         return this.doPut('/sm/addGDmVendorRel', params);
     }
-
+    
+    deleteGDmVendorRel(params){
+        return this.doPut('/sm/deleteGDmVendorRel', params);
+    }
+    
     getVNumbers(params){
         return this.doPut('/supplierMaster/getVNumbers', params);
     }

@@ -295,20 +295,27 @@ class SmCurrentRatingController extends SupplierMasterController {
     }
 
     loadCurrentRatings() {
+        $log.info("loadCurrentRatings: " + this.suppliermasterSelectedRow.activateSupplierBySiteCode);
         let params = {
             loginId : this.userData.loginId,
             supplierNumber : this.suppliermasterSelectedRow.supplier,
             siteCode : this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode(): null,            
-            businessUnit : this.userData.businessUnit,
+            businessUnit : this.domain.supplierBusinessUnit,
             masterBusinessUnit : this.userData.masterBusinessUnit,
             manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false
         }
+        // TODO this is not the correct manageSupplierBySiteCode. Should come from supplierBusinessUnit, not user
         this.currentRating = {};
         this.smCurrentRatingService.getCurrentRating(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = data.message;
+                    } else {
+                        this.warningMessage = this.vari[0][data.message];
+                    }
+                    this.$state.go('error', { data: this.warningMessage });                    
                 }else{
                     this.currentRating = data;
                     this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView); 

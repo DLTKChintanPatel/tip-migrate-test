@@ -17,10 +17,17 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.activate();        
         this.loadSurveyResults();
 
+        var self = this;
         $scope.$on('SITE_CODE_CHANGED', (event) => {
-            $log.info("ncIdent SITE_CODE_CHANGED");
-            this.loadSurveyResults();
+            $log.info("SMSurveyResults SITE_CODE_CHANGED");
+            self.loadSurveyResults();
         });
+
+        $scope.$on('SUPPLIER_CHANGED', (event) => {
+            $log.info("SMSurveyResults SUPPLIER_CHANGED");
+            self.loadSurveyResults();
+        });
+
     }
     
     activate() {
@@ -35,11 +42,15 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     loadSurveyResults() {
         var curSite = this.domain.getCurrentSiteCode();
+        var curSup = this.domain.getCurrentSupplierNumber();
+        var curBU = this.domain.getSupplierBusinessUnit();
+        $log.info(curSup + ":" + curBU + ":" + curSite);
         if (this.domain.smRecords.smResults && curSite) {
+            $log.info("supplier:" + this.domain.smRecords.smResults.supplier);
             let vendorSurveyRequestDTO = {
-                    businessUnit: this.domain.smRecords.smResults.businessUnit,
+                    businessUnit: curBU,
                     siteCode: curSite,
-                    supplierNumber: this.domain.smRecords.smResults.supplier
+                    supplierNumber: curSup
             };
             this.dataService.getSurveyRecord(vendorSurveyRequestDTO)
                 .then(data => {
@@ -52,6 +63,11 @@ class SmSurveyResultsController extends SupplierMasterController {
                     this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;  
                     this.loadMemoText();
                     this.formatDateForScreen();
+                    if(data.data.supplier==null){
+                        this.smRecord.isSmUpdating = "F";
+                        this.smRecord.isSmCreating = "T";
+                        this.emptySiteInfo();                                    
+                    }
                     if (this.isSmViewOnly)
                     {
                         this.setScreenViewOnly();
@@ -159,7 +175,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "SFollowDue"
+                bindValue: "sfollowDue"
             },   
             {
                 id: "pcntMaxWeighted",
@@ -193,7 +209,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "SFollowDone"
+                bindValue: "sfollowDone"
             },
             {
                 id: "pcntPassed",
@@ -278,13 +294,14 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     saveData() {
         if(this.validateRequiredField()){
-            this.smRecord.businessUnit = this.smRecord.businessUnit? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
             this.formatDateForDB(smRecordParams);   
-            smRecordParams.siteCode = this.domain.currentSiteCode;
+            smRecordParams.siteCode = this.domain.getCurrentSiteCode();
+            smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
+            smRecordParams.businessUnit = this.domain.getSupplierBusinessUnit();
             this.smSurveyResultsService.saveSmSurveyResults(smRecordParams)
                 .then(data => {
-                    $log.info('Received: ', data);
+                    $log.info('survey Received: ', data);
                     let message = data.message;
                     if (message) {
                         if (message.indexOf("exception") >= 0) {
@@ -323,6 +340,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
         }
+        $log.info("validateRequired: " + isValid);
 
         return isValid;
     }
@@ -376,14 +394,14 @@ emptySiteInfo(){
             this.smRecord.sfollowDue = null;
             this.smRecord.sfollowDone = null;
             this.smRecord.appClass = '';
-            this.smRecord.certificationFlag = '';
+            this.smRecord.certificationFlag = 'F';
             this.smRecord.amsn = 0;
             this.smRecord.pcntMaxWeighted = 0;
             this.smRecord.pcntPassed = 0;
             this.smRecord.surveyMtsn = 0;
             this.smRecord.attachmentGrp = 0;
-            this.smRecord.skipLotUseSupplier = '';
-            this.smRecord.isCommentsRevised = "F";            
+            this.smRecord.skipLotUseSupplier = 'F';
+            this.smRecord.isCommentsRevised = 'F';            
         }
     
         setDefaultValues(){

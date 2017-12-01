@@ -119,7 +119,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
 
      loadSMAssociatedSubtiersGrid() {
         let associatedSubtiersRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.domain.supplierBusinessUnit,
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
         };

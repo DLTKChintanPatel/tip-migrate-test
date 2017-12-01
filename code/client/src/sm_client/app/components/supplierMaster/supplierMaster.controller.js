@@ -15,6 +15,8 @@ class SupplierMasterController extends ComponentController{
             this.initLanguage($timeout);
         }  
         this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
+        
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });
@@ -265,7 +267,7 @@ class SupplierMasterController extends ComponentController{
                         $log.info('Received: ', data);
                         if(data.data.siteCodeList && data.data.siteCodeList.length > 0){
                             this.domain.setSiteCodeList(data.data.siteCodeList);
-                            this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);
+                            this.domain.setCurrentSiteCode(selectedRows.siteCode);
                             this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                    
                         }
                         else{

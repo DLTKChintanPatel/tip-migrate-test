@@ -86,14 +86,22 @@ class SmRatingHistoryController extends SupplierMasterController {
         let params = {
             supplier: this.domain.currentSupplierNumber,
             siteCode: this.domain.getCurrentSiteCode(),
-            businessUnit: this.userData.businessUnit,
-            securityGroups: this.userData.securityGroups
+            businessUnit: this.domain.supplierBusinessUnit,
+            securityGroups: this.userData.securityGroups,
+            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false
         }
+        // TODO this is not the _correct_ value for manageSupplierBySiteCode, it needs to be for the supplierBusinessUnit, 
+        //    not the user business unit
         this.smRatingHistoryGridData = this.smRatingHistoryService.getSMRatingHistoryData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    if (data.message.indexOf("exception") >= 0) {
+                        this.warningMessage = data.message;
+                    } else {
+                        this.warningMessage = this.vari[0][data.message];
+                    }
+                    this.$state.go('error', { data: this.warningMessage });
                 } else {
                     this.smRatingHistoryGridData = data.supplierRatingList;
                     // this.smPwadmin = data.smPwadmin;

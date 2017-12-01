@@ -56,6 +56,55 @@ class Enums {
         this.SUPPLIER_VIEWMONTH_BYSUPPLIER_GENERIC_NAME = 'supviewmonthbysupplier';
         this.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME = 'supviewmonthbypart';
         this.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME = 'supviewmonthbycommodity';
+
+        this.OperationEnum = {
+            STARTS_WITH:1,
+            CONTAINS:2,
+            IS_NOT_BLANK:3,
+            IS_BLANK:4,
+            DOES_NOT_CONTAIN:5,
+            ENDS_WITH:6,
+            DOES_NOT_END_WITH:7,
+            EQUALS:8,
+            LESS_THAN:9,
+            GREATER_THAN:10,
+            LESS_THAN_OR_EQUAL:11,
+            GREATER_THAN_OR_EQUAL:12,
+            NOT_EQUAL:13,
+            DATE_BEFORE:14,
+            DATE_AFTER:15,
+            DATE_IS_ON:16,
+            DATE_IS_BETWEEN:17,
+            MRP_STATUS_BLANK:18,
+            MRP_STATUS_A:19,
+            MRP_STATUS_D:20,
+            MRP_STATUS_U:21, 
+            TEXT_EQUALS:22, 
+            CONTAINED_IN_LIST:23
+        };
+
+        this.ColumnEnum = {
+            G_VENDOR_V_NAME:1,
+            G_VENDOR_V_NUMBER:2,
+            G_VENDOR_V_TYPE:3,
+            G_VENDOR_SR_CATEGORY:4,
+            G_VENDOR_PARENT_V_NUMBER:5,
+            G_VENDOR_PARENT_V_NUMBER:6,
+            G_VENDOR_SUPPLIER_STATUS:7,
+            G_VENDOR_V_STATUS:8,
+            SR_P_CODES_PROCESS_CODE:9,
+            SR_COMMODITY_STATUS_COMM_REF_NUM:10,
+            G_VENDOR_SITES_CITY:11,
+            G_VENDOR_SITES_STATE:12,
+            G_VENDOR_SITES_ZIP:13,
+            SR_PART_NUMBER_STATUS_PART_NUMBER:14,
+            G_VENDOR_SITES_ENTID_UN_DUNS:15,
+            G_VENDOR_SITES_ENTID_D_CAGE_CODE:16,
+            G_VENDOR_BUSINESS_UNIT:17,
+            G_VENDOR_SITES_SITE_CODE:18,
+            G_VENDOR_SITES_HOST_SITE_ID:19,
+            SR_P_CODES_STATUS:20
+        };
     }
 }
 

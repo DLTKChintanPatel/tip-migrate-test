@@ -10,6 +10,7 @@ class CaListController extends CorrectiveActionController {
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.domain.clear();
         this.caListService = caListService;
         this.caListGridContainer = 'caListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';

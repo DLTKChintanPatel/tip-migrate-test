@@ -14,6 +14,10 @@ class smAddressService {
         return this.dataService.validatePO(params).then(result => result.data);
     }
 
+    validateInternalContact(params){
+        return this.dataService.validateAssignToData(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new smAddressService(dataService);
     }
