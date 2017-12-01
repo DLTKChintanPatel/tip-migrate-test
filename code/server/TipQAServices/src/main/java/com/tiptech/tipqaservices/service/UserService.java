@@ -1,12 +1,12 @@
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -21,9 +21,8 @@ import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
-import com.tiptech.tipqadatamodel.dto.SQMDashboardQuery;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
-import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryGetDataDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
@@ -103,6 +102,9 @@ public class UserService {
     @Autowired
     private ExportLicenseDAO exportLicenseDAO;
     
+    @Autowired
+    private SupplierMasterDAO supplierMasterDAO;
+    
     private final AtomicLong loginSession = new AtomicLong(0);
     
     final static Logger logger = LogManager.getLogger(UserService.class);
@@ -178,6 +180,19 @@ public class UserService {
                     }
                     siteCodeSet.add(supplierRel.getSiteCode());
                 }
+            }
+        } else {
+            //TODO run default query for internal users.
+            // get default query
+            GUserSettings setting = supplierMasterDAO.getUserDefaultQuery(loginId);
+            if(setting != null){ //only if default query is there
+                String queryReq = setting.getLData().toString();
+        
+                // get supplier list
+                SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(businessUnitName);
+                List<String> temp = supplierMasterDAO.getVNumbers(businessUnitName,siteCode.getParentBU(),queryReq);
+                // add to supplierList
+                supplierList.addAll(temp);       
             }
         }
  

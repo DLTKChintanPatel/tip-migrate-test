@@ -10,11 +10,13 @@ import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.sql.Clob;
@@ -76,7 +78,49 @@ public class SupplierMasterDAO {
         return response;
     }
     
-    public List<SupplierListResultDTO> getSupplierList(String businessUnit,String parentBU, String queryRequest){
+    private void getRatingInfo(SupplierListResultDTO supplier, SupplierBySiteCodeDTO buInfo) {
+        StringBuilder sql = new StringBuilder(8192);
+        sql.append("select vr.overall, \n"); 
+        sql.append("       vr.o_3_month,  \n");
+        sql.append("       vr.o_6_month,  \n");
+        sql.append("       vr.o_12_month,  \n");
+        sql.append("       vr.q_overall,  \n");
+        sql.append("       vr.q_3_month,  \n");
+        sql.append("       vr.q_6_month,  \n");
+        sql.append("       vr.q_12_month  \n");
+        sql.append("from sr_vendor_rate vr  \n");
+        sql.append("where vr.v_number = :supplier \n");
+        sql.append("and vr.business_unit = :bu \n");
+        if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
+            sql.append("and vr.site_code = :site \n");
+        }
+        sql.append("order by vr.r_yr desc, vr.r_mnt desc\n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("bu", supplier.getBusinessUnit());
+        query.setParameter("supplier", supplier.getSupplier());
+        if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
+            query.setParameter("site", supplier.getSiteCode());
+        }
+        List<Object[]> queryResponse = query.list();
+        if ( queryResponse.size() > 0 ) {
+            Object[] item = queryResponse.get(0);
+            supplier.setOverall1Month((item[0] != null)?((BigDecimal)item[0]) : null);
+            supplier.setOverall3Month((item[1] != null)?((BigDecimal)item[1]) : null);
+            supplier.setOverall6Month((item[2] != null)?((BigDecimal)item[2]) : null);
+            supplier.setOverall12Month((item[3] != null)?((BigDecimal)item[3]) : null);
+            supplier.setQuality1Month((item[4] != null)?((BigDecimal)item[4]) : null);
+            supplier.setQuality3Month((item[5] != null)?((BigDecimal)item[5]) : null);
+            supplier.setQuality6Month((item[6] != null)?((BigDecimal)item[6]) : null);
+            supplier.setQuality12Month((item[7] != null)?((BigDecimal)item[7]) : null);
+        }
+        
+    }
+    
+    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, String queryRequest){
+        
+        QueryOptionsDTO opt = QueryProcess.buildOptions(queryRequest);
         
         StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER, \n");     //  0              
@@ -161,36 +205,33 @@ public class SupplierMasterDAO {
         sql.append("Left JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
-        if ( !StringUtils.isEmpty(queryRequest) )
-        {
-            if ( queryRequest.contains("SR_P_CODES") ) {
-                sql.append("LEFT OUTER JOIN SR_P_CODES ON \n");
-                sql.append("   (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) \n");
-                sql.append("   AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
-            }
+        
+        for ( String join : opt.getJoins() ) {
+            sql.append(join);
+            sql.append("\n");
         }
-        sql.append(" WHERE G_VENDOR.R_STATUS = 'A' \n");
-        if ( StringUtils.isEmpty(parentBU) ) {
-            sql.append(" AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
+
+        sql.append("WHERE G_VENDOR.R_STATUS = 'A' \n");
+        if ( StringUtils.isEmpty(buInfo.getParentBU()) ) {
+            sql.append("AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
         } else {
-            sql.append(" AND (G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
-            sql.append(" OR G_VENDOR.BUSINESS_UNIT = :parentBU) \n");
+            sql.append("AND (G_VENDOR.BUSINESS_UNIT = :businessUnit OR G_VENDOR.BUSINESS_UNIT = :parentBU) \n");
         }
         
-        //Must Start with and 
-        if (!StringUtils.isEmpty(queryRequest) && ( queryRequest != null ))
-        {
-           sql.append(queryRequest);         
+        for ( String crit : opt.getCriteria() ) {
+            sql.append(crit);
+            sql.append("\n");
         }
-        sql.append("\n");
+
         sql.append("ORDER BY G_VENDOR.V_NUMBER, G_VENDOR_SITES.SITE_CODE \n");
         
         logger.log(Level.DEBUG, "SupplierMasterDAO: " + sql.toString());
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
-        if ( !StringUtils.isEmpty(parentBU) ) {
-            query.setParameter("parentBU", parentBU);
+        if ( !StringUtils.isEmpty(buInfo.getParentBU()) ) {
+            query.setParameter("parentBU", buInfo.getParentBU());
         }
         List<Object[]> queryResponse = query.list();
         List<SupplierListResultDTO> response = new ArrayList();
@@ -209,12 +250,12 @@ public class SupplierMasterDAO {
             supplier.setDeliveryRating((String)item[7]);
             supplier.setPriceRating((String)item[8]);
             supplier.setOtherRating((String)item[9]);
-            supplier.setOverall1Month((item[10] != null)?((BigDecimal)item[10]) : null);
-            supplier.setOverall3Month((item[11] != null)?((BigDecimal)item[11]) : null);
-            supplier.setOverall12Month((item[12] != null)?((BigDecimal)item[12]) : null);
-            supplier.setQuality1Month((item[13] != null)?((BigDecimal)item[13]) : null);
-            supplier.setQuality3Month((item[14] != null)?((BigDecimal)item[14]) : null);
-            supplier.setQuality12Month((item[15] != null)?((BigDecimal)item[15]) : null);
+//            supplier.setOverall1Month((item[10] != null)?((BigDecimal)item[10]) : null);
+//            supplier.setOverall3Month((item[11] != null)?((BigDecimal)item[11]) : null);
+//            supplier.setOverall12Month((item[12] != null)?((BigDecimal)item[12]) : null);
+//            supplier.setQuality1Month((item[13] != null)?((BigDecimal)item[13]) : null);
+//            supplier.setQuality3Month((item[14] != null)?((BigDecimal)item[14]) : null);
+//            supplier.setQuality12Month((item[15] != null)?((BigDecimal)item[15]) : null);
             supplier.setPerGoal((item[16] != null)?((BigDecimal)item[16]) : null);
             supplier.setNumericGoal((item[17] != null)?((BigDecimal)item[17]) : null);
             supplier.setSupplierType((String)item[18]);
@@ -224,8 +265,8 @@ public class SupplierMasterDAO {
             supplier.setRStatus((String)item[21]);
             supplier.setLastMonthRated((item[23] != null)?((BigDecimal)item[23]) : null);
             supplier.setLastYearRated((item[24] != null)?((BigDecimal)item[24]) : null);
-            supplier.setOverall6Month((item[26] != null)?((BigDecimal)item[26]) : null);
-            supplier.setQuality6Month((item[27] != null)?((BigDecimal)item[27]) : null);
+//            supplier.setOverall6Month((item[26] != null)?((BigDecimal)item[26]) : null);
+//            supplier.setQuality6Month((item[27] != null)?((BigDecimal)item[27]) : null);
             supplier.setBusinessUnit((String)item[28]);
             supplier.setSrCategory((String)item[30]);
             supplier.setPoYearToDate((item[31] != null)?((BigDecimal)item[31]) : null);
@@ -242,6 +283,8 @@ public class SupplierMasterDAO {
             supplier.setQualityContactPhone((String)item[51]);
             supplier.setQualityContactEmail((String)item[52]);
             supplier.setSiteCode((String)item[53]);
+            
+            getRatingInfo(supplier, buInfo);
             
            response.add(supplier);
         }
@@ -599,6 +642,27 @@ public class SupplierMasterDAO {
         
         return gUserSettings;
     }
+    
+    public GUserSettings getUserDefaultQuery(String loginId) {
+        String MODULE = "WEB";
+        String SPECIFIC_NAME = "SAVED_QUERIES";
+        String GENERIC_NAME = "suppliermaster";
+        String SETTING_TYPE = "4";
+        Long DEFAULT = 1L;
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
+        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
+        cr.add(Restrictions.eq("version", DEFAULT));
+        
+        GUserSettings settings = (GUserSettings)cr.uniqueResult();
+        
+        return settings;
+    }
 
     public void deleteUserSavedQuery(String loginId, String queryName) {
         String MODULE = "WEB";
@@ -625,46 +689,32 @@ public class SupplierMasterDAO {
         
     public List<String> getVNumbers(String businessUnit,String parentBU, String queryRequest){
         
+        QueryOptionsDTO opt = QueryProcess.buildOptions(queryRequest);
+        
         StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER \n");     //  0              
         sql.append("FROM G_VENDOR \n");
-        sql.append("Left JOIN G_VENDOR_SITES ON \n");
-        sql.append("    (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n");
-        sql.append("    AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n");
-        sql.append("LEFT JOIN G_VENDOR_REPORT_SETUP ON \n");
-        sql.append("    (G_VENDOR.BUSINESS_UNIT = G_VENDOR_REPORT_SETUP.BUSINESS_UNIT) \n");
-        sql.append("    AND (G_VENDOR.V_NUMBER = G_VENDOR_REPORT_SETUP.SUPPLIER) \n");
-        sql.append("LEFT JOIN SR_STAT_CHANGE ON \n");
-        sql.append("     (G_VENDOR.V_NUMBER = SR_STAT_CHANGE.V_NUMBER) \n");
-        sql.append("     AND G_VENDOR.BUSINESS_UNIT = SR_STAT_CHANGE.BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN G_VENDOR_SURVEY ON \n");
-        sql.append("   (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n");
-        sql.append("   AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n");
-        if (!StringUtils.isEmpty(queryRequest) && ( queryRequest != null ))
-        {
-            if ( queryRequest.contains("SR_P_CODES") ) {
-                sql.append("LEFT OUTER JOIN SR_P_CODES ON \n");
-                sql.append("   (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) \n");
-                sql.append("   AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
-            }
-        }
-        sql.append(" WHERE G_VENDOR_SITES.USE_FOR_REPORTS = 'T' \n");
-        sql.append(" AND SR_STAT_CHANGE.NEW_STATUS = 'A' \n");
-        sql.append("    AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("    AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_REPORT_SETUP.SITE_CODE) \n");
-
-        if(parentBU != null && parentBU.length() > 0){
-            sql.append(" AND ((G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE) OR G_VENDOR.BUSINESS_UNIT = :parentBU)");
-        } else {
-            sql.append(" AND (G_VENDOR_SITES.SITE_CODE = G_VENDOR_SURVEY.SITE_CODE)");       
+        
+        for ( String join : opt.getJoins() ) {
+            sql.append(join);
+            sql.append("\n");
         }
         
-        //Must Start with and 
-        if (!StringUtils.isEmpty(queryRequest) && ( queryRequest != null ))
-        {
-           sql.append(queryRequest);         
+        sql.append("WHERE G_VENDOR.R_STATUS = 'A' \n");
+        
+        if ( StringUtils.isEmpty(parentBU) ) {
+            sql.append("AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
+        } else {
+            sql.append("AND (G_VENDOR.BUSINESS_UNIT = :businessUnit OR G_VENDOR.BUSINESS_UNIT = :parentBU) \n");    
         }
-        logger.log(Level.DEBUG, "SupplierMasterDAO: " + sql.toString());
+        
+        for ( String crit : opt.getCriteria() ) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        logger.log(Level.DEBUG, "getVNumbers: " + sql.toString());
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
@@ -672,7 +722,7 @@ public class SupplierMasterDAO {
             query.setParameter("parentBU", parentBU);
         }
         List<String> queryResponse = query.list();
-        List<String> response = new ArrayList<String>();
+        List<String> response = new ArrayList<>();
         for(String item : queryResponse){
             response.add(item);
         }

@@ -142,6 +142,7 @@ import java.util.stream.Collectors;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -246,7 +247,7 @@ public class SupplierMasterService {
         
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
 
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(),buInfo.getParentBU(),req.getQueryRequirements());
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(), buInfo, req.getQueryRequirements());
         
         for(SupplierListResultDTO result : temp){
             if(result.getBusinessUnit().equals(req.getBusinessUnit()))
@@ -389,8 +390,8 @@ public class SupplierMasterService {
     }
     
     private void updateVendorSurveyMemoText(VendorSurveyCreateOrUpdateRequestDTO smRecord) {
-        if(smRecord.getIsCommentsRevised().equalsIgnoreCase("T")){
-            long mtsn = ( smRecord.getSurveyMtsn()== null? 0:smRecord.getSurveyMtsn());
+        if( "T".equalsIgnoreCase(smRecord.getIsCommentsRevised()) ){
+            long mtsn = ( smRecord.getSurveyMtsn() == null ? 0 : smRecord.getSurveyMtsn() );
             smRecord.setSurveyMtsn(memoService.saveMemo("SR", smRecord.getBusinessUnit(), smRecord.getComments(), mtsn));  
         }
     }
@@ -498,7 +499,7 @@ public class SupplierMasterService {
        return response;
     }
     
-        public SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails (SiteDetailsCreateOrUpdateRequestDTO request)throws Exception {
+        public SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails(SiteDetailsCreateOrUpdateRequestDTO request)throws Exception {
         
         SiteDetailsCreateOrUpdateResponseDTO response = new SiteDetailsCreateOrUpdateResponseDTO();
         
@@ -554,6 +555,7 @@ public class SupplierMasterService {
     public VendorSurveyCreateOrUpdateResponseDTO createOrUpdateVendorSurvey (VendorSurveyCreateOrUpdateRequestDTO request)throws Exception {
         
         VendorSurveyCreateOrUpdateResponseDTO response = new VendorSurveyCreateOrUpdateResponseDTO();
+        response.setIsSuccess(false);
         
         boolean isSuccess = false;
         boolean canSave = false;
@@ -561,36 +563,38 @@ public class SupplierMasterService {
         GVendorSurvey smRecord = null;
         GVendorSurvey originalSmRecord = new GVendorSurvey();
         
-        if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+        if( "T".equalsIgnoreCase(request.getIsSmUpdating()) ) {
             smRecord = gVendorSurveyDAO.getSurveyRecord(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode());
-            BeanUtils.copyProperties(smRecord, originalSmRecord);
-            this.updateVendorSurveyMemoText(request);
             if(smRecord == null){
               response.setMessage("VENDOR_NOT_FOUND");
               response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+              return response;
             }
-        }else if("T".equalsIgnoreCase(request.getIsSmCreating())){
+            BeanUtils.copyProperties(smRecord, originalSmRecord);
+            
+            
+        } else if( "T".equalsIgnoreCase(request.getIsSmCreating()) ) {
             smRecord = new GVendorSurvey(); 
             canSave = true;
         }
         
-        if("T".equalsIgnoreCase(request.getIsSmUpdating()) || "T".equalsIgnoreCase(request.getIsSmCreating()) && StringHelper.isNullorEmpty(response.getMessage())){
-            String[] excludedProperties = {"GVendorSurveyPk"};
-            BeanUtils.copyProperties(request, smRecord, excludedProperties);
-            if("T".equalsIgnoreCase(request.getIsSmUpdating())){
-                canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
-            }
-            // Insert/update record into the G_VENDOR_SURVEY table.
-            if(canSave){
-                isSuccess = gVendorSurveyDAO.createOrUpdateVendorSurvey(smRecord);
-                if(isSuccess){
-                    response.setSmRecord(smRecord);
-                }
-            }else{
-                response.setSmRecord(originalSmRecord);
-            }
-
+        this.updateVendorSurveyMemoText(request);
+        String[] excludedProperties = {"GVendorSurveyPk"};
+        BeanUtils.copyProperties(request, smRecord, excludedProperties);
+        
+        if("T".equalsIgnoreCase(request.getIsSmUpdating())){
+            canSave = (PropertyHelper.isModified(originalSmRecord, smRecord, false));
         }
+        
+        if(canSave) {
+            isSuccess = gVendorSurveyDAO.createOrUpdateVendorSurvey(smRecord);
+            if(isSuccess){
+                response.setSmRecord(smRecord);
+            }
+        } else {
+            response.setSmRecord(originalSmRecord);
+        }
+        
         response.setIsSuccess(isSuccess);
         return response;
     }
@@ -771,12 +775,18 @@ public class SupplierMasterService {
     }
     
     public SupplierStatusListResponseDTO getSupplierStatusList(BaseSupplierRequestDTO req){
+        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        logger.debug("getSupplierStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode());
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty(req.getSiteCode()) ) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("MANAGE_BY_SITE_ERR");
+            return response;
+        }
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(req.getBusinessUnit());
         businessUnits.add(req.getMasterBusinessUnit());
         
-        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
-        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits, req.isManageSupplierBySiteCode());
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits);
         response.setSupplierStatusList(status); 
         return response;
     }
@@ -1053,7 +1063,8 @@ public class SupplierMasterService {
         
          CommCodeListResponseDTO response = new CommCodeListResponseDTO();
          List<GCommCode> commCodeList = null;
-         commCodeList = gCommCodeDAO.getCommCodeList(req.getBusinessUnit());
+         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+         commCodeList = gCommCodeDAO.getCommCodeList(buList);
          response.setCommCodeList(commCodeList);
          
          return response;
