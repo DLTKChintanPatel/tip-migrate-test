@@ -22,6 +22,7 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
     private boolean isNcDeleting;
     private boolean isSerialized;
     private boolean isLotControlled;
+    private boolean createFromSi;
     private Nonconform nonconformance;
     private List<Ncline> ncLineList;
     private List<TraceableElementDTO> serialMaster;
@@ -64,6 +65,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
 
     public void setIsLotControlled(boolean isLotControlled) {
         this.isLotControlled = isLotControlled;
+    }
+
+    public boolean isCreateFromSi() {
+        return createFromSi;
+    }
+
+    public void setCreateFromSi(boolean createFromSi) {
+        this.createFromSi = createFromSi;
     }
 
     public Nonconform getNonconformance() {

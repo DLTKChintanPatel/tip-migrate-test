@@ -1710,6 +1710,14 @@ public class NonconformanceService {
                     
                     nonconformanceDAO.saveNonconformance(ncRecord);
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn());
+                    if(req.isCreateFromSi()){
+	                    NclineListDTO nclineReqDTO = new NclineListDTO();
+	                    nclineReqDTO.setBusinessUnit(req.getBusinessUnit());
+	                    nclineReqDTO.setNcLineList(req.getNcLineList());
+	                    nclineReqDTO.setNcsn(ncRecord.getNcsn());
+	                    nclineReqDTO.setLoginId(req.getLoginId());
+	                    saveDiscrepancyForNc(nclineReqDTO);
+                    }
                     agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(), 
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, userInfo.getLoginId(), userInfo.getBusinessUnit());
