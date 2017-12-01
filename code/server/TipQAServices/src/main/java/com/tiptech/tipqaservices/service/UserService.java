@@ -185,13 +185,15 @@ public class UserService {
             //TODO run default query for internal users.
             // get default query
             GUserSettings setting = supplierMasterDAO.getUserDefaultQuery(loginId);
-            String queryReq = setting.getLData().toString();
+            if(setting != null){ //only if default query is there
+                String queryReq = setting.getLData().toString();
         
-            // get supplier list
-            SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(businessUnitName);
-            List<String> temp = supplierMasterDAO.getVNumbers(businessUnitName,siteCode.getParentBU(),queryReq);
-            // add to supplierList
-            supplierList.addAll(temp);
+                // get supplier list
+                SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(businessUnitName);
+                List<String> temp = supplierMasterDAO.getVNumbers(businessUnitName,siteCode.getParentBU(),queryReq);
+                // add to supplierList
+                supplierList.addAll(temp);       
+            }
         }
  
         if (isPortal || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())) { 
