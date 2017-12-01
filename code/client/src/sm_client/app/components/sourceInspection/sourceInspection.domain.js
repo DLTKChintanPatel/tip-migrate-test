@@ -14,6 +14,12 @@ class SourceInspectionDomain {
         this.siInitData = {};
         this.siCritData = {};
         this.siRecord = {};
+        this.ncType = {};
+        this.ncSerailMasterList = {}
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
+        this.highestLetter = '';
         
     }
      /* MUST BE JSON/OBJECT */
@@ -26,6 +32,17 @@ class SourceInspectionDomain {
         }
 
         this.dumpToLog();
+    }
+
+    clear() {
+        AP.set(this, {});
+        this.setNcData({});
+        this.ncType = {};
+        this.ncSerailMasterList = {}
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
+        this.highestLetter ='';
     }
 
     getSiData(){
@@ -240,6 +257,23 @@ class SourceInspectionDomain {
 
     getSIRecord(){
         return this.siRecord;
+    }
+
+    setNcType(type){
+        this.ncType = type;
+    }
+
+    getNcType(){
+        return this.ncType;
+    }
+    
+    
+    setNcData(result){
+        this.ncData = result;
+    }
+
+    getNcData(){
+        return this.ncData;
     }
 
     static factory () {

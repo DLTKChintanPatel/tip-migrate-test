@@ -11,6 +11,7 @@ import * as dx from 'DevExpress';
 import sourceList from './sourceList/sourceList';
 import sourceIdentification from './sourceIdentification/sourceIdentification';
 import sourceResult from './sourceResults/sourceResults';
+import sourceNcCriteriaSelect from './sourceNcCriteriaSelect/sourceNcCriteriaSelect';
 import sourceInspectionDomain from './sourceInspection.domain';
 import 'angular-ui-sortable';
 
@@ -19,7 +20,8 @@ let sourceInspection = angular.module('app.sourceinspection', [
     'ui.bootstrap',
     sourceList.name,
     sourceIdentification.name,
-    sourceResult.name
+    sourceResult.name,
+    sourceNcCriteriaSelect.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

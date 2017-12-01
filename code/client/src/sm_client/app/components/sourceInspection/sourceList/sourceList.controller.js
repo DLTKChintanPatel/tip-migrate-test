@@ -13,7 +13,7 @@ class SourceListController extends SourceInspectionController {
         this.sourceListService = sourceListService;
         this.sourceListGridContainer = 'sourceListGridContainer';
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
-        this.qyeryButton = this.internalUser;
+        this.queryButton = this.internalUser;
         this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         if (this.vari) {
@@ -106,7 +106,7 @@ class SourceListController extends SourceInspectionController {
         } 
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.sourceListGridContainer, this.sourceListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.sourceListGridContainer, this.sourceListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);        
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.sourceListGridContainer, this.sourceListGenericName, this.gridConfigList, this.vari[0], this.queryButton);        
         // if(this.internalUser){
         //     gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
         // }

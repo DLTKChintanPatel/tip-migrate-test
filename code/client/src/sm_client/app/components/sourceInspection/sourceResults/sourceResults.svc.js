@@ -71,85 +71,6 @@ class sourceResultsService {
         return deferred.promise;
     }
     
-    // //mwi 6/6/2016 #31965 - setup the columns for the CreateNcPrompt popup grid
-    // getCreateNcPromptColumns(){
-    //     return [
-    //         {
-    //             alignment: "center",
-    //             allowEditing: false,
-    //             caption: 'Serial Number',
-    //             dataField: 'sn'
-    //         }, {
-    //             alignment: "center",
-    //             allowEditing: false,
-    //             caption: 'NC Number',
-    //             dataField: 'ncnumber'
-    //         },{
-    //             alignment: "center",
-    //             allowEditing: false,
-    //             caption: 'NC Summary',
-    //             dataField: 'ncSummary'
-    //         },{
-    //             alignment: "center",
-    //             allowEditing: false,
-    //             caption: 'Status',
-    //             dataField: 'ncStatus'
-    //         }
-    //     ];
-    // }
-    // getIpToolUsage(ipsn, critCode){
-    //     return this.dataService.getIpToolUsage(ipsn, critCode).then(result => result.data);
-    // }
-    // getIpToolUsageColumns(){
-    //     return [
-    //         {
-    //             alignment: "center",
-    //             allowEditing: false,
-    //             caption: 'Tool Number',
-    //             dataField: 'toolNum'
-    //         }, {
-    //             alignment: "center",
-    //             allowEditing: false,
-    //             caption: 'Description',
-    //             dataField: 'toolNumDesc'
-    //         }
-    //     ];
-    // }
-    // renderIPRecordToolsGrid(user) {
-    //     var gridConfig = {
-    //         bindingOptions: {
-    //             dataSource: 'vm.criteriaToolUsageData'
-    //         },
-    //         columns: this.getIpToolUsageColumns(),
-    //         allowColumnReordering: true,
-    //         allowColumnResizing: true,
-    //         columnAutoWidth: true,
-    //         editing: {
-    //             mode: 'cell',
-    //             allowUpdating: false
-    //         },
-    //         paging: {pageSize: 7},
-    //         pager: {
-    //             showNavigationButtons: false,
-    //             visible: true                                       
-    //         },   
-    //         stateStoring: {
-    //             enabled: true,
-    //             savingTimeout: 5000,
-    //             type: 'custom',
-    //             customLoad: () => {
-    //                 return this.dataService.getGridLayout(user, 'iprecordtools');
-    //             },
-    //             customSave: (e) => {
-    //                 return this.dataService.setGridLayout(user, 'iprecordtools',e);
-    //             }
-    //         },         
-    //         wordWrapEnabled: true,
-    //         selection: {mode: 'single'}
-    //         //height:"100%"
-    //     };
-    //     return gridConfig;
-    // }  
        
     validateNumberOfToolsForCriteria(criteriaRow, riToolUsageData, riSetup) {
         let pass = true;
@@ -168,7 +89,7 @@ class sourceResultsService {
         const operationStatusCode = this.getOperationStatusRecordFromCode(rowOperationStatus, operationStatusList);
         let ok = false; 
         if (operationStatusCode) {
-            ok = operationStatusCode.suppressCriteriaMeasureIp === "T";
+            ok = operationStatusCode.suppressCriteriaMeasureRi === "T";
         }
         return ok;   
     }
