@@ -551,7 +551,6 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
 
 
     saveNcDataToDb(){
-
             this.ncRecord.ncPn = this.entryStateParams.siRecordData.partNumber;
             this.ncRecord.ncPo = this.entryStateParams.siRecordData.poNumber;
             this.ncRecord.ncLn = this.entryStateParams.siRecordData.lineNumber;
@@ -566,19 +565,27 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
             this.ncRecord.ncQtyInsp = this.selectedfailedCritData.length; // need to discuss
             this.ncRecord.siteCode = this.userData.restrictSupplierSite;
             this.ncRecord.customerNumber = this.userData.restrictCustomer;
+            this.ncRecord.modLinkSn = this.entryStateParams.siRecordData.risn;
+            this.ncRecord.ncRecNum = "SRC"+this.entryStateParams.siRecordData.risn;
+            this.ncRecord.ncCommodity = this.entryStateParams.siRecordData.commRefNum;
+            this.ncRecord.modLinkFrom = "RI";
+            this.ncRecord.stepOrderSub = this.entryStateParams.siRecordData.stepOrderSub;
+            this.ncRecord.stepOrder =  this.entryStateParams.siRecordData.stepOrder;
             if(this.ncRecord.ncDateCreat){
                 this.ncRecord.ncDateCreat = this.dateToFrmtDate(this.ncRecord.ncDateCreat);
             }else{
                 this.ncRecord.ncDateCreat = $('#ncDateCreat').val()? $('#ncDateCreat').val() : null;
             }
             this.ncRecordParams.ncLineList = [];
-            for(var i=0; i<this.selectedfailedCritData.length; i++){
+            this.ncLineCritQtyCalc();
+            for(var i=0; i<this.sortcriera.length; i++){
                 this.createNcLine(i);
             }
             this.ncRecordParams.nonconformance = angular.copy(this.ncRecord);
             this.ncRecordParams.loginId = this.userData.loginId;
             this.ncRecordParams.businessUnit = this.userData.businessUnit;
             this.ncRecordParams.isNcCreating = true;
+            this.ncRecordParams.createFromSi = true;
             if(this.isNcCreating){
                 this.ncRecordParams.isSerialized = false
                 if(this.isTraceBySerial == true || this.isTraceBySerial == 'T'){
@@ -667,6 +674,42 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
         return serials.reduce(function(a,b){if(a.indexOf(b)<0)a.push(b);return a;},[]);      
     }
 
+    selectedUnqCriterias(){
+        let criterias = [];
+        for(var i=0; i<this.selectedfailedCritData.length; i++){
+            let criteria = this.selectedfailedCritData[i].critCode;
+            criterias.push(criteria);
+        }
+        return criterias.reduce(function(a,b){if(a.indexOf(b)<0)a.push(b);return a;},[]);  
+    }
+
+    ncLineCritQtyCalc(){
+        let criterias = [];
+        for(var i=0; i<this.selectedfailedCritData.length; i++){
+            let criteria = this.selectedfailedCritData[i].critCode;
+            criterias.push(criteria);
+        }
+        let criteraObj = { };
+        for (var i = 0, j = criterias.length; i < j; i++) {
+           if (criteraObj[criterias[i]]) {
+            criteraObj[criterias[i]]++;
+           }
+           else {
+            criteraObj[criterias[i]] = 1;
+           } 
+        }
+
+        this.sortcriera = [],
+        this.sortcrieraQty = [];
+        for (var property in criteraObj) {
+            if ( ! criteraObj.hasOwnProperty(property)) {
+                continue;
+            }
+            this.sortcriera.push(property);
+            this.sortcrieraQty.push(criteraObj[property]);
+        }
+    }
+
     createNcLine(i) {
         $log.info('createNcLine');
 
@@ -675,17 +718,17 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
                 {
                     "ncsn": this.ncRecord.ncsn,
                     "ncLetter": this.getLetterFromNumber(currentNumber),
-                    "lineQty":0,
+                    "lineQty": this.sortcrieraQty[i],
                     "causeCode":'',
                     "disposition":'',
-                    "defectCode":'',
+                    "defectCode": this.selectedfailedCritData[i].defectCode,
                     "nclineMtsn":0,
                     "loginid":null,
                     "ndate":null,
                     "canumber":'',
                     "ncLetterOrd":0,
                     "popupComplete":'F',
-                    "defectQty":0,
+                    "defectQty": this.sortcrieraQty[i],
                     "attachmentGrp":0,
                     "businessUnit":this.userData.businessUnit,
                     "defectLocation":'',
