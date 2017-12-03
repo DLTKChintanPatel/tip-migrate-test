@@ -288,17 +288,17 @@ class ReassigneeFindFormController{
                 newCaWhoResp: this.newWhoResp,
                 isSupplier: this.userData.restrictSupplier? true: false
             }
-            // this.dataService.reassignCa(params).then(data =>{
-            //     if(data.data.message){
-            //         parentScope.warningMessage = data.data.message;
-            //         angular.element('#warningMess').modal('show');
-            //     }
-            //     else{
-            //         // parentScope.updateNcRecordFieldAfterReassign(data.data.ncRecord);
-            //         parentScope.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
-            //         angular.element('#warningMess').modal('show');
-            //     }
-            // });
+            this.dataService.reassignCa(params).then(data =>{
+                if(data.data.message){
+                    parentScope.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    parentScope.updateNcRecordFieldAfterReassign(data.data.caRecord);
+                    parentScope.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
         }
         else{
             parentScope.warningMessage = this.vari[0].SAVE_CA_FIRST
