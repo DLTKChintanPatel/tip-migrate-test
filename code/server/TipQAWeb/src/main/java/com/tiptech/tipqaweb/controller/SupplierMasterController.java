@@ -50,6 +50,8 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierDefaultRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierDefaultResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueriesResponseDTO;
@@ -164,6 +166,20 @@ public class SupplierMasterController {
             System.out.println(req.toString());
             logger.error(e.getMessage(),e);
             response = new ArrayList<String> ();
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/supplierMaster/getDefaultVNumbers", method = RequestMethod.PUT)
+    public @ResponseBody SupplierDefaultResponseDTO getDefaultVNumbers(@RequestBody SupplierDefaultRequestDTO req){
+        SupplierDefaultResponseDTO response = null;
+        try {
+            response = supplierMasterService.getDefaultVNumbers(req);
+        } catch (Exception e){
+            response = new SupplierDefaultResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
