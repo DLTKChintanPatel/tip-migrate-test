@@ -16,8 +16,9 @@ class SupplierQueryController extends SupplierMasterController {
         this.smListGridContainer = 'smListGridContainer';
         this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
-        this.vnumbers = [];
+        this.vnumbers = this.userData.suppliers;
         this.domain.setSupplierSelected(false);
+        this.querySaveComplete = false;
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
 
        // this.smListGridConfig = this.getListGridConfig();
@@ -51,6 +52,14 @@ class SupplierQueryController extends SupplierMasterController {
         this.isSmSupplierQueryViewOnly = false; 
         this.gridCanEdit = true;
         this.activate();
+        if ( this.internalUser ) {
+            this.getUserSavedQueries();
+        } else {
+            //TODO what with supplier?()
+            let query = getSupplierQuery();
+            this.loadSupplierList(query);
+            this.domain.setQuery(query);
+        }
         this.loadUILayout();     
         this.loadGVendor(); 
         this.initUISortingOptions();
@@ -58,12 +67,7 @@ class SupplierQueryController extends SupplierMasterController {
         // this.populateCodes();
         this.bindDataToScreen();
         //this.loadUILayout();     
-
-        //if (this.domain.getQuery()){
-        //    this.loadSupplierList(this.domain.getQuery());
-        //} 
-        this.getUserSavedQueries();
-        
+     
         let self = this;
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
@@ -81,14 +85,14 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     configureSavedQueryData(data) {
-        let savedQueries = data.savedQueries; //changed from data.data.savedQueries to data.savedQueries
+        let tempQueries = data.savedQueries; //changed from data.data.savedQueries to data.savedQueries
         let self = this;
 
         self.savedQueries = [];
-        if (savedQueries && savedQueries.length) {
-
-            for (let i = 0; i < savedQueries.length; i++) {
-                let thizQuery = savedQueries[i];
+        if (tempQueries && tempQueries.length) {
+            $log.info("configureSavedQueryData: " + tempQueries.length);
+            for (let i = 0; i < tempQueries.length; i++) {
+                let thizQuery = tempQueries[i];
                 try {
                     let queryDetails = JSON.parse(thizQuery.queryDetails);
                     queryDetails.isDefault = thizQuery.isDefault;
@@ -97,6 +101,8 @@ class SupplierQueryController extends SupplierMasterController {
                     // do nothing. this catch block is added so that the app doesnt break.
                 }
             }
+        } else {
+            $log.info("configureSavedQueryData: no data!");
         }
 
         // self.isSavedQueryLoaded = false;
@@ -109,9 +115,7 @@ class SupplierQueryController extends SupplierMasterController {
             // generate a queryId for each query, which can be used for the select box
             query.queryId = savedQueryCounter++;
             
-            // load the 1st query by default
-            // if (index === 0) {
-            if (query.isDefault) {
+           if (query.isDefault) {
                 self.currentQueryId = query.queryId;
                 self.currentQuery = query;
 
@@ -243,7 +247,7 @@ class SupplierQueryController extends SupplierMasterController {
         return gridConfig;   
     }
 
-     loadSMListGrid() {
+    loadSMListGrid() {
          let query = this.domain.getQuery()
          if(!(Object.keys(query).length === 0 && query.constructor === Object)){
             this.smListGridData = this.supplierQueryService.getSupplierListData(this.domain.getQuery())
@@ -272,6 +276,21 @@ class SupplierQueryController extends SupplierMasterController {
     //**Get all the data to process CA and store into domain for use in another tabs*/
     getSM(rowData){
         return this.supplierQueryService.getSmData(rowData); 
+    }
+
+    defaultSuppliers() {
+        var params = {
+            "loginId" : this.userData.loginId,
+            "businessUnit" : this.userData.businessUnit
+        }
+        this.dataService.getDefaultVNumbers(params).then(data =>{
+            $log.info("defaultSuppliers: " + data.data);
+            if ( data ) {
+                $log.info("vnumbers: " + data.data.vnumbers.length);
+                this.dataService.getUser().getUserData().suppliers = data.data.vnumbers;
+                $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
+            }
+        }); 
     }
 
     navigateToGeneralTab(smRecord) {
@@ -372,9 +391,9 @@ class SupplierQueryController extends SupplierMasterController {
             }
             this.drawAsterisks();
             this.applyMenuItemAccess();  
-            this.domain.query = this.getDefaultQuery();
-            this.domain.setQuery(this.domain.query);
-            this.loadSupplierList(this.domain.query);
+            // this.domain.query = this.getDefaultQuery();
+            // this.domain.setQuery(this.domain.query);
+            // this.loadSupplierList(this.domain.query);
 
         });
       
@@ -390,53 +409,20 @@ class SupplierQueryController extends SupplierMasterController {
 
     activate() {
         super.activate();
-        this.loadSMListGrid();
+        //this.loadSMListGrid();
         this.smRecord = {};
         this.smLineItem = {};
         // this.populateCodes();
     }
 
-    applyQuery(){
-        let query = " AND  G_VENDOR.V_NUMBER  IN ('')";
-         if(this.validateQueryBuilderRequiredFields()){
-            query = this.queryBuilder();
-            query = this.defaultSavedQuery(query);
-            //this.captureQuery(); 
+    applyQuery() {
+        //let query = " AND  G_VENDOR.V_NUMBER  IN ('')";
+        if( this.validateQueryBuilderRequiredFields() ) {
+            var query = this.queryBuilder();
+            $log.info("applyQuery: " + query);
             this.loadSupplierList(query); 
             this.domain.setQuery(query);   
-         }
-    }
-
-    defaultSavedQuery(query){
-
-            if (this.internalUser) {
-                console.log("Setting suppliers for the internal user.");
-                let userData = this.dataService.getUser().getUserData();
-                let request = {
-                        "businessUnit": userData.businessUnit,
-                        "queryRequirements": query
-            
-                }
-                this.vnumbers = this.dataService.getVNumbers(request)
-                     .then(data => {
-                         $log.info('Received: ', data);
-                         this.userData.suppliers = data.data;
-                         let i = 0;
-                         for ( i=0;i<this.userData.suppliers.length;i++)
-                            this.userData.suppliers[i] = this.userData.suppliers[i].replace("'", "''", 'g');
-                         var result =  this.userData.suppliers.length ? ( "'" + this.userData.suppliers.join("', '") + "'" ) : '';
-                         query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";
-             
-                     });
-                
-            } else {
-                let i = 0;
-                for ( i=0;i<this.userData.suppliers.length;i++)
-                   this.userData.suppliers[i] = this.userData.suppliers[i].replace("'", "''", 'g');
-                var result =  this.userData.suppliers.length ? ( "'" + this.userData.suppliers.join("', '") + "'" ) : '';
-                query = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";    
-            }
-        return query;
+        }
     }
 
     openSaveQueryModal() {
@@ -478,14 +464,19 @@ class SupplierQueryController extends SupplierMasterController {
             .then(data => {
                 $log.info('Received: ', data);
                 self.querySaveComplete = true;
+                if ( this.internalUser && markAsDefault ) {
+                    self.defaultSuppliers();
+                }
                 self.getUserSavedQueries();
             });
     }
 
     onChangeOfSavedQueryDropdown() {
+        $log.info("onChangeOfSavedQueryDropdown");
         this.defaultUiFields();
         this.clearFilters();
         this.currentQuery = this.findSavedQueryById(this.currentQueryId);
+        this.domain.query = this.currentQuery;
         this.prepareQuantityViewUiFields();
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
@@ -510,73 +501,96 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     loadSupplierList(query) {
-        query = ( query? query:" AND  G_VENDOR.V_NUMBER  IN ('')" );
-        this.smListGridData = this.supplierQueryService.getSupplierListData(query)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }
-                this.smListGridData = data.supplierListResponseDTO;
-                if(this.smListGridData){
-                    for(var i=0; i < this.smListGridData.length; i++){
-                        this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
-                        // this.smListGridData[i].appliesToFRACAS = (this.smListGridData[i].appliesToFRACAS == 'F'? true : false);
-                        // this.smListGridData[i].supplierLimitedToToolManufacturing = (this.smListGridData[i].supplierLimitedToToolManufacturing == 'F'? true : false);
-                        // this.smListGridData[i].srCategory = 'F';
-                        // this.smListGridData[i].supplierType = 'F';
+        //query = ( query? query:" AND  G_VENDOR.V_NUMBER  IN ('')" );
+        if ( query ) {
+            this.smListGridData = this.supplierQueryService.getSupplierListData(query)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
                     }
-                    //this.loadUILayout();    
-                    this.domain.setSupplierList(this.smListGridData);
-                    if (this.smListGridData.length){
-                        this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
-                        this.domain.setSupplierSelected(true);
-                    } else {
-                        this.domain.setCurrentSupplier('UNKNOWN'); 
-                        this.domain.setSupplierSelected(false);
+                    this.smListGridData = data.supplierListResponseDTO;
+                    if(this.smListGridData){
+                        for(var i=0; i < this.smListGridData.length; i++){
+                            this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
+                            // this.smListGridData[i].appliesToFRACAS = (this.smListGridData[i].appliesToFRACAS == 'F'? true : false);
+                            // this.smListGridData[i].supplierLimitedToToolManufacturing = (this.smListGridData[i].supplierLimitedToToolManufacturing == 'F'? true : false);
+                            // this.smListGridData[i].srCategory = 'F';
+                            // this.smListGridData[i].supplierType = 'F';
+                        }
+                        //this.loadUILayout();    
+                        this.domain.setSupplierList(this.smListGridData);
+                        if (this.smListGridData.length){
+                            this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
+                            this.domain.setSupplierSelected(true);
+                        } else {
+                            this.domain.setCurrentSupplier('UNKNOWN'); 
+                            this.domain.setSupplierSelected(false);
+                        }
                     }
+                    $log.info('loadSupplierList RESULTS: ', this.smListGridData);
+                });
+            
+            //this.loadUILayout();    
+            this.domain.setDomainData(this.smListGridData); 
+            this.domain.setQuery(query);   
+            this.sortableOptionsSMDrawer = {
+                connectWith: '#SMSurveyResultsParentId .tipitem',
+                'ui-floating': true,
+                stop: (e, ui) => {
+                    var logEntry = this.adminDrawerView.map(function (i) {
+                        return i.id;
+                    }).join(', ');
                 }
-                $log.info('loadSupplierList RESULTS: ', this.smListGridData);
-            });
-        
-        //this.loadUILayout();    
-        this.domain.setDomainData(this.smListGridData); 
-        this.domain.setQuery(query);   
-        this.sortableOptionsSMDrawer = {
-            connectWith: '#SMSurveyResultsParentId .tipitem',
-            'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.adminDrawerView.map(function (i) {
-                    return i.id;
-                }).join(', ');
             }
-        }
-        this.sortableOptionsCriticalView = {
-            connectWith: '#SMSurveyResultsParentId .tipitem',
-            'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.criticalView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            this.sortableOptionsCriticalView = {
+                connectWith: '#SMSurveyResultsParentId .tipitem',
+                'ui-floating': true,
+                stop: (e, ui) => {
+                    var logEntry = this.criticalView.map(function (i) {
+                        return i.id;
+                    }).join(', ');
+                }
             }
-        }
-         this.sortableOptionsQuantityView = {
-            connectWith: '#SMSurveyResultsParentId .tipitem',
-            'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.quantityView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            this.sortableOptionsQuantityView = {
+                connectWith: '#SMSurveyResultsParentId .tipitem',
+                'ui-floating': true,
+                stop: (e, ui) => {
+                    var logEntry = this.quantityView.map(function (i) {
+                        return i.id;
+                    }).join(', ');
+                }
             }
-        }
-        this.sortableOptionsStandardView = {
-            connectWith: '#SMSurveyResultsParentId .tipitem',
-            'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.standardView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            this.sortableOptionsStandardView = {
+                connectWith: '#SMSurveyResultsParentId .tipitem',
+                'ui-floating': true,
+                stop: (e, ui) => {
+                    var logEntry = this.standardView.map(function (i) {
+                        return i.id;
+                    }).join(', ');
+                }
             }
+        } else {
+            this.smListGridData = [];
+            if(this.smListGridData){
+                for(var i=0; i < this.smListGridData.length; i++){
+                    this.smListGridData[i].lastReceipt = this.dateToFrmtDate(this.smListGridData[i].lastReceipt);
+                    // this.smListGridData[i].appliesToFRACAS = (this.smListGridData[i].appliesToFRACAS == 'F'? true : false);
+                    // this.smListGridData[i].supplierLimitedToToolManufacturing = (this.smListGridData[i].supplierLimitedToToolManufacturing == 'F'? true : false);
+                    // this.smListGridData[i].srCategory = 'F';
+                    // this.smListGridData[i].supplierType = 'F';
+                }
+                //this.loadUILayout();    
+                this.domain.setSupplierList(this.smListGridData);
+                if (this.smListGridData.length){
+                    this.domain.setCurrentSupplier(this.domain.supplierList[0]); 
+                    this.domain.setSupplierSelected(true);
+                } else {
+                    this.domain.setCurrentSupplier('UNKNOWN'); 
+                    this.domain.setSupplierSelected(false);
+                }
+            }
+            $log.info('loadSupplierList RESULTS: ', this.smListGridData);
         }
     }
 
@@ -887,7 +901,6 @@ getVNumbers(query) {
 populateCodes() {
     this.smFilterOperationsLineItem.filterOperationsList = [];
 
-    
     this.smFilterOperationsLineItem.filterOperationsList.push({id:1, name: this.vari[0].TextWhichStartsWith, group: "- TEXT -", template:"col like 'snip%'"});
     this.smFilterOperationsLineItem.filterOperationsList.push({id:2, name: this.vari[0].TextWhichContains, group: "- TEXT -", template:"col like '%snip%'"});
     this.smFilterOperationsLineItem.filterOperationsList.push({id:3, name: this.vari[0].TextWhichIsNotBlank, group: "- TEXT -", template:"(col is not null or col != '')"});
@@ -1054,7 +1067,7 @@ onOperationChange(bindValue,id) {
 }
 
 
-onColumnChange(bindValue,id) {
+    onColumnChange(bindValue,id) {
         var text = [
             this.enums.ColumnEnum.G_VENDOR_V_NAME,
             this.enums.ColumnEnum.G_VENDOR_V_NUMBER,
@@ -1081,70 +1094,70 @@ onColumnChange(bindValue,id) {
         let columnname = this.lookUpUIElementById[id];
         $log.info("columnname: " + columnname);
 
-    if ( columnname.dataSource[columnname.bindValue] == this.enums.ColumnEnum.G_VENDOR_SR_CATEGORY){
-        this.lookUpUIElementById[id+2].elementType = "QBinput";
-        this.lookUpUIElementById[id+2].isReadOnly = true;
-        this.lookUpUIElementById[id+1].dropdownselection = "src";
-        this.lookUpUIElementById[id+2].bindValue = "";
-        return;
-    }       
-    let a = text.indexOf(columnname.dataSource[columnname.bindValue]) 
-    if ( a != -1){
-        this.lookUpUIElementById[id+2].elementType = "QBinput";
-        this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsTextList";
-    
-        this.lookUpUIElementById[id+2].isReadOnly = false;
-        return;
+        if ( columnname.dataSource[columnname.bindValue] == this.enums.ColumnEnum.G_VENDOR_SR_CATEGORY){
+            this.lookUpUIElementById[id+2].elementType = "QBinput";
+            this.lookUpUIElementById[id+2].isReadOnly = true;
+            this.lookUpUIElementById[id+1].dropdownselection = "src";
+            this.lookUpUIElementById[id+2].bindValue = "";
+            return;
+        }       
+        let a = text.indexOf(columnname.dataSource[columnname.bindValue]) 
+        if ( a != -1){
+            this.lookUpUIElementById[id+2].elementType = "QBinput";
+            this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsTextList";
+        
+            this.lookUpUIElementById[id+2].isReadOnly = false;
+            return;
 
-    }
-    a = numeric.indexOf(columnname.dataSource[columnname.bindValue]) 
-    if ( a != -1){
-        this.lookUpUIElementById[id+2].elementType = "number";
-        this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsNumericList";
-        this.lookUpUIElementById[id+2].isReadOnly = false;
-        return;
-    }   
-    a = dates.indexOf(columnname.dataSource[columnname.bindValue]) 
-    if ( a != -1){
-        this.lookUpUIElementById[id+2].elementType = "date";
-        this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsDateList";
-        this.lookUpUIElementById[id+2].isReadOnly = false;
-        return;
-    }
-    a = mrpStatus.indexOf(columnname.dataSource[columnname.bindValue]) 
-    if ( a != -1){
-        this.lookUpUIElementById[id+2].elementType = "QBinput";
-        this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsMRPStatusList";
-        this.lookUpUIElementById[id+2].isReadOnly = true;
-        this.lookUpUIElementById[id+2].bindValue = "";
-        return;
-    }
-    
-    
-}
-
-deleteRow(id) {
-    var index = -1;
-    var i;
-    for (i in this.quantityView) {
-        if (this.quantityView[i].id == id) {
-            index = i;
-            break;
         }
+        a = numeric.indexOf(columnname.dataSource[columnname.bindValue]) 
+        if ( a != -1){
+            this.lookUpUIElementById[id+2].elementType = "number";
+            this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsNumericList";
+            this.lookUpUIElementById[id+2].isReadOnly = false;
+            return;
+        }   
+        a = dates.indexOf(columnname.dataSource[columnname.bindValue]) 
+        if ( a != -1){
+            this.lookUpUIElementById[id+2].elementType = "date";
+            this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsDateList";
+            this.lookUpUIElementById[id+2].isReadOnly = false;
+            return;
+        }
+        a = mrpStatus.indexOf(columnname.dataSource[columnname.bindValue]) 
+        if ( a != -1){
+            this.lookUpUIElementById[id+2].elementType = "QBinput";
+            this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsMRPStatusList";
+            this.lookUpUIElementById[id+2].isReadOnly = true;
+            this.lookUpUIElementById[id+2].bindValue = "";
+            return;
+        }
+        
+        
     }
-    
-    if (index !== -1) {
-        for (var j = index-2; j <= index; j++) {
-            if (this.quantityView[j].dataSource && this.quantityView[j].bindValue) {
-                delete this.quantityView[j].dataSource[this.quantityView[j].bindValue];
+
+    deleteRow(id) {
+        var index = -1;
+        var i;
+        for (i in this.quantityView) {
+            if (this.quantityView[i].id == id) {
+                index = i;
+                break;
             }
         }
-        this.quantityView.splice(index-2, 3);
+        
+        if (index !== -1) {
+            for (var j = index-2; j <= index; j++) {
+                if (this.quantityView[j].dataSource && this.quantityView[j].bindValue) {
+                    delete this.quantityView[j].dataSource[this.quantityView[j].bindValue];
+                }
+            }
+            this.quantityView.splice(index-2, 3);
+        }
     }
-}
 
 
-newQuery() {
+    newQuery() {
         this.bindCounter++;
          this.quantityView.push({
                 id: this.counter++,
@@ -1193,33 +1206,17 @@ newQuery() {
            return this.builderQuery();       
     }
 
-getDefaultQuery(){
-    let userData = this.dataService.getUser().getUserData();
-    var  defQyery= '';
-    var suppliers =  userData.suppliers;
-    var result =  suppliers.length ? ( "'" + suppliers.join("', '") + "'" ) : '';
-    if(result == ""){
-        defQyery = this.builderQuery();
-        defQyery = this.defaultSavedQuery(defQyery);
-    }else{
-        defQyery = "AND G_VENDOR.V_NUMBER  IN (" + result + ")";   
-
+    clearFilters() {
+        $log.info("clear");
+        try {
+            while(this.quantityView.length)
+                this.deleteRow(this.quantityView[2].id);
+        } catch (e) {
+            // do nothing. this catch block is added so that the app doesnt break.
+        }
     }
-    return defQyery;
-    
-}
 
-clearFilters() {
-    $log.info("clear");
-    try {
-        while(this.quantityView.length)
-            this.deleteRow(this.quantityView[2].id);
-    } catch (e) {
-        // do nothing. this catch block is added so that the app doesnt break.
-    }
-}
-
-getSRCategory(id) {
+    getSRCategory(id) {
         var i;
         for (i in this.smFilterOperationsLineItem.src) {
             if (this.smFilterOperationsLineItem.src[i].id == id) {
@@ -1229,7 +1226,7 @@ getSRCategory(id) {
     }
 
 
-getColumn(id) {
+    getColumn(id) {
         var i;
         for (i in this.smSupplierInformationLineItem.supplierInformationList) {
             if (this.smSupplierInformationLineItem.supplierInformationList[i].id == id) {
@@ -1237,19 +1234,8 @@ getColumn(id) {
             }
         }
     }
-
-getTemplate(id) {
-        var i;
-        if ( id > 1000 )
-            return "col = 'snip'";
-
-        for (i in this.smFilterOperationsLineItem.filterOperationsList) {
-            if (this.smFilterOperationsLineItem.filterOperationsList[i].id == id) {
-                return this.smFilterOperationsLineItem.filterOperationsList[i].template;
-            }
-        }
-    }
-drawRedBorders() {        
+    
+    drawRedBorders() {        
      this.quantityView.forEach(function (element, index) {
             if (element.isRequired && !element.dataSource[element.bindValue]) {
                  element.drawRedBorder = true;
@@ -1258,50 +1244,31 @@ drawRedBorders() {
     }
 
     /**Draw red borders around required fields. */    
-eraseRedBorders() {
-    this.quantityView.forEach(function (element, index) {
-             element.drawRedBorder = false;
-    });
-}
-
-applyMenuItemAccess() {
-    /*Based on menu item access set following flag
-      For accessType == "E" default permissions will apply*/
-    if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
-        this.setScreenViewOnly();
+    eraseRedBorders() {
+        this.quantityView.forEach(function (element, index) {
+                element.drawRedBorder = false;
+        });
     }
-}
 
-setScreenViewOnly() {
-    this.isSmSupplierQueryViewOnly = true;
-    this.gridCanEdit = false;
-    let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-    super.setScreenViewOnly(combinedArrayOfAllSection);   
-}    
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+        For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
 
-parametizeString(str0,str1,str2){
-    console.log("str0,str1,str2" + str0 +", "+str1+", "+str2);
-    //$log.info(string_parameterize("tableName.columnName","(col is null or col = '')"));
-    return str2.split(str0).join(str1);
-}
-
-commaSeparatedStringToSQLStrings(input){
-   //return input.split(',').map(word => `'${word.trim()}'`).join(',');
-   var array = input.split(',');
-
-   array = array.map(function (el) {
-    return el.trim();
-   });
-   //array.map(s => s.trim());
-   var result =  array.length ? ( "'" + array.join("', '") + "'" ) : '';
-   $log.info("comma separated SQL strings " + result);
-   return result;
-}
+    setScreenViewOnly() {
+        this.isSmSupplierQueryViewOnly = true;
+        this.gridCanEdit = false;
+        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+        super.setScreenViewOnly(combinedArrayOfAllSection);   
+    }    
 
 /**Draw red asterisk after field label */
-drawAsterisks() {
-            ;
-}
+    drawAsterisks() {
+                ;
+    }
 
     captureQuery() {
         let thizQueryData = {};
@@ -1336,72 +1303,8 @@ drawAsterisks() {
     }
 
     builderQuery() {
-        //if ( start == 0 ) return " AND  G_VENDOR.V_NUMBER  IN ('')";
-
-        var column;
-        var template;
-        var clause = '';
-        var whereClause = '';
-        var full;
-
         let queryData = this.captureQuery();
         return JSON.stringify(queryData);
-        // var self = this;
-//         queryData.queryCondition.forEach(function (element, index) {
-        
-//             let columnValue = element.columnValue;
-//             let operationValue = element.operationValue;
-//             let criteriaValue = element.criteriaValue;
-//             if ( criteriaValue ) {
-//                 criteriaValue = criteriaValue.replace("'", "''", 'g');
-//             }
-//             column = self.getColumn(columnValue);
-//             template = self.getTemplate(operationValue);
-//             clause = self.parametizeString('col',column,template);
-//     //              $log.info( "clause " + clause);
-//             if (( operationValue == self.enums.OperationEnum.IS_NOT_BLANK )    ||
-//                 ( operationValue == self.enums.OperationEnum.IS_BLANK )        ||
-//                 ( operationValue == self.enums.OperationEnum.MRP_STATUS_BLANK) ||
-//                 ( operationValue == self.enums.OperationEnum.MRP_STATUS_A)     ||
-//                 ( operationValue == self.enums.OperationEnum.MRP_STATUS_D)     ||
-//                 ( operationValue == self.enums.OperationEnum.MRP_STATUS_U)) {
-
-//                     if (( columnValue == self.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER) || 
-//                         ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
-//                         self.warningMessage = self.vari[0]['PART_NUMBER_OPERATION_NOT_SUPPORTED']
-//                         angular.element('#warningMess').modal('show');
-//                         whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
-//                     } else if (( columnValue == self.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE) || 
-//                             ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM)) {
-//                             self.warningMessage = self.vari[0]['PROCESS_CODE_OPERATION_NOT_SUPPORTED']
-//                             angular.element('#warningMess').modal('show');
-//                             whereClause = " AND G_VENDOR.V_NUMBER IN ('')";
-//                     }
-//                     whereClause = whereClause + " AND " + clause;
-// ///                        $log.info( "whereClause " + whereClause);                
-//             } else if ( operationValue > 1000) {
-//                 full = self.parametizeString('snip',self.getSRCategory(operationValue),clause);
-//                 whereClause = whereClause + " AND " + full;
-//             } else {
-//                     full = self.parametizeString('snip',criteriaValue,clause);
-//                     if ( columnValue == self.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER){
-//                         full = self.parametizeString('pnsnip',full,self.vari[0]['PART_NUMBER_CLAUSE']);
-//                     } else if ( columnValue == self.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM){
-//                         full = self.parametizeString('ccsnip',full,self.vari[0]['COMMODITY_CLAUSE']);
-//                     } else if (( columnValue == self.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE) ||
-//                             ( columnValue == self.enums.ColumnEnum.SR_P_CODES_STATUS)){
-//                         full = self.parametizeString('pcsnip',full,self.vari[0]['PROCESS_CODE_CLAUSE']);
-//                     } else if (operationValue == self.enums.OperationEnum.DATE_IS_BETWEEN) {
-//                         full = self.parametizeString('snip1',criteriaValue,full);
-//                     } else if ( operationValue == self.enums.OperationEnum.CONTAINED_IN_LIST ){
-//                         full = self.parametizeString('snip',self.commaSeparatedStringToSQLStrings(criteriaValue),clause);
-                        
-//                     }
-//                     whereClause = whereClause + " AND " + full;
-//     //              $log.info( "whereClause " + whereClause);   
-//             }     
-//         });
-//         return whereClause;
     }
 
     validateQueryBuilderRequiredFields() {

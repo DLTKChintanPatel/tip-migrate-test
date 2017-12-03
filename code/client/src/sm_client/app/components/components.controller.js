@@ -34,12 +34,12 @@ class ComponentController {
         this.enums = new Enums();
 
 
-
+        var self = this;
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
             console.log("STATECHANGE", fromState.name, toState.name);
             $log.info("CAPTURED StateChange.");
-            this.leavingState = fromState.name;
-            this.goingToState = toState.name;
+            self.leavingState = fromState.name;
+            self.goingToState = toState.name;
             this.removeOrAddListeners(false);
             this.cleanup("stateChange");
         });
@@ -69,11 +69,7 @@ class ComponentController {
             // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide. 
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             // }
-        }
-
-        if(this.name == "woList" || this.name == "sourceInspection" || this.name == "correctiveaction" || this.name == "nonconformance" || this.name == "auditprocess"){
-            this.getUserSavedQuery();
-        }      
+        }    
 
     }
 
@@ -145,6 +141,14 @@ class ComponentController {
 
         let userDatas = this.dataService.getUser().getUserData();
         userDatas.businessUnit = BU;
+        let params = {
+            loginId : usersDatas.getLoginId(),
+            businessUnit : BU
+        }
+        this.dataService.getDefaultVNumbers(params).then(data => {
+            $log.info("vnumbers: " + data.data.vnumbers);
+            userDatas.suppliers = data.data.vnumbers;
+        });
         console.log("Updated User Data", this.dataService.getUser().getUserData());
         MYSCOPE.get(this).$broadcast('CLEANGRID');
     }
@@ -595,48 +599,6 @@ class ComponentController {
         //Get the grid config from map
         gridInstance.state(this.configListMap[gridContainer][selectedValue].ldata);
     }
-  
-    getUserSavedQuery() {
-        let param = {loginId: this.dataService.getUser().getUserData().loginId };    
-        this
-            .dataService
-            .getUserSavedQueries(param)
-            .then(this.configureSavedQueryData.bind(this));
-    }
-
-    configureSavedQueryData(data) {
-        let savedQueries = data.data.savedQueries;
-        let self = this;
-        
-        if (savedQueries && savedQueries.length) {
-            
-        let suppliers = [];
-            let supplier;
-            for (let i = 0; i < savedQueries.length; i++) {
-                let thizQuery = savedQueries[i];
-                if(thizQuery.isDefault){
-                    try {
-                        let queryDetails = JSON.parse(thizQuery.queryDetails);
-                        for(let j = 0; j < queryDetails.queryCondition.length; j++){
-                            let criteriaValue = queryDetails.queryCondition[j].criteriaValue;
-                            supplier = criteriaValue.split(",");
-                            suppliers.push(supplier); 
-                       }
-                                   
-                    }catch (e) {
-                        // do nothing. this catch block is added so that the app doesnt break.
-                    }
-                    this.internalUser = (this.userData.restrictSupplier==null? true:false);
-                    if (this.internalUser && this.userData.suppliers.length == 0) {
-                        console.log("Setting suppliers for the internal user.");
-                        let result = this.removeDuplicates(suppliers);
-                        this.userData.suppliers = result.slice();
-                    }
-                }
-            }
-          
-        }
-    }
 
     removeDuplicates(supp) {
         var x,
@@ -721,6 +683,22 @@ class ComponentController {
                 }
             }
         });
+    }
+
+    getSupplierQuery() {
+        let userData = this.dataService.getUser().getUserData();
+        var suppliers =  userData.suppliers;
+        var result = "";
+        for ( let supplier in suppliers ) {
+            let temp = supplier.replace(/'/g, "''");
+            result = result.length ? result + ", '" + temp + "'" : "'" + temp + "'" ;
+        }
+        let query = {
+            "columnValue": 2,
+			"operationValue": 23,
+			"criteriaValue": result
+        }
+        return query;
     }
 
 }

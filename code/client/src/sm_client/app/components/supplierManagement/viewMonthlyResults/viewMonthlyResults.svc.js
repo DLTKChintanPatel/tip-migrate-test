@@ -14,6 +14,7 @@ class ViewMonthlyResultsService {
         this.monthlyResultBySupplier = [];
         this.monthlyResultByPart = [];
         this.monthlyResultByCommodity = [];
+        this.monthlyLoaded = false;
 
         this.multipleSuppliers = false;
         this.sortedFilteredSupplierList = [];
@@ -47,71 +48,31 @@ class ViewMonthlyResultsService {
             }
         });
     }
+
+    getDefaultResultsData(suppliers) {
+        let params = null;
+        if ( suppliers && suppliers.length > 0 ) {
+            $log.info("getDefaultResultsData: " + suppliers.length);
+            params = this.getParamBase();
+            params.supplier = suppliers;
+        }
+        if ( params ) {
+            this.getResultsData(params);
+        }
+    }
+
     getMonthlyResultsData() {
         let params = angular.merge(this.getParamBase(), this.resultsFilters);
         if ( this.supplier.length > 0 ) {
             params.supplier = [this.supplier];
         }
-
-        this.dataService.getMonthlyResultsLists(params).then(data => {
-            let message = data.data.message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
-                }
-                angular.element('#warningMess').modal('show');
-            } else {
-                this.monthlyResultList = data.data.monthlyResultList;
-                this.monthlyResultBySupplier = data.data.monthlyResultBySupplier;
-                this.monthlyResultByPart = data.data.monthlyResultByPart;
-                this.monthlyResultByCommodity = data.data.monthlyResultByCommodity;
-
-                angular.element('#tabSupplierGridView').trigger('click');
-            }
-        });
+        this.getResultsData(params);
     }
 
-    getDefaultQueryResults() {
-        if ( this.defaultQuery == null ) {
-            let params = this.getParamBase();
-            this.dataService.getUserSavedQueries(params).then(data => {
-                let savedQueries = data.savedQueries; 
-                let self = this;
-        
-                self.defaultQuery = null;
-                if (savedQueries && savedQueries.length) {
-        
-                    for (let i = 0; i < savedQueries.length; i++) {
-                        let thizQuery = savedQueries[i];
-                        try {
-                            let queryDetails = JSON.parse(thizQuery.queryDetails);
-                            queryDetails.isDefault = thizQuery.isDefault;
-                            if ( queryDetails.isDefault ) {
-                                self.defaultQuery = queryDetails;
-                            }
-                        } catch (e) {
-                            // do nothing. this catch block is added so that the app doesnt break.
-                        }
-                    }
-                    if ( self.defaultQuery == null ) {
-                        queryDetails = JSON.parse(savedQueries[0].queryDetails)
-                        self.defaultQuery = queryDetails;
-                    }
-                }
-            });
-        }
-    }
-    
-    getDefaultMonthlyResultsData(suppliers) {
-        loadDefaultQuery();
-        if ( suppliers ) {
-            let params = angular.merge(this.getParamBase(), this.resultsFilters);
-            params.supplier = suppliers;
+    getResultsData(params) {
+        if (params) {
             this.dataService.getMonthlyResultsLists(params).then(data => {
                 let message = data.data.message;
-                $log.info('message', message);
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -124,11 +85,11 @@ class ViewMonthlyResultsService {
                     this.monthlyResultBySupplier = data.data.monthlyResultBySupplier;
                     this.monthlyResultByPart = data.data.monthlyResultByPart;
                     this.monthlyResultByCommodity = data.data.monthlyResultByCommodity;
-                    angular.element('#tabSupplierGridView').trigger('click');
+                    this.monthlyLoaded = true;
                 }
+                
             });
         }
-        
     }
 
     resetMonthlyResultsDataFilters() {
