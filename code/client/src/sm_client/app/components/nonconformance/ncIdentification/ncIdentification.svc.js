@@ -126,99 +126,99 @@ class ncIdentificationService {
         return columns;
     }
 
-    getAssigneeListGridColumns(lang){
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'departmentCode',
-                caption: lang.DEPARTMENT_CODE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'departmentName',
-                caption: lang.DEPARTMENT_NAME,
-            },
-            {
-                alignment: 'center',
-                dataField: 'departmentNumber',
-                caption: lang.DEPARTMENT_NUMBER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'modelNumber',
-                caption: lang.MODEL_NUMBER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'commodityCode',
-                caption: lang.COMMODITY_CODE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'loginId',
-                caption: lang.LOGIN_ID,
-            },
-            {
-                alignment: 'center',
-                dataField: 'forceLoginIdUse',
-                caption: lang.FORCE_LOGINID_USE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'apprGrp',
-                caption: lang.APPR_GRP,
-            },
-            {
-                alignment: 'center',
-                dataField: 'groupName',
-                caption: lang.GRP_NAME,
-            },
-            {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION,
-            },
-            {
-                alignment: 'center',
-                dataField: 'ncEscalationEmailUser',
-                caption: lang.NC_ESCALATION_EMAIL_USER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'firstName',
-                caption: lang.FIRST_NAME,
-            },
-            {
-                alignment: 'center',
-                dataField: 'lastName',
-                caption: lang.LAST_NAME,
-            },
+    // getAssigneeListGridColumns(lang){
+    //     let columns = [
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'departmentCode',
+    //             caption: lang.DEPARTMENT_CODE,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'departmentName',
+    //             caption: lang.DEPARTMENT_NAME,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'departmentNumber',
+    //             caption: lang.DEPARTMENT_NUMBER,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'modelNumber',
+    //             caption: lang.MODEL_NUMBER,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'commodityCode',
+    //             caption: lang.COMMODITY_CODE,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'loginId',
+    //             caption: lang.LOGIN_ID,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'forceLoginIdUse',
+    //             caption: lang.FORCE_LOGINID_USE,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'apprGrp',
+    //             caption: lang.APPR_GRP,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'groupName',
+    //             caption: lang.GRP_NAME,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'description',
+    //             caption: lang.DESCRIPTION,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'ncEscalationEmailUser',
+    //             caption: lang.NC_ESCALATION_EMAIL_USER,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'firstName',
+    //             caption: lang.FIRST_NAME,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'lastName',
+    //             caption: lang.LAST_NAME,
+    //         },
 
-            {
-                alignment: 'center',
-                dataField: 'telephone',
-                caption: lang.TELEPHONE_NUMBER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'email',
-                caption: lang.EMAIL,
-            },
-            {
-                alignment: 'center',
-                dataField: 'titleOccupation',
-                caption: lang.TITLE_OCCUPATION,
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-            },
-        ]
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'telephone',
+    //             caption: lang.TELEPHONE_NUMBER,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'email',
+    //             caption: lang.EMAIL,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'titleOccupation',
+    //             caption: lang.TITLE_OCCUPATION,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'businessUnit',
+    //             caption: lang.BUSINESS_UNIT,
+    //         },
+    //     ]
 
-        return columns;
+    //     return columns;
           
-    }
+    // }
 
     findAssignee(params){
         return this.dataService.findAssigneeList(params).then(result => result.data);

@@ -23,16 +23,18 @@ class CorrectiveActionController extends ComponentController{
     }
     
     setHeaderInfo(rowData, thisScope){
-        thisScope.revision = rowData.revision;
-        thisScope.caStatus = rowData.caStatus;
-        thisScope.whoModified = rowData.whoModified;
-        thisScope.dateModified = rowData.dateModified;
-        thisScope.caWhoResp = rowData.caWhoResp;
-        thisScope.caSupplier = rowData.caSupplier;
-        thisScope.siteCode = rowData.siteCode;
-        thisScope.businessUnit = rowData.businessUnit;
-        thisScope.modLinkFrom = rowData.modLinkFrom? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
-        thisScope.canumber = rowData.canumber;
+        if(rowData){            
+            thisScope.revision = rowData.revision;
+            thisScope.caStatus = rowData.caStatus;
+            thisScope.whoModified = rowData.whoModified;
+            thisScope.dateModified = rowData.dateModified;
+            thisScope.caWhoResp = rowData.caWhoResp;
+            thisScope.caSupplier = rowData.caSupplier;
+            thisScope.siteCode = rowData.siteCode;
+            thisScope.businessUnit = rowData.businessUnit;
+            thisScope.modLinkFrom = rowData.modLinkFrom? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
+            thisScope.canumber = rowData.canumber;
+        }
     }
 
     getPaddedSn(casn) {

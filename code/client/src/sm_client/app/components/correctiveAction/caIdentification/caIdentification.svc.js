@@ -14,6 +14,10 @@ class caIdentificationService {
         return this.dataService.validatePO(params).then(result => result.data);
     }
 
+    validateSupplier(params){
+        return this.dataService.getSupplierName(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new caIdentificationService(dataService);
     }

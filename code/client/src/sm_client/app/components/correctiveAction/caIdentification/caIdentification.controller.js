@@ -3,6 +3,7 @@ import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller' 
 
 class CaIdentificationController extends CorrectiveActionController {
     constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -42,6 +43,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord = {};
         this.caIdentificationData = this.domain.getDomainData();
         this.caPwadmin = this.domain.getCaPwadmin();
+        this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -239,20 +241,24 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 id: "caSupplier",
-                elementType: "dropdown",
+                elementType: this.userData.restrictSupplier? "dropdown": "searchableinput",
                 displayLabelID: "SUPPLIER",
                 isVisible: true,
+                isRequired: true,
                 isReadOnly: false,
                 dataSourceName: "caRecord",
                 bindValue: "caSupplier",
                 dropdownselection: "supplierList",
-                ngChangeEventName:"updateSiteCode"
+                ngChangeEventName:"updateSiteCode",
+                ngClickEventName: "openCaSupplierFindForm",
+                ngBlurEventName: "lookUpPart"
             },
             {
                 id: "caSiteCode",
                 elementType: "dropdown",
                 displayLabelID: "SITE_CODE",
                 isVisible: true,
+                isRequired: true,
                 isReadOnly: false,
                 dataSourceName: "caRecord",
                 bindValue: "siteCode",
@@ -464,12 +470,30 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updateSiteCode(){
         if(this.caRecord) {
-            this.caRecord.siteCodeList = [];
-            let caSupplier =  this.caRecord.caSupplier;
-            for (var i in this.userData.supplierSiteCodeMap[caSupplier]) {
-                this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[caSupplier][i]);
+            if(this.userData.restrictSupplier){
+                this.caRecord.siteCodeList = [];
+                let caSupplier =  this.caRecord.caSupplier;
+                for (var i in this.userData.supplierSiteCodeMap[caSupplier]) {
+                    this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[caSupplier][i]);
+                }
+            }
+            else{
+                this.validateSupplierAndGetSiteCodes()
             }
         }
+    }
+
+    validateSupplierAndGetSiteCodes(){
+        if(this.caRecord && this.caRecord.caSupplier){
+            let params ={ 
+                businessUnit: this.userData.businessUnit,
+                supplier: this.caRecord.caSupplier
+            }
+            this.caIdentificationService.validateSupplier(params).then(data=>{
+                this.caRecord.siteCodeList = data.siteCodeList;
+            })
+        }
+
     }
 
     lookUpPart() {
@@ -478,13 +502,13 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         console.log('ngblur');
         let params = {
-            supplierNum: this.caRecord.caSupplier? this.caRecord.caSupplier : this.userData.restrictSupplier,
+            supplierNum: this.caRecord.caSupplier,
             businessUnit: this.userData.businessUnit,
             poNumber: this.caRecord.caPo,
             poLine: this.caRecord.caLn,
             releaseNum: this.caRecord.releaseNum
         }
-        if(params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0)){
+        if(params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0) && params.supplierNum){
             this.caIdentificationService.validatePO(params)
                 .then(data => {
                     let message = data.message;
@@ -521,7 +545,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     saveData(cleanup) {
         if(this.validateRequiredField()){
-            this.caRecord.caSupplier = this.caRecord.caSupplier? this.caRecord.caSupplier : this.userData.restrictSupplier;
+            this.caRecord.caSupplier = this.caRecord.caSupplier;
             this.caRecord.businessUnit = this.caRecord.businessUnit? this.caRecord.businessUnit : this.userData.businessUnit;
             this.caRecord.caType = this.caRecord.caType? this.caRecord.caType : this.caIdentificationData.caTypes.type;
             this.caRecord.typeRev = this.caRecord.typeRev? this.caRecord.typeRev : this.caIdentificationData.caTypes.typeRev;
@@ -634,6 +658,9 @@ class CaIdentificationController extends CorrectiveActionController {
         if(this.lookUpUIElementById["releaseNum"].isRequired && this.isNullOrEmpty(this.caRecord.releaseNum)){
             isValid = isValid ? false : isValid;
         }
+        if(this.lookUpUIElementById["caSupplier"].isRequired && this.isNullOrEmpty(this.caRecord.caSupplier)){
+            isValid = isValid ? false : isValid;
+        }
         if(!isValid){
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
@@ -649,6 +676,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.lookUpUIElementById["caPo"].drawRedBorder = this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo ? true : false;
         this.lookUpUIElementById["caLn"].drawRedBorder = this.lookUpUIElementById["caLn"].isRequired && this.isNullOrEmpty(this.caRecord.caLn) ? true : false;
         this.lookUpUIElementById["releaseNum"].drawRedBorder = (this.lookUpUIElementById["releaseNum"].isRequired && this.isNullOrEmpty(this.caRecord.releaseNum)) ? true : false;
+        this.lookUpUIElementById["caSupplier"].drawRedBorder =  this.lookUpUIElementById["caSupplier"].isRequired && !this.caRecord.caSupplier ? true : false;
     }
 
     /**Draw red borders around required fields. */
@@ -809,6 +837,71 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
                 }    
         }); 
+    }
+
+    openCaSupplierFindForm(){
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this, "caRecord", "caSupplier");
+    }
+
+    supplierFindFormGridClickOK(supplierNumber){
+        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.caRecord.caSupplier = supplierNumber
+    }
+
+    reassignCaPrompt(){
+        if(!this.isNullOrEmpty(this.caRecord.casn) && this.caRecord.casn != 0){
+            if(this.caType.reasCmntPrmpt == 'T' || !this.userData.restrictSupplier){
+                angular.element('#reassignModel').modal('show');
+                openReassignModal(this.caType, this, "CA");
+            }
+            else{
+                this.reassignCa();
+            }
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_CA_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    reassignCa(){
+        if(!this.isNullOrEmpty(this.caRecord.casn) && this.caRecord.casn != 0){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                supplierNumber: this.caRecord.caSupplier,
+                casn: this.caRecord.casn,
+                reassignComntText: this.reassignComntText? this.reassignComntText : null ,
+                newCaWhoResp:null,
+                isSupplier: this.userData.restrictSupplier? true: false
+            }
+            this.dataService.reassignCa(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.updateNcRecordFieldAfterReassign(data.data.caRecord);
+                    this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_CA_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    updateNcRecordFieldAfterReassign(caRecord){
+        this.caRecord.whoModified = caRecord.whoModified
+        this.caRecord.dateModified = caRecord.dataModified
+        this.caRecord.revision = caRecord.revision
+        this.caRecord.nextEscDate = caRecord.nextEscDate
+        this.caRecord.lastEscLoginId = caRecord.lastEscLoginId
+        this.caRecord.caWhoResp = caRecord.caWhoResp
+        this.caRecord.correctPk = caRecord.correctPk
+        super.setHeaderInfo(this.caRecord, this.parentScope);
     }
 
     cleanup(eventType) {  

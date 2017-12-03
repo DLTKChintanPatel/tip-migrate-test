@@ -3,6 +3,8 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData } from '../../grid/grid.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller' 
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -152,7 +154,7 @@ class NcIdentificationController extends NonconformanceController {
             if(this.ncRecord.ncPo){
                 this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
             }
-            this.ncRecord.ncSupplier = this.ncRecord.ncSupplier? this.ncRecord.ncSupplier : this.userData.restrictSupplier;
+            this.ncRecord.ncSupplier = this.ncRecord.ncSupplier;
             this.ncRecord.businessUnit = this.ncRecord.businessUnit? this.ncRecord.businessUnit : this.userData.businessUnit;
             this.ncRecord.ncType = this.ncRecord.ncType? this.ncRecord.ncType : this.domain.getNcType().typeCode;
             this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
@@ -264,8 +266,9 @@ class NcIdentificationController extends NonconformanceController {
 
     reassignNcPrompt(){
         // if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            if(this.ncType.reasCmntPrmpt == 'F' || !this.userData.restrictSupplier){
+            if(this.ncType.reasCmntPrmpt == 'T' || !this.userData.restrictSupplier){
                 angular.element('#reassignModel').modal('show');
+                openReassignModal(this.ncType, this, "NC");
             }
             else{
                 this.reassignNc();
@@ -277,135 +280,24 @@ class NcIdentificationController extends NonconformanceController {
         // }
     }
 
-    reassignCmntOkClick(){
-        if(this.ncType.forceReassignComment == 'T'){
-            if(!this.reassignComntText || this.reassignComntText.length == 0){
-                $("#reassignCmntTextArea").css("border-color","red");
-                return
-            }
-        }
-        if(!this.userData.restrictSupplier && !this.newNcWhoResp){
-            $("#newAssignee").css("border-color","red");
-            return
-        }
-        
-        angular.element('#reassignModel').modal('hide');
-        this.reassignNc(); 
-        
-    }
-
-    reassignCmntCancelClick(){
-        this.reassignComntText ="";
-        angular.element('#reassignModel').modal('hide');
-    }
-
-    findAssigneeModalClickCancel(){
-        angular.element('#findAssigneeModel').modal('hide');
-        angular.element('#reassignModel').modal('show');
-
-    }
-
-    findAssignee(){
-        angular.element('#reassignModel').modal('hide');
-        angular.element('#findAssigneeModel').modal('show');
-        this.assigneeListGridConfig = this.getAssigneeListGridConfig();
-        this.assigneeListGridData = [];
-        this.assigneeFindForm = {}
-        this.searchBy = 'personOrApprGroup';
-    }
-
-    queryToFindAssignee(){
-        openTab(event, 'findAssigneeQueryResult')
-        let params = {
-            isSearchByPerson: this.searchBy == 'personOrApprGroup'? true: false,
-            isSearchByCommCode: this.searchBy == 'commCode'? true: false,
-            isSearchByEndUsePartModelNumber: this.searchBy == 'endUsePartOrModelNum'?  true: false,
-            departmentNumber:this.assigneeFindForm.departmentNumber,
-            loginId: this.assigneeFindForm.loginId,
-            apprGrp: this.assigneeFindForm.apprGrp,
-            description: this.assigneeFindForm.description,
-            firstName: this.assigneeFindForm.firstName,
-            lastName: this.assigneeFindForm.lastName,
-            email: this.assigneeFindForm.email,
-            businessUnit: this.userData.businessUnit,
-            commodityCode: this.assigneeFindForm.commodityCode,
-            title: this.assigneeFindForm.title,
-            endUsePartNum: this.assigneeFindForm.endUsePartNum,
-        }
-        this.ncIdentificationService.findAssignee(params).then(data => {
-            if(data.message){
-                this.warningMessage = data.message;
-                angular.element('#warningMess').modal('show');
-            }
-            else{
-                this.assigneeListGridData = data.assigneeRecordList;
-            }
-        })
-    }
-
-    clearFieldsForAssigneeFindForm(){
-        this.assigneeFindForm = {}
-        this.assigneeRowData ={}
-    }
-
-    assigneeGridClickOK(){
-        if(this.assigneeRowData){
-            if(this.assigneeFindForm.apprGrp || this.assigneeFindForm.description){
-                this.newNcWhoResp = this.assigneeRowData.apprGrp;
-            }
-            else{
-                this.newNcWhoResp = this.assigneeRowData.loginId;
-            }
-        }
-        
-        this.clearFieldsForAssigneeFindForm();
-        angular.element('#findAssigneeModel').modal('hide');
-        angular.element('#reassignModel').modal('show');
-    }
-
-    getAssigneeListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = []
-        gridConfig['columns'] = this.ncIdentificationService.getAssigneeListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
-            var dataGrid = getGridInstance(this.supplierListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.assigneeRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            this.assigneeRowData = e.data;
-        }
-        return gridConfig; 
-    }
-
-
     reassignNc(){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             let params = {
                 businessUnit: this.userData.businessUnit,
-                supplierNumber: this.userData.restrictSupplier,
+                supplierNumber: this.ncRecord.ncSupplier,
                 ncsn: this.ncRecord.ncsn,
-                reassignComntText: this.reassignComntText
+                reassignComntText: this.reassignComntText? this.reassignComntText : null,
+                newNcWhoResp: null,
+                isSupplier: this.userData.restrictSupplier? true: false
             }
-            this.ncIdentificationService.reassignNc(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message;
+            this.dataService.reassignNc(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
                     angular.element('#warningMess').modal('show');
                 }
                 else{
-                    this.updateNcRecordFieldAfterReassign(data.ncRecord);
-                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + this.ncRecord.ncWhoResp;
+                    this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
+                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
                     angular.element('#warningMess').modal('show');
                 }
             });
@@ -467,14 +359,16 @@ class NcIdentificationController extends NonconformanceController {
     validateRequiredFields() {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         let isValid = false;
-        if(this.ncRecord.ncSummary || !this.lookUpUIElementById["ncSummary"].isRequired ){
-            if(this.ncRecord.siteCode || !this.lookUpUIElementById["siteCode"].isRequired){
-                if(this.ncRecord.ncDrawNum || !this.lookUpUIElementById["ncDrawNum"].isRequired){
-                    if(this.ncRecord.ncDrawRev || !this.lookUpUIElementById["ncDrawRev"].isRequired){
-                        if(this.ncRecord.ncPo || !this.lookUpUIElementById["ncPo"].isRequired){
-                            if(this.ncRecord.ncLn || !this.lookUpUIElementById["ncLn"].isRequired){
-                                if(this.ncRecord.ncQtyInsp != false || this.ncRecord.ncQtyInsp == 0   || !this.lookUpUIElementById["ncQtyInsp"].isRequired){
-                                    isValid = true;
+        if(this.ncRecord.ncSupplier || !this.lookUpUIElementById["ncSupplier"].isRequired){
+            if(this.ncRecord.ncSummary || !this.lookUpUIElementById["ncSummary"].isRequired ){
+                if(this.ncRecord.siteCode || !this.lookUpUIElementById["siteCode"].isRequired){
+                    if(this.ncRecord.ncDrawNum || !this.lookUpUIElementById["ncDrawNum"].isRequired){
+                        if(this.ncRecord.ncDrawRev || !this.lookUpUIElementById["ncDrawRev"].isRequired){
+                            if(this.ncRecord.ncPo || !this.lookUpUIElementById["ncPo"].isRequired){
+                                if(this.ncRecord.ncLn || !this.lookUpUIElementById["ncLn"].isRequired){
+                                    if(this.ncRecord.ncQtyInsp != false || this.ncRecord.ncQtyInsp == 0   || !this.lookUpUIElementById["ncQtyInsp"].isRequired){
+                                        isValid = true;
+                                    }
                                 }
                             }
                         }
@@ -494,6 +388,7 @@ class NcIdentificationController extends NonconformanceController {
     /**Draw red borders around required fields. */
     drawRedBorders() {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
+        this.lookUpUIElementById["ncSupplier"].drawRedBorder = true;
         if(this.lookUpUIElementById["ncSummary"].isRequired && !this.ncRecord.ncSummary){
             this.lookUpUIElementById["ncSummary"].drawRedBorder = true;
         }else{
@@ -537,6 +432,7 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById["ncDrawRev"].drawRedBorder = false;
         this.lookUpUIElementById["ncQtyNc"].drawRedBorder = false;
         this.lookUpUIElementById["ncQtyInsp"].drawRedBorder = false;
+        this.lookUpUIElementById["ncSupplier"].drawRedBorder = false;
     }
 
     popUpTracebilityModal(){
@@ -940,6 +836,7 @@ class NcIdentificationController extends NonconformanceController {
                 bindValue: "ncPo",
                 cssClass: 'uppercase',
                 ngChangeEventName: "dataModified",
+                ngBlurEventName: "lookUpPart"
             },   
             {
                 id: "ncCommodity",
@@ -960,20 +857,22 @@ class NcIdentificationController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncLn",
-                // ngBlurEventName: "lookUpPart",
+                ngBlurEventName: "lookUpPart",
                 ngChangeEventName: "dataModified",
             },
             {
                 id: "ncSupplier",
-                elementType: this.userData.restrictSupplier? "dropdown": "dropdown1",
+                elementType: this.userData.restrictSupplier? "dropdown": "searchableinput",
                 displayLabelID: "SUPPLIER",
+                isRequired: true,
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncSupplier",
                 dropdownselection: "supplierList",
                 ngChangeEventName: "updateSiteCode",
-                ngClickEventName: "openFindForm"
+                ngClickEventName: "openNcSupplierFindForm",
+                ngBlurEventName: "lookUpPart"
             },
             {
                 id: "releaseNum",
@@ -1174,8 +1073,8 @@ class NcIdentificationController extends NonconformanceController {
         if(this.isNcCreating){
             this.ncRecord.ncInspector = this.userData.loginId;
             this.ncRecord.ncDateCreat = this.getCurrentDate();
-            this.ncRecord.ncSupplier = this.userData.restrictSupplier;
-            this.ncRecord.siteCode = this.userData.restrictSupplierSite;
+            // this.ncRecord.ncSupplier = this.userData.restrictSupplier;
+            // this.ncRecord.siteCode = this.userData.restrictSupplierSite;
             this.ncRecord.customerNumber = this.userData.restrictCustomer;
         }  
         this.formatDate();
@@ -1223,11 +1122,11 @@ class NcIdentificationController extends NonconformanceController {
     //     this.$state.go('app.auditprocess.auditidentification', params);
     // }
 
-     lookUpPart() {
+    lookUpPart() {
         console.log('ngblur');
-        if(this.ncRecord.ncPo && this.ncRecord.ncLn &&  (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)){
+        if(this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn &&  (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && this.ncRecord.ncSupplier){
             let params = {
-                supplierNum: this.userData.restrictSupplier,
+                supplierNum: this.ncRecord.ncSupplier,
                 businessUnit: this.userData.businessUnit,
                 poNumber: (this.ncRecord.ncPo).toUpperCase(),
                 poLine: this.ncRecord.ncLn,
@@ -1275,11 +1174,11 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 });
         }
-        else{
-            this.warningMessage = this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
-            angular.element('#warningMess').modal('show');
-            // $("#releaseNum").focus();
-        }
+        // else{
+        //     this.warningMessage = this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
+        //     angular.element('#warningMess').modal('show');
+        //     // $("#releaseNum").focus();
+        // }
     }
 
     /** Save UI layout configuration into the database */
@@ -1523,93 +1422,87 @@ class NcIdentificationController extends NonconformanceController {
 
     }
 
-    openFindForm(){
+    openNcSupplierFindForm(){
         angular.element('#supplierQuery').modal('show');
-        this.supplierListGridConfig = this.getSupplierListGridConfig();
-        this.supplierListGridData = [];
-        this.findForm ={}
+        openSupplierFindForm(this, "ncRecord.ncSupplier");
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.supplierRowData = {}
+    supplierFindFormGridClickOK(supplierNumber){
+        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.ncRecord.ncSupplier = supplierNumber
     }
+
+    // clearFields(){
+    //     this.findForm ={}
+    //     this.supplierRowData = {}
+    // }
     
-    findSuppliers(){
-        openTab(event, 'findSupplierQueryResult')
-        this.supplierListGridData = [];
-        let params ={
-            supplier:this.findForm.supplier,
-            siteCode:this.findForm.siteCode,
-            supplierName: this.findForm.supplierName,
-            supplierName2: this.findForm.supplierName2,
-            srCategory: this.findForm.srCategory,
-            city: this.findForm.city,
-            state: this.findForm.state,
-            purchasingContact: this.findForm.purchasingContact,
-            qualityContact: this.findForm.qualityContact,
-            supplierType: this.findForm.supplierType,
-            dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
-            dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
-            certified: this.findForm.certified,
-            mrpStatus: this.findForm.mrpStatus,
-            mfgOnly: this.findForm.mfgOnly,
-            parentSupplierId: this.findForm. parentSupplierId,
-            businessUnit: this.userData.businessUnit
-        }
-        this.ncIdentificationService.getSupplierList(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message;
-                angular.element('#warningMess').modal('show');
-            }
-            else{
-                this.supplierListGridData = data.gVendorDataList;
-            }
-        });
-    }
+    // findSuppliers(){
+    //     openTab(event, 'findSupplierQueryResult')
+    //     this.supplierListGridData = [];
+    //     let params ={
+    //         supplier:this.findForm.supplier,
+    //         siteCode:this.findForm.siteCode,
+    //         supplierName: this.findForm.supplierName,
+    //         supplierName2: this.findForm.supplierName2,
+    //         srCategory: this.findForm.srCategory,
+    //         city: this.findForm.city,
+    //         state: this.findForm.state,
+    //         purchasingContact: this.findForm.purchasingContact,
+    //         qualityContact: this.findForm.qualityContact,
+    //         supplierType: this.findForm.supplierType,
+    //         dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
+    //         dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
+    //         certified: this.findForm.certified,
+    //         mrpStatus: this.findForm.mrpStatus,
+    //         mfgOnly: this.findForm.mfgOnly,
+    //         parentSupplierId: this.findForm. parentSupplierId,
+    //         businessUnit: this.userData.businessUnit
+    //     }
+    //     this.ncIdentificationService.getSupplierList(params).then(data =>{
+    //         if(data.message){
+    //             this.warningMessage = data.message;
+    //             angular.element('#warningMess').modal('show');
+    //         }
+    //         else{
+    //             this.supplierListGridData = data.gVendorDataList;
+    //         }
+    //     });
+    // }
 
-    getSupplierListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.ncIdentificationService.getSupplierListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
-        gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
-            var dataGrid = getGridInstance(this.supplierListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.supplierRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
-            //On grid data update this event is getting fired with null selected data 
+    // getSupplierListGridConfig(){
+    //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+    //     gridConfig['columns'] = this.ncIdentificationService.getSupplierListGridColumns(this.vari[0]);
+    //     gridConfig['columnAutoWidth'] = true;
+    //     gridConfig['wordWrapEnabled'] = true;
+    //     gridConfig['bindingOptions'] =  {
+    //         dataSource: 'vm.results'
+    //     }
+    //     gridConfig['height'] = 320
+    //     gridConfig['onContentReady'] = (e) => {    
+    //         $log.info('onContentReady', e);  
+    //         var dataGrid = getGridInstance(this.supplierListGridContainer);
+    //         var keys = dataGrid.getSelectedRowKeys();
+    //         if (keys.length == 0) {
+    //             e.component.selectRowsByIndexes(0);
+    //             this.supplierRowData = e.component.getSelectedRowsData(0)[0];
+    //         }     
+    //     }
+    //     gridConfig['onRowClick'] = (e) => {
+    //         $log.info('onRowClick', e);
+    //         this.supplierRowData = e.data;
+    //     }
+    //     return gridConfig; 
+    // }
 
-            if(e.selectedRowsData.length > 0){
-                let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.selectedRowsData[0]);
-                
-            }
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            this.supplierRowData = e.data;
-        }
-        return gridConfig; 
-    }
+    // supplierGridClickOK(){
+    //     this.ncRecord.ncSupplier = this.supplierRowData.supplierNumber
+    //     this.validateSupplierAndGetSiteCodes();
+    // }
 
-    supplierGridClickOK(){
-        this.ncRecord.ncSupplier = this.supplierRowData.supplierNumber
-        this.validateSupplierAndGetSiteCodes();
-    }
-
-    supplierGridClickCancel(){
-        this.clearFields();
-    }
+    // supplierGridClickCancel(){
+    //     this.clearFields();
+    // }
 
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);

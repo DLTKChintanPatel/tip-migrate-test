@@ -1312,6 +1312,11 @@ class DataService {
             return this.doPut('ca/saveTaskPlans', params, hideLoadPanel);
         }
     }
+
+    reassignCa(params){
+        return this.doPut('ca/reassigCorrectiveAction', params);
+    }
+
     //Nonconformance
     getNcList(params){
         return this.doPut('nc/list', params);
@@ -1447,8 +1452,13 @@ class DataService {
         return this.doPut('find/Assignee', params);
     }
 
-    validateAssignToData(params){
+    validateAssignToData(params , hideLoadPanel){
+        if(hideLoadPanel){
+            return this.doPut('nc/validateAssignTo', params, hideLoadPanel);
+        }
+        else{
             return this.doPut('nc/validateAssignTo', params);
+        }   
     }
 
     getApprovalData(params){
@@ -1531,7 +1541,7 @@ class DataService {
     }
 
     getSupplierName(params){
-        return this.doPut('/SupplierPerformance/validateSupplier',params);
+        return this.doPut('/SupplierPerformance/validateSupplier', params, true);
     }
     
     getSurveyRecord(params){

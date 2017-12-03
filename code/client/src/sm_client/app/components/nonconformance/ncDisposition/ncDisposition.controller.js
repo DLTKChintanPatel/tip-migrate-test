@@ -572,39 +572,18 @@ class ncDispositionController extends NonconformanceController {
 
     reassignNcPrompt(){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            if(this.ncType.reasCmntPrmpt == 'T'){
+            if(this.ncType.reasCmntPrmpt == 'T' || !this.userData.restrictSupplier){
                 angular.element('#reassignModel').modal('show');
+                openReassignModal(this.ncType, this);
             }
             else{
                 this.reassignNc();
             }
         }
         else{
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
+             this.warningMessage = this.vari[0].SAVE_NC_FIRST
+             angular.element('#warningMess').modal('show');
         }
-    }
-
-    reassignCmntOkClick(){
-        if(this.ncType.forceReassignComment == 'T'){
-            if(!this.reassignComntText || this.reassignComntText.length == 0){
-                $("#reassignCmntTextArea").css("border-color","red");
-                return
-            }
-            else{
-                angular.element('#reassignModel').modal('hide');
-                this.reassignNc(); 
-            }
-        }
-        else{
-            angular.element('#reassignModel').modal('hide');
-            this.reassignNc(); 
-        }
-    }
-
-    reassignCmntCancelClick(){
-        this.reassignComntText ="";
-        angular.element('#reassignModel').modal('hide');
     }
 
     reassignNc(){
@@ -613,16 +592,18 @@ class ncDispositionController extends NonconformanceController {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.ncRecord.ncSupplier,
                 ncsn: this.ncRecord.ncsn,
-                reassignComntText: this.reassignComntText
+                reassignComntText: this.reassignComntText? this.reassignComntText : null,
+                newNcWhoResp: null,
+                isSupplier: this.userData.restrictSupplier? true: false
             }
-            this.ncDispositionService.reassignNc(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message;
+            this.dataService.reassignNc(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
                     angular.element('#warningMess').modal('show');
                 }
                 else{
-                    this.updateNcRecordFieldAfterReassign(data.ncRecord);
-                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + this.ncRecord.ncWhoResp;
+                    this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
+                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
                     angular.element('#warningMess').modal('show');
                 }
             });

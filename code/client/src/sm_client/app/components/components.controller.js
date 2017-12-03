@@ -499,6 +499,12 @@ class ComponentController {
         return obj;
     }
 
+    // //ClickOkSupplierFindFormGrid
+    // ClickOkSupplierFindFormGrid(pageScope, supplierValue){
+    //     getMultiPartObjectFromThis(supplierValue)
+
+    // }
+
     //Grid stuff
     onGridConfigDeleteClick(gridContainer, confirm, pageScope) {
         angular.element('#' + gridContainer + 'DeletePrompt').modal('hide');
