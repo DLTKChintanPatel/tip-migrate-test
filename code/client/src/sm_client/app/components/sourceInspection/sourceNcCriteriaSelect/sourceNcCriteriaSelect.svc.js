@@ -1,0 +1,63 @@
+'use strict';
+import $log from 'hlog';
+
+class sourceNcCriteriaSelectService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
+
+    createNcFromSi(request) {
+        return this.dataService.saveNcIdentification(request).then(result => result.data);
+    }
+
+    getListGridColumns(lang){
+        let columns = [
+            {
+                caption: 'Serial Number',
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: "center",
+                dataField: 'serialNumber',
+                sortIndex: 0,
+                sortOrder: "asc",
+                // visible: this.isSerialized               
+            }, {
+                caption: 'Criteria Code',
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: "center",
+                dataField: 'critCode',
+                sortIndex: 1,
+                sortOrder: "asc"
+            }, {
+                caption: 'Description',
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: "center",
+                dataField: 'critDesc'
+            }, {
+                caption: 'Quantity',
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: "center",
+                dataField: 'failQty'
+            }, {
+                caption: 'Defect Code',
+                allowEditing: false,
+                cssClass: 'readonly',
+                alignment: "center",
+                dataField: 'defectCode'
+            }
+         
+       ];
+       return columns;
+   }
+
+
+    static factory(dataService) {
+        return new sourceNcCriteriaSelectService(dataService);
+    }
+}
+
+sourceNcCriteriaSelectService.factory.$inject = ['dataService'];
+export default sourceNcCriteriaSelectService;

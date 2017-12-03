@@ -30,6 +30,7 @@ class Enums {
         this.NONCONFORMANCE_LIST_GENERIC_NAME = 'nclist';
         this.SOURCE_INSPECTION_LIST_GENERIC_NAME = 'silist';
         this.SOURCE_INSPECTION_RESULT_GENERIC_NAME = 'siresult';
+        this.SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect';
         this.SUPPLIER_MASTER_QUERY_GENERIC_NAME = 'smquery';
         this.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME = 'smratehist';
         this.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME = 'smqualanalysis';

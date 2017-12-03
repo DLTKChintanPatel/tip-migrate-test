@@ -1824,6 +1824,10 @@ class DataService {
     getVNumbers(params){
         return this.doPut('/supplierMaster/getVNumbers', params);
     }
+
+    getDefaultVNumbers(params){
+        return this.doPut('/supplierMaster/getDefaultVNumbers', params);
+    }
     
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -110,7 +110,7 @@ class SourceResultsController extends SourceInspectionController {
         this.data = null;
 
     //     this.StopNav = false;
-    //     this.criteriaErrorModalAllowsUserToContinue = false;
+         this.criteriaErrorModalAllowsUserToContinue = false;
     //     this.selectedCritCodeDesc = '';
     //     this.upper = false;
     //     this.isRecordToolsHidden = true;
@@ -575,7 +575,10 @@ class SourceResultsController extends SourceInspectionController {
             ipDetailEntryStateParameters: this.entryStateParameters,
             saveInspectionRowRequestDTO: null,
             failedCriteria: this.failedCriteria,
-            ipRecordData: {
+            siRecordData: {
+                poNumber : this.data.riRecord.poNumber,
+                partNumber : this.data.riRecord.partNumber,
+                lineNumber:  this.data.riRecord.lineNumber,
                 operationCode: this.data.operation,
                 stepOrder: this.data.stepOrder,
                 stepOrderSub: this.data.subStepOrder,
@@ -595,7 +598,7 @@ class SourceResultsController extends SourceInspectionController {
                 partCriticalityCode: this.data.partCriticalityCode,
                 drawingRev: this.data.drawingRev,
                 siSetup: {  //make sure it picks up the correct memo.
-                    reqCritApproval: this.data.siSetup.reqCritApproval
+                    reqCritApproval: this.data.riSetup.reqCritApproval
                 },
                 ipTypeObj: {
                     critRmrkToNc: this.data.riSetup.critRmrkToNc,
@@ -621,15 +624,16 @@ class SourceResultsController extends SourceInspectionController {
             this.saveInspectionRowRequestDTO.riCrit = [];
             param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
             console.log(param);
-            this.$state.go('app.ipinspection.ipnccriteriaselect', { data: param });
+            this.$state.go('app.sourceinspection.sourcenccriteriaselect', { data: param });
 
         });
     }
 
     getAvailableNcCriteria() {
         this.ncExists = false;
+        let critList = [];
         //Create list of all failed criteria not already used in a NC.  
-        var critList = this.siCriteriaDTO.filter(c => {
+        critList = this.siCriteriaDTO.filter(c => {
             let serialAvailable = false;
             //if serialized then find the criteria's serial number in seriallist 
             if (this.isSerialized) {
@@ -1924,18 +1928,19 @@ class SourceResultsController extends SourceInspectionController {
                                             if (this.isSerialized && this.validateOnePiecePerSerial(row)) {
                                                 row.failed = true;
                                             } else {
-                                                //? !this.sourceResultsService.validateNumberOfToolsForCriteria(row, this.riToolUsageData, this.data.riSetup) : false
-                                                if ((!this.sourceResultsService.IsSuppressCriteriaMeasureIp(row.operationStatus, this.operationStatus))) {
-                                                    row.failed = true;
-                                                } else {
-                                                    if ((this.data.riSetup.reqResultText != "N") && !row.result) {
-                                                        row.failed = true;
-                                                    } else {
-                                                        if ((this.data.riSetup.reqResultText != "N") && angular.isString(row.result) && (row.result.length < 1)) {
-                                                            row.failed = true;
-                                                        }
-                                                    }
-                                                }
+
+                                                 //? !this.sourceResultsService.validateNumberOfToolsForCriteria(row, this.riToolUsageData, this.data.riSetup) : false
+                                                // if ((!this.sourceResultsService.IsSuppressCriteriaMeasureIp(row.operationStatus, this.operationStatus))) {
+                                                //     row.failed = true;
+                                                // } else {
+                                                //     if ((this.data.riSetup.reqResultText != "N") && !row.result) {
+                                                //         row.failed = true;
+                                                //     } else {
+                                                //         if ((this.data.riSetup.reqResultText != "N") && angular.isString(row.result) && (row.result.length < 1)) {
+                                                //             row.failed = true;
+                                                //         }
+                                                //     }
+                                                // }
                                             }
                                         }
                                     }
@@ -2684,50 +2689,52 @@ class SourceResultsController extends SourceInspectionController {
     //         })
     //     }, 250);
     // }
-    // //#34548 When there are existing NCs give the user a choice to create a standalone instead of adding defects to an existing NC.
-    // createNewNC() {
-    //     angular.element('#CreateNcPrompt').modal('hide');
-    //     setTimeout(() => {
-    //         this.openIpNcCriteriaSelect("save", null, null, this.saveMode);
-    //     }, 250);        
-    // }
-    // //mwi 6/6/2016 #31965 - if the user is saving the inspection and chooses not to create a nonconformance, just hide the popup window and refresh the inspection
-    // clickCreateNcQuestionCancel() {
-    //     $log.info("clickCreateNcQuestionCancel");
-    //     angular.element('#CreateNcQuestion').modal('hide');
-    //     setTimeout(() => {
-    //         this.saveInspection().then(result => {
-    //             if (!this.StopNav) {
-    //                 this.NavBack();
-    //             } else {
-    //                 this.StopNav = false;
-    //             }
-    //         })
-    //     }, 250);
-    // }
-    // //ces/jwc 1/4/2017 #34017 - if we have failed criteria and only one serial number, then check for open NCs 
-    // //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC. 
-    // // If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.   
-    // clickCreateNcQuestionOk() {
-    //     $log.info("clickCreateNcQuestionOk");
-    //     angular.element('#CreateNcQuestion').modal('hide');
-    //     if (this.isSerialized && this.serialList.length === 1) {
-    //         this.ipDetailService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
-    //             if (result.nonconformanceList && result.nonconformanceList.length > 0) {
-    //                 this.openNcData = result.nonconformanceList;
-    //                 this.promptForNcCreation("save");
-    //             } else {
-    //                 setTimeout(() => {
-    //                     this.openIpNcCriteriaSelect("save", null, null, "save");
-    //                 }, 250);
-    //             }
-    //         })
-    //     } else {
-    //         setTimeout(() => {
-    //             this.openIpNcCriteriaSelect("save", null, null, "save");
-    //         }, 250);
-    //     }
-    // }
+    //#34548 When there are existing NCs give the user a choice to create a standalone instead of adding defects to an existing NC.
+    createNewNC() {
+        angular.element('#CreateNcQuestion').modal('hide');
+        //angular.element('#CreateNcPrompt').modal('hide');
+        setTimeout(() => {
+            this.openIpNcCriteriaSelect("save", null, null, this.saveMode);
+        }, 250);        
+    }
+    //if the user is saving the inspection and chooses not to create a nonconformance, just hide the popup window and refresh the inspection
+    clickCreateNcQuestionCancel() {
+        $log.info("clickCreateNcQuestionCancel");
+        angular.element('#CreateNcQuestion').modal('hide');
+        this.failedCritList = [];
+        setTimeout(() => {
+            this.saveInspection().then(result => {
+                if (!this.StopNav) {
+                    this.NavBack();
+                } else {
+                    this.StopNav = false;
+                }
+            })
+        }, 250);
+    }
+    //ces/jwc 1/4/2017 #34017 - if we have failed criteria and only one serial number, then check for open NCs 
+    //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC. 
+    // If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.   
+    clickCreateNcQuestionOk() {
+        $log.info("clickCreateNcQuestionOk");
+        angular.element('#CreateNcQuestion').modal('hide');
+        if (this.isSerialized && this.serialList.length === 1) {
+            this.ipDetailService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
+                if (result.nonconformanceList && result.nonconformanceList.length > 0) {
+                    this.openNcData = result.nonconformanceList;
+                    this.promptForNcCreation("save");
+                } else {
+                    setTimeout(() => {
+                        this.openIpNcCriteriaSelect("save", null, null, "save");
+                    }, 250);
+                }
+            })
+        } else {
+            setTimeout(() => {
+                this.openIpNcCriteriaSelect("save", null, null, "save");
+            }, 250);
+        }
+    }
     // //mwi 6/6/2016 #31965 - get the grid setup information for the CreateNcPrompt popup.
     // renderCreateNcPromptGrid() {
 
