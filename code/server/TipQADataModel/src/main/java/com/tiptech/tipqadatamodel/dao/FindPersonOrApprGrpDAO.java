@@ -229,28 +229,28 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(req.getFirstName())){
             if(req.getFirstName().contains("%")){
-                sql.append(" AND ( (AC.FIRSTNAME) like :firstName) \n");
+                sql.append(" AND ( UPPER(AC.FIRSTNAME) like UPPER(:firstName)) \n");
             }
             else{   
-                sql.append(" AND ( (AC.FIRSTNAME) = :firstName) \n" );
+                sql.append(" AND ( UPPER(AC.FIRSTNAME) = UPPER(:firstName)) \n" );
             }
         }
         
         if(!StringHelper.isNullorEmpty(req.getLastName())){
             if(req.getLastName().contains("%")){
-                sql.append(" AND ( (AC.LASTNAME) like :lastName)\n" );
+                sql.append(" AND ( UPPER(AC.LASTNAME) like UPPER(:lastName))\n" );
             }
             else{   
-                sql.append(" AND ( (AC.LASTNAME) = :lastName)\n"  );
+                sql.append(" AND ( UPPER(AC.LASTNAME) = UPPER(:lastName))\n"  );
             }
         }
           
         if(!StringHelper.isNullorEmpty(req.getEmail())){
             if(req.getEmail().contains("%")){
-                sql.append(" AND ( (AC.EMAIL) like :email)\n" );
+                sql.append(" AND ( UPPER(AC.EMAIL) like UPPER(:email)) \n" );
             }
             else{   
-                sql.append(" AND ( (AC.EMAIL) = :email)\n"  );
+                sql.append(" AND ( UPPER(AC.EMAIL) = UPPER(:email)) \n"  );
             }
         }
           

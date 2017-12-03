@@ -635,6 +635,8 @@ CA_TYPE_DESCRIPTION = Description
 TYPE_CLASSIFICATION = Type Classification
 TYPE_STYLE = Type Style
 SELECT_CA_TYPE = Please Select a CA Type
+SAVE_CA_FIRST = Please save corrective action first in order to reassign.
+CA_REASSIGNED_TO = Corrective Action has been reassign to 
 
 #caIdentification.html
 PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
@@ -958,6 +960,7 @@ PERSON_APPR_GRP = Person/Approval Group
 ASSIGNEE_LOGINID_APPR_GRP = Assignee LoginID/Approval Group
 VIEW_PERSON_APPR_GRP = View Person/Approval Group
 DOC_REASSIGNMENTS =  Documents Reassignments
+INVALID_ASSIGNEE = Entered Login Id/Approval Group is Invalid
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results

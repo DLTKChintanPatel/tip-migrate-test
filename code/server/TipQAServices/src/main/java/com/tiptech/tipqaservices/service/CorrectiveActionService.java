@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
@@ -38,7 +39,9 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
+import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
@@ -72,6 +75,8 @@ import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
+import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.sql.SQLException;
@@ -85,6 +90,7 @@ import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.apache.commons.lang.ArrayUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -146,6 +152,9 @@ public class CorrectiveActionService {
     private UserService userService;
     
     @Autowired
+    private AgingService agingService;
+    
+    @Autowired
     DateUtils dateUtils;
     
     @Autowired
@@ -174,6 +183,9 @@ public class CorrectiveActionService {
     
     @Autowired
     private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private SrConfigurationDAO srConfigurationDAO;
     
     @Autowired
     private RecordLockingService recordLockingService;
@@ -539,7 +551,7 @@ public class CorrectiveActionService {
                     response.setCaRecord(originalCaRecord);
                 }
                 if(isSuccess && (request.isIsCaCreating())){ 
-                    this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-");
+                    this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-", "");
                     CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
                     CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
                     response.setCaCauseCodes(caData.getCaCauseCodes());
@@ -623,9 +635,9 @@ public class CorrectiveActionService {
     
     // This function will record each Corrective Action as the progression of actions through the status steps within the CA processing flow.
     // It stores what the status was, who processed it to the next status and when it was processed.
-    private void updateActionHistory(Correct caRecords, String businessUnit, String loginId, String afterStatus, String beforeStatus) throws SQLException, Exception{
+    private void updateActionHistory(Correct caRecords, String businessUnit, String loginId, String afterStatus, String beforeStatus, String agingMemo) throws SQLException, Exception{
         String module = "CA";
-        String agingMemo = null;
+
         String deptResp = caRecords.getCaDeptResp();
         String revision = caRecords.getCaRev();
 
@@ -1135,9 +1147,66 @@ public class CorrectiveActionService {
         isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
         if(isCaUpdated){
             response.setCaRecord(correctObj);
-            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginId(), req.getNextState(), req.getCurrentState());
+            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginId(), req.getNextState(), req.getCurrentState(),"");
         }    
         return response;
+    }
+    
+    public ReassignCaResponseDTO reassignCaRecord(RassignCaRequestDTO req) throws Exception{
+        ReassignCaResponseDTO response = new ReassignCaResponseDTO();
+        Correct caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        CaTypeHist caTypeObj = caTypeDAO.getCaType  (businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
+        if(req.isIsSupplier()){
+            GVendor gVendor = gVendorDAO.getGVendor(req.getSupplierNumber(), req.getBusinessUnit());
+            SrConfiguration srConfiguration = srConfigurationDAO.getSrConfigurationDetails(gVendor.getSrCategory(), req.getBusinessUnit());
+            reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, srConfiguration.getDfltIntQualContactLoginId());
+        }
+        else{
+            reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, req.getNewCaWhoResp());
+        }
+        
+        updateCa(caRecord, req.getReassignComntText());
+        Correct correctiveActionRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(),req.getCasn() );
+        response.setCaRecord(correctiveActionRecord);
+        return response;
+    
+    }
+    
+    public Correct updateCa(Correct updates, String agingMemo) throws Exception {
+        
+        Correct fetched = correctiveActionDAO.getCaRecords(updates.getBusinessUnit(), updates.getCasn());
+        updates.setRevision(fetched.getRevision()); //lgh: trust the database over what was passed in. Set before we compare values.
+        
+        long revision = fetched.getRevision() + 1; //lgh: trust the database over what was passed in.
+        updates.setCorrectPk(fetched.getCorrectPk());
+
+        String previousResp = fetched.getCaWhoResp();
+        String previousStatus = fetched.getCaStatus();
+        String[] ignorePropertiesArr = PropertyHelper.getNullPropertyNames(updates);
+        //mob 4/5/16 #32246: Exclude ncDateCreat during update; it doesn't need to be updated and causes data loss.
+        if (fetched.getRevision() > 0) {
+            ignorePropertiesArr = (String[])ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(updates), new String[]{"caDateCreat","caDateReq","caDateEff","caDAnswer","caFlwActionDue","caActionBy","caEffectivity","caFlwDate","caExtension","flwDateModified","processDateDis","processDateCca","processDateAppr","processDateFlw","processDateCls","dateIdentified","dateResponseReceived","datePcaVerified","dateEffectVerified","customerDueDate","dateSubmitToCust","firstPassApprovalDate"});
+        }
+
+        BeanUtils.copyProperties(updates, fetched, ignorePropertiesArr);
+
+        fetched.setRevision(revision);
+        fetched.setDateModified(dateUtils.getCurrentDBDate());
+        fetched.setWhoModified(userInfo.getLoginId());
+        correctiveActionDAO.updateCaRecord(fetched);
+
+        if (!previousStatus.equals(fetched.getCaStatus()) || !previousResp.equals(fetched.getCaWhoResp())) {
+            agingService.saveAgingInfo("CA", fetched.getCasn(), previousStatus, fetched.getCaStatus(), 
+                                    fetched.getCaWhoResp(), fetched.getCaDeptResp(), fetched.getCaRev(),
+                                    agingMemo, userInfo.getLoginId(), fetched.getBusinessUnit());
+        }
+
+//        if (!"CLS".equals(fetched.getCaStatus()) && !previousResp.equals(fetched.getCaWhoResp())) {
+//            createNcEmail(fetched);
+//        }
+        
+        return fetched;
     }
     
     private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo) throws SQLException, Exception{
@@ -1234,7 +1303,7 @@ public class CorrectiveActionService {
         Boolean isCaUpdated = false;
         isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
         if(isCaUpdated){
-            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginId(), req.getNextState(), req.getCurrentState());
+            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginId(), correctObj.getCaStatus(), correctObj.getCaStatus(),"");
         }
         return null;
     }

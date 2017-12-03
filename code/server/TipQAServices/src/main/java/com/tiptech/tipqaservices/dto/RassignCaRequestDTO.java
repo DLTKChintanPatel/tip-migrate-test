@@ -1,0 +1,69 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class RassignCaRequestDTO {
+    private String businessUnit;
+    private String supplierNumber;
+    private Long casn;
+    private String reassignComntText;
+    private String newCaWhoResp;
+    private boolean isSupplier;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getSupplierNumber() {
+        return supplierNumber;
+    }
+
+    public void setSupplierNumber(String supplierNumber) {
+        this.supplierNumber = supplierNumber;
+    }
+
+    public Long getCasn() {
+        return casn;
+    }
+
+    public void setCasn(Long casn) {
+        this.casn = casn;
+    }
+
+    public String getReassignComntText() {
+        return reassignComntText;
+    }
+
+    public void setReassignComntText(String reassignComntText) {
+        this.reassignComntText = reassignComntText;
+    }
+
+    public String getNewCaWhoResp() {
+        return newCaWhoResp;
+    }
+
+    public void setNewCaWhoResp(String newCaWhoResp) {
+        this.newCaWhoResp = newCaWhoResp;
+    }
+
+    public boolean isIsSupplier() {
+        return isSupplier;
+    }
+
+    public void setIsSupplier(boolean isSupplier) {
+        this.isSupplier = isSupplier;
+    }
+    
+    
+}

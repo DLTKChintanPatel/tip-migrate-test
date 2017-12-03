@@ -342,10 +342,10 @@ public class GVendorDAO {
                         if(!Objects.isNull(req.getDateLastSurvayedFrom())){
                             query.append(" AND ( (G_VENDOR_SURVEY.SURVEY_NEXT >=  :dateLastSurvayedFrom) \n");
                             if(!Objects.isNull(req.getDateLastSurvayedTo())){
-                                query.append(" AND (G_VENDOR_SURVEY.SURVEY_NEXT < :dateLastSurvayedTo)) \n");
+                                query.append(" AND (G_VENDOR_SURVEY.SURVEY_NEXT <= :dateLastSurvayedTo)) \n");
                             }
                             else{
-                                query.append(" AND (G_VENDOR_SURVEY.SURVEY_NEXT < :dateLastSurvayedFrom)) \n");
+                                query.append(" AND (G_VENDOR_SURVEY.SURVEY_NEXT <= :dateLastSurvayedFrom)) \n");
                             }
                         }
                         
@@ -378,7 +378,7 @@ public class GVendorDAO {
                         query.append(" AND g_vendor.r_status = 'A'\n" +
                         " AND g_vendor_sites.r_status = 'A'\n" +
                         " ORDER BY g_vendor.v_number, g_vendor.v_name");
-                        
+            
             Session session = sessionFactory.getCurrentSession();
             SQLQuery sql = session.createSQLQuery(query.toString());
             sql.setParameterList("businessUnitList", businessUnitList);

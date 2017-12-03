@@ -12,6 +12,8 @@ package com.tiptech.tipqaservices.dto;
 public class ReassignNcRequestDTO extends NcBaseDTO{
     private String supplierNumber;
     private String reassignComntText;
+    private String newNcWhoResp;
+    private boolean isSupplier;
 
     public String getSupplierNumber() {
         return supplierNumber;
@@ -28,6 +30,21 @@ public class ReassignNcRequestDTO extends NcBaseDTO{
     public void setReassignComntText(String reassignComntText) {
         this.reassignComntText = reassignComntText;
     }
-    
-    
+
+    public String getNewNcWhoResp() {
+        return newNcWhoResp;
+    }
+
+    public void setNewNcWhoResp(String newNcWhoResp) {
+        this.newNcWhoResp = newNcWhoResp;
+    }
+
+    public boolean isIsSupplier() {
+        return isSupplier;
+    }
+
+    public void setIsSupplier(boolean isSupplier) {
+        this.isSupplier = isSupplier;
+    }
+ 
 }
