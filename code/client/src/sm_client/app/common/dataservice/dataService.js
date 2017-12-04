@@ -23,6 +23,7 @@ class DataService {
         this.pageIndex;
         this.childIndex=0;
         this.woListState={};
+        this.ncData = {};
         this.hasLangObj = false;
          
         this.systemDelimiter = '';
@@ -1805,6 +1806,14 @@ class DataService {
     
     getVNumbers(params){
         return this.doPut('/supplierMaster/getVNumbers', params);
+    }
+
+    setNcData(result){
+        this.ncData = result;
+    }
+
+    getNcData(){
+        return this.ncData;
     }
     
     static factory($q, $http, restService) {

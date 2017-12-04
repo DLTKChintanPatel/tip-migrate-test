@@ -8,7 +8,12 @@ class ncDiscrepancyController extends NonconformanceController {
     constructor(ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
         super('ncDiscrepancy', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.name = 'ncDiscrepancy';
-        this.ncDiscrepancyService = ncDiscrepancyService;
+        this.ncDiscrepancyService = ncDiscrepancyService;             
+        this.fromState = this.$state.previousState.url;
+        if(this.fromState == "/sourcenccriteriaselect"){
+            let ncData = this.dataService.getNcData();
+            this.domain.setNcData(ncData);
+        }
         this.lookUp = {};
         this.domain = nonconformancedomain;
         this.ncIdentificationData = this.domain.getNcData();
@@ -996,13 +1001,19 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             this.ncDiscrepancyData.nclines = data.ncLineList;
                             this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.scope.currentNumber));
-                            this.updateViews();
+                            this.updateViews(); 
+                            this.checkFromState();
                         }
                     });
             }
         }
     }
 
+    checkFromState(){
+        if(this.fromState == "/sourcenccriteriaselect"){
+            this.$state.go('app.sourceinspection.sourceresults'); 
+        }
+    }
 
     processToNextNcStatus(){
         if(this.ncRecord.ncStatus == 'SPR' && this.ncType.dfltSupvr && this.ncType.dfltSupvr === this.ncType.dfltSupvr.toLowerCase()){

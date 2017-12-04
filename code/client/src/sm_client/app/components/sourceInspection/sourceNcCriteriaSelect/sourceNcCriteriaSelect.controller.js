@@ -601,6 +601,10 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
             for(var i=0; i<this.selectedCritUnqSerials().length; i++){
                 this.serialMasterList(uniqueSerials[i]);
             }
+            this.ncRecordParams.serialCreate = [];
+            for(var i=0; i<this.selectedfailedCritData.length; i++){
+               this.serialCreateList(i);
+            }
             // if(cleanup){
             //     if(!ncRecordParams.isNcCreating){
             //         super.saveAndCleanup(ncRecordParams, cleanup);                    
@@ -627,30 +631,19 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
                                 supplierNumber: this.ncRecord.ncSupplier,
                                 securityGroups: this.userData.securityGroups
                             }
-                            this.ncIdentificationService.getNcRecord(reqParams).
+                            this.sourceNcCriteriaSelectService.getNcRecord(reqParams).
                                 then(ncData => {
                                     if(ncData.message){
                                         this.warningMessage = ncData.message;
                                         angular.element('#warningMess').modal('show');
                                     }else{
-                                        this.domain.setNcData(ncData);
+                                        this.dataService.setNcData(ncData);
                                         this.ncRecord = ncData.ncRecord;
-                                        super.setHeaderInfo(this.ncRecord, this.parentScope);
-                                        this.formatDate();
-                                        this.eraseRedBorders();
-                                        if(this.isNcUpdating){
-                                            this.updateViews();
-                                        }
-                                        else{
-                                            this.domain.setNcType({});
-                                            this.$state.go('app.nonconformance.ncdiscrepancy');
-                                        }
+                                        this.$state.go('app.nonconformance.ncdiscrepancy');
                                     }
-                                // this.domain.setCAList(this.caListGridData);
                                 })
                     }
                 });
-            // }
         }
 
     getCurrentDate(){
@@ -702,9 +695,6 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
         this.sortcriera = [],
         this.sortcrieraQty = [];
         for (var property in criteraObj) {
-            if ( ! criteraObj.hasOwnProperty(property)) {
-                continue;
-            }
             this.sortcriera.push(property);
             this.sortcrieraQty.push(criteraObj[property]);
         }
@@ -720,6 +710,7 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
                     "ncLetter": this.getLetterFromNumber(currentNumber),
                     "lineQty": this.sortcrieraQty[i],
                     "causeCode":'',
+                    "critCode":this.selectedfailedCritData[i].critCode,
                     "disposition":'',
                     "defectCode": this.selectedfailedCritData[i].defectCode,
                     "nclineMtsn":0,
@@ -794,6 +785,24 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
             "modLinkFrom": 'RI'
         }        
         this.ncRecordParams.serialMaster.push(param);     
+    }
+
+    serialCreateList(i){
+        let serial = this.selectedfailedCritData[i].serialNumber;
+        let critCode = this.selectedfailedCritData[i].critCode;
+        for(var j=0; j<this.ncRecordParams.ncLineList.length; j++){
+        if(critCode == this.ncRecordParams.ncLineList[j].critCode){
+            var letter = this.ncRecordParams.ncLineList[j].ncLetter;
+        }
+        let param = {
+            "ncsn":this.ncRecord.ncsn,
+            "businessUnit": this.userData.businessUnit,
+            "serialNumber": serial,
+            "ncLetter": letter,
+        }
+        this.ncRecordParams.serialCreate.push(param); 
+        }
+
     }
     
 
