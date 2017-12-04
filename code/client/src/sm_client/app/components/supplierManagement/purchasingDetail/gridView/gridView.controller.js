@@ -6,11 +6,13 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../.
 
 class GridViewController extends PurchasingDetailController{
     constructor(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
-        super(gridViewService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
+        super(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.gridViewService = gridViewService;   
-        this.vari = this.dataService.returnLanguage();    
+        this.vari = this.dataService.returnLanguage();   
+        this.fromName = $state.previousState.name;
+        $log.info("previous state: " + this.fromName); 
         
         this.routeCode = "";
         this.inspectionRequired = null;
@@ -33,8 +35,13 @@ class GridViewController extends PurchasingDetailController{
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });  
+        }); 
+
         $log.info('gvc:poLineList-' + this.gridViewService.poLineList.length); 
+        if ( ! this.gridViewService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
+            $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
+            this.gridViewService.getDefaultPurchaseData(this.dataService.getUser().getUserData().suppliers);
+        }
         this.mapSource = new DevExpress.data.DataSource({
             store: this.gridViewService.poLineList,
             paginate: false

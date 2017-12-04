@@ -56,7 +56,8 @@ class SupplierQueryController extends SupplierMasterController {
             this.getUserSavedQueries();
         } else {
             //TODO what with supplier?()
-            let query = getSupplierQuery();
+            let query = this.getSupplierQuery();
+            $log.info("query: " + query);
             this.loadSupplierList(query);
             this.domain.setQuery(query);
         }
@@ -344,6 +345,27 @@ class SupplierQueryController extends SupplierMasterController {
         this.assignUILayoutDataSources(adminDrawerView);
         
     }
+
+    getSupplierQuery() {
+        let userData = this.dataService.getUser().getUserData();
+        var suppliers =  userData.suppliers;
+        var result = "";
+        for ( let supplier in suppliers ) {
+            let temp = supplier.replace(/'/g, "''");
+            result = result.length ? result + ", '" + temp + "'" : "'" + temp + "'" ;
+        }
+        let query = {
+            "queryName" : "defaultSupplier",
+            "queryCondition" : [{
+                    "columnValue": 2,
+                    "operationValue": 23,
+                    "criteriaValue": result
+                }
+            ]
+        };
+        return JSON.stringify(query);
+    }
+
 
     loadUILayout(){
         //let smType = this.smRecord.smType
@@ -900,107 +922,105 @@ getVNumbers(query) {
 
 populateCodes() {
     this.smFilterOperationsLineItem.filterOperationsList = [];
+    var lang = this.vari[0];
 
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:1, name: this.vari[0].TextWhichStartsWith, group: "- TEXT -", template:"col like 'snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:2, name: this.vari[0].TextWhichContains, group: "- TEXT -", template:"col like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:3, name: this.vari[0].TextWhichIsNotBlank, group: "- TEXT -", template:"(col is not null or col != '')"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:4, name: this.vari[0].TextWhichIsBlank, group: "- TEXT -", template:"(col is null or col = '')"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:5, name: this.vari[0].TextDoesNotContain, group: "- TEXT -", template:"col not like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:6, name: this.vari[0].TextEndsWith, group: "- TEXT -", template:"col like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:7, name: this.vari[0].TextDoesNotEndWith, group: "- TEXT -", template:"col not like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:8, name: this.vari[0].NumericEquals, group: "- NUMERIC -", template:"col = snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:9, name: this.vari[0].NumericIsLessThan, group: "- NUMERIC -", template:"col < snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:10, name: this.vari[0].NumericIsGreaterThan, group: "- NUMERIC -", template:"col > snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:11, name: this.vari[0].NumericIsLessThanOrEqualTo, group: "- NUMERIC -", template:"col <= snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:12, name: this.vari[0].NumericIsGreaterThanOrEqual, group: "- NUMERIC -", template:"col >= snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:13, name: this.vari[0].NumericIsNotEqualTo, group: "- NUMERIC -", template:"col != snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:14, name: this.vari[0].DateIsBefore, group: "- DATE -", template:"col < 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:15, name: this.vari[0].DateIsAfter, group: "- DATE -", template:"col > 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:16, name: this.vari[0].DateIsOn, group: "- DATE -", template:"col = 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:17, name: this.vari[0].DateIsBetween, group: "- DATE -", template:"col BETWEEN 'snip' AND 'snip1'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:18, name: '', group: "- MRP Status -", template:"col = ''"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:19, name: 'A', group: "- MRP Status -", template:"col = 'A'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:20, name: 'D', group: "- MRP Status -", template:"col = 'D'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:21, name: 'U', group: "- MRP Status -", template:"col = 'U'"}); 
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:22, name: this.vari[0].TextEquals, group: "- TEXT -", template:"col = 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:23, name: this.vari[0].TextContainedInList, group: "- TEXT -", template:"col IN (snip)"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:1, name: lang.TextWhichStartsWith, group: lang.TEXT_OP_GROUP, template:"col like 'snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:2, name: lang.TextWhichContains, group: lang.TEXT_OP_GROUP, template:"col like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:3, name: lang.TextWhichIsNotBlank, group: lang.TEXT_OP_GROUP, template:"(col is not null or col != '')"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:4, name: lang.TextWhichIsBlank, group: lang.TEXT_OP_GROUP, template:"(col is null or col = '')"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:5, name: lang.TextDoesNotContain, group: lang.TEXT_OP_GROUP, template:"col not like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:6, name: lang.TextEndsWith, group: lang.TEXT_OP_GROUP, template:"col like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:7, name: lang.TextDoesNotEndWith, group: lang.TEXT_OP_GROUP, template:"col not like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:8, name: lang.NumericEquals, group: lang.NUMERIC_OP_GROUP, template:"col = snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:9, name: lang.NumericIsLessThan, group: lang.NUMERIC_OP_GROUP, template:"col < snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:10, name: lang.NumericIsGreaterThan, group: lang.NUMERIC_OP_GROUP, template:"col > snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:11, name: lang.NumericIsLessThanOrEqualTo, group: lang.NUMERIC_OP_GROUP, template:"col <= snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:12, name: lang.NumericIsGreaterThanOrEqual, group: lang.NUMERIC_OP_GROUP, template:"col >= snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:13, name: lang.NumericIsNotEqualTo, group: lang.NUMERIC_OP_GROUP, template:"col != snip"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:14, name: lang.DateIsBefore, group: lang.DATE_OP_GROUP, template:"col < 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:15, name: lang.DateIsAfter, group: lang.DATE_OP_GROUP, template:"col > 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:16, name: lang.DateIsOn, group: lang.DATE_OP_GROUP, template:"col = 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:17, name: lang.DateIsBetween, group: lang.DATE_OP_GROUP, template:"col BETWEEN 'snip' AND 'snip1'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:18, name: '', group: lang.MRP_OP_GROUP, template:"col = ''"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:19, name: 'A', group: lang.MRP_OP_GROUP, template:"col = 'A'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:20, name: 'D', group: lang.MRP_OP_GROUP, template:"col = 'D'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:21, name: 'U', group: lang.MRP_OP_GROUP, template:"col = 'U'"}); 
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:22, name: lang.TextEquals, group: lang.TEXT_OP_GROUP, template:"col = 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsList.push({id:23, name: lang.TextContainedInList, group: lang.TEXT_OP_GROUP, template:"col IN (snip)"});
    this.smSupplierInformationLineItem.supplierInformationList = [];
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:1,name:'Supplier Name', group: "- Supplier Information -",column: 'G_VENDOR.V_NAME'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:2,name:'Supplier Number', group: "- Supplier Information -",column: 'G_VENDOR.V_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:3,name:'Supplier Type', group: "- Supplier Information -",column: 'G_VENDOR.V_TYPE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:4,name:'SR Category', group: "- Supplier Information -",column: 'G_VENDOR.SR_CATEGORY'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:5,name:'Parent Supplier', group: "- Supplier Information -",column: 'G_VENDOR.PARENT_V_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:6,name:'Sub-tier Supplier', group: "- Supplier Information -",column: 'G_VENDOR.PARENT_V_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:7,name:'Supplier Status', group: "- Supplier Information -",column: 'G_VENDOR.SUPPLIER_STATUS'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name:'MRP Status', group: "- Supplier Information -",column: 'G_VENDOR.V_STATUS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:1,name: lang.SUPPLIER_NAME, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_NAME'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:2,name: lang.SUPPLIER_NUMBER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:3,name: lang.SUPPLIER_TYPE, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_TYPE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:4,name: lang.SR_CATEGORY, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.SR_CATEGORY'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:5,name: lang.PARENT_SUPPLIER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.PARENT_V_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:6,name: lang.SUBTIER_SUPPLIER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.PARENT_V_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:7,name: lang.SM_SUPPLIER_STATUS, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.SUPPLIER_STATUS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name: lang.SM_MRP_STATUS, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_STATUS'});
         
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name:'Process Code', group: "- Relation Information -",column: 'SR_P_CODES.PROCESS_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name:'Commodity Code', group: "- Relation Information -",column: 'SR_COMMODITY_STATUS.COMM_REF_NUM'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:11,name:'City', group: "- Relation Information -",column: 'G_VENDOR_SITES.CITY'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:12,name:'State', group: "- Relation Information -",column: 'G_VENDOR_SITES.STATE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:13,name:'Zip', group: "- Relation Information -",column: 'G_VENDOR_SITES.ZIP'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name: lang.PROCESS_CODE, group: lang.RELATION_INFO_GROUP,column: 'SR_P_CODES.PROCESS_CODE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name: lang.COMMODITY_CODE, group: lang.RELATION_INFO_GROUP,column: 'SR_COMMODITY_STATUS.COMM_REF_NUM'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:11,name: lang.CITY, group: lang.RELATION_INFO_GROUP,column: 'G_VENDOR_SITES.CITY'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:12,name: lang.STATE, group: lang.RELATION_INFO_GROUP,column: 'G_VENDOR_SITES.STATE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:13,name: lang.ZIP, group: lang.RELATION_INFO_GROUP,column: 'G_VENDOR_SITES.ZIP'});
 
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:14,name:'Part Number', group: "- Part Information -",column: 'SR_PART_NUMBER_STATUS.PART_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:15,name:'DUNS Number', group: "- Supplier Information -",column: 'G_VENDOR_SITES.ENTID_UN_DUNS'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:16,name:'Cage Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.ENTID_D_CAGE_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:17,name:'Business Unit', group: "- Supplier Information -",column: 'G_VENDOR.BUSINESS_UNIT'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:18,name:'SITE Code', group: "- Supplier Information -",column: 'G_VENDOR_SITES.SITE_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:19,name:'Host Id', group: "- Supplier Information -",column: 'G_VENDOR_SITES.HOST_SITE_ID'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:20,name:'Capability Code', group: "- Relation Information -",column: 'SR_P_CODES.STATUS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:14,name: lang.PART_NUMBER, group: lang.PART_INFO_GROUP,column: 'SR_PART_NUMBER_STATUS.PART_NUMBER'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:15,name: lang.DUNS_NUMBER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.ENTID_UN_DUNS'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:16,name: lang.CAGE_CODE, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.ENTID_D_CAGE_CODE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:17,name: lang.BUSINESS_UNIT, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.BUSINESS_UNIT'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:18,name: lang.SITE_CODE, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.SITE_CODE'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:19,name: lang.HOST_ID, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.HOST_SITE_ID'});
+    this.smSupplierInformationLineItem.supplierInformationList.push({id:20,name: lang.CAPABILITY_CODE, group: lang.RELATION_INFO_GROUP,column: 'SR_P_CODES.STATUS'});
     
 
-    this.smDataLabels.smSupplierName = "Supplier Name";
-    this.smDataLabels.smSupplierType = "Supplier Type";
-    this.smDataLabels.smSRCategory = "SR Category";
-    this.smDataLabels.smParentSupplier = "Parent Supplier";
-    this.smDataLabels.smSubtierSupplier = "Subtier Supplier";
-    this.smDataLabels.smSupplierStatus = "Supplier Status";
-    this.smDataLabels.smMRPStatus = "MRP Status";
-    this.smDataLabels.smParentSupplier = "Parent Supplier";
-    this.smDataLabels.smProcessCode = "Process Code";
-    this.smDataLabels.smCommodityCode = "Commodity Code";
-    this.smDataLabels.smSRCategory = "SR Category";
-    this.smDataLabels.smParentSupplier = "Parent Supplier";
-    this.smDataLabels.smCity = "City";
-    this.smDataLabels.smState = "State";
-    this.smDataLabels.smZip = "Zip";
-    this.smDataLabels.smPartNumber = "Part Number";
-    this.smDataLabels.smDUNSNumber = "DUNS Number";
-    this.smDataLabels.smCageCode = "Cage Code";
-    this.smDataLabels.smBusinessUnit = "Business Unit";
-    this.smDataLabels.smSiteCode = "Site Code";
-    this.smDataLabels.smHostId = "Host Id";
-    this.smDataLabels.smCapabilityCode = "Capability Code";
+    this.smDataLabels.smSupplierName = lang.SUPPLIER_NAME;
+    this.smDataLabels.smSupplierType = lang.SUPPLIER_TYPE;
+    this.smDataLabels.smSRCategory = lang.SR_CATEGORY;
+    this.smDataLabels.smParentSupplier = lang.PARENT_SUPPLIER;
+    this.smDataLabels.smSubtierSupplier = lang.SUBTIER_SUPPLIER;
+    this.smDataLabels.smSupplierStatus = lang.SM_SUPPLIER_STATUS;
+    this.smDataLabels.smMRPStatus = lang.SM_MRP_STATUS;
+    this.smDataLabels.smProcessCode = lang.PROCESS_CODE;
+    this.smDataLabels.smCommodityCode = lang.COMMODITY_CODE;
+    this.smDataLabels.smCity = lang.CITY;
+    this.smDataLabels.smState = lang.STATE;
+    this.smDataLabels.smZip = lang.ZIP;
+    this.smDataLabels.smPartNumber = lang.PART_NUMBER;
+    this.smDataLabels.smDUNSNumber = lang.DUNS_NUMBER;
+    this.smDataLabels.smCageCode = lang.CAGE_CODE;
+    this.smDataLabels.smBusinessUnit = lang.BUSINESS_UNIT;
+    this.smDataLabels.smSiteCode = lang.SITE_CODE;
+    this.smDataLabels.smHostId = lang.HOST_ID;
+    this.smDataLabels.smCapabilityCode = lang.CAPABILITY_CODE;
 
     this.smFilterOperationsLineItem.filterOperationsTextList = [];
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:1, name: this.vari[0].TextWhichStartsWith, group: "- TEXT -", template:"col not like 'snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:2, name: this.vari[0].TextWhichContains, group: "- TEXT -", template:"col like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:3, name: this.vari[0].TextWhichIsNotBlank, group: "- TEXT -", template:"(col is not null or col != '')"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:4, name: this.vari[0].TextWhichIsBlank, group: "- TEXT -", template:"(col is null or col = '')"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:5, name: this.vari[0].TextDoesNotContain, group: "- TEXT -", template:"col not like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:6, name: this.vari[0].TextEndsWith, group: "- TEXT -", template:"col like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:7, name: this.vari[0].TextDoesNotEndWith, group: "- TEXT -", template:"col not like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:22, name: this.vari[0].TextEquals, group: "- TEXT -", template:"col = 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:23, name: this.vari[0].TextContainedInList, group: "- TEXT -", template:"col in ('snip')"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:1, name: lang.TextWhichStartsWith, group: lang.TEXT_OP_GROUP, template:"col not like 'snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:2, name: lang.TextWhichContains, group: lang.TEXT_OP_GROUP, template:"col like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:3, name: lang.TextWhichIsNotBlank, group: lang.TEXT_OP_GROUP, template:"(col is not null or col != '')"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:4, name: lang.TextWhichIsBlank, group: lang.TEXT_OP_GROUP, template:"(col is null or col = '')"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:5, name: lang.TextDoesNotContain, group: lang.TEXT_OP_GROUP, template:"col not like '%snip%'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:6, name: lang.TextEndsWith, group: lang.TEXT_OP_GROUP, template:"col like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:7, name: lang.TextDoesNotEndWith, group: lang.TEXT_OP_GROUP, template:"col not like '%snip'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:22, name: lang.TextEquals, group: lang.TEXT_OP_GROUP, template:"col = 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:23, name: lang.TextContainedInList, group: lang.TEXT_OP_GROUP, template:"col in ('snip')"});
     this.smFilterOperationsLineItem.filterOperationsNumericList = [];
 
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:8, name: this.vari[0].NumericEquals, group: "- NUMERIC -", template:"col = snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:9, name: this.vari[0].NumericIsLessThan, group: "- NUMERIC -", template:"col < snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:10, name: this.vari[0].NumericIsGreaterThan, group: "- NUMERIC -", template:"col > snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:11, name: this.vari[0].NumericIsLessThanOrEqualTo, group: "- NUMERIC -", template:"col <= snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:12, name: this.vari[0].NumericIsGreaterThanOrEqual, group: "- NUMERIC -", template:"col >= snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:13, name: this.vari[0].NumericIsNotEqualTo, group: "- NUMERIC -", template:"col != snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:8, name: lang.NumericEquals, group: lang.NUMERIC_OP_GROUP, template:"col = snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:9, name: lang.NumericIsLessThan, group: lang.NUMERIC_OP_GROUP, template:"col < snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:10, name: lang.NumericIsGreaterThan, group: lang.NUMERIC_OP_GROUP, template:"col > snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:11, name: lang.NumericIsLessThanOrEqualTo, group: lang.NUMERIC_OP_GROUP, template:"col <= snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:12, name: lang.NumericIsGreaterThanOrEqual, group: lang.NUMERIC_OP_GROUP, template:"col >= snip"});
+    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:13, name: lang.NumericIsNotEqualTo, group: lang.NUMERIC_OP_GROUP, template:"col != snip"});
     this.smFilterOperationsLineItem.filterOperationsDateList = [];
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:14, name: this.vari[0].DateIsBefore, group: "- DATE -", template:"col < 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:15, name: this.vari[0].DateIsAfter, group: "- DATE -", template:"col > 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:16, name: this.vari[0].DateIsOn, group: "- DATE -", template:"col = 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:17, name: this.vari[0].DateIsBetween, group: "- DATE -", template:"col BETWEEN 'snip' AND 'snip1'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:14, name: lang.DateIsBefore, group: lang.DATE_OP_GROUP, template:"col < 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:15, name: lang.DateIsAfter, group: lang.DATE_OP_GROUP, template:"col > 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:16, name: lang.DateIsOn, group: lang.DATE_OP_GROUP, template:"col = 'snip'"});
+    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:17, name: lang.DateIsBetween, group: lang.DATE_OP_GROUP, template:"col BETWEEN 'snip' AND 'snip1'"});
      
     this.smFilterOperationsLineItem.filterOperationsMRPStatusList = [];
-    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:18, name: 'is blank', group: "- MRP Status -", template:"col is blank or col is null"});
-    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:19, name: 'equals A', group: "- MRP Status -", template:"col = 'A'"});
-    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:20, name: 'equals D', group: "- MRP Status -", template:"col = 'D'"});
-    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:21, name: 'equals U', group: "- MRP Status -", template:"col = 'U'"});    
+    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:18, name: lang.MRP_IS_BLANK, group: lang.MRP_OP_GROUP, template:"col is blank or col is null"});
+    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:19, name: lang.MRP_A, group: lang.MRP_OP_GROUP, template:"col = 'A'"});
+    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:20, name: lang.MRP_D, group: lang.MRP_OP_GROUP, template:"col = 'D'"});
+    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:21, name: lang.MRP_U, group: lang.MRP_OP_GROUP, template:"col = 'U'"});    
 
     this.smFilterOperationsLineItem.srList = [];
     this.idMaker = 1001;
@@ -1009,7 +1029,7 @@ populateCodes() {
         this.smFilterOperationsLineItem.src = [];
         for(var i=0; i < this.smFilterOperationsLineItem.srList.length; i++){
             this.smFilterOperationsLineItem.src.push(
-                {id: this.idMaker++, name: this.smFilterOperationsLineItem.srList[i].srCategory, group: "- SR Category - ", template: "col = 'snip'"});
+                {id: this.idMaker++, name: this.smFilterOperationsLineItem.srList[i].srCategory, group: lang.SR_CAT_OP_GROUP, template: "col = 'snip'"});
         }
     })
 

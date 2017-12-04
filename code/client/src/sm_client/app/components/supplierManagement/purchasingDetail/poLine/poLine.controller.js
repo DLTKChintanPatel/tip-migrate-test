@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridSta
 
 class PoLineController extends PurchasingDetailController{
     constructor(poLineService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
-        super(poLineService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
+        super(poLineService, dataService,  suppliermanagementdomain, $state,$stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.poLineService = poLineService;   

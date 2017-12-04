@@ -142,7 +142,7 @@ class ComponentController {
         let userDatas = this.dataService.getUser().getUserData();
         userDatas.businessUnit = BU;
         let params = {
-            loginId : usersDatas.getLoginId(),
+            loginId : userDatas.getLoginId(),
             businessUnit : BU
         }
         this.dataService.getDefaultVNumbers(params).then(data => {
@@ -689,22 +689,6 @@ class ComponentController {
                 }
             }
         });
-    }
-
-    getSupplierQuery() {
-        let userData = this.dataService.getUser().getUserData();
-        var suppliers =  userData.suppliers;
-        var result = "";
-        for ( let supplier in suppliers ) {
-            let temp = supplier.replace(/'/g, "''");
-            result = result.length ? result + ", '" + temp + "'" : "'" + temp + "'" ;
-        }
-        let query = {
-            "columnValue": 2,
-			"operationValue": 23,
-			"criteriaValue": result
-        }
-        return query;
     }
 
 }

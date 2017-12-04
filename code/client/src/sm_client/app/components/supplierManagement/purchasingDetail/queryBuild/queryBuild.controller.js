@@ -5,7 +5,7 @@ import GridController from '../../../grid/grid.controller';
 
 class QueryBuildController extends PurchasingDetailController{
     constructor(queryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
-        super(queryBuildService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
+        super(queryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.queryBuildService = queryBuildService;   
