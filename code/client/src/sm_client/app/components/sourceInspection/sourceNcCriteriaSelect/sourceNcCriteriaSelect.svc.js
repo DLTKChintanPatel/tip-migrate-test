@@ -53,6 +53,9 @@ class sourceNcCriteriaSelectService {
        return columns;
    }
 
+   getNcRecord(request) {
+        return this.dataService.getNcRecord(request).then(result => result.data);
+    }
 
     static factory(dataService) {
         return new sourceNcCriteriaSelectService(dataService);

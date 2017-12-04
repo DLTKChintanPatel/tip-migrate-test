@@ -23,6 +23,7 @@ class DataService {
         this.pageIndex;
         this.childIndex=0;
         this.woListState={};
+        this.ncData = {};
         this.hasLangObj = false;
          
         this.systemDelimiter = '';
@@ -1825,7 +1826,15 @@ class DataService {
         return this.doPut('/supplierMaster/getVNumbers', params);
     }
 
-    getDefaultVNumbers(params){
+    setNcData(result){
+        this.ncData = result;
+    }
+
+    getNcData(){
+        return this.ncData;
+    }
+
+	getDefaultVNumbers(params){
         return this.doPut('/supplierMaster/getDefaultVNumbers', params);
     }
     
