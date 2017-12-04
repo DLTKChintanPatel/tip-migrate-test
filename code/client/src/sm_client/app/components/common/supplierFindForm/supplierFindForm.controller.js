@@ -1,0 +1,176 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+
+class SupplierFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'supplierFindForm';
+        this.dataService = dataService
+        this.supplierListGridContainer = 'supplierListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.supplierListGridConfig = this.getSupplierListGridConfig();
+        this.supplierListGridData = [];
+        this.findForm ={}
+        this.findForm.certified = 'F';
+        this.findForm.mfgOnly = 'F';
+
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findSuppliers(){
+        openTab(event, 'findSupplierQueryResult')
+        if(this.findForm.dateLastSurvayedFrom && !this.findForm.dateLastSurvayedTo){
+            this.findForm.dateLastSurvayedTo = this.findForm.dateLastSurvayedFrom
+        }
+        this.supplierListGridData = [];
+        let params ={
+            supplier:this.findForm.supplier,
+            siteCode:this.findForm.siteCode,
+            supplierName: this.findForm.supplierName,
+            supplierName2: this.findForm.supplierName2,
+            srCategory: this.findForm.srCategory,
+            city: this.findForm.city,
+            state: this.findForm.state,
+            purchasingContact: this.findForm.purchasingContact,
+            qualityContact: this.findForm.qualityContact,
+            supplierType: this.findForm.supplierType,
+            dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
+            dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
+            certified: this.findForm.certified,
+            mrpStatus: this.findForm.mrpStatus,
+            mfgOnly: this.findForm.mfgOnly,
+            parentSupplierId: this.findForm.parentSupplierId,
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getSupplierList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.supplierListGridData = data.data.gVendorDataList;
+            }
+        });
+    }
+
+    getSupplierListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getSupplierListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.supplierListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.supplierRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.supplierRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getSupplierListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'supplierNumber',
+                caption: lang.NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'vName',
+                caption: lang.NAME,
+            },
+            {
+                alignment: 'center',
+                dataField: 'subtierType',
+                caption: lang.SM_SUPPLIER_TYPE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'vStatus',
+                caption: lang.MRP_STATUS,
+            },
+            {
+                alignment: 'center',
+                dataField: 'parentVNumber',
+                caption: lang.PARENT_SUPPLIER_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'toolMfgOnly',
+                caption: lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'issuingAgencyCode',
+                caption: lang.ISSUING_AGENCY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'enterprizeIdentifier',
+                caption: lang.ENTERPRIZE_IDENTIFIER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+        ]
+
+        return columns;
+    }
+
+    supplierGridClickOK(){
+        parentScope.supplierFindFormGridClickOK(this.supplierRowData.supplierNumber);
+        parentScope.validateSupplierAndGetSiteCodes();
+    }
+
+    supplierGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.supplierRowData = {}
+    }
+
+    
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        let date = new Date(dateObj);
+        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+        return frmtDate;
+    }
+
+}
+
+export function openSupplierFindForm(pageScope){
+    openTab(event, 'findSupplierQuery')
+    parentScope = pageScope;
+    // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
+}
+
+export default SupplierFindFormController;

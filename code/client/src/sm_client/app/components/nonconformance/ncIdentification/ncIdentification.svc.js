@@ -74,6 +74,164 @@ class ncIdentificationService {
         return columns;
     }
 
+    getSupplierListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'supplierNumber',
+                caption: lang.NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'vName',
+                caption: lang.NAME,
+            },
+            {
+                alignment: 'center',
+                dataField: 'subtierType',
+                caption: lang.SM_SUPPLIER_TYPE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'vStatus',
+                caption: lang.MRP_STATUS,
+            },
+            {
+                alignment: 'center',
+                dataField: 'parentVNumber',
+                caption: lang.PARENT_SUPPLIER_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'toolMfgOnly',
+                caption: lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY,
+            },
+            {
+                alignment: 'center',
+                dataField: 'issuingAgencyCode',
+                caption: lang.ISSUING_AGENCY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'enterprizeIdentifier',
+                caption: lang.ENTERPRIZE_IDENTIFIER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+        ]
+
+        return columns;
+    }
+
+    // getAssigneeListGridColumns(lang){
+    //     let columns = [
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'departmentCode',
+    //             caption: lang.DEPARTMENT_CODE,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'departmentName',
+    //             caption: lang.DEPARTMENT_NAME,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'departmentNumber',
+    //             caption: lang.DEPARTMENT_NUMBER,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'modelNumber',
+    //             caption: lang.MODEL_NUMBER,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'commodityCode',
+    //             caption: lang.COMMODITY_CODE,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'loginId',
+    //             caption: lang.LOGIN_ID,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'forceLoginIdUse',
+    //             caption: lang.FORCE_LOGINID_USE,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'apprGrp',
+    //             caption: lang.APPR_GRP,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'groupName',
+    //             caption: lang.GRP_NAME,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'description',
+    //             caption: lang.DESCRIPTION,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'ncEscalationEmailUser',
+    //             caption: lang.NC_ESCALATION_EMAIL_USER,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'firstName',
+    //             caption: lang.FIRST_NAME,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'lastName',
+    //             caption: lang.LAST_NAME,
+    //         },
+
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'telephone',
+    //             caption: lang.TELEPHONE_NUMBER,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'email',
+    //             caption: lang.EMAIL,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'titleOccupation',
+    //             caption: lang.TITLE_OCCUPATION,
+    //         },
+    //         {
+    //             alignment: 'center',
+    //             dataField: 'businessUnit',
+    //             caption: lang.BUSINESS_UNIT,
+    //         },
+    //     ]
+
+    //     return columns;
+          
+    // }
+
+    findAssignee(params){
+        return this.dataService.findAssigneeList(params).then(result => result.data);
+    }
+
+    getSupplierList(params){
+        return this.dataService.getSupplierList(params).then(result => result.data);
+    }
+
+    validateSupplier(params){
+        return this.dataService.getSupplierName(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new ncIdentificationService(dataService);
     }

@@ -1,0 +1,352 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+var fromModuleScreen = "";
+
+
+class ReassigneeFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'assigneeFindForm';
+        this.dataService = dataService
+        this.assigneeListGridContainer = 'assigneeListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+
+    }
+    
+    initialize(){
+        this.assigneeListGridConfig = this.getAssigneeListGridConfig();
+        this.assigneeListGridData = [];
+        this.assigneeFindForm = {}
+        this.searchBy = 'personOrApprGroup';
+        this.isNewAssigneeValid = false
+        this.errorShow = false
+    }
+
+    clearFieldsForAssigneeFindForm(){
+        this.assigneeFindForm = {}
+        this.assigneeRowData ={}
+    }
+
+    findAssigneeModalClickCancel(){
+        angular.element('#findAssigneeModel').modal('hide');
+        angular.element('#reassignModel').modal('show');
+
+    }
+
+    queryToFindAssignee(){
+        openTab(event, 'findAssigneeQueryResult')
+        this.assigneeRowData ={}
+        let params = {
+            isSearchByPerson: this.searchBy == 'personOrApprGroup'? true: false,
+            isSearchByCommCode: this.searchBy == 'commCode'? true: false,
+            isSearchByEndUsePartModelNumber: this.searchBy == 'endUsePartOrModelNum'?  true: false,
+            departmentNumber:this.assigneeFindForm.departmentNumber,
+            loginId: this.assigneeFindForm.loginId,
+            apprGrp: this.assigneeFindForm.apprGrp,
+            description: this.assigneeFindForm.description,
+            firstName: this.assigneeFindForm.firstName,
+            lastName: this.assigneeFindForm.lastName,
+            email: this.assigneeFindForm.email,
+            businessUnit: this.userData.businessUnit,
+            commodityCode: this.assigneeFindForm.commodityCode,
+            title: this.assigneeFindForm.title,
+            endUsePartNum: this.assigneeFindForm.endUsePartNum,
+        }
+        this.dataService.findAssigneeList(params).then(data => {
+            if(data.data.message){
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.assigneeListGridData = data.data.assigneeRecordList;
+            }
+        })
+    }
+
+    getAssigneeListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = []
+        gridConfig['columns'] = this.getAssigneeListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.assigneeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.assigneeRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.assigneeRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getAssigneeListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'departmentCode',
+                caption: lang.DEPARTMENT_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'departmentName',
+                caption: lang.DEPARTMENT_NAME,
+            },
+            {
+                alignment: 'center',
+                dataField: 'departmentNumber',
+                caption: lang.DEPARTMENT_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'modelNumber',
+                caption: lang.MODEL_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'commodityCode',
+                caption: lang.COMMODITY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'loginId',
+                caption: lang.LOGIN_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'forceLoginIdUse',
+                caption: lang.FORCE_LOGINID_USE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'apprGrp',
+                caption: lang.APPR_GRP,
+            },
+            {
+                alignment: 'center',
+                dataField: 'groupName',
+                caption: lang.GRP_NAME,
+            },
+            {
+                alignment: 'center',
+                dataField: 'description',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncEscalationEmailUser',
+                caption: lang.NC_ESCALATION_EMAIL_USER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'firstName',
+                caption: lang.FIRST_NAME,
+            },
+            {
+                alignment: 'center',
+                dataField: 'lastName',
+                caption: lang.LAST_NAME,
+            },
+
+            {
+                alignment: 'center',
+                dataField: 'telephone',
+                caption: lang.TELEPHONE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'email',
+                caption: lang.EMAIL,
+            },
+            {
+                alignment: 'center',
+                dataField: 'titleOccupation',
+                caption: lang.TITLE_OCCUPATION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+        ]
+
+        return columns;
+          
+    }
+
+    reassignCmntOkClick(){
+        if(fromModuleScreen == "NC" && parentScope.ncType.forceReassignComment == 'T'){
+            if(!this.reassignComntText || this.reassignComntText.length == 0){
+                $("#reassignCmntTextArea").css("border-color","red");
+                return
+            }
+        }
+        else if(fromModuleScreen == "CA" && parentScope.caType.forceReassignComment == 'T'){
+            if(!this.reassignComntText || this.reassignComntText.length == 0){
+                $("#reassignCmntTextArea").css("border-color","red");
+                return
+            }
+        }
+        if(!this.userData.restrictSupplier && !this.newWhoResp){
+            $("#newAssignee").css("border-color","red");
+            this.errorShow = true
+            return
+        }
+        
+        angular.element('#reassignModel').modal('hide');
+        this.reassign(); 
+        
+    }
+
+    reassignCmntCancelClick(){
+        this.reassignComntText ="";
+        this.newWhoResp = ""
+        this.isNewAssigneeValid = false;
+        this.errorShow = false
+        $("#newAssignee").css("border-color","");
+        angular.element('#reassignModel').modal('hide');
+    }
+
+    findAssignee(){
+        angular.element('#reassignModel').modal('hide');
+        angular.element('#findAssigneeModel').modal('show');
+    }
+
+    assigneeGridClickOK(){
+        if(this.assigneeRowData){
+            if(this.assigneeFindForm.apprGrp || this.assigneeFindForm.description){
+                this.newWhoResp = this.assigneeRowData.apprGrp;
+            }
+            else{
+                this.newWhoResp = this.assigneeRowData.loginId;
+            }
+        }
+        
+        // this.clearFieldsForAssigneeFindForm();
+        this.isNewAssigneeValid = true;
+        angular.element('#findAssigneeModel').modal('hide');
+        angular.element('#reassignModel').modal('show');
+    }
+
+    reassign(){
+        if(fromModule == "NC"){
+            this.reassignNc();
+        }
+        else if(fromModule == "CA"){
+            this.reassignCa();
+        }
+    }
+
+    reassignNc(){
+        if(!this.isNullOrEmpty(parentScope.ncRecord.ncsn)){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                supplierNumber: parentScope.ncRecord.ncSupplier,
+                ncsn: parentScope.ncRecord.ncsn,
+                reassignComntText: this.reassignComntText,
+                newNcWhoResp: this.newWhoResp,
+                isSupplier: this.userData.restrictSupplier? true: false
+            }
+            this.dataService.reassignNc(params).then(data =>{
+                if(data.data.message){
+                    parentScope.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    parentScope.updateNcRecordFieldAfterReassign(data.data.ncRecord);
+                    parentScope.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            parentScope.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    reassignCa(){
+        if(!this.isNullOrEmpty(parentScope.caRecord.casn)){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                supplierNumber: parentScope.caRecord.caSupplier,
+                casn: parentScope.caRecord.casn,
+                reassignComntText: this.reassignComntText,
+                newCaWhoResp: this.newWhoResp,
+                isSupplier: this.userData.restrictSupplier? true: false
+            }
+            this.dataService.reassignCa(params).then(data =>{
+                if(data.data.message){
+                    parentScope.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    parentScope.updateNcRecordFieldAfterReassign(data.data.caRecord);
+                    parentScope.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            parentScope.warningMessage = this.vari[0].SAVE_CA_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    validateAssignee(){
+        let params ={
+            loginId: this.newWhoResp,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.validateAssignToData(params, true).then(data =>{
+            if(data.data.message){
+                parentScope.warningMessage = data.data.message;
+                $("#newAssignee").css("border-color","red");
+                this.isNewAssigneeValid = false
+                this.errorShow = true
+            }
+            else{
+                $("#newAssignee").css("border-color","");
+                this.isNewAssigneeValid = true
+                this.errorShow = false
+            }
+        });
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+}
+
+export function openReassignModal(parentType, pageScope, fromModule){
+    openTab(event, 'findAssigneeQuery')
+    parentScope = pageScope;
+    fromModuleScreen = fromModule
+    if(fromModule == "NC" && pageScope.ncType.reasCmntPrmpt != 'T'){
+        $('#commentSection').hide();
+    }
+    else if(fromModule == "CA" && pageScope.caType.reasCmntPrmpt != 'T'){
+        $('#commentSection').hide();
+    } //add condition for CA Comment parameter
+    
+}
+
+export default ReassigneeFindFormController;

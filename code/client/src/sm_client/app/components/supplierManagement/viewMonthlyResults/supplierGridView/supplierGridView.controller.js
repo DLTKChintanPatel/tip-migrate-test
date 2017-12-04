@@ -12,6 +12,7 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
         this.dataService = dataService;  
         this.supplierGridViewService = supplierGridViewService;   
         this.vari = this.dataService.returnLanguage(); 
+        $log.info("leavingState: " + this.leavingState);
  
         this.gridContainer = "supplierGridViewGridView";
         this.supplierViewMonthListGenericName = this.enums.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME;
@@ -28,11 +29,17 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
         
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
-        });  
+        }); 
+
+        $log.info("monthlyLoaded: " + this.supplierGridViewService.monthlyLoaded);
+        if ( ! this.supplierGridViewService.monthlyLoaded ) {
+            $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
+            this.supplierGridViewService.getDefaultResultsData(this.dataService.getUser().getUserData().suppliers);
+        }
         this.mapSource = new DevExpress.data.DataSource({
             store: this.supplierGridViewService.monthlyResultList,
             paginate: false
-        });               
+        });
     }
 
     listGridConfig(){
@@ -73,24 +80,6 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierViewMonthListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierViewMonthListGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;   
-    }
-
-
-    getQueryData(){
-        this.supplierGridViewService.getMonthlyResultsData(); 
-    }
-
-    clearFields(){
-        this.supplierGridViewService.resetMonthlyResultsDataFilters();
-    }
-
-    getParamBase(){
-        let userData = this.dataService.getUser().getUserData();
-        return {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
-                "partNumber" : this.partNumber
-        } 
     }
     
 }

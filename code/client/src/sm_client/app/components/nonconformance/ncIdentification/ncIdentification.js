@@ -11,9 +11,11 @@ import ncIdentificationComponent from './ncIdentification.component';
 import ncIdentificationService from './ncIdentification.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
+import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 
 let ncIdentification = angular.module('ncIdentification', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

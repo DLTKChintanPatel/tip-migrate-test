@@ -1313,6 +1313,11 @@ class DataService {
             return this.doPut('ca/saveTaskPlans', params, hideLoadPanel);
         }
     }
+
+    reassignCa(params){
+        return this.doPut('ca/reassigCorrectiveAction', params);
+    }
+
     //Nonconformance
     getNcList(params){
         return this.doPut('nc/list', params);
@@ -1324,6 +1329,10 @@ class DataService {
 
     getNcTypeList(params){
         return this.doPut('nc/getNcTypes', params);
+    }
+
+    getSupplierList(params){
+        return this.doPut('find/supplierList', params);
     }
 
     saveNcIdentification(params){
@@ -1440,8 +1449,17 @@ class DataService {
         return this.doPut('nc/reassigNonconformance', params);
     }
 
-    validateAssignToData(params){
+    findAssigneeList(params){
+        return this.doPut('find/Assignee', params);
+    }
+
+    validateAssignToData(params , hideLoadPanel){
+        if(hideLoadPanel){
+            return this.doPut('nc/validateAssignTo', params, hideLoadPanel);
+        }
+        else{
             return this.doPut('nc/validateAssignTo', params);
+        }   
     }
 
     getApprovalData(params){
@@ -1524,7 +1542,7 @@ class DataService {
     }
 
     getSupplierName(params){
-        return this.doPut('/SupplierPerformance/validateSupplier',params);
+        return this.doPut('/SupplierPerformance/validateSupplier', params, true);
     }
     
     getSurveyRecord(params){
@@ -1814,6 +1832,10 @@ class DataService {
 
     getNcData(){
         return this.ncData;
+    }
+
+	getDefaultVNumbers(params){
+        return this.doPut('/supplierMaster/getDefaultVNumbers', params);
     }
     
     static factory($q, $http, restService) {

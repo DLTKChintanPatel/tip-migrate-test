@@ -59,25 +59,8 @@
     </div>
 </div>
 
-<!-- Reassign model -->
-<div class="modal" id="reassignModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-sm-12 "> 
-                            <div ng-attr-title="{{vm.vari[0].OK }}" class="fixed-length" style="width: 160px;"> {{ vm.vari[0].ENTER_REASSIGNMENT_COMMENT }}</div>
-                            <textarea id="reassignCmntTextArea" ng-model="vm.reassignComntText" class="form-control"></textarea>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.reassignCmntCancelClick()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>                    
-                    <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.reassignCmntOkClick()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-                </div>
-            </div>
-        </div>
-    </div>
+<!-- Reassign and Find Assignee model -->
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
 <!-- loginIdModal model -->
 <div class="modal" id="loginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

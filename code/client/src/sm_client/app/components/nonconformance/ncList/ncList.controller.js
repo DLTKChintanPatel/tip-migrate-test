@@ -155,7 +155,7 @@ class NcListController extends NonconformanceController {
         gridConfig['onRowClick'] = (e) => {
             if ( gridDoubleClick(e) ) {
                 this.ncTypeSelectOkClick();
-        }
+            }
         }
         gridConfig['onKeyDown'] = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);

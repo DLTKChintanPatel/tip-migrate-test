@@ -24,6 +24,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
         this.isFromCaUIConfig = false;
+        this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
         $scope.$on('tip:logout', (event) => {
             $log.info("caDiscrepancy tip:logout");
             this.removeOrAddListeners(false);
@@ -1197,6 +1198,72 @@ class caDiscrepancyController extends CorrectiveActionController {
     /** Convert all string date into javascript object to display in UI*/
     formatDate(){
         this.caLineItem.dateContainmentDue = this.caLineItem.dateContainmentDue? this.frmtDateToDate(this.caLineItem.dateContainmentDue) : null;
+    }
+
+    reassignCaPrompt(){
+        if(!this.isNullOrEmpty(this.caRecord.casn)){
+            if(this.caType.reasCmntPrmpt == 'T' || !this.userData.restrictSupplier){
+                angular.element('#reassignModel').modal('show');
+                openReassignModal(this.caType, this, "CA");
+            }
+            else{
+                this.reassignCa();
+            }
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_CA_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    reassignCa(){
+        if(!this.isNullOrEmpty(this.caRecord.casn) && this.caRecord.casn != 0){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                supplierNumber: this.caRecord.caSupplier,
+                casn: this.caRecord.casn,
+                reassignComntText: this.reassignComntText? this.reassignComntText : null ,
+                newCaWhoResp:null,
+                isSupplier: this.userData.restrictSupplier? true: false
+            }
+            this.dataService.reassignCa(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.updateNcRecordFieldAfterReassign(data.data.caRecord);
+                    this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_CA_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    updateNcRecordFieldAfterReassign(caRecord){
+        this.caRecord.whoModified = caRecord.whoModified
+        this.caRecord.dateModified = caRecord.dataModified
+        this.caRecord.revision = caRecord.revision
+        this.caRecord.nextEscDate = caRecord.nextEscDate
+        this.caRecord.lastEscLoginId = caRecord.lastEscLoginId
+        this.caRecord.caWhoResp = caRecord.caWhoResp
+        this.caRecord.correctPk = caRecord.correctPk
+        super.setHeaderInfo(this.caRecord, this.parentScope);
+    }
+
+    
+    isNullOrEmpty(field){
+        if(!field){
+            if(field == 0){
+                return false;
+            }
+            return true;
+        }
+        return false
     }
 
     cleanup(eventType) {  

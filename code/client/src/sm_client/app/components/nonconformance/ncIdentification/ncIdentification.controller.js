@@ -3,6 +3,8 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData } from '../../grid/grid.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller' 
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -14,6 +16,9 @@ class NcIdentificationController extends NonconformanceController {
         this.ncIdentificationService = ncIdentificationService;
         this.traceByLotGridContainer = 'traceByLotGridContainer';
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
+        this.supplierListGridContainer = 'supplierListGridContainer';
+        this.assigneeListGridContainer = 'assigneeListGridContainer';
+        this.supplierListGridData = [];
         this.parentScope = $scope.$parent.$parent.vm;
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
@@ -149,7 +154,7 @@ class NcIdentificationController extends NonconformanceController {
             if(this.ncRecord.ncPo){
                 this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
             }
-            this.ncRecord.ncSupplier = this.ncRecord.ncSupplier? this.ncRecord.ncSupplier : this.userData.restrictSupplier;
+            this.ncRecord.ncSupplier = this.ncRecord.ncSupplier;
             this.ncRecord.businessUnit = this.ncRecord.businessUnit? this.ncRecord.businessUnit : this.userData.businessUnit;
             this.ncRecord.ncType = this.ncRecord.ncType? this.ncRecord.ncType : this.domain.getNcType().typeCode;
             this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
@@ -260,59 +265,39 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     reassignNcPrompt(){
-        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            if(this.ncType.reasCmntPrmpt == 'T'){
+        // if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+            if(this.ncType.reasCmntPrmpt == 'T' || !this.userData.restrictSupplier){
                 angular.element('#reassignModel').modal('show');
+                openReassignModal(this.ncType, this, "NC");
             }
             else{
                 this.reassignNc();
             }
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
-        }
+        // }
+        // else{
+        //     this.warningMessage = this.vari[0].SAVE_NC_FIRST
+        //     angular.element('#warningMess').modal('show');
+        // }
     }
-
-    reassignCmntOkClick(){
-        if(this.ncType.forceReassignComment == 'T'){
-            if(!this.reassignComntText || this.reassignComntText.length == 0){
-                $("#reassignCmntTextArea").css("border-color","red");
-                return
-            }
-            else{
-                angular.element('#reassignModel').modal('hide');
-                this.reassignNc(); 
-            }
-        }
-        else{
-            angular.element('#reassignModel').modal('hide');
-            this.reassignNc(); 
-        }
-    }
-
-    reassignCmntCancelClick(){
-        this.reassignComntText ="";
-        angular.element('#reassignModel').modal('hide');
-    }
-
 
     reassignNc(){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             let params = {
                 businessUnit: this.userData.businessUnit,
-                supplierNumber: this.userData.restrictSupplier,
+                supplierNumber: this.ncRecord.ncSupplier,
                 ncsn: this.ncRecord.ncsn,
-                reassignComntText: this.reassignComntText
+                reassignComntText: this.reassignComntText? this.reassignComntText : null,
+                newNcWhoResp: null,
+                isSupplier: this.userData.restrictSupplier? true: false
             }
-            this.ncIdentificationService.reassignNc(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message;
+            this.dataService.reassignNc(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
                     angular.element('#warningMess').modal('show');
                 }
                 else{
-                    this.updateNcRecordFieldAfterReassign(data.ncRecord);
-                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + this.ncRecord.ncWhoResp;
+                    this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
+                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
                     angular.element('#warningMess').modal('show');
                 }
             });
@@ -324,12 +309,12 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     updateNcRecordFieldAfterReassign(ncRecord){
-        this.ncRecord.whoModified = ncRecord.whoModified,
-        this.ncRecord.dateModified = ncRecord.dataModified,
-        this.ncRecord.revision = ncRecord.revision,
-        this.ncRecord.nextEscDate = ncRecord.nextEscDate,
-        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
-        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
+        this.ncRecord.whoModified = ncRecord.whoModified
+        this.ncRecord.dateModified = ncRecord.dataModified
+        this.ncRecord.revision = ncRecord.revision
+        this.ncRecord.nextEscDate = ncRecord.nextEscDate
+        this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId
+        this.ncRecord.ncWhoResp = ncRecord.ncWhoResp
         this.ncRecord.nonconformPk = ncRecord.nonconformPk
         super.setHeaderInfo(this.ncRecord, this.parentScope);
     }
@@ -374,14 +359,16 @@ class NcIdentificationController extends NonconformanceController {
     validateRequiredFields() {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         let isValid = false;
-        if(this.ncRecord.ncSummary || !this.lookUpUIElementById["ncSummary"].isRequired ){
-            if(this.ncRecord.siteCode || !this.lookUpUIElementById["siteCode"].isRequired){
-                if(this.ncRecord.ncDrawNum || !this.lookUpUIElementById["ncDrawNum"].isRequired){
-                    if(this.ncRecord.ncDrawRev || !this.lookUpUIElementById["ncDrawRev"].isRequired){
-                        if(this.ncRecord.ncPo || !this.lookUpUIElementById["ncPo"].isRequired){
-                            if(this.ncRecord.ncLn || !this.lookUpUIElementById["ncLn"].isRequired){
-                                if(this.ncRecord.ncQtyInsp != false || this.ncRecord.ncQtyInsp == 0   || !this.lookUpUIElementById["ncQtyInsp"].isRequired){
-                                    isValid = true;
+        if(this.ncRecord.ncSupplier || !this.lookUpUIElementById["ncSupplier"].isRequired){
+            if(this.ncRecord.ncSummary || !this.lookUpUIElementById["ncSummary"].isRequired ){
+                if(this.ncRecord.siteCode || !this.lookUpUIElementById["siteCode"].isRequired){
+                    if(this.ncRecord.ncDrawNum || !this.lookUpUIElementById["ncDrawNum"].isRequired){
+                        if(this.ncRecord.ncDrawRev || !this.lookUpUIElementById["ncDrawRev"].isRequired){
+                            if(this.ncRecord.ncPo || !this.lookUpUIElementById["ncPo"].isRequired){
+                                if(this.ncRecord.ncLn || !this.lookUpUIElementById["ncLn"].isRequired){
+                                    if(this.ncRecord.ncQtyInsp != false || this.ncRecord.ncQtyInsp == 0   || !this.lookUpUIElementById["ncQtyInsp"].isRequired){
+                                        isValid = true;
+                                    }
                                 }
                             }
                         }
@@ -401,6 +388,7 @@ class NcIdentificationController extends NonconformanceController {
     /**Draw red borders around required fields. */
     drawRedBorders() {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
+        this.lookUpUIElementById["ncSupplier"].drawRedBorder = true;
         if(this.lookUpUIElementById["ncSummary"].isRequired && !this.ncRecord.ncSummary){
             this.lookUpUIElementById["ncSummary"].drawRedBorder = true;
         }else{
@@ -422,6 +410,18 @@ class NcIdentificationController extends NonconformanceController {
         }else{
             this.lookUpUIElementById["ncQtyInsp"].drawRedBorder = false;
         }
+
+        if(this.lookUpUIElementById["ncQtyNc"].isRequired && !this.ncRecord.ncQtyNc){
+            this.lookUpUIElementById["ncQtyNc"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["ncQtyNc"].drawRedBorder = false;
+        }
+
+        if(this.lookUpUIElementById["ncLotQty"].isRequired && !this.ncRecord.ncLotQty){
+            this.lookUpUIElementById["ncQtyNc"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["ncLotQty"].drawRedBorder = false;
+        }
         
     }
 
@@ -432,6 +432,7 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById["ncDrawRev"].drawRedBorder = false;
         this.lookUpUIElementById["ncQtyNc"].drawRedBorder = false;
         this.lookUpUIElementById["ncQtyInsp"].drawRedBorder = false;
+        this.lookUpUIElementById["ncSupplier"].drawRedBorder = false;
     }
 
     popUpTracebilityModal(){
@@ -835,6 +836,7 @@ class NcIdentificationController extends NonconformanceController {
                 bindValue: "ncPo",
                 cssClass: 'uppercase',
                 ngChangeEventName: "dataModified",
+                ngBlurEventName: "lookUpPart"
             },   
             {
                 id: "ncCommodity",
@@ -855,19 +857,22 @@ class NcIdentificationController extends NonconformanceController {
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncLn",
-                // ngBlurEventName: "lookUpPart",
+                ngBlurEventName: "lookUpPart",
                 ngChangeEventName: "dataModified",
             },
             {
                 id: "ncSupplier",
-                elementType: "dropdown",
+                elementType: this.userData.restrictSupplier? "dropdown": "searchableinput",
                 displayLabelID: "SUPPLIER",
+                isRequired: true,
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncSupplier",
                 dropdownselection: "supplierList",
-                ngChangeEventName:"updateSiteCode"
+                ngChangeEventName: "updateSiteCode",
+                ngClickEventName: "openNcSupplierFindForm",
+                ngBlurEventName: "lookUpPart"
             },
             {
                 id: "releaseNum",
@@ -1068,8 +1073,8 @@ class NcIdentificationController extends NonconformanceController {
         if(this.isNcCreating){
             this.ncRecord.ncInspector = this.userData.loginId;
             this.ncRecord.ncDateCreat = this.getCurrentDate();
-            this.ncRecord.ncSupplier = this.userData.restrictSupplier;
-            this.ncRecord.siteCode = this.userData.restrictSupplierSite;
+            // this.ncRecord.ncSupplier = this.userData.restrictSupplier;
+            // this.ncRecord.siteCode = this.userData.restrictSupplierSite;
             this.ncRecord.customerNumber = this.userData.restrictCustomer;
         }  
         this.formatDate();
@@ -1117,11 +1122,11 @@ class NcIdentificationController extends NonconformanceController {
     //     this.$state.go('app.auditprocess.auditidentification', params);
     // }
 
-     lookUpPart() {
+    lookUpPart() {
         console.log('ngblur');
-        if(this.ncRecord.ncPo && this.ncRecord.ncLn &&  (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)){
+        if(this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn &&  (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && this.ncRecord.ncSupplier){
             let params = {
-                supplierNum: this.userData.restrictSupplier,
+                supplierNum: this.ncRecord.ncSupplier,
                 businessUnit: this.userData.businessUnit,
                 poNumber: (this.ncRecord.ncPo).toUpperCase(),
                 poLine: this.ncRecord.ncLn,
@@ -1169,11 +1174,11 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 });
         }
-        else{
-            this.warningMessage = this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
-            angular.element('#warningMess').modal('show');
-            // $("#releaseNum").focus();
-        }
+        // else{
+        //     this.warningMessage = this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
+        //     angular.element('#warningMess').modal('show');
+        //     // $("#releaseNum").focus();
+        // }
     }
 
     /** Save UI layout configuration into the database */
@@ -1392,13 +1397,112 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     updateSiteCode(){
-        this.ncRecord.siteCodeList = [];
-        let ncSupplier =  this.ncRecord.ncSupplier;
-        for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
-            this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
-          }
+        if(this.userData.restrictSupplier){
+            this.ncRecord.siteCodeList = [];
+            let ncSupplier =  this.ncRecord.ncSupplier;
+            for (var i in this.userData.supplierSiteCodeMap[ncSupplier]) {
+                this.ncRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[ncSupplier][i]);
+            }
+        }
+        else{
+            this.validateSupplierAndGetSiteCodes()
+        }
+    }
+
+    validateSupplierAndGetSiteCodes(){
+        if(this.ncRecord && this.ncRecord.ncSupplier){
+            let params ={ 
+                businessUnit: this.userData.businessUnit,
+                supplier: this.ncRecord.ncSupplier
+            }
+            this.ncIdentificationService.validateSupplier(params).then(data=>{
+                this.ncRecord.siteCodeList = data.siteCodeList;
+            })
+        }
 
     }
+
+    openNcSupplierFindForm(){
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this, "ncRecord.ncSupplier");
+    }
+
+    supplierFindFormGridClickOK(supplierNumber){
+        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.ncRecord.ncSupplier = supplierNumber
+    }
+
+    // clearFields(){
+    //     this.findForm ={}
+    //     this.supplierRowData = {}
+    // }
+    
+    // findSuppliers(){
+    //     openTab(event, 'findSupplierQueryResult')
+    //     this.supplierListGridData = [];
+    //     let params ={
+    //         supplier:this.findForm.supplier,
+    //         siteCode:this.findForm.siteCode,
+    //         supplierName: this.findForm.supplierName,
+    //         supplierName2: this.findForm.supplierName2,
+    //         srCategory: this.findForm.srCategory,
+    //         city: this.findForm.city,
+    //         state: this.findForm.state,
+    //         purchasingContact: this.findForm.purchasingContact,
+    //         qualityContact: this.findForm.qualityContact,
+    //         supplierType: this.findForm.supplierType,
+    //         dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
+    //         dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
+    //         certified: this.findForm.certified,
+    //         mrpStatus: this.findForm.mrpStatus,
+    //         mfgOnly: this.findForm.mfgOnly,
+    //         parentSupplierId: this.findForm. parentSupplierId,
+    //         businessUnit: this.userData.businessUnit
+    //     }
+    //     this.ncIdentificationService.getSupplierList(params).then(data =>{
+    //         if(data.message){
+    //             this.warningMessage = data.message;
+    //             angular.element('#warningMess').modal('show');
+    //         }
+    //         else{
+    //             this.supplierListGridData = data.gVendorDataList;
+    //         }
+    //     });
+    // }
+
+    // getSupplierListGridConfig(){
+    //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+    //     gridConfig['columns'] = this.ncIdentificationService.getSupplierListGridColumns(this.vari[0]);
+    //     gridConfig['columnAutoWidth'] = true;
+    //     gridConfig['wordWrapEnabled'] = true;
+    //     gridConfig['bindingOptions'] =  {
+    //         dataSource: 'vm.results'
+    //     }
+    //     gridConfig['height'] = 320
+    //     gridConfig['onContentReady'] = (e) => {    
+    //         $log.info('onContentReady', e);  
+    //         var dataGrid = getGridInstance(this.supplierListGridContainer);
+    //         var keys = dataGrid.getSelectedRowKeys();
+    //         if (keys.length == 0) {
+    //             e.component.selectRowsByIndexes(0);
+    //             this.supplierRowData = e.component.getSelectedRowsData(0)[0];
+    //         }     
+    //     }
+    //     gridConfig['onRowClick'] = (e) => {
+    //         $log.info('onRowClick', e);
+    //         this.supplierRowData = e.data;
+    //     }
+    //     return gridConfig; 
+    // }
+
+    // supplierGridClickOK(){
+    //     this.ncRecord.ncSupplier = this.supplierRowData.supplierNumber
+    //     this.validateSupplierAndGetSiteCodes();
+    // }
+
+    // supplierGridClickCancel(){
+    //     this.clearFields();
+    // }
 
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);
