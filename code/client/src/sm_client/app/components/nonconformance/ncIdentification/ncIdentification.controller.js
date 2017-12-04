@@ -265,7 +265,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     reassignNcPrompt(){
-        // if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             if(this.ncType.reasCmntPrmpt == 'T' || !this.userData.restrictSupplier){
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.ncType, this, "NC");
@@ -273,11 +273,11 @@ class NcIdentificationController extends NonconformanceController {
             else{
                 this.reassignNc();
             }
-        // }
-        // else{
-        //     this.warningMessage = this.vari[0].SAVE_NC_FIRST
-        //     angular.element('#warningMess').modal('show');
-        // }
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
     }
 
     reassignNc(){
