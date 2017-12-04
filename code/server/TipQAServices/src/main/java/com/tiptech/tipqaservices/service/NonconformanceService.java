@@ -92,6 +92,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
@@ -1711,12 +1712,7 @@ public class NonconformanceService {
                     nonconformanceDAO.saveNonconformance(ncRecord);
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn());
                     if(req.isCreateFromSi()){
-	                    NclineListDTO nclineReqDTO = new NclineListDTO();
-	                    nclineReqDTO.setBusinessUnit(req.getBusinessUnit());
-	                    nclineReqDTO.setNcLineList(req.getNcLineList());
-	                    nclineReqDTO.setNcsn(ncRecord.getNcsn());
-	                    nclineReqDTO.setLoginId(req.getLoginId());
-	                    saveDiscrepancyForNc(nclineReqDTO);
+	                  createNcFromSi(req,ncRecord);
                     }
                     agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(), 
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
@@ -1738,6 +1734,36 @@ public class NonconformanceService {
         } 
         
         return req;
+    }
+    
+     public void createNcFromSi(NcCreateAndUpdateRequestDTO req ,Nonconform ncRecord) throws Exception{
+        
+            NclineListDTO nclineReqDTO = new NclineListDTO();
+            nclineReqDTO.setBusinessUnit(req.getBusinessUnit());
+            nclineReqDTO.setNcLineList(req.getNcLineList());
+            nclineReqDTO.setNcsn(ncRecord.getNcsn());
+            nclineReqDTO.setLoginId(req.getLoginId());
+            saveDiscrepancyForNc(nclineReqDTO);
+            List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), req.getBusinessUnit());
+            NcSerialCreateListDTO ncSerialCreateListDTOReq = new NcSerialCreateListDTO();
+            
+            List ncCreateList = new ArrayList();
+            for(NcCreateRequestDTO tempObj: req.getSerialCreate()){
+                
+                NcSerialCreateDTO ncSerialCreateReq = new NcSerialCreateDTO();
+                    ncSerialCreateReq.setNcsn(ncRecord.getNcsn());
+                    ncSerialCreateReq.setNcLetter(tempObj.getNcLetter());
+                    ncSerialCreateReq.setBusinessUnit(tempObj.getBusinessUnit());                      
+                    for (NcSerialMaster master : ncSerialMasterList) {
+                            if(tempObj.getSerialNumber().equals(master.getSn())){       
+                            ncSerialCreateReq.setNcTransactSn(master.getNcTransactSn());
+                        }
+                    }
+                    ncSerialCreateReq.setQuantity(BigDecimal.ONE);
+                    ncCreateList.add(ncSerialCreateReq);
+                }
+            ncSerialCreateListDTOReq.setNcSerailCreateList(ncCreateList);
+            saveNcSerialCreatePerLetterPerTracebility(ncSerialCreateListDTOReq);
     }
     
     private void initializeOrUpdateNc(NcCreateAndUpdateRequestDTO request, Nonconform ncRecord) throws SQLException{

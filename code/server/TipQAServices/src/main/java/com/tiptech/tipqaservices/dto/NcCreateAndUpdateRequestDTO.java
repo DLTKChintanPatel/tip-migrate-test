@@ -26,6 +26,7 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
     private Nonconform nonconformance;
     private List<Ncline> ncLineList;
     private List<TraceableElementDTO> serialMaster;
+    private List<NcCreateRequestDTO> serialCreate;
 
     public boolean isIsNcCreating() {
         return isNcCreating;
@@ -97,6 +98,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
 
     public void setSerialMaster(List<TraceableElementDTO> serialMaster) {
         this.serialMaster = serialMaster;
+    }
+
+    public List<NcCreateRequestDTO> getSerialCreate() {
+        return serialCreate;
+    }
+
+    public void setSerialCreate(List<NcCreateRequestDTO> serialCreate) {
+        this.serialCreate = serialCreate;
     }
     
 }
