@@ -54,7 +54,22 @@ public class QueryProcessTest {
                         "	]\n" +
                         "}";
         assertEquals("AND G_VENDOR.V_NUMBER LIKE '%S%' ", QueryProcess.buildOptions(input).getCriteria().get(0));
-        
+        input = "{\n" +
+"	\"queryName\": \"S\",\n" +
+"	\"queryCondition\": [{\n" +
+"			\"columnValue\": 2,\n" +
+"			\"operationValue\": 2,\n" +
+"			\"criteriaValue\": \"S\"\n" +
+"		},{\n" +
+"			\"columnValue\" : 1,\n" +
+"			\"operationValue\" : 4\n" +
+"		}\n" +
+"	]\n" +
+"}";
+        assertEquals("AND G_VENDOR.V_NUMBER LIKE '%S%' ", QueryProcess.buildOptions(input).getCriteria().get(0));
+        assertEquals("AND (G_VENDOR.V_NAME IS NULL or G_VENDOR.V_NAME = '') ", QueryProcess.buildOptions(input).getCriteria().get(1));
+        input = "{\"queryName\":\"blank\",\"queryCondition\":[{\"columnValue\":1,\"operationValue\":4}]}";
+        assertEquals("AND (G_VENDOR.V_NAME IS NULL or G_VENDOR.V_NAME = '') ", QueryProcess.buildOptions(input).getCriteria().get(0));
     }
 
     

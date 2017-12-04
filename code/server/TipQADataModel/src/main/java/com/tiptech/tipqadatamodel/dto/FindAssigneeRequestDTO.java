@@ -1,0 +1,144 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class FindAssigneeRequestDTO {
+    private boolean isSearchByPerson;
+    private boolean isSearchByCommCode;
+    private boolean isSearchByEndUsePartModelNumber;
+    
+    private String businessUnit;
+    private String loginId;
+    private String apprGrp;
+    private String description;
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String departmentNumber;
+    
+    private String commodityCode;
+    
+    private String endUsePartNum;
+    private String title;
+
+    public boolean isIsSearchByPerson() {
+        return isSearchByPerson;
+    }
+
+    public void setIsSearchByPerson(boolean isSearchByPerson) {
+        this.isSearchByPerson = isSearchByPerson;
+    }
+
+    public boolean isIsSearchByCommCode() {
+        return isSearchByCommCode;
+    }
+
+    public void setIsSearchByCommCode(boolean isSearchByCommCode) {
+        this.isSearchByCommCode = isSearchByCommCode;
+    }
+
+    public boolean isIsSearchByEndUsePartModelNumber() {
+        return isSearchByEndUsePartModelNumber;
+    }
+
+    public void setIsSearchByEndUsePartModelNumber(boolean isSearchByEndUsePartModelNumber) {
+        this.isSearchByEndUsePartModelNumber = isSearchByEndUsePartModelNumber;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getApprGrp() {
+        return apprGrp;
+    }
+
+    public void setApprGrp(String apprGrp) {
+        this.apprGrp = apprGrp;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getDepartmentNumber() {
+        return departmentNumber;
+    }
+
+    public void setDepartmentNumber(String departmentNumber) {
+        this.departmentNumber = departmentNumber;
+    }
+
+    public String getCommodityCode() {
+        return commodityCode;
+    }
+
+    public void setCommodityCode(String commodityCode) {
+        this.commodityCode = commodityCode;
+    }
+
+    public String getEndUsePartNum() {
+        return endUsePartNum;
+    }
+
+    public void setEndUsePartNum(String endUsePartNum) {
+        this.endUsePartNum = endUsePartNum;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+    
+    
+}

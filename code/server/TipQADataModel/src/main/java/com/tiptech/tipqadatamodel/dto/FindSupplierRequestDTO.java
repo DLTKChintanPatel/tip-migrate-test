@@ -1,0 +1,178 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class FindSupplierRequestDTO {
+    private String supplier;
+    private String siteCode;
+    private String supplierName;
+    private String supplierName2;
+    private String srCategoty;
+    private String city;
+    private String state;
+    private String purchasingContact;
+    private String qualityContact;
+    private String supplierType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateLastSurvayedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateLastSurvayedTo;
+    private String certified;
+    private String mrpStatus;
+    private String mfgOnly;
+    private String parentSupplierId;
+    private String businessUnit;
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+    public String getSupplierName2() {
+        return supplierName2;
+    }
+
+    public void setSupplierName2(String supplierName2) {
+        this.supplierName2 = supplierName2;
+    }
+
+    public String getSrCategoty() {
+        return srCategoty;
+    }
+
+    public void setSrCategoty(String srCategoty) {
+        this.srCategoty = srCategoty;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public String getPurchasingContact() {
+        return purchasingContact;
+    }
+
+    public void setPurchasingContact(String purchasingContact) {
+        this.purchasingContact = purchasingContact;
+    }
+
+    public String getQualityContact() {
+        return qualityContact;
+    }
+
+    public void setQualityContact(String qualityContact) {
+        this.qualityContact = qualityContact;
+    }
+
+    public String getSupplierType() {
+        return supplierType;
+    }
+
+    public void setSupplierType(String supplierType) {
+        this.supplierType = supplierType;
+    }
+
+    public Date getDateLastSurvayedFrom() {
+        return dateLastSurvayedFrom;
+    }
+
+    public void setDateLastSurvayedFrom(Date dateLastSurvayedFrom) {
+        this.dateLastSurvayedFrom = dateLastSurvayedFrom;
+    }
+
+    public Date getDateLastSurvayedTo() {
+        return dateLastSurvayedTo;
+    }
+
+    public void setDateLastSurvayedTo(Date dateLastSurvayedTo) {
+        this.dateLastSurvayedTo = dateLastSurvayedTo;
+    }
+
+    public String getCertified() {
+        return certified;
+    }
+
+    public void setCertified(String certified) {
+        this.certified = certified;
+    }
+
+    public String getMrpStatus() {
+        return mrpStatus;
+    }
+
+    public void setMrpStatus(String mrpStatus) {
+        this.mrpStatus = mrpStatus;
+    }
+
+    public String getMfgOnly() {
+        return mfgOnly;
+    }
+
+    public void setMfgOnly(String mfgOnly) {
+        this.mfgOnly = mfgOnly;
+    }
+
+    public String getParentSupplierId() {
+        return parentSupplierId;
+    }
+
+    public void setParentSupplierId(String parentSupplierId) {
+        this.parentSupplierId = parentSupplierId;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
+    
+}

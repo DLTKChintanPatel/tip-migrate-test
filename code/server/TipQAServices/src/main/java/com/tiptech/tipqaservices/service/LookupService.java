@@ -5,10 +5,19 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
+import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
+import com.tiptech.tipqaservices.dto.FindSupplierRecordDataDTO;
+import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -34,6 +43,12 @@ public class LookupService {
     @Autowired
     private ExportLicenseService exportLicenseSvc;
     
+    @Autowired
+    private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private FindPersonOrApprGrpDAO findpersonOrApprGrpDAO;
+    
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
     
@@ -49,6 +64,110 @@ public class LookupService {
         }
         response.setgItemMasterList(filteredItemMaster);
         return response;
+    }
+    
+    public FindSupplierResponseDTO findSupplierList(FindSupplierRequestDTO request) {
+        FindSupplierResponseDTO response = new FindSupplierResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<Object[]> supplierDataList = gVendorDAO.findSuppliers(request, buList);
+        List<FindSupplierRecordDataDTO> supplierList = new ArrayList<>();
+        for(Object[] temp: supplierDataList){
+            FindSupplierRecordDataDTO supplierRecordData = new FindSupplierRecordDataDTO();
+            supplierRecordData.setSupplierNumber((String)temp[0]);
+            supplierRecordData.setBusinessUnit((String)temp[1]);
+            supplierRecordData.setEnterprizeIdentifier((String)temp[2]);
+            supplierRecordData.setIssuingAgencyCode((String)temp[3]);
+            supplierRecordData.setvName((String)temp[4]);
+            supplierRecordData.setvStatus((String)temp[5]);
+            supplierRecordData.setvType((String)temp[6]);
+            supplierRecordData.setParentVNumber((String)temp[7]);
+            supplierRecordData.setSrCategory((String)temp[8]);
+            supplierRecordData.setToolMfgOnly((String)temp[9]);
+            supplierRecordData.setSubtierType((String)temp[10]);
+            supplierRecordData.setSupplierStatus((String)temp[11]);
+            supplierList.add(supplierRecordData);
+        }
+        response.setgVendorDataList(supplierList);
+        return response;
+    }
+    
+    public  FindAssigneeResponseDTO findAssignee(FindAssigneeRequestDTO req){
+        FindAssigneeResponseDTO response =  new FindAssigneeResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<AssigneeRecordDataDTO> assigneeList = new ArrayList<>();
+        if(req.isIsSearchByPerson()){
+            if(isNullorEmpty(req.getApprGrp()) && isNullorEmpty(req.getDescription())){
+                List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByPerson(req);
+                for(Object[] personRecord: personList){
+                    AssigneeRecordDataDTO assigneeData =  new AssigneeRecordDataDTO();
+                    assigneeData.setDepartmentNumber((String)personRecord[0]);
+                    assigneeData.setDepartmentCode((String)personRecord[1]);
+                    assigneeData.setDepartmentName((String)personRecord[2]);
+                    assigneeData.setLoginId((String)personRecord[3]);
+                    assigneeData.setFirstName((String)personRecord[4]);
+                    assigneeData.setLastName((String)personRecord[5]);
+                    assigneeData.setTelephone((String)personRecord[6]);
+                    assigneeData.setEmail((String)personRecord[7]);
+                    assigneeData.setBusinessUnit((String)personRecord[8]);
+                    assigneeList.add(assigneeData);
+                }
+                
+                if(isNullorEmpty(req.getLoginId()) && isNullorEmpty(req.getDepartmentNumber()) && isNullorEmpty(req.getFirstName()) && isNullorEmpty(req.getLastName()) && isNullorEmpty(req.getEmail())){
+                    getApprovalgroupList(businessUnitList, assigneeList, req);
+                }
+            }
+            else{
+                getApprovalgroupList(businessUnitList, assigneeList, req);
+            }
+
+        }
+        else if(req.isIsSearchByEndUsePartModelNumber()){
+            List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByEndUserPartOrModelNum(req);
+            for(Object[] personRecord: personList){
+                AssigneeRecordDataDTO assigneeData =  new AssigneeRecordDataDTO();
+                assigneeData.setModelNumber((String)personRecord[0]);
+                assigneeData.setLoginId((String)personRecord[1]);
+                assigneeData.setEmailReceipt((String)personRecord[2]);
+                assigneeData.setFirstName((String)personRecord[3]);
+                assigneeData.setLastName((String)personRecord[4]);
+                assigneeData.setTelephone((String)personRecord[5]);
+                assigneeData.setDepartmentNumber((String)personRecord[6]);
+                assigneeData.setTitleOccupation((String)personRecord[7]);
+                assigneeData.setBusinessUnit(req.getBusinessUnit());
+                assigneeList.add(assigneeData);
+            }
+        }
+        else{
+             List<Object[]> personList = findpersonOrApprGrpDAO.findAssigneeByCommodityCode(req);
+            for(Object[] personRecord: personList){
+                AssigneeRecordDataDTO assigneeData =  new AssigneeRecordDataDTO();
+                assigneeData.setCommodityCode((String)personRecord[0]);
+                assigneeData.setLoginId((String)personRecord[1]);
+                assigneeData.setFirstName((String)personRecord[2]);
+                assigneeData.setLastName((String)personRecord[3]);
+                assigneeData.setTelephone((String)personRecord[4]);
+                assigneeData.setTitleOccupation((String)personRecord[5]);
+                assigneeData.setBusinessUnit((String)personRecord[6]);
+                assigneeList.add(assigneeData);
+            }
+        }
+        
+        response.setAssigneeRecordList(assigneeList);
+        return response;
+    
+    }
+    
+    private void getApprovalgroupList(List<String> businessUnitList, List<AssigneeRecordDataDTO> assigneeList, FindAssigneeRequestDTO req){
+        List<Object[]> apprGrpoupList = findpersonOrApprGrpDAO.findAssigneeByApprGroup(req, businessUnitList);
+        for(Object[] apprGrpRecord: apprGrpoupList){
+            AssigneeRecordDataDTO assigneeData =  new AssigneeRecordDataDTO();
+            assigneeData.setApprGrp((String)apprGrpRecord[0]);
+            assigneeData.setGroupName((String)apprGrpRecord[1]);
+            assigneeData.setForceLoginIdUse((String)apprGrpRecord[2]);
+            assigneeData.setBusinessUnit((String)apprGrpRecord[3]);
+            assigneeData.setLoginId((String)apprGrpRecord[4]);
+            assigneeList.add(assigneeData);
+        }
     }
     
 }

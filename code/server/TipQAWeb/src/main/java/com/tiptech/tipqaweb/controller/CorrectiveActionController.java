@@ -34,6 +34,8 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
+import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
@@ -240,16 +242,16 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "/ca/reassignCa", method = RequestMethod.PUT)
-    public @ResponseBody CaProcessRequestDTO reassignCorrectiveAction(@RequestBody CaProcessRequestDTO req){
-        CaProcessRequestDTO response = null;
+    @RequestMapping(value = "/ca/reassigCorrectiveAction", method = RequestMethod.PUT)
+    public @ResponseBody ReassignCaResponseDTO reassignCaRecord(@RequestBody RassignCaRequestDTO request){
+        ReassignCaResponseDTO response = null;
         try {
-            response = correctiveActionService.reassignCorrectiveAction(req);
+            response = correctiveActionService.reassignCaRecord(request);
         } catch (Exception e) {
-            response = new CaProcessRequestDTO();
-            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
+            response = new ReassignCaResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

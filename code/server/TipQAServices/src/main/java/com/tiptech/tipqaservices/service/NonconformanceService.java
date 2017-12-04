@@ -2976,11 +2976,17 @@ public class NonconformanceService {
     
     public ReassignNcResponseDTO reassignNonconformance(ReassignNcRequestDTO req) throws Exception{
         ReassignNcResponseDTO response = new ReassignNcResponseDTO();
-        GVendor gVendor = gVendorDAO.getGVendor(req.getSupplierNumber(), req.getBusinessUnit());
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
-        SrConfiguration srConfiguration = srConfigurationDAO.getSrConfigurationDetails(gVendor.getSrCategory(), req.getBusinessUnit());
-        reassignNc(ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, srConfiguration.getDfltIntQualContactLoginId());
+        if(req.isIsSupplier()){
+            GVendor gVendor = gVendorDAO.getGVendor(req.getSupplierNumber(), req.getBusinessUnit());
+            SrConfiguration srConfiguration = srConfigurationDAO.getSrConfigurationDetails(gVendor.getSrCategory(), req.getBusinessUnit());
+            reassignNc(ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, srConfiguration.getDfltIntQualContactLoginId());
+        }
+        else{
+            reassignNc(ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, req.getNewNcWhoResp());
+        }
+        
         updateNc(ncRecord, req.getReassignComntText());
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         response.setNcRecord(nonconform);
@@ -3002,7 +3008,7 @@ public class NonconformanceService {
                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
                 GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getLoginId());
                 if(isNull(gApprGroupsRecord)){
-                    response.setMessage("INVALID_APPR_GROUP");
+                    response.setMessage("Invalid Approval Group");
                 }
             }
         }

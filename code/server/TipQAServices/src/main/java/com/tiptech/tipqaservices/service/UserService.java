@@ -186,7 +186,9 @@ public class UserService {
             // get default query
             GUserSettings setting = supplierMasterDAO.getUserDefaultQuery(loginId);
             if(setting != null){ //only if default query is there
-                String queryReq = setting.getLData().toString();
+                Clob ldata = setting.getLData();
+                String queryReq = ldata.getSubString(1, (int)ldata.length());
+                logger.debug("queryReq: " + queryReq);
         
                 // get supplier list
                 SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(businessUnitName);

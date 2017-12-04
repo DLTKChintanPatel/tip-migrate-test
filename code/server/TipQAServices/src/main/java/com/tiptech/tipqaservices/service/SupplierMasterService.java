@@ -108,14 +108,13 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierDefaultRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierDefaultResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
-import com.tiptech.tipqadatamodel.dto.UserSavedQueriesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UserSavedQueriesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
@@ -276,6 +275,28 @@ public class SupplierMasterService {
         SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
         List<String> temp = supplierMasterDAO.getVNumbers(req.getBusinessUnit(),siteCode.getParentBU(),req.getQueryRequirements());
         return temp;
+    }
+    
+    public SupplierDefaultResponseDTO getDefaultVNumbers(SupplierDefaultRequestDTO req) throws Exception {
+        
+        GUserSettings settings = supplierMasterDAO.getUserDefaultQuery(req.getLoginId());
+        SupplierDefaultResponseDTO response = new SupplierDefaultResponseDTO();
+        List<String> temp;
+        if(settings != null){ //only if default query is there
+            Clob ldata = settings.getLData();
+                String queryReq = ldata.getSubString(1, (int)ldata.length());
+                logger.debug("queryReq: " + queryReq);
+
+            // get supplier list
+            SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
+            temp = supplierMasterDAO.getVNumbers(req.getBusinessUnit(),buInfo.getParentBU(),queryReq);
+            // add to supplierList
+            response.setVnumbers(temp);       
+        } else {
+            temp = new ArrayList<>();
+            response.setVnumbers(temp);
+        }
+        return response;
     }
 
     public SupplierBySiteCodeResponseDTO getSupplierBySiteCode(SupplierBySiteCodeRequestDTO req){
