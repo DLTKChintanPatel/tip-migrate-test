@@ -20,6 +20,7 @@ class PurchasingDetailService {
         this.massUpdateData = [];
         this.routeCodeList = [];
         this.unprocessedMassUpdateMessage = "";
+        this.listLoaded = false;
         
         this.multipleSelection = false;
         this.resetPurchaseDataFilters();
@@ -57,9 +58,10 @@ class PurchasingDetailService {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.poLineList = data.data;
-
+                this.listLoaded = true;
+                angular.element('#tabGridView').trigger('click');
                // this.anyPurchaseOrders =  this.sortedFilteredGpoLineList.length > 1;
-                angular.element('#tabGridView').trigger('click');                    
+                                    
             }
         });
     }
