@@ -13,22 +13,11 @@ class WoListController extends ComponentController {
         this.woListService = WoListService;
         this.domain = domain;
         this.$localStorage = $localStorage;
-        this.result=[];
         this.dataService = dataService;
         REST.set(this, dataService);   
-        $log.info('I AM HERE IN woList !!');
-        this.queryData = {};
-        this.workordermru;
         this.vari;
 
         //var zoomDataSource = [{"Date":"04/23/2013","Open":808.11,"High":818,"Low":808,"Close":813.45,"Volume":1829151,"Name":"Google"},{"Date":"04/22/2013","Open":801,"High":815.5,"Low":800.36,"Close":807.9,"Volume":2299900,"Name":"Google"},{"Date":"04/21/2013","Open":800.6,"High":803.96,"Low":775,"Close":800.11,"Volume":2883407,"Name":"Google"},{"Date":"04/18/2013","Open":769.16,"High":803.44,"Low":766.26,"Close":799.87,"Volume":5804316,"Name":"Google"},{"Date":"04/17/2013","Open":785.35,"High":785.8,"Low":761.26,"Close":765.91,"Volume":3328777,"Name":"Google"},{"Date":"04/16/2013","Open":786.75,"High":790.84,"Low":778.1,"Close":782.56,"Volume":2037355,"Name":"Google"},{"Date":"04/15/2013","Open":786.59,"High":796,"Low":783.92,"Close":793.37,"Volume":1742374,"Name":"Google"},{"Date":"04/14/2013","Open":785.95,"High":797,"Low":777.02,"Close":781.93,"Volume":2454767,"Name":"Google"},{"Date":"04/11/2013","Open":791.99,"High":792.1,"Low":782.93,"Close":790.05,"Volume":1636829,"Name":"Google"},{"Date":"04/10/2013","Open":792.88,"High":793.1,"Low":784.06,"Close":790.39,"Volume":2028766,"Name":"Google"},{"Date":"04/09/2013","Open":782.92,"High":792.35,"Low":776,"Close":790.18,"Volume":1978862,"Name":"Google"},{"Date":"04/08/2013","Open":775.5,"High":783.75,"Low":773.11,"Close":777.65,"Volume":2157928,"Name":"Google"},{"Date":"04/07/2013","Open":778.75,"High":779.55,"Low":768.4,"Close":774.85,"Volume":2832718,"Name":"Google"},{"Date":"04/04/2013","Open":786.06,"High":786.99,"Low":776.4,"Close":783.05,"Volume":3433994,"Name":"Google"},{"Date":"04/03/2013","Open":804.25,"High":805.75,"Low":791.3,"Close":795.07,"Volume":2448102,"Name":"Google"},{"Date":"04/02/2013","Open":813.46,"High":814.2,"Low":800.67,"Close":806.2,"Volume":1738753,"Name":"Google"},{"Date":"04/01/2013","Open":804.54,"High":814.83,"Low":804,"Close":813.04,"Volume":2041713,"Name":"Google"},{"Date":"03/31/2013","Open":795.01,"High":802.25,"Low":793.25,"Close":801.19,"Volume":1807580,"Name":"Google"},{"Date":"03/27/2013","Open":803.99,"High":805.37,"Low":793.3,"Close":794.19,"Volume":2287712,"Name":"Google"},{"Date":"03/26/2013","Open":806.68,"High":807,"Low":801.33,"Close":802.66,"Volume":2163295,"Name":"Google"},{"Date":"03/25/2013","Open":813.5,"High":814,"Low":807.79,"Close":812.42,"Volume":1191912,"Name":"Google"},{"Date":"03/24/2013","Open":812.41,"High":819.23,"Low":806.82,"Close":809.64,"Volume":1712684,"Name":"Google"},{"Date":"03/21/2013","Open":814.74,"High":815.24,"Low":809.64,"Close":810.31,"Volume":1491678,"Name":"Google"},{"Date":"03/20/2013","Open":811.29,"High":816.92,"Low":809.85,"Close":811.26,"Volume":1477590,"Name":"Google"},{"Date":"03/19/2013","Open":816.83,"High":817.51,"Low":811.44,"Close":814.71,"Volume":1464122,"Name":"Google"},{"Date":"03/18/2013","Open":811.24,"High":819.25,"Low":806.45,"Close":811.32,"Volume":2098176,"Name":"Google"},{"Date":"03/17/2013","Open":805,"High":812.76,"Low":801.47,"Close":807.79,"Volume":1838552,"Name":"Google"},{"Date":"03/14/2013","Open":818.5,"High":820.3,"Low":813.34,"Close":814.3,"Volume":3099791,"Name":"Google"},{"Date":"03/13/2013","Open":826.99,"High":826.99,"Low":817.39,"Close":821.54,"Volume":1651111,"Name":"Google"},{"Date":"03/12/2013","Open":827.9,"High":830.69,"Low":822.31,"Close":825.31,"Volume":1641413,"Name":"Google"},{"Date":"03/11/2013","Open":830.71,"High":831.89,"Low":823.67,"Close":827.61,"Volume":2008979,"Name":"Google"},{"Date":"03/10/2013","Open":831.69,"High":839.7,"Low":831.5,"Close":834.82,"Volume":1595678,"Name":"Google"},{"Date":"03/07/2013","Open":834.5,"High":834.92,"Low":825.05,"Close":831.52,"Volume":2912283,"Name":"Google"},{"Date":"03/06/2013","Open":834.06,"High":836.62,"Low":829.58,"Close":832.6,"Volume":2054238,"Name":"Google"},{"Date":"03/05/2013","Open":841.02,"High":844,"Low":828.81,"Close":831.38,"Volume":2873998,"Name":"Google"},{"Date":"03/04/2013","Open":828.93,"High":840.15,"Low":828.9,"Close":838.6,"Volume":4045034,"Name":"Google"},{"Date":"03/03/2013","Open":805.3,"High":822.84,"Low":805,"Close":821.5,"Volume":2776185,"Name":"Google"},{"Date":"02/28/2013","Open":797.8,"High":807.14,"Low":796.15,"Close":806.19,"Volume":2175425,"Name":"Google"},{"Date":"02/27/2013","Open":801.1,"High":806.99,"Low":801.03,"Close":801.2,"Volume":2265874,"Name":"Google"},{"Date":"02/26/2013","Open":794.8,"High":804.75,"Low":791.11,"Close":799.78,"Volume":2028515,"Name":"Google"},{"Date":"02/25/2013","Open":795,"High":795.95,"Low":784.4,"Close":790.13,"Volume":2205059,"Name":"Google"},{"Date":"02/24/2013","Open":802.3,"High":808.41,"Low":790.49,"Close":790.77,"Volume":2307008,"Name":"Google"},{"Date":"02/21/2013","Open":799.26,"High":801.25,"Low":793.8,"Close":799.71,"Volume":2054050,"Name":"Google"},{"Date":"02/20/2013","Open":798,"High":805.45,"Low":791.22,"Close":795.53,"Volume":3511036,"Name":"Google"},{"Date":"02/19/2013","Open":805.3,"High":808.97,"Low":791.79,"Close":792.46,"Volume":2765029,"Name":"Google"},{"Date":"02/18/2013","Open":795.99,"High":807,"Low":795.28,"Close":806.85,"Volume":2932924,"Name":"Google"},{"Date":"02/14/2013","Open":787.4,"High":793.26,"Low":787.07,"Close":792.89,"Volume":2729917,"Name":"Google"},{"Date":"02/13/2013","Open":779.73,"High":788.74,"Low":777.77,"Close":787.82,"Volume":1735219,"Name":"Google"},{"Date":"02/12/2013","Open":780.13,"High":785.35,"Low":779.97,"Close":782.86,"Volume":1198170,"Name":"Google"},{"Date":"02/11/2013","Open":781.75,"High":787.9,"Low":779.37,"Close":780.7,"Volume":1858945,"Name":"Google"},{"Date":"02/10/2013","Open":778.4,"High":783,"Low":773.75,"Close":782.42,"Volume":2167656,"Name":"Google"},{"Date":"02/07/2013","Open":780.13,"High":786.67,"Low":779.56,"Close":785.37,"Volume":3024853,"Name":"Google"},{"Date":"02/06/2013","Open":769.7,"High":778.81,"Low":765.5,"Close":773.95,"Volume":2840506,"Name":"Google"},{"Date":"02/05/2013","Open":759.07,"High":772.96,"Low":758.5,"Close":770.17,"Volume":2079687,"Name":"Google"},{"Date":"02/04/2013","Open":761.13,"High":771.11,"Low":759.46,"Close":765.74,"Volume":1870716,"Name":"Google"},{"Date":"02/03/2013","Open":767.69,"High":770.47,"Low":758.27,"Close":759.02,"Volume":3041242,"Name":"Google"},{"Date":"01/31/2013","Open":758.2,"High":776.6,"Low":758.1,"Close":775.6,"Volume":3746165,"Name":"Google"},{"Date":"01/30/2013","Open":750.51,"High":757.62,"Low":750.25,"Close":755.69,"Volume":1634556,"Name":"Google"},{"Date":"01/29/2013","Open":753.74,"High":760.95,"Low":752.91,"Close":753.83,"Volume":1732972,"Name":"Google"},{"Date":"01/28/2013","Open":746.75,"High":756.95,"Low":746.54,"Close":753.68,"Volume":1747734,"Name":"Google"},{"Date":"01/27/2013","Open":751.76,"High":755.6,"Low":747.89,"Close":750.73,"Volume":1627833,"Name":"Google"},{"Date":"01/24/2013","Open":750.77,"High":758.48,"Low":750.25,"Close":753.67,"Volume":2225811,"Name":"Google"},{"Date":"01/23/2013","Open":741.24,"High":756.83,"Low":740.51,"Close":753.83,"Volume":3383596,"Name":"Google"},{"Date":"01/22/2013","Open":735.99,"High":749,"Low":735.79,"Close":741.5,"Volume":5911865,"Name":"Google"},{"Date":"01/21/2013","Open":704.66,"High":705.34,"Low":695.52,"Close":702.87,"Volume":3792336,"Name":"Google"},{"Date":"01/17/2013","Open":710.36,"High":712.77,"Low":701.33,"Close":704.51,"Volume":3226898,"Name":"Google"},{"Date":"01/16/2013","Open":717.71,"High":719.64,"Low":711.02,"Close":711.32,"Volume":2212357,"Name":"Google"},{"Date":"01/15/2013","Open":722.4,"High":724.34,"Low":713.67,"Close":715.19,"Volume":2024991,"Name":"Google"},{"Date":"01/14/2013","Open":719.33,"High":735,"Low":712.1,"Close":724.93,"Volume":3927990,"Name":"Google"},{"Date":"01/13/2013","Open":737,"High":742.2,"Low":722.35,"Close":723.25,"Volume":2864106,"Name":"Google"},{"Date":"01/10/2013","Open":742,"High":742.43,"Low":736.3,"Close":739.99,"Volume":1285125,"Name":"Google"},{"Date":"01/09/2013","Open":742.83,"High":745,"Low":733.5,"Close":741.48,"Volume":1835780,"Name":"Google"},{"Date":"01/08/2013","Open":732.27,"High":738.35,"Low":728.6,"Close":738.12,"Volume":2025751,"Name":"Google"},{"Date":"01/07/2013","Open":735.54,"High":736.3,"Low":724.43,"Close":733.3,"Volume":1676740,"Name":"Google"},{"Date":"01/06/2013","Open":735.45,"High":739.38,"Low":730.58,"Close":734.75,"Volume":1655967,"Name":"Google"},{"Date":"01/03/2013","Open":729.34,"High":741.47,"Low":727.68,"Close":737.97,"Volume":2763552,"Name":"Google"},{"Date":"01/02/2013","Open":724.93,"High":731.93,"Low":720.72,"Close":723.67,"Volume":2318140,"Name":"Google"},{"Date":"01/01/2013","Open":719.42,"High":727,"Low":716.55,"Close":723.25,"Volume":2542268,"Name":"Google"},{"Date":"12/30/2012","Open":700,"High":710.57,"Low":696,"Close":707.38,"Volume":1997733,"Name":"Google"},{"Date":"12/27/2012","Open":701.69,"High":706.91,"Low":700.01,"Close":700.01,"Volume":1403926,"Name":"Google"},{"Date":"12/26/2012","Open":707.14,"High":708.84,"Low":698.61,"Close":706.29,"Volume":1647392,"Name":"Google"},{"Date":"12/25/2012","Open":708.07,"High":712.88,"Low":702.41,"Close":708.87,"Volume":1182572,"Name":"Google"},{"Date":"12/23/2012","Open":714.51,"High":715.18,"Low":707.47,"Close":709.5,"Volume":841931,"Name":"Google"},{"Date":"12/20/2012","Open":713.97,"High":718.82,"Low":710.52,"Close":715.63,"Volume":3527849,"Name":"Google"},{"Date":"12/19/2012","Open":723.26,"High":724.65,"Low":716.97,"Close":722.36,"Volume":1657153,"Name":"Google"},{"Date":"12/18/2012","Open":720.71,"High":723,"Low":716.68,"Close":720.11,"Volume":1919799,"Name":"Google"},{"Date":"12/17/2012","Open":716.6,"High":729.1,"Low":715.05,"Close":721.07,"Volume":3005138,"Name":"Google"},{"Date":"12/16/2012","Open":705.5,"High":738.28,"Low":704.02,"Close":720.78,"Volume":3036763,"Name":"Google"},{"Date":"12/13/2012","Open":699.17,"High":707.82,"Low":698.43,"Close":701.96,"Volume":2130595,"Name":"Google"},{"Date":"12/12/2012","Open":715.92,"High":716.48,"Low":699.55,"Close":702.7,"Volume":3446306,"Name":"Google"},{"Date":"12/11/2012","Open":699.23,"High":703.51,"Low":693.48,"Close":697.56,"Volume":2426299,"Name":"Google"}];
-        this.flag = false;
-        this.noWOWithSorW = false;
-        this.childRowIndex=0;
-        this.doNotUseDomainResultFlag = false;
-        this.rowKey;
-        this.rowKeyToCollapse = -1;
-        this.pageIndex=0;
         super.activate();
         $("#woList").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
@@ -66,11 +55,9 @@ class WoListController extends ComponentController {
                     REST.get(this).getLanguage(langObj).then(resultLang => {
                         this.language = resultLang.data;
                         REST.get(this).setLanguage(this.language);
-                        //alert("usersvc",this.language);
                         console.log("usersvc",this.language);
                         this.userData.hasLangObj = true;
                         this.setLanguage();
-                        $element.trigger('UPDATE_HEADER_AND_FOOTER_LANGUAGE', {});
                     });
                     console.log("tempLData",tempLData);
                     REST.get(this).setMRUToDataService(tempLData);   
@@ -79,74 +66,10 @@ class WoListController extends ComponentController {
             this.setLanguage();
         }      
 
-        this.clearFields = () => {
-            this.partNumberData = "";
-            this.workCenterData = "";
-            this.workOrderData= "";
-            this.factoryCodeData= "";
-            this.currentOperationData= "";
-            this.warehouseData= "";
-            this.lastOperationData= "";
-            this.serialNumberData= "";
-            this.dateReleaseData= "";
-            this.workOrderStatusData= this.wostatus[4];           
-		}
-
-        var self = this;
-        $(document).on('LOAD_WOLIST', (event, args) => {
-            this.rowKeyToCollapse = -1;            
-                let searchData = {
-                    partNumber: "",
-                    workOrder: "",
-                    workCenter: "",
-                    currentOperation: "",                   
-                    lastOperation:  "",                   
-                    dateRelease: "",                   
-                    factoryCode: "",
-                    warehouse: "",
-                    serialNumber: "",
-                    workOrderStatus:"",
-                    projectAccess: self.userData.projectAccess,
-                    activateProjAccs: self.userData.businessUnitObj.activateProjAccs,
-                    sigNumOfPrjCh: self.userData.businessUnitObj.sigNumOfPrjCh,
-                    inclNullProjects: self.userData.businessUnitObj.inclNullProjects,
-                    loginId: self.userData.loginId,
-                    resultData: args
-                };
-            self.result = args;
-            // let i;
-            // for(i=0;i<self.result.length;i++){
-            //     if(self.result[i].workOrderStatus == "WIP"){
-            //         alert("asdas");
-            //         self.waitingRowKey = self.result[i].workOrder;
-            //         break;
-            //     }
-            // }
-            self.flag = false;
-            self.doNotUseDomainResultFlag = true;
-            self.findPageIndex(self.result);
-            self.domain.setStoreData(searchData);
-            self.result = self.domain.queryData["resultData"];
-            console.log("IN THE BEROADCAST ",self.result);
-            self.fillData(self.result);
-        });
-        
-
-        $scope.$on('CLEANGRID', function(event, args){
-            self.domain.setCleanStorage();
-            self.result = [];
-            self.fillData(self.result);
-        });
+        var self = this;   
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
-            self.wostatus = [
-                {status: "", code: ""},
-                {status: self.vari[0].REL, code: "REL"},
-                {status: self.vari[0].WIP, code: "WIP"},
-                {status: self.vari[0].CLS, code: "CLS"},
-                {status: self.vari[0].REL_AND_WIP, code: "Both"}
-            ];
         });
 
         $scope.$on('tip:logout', (event) => {
@@ -162,145 +85,7 @@ class WoListController extends ComponentController {
                 this.springlogout();
             }
         });
-        
-         $(document).delegate('#workListQuery', 'keydown', (e) => {
-            var keyCode = e.keyCode || e.which;
-            if (keyCode == 13) {
-                e.preventDefault();
-                angular.element("#workListQuery").modal('hide');
-                //  $("#workListQuery").removeClass("in");
-                // $('.modal-backdrop').remove();
-                $('#search').click();
-            }
-         });
          
-         
-
-        //this.workordermruvalue = []   list of mruValues for the view. 
-        //this.workordermru = this.dataService.getMRU().workOrder;
-        //Add to mru list.
-        //this.workordermru = dataserivce.addToMRUList('workorder', aWorkOrder);
-                // ensures there is only 8 items in the list for this mruKind.
-                // stores the new work order in the master mru list in dataservice. 
-                // return the updated list of mru values for that kind. i.e. work order list.  mru.workorder             
-        //SAVE on logout MRU method:
-        //1)
-            //dataservice.saveMRU();
-                //call server to save the mru data in database.
-       
-
-      // this.detailGrid = {
-      //   bindingOptions: {dataSource :'employee.workListRouting'},
-      //   				columnAutoWidth: true,
-      //           columns: ['operationCode']                
-      //   			};
-            this.result = this.domain.queryData["resultData"];
-            if(!(this.result == undefined)){   
-                console.log("DOMAIN DATA.........",this.result);
-                this.rowKey = this.dataService.getSelectedRowKey();
-                this.rowKeyToCollapse = this.rowKey;
-                this.pageIndex = this.dataService.getSelectedPageIndex();
-            }
-
-        
-        console.log("RESULT",this.result);
-
-        this.loadData = () => {        
-                console.log("loading.............");
-                let temp = this.domain.queryData;
-                console.log(temp);
-                this.partNumberData = temp["partNumber"];
-                this.workCenterData =  temp["workCenter"];
-                this.workOrderData =  temp["workOrder"];
-                this.factoryCodeData =  temp["factoryCode"];
-                this.currentOperationData =  temp["currentOperation"];
-                this.warehouseData =  temp["warehouse"];
-                this.lastOperationData =  temp["lastOperation"];
-                this.serialNumberData = temp["serialNumber"];
-                let date = temp["dateRelease"];
-                this.dateReleaseData =  date;
-                switch (temp["workOrderStatus"]) {
-                    case "REL":
-                        temp["workOrderStatus"] = 1;
-                        break;
-                    case "WIP":
-                        temp["workOrderStatus"] = 2;
-                        break;
-                    case "CLS":
-                        temp["workOrderStatus"] = 3;
-                        break;
-                    case "Both":
-                        temp["workOrderStatus"] = 4;
-                        break;
-                    case "":
-                        temp["workOrderStatus"] = 0;
-                }
-                this.workOrderStatusData =  temp["workOrderStatus"]? this.wostatus[temp["workOrderStatus"]] : this.wostatus[4];
-				this.domain.setFlag;                this.workordermru = this.dataService.getMRU().workorder; 
-                console.log(this.workordermru);      
-        }
-
-
-        this.search = () => {
-                $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
-                super.hasSelectedSerials = false;
-                console.log("this.dateRelease",$('#dateRelease').val(),this.dateReleaseData,new Date($('#dateRelease').val()),new Date(this.dateReleaseData),(new Date($('#dateRelease').val())).getTime(),(new Date(this.dateReleaseData)).getTime())
-                // this.rowKeyToCollapse = -1;
-                let searchData = {
-                    partNumber: this.partNumberData? this.partNumberData.toUpperCase() : this.partNumberData,
-                    workOrder: this.workOrderData? this.workOrderData.toUpperCase() : this.workOrderData,
-                    workCenter: this.workCenterData? this.workCenterData.toUpperCase() : this.workCenterData,
-                    currentOperation: this.currentOperationData? this.currentOperationData.toUpperCase() : this.currentOperationData,                   
-                    lastOperation:  this.lastOperationData? this.lastOperationData.toUpperCase() : this.lastOperationData,       
-                    factoryCode: this.factoryCodeData? this.factoryCodeData.toUpperCase() : this.factoryCodeData,
-                    warehouse: this.warehouseData? this.warehouseData.toUpperCase() : this.warehouseData,
-                    serialNumber: this.serialNumberData? this.serialNumberData.toUpperCase() : this.serialNumberData,
-                    workOrderStatus: this.workOrderStatusData.code,
-                    projectAccess: this.userData.projectAccess,
-                    activateProjAccs: this.userData.businessUnitObj.activateProjAccs,
-                    sigNumOfPrjCh: this.userData.businessUnitObj.sigNumOfPrjCh,
-                    inclNullProjects: this.userData.businessUnitObj.inclNullProjects,
-                    loginId: this.userData.loginId
-                };
-            
-                if(this.dateReleaseData){
-                    let date = new Date(this.dateReleaseData);
-                    let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear()
-                    searchData.dateRelease = frmtDate; //(new Date(this.dateReleaseData)).getTime();
-                }
-                else{
-                    searchData.dateRelease = $('#dateRelease').val()? $('#dateRelease').val() : "";
-                }
-            console.log("search called",searchData);
-            // //this.dataService.storeWorkOrder(searchData.workOrder);
-            var tempService= this.dataService;
-            this.woListService.getData(searchData).then(data =>{
-                this.result = data.workListResults;
-                
-                
-                if(data.messageType == "INFO" && data.message == "So many records"){
-                    angular.element('#warnWorkOrderRecords').modal('show');
-                }
-    
-                if (this.result && this.result.length > 0){
-                    
-                    this.findPageIndex(this.result);
-                    searchData.resultData = this.result;
-                    searchData.workOrderStatus = this.workOrderStatusData.index;
-                    searchData.dateRelease = this.dateReleaseData;
-                    console.log("DATA...............",this.result);
-                    tempService.setMRU('workorder', searchData.workOrder);
-                    this.workordermru = tempService.getMRU().workorder;
-                    console.log("NEW MRU", this.workordermru);
-                    REST.get(this).setMRUToDb().then(mruData1 => {
-                            let asd = mruData1.data;
-                    });
-               }
-               this.domain.setStoreData(searchData);
-               this.fillData(this.result);
-            }); 
-            
-        }
 
         Globalize.addCultureInfo("en", {
             messages: {
@@ -310,258 +95,6 @@ class WoListController extends ComponentController {
                 "dxDataGrid-noDataText": "No data"
             }
         });
-        var gridConfig = new GridController().getGridDefaultConfig();
-        var rowClickFlag = false;
-        var customGridConfig = {
-            dataSource: {
-                store: {
-                    type: "array",
-                    key: "workOrder",
-                    data: this.result
-                }
-            },
-            columnAutoWidth: false,
-            wordWrapEnabled: false,
-            onSelectionChanged: (info) =>{
-                console.log("selectionChnaged",info);
-            },
-            onInitialized: (info) =>{
-                // alert("IOnitialized")
-                info.component.state(this.dataService.getWoListState());
-            },
-            onContentReady: (info) =>{
-                rowClickFlag = false;
-                if(!(this.flag)){
-                    info.component.pageIndex(this.pageIndex);
-                    info.component.selectRowsByIndexes(info.component.getRowIndexByKey(this.rowKey));
-                    info.component.expandRow(this.rowKey);
-                    console.log("contentReady FLAG ",this.flag);
-                    
-                }
-                console.log("contentReady", this.flag);
-            },
-            // selectedRowKeys: [],
-            onRowClick: (info) =>{
-                this.flag = true;
-                console.log("onRowClick",info);
-                if(!rowClickFlag){
-                    let childRowIndex =0 ;
-                    self.dataService.setChildIndex(0);
-                    $("#txtWorkOrderHeader").val(info.data.workOrder);
-                    $("#txtPartNumberHeader").val(info.data.partNumber);
-                    $("#txtOrderQtyHeader").val(info.data.orderQty);
-                    $("#txtOperationHeader").val(info.data.workListRouting[childRowIndex].operationCode);
-                    $("#txtStepHeader").val(info.data.workListRouting[childRowIndex].stepOrder);
-                    $("#txtSubStepHeader").val(info.data.workListRouting[childRowIndex].stepOrderSub);
-                }
-                // info.component.collapseAll(-1);
-                // this.rowKey = info.key;
-                // info.component.expandRow(info.key);
-                console.log("rowKeyToCollapse",this.rowKeyToCollapse);
-                console.log("rowKeyToCollapse",info.key);
-                if(this.rowKeyToCollapse != -1 && this.rowKeyToCollapse != info.key){
-                    info.component.collapseRow(this.rowKeyToCollapse);
-                    info.component.selectRows([info.key], false);
-                }
-                this.dataService.setSelectedRowKey(info.key);
-                this.dataService.setSelectedPageIndex(info.component.pageIndex());
-                this.rowKeyToCollapse = info.key;
-            },
-            onDisposing: (info) =>{
-                console.log("Grid State ",info.component.state());
-                this.dataService.setWoListState(info.component.state());
-            },
-            columns: [{
-                dataField: "workOrder",
-                caption: "Work Order",
-                sortOrder: 'asc'
-            },
-            {
-                dataField: "partNumber",
-                caption: "Part Number"
-            },
-            {
-                dataField: "workOrderStatus",
-                caption: "Work Order Status"
-            },
-            {
-                dataField: "partHeld",
-                caption: "Part Held"
-            }, 
-            {
-                dataField: "openNc",
-                caption: "Open NC"
-            }, 
-            {
-                dataField: "partRevision",
-                caption: "Part Revision"
-            },
-            {
-                dataField: "project",
-                caption: "Project"
-            }, 
-            {
-                dataField: "orderQty",
-                caption: "Order Qty"
-            }, 
-            {
-                dataField: "dateCompletionScheduled",
-                caption: "Date Completion Scheduled"
-            }, 
-
-        ],
-        masterDetail: {
-            enabled: true,
-            template: function(container, options) { 
-                var currentEmployeeData = options.data;
-                container.addClass("internal-grid-container");
-                         
-                $("<div>")
-                    .addClass("internal-grid")
-                    .dxDataGrid({
-                        allowColumnReordering: true,
-                        //allowColumnResizing: true,
-                        headerFilter: {
-                            visible: true
-                        },
-                        rowAlternationEnabled: true,           
-                        selection: { 
-                            mode: 'single' 
-                        },
-                        wordWrapEnabled: false,                        
-                        columnAutoWidth: true,
-                         onSelectionChanged: (info) =>{
-                            $("#txtWorkOrderHeader").val(info.selectedRowsData[0].workOrder);
-                            $("#txtPartNumberHeader").val(info.selectedRowsData[0].partNumber);
-                            $("#txtOrderQtyHeader").val(info.selectedRowsData[0].orderQty);
-                            $("#txtOperationHeader").val(info.selectedRowsData[0].operationCode);
-                            $("#txtStepHeader").val(info.selectedRowsData[0].stepOrder);
-                            $("#txtSubStepHeader").val(info.selectedRowsData[0].stepOrderSub);
-                            let user = super.getUser().getUserData();
-                            user.orderNum = info.selectedRowsData[0].workOrder;
-                            user.operation = info.selectedRowsData[0].operationCode;
-                            user.partNum = info.selectedRowsData[0].partNumber;
-                            user.stepOrder = info.selectedRowsData[0].stepOrder;
-                            user.subStepOrder = info.selectedRowsData[0].stepOrderSub;
-                            user.orderQty = info.selectedRowsData[0].orderQty;
-                            user.lotQty = info.selectedRowsData[0].orderQty;
-                            user.launchExternalType = info.selectedRowsData[0].launchExternalType;
-                            user.opControlInspection = info.selectedRowsData[0].opControlInspection;
-                            console.log(super.getUser().getUserData());
-                            console.log(info);
-                            
-                        },
-                        onContentReady: (info) =>{
-                            info.component.selectRowsByIndexes(self.dataService.getChildIndex());
-                            // alert("updated");
-                            self.updateFlag();
-                            //console.log(info.component.selectRowsByIndexes(0));
-                            //info.jQueryEvent.stopPropagation();
-                        },
-                        onRowClick: (info) => {
-                            $("#txtWorkOrderHeader").val(info.data.workOrder);
-                            $("#txtPartNumberHeader").val(info.data.partNumber);
-                            $("#txtOrderQtyHeader").val(info.data.orderQty);
-                            $("#txtOperationHeader").val(info.data.operationCode);
-                            $("#txtStepHeader").val(info.data.stepOrder);
-                            $("#txtSubStepHeader").val(info.data.stepOrderSub);
-                            rowClickFlag = true;
-                            self.dataService.setChildIndex(info.rowIndex);
-                            console.log("Calling Service...............",);
-                            //angular.merge(super.getUser().getUserData(), info.data);
-                            let user = super.getUser().getUserData();
-                            user.orderNum = info.data.workOrder;
-                            user.operation = info.data.operationCode;
-                            user.partNum = info.data.partNumber;
-                            user.stepOrder = info.data.stepOrder;
-                            user.subStepOrder = info.data.stepOrderSub;
-                            user.orderQty = info.data.orderQty;
-                            user.launchExternalType = info.data.launchExternalType;
-                            user.opControlInspection = info.data.opControlInspection;
-                            console.log('onRowClick Child',info);
-                            let searchData = {
-                                workOrder: user.orderNum,
-                                businessUnit: user.businessUnit,
-                                masterBusinessUnit: user.masterBusinessUnit,
-                                partNum: user.partNum
-                            };
-                            WoListService.getSerials(searchData).then(data => { 
-                                console.log("WO Serials: "+JSON.stringify(data));
-                                user.workOrderSerials = data.serialnum;
-                                user.serials = data.serialnum;
-                                user.selectedSerialNums = lodash.map(user.workOrderSerials, function(serialNumber) {
-                                    return { SerialNumber: serialNumber, Selected: false };
-                                });
-                                // $("selectSerials").modal('show');
-                                if(data.traceBySerialStatus == "T" && data.serialnum.length == 0){
-                                    $element.trigger('WARN_USER', {});
-                                }else if(data.traceBySerialStatus == "F" && data.serialnum.length == 0){
-                                    $element.trigger('DISABLE_TABS', {});
-                                    $state.go('app.wostatus');
-                                }else{
-                                    $element.trigger('SELECTSERIAL', {});
-                                }
-                            }); 
-                        },
-                        columns: [{
-                            dataField: "operationCode",
-                            caption: "Operation Code"
-                        },
-                        {
-                            dataField: "stepOrder",
-                            caption: "Step Order",
-                            sortOrder: 'asc'
-                        },
-                        {
-                            dataField: "stepOrderSub",
-                            caption: "Step Order Sub",
-                            sortOrder: 'asc'
-                        },
-                        {
-                            dataField: "operationStatus",
-                            caption: "Operation Status",
-                            
-                        }, 
-                        {
-                            dataField: "launchExternalType",
-                            caption: "Operation Method"
-                        }, 
-                        {
-                            dataField: "workCenter",
-                            caption: "Work Center"
-                        },
-                        {
-                            dataField: "revisedBy",
-                            caption: "Revised By"
-                        }, 
-                        {
-                            dataField: "dateRevised",
-                            caption: "Date Revised"
-                        }, 
-                        {
-                            dataField: "opControlInspection",
-                            caption: "Op Control Inspection"
-                        },
-                        {
-                            dataField: "opControlManufacturing",
-                            caption: "Op Control Manufacturing"
-                        }, 
-                        {
-                            dataField: "opControlOsp",
-                            caption: "Op Control Osp"
-                        }],   
-                        dataSource: currentEmployeeData.workListRouting
-                    }).appendTo(container);
-                }
-            }
-        };
-        this.myConfig = angular.merge({}, gridConfig, customGridConfig);
-        $("#gridContainer").dxDataGrid(this.myConfig);
-                    
-        
-
-    //  this.mruData = this.dataService.getMRU().workorder
-    //     console.log("WOLIST CONTROLELR.............",this.mruData);
         this.addChart = {};
         this.addChartTypes = [
             {
@@ -1192,48 +725,6 @@ class WoListController extends ComponentController {
         
     }
 
-    updateFlag(){
-        this.flag = true;
-    }
-
-    findPageIndex(paramsData){
-
-
-            console.log("asdasdasdad",paramsData);
-            let i;
-            Loop1:
-            for(i=0;i<paramsData.length;i++){
-                for(let j=0;j<paramsData[i].workListRouting.length;j++){
-                    if(paramsData[i].workListRouting[j].operationStatus == "W" || paramsData[i].workListRouting[j].operationStatus == "S"){
-                        if(i>0 && i<=10){
-                            this.pageIndex = 0;
-                        }
-                        else{
-                            let temp = i%10;
-                            this.pageIndex = (i-temp)/10;
-                            
-                        }
-                        this.rowKey = paramsData[i].workOrder;
-                        // this.childRowIndex = j;
-                        this.dataService.setChildIndex(j);
-                        console.log(i);
-                        console.log("Key "+this.rowKey+" Index "+this.pageIndex+" Child Index "+this.childRowIndex)
-                        break Loop1;
-                    }
-                    // else{
-                    //     this.rowKey = paramsData[0].workOrder
-                    // }
-                }
-            }
-            if(this.rowKeyToCollapse != this.rowKey){  
-                this.rowKeyToCollapse = this.rowKey;
-            }
-
-            this.dataService.setSelectedRowKey(this.rowKey);
-            this.dataService.setSelectedPageIndex(this.pageIndex);
-            
-    }
-
     checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element){
         var oneDay = 24*60*60*1000; // hours*minutes*seconds*milliseconds
         var today = new Date();
@@ -1247,29 +738,8 @@ class WoListController extends ComponentController {
             $element.trigger('FORCE_PASSWORD_CHANGE', {});
         }
     }
-
     setLanguage() {
-            this.vari = this.dataService.returnLanguage();
-            this.wostatus = [
-            {status: "", code: "", index:"0"},    
-            {status: this.vari[0].REL, code: "REL", index:"1"},
-            {status: this.vari[0].WIP, code: "WIP", index:"2"},
-            {status: this.vari[0].CLS, code: "CLS", index:"3"},
-            {status: this.vari[0].REL_AND_WIP, code: "Both",index:"4"}
-         ];
-        }   
-
-    fillData(datas){ 
-       
-        $("#gridContainer").dxDataGrid({
-            dataSource: {
-                store: {
-                    data: datas
-                }
-            }
-        });
-        this.flag = datas.length == 0? true: false;
-        
-    }     
+        this.vari = this.dataService.returnLanguage();
+    }       
 }
 export default WoListController;
