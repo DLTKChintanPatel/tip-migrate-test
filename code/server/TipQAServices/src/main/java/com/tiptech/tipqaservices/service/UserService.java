@@ -132,11 +132,12 @@ public class UserService {
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
-        AcIds loginAlias = businessUnitDAO.getLoginAlias(loginId);
-        if (loginAlias != null){
-            loginId = loginAlias.getLoginid();
+        AcIds acIds =  businessUnitDAO.getLoginAlias(loginId);
+        if ( acIds != null ) {
+            loginId = acIds.getLoginid();
+        } else {
+            acIds = businessUnitDAO.getAcIds(loginId);
         }
-        AcIds acIds = businessUnitDAO.getAcIds(loginId);
         if (acIds == null ) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("Invalid login id or password");

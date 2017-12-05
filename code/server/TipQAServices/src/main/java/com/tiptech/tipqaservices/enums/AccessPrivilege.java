@@ -29,6 +29,7 @@ public enum AccessPrivilege {
     }
 
     public static AccessPrivilege getBestAccess(AccessPrivilege currentAP, AccessPrivilege newAP) {
+        //TODO should we handle case where currentAP is null?
         AccessPrivilege result = currentAP;
         if (currentAP != null && newAP != null) {
             if (newAP.compareTo(currentAP) > 0) {
