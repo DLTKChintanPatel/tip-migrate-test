@@ -137,17 +137,15 @@ public class UserService {
             loginId = acIds.getLoginid();
         } else {
             acIds = businessUnitDAO.getAcIds(loginId);
-        }
-        if (acIds == null ) {
-            userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("Invalid login id or password");
-            return userLoginResponseDTO;
+            if (acIds == null ) {
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("Invalid login id or password");
+                return userLoginResponseDTO;
+            }
         }
         
         if (StringHelper.isNullorEmpty(businessUnitName)) {
-            businessUnitName = acIds.getDfltBusinessUnit();
-            
-            
+            businessUnitName = acIds.getDfltBusinessUnit();    
         }
         defaultBU = acIds.getDfltBusinessUnit();
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
