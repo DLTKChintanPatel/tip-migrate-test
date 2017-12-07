@@ -587,14 +587,8 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
             this.ncRecordParams.isNcCreating = true;
             this.ncRecordParams.createFromSi = true;
             if(this.isNcCreating){
-                this.ncRecordParams.isSerialized = false
-                if(this.isTraceBySerial == true || this.isTraceBySerial == 'T'){
-                    this.ncRecordParams.isSerialized = true;
-                }
+                this.ncRecordParams.isSerialized = true
                 this.ncRecordParams.isLotControlled = false
-                if(this.isTraceByLotDateHeat == true || this.isTraceByLotDateHeat == 'T'){
-                    this.ncRecordParams.isLotControlled = true
-                }
             }
             this.ncRecordParams.serialMaster = [];
             let uniqueSerials = this.selectedCritUnqSerials();
