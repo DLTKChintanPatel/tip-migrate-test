@@ -12,8 +12,9 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
         this.dataService = dataService;  
         this.supplierGridViewService = supplierGridViewService;   
         this.vari = this.dataService.returnLanguage(); 
-        $log.info("leavingState: " + this.leavingState);
- 
+        this.fromName = $state.previousState.name;
+        $log.info("previous state: " + this.fromName);
+       
         this.gridContainer = "supplierGridViewGridView";
         this.supplierViewMonthListGenericName = this.enums.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME;
         if (this.vari) {
@@ -31,8 +32,8 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
             this.vari = this.dataService.returnLanguage();
         }); 
 
-        $log.info("monthlyLoaded: " + this.supplierGridViewService.monthlyLoaded);
-        if ( ! this.supplierGridViewService.monthlyLoaded ) {
+        $log.info("listLoaded: " + this.supplierGridViewService.listLoaded);
+        if ( ! this.supplierGridViewService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.viewmonthlyresults") ) {
             $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
             this.supplierGridViewService.getDefaultResultsData(this.dataService.getUser().getUserData().suppliers);
         }

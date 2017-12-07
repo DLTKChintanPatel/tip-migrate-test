@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys,gridGetSelectedRowsDataAll , getGridInstance } from '../../grid/grid.controller';
 
 class ViewMonthlyResultsController extends SupplierManagementController{
-    constructor(viewMonthlyResultsService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout) {
+    constructor(viewMonthlyResultsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
         super('viewMonthlyResults', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;   

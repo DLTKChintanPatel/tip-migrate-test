@@ -6,7 +6,7 @@ import { getToolBarConfig, initGridStateStoring } from '../../../grid/grid.contr
 
 class ReceiptsController extends PurchasingDetailController{
     constructor(receiptsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
-        super(receiptsService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
+        super(receiptsService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = suppliermanagementdomain;        
         this.dataService = dataService;  
         this.receiptsService = receiptsService;   

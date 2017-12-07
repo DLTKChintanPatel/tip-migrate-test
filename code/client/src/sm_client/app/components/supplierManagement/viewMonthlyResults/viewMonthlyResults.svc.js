@@ -14,7 +14,7 @@ class ViewMonthlyResultsService {
         this.monthlyResultBySupplier = [];
         this.monthlyResultByPart = [];
         this.monthlyResultByCommodity = [];
-        this.monthlyLoaded = false;
+        this.listLoaded = false;
 
         this.multipleSuppliers = false;
         this.sortedFilteredSupplierList = [];
@@ -85,7 +85,7 @@ class ViewMonthlyResultsService {
                     this.monthlyResultBySupplier = data.data.monthlyResultBySupplier;
                     this.monthlyResultByPart = data.data.monthlyResultByPart;
                     this.monthlyResultByCommodity = data.data.monthlyResultByCommodity;
-                    this.monthlyLoaded = true;
+                    this.listLoaded = true;
                 }
                 
             });
