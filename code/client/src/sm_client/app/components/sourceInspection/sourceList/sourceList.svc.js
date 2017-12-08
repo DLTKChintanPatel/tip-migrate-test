@@ -84,6 +84,10 @@ class sourceListService {
         
     }
 
+    validateSupplier(params){
+        return this.dataService.getSupplierName(params).then(result => result.data);
+    }
+
      getListGridColumns(lang){
          let columns = [
             {            

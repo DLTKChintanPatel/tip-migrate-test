@@ -648,10 +648,10 @@ class SourceResultsController extends SourceInspectionController {
                 serialAvailable = riNcsn <= 0;
             }
             //set ncExists parameter to true if there is a NC associated to the criteria
-            if (c.riNcsn > 0) {
+            if (c.childNcsn > 0) {
                 this.ncExists = true;
             }
-            let criteriaHasNoChildNcsn = angular.isUndefined(c.riNcsn) || c.riNcsn == null || c.riNcsn <= 0;
+            let criteriaHasNoChildNcsn = angular.isUndefined(c.childNcsn) || c.childNcsn == null || c.childNcsn <= 0;
             return c.defectCode && c.measureFailQty > 0 && (criteriaHasNoChildNcsn || serialAvailable) && !c.failed;
         });
         this.failedCritList = critList;

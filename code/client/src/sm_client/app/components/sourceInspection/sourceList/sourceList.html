@@ -35,9 +35,13 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].SUPPLIER}}</label><span class="required">*</span>
                                 </div>
-                                <div class="col-sm-8">
-                                    <select class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers"></select>  
+                                <div class="col-sm-8" ng-if="!vm.internalUser">
+                                    <select class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers"></select>
+                                    <br/>  
+                                </div>    
                                     <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
+                                <div class="col-sm-8 has-feedback" ng-if="vm.internalUser">
+                                    <input type="text" ng-model="vm.supplier" class="form-control" ng-change="vm.updateSiteCode()"/><span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                                     <br/>
                                 </div>
                             </div>
@@ -45,8 +49,13 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].SITE_CODE}}</label>
                                 </div>
-                                <div class="col-sm-8">    
+                                <div class="col-sm-8" ng-if="!vm.internalUser">    
                                     <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]"></select> 
+                                    <!-- <input type="text"  ng-value="vm.userData.restrictSupplierSite" class="form-control" disabled> -->
+                                    <br/>
+                                </div>
+                                <div class="col-sm-8" ng-if="vm.internalUser">    
+                                    <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList"></select> 
                                     <!-- <input type="text"  ng-value="vm.userData.restrictSupplierSite" class="form-control" disabled> -->
                                     <br/>
                                 </div>
@@ -150,4 +159,7 @@
         </div>
         </div>
     </div>
-</div>    
+</div>  
+
+<!-- Supplier Find Form -->
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>

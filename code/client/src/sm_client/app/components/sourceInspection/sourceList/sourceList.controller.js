@@ -3,6 +3,7 @@ import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, getQueryConfig } from '../../grid/grid.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 
 class SourceListController extends SourceInspectionController {
     constructor(sourceListService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -375,6 +376,41 @@ class SourceListController extends SourceInspectionController {
 
     navigateToIdentification(params) {
         this.$state.go('app.sourceinspection.sourceidentification', params);
+    }
+
+    openNcSupplierFindForm(){
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this, this.supplier);
+    }
+
+    supplierFindFormGridClickOK(supplierNumber){
+        //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
+        this.supplier = supplierNumber
+    }
+
+    updateSiteCode(){
+        if(this.userData.restrictSupplier){
+            this.siteCodeList = [];
+            for (var i in this.userData.supplierSiteCodeMap[this.supplier]) {
+                this.siteCodeList.push(this.userData.supplierSiteCodeMap[this.supplier][i]);
+            }
+        }
+        else{
+            this.validateSupplierAndGetSiteCodes()
+        }
+    }
+
+    validateSupplierAndGetSiteCodes(){
+        if(this.supplier){
+            let params ={ 
+                businessUnit: this.userData.businessUnit,
+                supplier: this.supplier
+            }
+            this.sourceListService.validateSupplier(params).then(data=>{
+                this.siteCodeList = data.siteCodeList;
+            })
+        }
+
     }
 
 }
