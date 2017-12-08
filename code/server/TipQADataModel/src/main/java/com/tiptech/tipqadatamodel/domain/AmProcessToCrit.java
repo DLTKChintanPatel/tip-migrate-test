@@ -15,6 +15,7 @@ public class AmProcessToCrit  implements java.io.Serializable {
      private Long critCodeOrder;
      private String businessUnit;
      private String origBusinessUnit;
+     private String processDesc;
 
     public AmProcessToCrit() {
     }
@@ -79,7 +80,15 @@ public class AmProcessToCrit  implements java.io.Serializable {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    public String getProcessDesc() {
+        return processDesc;
+    }
 
+    public void setProcessDesc(String processDesc) {
+        this.processDesc = processDesc;
+    }
+
+    
 
 
 }

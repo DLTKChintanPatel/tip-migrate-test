@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.maven.shared.utils.StringUtils;
@@ -51,6 +52,31 @@ public class BusinessUnitService {
             stringList.add(current.getBusinessUnit());
         }
         return stringList;
+    }
+    
+    public List<String> getListOfCBUAndMBU(String parentBu, String childBu, String allowQueryLbuCodeMaint){
+        List<String> businessUnitList = new ArrayList<>();
+        if(!isNullorEmpty(parentBu) && parentBu.equals(childBu)){
+            if(allowQueryLbuCodeMaint.equals("T")){
+                List<GBusinessUnit> buList = businessUnitDao.getGBusinessUnitChildren(parentBu);
+                for(GBusinessUnit buObj : buList){
+                    businessUnitList.add(buObj.getBusinessUnit());
+                }
+            }
+            else{
+                businessUnitList.add(parentBu);
+            }
+        }
+        else if(!isNullorEmpty(parentBu) && !parentBu.equals(childBu)){
+            businessUnitList.add(parentBu);
+            businessUnitList.add(childBu);
+        }
+        else if(isNullorEmpty(parentBu)){
+            businessUnitList.add(childBu);
+        }
+        
+        return businessUnitList;
+        
     }
 
 }
