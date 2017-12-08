@@ -1132,6 +1132,7 @@ TEXT_OP_GROUP = - TEXT -
 NUMERIC_OP_GROUP = - NUMERIC -
 DATE_OP_GROUP = - DATE -
 MRP_OP_GROUP = - MRP Status -
+SR_CAT_OP_GROUP = - SR Category -
 
 #smList.html
 SM_SUPPLIER = Supplier
@@ -1142,6 +1143,10 @@ SM_PARENT_SUPPLIER = Parent Supplier ID
 SM_LAST_RECEIPT = Last Receipt
 SM_BUSINESS_CODE = Business Code
 SM_LABOR_TYPE = Labor Type
+MRP_IS_BLANK = is blank
+MRP_A = equals A
+MRP_D = equals D
+MRP_U = equals U
 
 #smGeneral.html
 SM_PARENT_SUPPLIER_ID = Parent Supplier ID

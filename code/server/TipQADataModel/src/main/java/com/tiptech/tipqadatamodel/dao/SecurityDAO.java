@@ -231,6 +231,7 @@ public class SecurityDAO extends BaseDAO {
             if (i<securityGroupList.size()-1){
                 securityBlock.append("      or ");
             }
+            //TODO check if parens should match indent (they don't now)
         }
         securityBlock.append(") \n");//Close block with ).
         sqlStr.append(securityBlock);
@@ -349,7 +350,7 @@ public class SecurityDAO extends BaseDAO {
     
     public List getUserAMTypesEdit (String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
         List<String> userNCTypesEditList = getAllowTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_DENY_AM_TYPE", "ALLOW_EDIT");
-        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "AM_TYPE", "AUDIT_TYPE_CODE", "G_SEC_TO_NC_TYPE", "ALLOW_EDIT", "ALLOW_DENY_AM_TYPE");
+        List<String> temp = getDenyTypes(businessUnit, businessUnitList, securityGroupList, "AUDIT_TYPE_CODE", "AM_TYPE", "AUDIT_TYPE_CODE", "G_SEC_TO_AM_TYPE", "ALLOW_EDIT", "ALLOW_DENY_AM_TYPE");
         temp.removeAll(userNCTypesEditList);//Remove duplicate entries.
         userNCTypesEditList.addAll(temp);//Join lists together.
         return userNCTypesEditList;
