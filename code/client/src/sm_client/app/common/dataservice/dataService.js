@@ -1331,7 +1331,7 @@ class DataService {
         return this.doPut('nc/getNcTypes', params);
     }
 
-    getSupplierList(params){
+    findSupplierList(params){
         return this.doPut('find/supplierList', params);
     }
 

@@ -55,7 +55,7 @@ class SupplierFindFormController{
             parentSupplierId: this.findForm.parentSupplierId,
             businessUnit: this.userData.businessUnit
         }
-        this.dataService.getSupplierList(params).then(data =>{
+        this.dataService.findSupplierList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');

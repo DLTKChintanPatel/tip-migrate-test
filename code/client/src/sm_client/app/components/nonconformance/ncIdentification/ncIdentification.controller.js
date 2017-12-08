@@ -1459,7 +1459,7 @@ class NcIdentificationController extends NonconformanceController {
     //         parentSupplierId: this.findForm. parentSupplierId,
     //         businessUnit: this.userData.businessUnit
     //     }
-    //     this.ncIdentificationService.getSupplierList(params).then(data =>{
+    //     this.ncIdentificationService.findSupplierList(params).then(data =>{
     //         if(data.message){
     //             this.warningMessage = data.message;
     //             angular.element('#warningMess').modal('show');
