@@ -1,0 +1,73 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class AmProcessToCritSaveOrUpdateRequestDTO extends BaseDTO{
+    private List<AmProcessToCrit> auditCommodityCodeToCommonCritList;
+    private String commRefNum;
+    private String businessUnit;
+    private String parentBusinessUnit;
+    private String allowQueryLbuCodeMaint;
+    private String loginId;
+
+    public List<AmProcessToCrit> getAuditCommodityCodeToCommonCritList() {
+        return auditCommodityCodeToCommonCritList;
+    }
+
+    public void setAuditCommodityCodeToCommonCritList(List<AmProcessToCrit> auditCommodityCodeToCommonCritList) {
+        this.auditCommodityCodeToCommonCritList = auditCommodityCodeToCommonCritList;
+    }
+
+    public String getCommRefNum() {
+        return commRefNum;
+    }
+
+    public void setCommRefNum(String commRefNum) {
+        this.commRefNum = commRefNum;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getParentBusinessUnit() {
+        return parentBusinessUnit;
+    }
+
+    public void setParentBusinessUnit(String parentBusinessUnit) {
+        this.parentBusinessUnit = parentBusinessUnit;
+    }
+
+    public String getAllowQueryLbuCodeMaint() {
+        return allowQueryLbuCodeMaint;
+    }
+
+    public void setAllowQueryLbuCodeMaint(String allowQueryLbuCodeMaint) {
+        this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+    
+    
+}

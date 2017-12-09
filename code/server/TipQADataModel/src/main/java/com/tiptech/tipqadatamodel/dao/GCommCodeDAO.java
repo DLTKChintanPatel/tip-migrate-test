@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCommCode;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -35,7 +36,24 @@ public class GCommCodeDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<GCommCode> commCodes = cr.list();   
         return commCodes;
-      }
+    }
+     
+    public List<GCommCode> getCommodityCodeForCommodityToCommonInAudit(String commodityCode, String description, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCommCode.class);
+        if(!isNullorEmpty(commodityCode)){
+            cr.add(Restrictions.like("commRefNum", commodityCode));
+
+        }
+        if(!isNullorEmpty(description)){
+            cr.add(Restrictions.like("commDesc", description));
+        }
+
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GCommCode> commCodes = cr.list();   
+        return commCodes;
+    }
      
     
 }
