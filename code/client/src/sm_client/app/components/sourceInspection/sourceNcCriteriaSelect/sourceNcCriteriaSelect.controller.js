@@ -596,8 +596,10 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
                 this.serialMasterList(uniqueSerials[i]);
             }
             this.ncRecordParams.serialCreate = [];
+            this.ncRecordParams.defects = [];
             for(var i=0; i<this.selectedfailedCritData.length; i++){
                this.serialCreateList(i);
+               this.createNcDefects(i);
             }
             // if(cleanup){
             //     if(!ncRecordParams.isNcCreating){
@@ -734,7 +736,7 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
                     "isInvestTextRevised":'F',
                     "isInvestAttachmentRevised":'F',
                     "modLinkFrom":'RI',
-                    "modLinkSn":0
+                    "modLinkSn":this.entryStateParams.siRecordData.risn
                 };
             // if(this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A'){
             //     this.ncLineItem.ncDesc = this.ncRecord.ncSummary;
@@ -776,7 +778,8 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
             "businessUnit": this.userData.businessUnit,
             "serialNumber": serial,
             "quantity": '1',
-            "modLinkFrom": 'RI'
+            "modLinkFrom": 'RI',
+            "receiverNum": "SRC"+this.entryStateParams.siRecordData.risn
         }        
         this.ncRecordParams.serialMaster.push(param);     
     }
@@ -797,6 +800,24 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
         this.ncRecordParams.serialCreate.push(param); 
         }
 
+    }
+
+    createNcDefects(i) {
+        $log.info('createNcDefects');
+
+            let currentNumber = i;
+            this.ncdefects =
+                {
+                    "ncsn": this.ncRecord.ncsn,
+                    "critCode":this.selectedfailedCritData[i].critCode,
+                    "critSN": this.selectedfailedCritData[i].critSn,
+                    "critType": this.selectedfailedCritData[i].critType,
+                    "defectCode": this.selectedfailedCritData[i].defectCode,
+                    "modLinkFrom":'RI',
+                    "modLinkSn":this.entryStateParams.siRecordData.risn
+                };
+
+            this.ncRecordParams.defects.push(this.ncdefects);              
     }
     
 
