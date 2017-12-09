@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -62,6 +63,8 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiSrcResult;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
@@ -237,7 +240,7 @@ public class NonconformanceService {
     
     @Autowired
     private UserDAO userDAO;
-	
+    
     @Autowired
     private ExportLicenseService exportLicenseSvc;
     
@@ -1764,6 +1767,26 @@ public class NonconformanceService {
                 }
             ncSerialCreateListDTOReq.setNcSerailCreateList(ncCreateList);
             saveNcSerialCreatePerLetterPerTracebility(ncSerialCreateListDTOReq);
+            //Update IP serials and criteria (ip_result) for the new Nonconformance.
+            //Can this be forked into another thread or some kind of async call?  Don't need to wait for this to finish. 
+            updateSiForNewNc(ncRecord, req);
+         
+    }
+     
+    public void updateSiForNewNc(Nonconform ncRecord, NcCreateAndUpdateRequestDTO siData) throws Exception {
+        //Update RI Serials with NCSN  (ri_transact)
+        //Update RI Criteria with NCSN  (ri_Src_result)
+        for (TraceableElementDTO row: siData.getSerialMaster()) {
+            RiTransact riTransact = transactionDAO.getRiTransactbySerial(siData.getBusinessUnit(), row.getSerialNumber(), row.getReceiverNum());
+            riTransact.setRiNcsn(ncRecord.getNcsn());
+            riTransact.setRevision(riTransact.getRevision()+1);
+            transactionDAO.saveSiTransact(riTransact);
+        }
+        for (DefectDTO row: siData.getDefects()) {
+            RiSrcResult riSrcResult = inspectionDAO.getRiResult(siData.getBusinessUnit(), row.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
+            riSrcResult.setChildNcsn(ncRecord.getNcsn());
+            inspectionDAO.saveRiResult(riSrcResult);
+        }
     }
     
     private void initializeOrUpdateNc(NcCreateAndUpdateRequestDTO request, Nonconform ncRecord) throws SQLException{

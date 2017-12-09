@@ -27,6 +27,7 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
     private List<Ncline> ncLineList;
     private List<TraceableElementDTO> serialMaster;
     private List<NcCreateRequestDTO> serialCreate;
+    private List<DefectDTO> defects;
 
     public boolean isIsNcCreating() {
         return isNcCreating;
@@ -106,6 +107,14 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
 
     public void setSerialCreate(List<NcCreateRequestDTO> serialCreate) {
         this.serialCreate = serialCreate;
+    }
+
+    public List<DefectDTO> getDefects() {
+        return defects;
+    }
+
+    public void setDefects(List<DefectDTO> defects) {
+        this.defects = defects;
     }
     
 }
