@@ -14,29 +14,30 @@ import java.util.List;
  * @author Dhaivat
  */
 public class AmProcessToCritSaveOrUpdateRequestDTO extends BaseDTO{
-    private List<AmProcessToCrit> auditCommodityCodeToCommonCritList;
-    private String commRefNum;
+    private List<AmProcessToCrit> auditProcessCodeToCommonCritList;
+    private String processCode;
     private String businessUnit;
     private String parentBusinessUnit;
     private String allowQueryLbuCodeMaint;
     private String loginId;
 
-    public List<AmProcessToCrit> getAuditCommodityCodeToCommonCritList() {
-        return auditCommodityCodeToCommonCritList;
+    public List<AmProcessToCrit> getAuditProcessCodeToCommonCritList() {
+        return auditProcessCodeToCommonCritList;
     }
 
-    public void setAuditCommodityCodeToCommonCritList(List<AmProcessToCrit> auditCommodityCodeToCommonCritList) {
-        this.auditCommodityCodeToCommonCritList = auditCommodityCodeToCommonCritList;
+    public void setAuditProcessCodeToCommonCritList(List<AmProcessToCrit> auditProcessCodeToCommonCritList) {
+        this.auditProcessCodeToCommonCritList = auditProcessCodeToCommonCritList;
     }
 
-    public String getCommRefNum() {
-        return commRefNum;
+    public String getProcessCode() {
+        return processCode;
     }
 
-    public void setCommRefNum(String commRefNum) {
-        this.commRefNum = commRefNum;
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
     }
-
+    
+    
     public String getBusinessUnit() {
         return businessUnit;
     }
