@@ -1,18 +1,14 @@
 package com.tiptech.tipqadatamodel.dao;
 
-import com.chilkatsoft.CkGlobal;
-import com.chilkatsoft.CkPrng;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.TipUtils;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Date;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -24,9 +20,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "UserDAO")
 @Transactional
 public class UserDAO extends BaseDAO {
-    
-     final static Logger logger = LogManager.getLogger(UserDAO.class);
-     
     @Autowired
     DateUtils dateUtils;
             
@@ -64,16 +57,15 @@ public class UserDAO extends BaseDAO {
         return response;        
     }
     
-    public Boolean UpdatePassword(String loginid, String password, String passwordSalt) {
+    public Boolean UpdatePassword(String loginid, String password) {
         Date chgDate = dateUtils.getDate();
-        boolean result = false;
+        Boolean result = false;
 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AcIds.class);
         cr.add(Restrictions.eq("loginid", loginid));
         AcIds acIds = (AcIds) cr.uniqueResult();
         acIds.setPasswd(password);
-        acIds.setPasswordSalt(passwordSalt);
         acIds.setPasswordChgDate(chgDate);
         acIds.setChgPwNextLogin("F");
         acIds.setWhoModified(loginid);
@@ -91,21 +83,36 @@ public class UserDAO extends BaseDAO {
             return result;
         }
         
+     
+
+        
+// rjw 12/4/15 : First pass, the more straight forward approach. This works but is more verbose       
+//        StringBuilder sb = new StringBuilder(200);
+//        sb.append("update AcIds");
+//        sb.append(" set passwd=:passwd, passwordChgDate=:passwordChgDate, chgPwNextLogin=:chgPwNextLogin, ");
+//        sb.append(" whoModified=:whoModified, dateModified=:dateModified, revision=revision + 1");
+//        sb.append("	where loginid=:loginid");
+//
+//        Calendar cal = Calendar.getInstance();
+//        cal.set(Calendar.HOUR_OF_DAY, 0);
+//        cal.set(Calendar.MINUTE, 0);
+//        cal.set(Calendar.SECOND, 0);
+//        cal.set(Calendar.MILLISECOND, 0);
+//        Date chgDate = cal.getTime();
+//        
+//        Session session = sessionFactory.getCurrentSession();
+//        Query query=session.createQuery(sb.toString());
+//        query.setParameter("passwd", password);
+//        query.setParameter("passwordChgDate", chgDate);
+//        query.setParameter("chgPwNextLogin", "F");        
+//        query.setParameter("whoModified", loginid);
+//        query.setParameter("dateModified", chgDate);
+//        query.setParameter("loginid", loginid);
+//        int rowCount=query.executeUpdate();
+//        return rowCount;
     }
     
-    public String getPasswordSalt() {
-        CkGlobal ckGlobal = new CkGlobal();
-        boolean success = ckGlobal.UnlockBundle(TipUtils.CHILKAT_UNLOCKBUNDLE_CODE);
-        if (success != true) {
-            logger.error("Installation looks corrupt. The error text is :" + ckGlobal.lastErrorText());
-            System.exit(-1);
-        }
-
-        CkPrng ckPrng = new CkPrng();
-        return ckPrng.genRandom(32, "hex");
-    }
-
-
+    
     public List<Object> getOldPasswords(String loginId, int maxNumPasswords){
         
         StringBuilder sql = new StringBuilder(2048);

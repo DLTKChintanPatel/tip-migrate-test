@@ -186,12 +186,7 @@
       <column length="1" name="RECEIVE_GT_EMAIL" not-null="true"/>
     </property>
     <property name="acIdsPk" type="java.lang.Long">
-        <column name="AC_IDS_PK" precision="10" scale="0"/>
-    </property>
-    <property name="passwordSalt" type="string">
-        <column length="64" name="PASSWD_SALT">
-            <comment>Password Salt</comment>
-        </column>
+      <column name="AC_IDS_PK" precision="10" scale="0"/>
     </property>
   </class>
 </hibernate-mapping>

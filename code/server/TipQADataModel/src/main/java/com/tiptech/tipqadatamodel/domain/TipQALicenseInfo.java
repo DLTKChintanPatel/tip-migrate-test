@@ -24,7 +24,7 @@ public class TipQALicenseInfo {
 
     //Only used for conditional checks whether < 7.8 OR >= 7.8
     @JsonIgnore
-    public static final String TIPQA_VERSION_78 = "7.8.0";
+    public static final String TIPQA_VERSION_78 = "7.8";
     
     @JsonProperty("TQALicense")
     public TipQALicense qaLicense;
@@ -430,7 +430,7 @@ public class TipQALicenseInfo {
         String resp = version;
         if (resp != null) {
             String[] splitString = resp.split("\\.");
-            resp = splitString[0] + "." + splitString[1] + "." + splitString[2];
+            resp = splitString[0] + "." + splitString[1] + "." + "6";
         }
         return resp;
     }
@@ -445,7 +445,7 @@ public class TipQALicenseInfo {
     }
     
     @JsonIgnore
-    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration, boolean isVersionAbove77) {
+    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration) {
         String resp = "";
         if (!qaLicense.version.equals(getNormalizedVersion(qaVersion))) {
             resp = "License version is invalid";
@@ -457,7 +457,7 @@ public class TipQALicenseInfo {
             resp = "License is over due pased 30 days. License expiration date: " + qaLicense.expiration;
         } 
         //Also verify Modbit for pre-7.8 version since there is no encryption
-        else if (!isVersionAbove77 && !isModBitValid(qaVersion)) {
+        else if ((qaVersion.compareTo(TIPQA_VERSION_78) < 0) && !isModBitValid(qaVersion)) {
             resp = "Invalid license";
         }
         return resp;
@@ -508,6 +508,5 @@ public class TipQALicenseInfo {
                     + ((overage - (overage - (int)qaLicense.modSeats)) * 60);  //the rest get a 1 min delay.
         }
     }
-
 }
 

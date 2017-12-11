@@ -185,10 +185,5 @@
     <property name="receiveGtEmail" type="string">
       <column length="1" name="RECEIVE_GT_EMAIL" not-null="true"/>
     </property>
-    <property name="passwordSalt" type="string">
-      <column length="64" name="PASSWD_SALT">
-        <comment>Password Salt</comment>
-      </column>
-    </property>
   </class>
 </hibernate-mapping>

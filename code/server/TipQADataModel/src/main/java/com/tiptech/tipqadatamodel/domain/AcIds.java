@@ -49,12 +49,70 @@ public class AcIds  implements java.io.Serializable {
      private String receiveRiEmail;
      private Clob commentsText;
      private String receiveGtEmail;
-     private String passwordSalt;
 
     public AcIds() {
-        super();
     }
 
+	
+    public AcIds(long acIdsPk, String loginid, String dfltBusinessUnit, String showStatus, String receiveAmEmail, String receiveCaEmail, String receiveNcEmail, String RStatus, long failedLogins, String receiveChEmail, String receiveTmEmail, long revision, String receiveDmEmail, String receiveSprEmail, String receiveRiEmail, String receiveGtEmail) {
+        this.acIdsPk = acIdsPk;
+        this.loginid = loginid;
+        this.dfltBusinessUnit = dfltBusinessUnit;
+        this.showStatus = showStatus;
+        this.receiveAmEmail = receiveAmEmail;
+        this.receiveCaEmail = receiveCaEmail;
+        this.receiveNcEmail = receiveNcEmail;
+        this.RStatus = RStatus;
+        this.failedLogins = failedLogins;
+        this.receiveChEmail = receiveChEmail;
+        this.receiveTmEmail = receiveTmEmail;
+        this.revision = revision;
+        this.receiveDmEmail = receiveDmEmail;
+        this.receiveSprEmail = receiveSprEmail;
+        this.receiveRiEmail = receiveRiEmail;
+        this.receiveGtEmail = receiveGtEmail;
+    }
+    public AcIds(long acIdsPk, String loginid, String dfltBusinessUnit, String firstname, String lastname, String email, String passwd, Date passwordChgDate, Date passwdExpireDate, String chgPwNextLogin, String inspStampId, String showStatus, String receiveAmEmail, String receiveCaEmail, String receiveNcEmail, Long commentsMtsn, String RStatus, String phone, long failedLogins, String receiveChEmail, String loginidAlias, String receiveTmEmail, Date lastLoggedInDate, Date dateModified, String whoModified, long revision, String isTextRevised, String passwordChged, String personnelId, String phoneExtension, String firstInitial, String partBuyer, String partPlanner, String receiveDmEmail, String receiveSprEmail, String receiveRiEmail, Clob commentsText, String receiveGtEmail) {
+       this.acIdsPk = acIdsPk;
+       this.loginid = loginid;
+       this.dfltBusinessUnit = dfltBusinessUnit;
+       this.firstname = firstname;
+       this.lastname = lastname;
+       this.email = email;
+       this.passwd = passwd;
+       this.passwordChgDate = passwordChgDate;
+       this.passwdExpireDate = passwdExpireDate;
+       this.chgPwNextLogin = chgPwNextLogin;
+       this.inspStampId = inspStampId;
+       this.showStatus = showStatus;
+       this.receiveAmEmail = receiveAmEmail;
+       this.receiveCaEmail = receiveCaEmail;
+       this.receiveNcEmail = receiveNcEmail;
+       this.commentsMtsn = commentsMtsn;
+       this.RStatus = RStatus;
+       this.phone = phone;
+       this.failedLogins = failedLogins;
+       this.receiveChEmail = receiveChEmail;
+       this.loginidAlias = loginidAlias;
+       this.receiveTmEmail = receiveTmEmail;
+       this.lastLoggedInDate = lastLoggedInDate;
+       this.dateModified = dateModified;
+       this.whoModified = whoModified;
+       this.revision = revision;
+       this.isTextRevised = isTextRevised;
+       this.passwordChged = passwordChged;
+       this.personnelId = personnelId;
+       this.phoneExtension = phoneExtension;
+       this.firstInitial = firstInitial;
+       this.partBuyer = partBuyer;
+       this.partPlanner = partPlanner;
+       this.receiveDmEmail = receiveDmEmail;
+       this.receiveSprEmail = receiveSprEmail;
+       this.receiveRiEmail = receiveRiEmail;
+       this.commentsText = commentsText;
+       this.receiveGtEmail = receiveGtEmail;
+    }
+   
     public long getAcIdsPk() {
         return this.acIdsPk;
     }
@@ -330,13 +388,9 @@ public class AcIds  implements java.io.Serializable {
         this.receiveGtEmail = receiveGtEmail;
     }
 
-    public String getPasswordSalt() {
-        return passwordSalt;
-    }
 
-    public void setPasswordSalt(String passwordSalt) {
-        this.passwordSalt = passwordSalt;
-    }
+
+
 }
 
 

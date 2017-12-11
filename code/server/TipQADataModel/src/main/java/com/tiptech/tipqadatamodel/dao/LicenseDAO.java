@@ -18,6 +18,9 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
 import com.tiptech.tipqadatamodel.domain.GAudit;
+import java.io.File;
+import java.io.File;
+import java.math.BigDecimal;
 import java.net.InetAddress;
 import org.hibernate.Criteria;
 import org.hibernate.criterion.Restrictions;
@@ -29,8 +32,6 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import com.chilkatsoft.CkCrypt2;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.TipUtils;
-import java.io.File;
 
 
 /**
@@ -78,7 +79,7 @@ public class LicenseDAO extends BaseDAO {
         }
   
     }
-    public TipQALicenseInfo getLicense(String businessUnit, String qaVersion, Boolean isVersionAbove77, String absoluteContextPath) throws Exception {
+    public TipQALicenseInfo getLicense(String businessUnit, String qaVersion, String absoluteContextPath) throws Exception {
         String licenseInString = "";
         TipQALicenseInfo licenseInfo;
         GSetup gSetup = gSetupDAO.getGSetup();
@@ -87,7 +88,7 @@ public class LicenseDAO extends BaseDAO {
         } 
         
         //For 7.7.x
-        if (!isVersionAbove77) {
+        if (qaVersion.compareTo(TipQALicenseInfo.TIPQA_VERSION_78) < 0) {
             licenseInfo = new TipQALicenseInfo(licenseInString,
                     qaVersion,
                     gSetup.getCompanyId(),
