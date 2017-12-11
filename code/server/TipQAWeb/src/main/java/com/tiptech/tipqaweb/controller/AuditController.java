@@ -7,6 +7,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
@@ -339,8 +340,8 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/getCommodityListForProcessCodesToCommonCritRel", method = RequestMethod.PUT)
-    public @ResponseBody GetProcessCodesResponseDTO getCommodityCodeListForCoomodityToCommonCritRelation(@RequestBody GetProcessCodesRequestDTO aRequest) {
+    @RequestMapping(value = "/audit/getProcessCodeListForProcessCodesToCommonCritRel", method = RequestMethod.PUT)
+    public @ResponseBody GetProcessCodesResponseDTO getProcessCodeListForCoomodityToCommonCritRelation(@RequestBody GetProcessCodesRequestDTO aRequest) {
         GetProcessCodesResponseDTO response = null;
         try {
             response = auditService.getProcessCodesForProcessToCommonInAudit(aRequest);
@@ -354,8 +355,8 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/getAmCommtoCommonCritRelList", method = RequestMethod.PUT)
-    public @ResponseBody GetAmProcessCodesToCommonCritListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAmProcessCodesToCommonCritListRequestDTO request) {
+    @RequestMapping(value = "/audit/getAmProcesstoCommonCritRelList", method = RequestMethod.PUT)
+    public @ResponseBody GetAmProcessCodesToCommonCritListResponseDTO getProcessToCommonCritRelationList(@RequestBody GetAmProcessCodesToCommonCritListRequestDTO request) {
         GetAmProcessCodesToCommonCritListResponseDTO response = null;
         try {
             response = auditService.getCommodityToCommonCritRelList(request);
@@ -365,6 +366,20 @@ public class AuditController {
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/amProcessToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody AmProcessToCritSaveOrUpdateRequestDTO amProcessToCommonCritSaveOrUpdate(@RequestBody AmProcessToCritSaveOrUpdateRequestDTO request) {
+        AmProcessToCritSaveOrUpdateRequestDTO response = null;
+        try {
+            response = auditService.amProcessToCommonCritSaveOrUpdate(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmProcessToCritSaveOrUpdateRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
         return response;
     }
