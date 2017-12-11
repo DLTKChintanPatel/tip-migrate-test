@@ -266,7 +266,42 @@ public class CriteriaDAO extends BaseDAO{
         //Execute query and get response:
         List<AmProcessToCrit> queryResponseList = query.list();
         return queryResponseList;
+    }
+    
+    public void deleteAmProcessToCrit(AmProcessToCrit amProcessToCrit) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
         
+        try {
+            session.delete(amProcessToCrit);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }     
+    }
+    
+    public void writeAmProcessToCrit(AmProcessToCrit amProcessToCrit, boolean isNewRecord){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            if (isNewRecord) {
+                session.save(amProcessToCrit);
+            } else {
+                session.update(amProcessToCrit);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
     }
     
 }
