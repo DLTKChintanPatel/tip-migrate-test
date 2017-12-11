@@ -294,7 +294,7 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/getAmCommtoCommonCritRelList", method = RequestMethod.PUT)
-    public @ResponseBody GetAmCommodityCodeToCommonCritListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAmCommodityCodeToCommonCritListRequestDTO request) {
+    public @ResponseBody GetAmCommodityCodeToCommonCritListResponseDTO getCommodityToCommonCritRelationList(@RequestBody GetAmCommodityCodeToCommonCritListRequestDTO request) {
         GetAmCommodityCodeToCommonCritListResponseDTO response = null;
         try {
             response = auditService.getCommodityToCommonCritRelList(request);
@@ -310,7 +310,7 @@ public class AuditController {
     
     
     @RequestMapping(value = "/audit/getAmCommonCriteriaList", method = RequestMethod.PUT)
-    public @ResponseBody GetAuditCommonCriteriaListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAuditCommonCriteriaListRequestDTO request) {
+    public @ResponseBody GetAuditCommonCriteriaListResponseDTO getCommonCritRelationList(@RequestBody GetAuditCommonCriteriaListRequestDTO request) {
         GetAuditCommonCriteriaListResponseDTO response = null;
         try {
             response = auditService.getAmCommonCriteriaList(request);
@@ -354,7 +354,7 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/getAmCommtoCommonCritRelList", method = RequestMethod.PUT)
+    @RequestMapping(value = "/audit/getAmProctoCommonCritRelList", method = RequestMethod.PUT)
     public @ResponseBody GetAmProcessCodesToCommonCritListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAmProcessCodesToCommonCritListRequestDTO request) {
         GetAmProcessCodesToCommonCritListResponseDTO response = null;
         try {

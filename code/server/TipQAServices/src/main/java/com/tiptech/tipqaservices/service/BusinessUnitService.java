@@ -23,6 +23,9 @@ public class BusinessUnitService {
     @Autowired
     private BusinessUnitDAO businessUnitDao;
     
+    @Autowired
+    private UserInfo userInfo;
+    
      /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     public List<String> getBusinessUnitList(String childBusinessUnit){
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(childBusinessUnit);
@@ -54,14 +57,16 @@ public class BusinessUnitService {
         return stringList;
     }
     
-    public List<String> getListOfCBUAndMBU(String parentBu, String childBu, String allowQueryLbuCodeMaint){
+    public List<String> getAmListOfCBUAndMBU(){
         List<String> businessUnitList = new ArrayList<>();
+        String loginId = userInfo.getLoginId();
+        String parentBu = userInfo.getMasterBusinessUnit();
+        String childBu = userInfo.getBusinessUnit();
+        String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
+        List<String> groupList = userInfo.getSecurityGroups();
         if(!isNullorEmpty(parentBu) && parentBu.equals(childBu)){
-            if(allowQueryLbuCodeMaint.equals("T")){
-                List<GBusinessUnit> buList = businessUnitDao.getGBusinessUnitChildren(parentBu);
-                for(GBusinessUnit buObj : buList){
-                    businessUnitList.add(buObj.getBusinessUnit());
-                }
+            if( "T".equals(allowQueryLbuCodeMaint) ) {
+                businessUnitList = businessUnitDao.getAllowedBusinessUnits( loginId, parentBu, groupList, "AM_PWADMIN" );
             }
             else{
                 businessUnitList.add(parentBu);

@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
@@ -33,10 +34,11 @@ public class UserInfo implements Serializable {
     private String loginId;
     private String lastName;
     private String firstName;
-    private Map securityGroupMap;
+    private List securityGroups;
     private Map menuAccessMap;
     private Map allowDenyMap;
     private String deptResp;
+    private AcSecurityGroup consolidatedSecurityGroup;
     
     final static Logger logger = LogManager.getLogger(UserInfo.class);
     
@@ -120,12 +122,12 @@ public class UserInfo implements Serializable {
         this.firstName = firstName;
     }
 
-    public Map getSecurityGroupMap() {
-        return securityGroupMap;
+    public List getSecurityGroups() {
+        return securityGroups;
     }
 
-    public void setSecurityGroupMap(Map securityGroupMap) {
-        this.securityGroupMap = securityGroupMap;
+    public void setSecurityGroups(List securityGroups) {
+        this.securityGroups = securityGroups;
     }
 
     public Map getMenuAccessMap() {
@@ -150,6 +152,14 @@ public class UserInfo implements Serializable {
 
     public void setDeptResp(String deptResp) {
         this.deptResp = deptResp;
+    }
+
+    public AcSecurityGroup getConsolidatedSecurityGroup() {
+        return consolidatedSecurityGroup;
+    }
+
+    public void setConsolidatedSecurityGroup(AcSecurityGroup consolidatedSecurityGroup) {
+        this.consolidatedSecurityGroup = consolidatedSecurityGroup;
     }
     
     
