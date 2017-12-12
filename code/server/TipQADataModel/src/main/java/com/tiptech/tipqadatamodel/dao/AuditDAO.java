@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.NcTypeDAO.logger;
+import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
@@ -127,6 +128,30 @@ public class AuditDAO {
         return amTypeRecord; 
     }
     
+    public List<AmType> getAmTypeForViewing(List<String> buList, List<String> auditTypesToView) throws Exception {
+        List<AmType> amTypeRecord = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(AmType.class);
+            cr.add(Restrictions.eq("RStatus", "A"));
+            cr.add(Restrictions.in("businessUnit", buList));
+            cr.add(Restrictions.in("auditTypeCode", auditTypesToView));
+
+            amTypeRecord = cr.list();
+        } catch (Exception ex) {
+            StringBuilder strBuild = new StringBuilder(150);
+            strBuild.append("Exception occured while trying to extract AM types for viewing.")
+                    .append("\n The input parameters are : ")
+                    .append("\nAudit Type Codes :")
+                    .append(auditTypesToView.toString())
+                    .append("\nBusiness Units :")
+                    .append(buList.toString());
+            logger.log(Level.ERROR, strBuild.toString(), ex);
+            throw new Exception("There are no AM types configured for viewing. Please verify user setup.");
+        }
+        return amTypeRecord;
+    }
+        
     public List<AmType> getAmTypeForEditing(String businessUnit, List<String> auditTypesToEdit) throws Exception {
         List<AmType> amTypeRecord = null;
         try {
@@ -329,6 +354,46 @@ public class AuditDAO {
         List<AmResult> amResultList = cr.list();
         return amResultList; 
         
+    }
+    
+    public List<AmCommCrit> getAMCommonCriteria(List<String> buList) {   
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", buList));
+        cr.add(Restrictions.eq("RStatus", 'A'));
+        List<AmCommCrit> critList = cr.list();
+        return critList;
+    }
+    
+    public List<AuditTypeCommonCritDTO> getAuditTypeCommonCriteria(String auditType, String bu, String status) throws Exception {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select ama.AM_AUDIT_TO_CRIT_PK, \n");
+        sql.append("       ama.AUDIT_TYPE_CODE, \n");
+        sql.append("       ama.CRIT_CODE, \n");
+        sql.append("       acc.CRIT_DESC, \n");
+        sql.append("       ama.CRIT_CODE_ORDER, \n");
+        sql.append("       ama.BUSINESS_UNIT, \n");
+        sql.append("       ama.ORIG_BUSINESS_UNIT, \n");
+        sql.append("       ama.R_STATUS, \n");
+        sql.append("       ama.DATE_MODIFIED, \n");
+        sql.append("       ama.WHO_MODIFIED, \n");
+        sql.append("from AM_AUDIT_TO_CRIT ama \n");
+        sql.append("inner join  AM_COMM_CRIT acc on acc.crit_code = ama.crit_code and acc.business_unit = ama.orig_business_unit \n");
+        sql.append("where ama.AUDIT_TYPE_CODE = :atc \n");
+        sql.append("and ama.R_STATUS = :rstat \n");
+        sql.append("and ama.BUSINESS_UNIT = :busu \n");
+        sql.append("order by ama.crit_code_order ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString()).addEntity(AuditTypeCommonCritDTO.class);
+        query.setParameter("atc", auditType);
+        query.setParameter("busu", bu);
+        query.setParameter("rstat", status);
+        
+        @SuppressWarnings("unchecked")
+        List<AuditTypeCommonCritDTO> response = query.list();
+        
+        return response;
     }
     
     public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(long critSn, List<String> businessUnits, Long critRev, String critType) {

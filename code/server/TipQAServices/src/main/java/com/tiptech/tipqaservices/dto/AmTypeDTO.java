@@ -10,8 +10,10 @@ package com.tiptech.tipqaservices.dto;
 public class AmTypeDTO {
     
     private String auditTypeCode;
+    private String businessUnit;
     private long typeRev;
     private String typeDesc;
+    private String typeAdmin;
     private String reqPassFail;
 
     public String getAuditTypeCode() {
@@ -21,10 +23,27 @@ public class AmTypeDTO {
     public void setAuditTypeCode(String auditTypeCode) {
         this.auditTypeCode = auditTypeCode;
     }
- 
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+     
+    public String getReqPassFail() {
+        return reqPassFail;
+    }
+    
     public String getRequestPassFail() {
         return reqPassFail;
     }
+
+    public void setReqPassFail(String reqPassFail) {
+        this.reqPassFail = reqPassFail;
+    }
+    
  
     public void setRequestPassFail(String reqPassFail) {
         this.reqPassFail = reqPassFail;
@@ -44,5 +63,15 @@ public class AmTypeDTO {
     public void setTypeDesc(String typeDesc) {
         this.typeDesc = typeDesc;
     }
+
+    public String getTypeAdmin() {
+        return typeAdmin;
+    }
+
+    public void setTypeAdmin(String typeAdmin) {
+        this.typeAdmin = typeAdmin;
+    }
+    
+    
     
 }
