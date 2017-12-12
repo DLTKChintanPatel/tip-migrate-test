@@ -1082,6 +1082,10 @@ class DataService {
         return this.doPut('audit/getAuditList', params);
     }
 
+    getAuditTypeViewList() {
+        return this.doPut('audit/getViewableAuditTypeList');
+    }
+
     getAuditTypeList(params){
         return this.doPut('audit/getAvailableAuditTypes', params);
     }
@@ -1100,6 +1104,14 @@ class DataService {
 
     saveAuditCriteriaRow(params, hideLoadPanel){
         return this.doPut('audit/updateCriteria', params, hideLoadPanel);
+    }
+
+    getAmCommonCriteria() {
+        return this.doPut('audit/getAMCommonCriteria');
+    }
+
+    getAuditTypeCommonCriteria(params) {
+        return this.doPut('audit/getAuditTypeCommonCriteria', params);
     }
     
     saveAuditRecord(params, cleanup){
