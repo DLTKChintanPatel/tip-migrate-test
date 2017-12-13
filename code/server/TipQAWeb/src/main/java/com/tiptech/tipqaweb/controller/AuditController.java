@@ -5,10 +5,11 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
@@ -28,7 +29,6 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
@@ -39,9 +39,6 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.AuditService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import static com.tiptech.tipqaweb.controller.NonconformanceController.logger;
-import java.util.ArrayList;
-import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -183,6 +180,20 @@ public class AuditController {
         return response;
     }
     
+    @RequestMapping(value = "/audit/getViewableAuditTypeList", method = RequestMethod.PUT)
+    public @ResponseBody AmTypeListResponseDTO getViewableAuditTypeList(){
+        AmTypeListResponseDTO response = null;
+        try {
+            response = auditService.getAvailableAmTypeForView();
+        } catch (Exception e) {
+            response = new AmTypeListResponseDTO();
+            System.out.println("getViewableAuditTypeList");
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception. " + e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/audit/getAvailableAuditTypes", method = RequestMethod.PUT)
     public @ResponseBody AmTypeListResponseDTO getAvailableAuditTypes(@RequestBody AuditTypesRequestDTO req){
         AmTypeListResponseDTO response = null;
@@ -309,6 +320,35 @@ public class AuditController {
         return response;
     }
     
+    @RequestMapping(value = "/audit/getAMCommonCriteria", method = RequestMethod.PUT)
+    public @ResponseBody GetAuditCommonCriteriaListResponseDTO getAMCommonCriteria() {
+        GetAuditCommonCriteriaListResponseDTO response = null;
+        try {
+            response = auditService.getAMCommonCriteria();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetAuditCommonCriteriaListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/getAuditTypeCommonCriteria", method = RequestMethod.PUT)
+    public @ResponseBody AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(@RequestBody AuditTypeCommonCritRequestDTO request) {
+        AuditTypeCommonCritResponseDTO response = null;
+        try {
+            response = auditService.getAuditTypeCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AuditTypeCommonCritResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
     
     @RequestMapping(value = "/audit/getAmCommonCriteriaList", method = RequestMethod.PUT)
     public @ResponseBody GetAuditCommonCriteriaListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAuditCommonCriteriaListRequestDTO request) {

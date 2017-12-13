@@ -75,6 +75,27 @@ public class BusinessUnitDAO extends BaseDAO {
         return children;
     }
     
+    public List<String> getAllowedBusinessUnits(String loginId, String parentBU, List<String> groupList, String pwadmin) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        
+        sql.append("select BUSINESS_UNIT \n");
+        sql.append("from G_BUSINESS_UNIT \n");
+        sql.append("where (R_STATUS = 'A') \n");
+        sql.append("and (PARENT_BU  = :businessUnit) \n");
+        sql.append("and (BUSINESS_UNIT in (select business_unit from AC_IDS_BUM where LOGINID = :login and ALLOW_BU_ACCESS = 'T') \n ");
+        sql.append("or  BUSINESS_UNIT in (select business_unit from ");
+        sql.append(pwadmin);
+        sql.append(" where SECURITY_GROUP in (:secGroup)) ) \n");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", parentBU);
+        query.setParameter("login", loginId);
+        query.setParameterList("secGroup", groupList);
+        List<String> response = query.list();
+        response.add(parentBU);
+        return response;
+    }
+    
     public void setLoginSuccess(String loginid, Boolean success) throws SQLException {
 
         Session session = sessionFactory.getCurrentSession();
