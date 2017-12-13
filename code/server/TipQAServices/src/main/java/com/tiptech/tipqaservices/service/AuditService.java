@@ -8,14 +8,25 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.AmCommCrit;
+import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
+import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
@@ -29,17 +40,28 @@ import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
+import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetAmProcessCodesToCommonCritListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAmProcessCodesToCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetAuditCommonCriteriaListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAuditCommonCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
@@ -48,6 +70,7 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import java.math.BigDecimal;
 import java.net.UnknownHostException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -56,6 +79,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -81,7 +105,19 @@ public class AuditService {
     private UserDAO userDao;
     
     @Autowired
+    private CriteriaDAO criteriaDAO;
+    
+    @Autowired
+    private GCommCodeDAO gCommCodeDAO;
+    
+    @Autowired
+    private GProcessCodesDAO gprocessCodesDAO;
+    
+    @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     @Autowired
     private MemoService memoService;
@@ -216,6 +252,29 @@ public class AuditService {
             }
         }
         response.setAuditResponseDTO(resultList); 
+        return response;
+    }
+    public AmTypeListResponseDTO getAvailableAmTypeForView() {
+        
+        AmTypeListResponseDTO response = new AmTypeListResponseDTO();
+        try {
+            List<AmTypeDTO> amTypesResp = new ArrayList<>();
+            List<AmType> auditTypes = new ArrayList<>();
+            List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
+            Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+            List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
+            if (auditTypesToView != null && !auditTypesToView.isEmpty()) {
+                auditTypes = auditDAO.getAmTypeForViewing(buList, auditTypesToView);
+            }
+            for (AmType amType : auditTypes) {
+                AmTypeDTO amTypeDto = new AmTypeDTO();
+                BeanUtils.copyProperties(amType, amTypeDto, PropertyHelper.getNullPropertyNames(auditTypes));
+                amTypesResp.add(amTypeDto);
+            }
+            response.setAmTypes(amTypesResp);
+        } catch (Exception ex) {
+            response.setMessage(ex.getMessage());
+        }
         return response;
     }
     
@@ -613,6 +672,197 @@ public class AuditService {
                 }
             });
         return criteriaList;
+    }
+    
+
+    
+    public GetCommodityCodesResponseDTO getCommodityCodeForCommodityToCommonInAudit(GetCommodityCodesRequestDTO request){
+        GetCommodityCodesResponseDTO response = new GetCommodityCodesResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeForCommodityToCommonInAudit(request.getCommodityCode(), request.getDescription(), businessUnitList);
+        response.setCommodityCodeList(commCodeList);
+        return response;
+    }
+    
+    public GetAmCommodityCodeToCommonCritListResponseDTO getCommodityToCommonCritRelList(GetAmCommodityCodeToCommonCritListRequestDTO request){
+        GetAmCommodityCodeToCommonCritListResponseDTO response = new GetAmCommodityCodeToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AmCommToCrit> commodityToCommonCritList = criteriaDAO.getAmCommToCritList(request.getCommRef(), businessUnitList);
+        response.setCommodityToCommonCritList(commodityToCommonCritList);
+        return response;
+    }
+    
+    public GetAuditCommonCriteriaListResponseDTO getAMCommonCriteria() {
+        GetAuditCommonCriteriaListResponseDTO response = new GetAuditCommonCriteriaListResponseDTO();
+        List<String> buList = new ArrayList<>();
+        String bu = userInfo.getBusinessUnit();
+        String mbu = userInfo.getMasterBusinessUnit();
+        buList.add(bu);
+        if ( ! bu.equals(mbu) ) {
+            buList.add(mbu);
+        }
+        List<AmCommCrit> critList = auditDAO.getAMCommonCriteria(buList);
+        response.setAuditCommonCriteriaList(critList);
+        return response;
+    }
+    
+    public AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(AuditTypeCommonCritRequestDTO req) throws Exception {
+        AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
+        String bu = userInfo.getBusinessUnit();
+        List<AuditTypeCommonCritDTO> typeCritList = auditDAO.getAuditTypeCommonCriteria(req.getAuditTypeCode(), bu, req.getRStatus() );
+        response.setAmTypeCrit(typeCritList);
+        return response;
+    }
+    
+    public GetAuditCommonCriteriaListResponseDTO getAmCommonCriteriaList(GetAuditCommonCriteriaListRequestDTO request){
+        GetAuditCommonCriteriaListResponseDTO response = new GetAuditCommonCriteriaListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AmCommCrit> amCommonCritList = criteriaDAO.getViewableAuditTypeList(request.getCommonCritCode(), businessUnitList, request.getDescription());
+        response.setAuditCommonCriteriaList(amCommonCritList);
+        return response;
+    }
+    
+    public AmCommToCritSaveOrUpdateRequestDTO amCommodityToCommonCritSaveOrUpdate(AmCommToCritSaveOrUpdateRequestDTO request) throws SQLException{
+        AmCommToCritSaveOrUpdateRequestDTO response = new AmCommToCritSaveOrUpdateRequestDTO();
+        List<AmCommToCrit> amCommToCommonCritList = request.getAuditCommodityCodeToCommonCritList();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AmCommToCrit> commodityToCommonCritListFromDb = criteriaDAO.getAmCommToCritList(request.getCommRefNum(), businessUnitList);
+        List<AmCommToCrit> updatedListOfCommodityToCommonCrit = new ArrayList<>();
+        if(!isNull(commodityToCommonCritListFromDb)){
+            commodityToCommonCritListFromDb.forEach((recordFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < amCommToCommonCritList.size() && !found; i++) {
+                    found = amCommToCommonCritList.get(i).getCritCode().equals(recordFromDb.getCritCode());
+                }
+                if (!found) {
+                    criteriaDAO.deleteAmCommToCrit(recordFromDb);
+                }
+            });
+        }
+        for(AmCommToCrit amCommToCommonCritRecord : amCommToCommonCritList){
+            AmCommToCrit fectchedAmCommToCrit = null;
+            AmCommToCrit amCommToCritUpdate = null;
+            boolean found = false;
+            for(int i = 0; i < commodityToCommonCritListFromDb.size() && !found; i++) {
+                if (commodityToCommonCritListFromDb.get(i).getCritCode().equals(amCommToCommonCritRecord.getCritCode())) {
+                    fectchedAmCommToCrit = commodityToCommonCritListFromDb.get(i);
+                    found = true; 
+                }   
+            }
+            
+            boolean isNew = isNull(fectchedAmCommToCrit);
+            boolean canSave = false;
+            
+            AmCommToCrit updatesAmCommToCrit = new AmCommToCrit();
+            BeanUtils.copyProperties(amCommToCommonCritRecord, updatesAmCommToCrit,PropertyHelper.getNullPropertyNames(amCommToCommonCritRecord));
+            
+            if (isNew) {
+                canSave = true;
+                amCommToCritUpdate = updatesAmCommToCrit;    
+            } else {
+                String[] excludedProperties = {"amCommToCritPk","critDesc"};
+                canSave = PropertyHelper.isModified(fectchedAmCommToCrit, updatesAmCommToCrit, false, excludedProperties);
+                amCommToCritUpdate = fectchedAmCommToCrit;
+            }
+            if (!canSave) {
+                updatedListOfCommodityToCommonCrit.add(amCommToCritUpdate);
+            }
+            if (!canSave) {
+                continue;
+            }
+            amCommToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
+            amCommToCritUpdate.setWhoModified(request.getLoginId());
+            if (isNew){
+                criteriaDAO.writeAmCommToCrit(amCommToCritUpdate, isNew);
+            } else {
+                String[] excludedProperties = {"amCommToCritPk"};
+                BeanUtils.copyProperties(updatesAmCommToCrit, amCommToCritUpdate, excludedProperties);
+                criteriaDAO.writeAmCommToCrit(amCommToCritUpdate, isNew);
+            }
+            updatedListOfCommodityToCommonCrit.add(amCommToCritUpdate);
+        }
+        response.setAuditCommodityCodeToCommonCritList(updatedListOfCommodityToCommonCrit);
+        return response;
+    }
+    
+    public GetProcessCodesResponseDTO getProcessCodesForProcessToCommonInAudit(GetProcessCodesRequestDTO request){
+        GetProcessCodesResponseDTO response = new GetProcessCodesResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<GProcessCodes> processCodesList = gprocessCodesDAO.getProcessCodesForCommodityToCommonInAudit(request.getProcessCode(), request.getDescription(), businessUnitList);
+        response.setProcessCodeList(processCodesList);
+        return response;
+    }
+    
+    public GetAmProcessCodesToCommonCritListResponseDTO getCommodityToCommonCritRelList(GetAmProcessCodesToCommonCritListRequestDTO request){
+        GetAmProcessCodesToCommonCritListResponseDTO response = new GetAmProcessCodesToCommonCritListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AmProcessToCrit> processToCommonCritList = criteriaDAO.getAmProcessToCritList(request.getProcessCode(), businessUnitList);
+        response.setProcessCodesToCommonCritList(processToCommonCritList);
+        return response;
+    
+    }
+    
+    public AmProcessToCritSaveOrUpdateRequestDTO amProcessToCommonCritSaveOrUpdate(AmProcessToCritSaveOrUpdateRequestDTO request) throws SQLException{
+        AmProcessToCritSaveOrUpdateRequestDTO response = new AmProcessToCritSaveOrUpdateRequestDTO();
+        List<AmProcessToCrit> amProcessToCommonCritList = request.getAuditProcessCodeToCommonCritList();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AmProcessToCrit> processToCommonCritListFromDb = criteriaDAO.getAmProcessToCritList(request.getProcessCode(), businessUnitList);
+        List<AmProcessToCrit> updatedListOfProcessToCommonCrit = new ArrayList<>();
+        if(!isNull(updatedListOfProcessToCommonCrit)){
+            updatedListOfProcessToCommonCrit.forEach((recordFromDb) -> {
+                boolean found = false;
+                for(int i = 0; i < amProcessToCommonCritList.size() && !found; i++) {
+                    found = amProcessToCommonCritList.get(i).getCritCode().equals(recordFromDb.getCritCode());
+                }
+                if (!found) {
+                    criteriaDAO.deleteAmProcessToCrit(recordFromDb);
+                }
+            });
+        }
+        for(AmProcessToCrit amProcessToCommonCritRecord : amProcessToCommonCritList){
+            AmProcessToCrit fectchedAmProcessToCrit = null;
+            AmProcessToCrit amProcessToCritUpdate = null;
+            boolean found = false;
+            for(int i = 0; i < processToCommonCritListFromDb.size() && !found; i++) {
+                if (processToCommonCritListFromDb.get(i).getCritCode().equals(amProcessToCommonCritRecord.getCritCode())) {
+                    fectchedAmProcessToCrit = processToCommonCritListFromDb.get(i);
+                    found = true; 
+                }   
+            }
+            
+            boolean isNew = isNull(fectchedAmProcessToCrit);
+            boolean canSave = false;
+            
+            AmProcessToCrit updatesProcessToCrit = new AmProcessToCrit();
+            BeanUtils.copyProperties(amProcessToCommonCritRecord, updatesProcessToCrit,PropertyHelper.getNullPropertyNames(amProcessToCommonCritRecord));
+            
+            if (isNew) {
+                canSave = true;
+                amProcessToCritUpdate = updatesProcessToCrit;    
+            } else {
+                String[] excludedProperties = {"amProcessToCritPk","processDesc"};
+                canSave = PropertyHelper.isModified(fectchedAmProcessToCrit, updatesProcessToCrit, false, excludedProperties);
+                amProcessToCritUpdate = fectchedAmProcessToCrit;
+            }
+            if (!canSave) {
+                updatedListOfProcessToCommonCrit.add(amProcessToCritUpdate);
+            }
+            if (!canSave) {
+                continue;
+            }
+            amProcessToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
+            amProcessToCritUpdate.setWhoModified(request.getLoginId());
+            if (isNew){
+                criteriaDAO.writeAmProcessToCrit(amProcessToCritUpdate, isNew);
+            } else {
+                String[] excludedProperties = {"amProcessToCritPk"};
+                BeanUtils.copyProperties(updatesProcessToCrit, amProcessToCritUpdate, excludedProperties);
+                criteriaDAO.writeAmProcessToCrit(amProcessToCritUpdate, isNew);
+            }
+            updatedListOfProcessToCommonCrit.add(amProcessToCritUpdate);
+        }
+        response.setAuditProcessCodeToCommonCritList(updatedListOfProcessToCommonCrit);
+        return response;
     }
   
 }

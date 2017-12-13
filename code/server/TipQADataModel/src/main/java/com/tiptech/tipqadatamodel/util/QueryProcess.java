@@ -113,7 +113,9 @@ public final class QueryProcess {
                 newCrit.append("AND ");
                 template = template.replace("col", colName);
                 if ( value != null ) {
-                    value = value.replace("'", "''");
+                    if ( !"23".equals(crit.getOperationValue()) ) {
+                        value = value.replace("'", "''");
+                    }
                     template = template.replace("snip", value);
                 }
                 newCrit.append(template);

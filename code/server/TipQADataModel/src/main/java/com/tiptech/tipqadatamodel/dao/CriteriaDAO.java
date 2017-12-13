@@ -1,6 +1,9 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AmCommCrit;
+import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
+import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
@@ -11,11 +14,14 @@ import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -151,7 +157,7 @@ public class CriteriaDAO extends BaseDAO{
        return siSuppRecord;
     }
        
-      public RiCommCritIntfc getDefaultCrit(String businessUnit){
+    public RiCommCritIntfc getDefaultCrit(String businessUnit){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(RiCriteria.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -160,6 +166,142 @@ public class CriteriaDAO extends BaseDAO{
        cr.add(Restrictions.eq("sourceInsp", "T"));
        RiCommCritIntfc siSuppRecord = (RiCommCritIntfc) cr.uniqueResult();
        return siSuppRecord;
+    }
+      
+      
+    public List<AmCommToCrit> getAmCommToCritList(String commRef, List<String> businessUnitList){
+        StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT AM_COMM_TO_CRIT.*,\n" +
+                        "  AM_COMM_CRIT.CRIT_DESC\n" +
+                        " FROM AM_COMM_TO_CRIT\n" +
+                        " JOIN AM_COMM_CRIT\n" +
+                        " ON AM_COMM_TO_CRIT.CRIT_CODE      = AM_COMM_CRIT.CRIT_CODE\n" +
+                        " AND AM_COMM_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT\n" +
+                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A'\n" +
+                        " AND AM_COMM_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
+                        " AND AM_COMM_TO_CRIT.COMM_REF_NUM = :commRef");
+            
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(AmCommToCrit.class);
+        //Add parameters in:
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("commRef", commRef);
+        //Execute query and get response:
+        List<AmCommToCrit> queryResponseList = query.list();
+        return queryResponseList;
+    }
+        
+    public List<AmCommCrit> getAmCommCritList(String critCode, List<String> businessUnitList, String critDesc){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!isNullorEmpty(critCode)){
+            cr.add(Restrictions.like("critCode", critCode));
+        }
+        if(!isNullorEmpty(critDesc)){
+            cr.add(Restrictions.like("critDesc", critDesc));
+        }
+        List<AmCommCrit> amCommCritList = cr.list();
+        return amCommCritList;
+    }
+    
+    public void writeAmCommToCrit(AmCommToCrit amCommToCrit, boolean isNewRecord){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            if (isNewRecord) {
+                session.save(amCommToCrit);
+            } else {
+                session.update(amCommToCrit);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteAmCommToCrit(AmCommToCrit amCommToCrit) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(amCommToCrit);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }     
+    }
+    
+    public List<AmProcessToCrit> getAmProcessToCritList(String processCode, List<String> businessUnitList){
+        StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT AM_PROCESS_TO_CRIT.*,\n" +
+                        "  AM_COMM_CRIT.CRIT_DESC\n" +
+                        " FROM AM_PROCESS_TO_CRIT\n" +
+                        " JOIN AM_COMM_CRIT\n" +
+                        " ON AM_PROCESS_TO_CRIT.CRIT_CODE      = AM_COMM_CRIT.CRIT_CODE\n" +
+                        " AND AM_PROCESS_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT\n" +
+                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A'\n" +
+                        " AND AM_PROCESS_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
+                        " AND AM_PROCESS_TO_CRIT.PROCESS_CODE = :processCode");
+            
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(AmProcessToCrit.class);
+        //Add parameters in:
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("processCode", processCode);
+        //Execute query and get response:
+        List<AmProcessToCrit> queryResponseList = query.list();
+        return queryResponseList;
+    }
+    
+    public void deleteAmProcessToCrit(AmProcessToCrit amProcessToCrit) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(amProcessToCrit);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }     
+    }
+    
+    public void writeAmProcessToCrit(AmProcessToCrit amProcessToCrit, boolean isNewRecord){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            if (isNewRecord) {
+                session.save(amProcessToCrit);
+            } else {
+                session.update(amProcessToCrit);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
     }
     
 }

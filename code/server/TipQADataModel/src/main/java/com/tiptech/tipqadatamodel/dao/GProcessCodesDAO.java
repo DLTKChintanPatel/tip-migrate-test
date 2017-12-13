@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -64,6 +65,24 @@ public class GProcessCodesDAO {
       cr.add(Restrictions.eq("appliesToSr", "T"));
       List<GProcessCodes> processCodes = cr.list();   
       return processCodes;
+    }
+    
+        public List<GProcessCodes> getProcessCodesForCommodityToCommonInAudit(String processCode, String description, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProcessCodes.class);
+        if(!isNullorEmpty(processCode)){
+            cr.add(Restrictions.like("processCode", processCode));
+
+        }
+        if(!isNullorEmpty(description)){
+            cr.add(Restrictions.like("processDesc", description));
+        }
+
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("appliesToAm", "T"));
+        List<GProcessCodes> processCodes = cr.list();   
+        return processCodes;
     }
     
 }

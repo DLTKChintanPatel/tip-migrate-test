@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.maven.shared.utils.StringUtils;
@@ -21,6 +22,9 @@ public class BusinessUnitService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDao;
+    
+    @Autowired
+    private UserInfo userInfo;
     
      /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     public List<String> getBusinessUnitList(String childBusinessUnit){
@@ -51,6 +55,33 @@ public class BusinessUnitService {
             stringList.add(current.getBusinessUnit());
         }
         return stringList;
+    }
+    
+    public List<String> getAmListOfCBUAndMBU(){
+        List<String> businessUnitList = new ArrayList<>();
+        String loginId = userInfo.getLoginId();
+        String parentBu = userInfo.getMasterBusinessUnit();
+        String childBu = userInfo.getBusinessUnit();
+        String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
+        List<String> groupList = userInfo.getSecurityGroups();
+        if(!isNullorEmpty(parentBu) && parentBu.equals(childBu)){
+            if( "T".equals(allowQueryLbuCodeMaint) ) {
+                businessUnitList = businessUnitDao.getAllowedBusinessUnits( loginId, parentBu, groupList, "AM_PWADMIN" );
+            }
+            else{
+                businessUnitList.add(parentBu);
+            }
+        }
+        else if(!isNullorEmpty(parentBu) && !parentBu.equals(childBu)){
+            businessUnitList.add(parentBu);
+            businessUnitList.add(childBu);
+        }
+        else if(isNullorEmpty(parentBu)){
+            businessUnitList.add(childBu);
+        }
+        
+        return businessUnitList;
+        
     }
 
 }

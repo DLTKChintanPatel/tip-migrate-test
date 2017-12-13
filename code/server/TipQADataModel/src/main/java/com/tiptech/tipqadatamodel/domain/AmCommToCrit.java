@@ -1,6 +1,14 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.math.BigDecimal;
+import java.util.Date;
+
+
 
 
 /**
@@ -15,6 +23,11 @@ public class AmCommToCrit  implements java.io.Serializable {
      private Long critCodeOrder;
      private String businessUnit;
      private String origBusinessUnit;
+     private String critDesc;
+     private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateModified;
 
     public AmCommToCrit() {
     }
@@ -79,7 +92,31 @@ public class AmCommToCrit  implements java.io.Serializable {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    public String getCritDesc() {
+        return critDesc;
+    }
 
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    
 
 
 }

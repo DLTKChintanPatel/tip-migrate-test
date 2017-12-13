@@ -1,6 +1,13 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+
+
 
 
 /**
@@ -9,12 +16,17 @@ package com.tiptech.tipqadatamodel.domain;
 public class AmProcessToCrit  implements java.io.Serializable {
 
 
-     private long amProcessToCritPk;
-     private String processCode;
-     private String critCode;
-     private Long critCodeOrder;
-     private String businessUnit;
-     private String origBusinessUnit;
+    private long amProcessToCritPk;
+    private String processCode;
+    private String critCode;
+    private Long critCodeOrder;
+    private String businessUnit;
+    private String origBusinessUnit;
+    private String processDesc;
+    private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
 
     public AmProcessToCrit() {
     }
@@ -35,6 +47,20 @@ public class AmProcessToCrit  implements java.io.Serializable {
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
     }
+
+    public AmProcessToCrit(long amProcessToCritPk, String processCode, String critCode, Long critCodeOrder, String businessUnit, String origBusinessUnit, String processDesc, String whoModified, Date dateModified) {
+        this.amProcessToCritPk = amProcessToCritPk;
+        this.processCode = processCode;
+        this.critCode = critCode;
+        this.critCodeOrder = critCodeOrder;
+        this.businessUnit = businessUnit;
+        this.origBusinessUnit = origBusinessUnit;
+        this.processDesc = processDesc;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+    }
+    
+    
    
     public long getAmProcessToCritPk() {
         return this.amProcessToCritPk;
@@ -79,7 +105,31 @@ public class AmProcessToCrit  implements java.io.Serializable {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    public String getProcessDesc() {
+        return processDesc;
+    }
 
+    public void setProcessDesc(String processDesc) {
+        this.processDesc = processDesc;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    
 
 
 }

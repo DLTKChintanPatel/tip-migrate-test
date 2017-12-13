@@ -132,21 +132,20 @@ public class UserService {
         String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
-        AcIds loginAlias = businessUnitDAO.getLoginAlias(loginId);
-        if (loginAlias != null){
-            loginId = loginAlias.getLoginid();
-        }
-        AcIds acIds = businessUnitDAO.getAcIds(loginId);
-        if (acIds == null ) {
-            userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("Invalid login id or password");
-            return userLoginResponseDTO;
+        AcIds acIds =  businessUnitDAO.getLoginAlias(loginId);
+        if ( acIds != null ) {
+            loginId = acIds.getLoginid();
+        } else {
+            acIds = businessUnitDAO.getAcIds(loginId);
+            if (acIds == null ) {
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("Invalid login id or password");
+                return userLoginResponseDTO;
+            }
         }
         
         if (StringHelper.isNullorEmpty(businessUnitName)) {
-            businessUnitName = acIds.getDfltBusinessUnit();
-            
-            
+            businessUnitName = acIds.getDfltBusinessUnit();    
         }
         defaultBU = acIds.getDfltBusinessUnit();
         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
@@ -299,7 +298,7 @@ public class UserService {
         
         //Map consolidatedSecurityGroupMap = consolidateSecurityGroups(securityGroups, gBusinessUnit);
 
-        List securityGroupList = new ArrayList();
+        List<String> securityGroupList = new ArrayList();
         for (AcSecurityGroup acSecurityGroup : securityGroups) {
             securityGroupList.add(acSecurityGroup.getSecurityGroup());
         }
@@ -449,8 +448,9 @@ public class UserService {
         userInfo.setRestrictCustomer(userLoginResponseDTO.getRestrictCustomer());
         userInfo.setRestrictSupplier(userLoginResponseDTO.getRestrictSupplier());
         userInfo.setRestrictSupplierSite(userLoginResponseDTO.getRestrictSupplierSite());
-        userInfo.setSecurityGroupMap(userLoginResponseDTO.getSecurityGroupMap());
+        userInfo.setSecurityGroups(userLoginResponseDTO.getSecurityGroups());
         userInfo.setDeptResp(userLoginResponseDTO.getDeptResp());
+        userInfo.setConsolidatedSecurityGroup(userLoginResponseDTO.getConsolidatedSecurityGroup());
         
     }
    
