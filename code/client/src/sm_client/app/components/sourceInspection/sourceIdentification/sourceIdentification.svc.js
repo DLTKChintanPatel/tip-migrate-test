@@ -11,6 +11,7 @@ class sourceIdentificationService {
         let request = {
             "risn": params.risn,
             "supplier": params.supplier,
+            "siteCode":params.siteCode,
             "businessUnit": userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit,
             "whoModified":userData.loginId,

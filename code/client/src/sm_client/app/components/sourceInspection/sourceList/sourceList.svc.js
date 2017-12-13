@@ -49,6 +49,7 @@ class sourceListService {
             "whoModified":userData.loginId,
             "inspOrigin":"S",
             "poNumber": params.poNumber,
+            "dueDate" : params.dueDate,
             "lineNumber": params.lineNumber,
             "partNumber": params.partNumber,
             "partRevision": params.partRevision,

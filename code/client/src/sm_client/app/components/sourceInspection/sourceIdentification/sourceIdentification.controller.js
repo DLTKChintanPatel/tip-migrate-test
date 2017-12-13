@@ -10,14 +10,16 @@ class SourceIdentificationController extends SourceInspectionController {
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.internalUser = (this.userData.restrictSupplier == null? true:false);
+        this.siIdentificationData = this.domain.getDomainData();
         this.recordIsViewOnly = false;
+        this.defaultReadOnly();
         this.sourceIdentificationService = sourceIdentificationService;
         this.activate();
         this.sourceIdentificationGridContainer = 'sourceIdentificationGridContainer';
         this.parentScope = $scope.$parent.$parent.vm;
         this.initUISortingOptions();
         //this.sourceIdentificationGridConfig = this.listGetGridConfig();
-        this.siIdentificationData = this.domain.getDomainData();
         this.sourceIdentificationgridCanEdit = this.gridCanEdit;
         this.loadSIIdentificationData();
     }
@@ -189,7 +191,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 elementType: "input",
                 displayLabelID: "PO_NUMBER",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "siRecord",
@@ -200,7 +202,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 elementType: "input",
                 displayLabelID: "PART_CRITICALITY_CODE",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "siRecord",
@@ -223,7 +225,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 elementType: "input",
                 displayLabelID: "DATE_SOURCE_INSERTED",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "siRecord",
@@ -240,6 +242,17 @@ class SourceIdentificationController extends SourceInspectionController {
                 dataSourceName: "siRecord",
                 bindValue: "commRefNum",
             }, 
+            {
+                id: "dueDate",
+                elementType: "date",
+                displayLabelID: "DATE_RESPONSE_DUE",
+                isVisible: true,
+                isReadOnly: this.dataResponseDue,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "siRecord",
+                bindValue: "dueDate",
+            },        
            
         ];
     }
@@ -258,6 +271,7 @@ class SourceIdentificationController extends SourceInspectionController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
+        this.updateReadOnly();
         this.defaultUiFields();
         this.assingViewDataSources(this.criticalView, this.quantityView);
         if(this.siIdentificationData.siPartRecord != null){
@@ -305,6 +319,22 @@ class SourceIdentificationController extends SourceInspectionController {
     createSI(){
            angular.element('#siSerial').modal('show'); 
     };
+
+    //set the default isReadOnly status.
+    defaultReadOnly(){
+        this.dataResponseDue = false;
+    }
+
+    //update isReadOnly status base on conditions.
+    updateReadOnly(){
+        if(this.siIdentificationData.inspStatus == "C"){
+            if (this.siIdentificationData.inspStatus == "C" && this.siIdentificationData.riPwadmin.editClosedInsp == "T"){
+                this.dataResponseDue = false;
+            }else{
+                this.dataResponseDue = true;
+            }
+        }
+    }
 
 
 }
