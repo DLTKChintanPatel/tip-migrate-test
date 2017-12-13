@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="supplierPerformanceReport" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<parameter name="companyLogo" class="java.awt.Image"/>
+	<parameter name="companyDetails" class="java.lang.String"/>
+	<parameter name="reportHeader" class="java.lang.String"/>
+	<parameter name="ncNumber" class="java.lang.String"/>
+	<parameter name="headerDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="ncIdentificationDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="ncCreatePredispDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="blendedRatingDataSubreport1" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="deliveryPerformanceDataSubreport2" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="qualityPerformanceDataSubreport3" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<group name="ReportContents" isReprintHeaderOnEachPage="true">
+		<groupHeader>
+			<band height="92">
+				<staticText>
+					<reportElement positionType="Float" mode="Opaque" x="0" y="10" width="556" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315"/>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<text><![CDATA[Identification]]></text>
+				</staticText>
+				<subreport>
+					<reportElement positionType="Float" x="1" y="25" width="552" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e"/>
+					<subreportParameter name="ncIdentificationDataSource">
+						<subreportParameterExpression><![CDATA[$P{ncIdentificationDataSource}]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
+				</subreport>
+				<staticText>
+					<reportElement positionType="Float" mode="Opaque" x="1" y="50" width="555" height="15" backcolor="#A1A1A1" uuid="13ddce11-4549-4654-90a7-2e11d451d8ad">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<text><![CDATA[Disposition]]></text>
+				</staticText>
+				<subreport overflowType="Stretch">
+					<reportElement positionType="Float" x="1" y="65" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<subreportParameter name="ncCreatePredispDataSource">
+						<subreportParameterExpression><![CDATA[$P{ncCreatePredispDataSource}]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{ncCreatePredispDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["ncCreatePredispSubreport4.jasper"]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band height="7" splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="30" splitType="Stretch">
+			<image>
+				<reportElement x="0" y="0" width="180" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement positionType="Float" mode="Transparent" x="180" y="0" width="327" height="20" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="23" splitType="Immediate">
+			<frame>
+				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="aa9b7b94-ae73-425c-8ea3-036c522f2f4e"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<subreport>
+					<reportElement positionType="Float" x="1" y="1" width="554" height="20" uuid="5fc2885f-760b-448b-967d-91ddc2853d56"/>
+					<subreportParameter name="headerDataSource">
+						<subreportParameterExpression><![CDATA[$P{headerDataSource}]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{headerDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["ncProcessReportHeaderSubreport1.jasper"]]></subreportExpression>
+				</subreport>
+			</frame>
+		</band>
+	</pageHeader>
+	<pageFooter>
+		<band height="32">
+			<textField>
+				<reportElement x="450" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="507" y="13" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM dd, yyyy HH:mm">
+				<reportElement x="0" y="13" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
