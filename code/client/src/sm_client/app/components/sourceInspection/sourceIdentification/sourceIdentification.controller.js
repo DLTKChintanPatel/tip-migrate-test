@@ -86,7 +86,7 @@ class SourceIdentificationController extends SourceInspectionController {
             },
             {
                 id: "dateInsp",
-                elementType: "input",
+                elementType: "date",
                 displayLabelID: "DATE_INSPECTION_STARTED",
                 isVisible: true,
                 isReadOnly: true,
@@ -152,7 +152,7 @@ class SourceIdentificationController extends SourceInspectionController {
             },
             {
                 id: "dateCompleted",
-                elementType: "input",
+                elementType: "date",
                 displayLabelID: "DATE_COMPLETED",
                 isVisible: true,
                 isReadOnly: true,
@@ -222,7 +222,7 @@ class SourceIdentificationController extends SourceInspectionController {
             }, 
             {
                 id: "srcDateInserted",
-                elementType: "input",
+                elementType: "date",
                 displayLabelID: "DATE_SOURCE_INSERTED",
                 isVisible: true,
                 isReadOnly: true,
@@ -265,7 +265,7 @@ class SourceIdentificationController extends SourceInspectionController {
     bindDataToScreen() {
         this.siRecord = this.siIdentificationData.riRecord? this.siIdentificationData.riRecord : this.siRecord;
         this.selectedRowData = this.siIdentificationData;
-        // this.formatDate();
+        this.formatDate();
         this.loadUILayout();
     }
 
@@ -320,19 +320,48 @@ class SourceIdentificationController extends SourceInspectionController {
            angular.element('#siSerial').modal('show'); 
     };
 
-    //set the default isReadOnly status.
+    /**set the default isReadOnly status */
     defaultReadOnly(){
-        this.dataResponseDue = false;
+        this.dataResponseDue = true;
     }
 
-    //update isReadOnly status base on conditions.
+    /** update isReadOnly status base on conditions*/
     updateReadOnly(){
-        if(this.siIdentificationData.inspStatus == "C"){
-            if (this.siIdentificationData.inspStatus == "C" && this.siIdentificationData.riPwadmin.editClosedInsp == "T"){
+        if(this.internalUser && this.siIdentificationData.inspStatus == "C"){
+            if (this.siIdentificationData.riPwadmin.editClosedInsp == "T"){
                 this.dataResponseDue = false;
             }else{
                 this.dataResponseDue = true;
             }
+        }
+    }
+
+    /** Convert all string date into javascript object to display in UI*/
+    formatDate(){
+        if(this.siRecord) {
+            this.siRecord.srcDateInserted = this.siRecord.srcDateInserted? this.frmtDateToDate(this.siRecord.srcDateInserted) : null;
+            this.siRecord.dueDate = this.siRecord.dueDate ? this.frmtDateToDate(this.siRecord.dueDate) : null;
+            this.siRecord.dateInsp = this.siRecord.dateInsp ? this.frmtDateToDate(this.siRecord.dateInsp) : null;
+            this.siRecord.dateCompleted = this.siRecord.dateCompleted ? this.frmtDateToDate(this.siRecord.dateCompleted) : null;
+            
+            
+        }
+    }
+
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate) {
+        let date = new Date(strDate);
+        return date;
+    }
+
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        if(dateObj){
+            let date = new Date(dateObj);
+            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+            return frmtDate;
+        }else{
+            return null;
         }
     }
 
