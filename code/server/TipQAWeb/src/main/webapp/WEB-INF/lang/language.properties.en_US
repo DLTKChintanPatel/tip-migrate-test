@@ -863,6 +863,7 @@ INSPECTION_QTY = Inspection
 PASS = Pass
 FAIL = Fail
 INSTRUCTIONS = Instructions
+DATE_SCHEDULING = Date Scheduling
 
 
 #SOURCE_INSPECTION_SERIAL
