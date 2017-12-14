@@ -46,6 +46,8 @@ public class RiRecord  implements java.io.Serializable {
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dueDate;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private String drawingRev;
      private String lotNumber;
      private String country;

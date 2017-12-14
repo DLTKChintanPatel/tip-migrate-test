@@ -17,6 +17,7 @@ public class SiInitiateRequestDTO {
     private String partNumber;
     private String partRevision;
     private String supplier;
+    private String siteCode;
     private String manufacturer;
     private String poNumber;
     private Long poLine;
@@ -191,6 +192,14 @@ public class SiInitiateRequestDTO {
 
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
     
 }
