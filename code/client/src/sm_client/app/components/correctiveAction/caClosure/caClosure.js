@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import caClosureComponent from './caClosure.component';
 import caClosureService from './caClosure.svc';
+import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 
 let caClosure = angular.module('caClosure', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
