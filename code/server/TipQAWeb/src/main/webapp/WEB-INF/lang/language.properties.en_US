@@ -597,7 +597,6 @@ VALIDATION = Validation
 REPORTING = Reporting
 PO = PO
 QUALITATIVE = Qualitative
-COMMENTS = Comments
 HISTORY = History
 LIST = List
 
@@ -669,6 +668,18 @@ COMPLETE_TASK_PLAN_WARN = The CA Task Plan for this document must be completed b
 TASK_PLAN_TEMPLATE_NAME = Task Plan Template Name
 TASK_PLAN_DESCRIPTION = Description
 DELETE_TASKS = Delete Tasks
+
+#caApprovals
+CA_APPROVALS =  Approvals
+ADD_REQUIREMENT = Add Requirement
+SORT_REQUIREMENT = Sort Requirement
+MARK_NOT_APPLICABLE = Mark Not Applicable
+MARK_AS_APPROVED = Mark As Approved
+RESPONSIBLE_APPRO = Responsible for APPROVAL
+DATE_TIME_APPRO =  Date/Time APPROVED_BY
+APPROVED_BY = Approved By
+N_A = N/A
+
 
 #caFollowUp.html
 CHECK_VERIFIED_WARN = Please mark the Effectiveness Verified checkbox before processing.
