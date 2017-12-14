@@ -11,9 +11,13 @@
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="ncNumber" class="java.lang.String"/>
+	<parameter name="ncApprovalComments" class="java.lang.String"/>
+	<parameter name="ncApprovalAttachments" class="java.util.List"/>
 	<parameter name="headerDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="ncIdentificationDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="ncCreatePredispDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="ncDispositionDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="ncApprovalsDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="blendedRatingDataSubreport1" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="deliveryPerformanceDataSubreport2" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="qualityPerformanceDataSubreport3" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -22,14 +26,14 @@
 	</queryString>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true">
 		<groupHeader>
-			<band height="92">
-				<staticText>
+			<band height="358">
+				<textField>
 					<reportElement positionType="Float" mode="Opaque" x="0" y="10" width="556" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315"/>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 					</textElement>
-					<text><![CDATA[Identification]]></text>
-				</staticText>
+					<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
+				</textField>
 				<subreport>
 					<reportElement positionType="Float" x="1" y="25" width="552" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e"/>
 					<subreportParameter name="ncIdentificationDataSource">
@@ -38,32 +42,73 @@
 					<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
 					<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
 				</subreport>
-				<staticText>
+				<textField>
 					<reportElement positionType="Float" mode="Opaque" x="1" y="50" width="555" height="15" backcolor="#A1A1A1" uuid="13ddce11-4549-4654-90a7-2e11d451d8ad">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<printWhenExpression><![CDATA[new Boolean($P{ncCreatePredispDataSource} != null)]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 					</textElement>
-					<text><![CDATA[Disposition]]></text>
-				</staticText>
+					<textFieldExpression><![CDATA["Create / Predisposition"]]></textFieldExpression>
+				</textField>
 				<subreport overflowType="Stretch">
 					<reportElement positionType="Float" x="1" y="65" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
-					<subreportParameter name="ncCreatePredispDataSource">
-						<subreportParameterExpression><![CDATA[$P{ncCreatePredispDataSource}]]></subreportParameterExpression>
+					<subreportParameter name="descriptionLabel">
+						<subreportParameterExpression><![CDATA["Nonconformance Description"]]></subreportParameterExpression>
 					</subreportParameter>
 					<dataSourceExpression><![CDATA[$P{ncCreatePredispDataSource}]]></dataSourceExpression>
 					<subreportExpression><![CDATA["ncCreatePredispSubreport4.jasper"]]></subreportExpression>
 				</subreport>
+				<textField>
+					<reportElement positionType="Float" mode="Opaque" x="0" y="88" width="555" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<printWhenExpression><![CDATA[new Boolean($P{ncDispositionDataSource} != null)]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Disposition"]]></textFieldExpression>
+				</textField>
+				<subreport>
+					<reportElement positionType="Float" x="0" y="103" width="555" height="20" uuid="07b0e8d3-455a-4b3d-9c20-fc416c95f56f">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<subreportParameter name="descriptionLabel">
+						<subreportParameterExpression><![CDATA["Disposition Instructions"]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{ncDispositionDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["ncCreatePredispSubreport4.jasper"]]></subreportExpression>
+				</subreport>
+				<textField>
+					<reportElement positionType="Float" mode="Opaque" x="0" y="123" width="555" height="15" backcolor="#A1A1A1" uuid="0c4f12ee-a186-4548-8437-b833aa6eb79d">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Approvals"]]></textFieldExpression>
+				</textField>
+				<subreport>
+					<reportElement positionType="Float" x="0" y="138" width="556" height="22" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4"/>
+					<subreportParameter name="ncApprovalComments">
+						<subreportParameterExpression><![CDATA[$P{ncApprovalComments}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="ncApprovalAttachments">
+						<subreportParameterExpression><![CDATA[$P{ncApprovalAttachments}]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{ncApprovalsDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["ncApprovalsSubreport.jasper"]]></subreportExpression>
+				</subreport>
 			</band>
 		</groupHeader>
 	</group>
-	<background>
-		<band height="7" splitType="Stretch"/>
-	</background>
 	<title>
 		<band height="30" splitType="Stretch">
 			<image>
@@ -90,7 +135,7 @@
 					<pen lineWidth="1.0"/>
 				</box>
 				<subreport>
-					<reportElement positionType="Float" x="1" y="1" width="554" height="20" uuid="5fc2885f-760b-448b-967d-91ddc2853d56"/>
+					<reportElement positionType="Float" x="1" y="1" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#E84643" uuid="5fc2885f-760b-448b-967d-91ddc2853d56"/>
 					<subreportParameter name="headerDataSource">
 						<subreportParameterExpression><![CDATA[$P{headerDataSource}]]></subreportParameterExpression>
 					</subreportParameter>
