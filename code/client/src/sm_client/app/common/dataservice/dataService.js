@@ -1252,6 +1252,10 @@ class DataService {
         return this.doPut('ca/list', params);
     }
 
+    getCAApprovals(params){
+        return this.doPut('ca/ApprovalsList', params);
+    }
+
     getCaRecord(params){
         return this.doPut('ca/get', params);
     }

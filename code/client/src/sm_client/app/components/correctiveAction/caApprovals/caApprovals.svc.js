@@ -1,0 +1,61 @@
+'use strict';
+import $log from 'hlog';
+
+class caApprovalsService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
+
+    getCAApprovalsData(param) {
+        return this.dataService.getCAApprovals(param).then(result => result.data);
+    }
+
+    getApprovalsGridColumns(lang){
+        let columns = [
+           {            
+               alignment: 'center',
+               dataField: 'revision',
+               caption: lang.REVISION
+           },
+           {            
+                alignment: 'center',
+                dataField: 'presp',
+                caption: lang.RESPONSIBLE_APPRO
+            },
+            {            
+                alignment: 'center',
+                dataField: 'datetimeAppr',
+                caption: lang.DATE_TIME_APPRO
+            },
+            {            
+                alignment: 'center',
+                dataField: 'approvedby',
+                caption: lang.APPROVED_BY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'na',
+                caption: lang.N_A,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.na == 'T' || data.approvalsResponseDTO.na == true)? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+                width: '10%'
+            },     
+
+       ];
+       return columns;
+   }
+
+      static factory(dataService) {
+        return new caApprovalsService(dataService);
+    }
+}
+
+caApprovalsService.factory.$inject = ['dataService'];
+export default caApprovalsService;
