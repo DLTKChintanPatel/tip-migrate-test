@@ -448,6 +448,8 @@ PASSWORD_SUCCESSFULLY_CHANGED = Password successfully changed
 FORCE_PASSWORD_CHANGE = Please change your password in order to continue.
 NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD = New password did not match confirm password
 SO_MANY_WORK_ORDER_WARNING = There are more than 1000 records. Please refine your search criteria.
+AM_COMMODITY_TO_COMMON_CRITERIA = Commodity to Common Criteria
+AUDIT_ADMINISTRATION =  Audit Administration
 
 
 

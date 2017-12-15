@@ -48,6 +48,20 @@ public class AmCommToCrit  implements java.io.Serializable {
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
     }
+
+    public AmCommToCrit(long amCommToCritPk, String commRefNum, String critCode, Long critCodeOrder, String businessUnit, String origBusinessUnit, String whoModified, Date dateModified, String critDesc) {
+        this.amCommToCritPk = amCommToCritPk;
+        this.commRefNum = commRefNum;
+        this.critCode = critCode;
+        this.critCodeOrder = critCodeOrder;
+        this.businessUnit = businessUnit;
+        this.origBusinessUnit = origBusinessUnit;
+        this.critDesc = critDesc;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+    }
+    
+    
    
     public long getAmCommToCritPk() {
         return this.amCommToCritPk;
