@@ -824,6 +824,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             nextState: 'WA',
             currentState: this.caRecord.caStatus,
             casn: this.caRecord.casn,
+            caType: this.caType.type,
+            enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
+            locateCode: this.caRecord.caLocation,
             businessUnit: this.userData.businessUnit,   
             loginId: this.userData.loginId
         }
