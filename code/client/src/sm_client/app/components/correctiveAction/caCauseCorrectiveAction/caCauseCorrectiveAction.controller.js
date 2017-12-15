@@ -3,6 +3,7 @@ import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor(caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -823,6 +824,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             nextState: 'WA',
             currentState: this.caRecord.caStatus,
             casn: this.caRecord.casn,
+            caType: this.caType.type,
+            enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
+            locateCode: this.caRecord.caLocation,
             businessUnit: this.userData.businessUnit,   
             loginId: this.userData.loginId
         }

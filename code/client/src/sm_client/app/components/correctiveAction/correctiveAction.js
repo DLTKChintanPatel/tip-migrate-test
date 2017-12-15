@@ -13,6 +13,7 @@ import caIdentification from './caIdentification/caIdentification';
 import caCauseCorrectiveAction from './caCauseCorrectiveAction/caCauseCorrectiveAction';
 import caClosure from './caClosure/caClosure';
 import caDiscrepancy from './caDiscrepancy/caDiscrepancy';
+import caApprovals from './caApprovals/caApprovals';
 import caFollowUp from './caFollowUp/caFollowUp';
 import caTaskPlan from './caTaskPlan/caTaskPlan';
 import caTypeList from './caTypeList/caTypeList';
@@ -28,6 +29,7 @@ let correctiveAction = angular.module('app.correctiveaction', [
      caCauseCorrectiveAction.name,
      caClosure.name,
      caDiscrepancy.name,
+     caApprovals.name,
      caFollowUp.name,
      caTaskPlan.name,
      caTypeList.name

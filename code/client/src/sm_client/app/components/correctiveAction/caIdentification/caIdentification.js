@@ -10,10 +10,12 @@ import Grid from '../../grid/grid';
 import caIdentificationComponent from './caIdentification.component';
 import caIdentificationService from './caIdentification.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 
 let caIdentification = angular.module('caIdentification', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

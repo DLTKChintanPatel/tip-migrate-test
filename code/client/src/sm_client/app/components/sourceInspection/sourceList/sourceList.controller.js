@@ -32,6 +32,7 @@ class SourceListController extends SourceInspectionController {
         this.poNumber = null;
         this.poLineNumber = null;
         this.siPoPartNumber = null;
+        this.siScheduleDate = null;
         this.supplier =  null;
         this.siteCode = null;
         this.siPoPartRevision = null;
@@ -213,6 +214,8 @@ class SourceListController extends SourceInspectionController {
                  this.vendorDetail = data.vendorDetails;
                  this.domain.setVendorDetail(this.vendorDetail);
                  this.siPoPartNumber = this.siPoRecord.partNumber;
+                 this.siScheduleDate = this.siPoRecord.scheduleDate;
+                 this.formatDate();
                  this.siPoPartRevision = this.siPoRecord.partRevision;
                  this.internalContact = this.userData.loginId;
                  this.invalidInput = false;
@@ -274,6 +277,7 @@ class SourceListController extends SourceInspectionController {
             poNumber: angular.uppercase(this.poNumber),
             lineNumber: this.poLineNumber,
             partNumber: this.siPoPartNumber,
+            dueDate : this.siScheduleDate,
             partRevision: this.siPoPartRevision,
             lotQty: this.inspQty,
             manufacturer: this.siPomfgPartNumber,
@@ -335,6 +339,7 @@ class SourceListController extends SourceInspectionController {
             this.poNumber = null;
             this.poLineNumber = null;
             this.siPoPartNumber = null;
+            this.siScheduleDate = null;
             this.siPoPartRevision = null;
             this.inspQty = null;
             this.siPomfgPartNumber = null,
@@ -411,6 +416,17 @@ class SourceListController extends SourceInspectionController {
             })
         }
 
+    }
+
+    /** Convert all string date into javascript object to display in UI*/
+    formatDate(){
+        this.siScheduleDate = this.siScheduleDate? this.frmtDateToDate(this.siScheduleDate) : null;
+    }
+
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate) {
+        let date = new Date(strDate);
+        return date;
     }
 
 }
