@@ -13,6 +13,12 @@ import java.util.List;
  */
 public class AuditTypeCommonCritResponseDTO extends BaseDTO {
     private List<AuditTypeCommonCritDTO>  amTypeCrit;
+    
+    public AuditTypeCommonCritResponseDTO() {}
+    
+    public AuditTypeCommonCritResponseDTO(List<AuditTypeCommonCritDTO>  amTypeCrit) {
+        this.amTypeCrit = amTypeCrit;
+    }
 
     public List<AuditTypeCommonCritDTO> getAmTypeCrit() {
         return amTypeCrit;
