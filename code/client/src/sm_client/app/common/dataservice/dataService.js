@@ -1113,6 +1113,18 @@ class DataService {
     getAuditTypeCommonCriteria(params) {
         return this.doPut('audit/getAuditTypeCommonCriteria', params);
     }
+
+    saveAuditTypeCommonCriteria(params) {
+        return this.doPut('audit/saveAuditTypeCommonCriteria', params);
+    }
+
+    reactivateAuditTypeCommCrit(params) {
+        return this.doPut('audit/reactivateAuditTypeCommonCriteria', params);
+    }
+
+    delAuditTypeCommCrit(params) {
+        return this.doPut('audit/amAuditTypeCommonCritDelete', params);
+    }
     
     saveAuditRecord(params, cleanup){
         if (cleanup) {
