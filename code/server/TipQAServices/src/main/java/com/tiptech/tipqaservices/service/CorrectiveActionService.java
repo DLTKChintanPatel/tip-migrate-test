@@ -1096,7 +1096,7 @@ public class CorrectiveActionService {
                     if(correctObj.getDateResponseReceived() == null){
                         correctObj.setDateResponseReceived(dateUtils.getCurrentDBDate());
                     }
-                    List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(businessUnitList);
+                    List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(req.getCaType(),req.getLocateCode(),req.getEnableApprovalByLocateCode() ,businessUnitList);
                     for(int i=0; i<approvalGroups.size(); i++){
                         //Reassign to fist approval group in list
                         if(i == 0){
