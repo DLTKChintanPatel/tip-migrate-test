@@ -142,6 +142,7 @@ public class SourceInspectionCriteriaDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     @JsonSerialize(using=JsonDateSerializer.class)
     private Date revisionDate;
+    private Long childNcsn;
 
     
     public Date getRevisionDate() {
@@ -1013,6 +1014,14 @@ public class SourceInspectionCriteriaDTO {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public Long getChildNcsn() {
+        return childNcsn;
+    }
+
+    public void setChildNcsn(Long childNcsn) {
+        this.childNcsn = childNcsn;
     }
 
 }

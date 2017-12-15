@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -62,6 +63,8 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiSrcResult;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
@@ -92,6 +95,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
@@ -236,7 +240,7 @@ public class NonconformanceService {
     
     @Autowired
     private UserDAO userDAO;
-	
+    
     @Autowired
     private ExportLicenseService exportLicenseSvc;
     
@@ -1711,12 +1715,7 @@ public class NonconformanceService {
                     nonconformanceDAO.saveNonconformance(ncRecord);
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn());
                     if(req.isCreateFromSi()){
-	                    NclineListDTO nclineReqDTO = new NclineListDTO();
-	                    nclineReqDTO.setBusinessUnit(req.getBusinessUnit());
-	                    nclineReqDTO.setNcLineList(req.getNcLineList());
-	                    nclineReqDTO.setNcsn(ncRecord.getNcsn());
-	                    nclineReqDTO.setLoginId(req.getLoginId());
-	                    saveDiscrepancyForNc(nclineReqDTO);
+	                  createNcFromSi(req,ncRecord);
                     }
                     agingService.saveAgingInfo("NC", ncRecord.getNcsn(), "-", ncRecord.getNcStatus(), 
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
@@ -1738,6 +1737,56 @@ public class NonconformanceService {
         } 
         
         return req;
+    }
+    
+     public void createNcFromSi(NcCreateAndUpdateRequestDTO req ,Nonconform ncRecord) throws Exception{
+        
+            NclineListDTO nclineReqDTO = new NclineListDTO();
+            nclineReqDTO.setBusinessUnit(req.getBusinessUnit());
+            nclineReqDTO.setNcLineList(req.getNcLineList());
+            nclineReqDTO.setNcsn(ncRecord.getNcsn());
+            nclineReqDTO.setLoginId(req.getLoginId());
+            saveDiscrepancyForNc(nclineReqDTO);
+            List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), req.getBusinessUnit());
+            NcSerialCreateListDTO ncSerialCreateListDTOReq = new NcSerialCreateListDTO();
+            
+            List ncCreateList = new ArrayList();
+            for(NcCreateRequestDTO tempObj: req.getSerialCreate()){
+                
+                NcSerialCreateDTO ncSerialCreateReq = new NcSerialCreateDTO();
+                    ncSerialCreateReq.setNcsn(ncRecord.getNcsn());
+                    ncSerialCreateReq.setNcLetter(tempObj.getNcLetter());
+                    ncSerialCreateReq.setBusinessUnit(tempObj.getBusinessUnit());                      
+                    for (NcSerialMaster master : ncSerialMasterList) {
+                            if(tempObj.getSerialNumber().equals(master.getSn())){       
+                            ncSerialCreateReq.setNcTransactSn(master.getNcTransactSn());
+                        }
+                    }
+                    ncSerialCreateReq.setQuantity(BigDecimal.ONE);
+                    ncCreateList.add(ncSerialCreateReq);
+                }
+            ncSerialCreateListDTOReq.setNcSerailCreateList(ncCreateList);
+            saveNcSerialCreatePerLetterPerTracebility(ncSerialCreateListDTOReq);
+            //Update IP serials and criteria (ip_result) for the new Nonconformance.
+            //Can this be forked into another thread or some kind of async call?  Don't need to wait for this to finish. 
+            updateSiForNewNc(ncRecord, req);
+         
+    }
+     
+    public void updateSiForNewNc(Nonconform ncRecord, NcCreateAndUpdateRequestDTO siData) throws Exception {
+        //Update RI Serials with NCSN  (ri_transact)
+        //Update RI Criteria with NCSN  (ri_Src_result)
+        for (TraceableElementDTO row: siData.getSerialMaster()) {
+            RiTransact riTransact = transactionDAO.getRiTransactbySerial(siData.getBusinessUnit(), row.getSerialNumber(), row.getReceiverNum());
+            riTransact.setRiNcsn(ncRecord.getNcsn());
+            riTransact.setRevision(riTransact.getRevision()+1);
+            transactionDAO.saveSiTransact(riTransact);
+        }
+        for (DefectDTO row: siData.getDefects()) {
+            RiSrcResult riSrcResult = inspectionDAO.getRiResult(siData.getBusinessUnit(), row.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
+            riSrcResult.setChildNcsn(ncRecord.getNcsn());
+            inspectionDAO.saveRiResult(riSrcResult);
+        }
     }
     
     private void initializeOrUpdateNc(NcCreateAndUpdateRequestDTO request, Nonconform ncRecord) throws SQLException{

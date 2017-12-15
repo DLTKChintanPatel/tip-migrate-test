@@ -105,11 +105,21 @@ public class TransactionDAO extends BaseDAO {
         return ipTransact;
     }
     
-        public RiTransact getRiTransact(String businessUnit, long sn) {
+    public RiTransact getRiTransact(String businessUnit, long sn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiTransact.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("riTransactSn", sn));
+        RiTransact riTransact = (RiTransact) cr.uniqueResult();
+        return riTransact;
+    }
+    
+    public RiTransact getRiTransactbySerial(String businessUnit, String beginningSn, String receiverNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiTransact.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("beginningSn", beginningSn));
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
         RiTransact riTransact = (RiTransact) cr.uniqueResult();
         return riTransact;
     }

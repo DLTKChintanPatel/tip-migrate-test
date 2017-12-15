@@ -5,7 +5,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  *
@@ -21,6 +26,7 @@ public class SiCreateRequestDTO {
     private String poNumber;
     private Long lineNumber;
     private String partNumber;
+    private Date dueDate;
     private String partRevision;
     private BigDecimal lotQty;
     private String isSerialized;
@@ -131,6 +137,13 @@ public class SiCreateRequestDTO {
     public void setWhoResp(String whoResp) {
         this.whoResp = whoResp;
     }
-    
+
+    public Date getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(Date dueDate) {
+        this.dueDate = dueDate;
+    }
     
 }
