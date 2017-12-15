@@ -298,7 +298,7 @@ public class UserService {
         
         //Map consolidatedSecurityGroupMap = consolidateSecurityGroups(securityGroups, gBusinessUnit);
 
-        List securityGroupList = new ArrayList();
+        List<String> securityGroupList = new ArrayList();
         for (AcSecurityGroup acSecurityGroup : securityGroups) {
             securityGroupList.add(acSecurityGroup.getSecurityGroup());
         }
@@ -448,8 +448,9 @@ public class UserService {
         userInfo.setRestrictCustomer(userLoginResponseDTO.getRestrictCustomer());
         userInfo.setRestrictSupplier(userLoginResponseDTO.getRestrictSupplier());
         userInfo.setRestrictSupplierSite(userLoginResponseDTO.getRestrictSupplierSite());
-        userInfo.setSecurityGroupMap(userLoginResponseDTO.getSecurityGroupMap());
+        userInfo.setSecurityGroups(userLoginResponseDTO.getSecurityGroups());
         userInfo.setDeptResp(userLoginResponseDTO.getDeptResp());
+        userInfo.setConsolidatedSecurityGroup(userLoginResponseDTO.getConsolidatedSecurityGroup());
         
     }
    

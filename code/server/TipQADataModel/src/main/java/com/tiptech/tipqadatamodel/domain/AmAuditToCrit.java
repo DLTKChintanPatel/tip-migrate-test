@@ -1,6 +1,9 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
+
+
 
 
 /**
@@ -9,12 +12,15 @@ package com.tiptech.tipqadatamodel.domain;
 public class AmAuditToCrit  implements java.io.Serializable {
 
 
-     private long amAuditToCritPk;
-     private String auditTypeCode;
-     private String critCode;
-     private Long critCodeOrder;
-     private String businessUnit;
-     private String origBusinessUnit;
+    private long amAuditToCritPk;
+    private String auditTypeCode;
+    private String critCode;
+    private Long critCodeOrder;
+    private String businessUnit;
+    private String origBusinessUnit;
+    private String RStatus;
+    private Date dateModified;
+    private String whoModified;
 
     public AmAuditToCrit() {
     }
@@ -27,13 +33,16 @@ public class AmAuditToCrit  implements java.io.Serializable {
         this.businessUnit = businessUnit;
         this.origBusinessUnit = origBusinessUnit;
     }
-    public AmAuditToCrit(long amAuditToCritPk, String auditTypeCode, String critCode, Long critCodeOrder, String businessUnit, String origBusinessUnit) {
+    public AmAuditToCrit(long amAuditToCritPk, String auditTypeCode, String critCode, Long critCodeOrder, String businessUnit, String origBusinessUnit, String RStatus, Date dateModified, String whoModified) {
        this.amAuditToCritPk = amAuditToCritPk;
        this.auditTypeCode = auditTypeCode;
        this.critCode = critCode;
        this.critCodeOrder = critCodeOrder;
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
+       this.RStatus = RStatus;
+       this.dateModified = dateModified;
+       this.whoModified = whoModified;
     }
    
     public long getAmAuditToCritPk() {
@@ -79,8 +88,29 @@ public class AmAuditToCrit  implements java.io.Serializable {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    public String getRStatus() {
+        return RStatus;
+    }
 
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
 
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
 
 }
 

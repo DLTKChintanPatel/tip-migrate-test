@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
+import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -80,6 +82,20 @@ public class CorrectiveActionController {
             response = correctiveActionService.getCAList(req);
         } catch (Exception e) {
             response = new CaListResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/ApprovalsList", method = RequestMethod.PUT)
+    public @ResponseBody CaApprovalsListResponseDTO getCAApprovalsList(@RequestBody CaApprovalsListRequestDTO req){
+        CaApprovalsListResponseDTO response = null;
+        try {
+            response = correctiveActionService.getCAApprovalsList(req);
+        } catch (Exception e) {
+            response = new CaApprovalsListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

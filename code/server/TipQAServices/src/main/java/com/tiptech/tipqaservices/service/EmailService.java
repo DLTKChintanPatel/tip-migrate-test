@@ -176,7 +176,7 @@ public class EmailService {
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, dateResponseDue,
                                    dateExtended, dateActionDue);
         }else if("RI".equalsIgnoreCase(module)){
-           messageText = generateSiEmailText(documentNumber, memoText, whoResp, whoRespFormattedName, whoRespEmail, loginId, whoByFormattedName, whoByEmail); 
+           messageText = generateSiEmailText(documentNumber, memoText, whoResp, whoRespFormattedName, whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue); 
         }
         
         
@@ -343,11 +343,11 @@ public class EmailService {
     }
     
     private String generateSiEmailText(String documentNumber, String memoText, String whoResp,String whoRespFormattedName,String whoRespEmail,String loginId,String whoByFormattedName,
-            String whoByEmail) throws Exception{
+            String whoByEmail,Date dateResponseDue) throws Exception{
         
         String emailText = "Source Inspection " + documentNumber +
         " for " + memoText + " has been assigned to " + whoResp + " ( " + whoRespFormattedName + " ) " + whoRespEmail +
-        " by " + loginId + " ( " + whoByFormattedName + whoByEmail + " ) " + " on " +  dateUtils.getCurrentDBDate().toString();
+        " by " + loginId + " ( " + whoByFormattedName + whoByEmail + " ) " + " on " +  dateUtils.getCurrentDBDate().toString() + " with Date Response Due on" + dateResponseDue;
         
         return emailText;
         

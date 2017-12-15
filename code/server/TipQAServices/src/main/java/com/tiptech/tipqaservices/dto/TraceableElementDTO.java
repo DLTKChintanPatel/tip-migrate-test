@@ -22,6 +22,7 @@ public class TraceableElementDTO {
     private BigDecimal quantity;
     private long modLinkTransactSn;
     private String modLinkFrom;
+    private String receiverNum; 
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -103,4 +104,12 @@ public class TraceableElementDTO {
         this.modLinkFrom = modLinkFrom;
     }
 
+    public String getReceiverNum() {
+        return receiverNum;
+    }
+
+    public void setReceiverNum(String receiverNum) {
+        this.receiverNum = receiverNum;
+    }
+    
 }

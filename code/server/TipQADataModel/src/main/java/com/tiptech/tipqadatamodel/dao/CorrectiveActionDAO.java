@@ -523,4 +523,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<CaApprovals> caApprovals = (List<CaApprovals>) cr.list();
         return caApprovals;
     }
+    
+        public List<CaAppr> getCaApprovals(long casn, String businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaAppr.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("casn", casn));
+        List<CaAppr> caApprovals = (List<CaAppr>) cr.list();
+        return caApprovals;
+    }
 }

@@ -5,7 +5,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import static com.tiptech.tipqadatamodel.dao.NcTypeDAO.logger;
+import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
+import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
+import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
@@ -14,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
@@ -33,6 +36,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -127,6 +131,30 @@ public class AuditDAO {
         return amTypeRecord; 
     }
     
+    public List<AmType> getAmTypeForViewing(List<String> buList, List<String> auditTypesToView) throws Exception {
+        List<AmType> amTypeRecord = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(AmType.class);
+            cr.add(Restrictions.eq("RStatus", "A"));
+            cr.add(Restrictions.in("businessUnit", buList));
+            cr.add(Restrictions.in("auditTypeCode", auditTypesToView));
+
+            amTypeRecord = cr.list();
+        } catch (Exception ex) {
+            StringBuilder strBuild = new StringBuilder(150);
+            strBuild.append("Exception occured while trying to extract AM types for viewing.")
+                    .append("\n The input parameters are : ")
+                    .append("\nAudit Type Codes :")
+                    .append(auditTypesToView.toString())
+                    .append("\nBusiness Units :")
+                    .append(buList.toString());
+            logger.log(Level.ERROR, strBuild.toString(), ex);
+            throw new Exception("There are no AM types configured for viewing. Please verify user setup.");
+        }
+        return amTypeRecord;
+    }
+        
     public List<AmType> getAmTypeForEditing(String businessUnit, List<String> auditTypesToEdit) throws Exception {
         List<AmType> amTypeRecord = null;
         try {
@@ -329,6 +357,46 @@ public class AuditDAO {
         List<AmResult> amResultList = cr.list();
         return amResultList; 
         
+    }
+    
+    public List<AmCommCrit> getAMCommonCriteria(List<String> buList) {   
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", buList));
+        cr.add(Restrictions.eq("RStatus", 'A'));
+        List<AmCommCrit> critList = cr.list();
+        return critList;
+    }
+    
+    public List<AuditTypeCommonCritDTO> getAuditTypeCommonCriteria(String auditType, String bu, String status) throws Exception {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select ama.AM_AUDIT_TO_CRIT_PK, \n");
+        sql.append("       ama.AUDIT_TYPE_CODE, \n");
+        sql.append("       ama.CRIT_CODE, \n");
+        sql.append("       acc.CRIT_DESC, \n");
+        sql.append("       ama.CRIT_CODE_ORDER, \n");
+        sql.append("       ama.BUSINESS_UNIT, \n");
+        sql.append("       ama.ORIG_BUSINESS_UNIT, \n");
+        sql.append("       ama.R_STATUS, \n");
+        sql.append("       ama.DATE_MODIFIED, \n");
+        sql.append("       ama.WHO_MODIFIED, \n");
+        sql.append("from AM_AUDIT_TO_CRIT ama \n");
+        sql.append("inner join  AM_COMM_CRIT acc on acc.crit_code = ama.crit_code and acc.business_unit = ama.orig_business_unit \n");
+        sql.append("where ama.AUDIT_TYPE_CODE = :atc \n");
+        sql.append("and ama.R_STATUS = :rstat \n");
+        sql.append("and ama.BUSINESS_UNIT = :busu \n");
+        sql.append("order by ama.crit_code_order ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString()).addEntity(AuditTypeCommonCritDTO.class);
+        query.setParameter("atc", auditType);
+        query.setParameter("busu", bu);
+        query.setParameter("rstat", status);
+        
+        @SuppressWarnings("unchecked")
+        List<AuditTypeCommonCritDTO> response = query.list();
+        
+        return response;
     }
     
     public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(long critSn, List<String> businessUnits, Long critRev, String critType) {
@@ -556,5 +624,127 @@ public class AuditDAO {
         String sqeLoginId = new String();
         sqeLoginId = (String)queryResponse;
         return sqeLoginId;
+    }
+    
+    public AmAuditToCrit setAuditTypeCommCritOrder(long pk, long order) throws Exception {
+        Transaction tx = null;
+        AmAuditToCrit rec = null;
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            rec = (AmAuditToCrit) session.get(AmAuditToCrit.class, pk);
+            rec.setCritCodeOrder(order);
+            session.save(rec);
+            tx.commit(); 
+            session.close(); 
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            logger.debug(e.getMessage());
+            throw e;
+        } 
+        return rec;
+    }
+    
+    public AmAuditToCrit createAuditTypeCommonCriteria(String auditType, String busUnit, String critCode, String critBU, long order, Date dateMod, String whoMod ) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        AmAuditToCrit newAtc = null;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            newAtc = new AmAuditToCrit();
+            newAtc.setAuditTypeCode(auditType);
+            newAtc.setBusinessUnit(busUnit);
+            newAtc.setCritCode(critCode);
+            newAtc.setOrigBusinessUnit(critBU);
+            newAtc.setCritCodeOrder(order);
+            newAtc.setRStatus("A");
+            newAtc.setDateModified(dateMod);
+            newAtc.setWhoModified(whoMod);
+            session.save(newAtc);
+            tx.commit(); 
+            session.close();
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            throw e; 
+        } 
+        return newAtc;
+    }
+    
+    public long getAuditTypeCommonCriteriaMaxOrder( String auditTypeCode, String bu ) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT MAX(CRIT_CODE_ORDER) AS C\n");
+        sql.append("FROM AM_AUDIT_TO_CRIT \n");
+        sql.append("WHERE AUDIT_TYPE_CODE = :atc)\n");
+        sql.append("AND R_STATUS = 'A' \n");
+        sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+        
+                    
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString()).addScalar("C", StandardBasicTypes.LONG);
+        query.setParameter("atc", auditTypeCode);
+        query.setParameter("businessUnit", bu);
+        long result = (Long) query.uniqueResult();
+        return result;
+    }
+    
+    public Boolean createAuditToCritHist(AmAuditToCrit source) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            AmAuditToCritHist newHist = new AmAuditToCritHist();
+            BeanUtils.copyProperties(newHist, source);
+            session.save(newHist);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    public boolean setAuditTypeCommCritRStatus(String login, long pk, Date date, String newStatus, Long order) {
+        boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            AmAuditToCrit rec = (AmAuditToCrit) session.get(AmAuditToCrit.class, pk);
+            rec.setRStatus(newStatus);
+            rec.setDateModified(date);
+            rec.setWhoModified(login);
+            if ( order != null && order > 0 ) {
+                rec.setCritCodeOrder(order);
+            }
+            session.save(rec);
+            tx.commit(); 
+            session.close(); 
+            response = createAuditToCritHist(rec);
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            logger.debug(e.getMessage());
+            response = false;
+        } 
+        return response;
     }
 }
