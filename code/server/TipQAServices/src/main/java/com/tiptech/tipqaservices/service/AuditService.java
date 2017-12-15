@@ -878,6 +878,7 @@ public class AuditService {
         AmAuditToCrit rec = null;
         Date mod = new Date();
         List<AuditTypeCommonCritDTO> items = request.getAmTypeCrit();
+        logger.debug("saveAuditTypeCommCrit: " + items.toString());
         long cnt = 0;
         for ( AuditTypeCommonCritDTO item : items ) {
             cnt++;
