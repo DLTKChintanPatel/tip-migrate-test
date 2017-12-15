@@ -76,10 +76,6 @@
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attachmentNames1})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>
 			</subreport>
-			<textField>
-				<reportElement x="0" y="119" width="555" height="11" uuid="fa567475-f5a5-473f-99e0-5efd58974533"/>
-				<textFieldExpression><![CDATA["Text Field"]]></textFieldExpression>
-			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="0" y="100" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="e00db370-015a-455c-8a62-fbb48fe71fe8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
