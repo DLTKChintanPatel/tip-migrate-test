@@ -363,7 +363,7 @@ public class AuditDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmCommCrit.class);
         cr.add(Restrictions.in("businessUnit", buList));
-        cr.add(Restrictions.eq("RStatus", 'A'));
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<AmCommCrit> critList = cr.list();
         return critList;
     }
@@ -379,7 +379,7 @@ public class AuditDAO {
         sql.append("       ama.ORIG_BUSINESS_UNIT, \n");
         sql.append("       ama.R_STATUS, \n");
         sql.append("       ama.DATE_MODIFIED, \n");
-        sql.append("       ama.WHO_MODIFIED, \n");
+        sql.append("       ama.WHO_MODIFIED \n");
         sql.append("from AM_AUDIT_TO_CRIT ama \n");
         sql.append("inner join  AM_COMM_CRIT acc on acc.crit_code = ama.crit_code and acc.business_unit = ama.orig_business_unit \n");
         sql.append("where ama.AUDIT_TYPE_CODE = :atc \n");
@@ -388,13 +388,39 @@ public class AuditDAO {
         sql.append("order by ama.crit_code_order ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString()).addEntity(AuditTypeCommonCritDTO.class);
+        SQLQuery query = session.createSQLQuery(sql.toString())
+                .addScalar("AM_AUDIT_TO_CRIT_PK", StandardBasicTypes.LONG)
+                .addScalar("AUDIT_TYPE_CODE", StandardBasicTypes.STRING)
+                .addScalar("CRIT_CODE", StandardBasicTypes.STRING)
+                .addScalar("CRIT_DESC", StandardBasicTypes.STRING)
+                .addScalar("CRIT_CODE_ORDER", StandardBasicTypes.LONG)
+                .addScalar("BUSINESS_UNIT", StandardBasicTypes.STRING)
+                .addScalar("ORIG_BUSINESS_UNIT", StandardBasicTypes.STRING)
+                .addScalar("R_STATUS", StandardBasicTypes.STRING)
+                .addScalar("DATE_MODIFIED", StandardBasicTypes.DATE)
+                .addScalar("WHO_MODIFIED", StandardBasicTypes.STRING);
         query.setParameter("atc", auditType);
         query.setParameter("busu", bu);
         query.setParameter("rstat", status);
         
         @SuppressWarnings("unchecked")
-        List<AuditTypeCommonCritDTO> response = query.list();
+        List<Object[]> items = query.list();
+        List<AuditTypeCommonCritDTO> response = new ArrayList<>();
+        for ( Object[] item : items ) {
+            AuditTypeCommonCritDTO rec = new AuditTypeCommonCritDTO();
+            rec.setAmAuditToCritPk((long)item[0]);
+            rec.setAuditTypeCode((String)item[1]);
+            rec.setCritCode((String)item[2]);
+            rec.setCritDesc((String)item[3]);
+            rec.setCritCodeOrder((long)item[4]);
+            rec.setBusinessUnit((String)item[5]);
+            rec.setOrigBusinessUnit((String)item[6]);
+            rec.setRStatus((String)item[7]);
+            rec.setDateModified((Date)item[8]);
+            rec.setWhoModified((String)item[9]);
+            
+            response.add(rec);
+        }
         
         return response;
     }
