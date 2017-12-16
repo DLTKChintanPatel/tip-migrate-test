@@ -1,7 +1,7 @@
 <?xml version = "1.0" encoding = "UTF-8"?>
 <project name = "JasperReport" default = "compilereportdesing" basedir = ".">
    <echo message="Compiling jasper report templates" />
-    
+   <mkdir dir="./src/main/webapp/WEB-INF/reports/compiled"/>
    <property name = "lib.dir" value = "./compileTimeLibs" />
     <path id = "jasper.classpath">	  
       <fileset dir = "${lib.dir}">
