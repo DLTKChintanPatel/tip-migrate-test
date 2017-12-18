@@ -713,7 +713,10 @@ public class AuditService {
     public AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(AuditTypeCommonCritRequestDTO req) throws Exception {
         AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
         String bu = userInfo.getBusinessUnit();
-        List<AuditTypeCommonCritDTO> typeCritList = auditDAO.getAuditTypeCommonCriteria(req.getAuditTypeCode(), bu, req.getRStatus() );
+        if ( req.getAuditTypeCode() == null || req.getrStatus() == null ) {
+            throw new Exception("Missing Audit Type Code or RStatus");
+        }
+        List<AuditTypeCommonCritDTO> typeCritList = auditDAO.getAuditTypeCommonCriteria(req.getAuditTypeCode(), bu, req.getrStatus() );
         response.setAmTypeCrit(typeCritList);
         return response;
     }

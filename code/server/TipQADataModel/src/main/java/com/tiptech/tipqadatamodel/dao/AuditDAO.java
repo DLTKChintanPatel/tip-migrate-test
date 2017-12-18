@@ -381,7 +381,7 @@ public class AuditDAO {
         sql.append("       ama.DATE_MODIFIED, \n");
         sql.append("       ama.WHO_MODIFIED \n");
         sql.append("from AM_AUDIT_TO_CRIT ama \n");
-        sql.append("inner join  AM_COMM_CRIT acc on acc.crit_code = ama.crit_code and acc.business_unit = ama.orig_business_unit \n");
+        sql.append("inner join  AM_COMM_CRIT acc on acc.crit_code = ama.crit_code and acc.business_unit = ama.orig_business_unit and acc.r_status = 'A' \n");
         sql.append("where ama.AUDIT_TYPE_CODE = :atc \n");
         sql.append("and ama.R_STATUS = :rstat \n");
         sql.append("and ama.BUSINESS_UNIT = :busu \n");
@@ -660,7 +660,7 @@ public class AuditDAO {
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            rec = (AmAuditToCrit) session.get(AmAuditToCrit.class, pk);
+            rec = (AmAuditToCrit) session.load(AmAuditToCrit.class, pk);
             rec.setCritCodeOrder(order);
             session.save(rec);
             tx.commit(); 
@@ -676,7 +676,7 @@ public class AuditDAO {
         return rec;
     }
     
-    public AmAuditToCrit createAuditTypeCommonCriteria(String auditType, String busUnit, String critCode, String critBU, long order, Date dateMod, String whoMod ) {
+    public AmAuditToCrit createAuditTypeCommonCriteria(String auditType, String busUnit, String critCode, String critBU, long order, Date dateMod, String whoMod ) throws Exception {
         logger.debug("createAuditTypeCommonCriteria: " + auditType + " : " + critCode + " : " + order);
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -694,8 +694,8 @@ public class AuditDAO {
             newAtc.setDateModified(dateMod);
             newAtc.setWhoModified(whoMod);
             session.save(newAtc);
+            session.flush();
             tx.commit(); 
-            session.close();
         } catch (Exception e) { 
             if (tx != null) { 
                 tx.rollback(); 
@@ -703,6 +703,15 @@ public class AuditDAO {
             session.close(); 
             throw e; 
         } 
+        Criteria cr = session.createCriteria(AmAuditToCrit.class);
+        cr.add(Restrictions.eq("auditTypeCode", auditType));
+        cr.add(Restrictions.eq("critCode", critCode));
+        cr.add(Restrictions.eq("businessUnit", busUnit));
+        newAtc = (AmAuditToCrit) cr.uniqueResult();
+        session.close();
+        
+        Boolean res = createAuditToCritHist(newAtc);
+        
         return newAtc;
     }
     
@@ -710,7 +719,7 @@ public class AuditDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT MAX(CRIT_CODE_ORDER) AS C\n");
         sql.append("FROM AM_AUDIT_TO_CRIT \n");
-        sql.append("WHERE AUDIT_TYPE_CODE = :atc)\n");
+        sql.append("WHERE AUDIT_TYPE_CODE = :atc \n");
         sql.append("AND R_STATUS = 'A' \n");
         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
         
