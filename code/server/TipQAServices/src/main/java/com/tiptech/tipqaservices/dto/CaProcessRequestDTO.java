@@ -15,7 +15,9 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     private String caType;
     private String locateCode;
     private Boolean enableApprovalByLocateCode;
-
+    private Boolean isCreateApprovalGroup;
+    private String groupId;
+    
     public String getNextState() {
         return nextState;
     }
@@ -55,6 +57,21 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     public void setEnableApprovalByLocateCode(Boolean enableApprovalByLocateCode) {
         this.enableApprovalByLocateCode = enableApprovalByLocateCode;
     }
-    
 
+    public Boolean getIsCreateApprovalGroup() {
+        return isCreateApprovalGroup;
+    }
+
+    public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
+        this.isCreateApprovalGroup = isCreateApprovalGroup;
+    }
+
+    public String getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
+    }
+    
 }
