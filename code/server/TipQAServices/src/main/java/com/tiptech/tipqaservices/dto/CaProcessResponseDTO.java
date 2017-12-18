@@ -18,6 +18,7 @@ public class CaProcessResponseDTO extends BaseDTO{
     private Correct caRecord;
     private List<CalineCaCo> calineCaCo;
     private List<CalineCls> calineCls;
+    private Boolean isCreateApprovalGroup;
 
     public Correct getCaRecord() {
         return caRecord;
@@ -43,4 +44,12 @@ public class CaProcessResponseDTO extends BaseDTO{
         this.calineCls = calineCls;
     }
 
+    public Boolean getIsCreateApprovalGroup() {
+        return isCreateApprovalGroup;
+    }
+
+    public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
+        this.isCreateApprovalGroup = isCreateApprovalGroup;
+    }
+  
 }

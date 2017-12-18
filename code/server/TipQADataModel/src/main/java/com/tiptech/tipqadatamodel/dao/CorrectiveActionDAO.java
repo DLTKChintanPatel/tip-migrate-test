@@ -29,6 +29,8 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.*;
+import org.hibernate.criterion.LogicalExpression;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
@@ -515,10 +517,19 @@ public class CorrectiveActionDAO extends BaseDAO {
         return isSuccess;
     }  
     
-    public List<CaApprovals> getCaApprovalGroups(List<String> businessUnits){
+    public List<CaApprovals> getCaApprovalGroups(String caType, String locateCode,Boolean isEnableApprovalByLocateCode,List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaApprovals.class);
+        cr.add(Restrictions.eq("caType", caType));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        Criterion nullCode = Restrictions.isNull("locateCode");
+        if(isEnableApprovalByLocateCode){
+            Criterion locCode = Restrictions.eq("locateCode", locateCode);
+            LogicalExpression orExp = Restrictions.or(nullCode,locCode);
+            cr.add(orExp);
+        }else{
+            cr.add(Restrictions.isNull("locateCode"));
+        }   
         cr.addOrder(Order.asc("asmntOrder"));
         List<CaApprovals> caApprovals = (List<CaApprovals>) cr.list();
         return caApprovals;
@@ -529,6 +540,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Criteria cr = session.createCriteria(CaAppr.class);
         cr.add(Restrictions.eq("businessUnit", businessUnits));
         cr.add(Restrictions.eq("casn", casn));
+        cr.addOrder(Order.asc("asmntOrder"));
         List<CaAppr> caApprovals = (List<CaAppr>) cr.list();
         return caApprovals;
     }
