@@ -5,13 +5,14 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  *
  * @author pkk
  */
-public class AmAuditToCritHist {
+public class AmAuditToCritHist implements Serializable {
     
     private long amAuditToCritPk;
     private String auditTypeCode;

@@ -88,8 +88,29 @@ public class AmAuditToCrit  implements java.io.Serializable {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    public String getRStatus() {
+        return RStatus;
+    }
 
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
 
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
 
 }
 

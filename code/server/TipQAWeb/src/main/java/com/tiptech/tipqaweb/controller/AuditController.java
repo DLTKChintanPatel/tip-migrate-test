@@ -7,7 +7,10 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AMAuditTypeCommCritDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
@@ -34,6 +37,7 @@ import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.AuditService;
@@ -118,7 +122,7 @@ public class AuditController {
         return response;
     }
     
-     @RequestMapping(value = "/audit/updateCriteria", method = RequestMethod.PUT)
+    @RequestMapping(value = "/audit/updateCriteria", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO updateCriteria(@RequestBody UpdateCriteriaRequestDTO req, HttpServletRequest request){
         AuditSaveResponseDTO response = null;
         try {
@@ -354,7 +358,7 @@ public class AuditController {
     public @ResponseBody GetAuditCommonCriteriaListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAuditCommonCriteriaListRequestDTO request) {
         GetAuditCommonCriteriaListResponseDTO response = null;
         try {
-            response = auditService.getAmCommonCriteriaList(request);
+            //response = auditService.getAmCommonCriteriaList(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAuditCommonCriteriaListResponseDTO();
@@ -418,6 +422,48 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmProcessToCritSaveOrUpdateRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/saveAuditTypeCommonCriteria", method = RequestMethod.PUT)
+    public @ResponseBody AuditTypeCommonCritResponseDTO saveAuditTypeCommonCriteria(@RequestBody AuditTypeCommCritSaveRequestDTO request) {
+        AuditTypeCommonCritResponseDTO response = null;
+        try {
+            response = auditService.saveAuditTypeCommCrit(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AuditTypeCommonCritResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/reactivateAuditTypeCommonCriteria", method = RequestMethod.PUT)
+    public @ResponseBody AuditTypeCommonCritResponseDTO reactivateAuditTypeCommCrit(@RequestBody AuditTypeCommCritReactivateRequestDTO request) {
+        AuditTypeCommonCritResponseDTO response = null;
+        try {
+            response = auditService.reactivateAuditTypeCommCrit(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AuditTypeCommonCritResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/amAuditTypeCommonCritDelete", method = RequestMethod.PUT)
+    public @ResponseBody SuccessDTO deleteAuditTypeCommonCriteria(@RequestBody AMAuditTypeCommCritDeleteRequestDTO request) {
+        SuccessDTO response = null;
+        try {
+            response = auditService.deleteAuditTypeCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO(false);
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
