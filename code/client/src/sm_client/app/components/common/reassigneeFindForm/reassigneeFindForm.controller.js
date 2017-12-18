@@ -235,10 +235,17 @@ class ReassigneeFindFormController{
             }
         }
         
-        // this.clearFieldsForAssigneeFindForm();
-        this.isNewAssigneeValid = true;
-        angular.element('#findAssigneeModel').modal('hide');
-        angular.element('#reassignModel').modal('show');
+        if(parentScope.isCreateApprovalGroup){
+            if(fromModuleScreen == "CA"){
+                parentScope.createCAApprovalGroup(this.newWhoResp);
+            }
+            //else if fromModuleScreen == "NC"
+        }else{
+            // this.clearFieldsForAssigneeFindForm();
+            this.isNewAssigneeValid = true;
+            angular.element('#findAssigneeModel').modal('hide');
+            angular.element('#reassignModel').modal('show');
+        }
     }
 
     reassign(){
@@ -347,6 +354,12 @@ export function openReassignModal(parentType, pageScope, fromModule){
         $('#commentSection').hide();
     } //add condition for CA Comment parameter
     
+}
+
+export function openPersonApprovalGroupModal(pageScope, fromModule){
+    parentScope = pageScope;
+    fromModuleScreen = fromModule;
+    angular.element('#findAssigneeModel').modal('show');
 }
 
 export default ReassigneeFindFormController;

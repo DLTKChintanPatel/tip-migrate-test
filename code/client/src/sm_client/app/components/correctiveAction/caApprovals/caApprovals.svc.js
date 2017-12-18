@@ -38,7 +38,7 @@ class caApprovalsService {
                 caption: lang.N_A,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.na == 'T' || data.approvalsResponseDTO.na == true)? true: false;
+                    let cellvalue = (data.na == 'T')? true: false;
                     return cellvalue;
                 },
                 setCellValue: function (rowData, value) {
