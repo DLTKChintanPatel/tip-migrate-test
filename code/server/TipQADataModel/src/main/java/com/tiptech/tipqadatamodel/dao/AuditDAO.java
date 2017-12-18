@@ -653,6 +653,7 @@ public class AuditDAO {
     }
     
     public AmAuditToCrit setAuditTypeCommCritOrder(long pk, long order) throws Exception {
+        logger.debug("setAuditTypeCommCritOrder: " + pk + " : " + order);
         Transaction tx = null;
         AmAuditToCrit rec = null;
         Session session = sessionFactory.openSession();
@@ -676,6 +677,7 @@ public class AuditDAO {
     }
     
     public AmAuditToCrit createAuditTypeCommonCriteria(String auditType, String busUnit, String critCode, String critBU, long order, Date dateMod, String whoMod ) {
+        logger.debug("createAuditTypeCommonCriteria: " + auditType + " : " + critCode + " : " + order);
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         AmAuditToCrit newAtc = null;

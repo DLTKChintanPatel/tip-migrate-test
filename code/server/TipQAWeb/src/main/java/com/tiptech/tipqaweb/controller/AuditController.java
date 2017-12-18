@@ -429,7 +429,7 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/saveAuditTypeCommonCriteria", method = RequestMethod.PUT)
-    public @ResponseBody AuditTypeCommonCritResponseDTO saveAuditTypeCommonCriteria(AuditTypeCommCritSaveRequestDTO request) {
+    public @ResponseBody AuditTypeCommonCritResponseDTO saveAuditTypeCommonCriteria(@RequestBody AuditTypeCommCritSaveRequestDTO request) {
         AuditTypeCommonCritResponseDTO response = null;
         try {
             response = auditService.saveAuditTypeCommCrit(request);
