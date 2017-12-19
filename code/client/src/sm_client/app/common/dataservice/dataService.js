@@ -1126,6 +1126,22 @@ class DataService {
         }
     }
 
+    getCommodityListForCommToCommonRel(params){
+        return this.doPut('audit/getCommodityListForCommtoCommonCritRel', params);
+    }
+
+    getCommodityToCommonCriteriaList(params){
+        return this.doPut('audit/getAmCommtoCommonCritRelList', params);
+    }
+
+    findCommonCritForAudit(params){
+        return this.doPut('audit/getAmCommonCriteriaList', params);
+    }
+
+    saveCommodityToCommonCritData(params){
+        return this.doPut('audit/amCommToCommonCritSaveOrUpdate', params);
+    }
+
     //Code Maintenance server calls
     getCapabilities(params){
         return this.doPut('configuration/capability/list', params);

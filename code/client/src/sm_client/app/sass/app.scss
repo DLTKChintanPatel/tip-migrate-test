@@ -3282,3 +3282,7 @@ a.remove-chart-control {
     border-radius: 10px;
     border-style: solid;
   }
+
+  .dropdown-menu > li > a{
+    white-space: normal !important;
+  }

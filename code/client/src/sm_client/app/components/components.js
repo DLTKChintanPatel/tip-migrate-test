@@ -5,6 +5,7 @@ import './woList/woList';
 import './auditprocess/auditprocess'
 import './supplierCategory/supplierCategory'
 import './codeMaintenance/codeMaintenance'
+import './auditAdministration/auditAdministration'
 import './correctiveAction/correctiveAction'
 import './nonconformance/nonconformance'
 import './sourceInspection/sourceInspection'
@@ -21,6 +22,7 @@ export default angular.module('app.components', [
     'woList',
     "app.suppliercategory",
     'app.codemaintenance',
+    'app.auditadministration',
     'app.correctiveaction',
     'app.nonconformance',
     'app.sourceinspection',
@@ -28,6 +30,7 @@ export default angular.module('app.components', [
     'app.suppliermaster',
     'app.suppliermanagement',
     'ui.bootstrap',
+
      error.name
     ])
     .filter('startFrom', function () {
