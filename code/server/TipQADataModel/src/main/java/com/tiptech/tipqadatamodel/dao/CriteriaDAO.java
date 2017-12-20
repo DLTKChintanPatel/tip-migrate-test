@@ -16,7 +16,9 @@ import com.tiptech.tipqadatamodel.dto.CommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -167,9 +169,18 @@ public class CriteriaDAO extends BaseDAO{
        RiCommCritIntfc siSuppRecord = (RiCommCritIntfc) cr.uniqueResult();
        return siSuppRecord;
     }
-      
-      
+    
     public List<AmCommToCrit> getAmCommToCritList(String commRef, List<String> businessUnitList){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(AmCommToCrit.class);
+       cr.add(Restrictions.in("businessUnit", businessUnitList));
+       cr.add(Restrictions.eq("commRefNum", commRef));
+       List<AmCommToCrit> response = cr.list();
+       return response;
+    }
+      
+      
+    public List<AmCommToCrit> getActiveOrDeactiveAmCommToCritList(String commRef, List<String> businessUnitList, boolean activatedCriterias){
         StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT AM_COMM_TO_CRIT.*,\n" +
                         "  AM_COMM_CRIT.CRIT_DESC\n" +
@@ -177,20 +188,40 @@ public class CriteriaDAO extends BaseDAO{
                         " JOIN AM_COMM_CRIT\n" +
                         " ON AM_COMM_TO_CRIT.CRIT_CODE      = AM_COMM_CRIT.CRIT_CODE\n" +
                         " AND AM_COMM_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT\n" +
-                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A'\n" +
+                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A' AND AM_COMM_TO_CRIT.R_STATUS = :rStatus \n" +
                         " AND AM_COMM_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
                         " AND AM_COMM_TO_CRIT.COMM_REF_NUM = :commRef");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.addEntity(AmCommToCrit.class);
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("commRef", commRef);
+        if(activatedCriterias){
+            query.setParameter("rStatus", "A");
+        }
+        else{
+            query.setParameter("rStatus", "I");
+        }
         //Execute query and get response:
-        List<AmCommToCrit> queryResponseList = query.list();
-        return queryResponseList;
+        List<Object[]> queryResponseList = query.list();
+        List<AmCommToCrit> response = new ArrayList<>();
+        for(Object[] element : queryResponseList){
+            AmCommToCrit record = new AmCommToCrit();
+            record.setCommRefNum((String)element[0]);
+            record.setCritCode((String)element[1]);
+            record.setCritCodeOrder(((BigDecimal)element[2]).longValue());
+            record.setBusinessUnit((String)element[3]);
+            record.setOrigBusinessUnit((String)element[4]);
+            record.setAmCommToCritPk(((BigDecimal)element[5]).longValue());
+            record.setWhoModified((String)element[6]);
+            record.setDateModified((Date)element[7]);
+            record.setrStatus((String)element[8]);
+            record.setCritDesc((String)element[9]);
+            response.add(record);
+        }
+        return response;
     }
         
     public List<AmCommCrit> getAmCommCritList(String critCode, List<String> businessUnitList, String critDesc){
@@ -245,27 +276,56 @@ public class CriteriaDAO extends BaseDAO{
     }
     
     public List<AmProcessToCrit> getAmProcessToCritList(String processCode, List<String> businessUnitList){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(AmProcessToCrit.class);
+       cr.add(Restrictions.in("businessUnit", businessUnitList));
+       cr.add(Restrictions.eq("processCode", processCode));
+       List<AmProcessToCrit> response = cr.list();
+       return response;
+    }
+    
+    public List<AmProcessToCrit> getActiveOrDeactiveAmProcessToCritList(String processCode, List<String> businessUnitList, boolean activatedCriterias){
         StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT AM_PROCESS_TO_CRIT.*,\n" +
-                        "  AM_COMM_CRIT.CRIT_DESC\n" +
-                        " FROM AM_PROCESS_TO_CRIT\n" +
-                        " JOIN AM_COMM_CRIT\n" +
-                        " ON AM_PROCESS_TO_CRIT.CRIT_CODE      = AM_COMM_CRIT.CRIT_CODE\n" +
-                        " AND AM_PROCESS_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT\n" +
-                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A'\n" +
+            sql.append("SELECT AM_PROCESS_TO_CRIT.* ,\n" +
+                        "  AM_COMM_CRIT.CRIT_DESC \n" +
+                        " FROM AM_PROCESS_TO_CRIT \n" +
+                        " JOIN AM_COMM_CRIT \n" +
+                        " ON AM_PROCESS_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE \n" +
+                        " AND AM_PROCESS_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
+                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A' AND AM_PROCESS_TO_CRIT.R_STATUS = :rStatus \n" +
                         " AND AM_PROCESS_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
                         " AND AM_PROCESS_TO_CRIT.PROCESS_CODE = :processCode");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.addEntity(AmProcessToCrit.class);
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("processCode", processCode);
+        if(activatedCriterias){
+            query.setParameter("rStatus", "A");
+        }
+        else{
+            query.setParameter("rStatus", "I");
+        }
         //Execute query and get response:
-        List<AmProcessToCrit> queryResponseList = query.list();
-        return queryResponseList;
+         List<Object[]> queryResponseList = query.list();
+        List<AmProcessToCrit> response = new ArrayList<>();
+        for(Object[] element : queryResponseList){
+            AmProcessToCrit record = new AmProcessToCrit();
+            record.setProcessCode((String)element[0]);
+            record.setCritCode((String)element[1]);
+            record.setCritCodeOrder(element[2] != null? ((BigDecimal)element[2]).longValue() : null);
+            record.setBusinessUnit((String)element[3]);
+            record.setOrigBusinessUnit((String)element[4]);
+            record.setAmProcessToCritPk(((BigDecimal)element[5]).longValue());
+            record.setWhoModified((String)element[6]);
+            record.setDateModified((Date)element[7]);
+            record.setrStatus((String)element[8]);
+            record.setCritDesc((String)element[9]);
+            response.add(record);
+        }
+        return response;
     }
     
     public void deleteAmProcessToCrit(AmProcessToCrit amProcessToCrit) {

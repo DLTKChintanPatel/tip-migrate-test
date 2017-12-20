@@ -20,6 +20,7 @@ public class AmProcessToCritSaveOrUpdateRequestDTO extends BaseDTO{
     private String parentBusinessUnit;
     private String allowQueryLbuCodeMaint;
     private String loginId;
+    private boolean activateCriterias;
 
     public List<AmProcessToCrit> getAuditProcessCodeToCommonCritList() {
         return auditProcessCodeToCommonCritList;
@@ -69,6 +70,15 @@ public class AmProcessToCritSaveOrUpdateRequestDTO extends BaseDTO{
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
+
+    public boolean isActivateCriterias() {
+        return activateCriterias;
+    }
+
+    public void setActivateCriterias(boolean activateCriterias) {
+        this.activateCriterias = activateCriterias;
+    }
+    
     
     
 }

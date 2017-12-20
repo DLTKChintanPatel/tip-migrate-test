@@ -27,6 +27,9 @@ public class AmProcessToCrit  implements java.io.Serializable {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
+    private String rStatus;
+    private String critDesc;
+    
 
     public AmProcessToCrit() {
     }
@@ -127,6 +130,22 @@ public class AmProcessToCrit  implements java.io.Serializable {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public String getCritDesc() {
+        return critDesc;
+    }
+
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
     }
 
     

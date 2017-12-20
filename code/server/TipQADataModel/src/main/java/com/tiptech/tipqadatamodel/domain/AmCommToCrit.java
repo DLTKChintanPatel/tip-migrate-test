@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.math.BigDecimal;
 import java.util.Date;
 
 
@@ -28,6 +27,7 @@ public class AmCommToCrit  implements java.io.Serializable {
      @JsonSerialize(using=JsonDateSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
+     private String rStatus;
 
     public AmCommToCrit() {
     }
@@ -48,6 +48,21 @@ public class AmCommToCrit  implements java.io.Serializable {
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
     }
+
+    public AmCommToCrit(String commRefNum, String critCode, Long critCodeOrder, String businessUnit, String origBusinessUnit, long amCommToCritPk, String whoModified, Date dateModified, String rStatus, String critDesc) {
+        this.amCommToCritPk = amCommToCritPk;
+        this.commRefNum = commRefNum;
+        this.critCode = critCode;
+        this.critCodeOrder = critCodeOrder;
+        this.businessUnit = businessUnit;
+        this.origBusinessUnit = origBusinessUnit;
+        this.critDesc = critDesc;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.rStatus = rStatus;
+    }
+    
+    
    
     public long getAmCommToCritPk() {
         return this.amCommToCritPk;
@@ -114,6 +129,14 @@ public class AmCommToCrit  implements java.io.Serializable {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     

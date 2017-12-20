@@ -313,7 +313,7 @@ public class AuditController {
     public @ResponseBody GetAmCommodityCodeToCommonCritListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAmCommodityCodeToCommonCritListRequestDTO request) {
         GetAmCommodityCodeToCommonCritListResponseDTO response = null;
         try {
-            response = auditService.getCommodityToCommonCritRelList(request);
+            response = auditService.getActivatedAndOrDeactivatedCommodityToCommonCritRelList(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAmCommodityCodeToCommonCritListResponseDTO();
@@ -349,7 +349,6 @@ public class AuditController {
             response = new AuditTypeCommonCritResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            
         }   
         return response;
     }
@@ -358,7 +357,7 @@ public class AuditController {
     public @ResponseBody GetAuditCommonCriteriaListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAuditCommonCriteriaListRequestDTO request) {
         GetAuditCommonCriteriaListResponseDTO response = null;
         try {
-            //response = auditService.getAmCommonCriteriaList(request);
+            response = auditService.getAmCommonCriteriaList(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAuditCommonCriteriaListResponseDTO();
@@ -399,11 +398,11 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/getAmProcesstoCommonCritRelList", method = RequestMethod.PUT)
+    @RequestMapping(value = "/audit/getAmProcessToCommonCritRelList", method = RequestMethod.PUT)
     public @ResponseBody GetAmProcessCodesToCommonCritListResponseDTO getProcessToCommonCritRelationList(@RequestBody GetAmProcessCodesToCommonCritListRequestDTO request) {
         GetAmProcessCodesToCommonCritListResponseDTO response = null;
         try {
-            response = auditService.getCommodityToCommonCritRelList(request);
+            response = auditService.getActivatedAndOrDeactivatedProcessToCommonCritRelList(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAmProcessCodesToCommonCritListResponseDTO();
