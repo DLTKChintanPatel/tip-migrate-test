@@ -25,8 +25,8 @@ class WoListController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
         let frcPasswordChg = 0;
-        frcPasswordChg = this.userData.setupObj.frcPasswordChg;
-        this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
+        // frcPasswordChg = this.userData.setupObj.frcPasswordChg;
+        // this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
 
         console.log("LogedIn UserId",this.userData.loginId);
         let hasLangObj = this.userData.hasLangObj;
@@ -725,19 +725,19 @@ class WoListController extends ComponentController {
         
     }
 
-    checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element){
-        var oneDay = 24*60*60*1000; // hours*minutes*seconds*milliseconds
-        var today = new Date();
-        var pwdChangeDate = new Date(lastPasswordChangeDate);
-        console.log("today: ",today);
-        console.log("pwdChangeDate: ",pwdChangeDate);
-        var diffDays = Math.round(Math.abs((today.getTime() - pwdChangeDate.getTime())/(oneDay)));
-        console.log("diffDays: ",diffDays);
-        console.log("frcPasswordChg: ",frcPasswordChg);
-        if(frcPasswordChg > 0 && diffDays > frcPasswordChg){
-            $element.trigger('FORCE_PASSWORD_CHANGE', {});
-        }
-    }
+    // checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element){
+    //     var oneDay = 24*60*60*1000; // hours*minutes*seconds*milliseconds
+    //     var today = new Date();
+    //     var pwdChangeDate = new Date(lastPasswordChangeDate);
+    //     console.log("today: ",today);
+    //     console.log("pwdChangeDate: ",pwdChangeDate);
+    //     var diffDays = Math.round(Math.abs((today.getTime() - pwdChangeDate.getTime())/(oneDay)));
+    //     console.log("diffDays: ",diffDays);
+    //     console.log("frcPasswordChg: ",frcPasswordChg);
+    //     if(frcPasswordChg > 0 && diffDays > frcPasswordChg){
+    //         $element.trigger('FORCE_PASSWORD_CHANGE', {});
+    //     }
+    // }
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
     }       

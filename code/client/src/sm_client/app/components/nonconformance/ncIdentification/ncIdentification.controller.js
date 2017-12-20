@@ -1423,8 +1423,10 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openNcSupplierFindForm(){
-        angular.element('#supplierQuery').modal('show');
-        openSupplierFindForm(this, "ncRecord.ncSupplier");
+        if(this.isNcViewOnly != true){
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this, "ncRecord.ncSupplier");
+        }
     }
 
     supplierFindFormGridClickOK(supplierNumber){

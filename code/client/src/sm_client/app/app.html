@@ -139,6 +139,27 @@
                                             </li>
                                         </ul>
                                     </li>
+                                    <!-- If none of the child menu is visible then there is no need to display list item-->
+                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': vm.userData.restrictSupplier}">
+                                        <a href="#">Audit Administration </a>
+                                        <ul class="dropdown-menu">
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.AMfrmAmCommodityToCriteria389}">
+                                                <a  ng-click="vm.setURL('app.auditadministration.amcommodityquery')" href="#">Commodity to Common Relation</a>
+                                            </li>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.AMfrmAmProcToCrit389}">
+                                                <a ng-click="vm.setURL('app.auditadministration.amprocessquery')" href="#">Process to Common Relation</a>
+                                            </li>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrVendorType467}">
+                                                <a ng-click="vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>
+                                            </li>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrStatus467}">
+                                                <a ng-click="vm.setURL('app.codemaintenance.supplierstatus')" href="#">Supplier Status</a>
+                                            </li>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmGApprClass467 }">
+                                                <a ng-click="vm.setURL('app.codemaintenance.surveyapproval')" href="#">Supplier Approval Class</a>
+                                            </li>
+                                        </ul>
+                                    </li>
                                 </ul>
                             </li>
                             <li>
