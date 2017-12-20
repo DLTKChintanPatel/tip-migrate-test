@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import caFollowUpComponent from './caFollowUp.component';
 import caFollowUpService from './caFollowUp.svc';
+import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 
 let caFollowUp = angular.module('caFollowUp', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

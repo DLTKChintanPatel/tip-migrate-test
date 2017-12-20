@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import caDiscrepancyComponent from './caDiscrepancy.component';
 import caDiscrepancyService from './caDiscrepancy.svc';
+import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 
 let caDiscrepancy = angular.module('caDiscrepancy', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

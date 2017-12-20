@@ -7,10 +7,11 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import caCauseCorrectiveActionComponent from './caCauseCorrectiveAction.component';
+import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import caCauseCorrectiveActionService from './caCauseCorrectiveAction.svc';
 
 let caCauseCorrectiveAction = angular.module('caCauseCorrectiveAction', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

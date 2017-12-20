@@ -3,6 +3,8 @@ import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor(caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -23,6 +25,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false; 
         this.isFromCaUIConfig = false;
+        this.isCreateApprovalGroup = false;
         $scope.$on('tip:logout', (event) => {
             $log.info("caCause tip:logout");
             this.removeOrAddListeners(false);
@@ -823,6 +826,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             nextState: 'WA',
             currentState: this.caRecord.caStatus,
             casn: this.caRecord.casn,
+            caType: this.caType.type,
+            enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
+            locateCode: this.caRecord.caLocation,
             businessUnit: this.userData.businessUnit,   
             loginId: this.userData.loginId
         }
@@ -836,11 +842,49 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     }
                     angular.element('#warningMess').modal('show');
                 } else {
+                    if(data.isCreateApprovalGroup){
+                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                        openPersonApprovalGroupModal(this,"CA");
+                    }else{
                     this.caIdentificationData.caResults = data.caRecord;
                     this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
                     super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
+                    }
                 }    
         }); 
+    }
+
+    createCAApprovalGroup(newWhoResp){
+        let params = {
+                nextState: 'WA',
+                currentState: this.caRecord.caStatus,
+                casn: this.caRecord.casn,
+                caType: this.caType.type,
+                enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
+                locateCode: this.caRecord.caLocation,
+                businessUnit: this.userData.businessUnit,   
+                loginId: this.userData.loginId,
+                isCreateApprovalGroup: true,
+                groupId: newWhoResp
+
+            }
+        this.processCa(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    angular.element('#findAssigneeModel').modal('hide'); 
+                    this.caIdentificationData.caResults = data.caRecord;
+                    super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);              
+                    this.$state.go('app.correctiveaction.caapprovals', params)
+                }    
+        });    
+        
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
