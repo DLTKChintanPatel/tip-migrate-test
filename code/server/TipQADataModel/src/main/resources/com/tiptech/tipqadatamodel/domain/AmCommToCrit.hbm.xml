@@ -40,5 +40,8 @@
     <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED" />
     </property>
+    <property name="rStatus" type="string">
+      <column length="1" name="R_STATUS"/>
+    </property>
   </class>
 </hibernate-mapping>

@@ -34,5 +34,14 @@
     <property name="origBusinessUnit" type="string">
       <column length="3" name="ORIG_BUSINESS_UNIT" not-null="true"/>
     </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED"/>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED" />
+    </property>
+    <property name="rStatus" type="string">
+      <column length="1" name="R_STATUS"/>
+    </property>
   </class>
 </hibernate-mapping>

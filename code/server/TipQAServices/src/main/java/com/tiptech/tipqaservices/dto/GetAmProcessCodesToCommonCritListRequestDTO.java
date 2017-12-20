@@ -14,6 +14,8 @@ public class GetAmProcessCodesToCommonCritListRequestDTO {
     private String businessUnit;
     private String parentBusinessUnit;
     private String allowQueryLbuCodeMaint;
+    private boolean activatedCriterias;
+    private boolean getAllRecords;
 
     public String getProcessCode() {
         return processCode;
@@ -45,6 +47,22 @@ public class GetAmProcessCodesToCommonCritListRequestDTO {
 
     public void setAllowQueryLbuCodeMaint(String allowQueryLbuCodeMaint) {
         this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
+    }
+
+    public boolean isActivatedCriterias() {
+        return activatedCriterias;
+    }
+
+    public void setActivatedCriterias(boolean activatedCriterias) {
+        this.activatedCriterias = activatedCriterias;
+    }
+
+    public boolean isGetAllRecords() {
+        return getAllRecords;
+    }
+
+    public void setGetAllRecords(boolean getAllRecords) {
+        this.getAllRecords = getAllRecords;
     }
     
     
