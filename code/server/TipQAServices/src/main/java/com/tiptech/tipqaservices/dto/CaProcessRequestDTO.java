@@ -17,6 +17,8 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     private Boolean enableApprovalByLocateCode;
     private Boolean isCreateApprovalGroup;
     private String groupId;
+    private String caWhoResp;
+    Boolean isInternalUser;
     
     public String getNextState() {
         return nextState;
@@ -72,6 +74,22 @@ public class CaProcessRequestDTO extends CaBaseDTO{
 
     public void setGroupId(String groupId) {
         this.groupId = groupId;
+    }
+
+    public String getCaWhoResp() {
+        return caWhoResp;
+    }
+
+    public void setCaWhoResp(String caWhoResp) {
+        this.caWhoResp = caWhoResp;
+    }
+
+    public Boolean getIsInternalUser() {
+        return isInternalUser;
+    }
+
+    public void setIsInternalUser(Boolean isInternalUser) {
+        this.isInternalUser = isInternalUser;
     }
     
 }

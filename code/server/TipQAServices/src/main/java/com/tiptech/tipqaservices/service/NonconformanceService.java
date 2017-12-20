@@ -3202,7 +3202,7 @@ public class NonconformanceService {
             GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup());
             if(!isNull(gApprGroupsRecord)){
                 if(gApprGroupsRecord.getForceLoginidUse().equals("T")){
-                    List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
+                    List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList, "NC");
                     response.setLoginIdList(recordList);
                 }
                 response.setApprovalGroup(gApprGroupsRecord.getApprovalGroup());
