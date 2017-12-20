@@ -17,6 +17,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.userData = this.dataService.getUser().getUserData();
         this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
         this.parentScope = $scope.$parent.$parent.vm;
+        this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.scope = {};
         this.location =  $location;
         this.scope = {};
@@ -830,7 +831,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
             locateCode: this.caRecord.caLocation,
             businessUnit: this.userData.businessUnit,   
-            loginId: this.userData.loginId
+            loginId: this.userData.loginId,
+            isCreateApprovalGroup: false,
+            isInternalUser: this.internalUser
         }
         this.processCa(params).then(data => {
                 let message = data.message;
@@ -847,7 +850,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         openPersonApprovalGroupModal(this,"CA");
                     }else{
                     this.caIdentificationData.caResults = data.caRecord;
-                    this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
+                    this.$state.go('app.correctiveaction.caapprovals', params)
+                    //this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
                     super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
                     }
                 }    
@@ -865,9 +869,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 businessUnit: this.userData.businessUnit,   
                 loginId: this.userData.loginId,
                 isCreateApprovalGroup: true,
-                groupId: newWhoResp
+                groupId: newWhoResp,
+                isInternalUser: true
 
-            }
+        }
         this.processCa(params).then(data => {
                 let message = data.message;
                 if (message) {
