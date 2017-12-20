@@ -724,6 +724,16 @@ public class AuditService {
         return response;
     }
     
+    public AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(AuditTypeCommonCritRequestDTO req) throws Exception {
+        AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
+        String bu = userInfo.getBusinessUnit();
+        if ( req.getAuditTypeCode() == null || req.getrStatus() == null ) {
+            throw new Exception("Missing Audit Type Code or RStatus");
+        }
+        List<AuditTypeCommonCritDTO> typeCritList = auditDAO.getAuditTypeCommonCriteria(req.getAuditTypeCode(), bu, req.getrStatus() );
+        response.setAmTypeCrit(typeCritList);
+        return response;
+    }
     
     public AmCommToCritSaveOrUpdateRequestDTO amCommodityToCommonCritSaveOrUpdate(AmCommToCritSaveOrUpdateRequestDTO request) throws SQLException{
         AmCommToCritSaveOrUpdateRequestDTO response = new AmCommToCritSaveOrUpdateRequestDTO();
@@ -879,6 +889,7 @@ public class AuditService {
         AmAuditToCrit rec = null;
         Date mod = new Date();
         List<AuditTypeCommonCritDTO> items = request.getAmTypeCrit();
+        logger.debug("saveAuditTypeCommCrit: " + items.toString());
         long cnt = 0;
         for ( AuditTypeCommonCritDTO item : items ) {
             cnt++;

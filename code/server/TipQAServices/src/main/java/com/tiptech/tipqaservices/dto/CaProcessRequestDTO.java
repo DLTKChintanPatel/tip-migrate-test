@@ -12,7 +12,12 @@ package com.tiptech.tipqaservices.dto;
 public class CaProcessRequestDTO extends CaBaseDTO{
     private String nextState;
     private String currentState;
-
+    private String caType;
+    private String locateCode;
+    private Boolean enableApprovalByLocateCode;
+    private Boolean isCreateApprovalGroup;
+    private String groupId;
+    
     public String getNextState() {
         return nextState;
     }
@@ -28,6 +33,45 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     public void setCurrentState(String currentState) {
         this.currentState = currentState;
     }
-    
+
+    public String getCaType() {
+        return caType;
+    }
+
+    public void setCaType(String caType) {
+        this.caType = caType;
+    }
+
+    public String getLocateCode() {
+        return locateCode;
+    }
+
+    public void setLocateCode(String locateCode) {
+        this.locateCode = locateCode;
+    }
+
+    public Boolean getEnableApprovalByLocateCode() {
+        return enableApprovalByLocateCode;
+    }
+
+    public void setEnableApprovalByLocateCode(Boolean enableApprovalByLocateCode) {
+        this.enableApprovalByLocateCode = enableApprovalByLocateCode;
+    }
+
+    public Boolean getIsCreateApprovalGroup() {
+        return isCreateApprovalGroup;
+    }
+
+    public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
+        this.isCreateApprovalGroup = isCreateApprovalGroup;
+    }
+
+    public String getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
+    }
     
 }

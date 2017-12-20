@@ -37,7 +37,7 @@
         <column length="1" name="R_STATUS" />
     </property>
     <property name="dateModified" type="date">
-        <column name="DATE_MODIFED" />
+        <column name="DATE_MODIFIED" />
     </property>
     <property name="whoModified" type="string">
         <column length="8" name="WHO_MODIFIED" />

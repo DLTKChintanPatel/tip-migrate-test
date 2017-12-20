@@ -349,7 +349,6 @@ public class AuditController {
             response = new AuditTypeCommonCritResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            
         }   
         return response;
     }
@@ -429,7 +428,7 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/saveAuditTypeCommonCriteria", method = RequestMethod.PUT)
-    public @ResponseBody AuditTypeCommonCritResponseDTO saveAuditTypeCommonCriteria(AuditTypeCommCritSaveRequestDTO request) {
+    public @ResponseBody AuditTypeCommonCritResponseDTO saveAuditTypeCommonCriteria(@RequestBody AuditTypeCommCritSaveRequestDTO request) {
         AuditTypeCommonCritResponseDTO response = null;
         try {
             response = auditService.saveAuditTypeCommCrit(request);

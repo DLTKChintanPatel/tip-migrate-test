@@ -11,7 +11,14 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class AuditTypeCommonCritRequestDTO {
     private String auditTypeCode;
-    private String RStatus;
+    private String rStatus;
+    
+    public AuditTypeCommonCritRequestDTO() { }
+    
+    public AuditTypeCommonCritRequestDTO(String auditTypeCode, String rStatus) {
+        this.auditTypeCode = auditTypeCode;
+        this.rStatus = rStatus;
+    }
 
     public String getAuditTypeCode() {
         return auditTypeCode;
@@ -21,12 +28,12 @@ public class AuditTypeCommonCritRequestDTO {
         this.auditTypeCode = auditTypeCode;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getrStatus() {
+        return rStatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
     
 }

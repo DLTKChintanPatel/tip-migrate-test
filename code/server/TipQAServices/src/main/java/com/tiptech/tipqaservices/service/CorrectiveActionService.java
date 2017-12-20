@@ -1096,7 +1096,11 @@ public class CorrectiveActionService {
                     if(correctObj.getDateResponseReceived() == null){
                         correctObj.setDateResponseReceived(dateUtils.getCurrentDBDate());
                     }
-                    List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(businessUnitList);
+                    List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(req.getCaType(),req.getLocateCode(),req.getEnableApprovalByLocateCode() ,businessUnitList);
+                    if(approvalGroups.isEmpty() && req.getGroupId() == null){
+                        response.setIsCreateApprovalGroup(true);
+                        return response;
+                    }
                     for(int i=0; i<approvalGroups.size(); i++){
                         //Reassign to fist approval group in list
                         if(i == 0){
@@ -1105,6 +1109,15 @@ public class CorrectiveActionService {
                         CaAppr caAppr = new CaAppr();
                         caAppr.setCasn(req.getCasn());
                         caAppr.setPresp(approvalGroups.get(i).getGroupId());
+                        caAppr.setRevision(correctObj.getCaRev());
+                        caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+                        caAppr.setAsmntOrder(new Long(0));
+                        correctiveActionDAO.saveCaAppr(caAppr);
+                    }                
+                    if(req.getIsCreateApprovalGroup()){
+                        CaAppr caAppr = new CaAppr();
+                        caAppr.setCasn(req.getCasn());
+                        caAppr.setPresp(req.getGroupId());
                         caAppr.setRevision(correctObj.getCaRev());
                         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
                         caAppr.setAsmntOrder(new Long(0));
