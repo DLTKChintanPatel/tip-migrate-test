@@ -39,11 +39,11 @@ class AmCommodityCodeListController extends AuditAdministrationController {
             dataSource: 'vm.results',
         }
         gridConfig['onInitialized'] = (e) =>{
-            if(!this.isEmpty(this.auditadministrationdomain.gridState)){
+            if(!this.isEmpty(this.auditadministrationdomain.commodityGridState)){
                 if(!this.isEmpty(this.auditadministrationdomain.currentCommodityCodeData)){
-                    this.auditadministrationdomain.gridState.selectedRowKeys[0] = this.auditadministrationdomain.currentCommodityCodeData
+                    this.auditadministrationdomain.commodityGridState.selectedRowKeys[0] = this.auditadministrationdomain.currentCommodityCodeData
                 }
-                e.component.state(this.auditadministrationdomain.gridState);
+                e.component.state(this.auditadministrationdomain.commodityGridState);
             }
         }
         gridConfig['onContentReady'] = (e) => {    
@@ -89,7 +89,7 @@ class AmCommodityCodeListController extends AuditAdministrationController {
         }
         gridConfig['onDisposing'] = (e) => {
             $log.info('onDisposing', e);
-            this.auditadministrationdomain.gridState = e.component.state() ;
+            this.auditadministrationdomain.commodityGridState = e.component.state() ;
             
         }
         return gridConfig;   

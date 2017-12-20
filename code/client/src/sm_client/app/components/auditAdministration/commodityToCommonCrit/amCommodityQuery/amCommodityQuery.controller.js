@@ -12,20 +12,26 @@ class AmCommodityQueryController extends AuditAdministrationController {
         this.amCommodityQueryService = amCommodityQueryService;
         this.auditadministrationdomain = auditadministrationdomain;
         this.userData = this.dataService.getUser().getUserData();
-        
+        this.auditadministrationdomain.clearScreenFlags();
+        this.auditadministrationdomain.isCommodityRelationActive = true
+        this.auditadministrationdomain.isProcessRelationActive = false
+        this.auditadministrationdomain.cleanDomainForProcessToCommonCrit();
+        $("#processCode").val("");
+        $("#procCodeDesc").val("");
     }
 
     query(){
         let params = {
             description: this.description,
-            commodityCode: this.commodityCode,
+            commodityCode: this.commodityCode ? this.commodityCode.toUpperCase(): this.commodityCode,
             businessUnit: this.userData.businessUnit,
             parentBusinessUnit: this.userData.masterBusinessUnit,
             allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         }
         this.amCommodityQueryService.getCommodityListForCommToCommonRel(params).then(data =>{
             if(data.message){
-                
+                this.warningMessage = data.message
+                angular.element('#warningMessage').modal('show');
             }
             else{
                 this.auditadministrationdomain.cleanDomainForCommodityToCommonCrit();

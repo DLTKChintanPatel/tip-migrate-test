@@ -1,24 +1,37 @@
 <div role="tabpanel" class="tab-pane active" id="tab_commodity_query">
-        <div id="" class="white-bk">
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-3">
-                    <label>Commodity Code</label>    
-                </div> 
-                <div class="col-md-4 co-md-6">
-                    <input type="text" class="form-control" ng-model="vm.commodityCode">    
-                </div> 
-                <div class="col-md-offset-3 col-md-3 co-md-4">
-                    <button class="btn btn-default" ng-click="vm.clearFields()">Clear</button>   
-                    <button class="btn btn-primary" ng-click="vm.query()">Query</button>  
-                </div>  
+    <div id="" class="white-bk">
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-3">
+                <label>Commodity Code</label>    
             </div> 
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <label>Description</label>    
-                </div> 
-                <div class="col-md-4 co-md-8">
-                    <input type="text" class="form-control" ng-model="vm.description">    
-                </div>   
+            <div class="col-md-4 co-md-6">
+                <input type="text" class="form-control" ng-model="vm.commodityCode">    
             </div> 
+            <div class="col-md-offset-3 col-md-3 co-md-4">
+                <button class="btn btn-default" ng-click="vm.clearFields()">Clear</button>   
+                <button class="btn btn-primary" ng-click="vm.query()">Query</button>  
+            </div>  
+        </div> 
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-4">
+                <label>Description</label>    
+            </div> 
+            <div class="col-md-4 co-md-8">
+                <input type="text" class="form-control" ng-model="vm.description">    
+            </div>   
+        </div> 
+    </div>
+</div>
+
+<div class="modal" id="warningMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
+            </div>
         </div>
     </div>
+</div>

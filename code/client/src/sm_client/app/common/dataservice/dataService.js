@@ -1142,6 +1142,18 @@ class DataService {
         return this.doPut('audit/amCommToCommonCritSaveOrUpdate', params);
     }
 
+    getProcessListForProcessToCommonRel(params){
+        return this.doPut('audit/getProcessCodeListForProcessCodesToCommonCritRel', params);
+    }
+
+    getProcessToCommonCriteriaList(params){
+        return this.doPut('audit/getAmProcessToCommonCritRelList', params);
+    }
+
+    saveProcessToCommonCritData(params){
+        return this.doPut('audit/amProcessToCommonCritSaveOrUpdate', params);
+    }
+
     //Code Maintenance server calls
     getCapabilities(params){
         return this.doPut('configuration/capability/list', params);

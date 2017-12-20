@@ -51,7 +51,8 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
             }
             this.amCommodityToCommonCritService.getCommodityToCommonCriteriaList(params).then(data =>{
                 if(data.message){
-
+                    this.warningMessage = data.message
+                    angular.element('#warningMessage').modal('show');
                 }
                 else{
                     this.amCommodityToCommonCritListGridData = data.commodityToCommonCritList
@@ -152,7 +153,8 @@ class AmCommodityToCommonCritController extends AuditAdministrationController {
         }
         this.amCommodityToCommonCritService.findCommonCritForAudit(params).then(data =>{
             if(data.message){
-
+                this.warningMessage = data.message
+                angular.element('#warningMessage').modal('show');
             }
             else{
                 this.commonCritListGridData = data.auditCommonCriteriaList
