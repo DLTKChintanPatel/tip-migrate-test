@@ -1278,8 +1278,10 @@ public class CorrectiveActionService {
                           false,"", "", "");
             }
             if("WA".equals(correctObj.getCaStatus())){
+                correctObj.setLastEscLoginid(null);
+                
                 Integer escNotifyWa = caTypeObj.getEscNotifyWa();
-                if(escNotifyWa != null){
+                if(escNotifyWa != null && "T".equals(caTypeObj.getResetEscIfReassign())){
                     Date dateToday = dateUtils.getCurrentDBDate();
                     Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifyWa, businessUnit);
                     if (nextEscDate.compareTo(dateToday) == 0) {
@@ -1287,6 +1289,7 @@ public class CorrectiveActionService {
                     }
                     correctObj.setNextEscDate(nextEscDate);
                 }               
+                
                 List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(assignedTo, buList, "CA");
                 if(recordList != null){
                     for(int i=0; i< recordList.size(); i++){                    
