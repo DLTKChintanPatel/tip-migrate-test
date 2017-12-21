@@ -724,17 +724,6 @@ public class AuditService {
         return response;
     }
     
-    public AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(AuditTypeCommonCritRequestDTO req) throws Exception {
-        AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
-        String bu = userInfo.getBusinessUnit();
-        if ( req.getAuditTypeCode() == null || req.getrStatus() == null ) {
-            throw new Exception("Missing Audit Type Code or RStatus");
-        }
-        List<AuditTypeCommonCritDTO> typeCritList = auditDAO.getAuditTypeCommonCriteria(req.getAuditTypeCode(), bu, req.getrStatus() );
-        response.setAmTypeCrit(typeCritList);
-        return response;
-    }
-    
     public AmCommToCritSaveOrUpdateRequestDTO amCommodityToCommonCritSaveOrUpdate(AmCommToCritSaveOrUpdateRequestDTO request) throws SQLException{
         AmCommToCritSaveOrUpdateRequestDTO response = new AmCommToCritSaveOrUpdateRequestDTO();
         List<AmCommToCrit> amCommToCommonCritList = request.getAuditCommodityCodeToCommonCritList();
@@ -757,12 +746,12 @@ public class AuditService {
             
             AmCommToCrit updatesAmCommToCrit = new AmCommToCrit();
             BeanUtils.copyProperties(amCommToCommonCritRecord, updatesAmCommToCrit,PropertyHelper.getNullPropertyNames(amCommToCommonCritRecord));
-            
+
             if (isNew) {
                 canSave = true;
                 amCommToCritUpdate = updatesAmCommToCrit;    
             } else {
-                String[] excludedProperties = {"amCommToCritPk","critDesc"};
+                String[] excludedProperties = {"amCommToCritPk","critDesc","dateModified","whoModified"};
                 if(!request.isActivateCriterias()){
                     updatesAmCommToCrit.setrStatus("I");
                 }
@@ -775,13 +764,14 @@ public class AuditService {
             if (!canSave) {
                 continue;
             }
-            amCommToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
-            amCommToCritUpdate.setWhoModified(request.getLoginId());
+                amCommToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                amCommToCritUpdate.setWhoModified(request.getLoginId());
             if (isNew){
+
                 amCommToCritUpdate.setrStatus("A");
                 criteriaDAO.writeAmCommToCrit(amCommToCritUpdate, isNew);
             } else {
-                String[] excludedProperties = {"amCommToCritPk"};
+                String[] excludedProperties = {"amCommToCritPk","whoModified","dateModified"};
                 BeanUtils.copyProperties(updatesAmCommToCrit, amCommToCritUpdate, excludedProperties);
                 criteriaDAO.writeAmCommToCrit(amCommToCritUpdate, isNew);
             }
@@ -792,14 +782,14 @@ public class AuditService {
     }
     
         
-    public AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(AuditTypeCommonCritRequestDTO req) throws Exception {
-        AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
-        String bu = userInfo.getBusinessUnit();
-        List<AuditTypeCommonCritDTO> typeCritList = auditDAO.getAuditTypeCommonCriteria(req.getAuditTypeCode(), bu, req.getRStatus() );
-        response.setAmTypeCrit(typeCritList);
-        return response;
-    }
-    
+//    public AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(AuditTypeCommonCritRequestDTO req) throws Exception {
+//        AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
+//        String bu = userInfo.getBusinessUnit();
+//        List<AuditTypeCommonCritDTO> typeCritList = auditDAO.getAuditTypeCommonCriteria(req.getAuditTypeCode(), bu, req.getRStatus() );
+//        response.setAmTypeCrit(typeCritList);
+//        return response;
+//    }
+//    
     public GetProcessCodesResponseDTO getProcessCodesForProcessToCommonInAudit(GetProcessCodesRequestDTO request){
         GetProcessCodesResponseDTO response = new GetProcessCodesResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
@@ -851,7 +841,7 @@ public class AuditService {
                 canSave = true;
                 amProcessToCritUpdate = updatesProcessToCrit;    
             } else {
-                String[] excludedProperties = {"amProcessToCritPk","processDesc"};
+                String[] excludedProperties = {"amProcessToCritPk","critDesc","dateModified","whoModified"};
                 if(!request.isActivateCriterias()){
                     updatesProcessToCrit.setrStatus("I");
                 }
@@ -870,7 +860,7 @@ public class AuditService {
                 amProcessToCritUpdate.setrStatus("A");
                 criteriaDAO.writeAmProcessToCrit(amProcessToCritUpdate, isNew);
             } else {
-                String[] excludedProperties = {"amProcessToCritPk"};
+                String[] excludedProperties = {"amProcessToCritPk","whoModified","dateModified"};
                 BeanUtils.copyProperties(updatesProcessToCrit, amProcessToCritUpdate, excludedProperties);
                 criteriaDAO.writeAmProcessToCrit(amProcessToCritUpdate, isNew);
             }
@@ -880,65 +870,73 @@ public class AuditService {
         return response;
     }
     
-    public AuditTypeCommonCritResponseDTO saveAuditTypeCommCrit(AuditTypeCommCritSaveRequestDTO request) throws Exception {
-        List<AuditTypeCommonCritDTO> retlist = new ArrayList<>();
-        String loginId = userInfo.getLoginId();
-        String bu = userInfo.getBusinessUnit();
-        String auditType = request.getAuditTypeCode();
-        AuditTypeCommonCritDTO res = null;
-        AmAuditToCrit rec = null;
-        Date mod = new Date();
-        List<AuditTypeCommonCritDTO> items = request.getAmTypeCrit();
-        logger.debug("saveAuditTypeCommCrit: " + items.toString());
-        long cnt = 0;
-        for ( AuditTypeCommonCritDTO item : items ) {
-            cnt++;
-            if ( item.getAmAuditToCritPk() > 0 ) {
-                // existing
-                rec = auditDAO.setAuditTypeCommCritOrder(item.getAmAuditToCritPk(), cnt);
-                res = new AuditTypeCommonCritDTO();
-                BeanUtils.copyProperties(rec, res);
-                res.setCritDesc(item.getCritDesc());
-                retlist.add(res);
-            } else {
-                // new
-                rec = auditDAO.createAuditTypeCommonCriteria(auditType, bu, item.getCritCode(), item.getOrigBusinessUnit(), cnt, mod, loginId);
-                res = new AuditTypeCommonCritDTO();
-                BeanUtils.copyProperties(rec, res);
-                res.setCritDesc(item.getCritDesc());
-                retlist.add(res);
-            }
-        } 
-        AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO(retlist);
-        return response;
-    }
-    
-    public AuditTypeCommonCritResponseDTO reactivateAuditTypeCommCrit(AuditTypeCommCritReactivateRequestDTO request) throws Exception {
-        String loginId = userInfo.getLoginId();
-        String bu = userInfo.getBusinessUnit();
-        Date now = new Date();
-        long max = auditDAO.getAuditTypeCommonCriteriaMaxOrder(request.getAuditTypeCode(), bu);
-        for( long pk : request.getTypeCritPks() ) {
-            max++;
-            boolean result = auditDAO.setAuditTypeCommCritRStatus(loginId, pk, now, "A", max);
-            if ( ! result ) {
-                throw new Exception("Failed to activate: " + pk);
-            }
-        }
+    public AuditTypeCommonCritResponseDTO getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(AuditTypeCommonCritRequestDTO request) throws Exception {
         AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
-        List<AuditTypeCommonCritDTO> typeCritList = auditDAO.getAuditTypeCommonCriteria(request.getAuditTypeCode(), bu, "A" );
-        response.setAmTypeCrit(typeCritList);
+         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AmAuditToCrit> auditToCommonCritList = new ArrayList<>();
+        if(!request.isGetAllRecords()){
+            auditToCommonCritList = criteriaDAO.getActiveOrDeactiveAmAuditTypeToCritList(request.getAuditTypeCode(), businessUnitList, request.isActivatedCriterias());
+        }
+        else{
+            auditToCommonCritList = criteriaDAO.getAmAuditTypeToCritList(request.getAuditTypeCode(), businessUnitList);
+        }
+        response.setAuditTypeToCommonCritList(auditToCommonCritList);
         return response;
     }
-    
-    public SuccessDTO deleteAuditTypeCommonCriteria(AMAuditTypeCommCritDeleteRequestDTO request) {
-        SuccessDTO response = null;
-        long pk = request.getAmAuditToCritPk();
-        String loginId = userInfo.getLoginId();
-        Date now = new Date();
         
-        boolean result = auditDAO.setAuditTypeCommCritRStatus(loginId, pk, now, "I", 0L);
-        response = new SuccessDTO(result);
+    public AuditTypeCommonCritResponseDTO amAuditTypeToCommonCritSaveOrUpdate(AuditTypeCommCritSaveRequestDTO request) throws Exception {
+        AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
+        List<AmAuditToCrit> amAuditToCommonCritList = request.getAuditAuditTypeToCommonCritList();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AmAuditToCrit> auditTypeToCommonCritListFromDb = criteriaDAO.getAmAuditTypeToCritList(request.getAuditTypeCode(), businessUnitList);
+        List<AmAuditToCrit> updatedListOfAuditTypeToCommonCrit = new ArrayList<>();
+        for(AmAuditToCrit amAuditTypeToCommonCritRecord : amAuditToCommonCritList){
+            AmAuditToCrit fectchedAmAuditTypeToCrit = null;
+            AmAuditToCrit amAuditTypeToCritUpdate = null;
+            boolean found = false;
+            for(int i = 0; i < auditTypeToCommonCritListFromDb.size() && !found; i++) {
+                if (auditTypeToCommonCritListFromDb.get(i).getCritCode().equals(amAuditTypeToCommonCritRecord.getCritCode())) {
+                    fectchedAmAuditTypeToCrit = auditTypeToCommonCritListFromDb.get(i);
+                    found = true; 
+                }   
+            }
+            
+            boolean isNew = isNull(fectchedAmAuditTypeToCrit);
+            boolean canSave = false;
+            
+            AmAuditToCrit updatesAuditTypeToCrit = new AmAuditToCrit();
+            BeanUtils.copyProperties(amAuditTypeToCommonCritRecord, updatesAuditTypeToCrit,PropertyHelper.getNullPropertyNames(amAuditTypeToCommonCritRecord));
+            
+            if (isNew) {
+                canSave = true;
+                amAuditTypeToCritUpdate = updatesAuditTypeToCrit;    
+            } else {
+                String[] excludedProperties = {"amAuditToCritPk","critDesc","dateModified","whoModified"};
+                if(!request.isActivateCriterias()){
+                    updatesAuditTypeToCrit.setrStatus("I");
+                }
+                canSave = PropertyHelper.isModified(fectchedAmAuditTypeToCrit, updatesAuditTypeToCrit, false, excludedProperties);
+                amAuditTypeToCritUpdate = fectchedAmAuditTypeToCrit;
+            }
+            if (!canSave) {
+                updatedListOfAuditTypeToCommonCrit.add(amAuditTypeToCritUpdate);
+            }
+            if (!canSave) {
+                continue;
+            }
+            amAuditTypeToCritUpdate.setDateModified(dateUtils.getCurrentDBDate());
+            amAuditTypeToCritUpdate.setWhoModified(request.getLoginId());
+            if (isNew){
+                amAuditTypeToCritUpdate.setrStatus("A");
+                criteriaDAO.writeAmAuditTypeToCrit(amAuditTypeToCritUpdate, isNew);
+            } else {
+                String[] excludedProperties = {"amAuditToCritPk","whoModified","dateModified"};
+                BeanUtils.copyProperties(updatesAuditTypeToCrit, amAuditTypeToCritUpdate, excludedProperties);
+                criteriaDAO.writeAmAuditTypeToCrit(amAuditTypeToCritUpdate, isNew);
+            }
+            updatedListOfAuditTypeToCommonCrit.add(amAuditTypeToCritUpdate);
+        }
+        response.setAuditTypeToCommonCritList(updatedListOfAuditTypeToCommonCrit);
         return response;
     }
   

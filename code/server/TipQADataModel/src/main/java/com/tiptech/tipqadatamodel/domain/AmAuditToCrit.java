@@ -18,9 +18,10 @@ public class AmAuditToCrit  implements java.io.Serializable {
     private Long critCodeOrder;
     private String businessUnit;
     private String origBusinessUnit;
-    private String RStatus;
+    private String rStatus;
     private Date dateModified;
     private String whoModified;
+    private String critDesc;
 
     public AmAuditToCrit() {
     }
@@ -33,14 +34,14 @@ public class AmAuditToCrit  implements java.io.Serializable {
         this.businessUnit = businessUnit;
         this.origBusinessUnit = origBusinessUnit;
     }
-    public AmAuditToCrit(long amAuditToCritPk, String auditTypeCode, String critCode, Long critCodeOrder, String businessUnit, String origBusinessUnit, String RStatus, Date dateModified, String whoModified) {
+    public AmAuditToCrit(long amAuditToCritPk, String auditTypeCode, String critCode, Long critCodeOrder, String businessUnit, String origBusinessUnit, String rStatus, Date dateModified, String whoModified) {
        this.amAuditToCritPk = amAuditToCritPk;
        this.auditTypeCode = auditTypeCode;
        this.critCode = critCode;
        this.critCodeOrder = critCodeOrder;
        this.businessUnit = businessUnit;
        this.origBusinessUnit = origBusinessUnit;
-       this.RStatus = RStatus;
+       this.rStatus = rStatus;
        this.dateModified = dateModified;
        this.whoModified = whoModified;
     }
@@ -88,13 +89,15 @@ public class AmAuditToCrit  implements java.io.Serializable {
         this.origBusinessUnit = origBusinessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getrStatus() {
+        return rStatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
+
+
 
     public Date getDateModified() {
         return dateModified;
@@ -111,6 +114,16 @@ public class AmAuditToCrit  implements java.io.Serializable {
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
+
+    public String getCritDesc() {
+        return critDesc;
+    }
+
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
+    }
+    
+    
 
 }
 

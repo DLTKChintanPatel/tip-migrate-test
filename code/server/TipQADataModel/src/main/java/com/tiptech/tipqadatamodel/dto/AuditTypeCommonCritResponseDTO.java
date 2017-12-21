@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import java.util.List;
 
 /**
@@ -12,20 +13,16 @@ import java.util.List;
  * @author pkk
  */
 public class AuditTypeCommonCritResponseDTO extends BaseDTO {
-    private List<AuditTypeCommonCritDTO>  amTypeCrit;
-    
-    public AuditTypeCommonCritResponseDTO() {}
-    
-    public AuditTypeCommonCritResponseDTO(List<AuditTypeCommonCritDTO>  amTypeCrit) {
-        this.amTypeCrit = amTypeCrit;
+    private List<AmAuditToCrit>  auditTypeToCommonCritList;
+
+    public List<AmAuditToCrit> getAuditTypeToCommonCritList() {
+        return auditTypeToCommonCritList;
     }
 
-    public List<AuditTypeCommonCritDTO> getAmTypeCrit() {
-        return amTypeCrit;
+    public void setAuditTypeToCommonCritList(List<AmAuditToCrit> auditTypeToCommonCritList) {
+        this.auditTypeToCommonCritList = auditTypeToCommonCritList;
     }
-
-    public void setAmTypeCrit(List<AuditTypeCommonCritDTO> amTypeCrit) {
-        this.amTypeCrit = amTypeCrit;
-    }   
+    
+    
     
 }

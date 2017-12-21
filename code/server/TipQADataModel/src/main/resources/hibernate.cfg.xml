@@ -229,9 +229,9 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrStatChange.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorLetterQm.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/DmDocument.hbm.xml"/>    
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GDmVendorRel.hbm.xml"/> 
-    <mapping resource="com/tiptech/tipqadatamodel/domain/DmReleased.hbm.xml"/> 
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmDocument.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GDmVendorRel.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/DmReleased.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GVendorSubtiers.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrPnCertAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorPncert.hbm.xml"/>
@@ -243,5 +243,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/AmProcessToCrit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AmAuditToCrit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AmAuditToCritHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AmCommToCritHist.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AmProcessToCritHist.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

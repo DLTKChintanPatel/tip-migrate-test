@@ -339,20 +339,6 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/getAuditTypeCommonCriteria", method = RequestMethod.PUT)
-    public @ResponseBody AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(@RequestBody AuditTypeCommonCritRequestDTO request) {
-        AuditTypeCommonCritResponseDTO response = null;
-        try {
-            response = auditService.getAuditTypeCommonCriteria(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new AuditTypeCommonCritResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }   
-        return response;
-    }
-    
     @RequestMapping(value = "/audit/getAmCommonCriteriaList", method = RequestMethod.PUT)
     public @ResponseBody GetAuditCommonCriteriaListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAuditCommonCriteriaListRequestDTO request) {
         GetAuditCommonCriteriaListResponseDTO response = null;
@@ -427,42 +413,28 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/saveAuditTypeCommonCriteria", method = RequestMethod.PUT)
+    @RequestMapping(value = "/audit/getAuditTypeToCommonCriteriaRelList", method = RequestMethod.PUT)
+    public @ResponseBody AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(@RequestBody AuditTypeCommonCritRequestDTO request) {
+        AuditTypeCommonCritResponseDTO response = null;
+        try {
+            response = auditService.getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AuditTypeCommonCritResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/amAuditTypeToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody AuditTypeCommonCritResponseDTO saveAuditTypeCommonCriteria(@RequestBody AuditTypeCommCritSaveRequestDTO request) {
         AuditTypeCommonCritResponseDTO response = null;
         try {
-            response = auditService.saveAuditTypeCommCrit(request);
+            response = auditService.amAuditTypeToCommonCritSaveOrUpdate(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditTypeCommonCritResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }   
-        return response;
-    }
-    
-    @RequestMapping(value = "/audit/reactivateAuditTypeCommonCriteria", method = RequestMethod.PUT)
-    public @ResponseBody AuditTypeCommonCritResponseDTO reactivateAuditTypeCommCrit(@RequestBody AuditTypeCommCritReactivateRequestDTO request) {
-        AuditTypeCommonCritResponseDTO response = null;
-        try {
-            response = auditService.reactivateAuditTypeCommCrit(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new AuditTypeCommonCritResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }   
-        return response;
-    }
-    
-    @RequestMapping(value = "/audit/amAuditTypeCommonCritDelete", method = RequestMethod.PUT)
-    public @ResponseBody SuccessDTO deleteAuditTypeCommonCriteria(@RequestBody AMAuditTypeCommCritDeleteRequestDTO request) {
-        SuccessDTO response = null;
-        try {
-            response = auditService.deleteAuditTypeCommonCriteria(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new SuccessDTO(false);
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
