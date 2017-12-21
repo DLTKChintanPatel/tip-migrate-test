@@ -1,12 +1,12 @@
 <div role="tabpanel" class="tab-pane active" id="tab_commodity_list">
     <div id="" class="white-bk">
         <div class="row margin-btn-rows">
-            <div class="col-sm-2">
+            <div class="col-sm-3">
                 <input type="checkbox" ng-model="vm.queryInactiveCriterias" ng-change="vm.getActiveInactiveCriterias()"> <label> Inactive Criteria</label>
             </div>
-            <div class="col-sm-offset-7 col-sm-3">
+            <div class="col-sm-offset-6 col-sm-3">
                 <button type="button" class="btn btn-default" ng-click="vm.activateProcessToCommonCritData()" ng-hide="!vm.queryInactiveCriterias" ng-disabled="vm.isScreenReadOnly">Activate</button>                    
-                <button type="button" class="btn btn-default" ng-click="vm.openCommonCritQueryModal()" ng-hide="vm.queryInactiveCriterias" ng-disabled="vm.isScreenReadOnly">Insert</button>
+                <button type="button" class="btn btn-default"  ng-hide="vm.queryInactiveCriterias" ng-click="vm.openCommonCritQueryModalForProcess()" ng-disabled="vm.isScreenReadOnly" data-toggle="modal" data-target="#commonCriteriaQueryModal2">Insert</button>
                 <button type="button" class="btn btn-primary"  ng-click="vm.deactivateProcessToCommonCritData()" ng-disabled="vm.isScreenReadOnly" ng-hide="vm.queryInactiveCriterias">Delete</button>
             </div>
         </div>
@@ -33,7 +33,7 @@
 </div>
 
 <!-- Insert Modal -->
-<div class="modal" id="commonCritQueryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="commonCriteriaQueryModal2" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content" style="height: 580px">
             <div class="modal-header">

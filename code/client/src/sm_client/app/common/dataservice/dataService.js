@@ -1109,22 +1109,6 @@ class DataService {
     getAmCommonCriteria() {
         return this.doPut('audit/getAMCommonCriteria');
     }
-
-    getAuditTypeCommonCriteria(params) {
-        return this.doPut('audit/getAuditTypeCommonCriteria', params);
-    }
-
-    saveAuditTypeCommonCriteria(params) {
-        return this.doPut('audit/saveAuditTypeCommonCriteria', params);
-    }
-
-    reactivateAuditTypeCommCrit(params) {
-        return this.doPut('audit/reactivateAuditTypeCommonCriteria', params);
-    }
-
-    delAuditTypeCommCrit(params) {
-        return this.doPut('audit/amAuditTypeCommonCritDelete', params);
-    }
     
     saveAuditRecord(params, cleanup){
         if (cleanup) {
@@ -1176,6 +1160,14 @@ class DataService {
 
     saveProcessToCommonCritData(params){
         return this.doPut('audit/amProcessToCommonCritSaveOrUpdate', params);
+    }
+
+    getAuditTypeToCommonCriteriaList(params) {
+        return this.doPut('audit/getAuditTypeToCommonCriteriaRelList', params);
+    }
+
+    saveAuditTypeToCommonCritData(params) {
+        return this.doPut('audit/amAuditTypeToCommonCritSaveOrUpdate', params);
     }
 
     //Code Maintenance server calls

@@ -7,15 +7,16 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.con
 class AmProcessQueryController extends AuditAdministrationController {
     constructor(amProcessQueryService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
         super('amProcessQuery', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
-        super.activate();
+        // super.activate();
         this.dataService = dataService;
+        this.scope = $scope
         this.amProcessQueryService = amProcessQueryService;
         this.auditadministrationdomain = auditadministrationdomain;
         this.userData = this.dataService.getUser().getUserData();
         this.auditadministrationdomain.clearScreenFlags();
         this.auditadministrationdomain.isProcessRelationActive = true
-        this.auditadministrationdomain.isCommodityRelationActive = false
-        this.auditadministrationdomain.cleanDomainForCommodityToCommonCrit();
+        // this.auditadministrationdomain.cleanOtherStateDomainCommodityToCommonCrit();
+        this.scope.$broadcast('STATE_LOADED', this);
         $("#commodityCode").val("");
         $("#commCodeDesc").val("");
 
