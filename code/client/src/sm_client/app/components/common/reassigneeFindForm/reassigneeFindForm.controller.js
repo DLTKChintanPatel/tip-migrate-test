@@ -240,6 +240,8 @@ class ReassigneeFindFormController{
                 parentScope.createCAApprovalGroup(this.newWhoResp);
             }
             //else if fromModuleScreen == "NC"
+        }else if(parentScope.addApprovalGrp){
+                parentScope.createCAApprovalGroup(this.newWhoResp);
         }else{
             // this.clearFieldsForAssigneeFindForm();
             this.isNewAssigneeValid = true;
