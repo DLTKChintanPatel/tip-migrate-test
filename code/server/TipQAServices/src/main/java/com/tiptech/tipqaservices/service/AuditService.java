@@ -782,14 +782,7 @@ public class AuditService {
     }
     
         
-//    public AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(AuditTypeCommonCritRequestDTO req) throws Exception {
-//        AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
-//        String bu = userInfo.getBusinessUnit();
-//        List<AuditTypeCommonCritDTO> typeCritList = auditDAO.getAuditTypeCommonCriteria(req.getAuditTypeCode(), bu, req.getRStatus() );
-//        response.setAmTypeCrit(typeCritList);
-//        return response;
-//    }
-//    
+ 
     public GetProcessCodesResponseDTO getProcessCodesForProcessToCommonInAudit(GetProcessCodesRequestDTO request){
         GetProcessCodesResponseDTO response = new GetProcessCodesResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
