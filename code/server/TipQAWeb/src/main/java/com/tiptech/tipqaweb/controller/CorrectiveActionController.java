@@ -258,6 +258,20 @@ public class CorrectiveActionController {
         return response;
     }
     
+    @RequestMapping(value = "ca/createApproval", method = RequestMethod.PUT)
+    public @ResponseBody CaProcessResponseDTO createNewCAApproval(@RequestBody CaProcessRequestDTO req){
+        CaProcessResponseDTO response = null;
+        try {
+            response = correctiveActionService.createNewCAApproval(req);
+        } catch (Exception e) {
+            response = new CaProcessResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/ca/reassigCorrectiveAction", method = RequestMethod.PUT)
     public @ResponseBody ReassignCaResponseDTO reassignCaRecord(@RequestBody RassignCaRequestDTO request){
         ReassignCaResponseDTO response = null;

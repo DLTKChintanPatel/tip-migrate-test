@@ -1194,6 +1194,22 @@ public class CorrectiveActionService {
         return response;
     }
     
+    public CaProcessResponseDTO createNewCAApproval(CaProcessRequestDTO req) throws Exception{
+        Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        CaProcessResponseDTO response = new CaProcessResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        CaAppr caAppr = new CaAppr();
+        caAppr.setCasn(req.getCasn());
+        caAppr.setPresp(req.getGroupId());
+        caAppr.setRevision(correctObj.getCaRev());
+        caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+        caAppr.setAsmntOrder(new Long(0));
+        correctiveActionDAO.saveCaAppr(caAppr);
+        
+        response.setCaRecord(correctObj);
+        return response;
+    }
     public ReassignCaResponseDTO reassignCaRecord(RassignCaRequestDTO req) throws Exception{
         ReassignCaResponseDTO response = new ReassignCaResponseDTO();
         Correct caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
