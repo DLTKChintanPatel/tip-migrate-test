@@ -1324,6 +1324,10 @@ class DataService {
         return this.doPut('ca/processCa', params);
     }
 
+    createApproval(params){
+        return this.doPut('ca/createApproval', params);
+    }
+
     getStandardText(params){
         return this.doPut('ca/standardText', params);
     }
