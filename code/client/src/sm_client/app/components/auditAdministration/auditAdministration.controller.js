@@ -7,8 +7,29 @@ class AuditAdministrationController extends ComponentController {
         super(name, dataService, $state, $q, $scope);
         this.auditadministrationdomain= auditadministrationdomain;
         $log.info('Audit Administration Constructor for[', name, ']');
+        var self = this
+        $scope.$on('STATE_LOADED',function(event,arg){
+            self.clearDomainBasedOnState(arg);
+         });
 
     }
+
+    clearDomainBasedOnState(currentStateScope){
+        console.log("State Loaded: ",currentStateScope)
+        if(currentStateScope.$state.current.name == "app.auditadministration.amprocessquery"){
+            this.auditadministrationdomain.clearCommodityToCommCritDomain();
+            this.auditadministrationdomain.clearAuditTypeToCommCritDomain();
+        }
+        else if(currentStateScope.$state.current.name == "app.auditadministration.amcommodityquery"){
+            this.auditadministrationdomain.clearProcessToCommCritDomain();
+            this.auditadministrationdomain.clearAuditTypeToCommCritDomain();
+        }
+        else if(currentStateScope.$state.current.name == "app.auditadministration.amaudittypelist"){
+            this.auditadministrationdomain.clearProcessToCommCritDomain();
+            this.auditadministrationdomain.clearCommodityToCommCritDomain();
+        }
+    }
+
     
 
     // Commodity to Common Crit Rel
@@ -85,6 +106,44 @@ class AuditAdministrationController extends ComponentController {
             this.procCodeDesc = rowData.processDesc
             this.auditadministrationdomain.currentProcessCodeData = rowData;
             this.scope.$broadcast('PROCESS_CHANGED');
+        }
+    }
+
+    // Audit Type to Common Crit Rel
+    moveToFirstAuditType(){
+        if(this.auditadministrationdomain.auditTypeList && this.auditadministrationdomain.auditTypeList.length > 1){
+            this.auditadministrationdomain.currentAuditTypeRecordIndex = 0;
+            this.updateHeaderAuditType(this.auditadministrationdomain.auditTypeList[this.auditadministrationdomain.currentAuditTypeRecordIndex]);
+        }
+
+    }
+    moveToPrevAuditType(){
+        if (this.auditadministrationdomain.auditTypeList && this.auditadministrationdomain.auditTypeList.length > 1 && this.auditadministrationdomain.currentAuditTypeRecordIndex > 0){
+            this.auditadministrationdomain.currentAuditTypeRecordIndex--;  
+            this.updateHeaderAuditType(this.auditadministrationdomain.auditTypeList[this.auditadministrationdomain.currentAuditTypeRecordIndex]);              
+        }
+                        
+    }
+    moveToNextAuditType(){
+        if (this.auditadministrationdomain.auditTypeList && this.auditadministrationdomain.auditTypeList.length > 1 && this.auditadministrationdomain.currentAuditTypeRecordIndex < this.auditadministrationdomain.auditTypeList.length-1){
+            this.auditadministrationdomain.currentAuditTypeRecordIndex++;  
+            this.updateHeaderAuditType(this.auditadministrationdomain.auditTypeList[this.auditadministrationdomain.currentAuditTypeRecordIndex]);              
+        }
+            
+    }
+    moveToLastAuditType(){
+        if(this.auditadministrationdomain.auditTypeList && this.auditadministrationdomain.auditTypeList.length > 1){
+            this.auditadministrationdomain.currentAuditTypeRecordIndex = this.auditadministrationdomain.auditTypeList.length-1;
+            this.updateHeaderAuditType(this.auditadministrationdomain.auditTypeList[this.auditadministrationdomain.currentAuditTypeRecordIndex]); 
+        }
+    }
+
+    updateHeaderAuditType(rowData){
+        if(rowData){
+            this.auditType = rowData.auditTypeCode
+            this.auditTypeDesc = rowData.typeDesc
+            this.auditadministrationdomain.currentAuditTypeData = rowData;
+            this.scope.$broadcast('AUDIT_TYPE_CHANGED');
         }
     }
     

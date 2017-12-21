@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.con
 class AmProcessCodeListController extends AuditAdministrationController {
     constructor(amProcessCodeListService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
         super('amProcessCodeList', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
-        super.activate();
+        // super.activate();
         this.amProcessCodeListGridContainer = 'amProcessCodeListGridContainer';
         this.dataService = dataService;
         this.amProcessCodeListService = amProcessCodeListService;
@@ -41,7 +41,7 @@ class AmProcessCodeListController extends AuditAdministrationController {
         gridConfig['onInitialized'] = (e) =>{
             if(!this.isEmpty(this.auditadministrationdomain.processGridState)){
                 if(!this.isEmpty(this.auditadministrationdomain.currentProcessCodeData)){
-                    this.auditadministrationdomain.processGridState.selectedRowKeys[0] = this.auditadministrationdomain.currentProcessCodeData
+                    this.auditadministrationdomain.processGridState.selectedRowKeys = this.auditadministrationdomain.currentProcessCodeData
                 }
                 e.component.state(this.auditadministrationdomain.processGridState);
             }
@@ -88,8 +88,9 @@ class AmProcessCodeListController extends AuditAdministrationController {
             
         }
         gridConfig['onDisposing'] = (e) => {
-            $log.info('onDisposing', e);
+            
             this.auditadministrationdomain.processGridState = e.component.state() ;
+            $log.info('onDisposing', e);
             
         }
         return gridConfig;   
@@ -119,7 +120,7 @@ class AmProcessCodeListController extends AuditAdministrationController {
                 return false;
         }
         return true;
-    }
+    };
 
 }
 

@@ -102,16 +102,16 @@ class ncListService {
                 dataField: 'releaseNum',
                 caption: lang.RELEASE_NUM
             },
-            {            
-                alignment: 'center',
-                dataField: 'ncTypeRev',
-                visible: false
-            },
-            {            
-                alignment: 'center',
-                dataField: 'isNcViewOnly',
-                visible: false
-            },
+            //{            
+             //   alignment: 'center',
+             //   dataField: 'ncTypeRev',
+            //    visible: false
+            //},
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'isNcViewOnly',
+            //     visible: false
+            // },
         ];
         return columns;
     }

@@ -9,6 +9,7 @@ class AuditAdministrationDomain {
         // General 
         this.isProcessRelationActive = false;
         this.isCommodityRelationActive = false;
+        this.isAuditTypeRelationActive = false;
 
         // Commodity to Common Crit Rel
         this.commodityList = []
@@ -23,7 +24,15 @@ class AuditAdministrationDomain {
         this.currentProcessCodeData ={};
         this.currentProcessRecordIndex = 0
         this.processListForUI =[]
-        this.processGridState = {}
+        this.processGridState ={}
+
+        // Audit Type to Common Crit Rel
+        this.auditTypeList = []
+        this.currentAuditTypeData ={};
+        this.currentAuditTypeRecordIndex = 0
+        this.auditTypeListForUI =[]
+        this.auditTypeGridState = {}
+
     }
 
     // General
@@ -32,9 +41,34 @@ class AuditAdministrationDomain {
         $log.info('auditAdministrationDomain', AA.get(this));
     }
 
+    clearProcessToCommCritDomain(){
+        this.processList = []
+        this.currentProcessCodeData ={};
+        this.currentProcessRecordIndex = 0
+        this.processListForUI =[]
+        this.processGridState ={}
+    }
+
+    clearCommodityToCommCritDomain(){
+        this.commodityList = []
+        this.currentCommodityCodeData ={};
+        this.currentCommodityRecordIndex = 0
+        this.commodityListForUI =[]
+        this.commodityGridState = {}
+    }
+
+    clearAuditTypeToCommCritDomain(){
+        this.auditTypeList = []
+        this.currentAuditTypeData ={};
+        this.currentAuditTypeRecordIndex = 0
+        this.auditTypeListForUI =[]
+        this.auditTypeGridState = {}
+    }
+
     clearScreenFlags(){
         this.isProcessRelationActive = false;
         this.isCommodityRelationActive = false;
+        this.isAuditTypeRelationActive = false
     }
 
     // Commodity to Common Crit Rel
@@ -103,6 +137,41 @@ class AuditAdministrationDomain {
         this.currentProcessRecordIndex = 0
         this.processListForUI =[]
         this.processGridState = {}
+    }
+
+    // Audit Type to Common Crit
+
+
+    setAuditTypeList(data){
+        this.auditTypeList = data;
+    }
+
+    getAuditTypeList(){
+        return this.auditTypeList
+    }
+
+    getCurrentAuditTypeCodeData(){
+        return this.currentAuditTypeData 
+    }
+
+    setCurrentAuditTypeCodeData(data){
+        this.currentAuditTypeData = data
+    }
+
+    getAuditTypeListForUI(){
+        return this.auditTypeListForUI
+    }
+
+    setAuditTypeListForUI(data){
+        this.auditTypeListForUI = data
+    }
+
+    cleanDomainForAuditTypeToCommonCrit(){
+        this.auditTypeList = []
+        this.currentAuditTypeData ={};
+        this.currentAuditTypeRecordIndex = 0
+        this.auditTypeListForUI =[]
+        this.auditTypeGridState = {}
     }
 
 

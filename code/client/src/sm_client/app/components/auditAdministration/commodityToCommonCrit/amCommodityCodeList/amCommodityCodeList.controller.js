@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.con
 class AmCommodityCodeListController extends AuditAdministrationController {
     constructor(amCommodityCodeListService, dataService, $state, auditadministrationdomain, $stateParams, $q, $scope) {
         super('amCommodityCodeList', dataService, auditadministrationdomain, $state, $stateParams, $q, $scope);
-        super.activate();
+        // super.activate();
         this.amCommodityCodeListGridContainer = 'amCommodityCodeListGridContainer';
         this.dataService = dataService;
         this.amCommodityCodeListService = amCommodityCodeListService;
@@ -41,7 +41,7 @@ class AmCommodityCodeListController extends AuditAdministrationController {
         gridConfig['onInitialized'] = (e) =>{
             if(!this.isEmpty(this.auditadministrationdomain.commodityGridState)){
                 if(!this.isEmpty(this.auditadministrationdomain.currentCommodityCodeData)){
-                    this.auditadministrationdomain.commodityGridState.selectedRowKeys[0] = this.auditadministrationdomain.currentCommodityCodeData
+                    this.auditadministrationdomain.commodityGridState.selectedRowKeys = this.auditadministrationdomain.currentCommodityCodeData
                 }
                 e.component.state(this.auditadministrationdomain.commodityGridState);
             }
@@ -88,8 +88,9 @@ class AmCommodityCodeListController extends AuditAdministrationController {
             
         }
         gridConfig['onDisposing'] = (e) => {
-            $log.info('onDisposing', e);
+            
             this.auditadministrationdomain.commodityGridState = e.component.state() ;
+            $log.info('onDisposing', e);
             
         }
         return gridConfig;   

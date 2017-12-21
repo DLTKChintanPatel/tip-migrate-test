@@ -1,0 +1,100 @@
+<div role="tabpanel" class="tab-pane active" id="tab_audit_list">
+    <div id="" class="white-bk">
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <input type="checkbox" ng-model="vm.queryInactiveCriterias" ng-change="vm.getActiveInactiveCriterias()"> <label> Inactive Criteria</label>
+            </div>
+            <div class="col-sm-offset-6 col-sm-3">
+                <button type="button" class="btn btn-default" ng-click="vm.activateAuditTypeToCommonCritData()" ng-hide="!vm.queryInactiveCriterias" ng-disabled="vm.isScreenReadOnly">Activate</button>                    
+                <button type="button" class="btn btn-default" ng-click="vm.openCommonCritQueryModal()" ng-hide="vm.queryInactiveCriterias" ng-disabled="vm.isScreenReadOnly">Insert</button>
+                <button type="button" class="btn btn-primary"  ng-click="vm.deactivateAuditTypeToCommonCritData()" ng-disabled="vm.isScreenReadOnly" ng-hide="vm.queryInactiveCriterias">Delete</button>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-12">
+                <tipgrid gridcontainer="vm.amAuditTypeToCommonCritListGridContainer" gridconfig="vm.amAuditTypeToCommonCritListGridConfig" results="vm.amAuditTypeToCommonCritListGridData"></tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Insert Modal -->
+<div class="modal" id="commonCriteriaQueryModal3" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 90px;">
+            <div class="modal-content" style="height: 580px">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">Find Common Criteria</h5>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li id="commonCriteriaQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'commonCriteriaQuery')">
+                            <a id="tab_1" ng-attr-title="{{vm.lang.QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
+                                Query
+                            </a>
+                        </li>
+                        <li id="commonCriteriaListTab" role="presentation" class="tablinks" onclick="openTab(event, 'commonCriteriaList')">
+                            <a id="tab_2" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                                List
+                            </a>
+                        </li>
+                    </ul>
+                    <div id="commonCriteriaQuery" class="tabcontent white-bk" style="display: block;">
+                        <div class="row">
+                            <div class="row margin-btn-rows" style="padding:10px">
+                                <div class="pull-right">
+                                    <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFieldsw()" >Clear</button>
+                                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.closeCommonCritQueryModal()" ng-attr-title="{{vm.lang.CANCEL}}">Cancel</button>
+                                    <button type="button" class="btn btn-primary" ng-click="vm.findCommonCrit()" ng-attr-title="{{vm.lang.QUERY}}">Query</button>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-3">
+                                    <label for="routeCode">Common Criteria Code</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input type="text" class="form-control input-sm uppercase" ng-model="vm.commonCritCode" />
+                                </div>
+                            </div>
+                            <div class="row ">
+                                <div class="col-sm-3">
+                                    <label for="routeCode">Description</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input type="text" class="form-control input-sm " ng-model="vm.commonCritDescription" />
+                                </div>
+                            </div>   
+                        </div>
+                    </div>
+                    <div id="commonCriteriaList" class="tabcontent white-bk">
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-offset-8 col-sm-4">
+                                <button class="btn btn-default" type="button" data-dismiss="modal" ng-click="vm.commonCritGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">Cancel </div></button>                
+                                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.commonCritGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">OK</div></button>                            
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.commonCritListGridContainer" gridconfig="vm.commonCritListGridConfig" results="vm.commonCritListGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    

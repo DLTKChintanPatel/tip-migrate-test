@@ -15,6 +15,8 @@ import amCommodityQuery from './commodityToCommonCrit/amCommodityQuery/amCommodi
 import amProcessToCommonCrit from './processToCommonCrit/amProcessToCommonCrit/amProcessToCommonCrit';
 import amProcessQuery from './processToCommonCrit/amProcessQuery/amProcessQuery';
 import amProcessCodeList from './processToCommonCrit/amProcessCodeList/amProcessCodeList';
+import amAuditTypeList from './auditTypeToCommonCrit/amAuditTypeList/amAuditTypeList';
+import amAuditTypeToCommonCrit from './auditTypeToCommonCrit/amAuditTypeToCommonCrit/amAuditTypeToCommonCrit';
 import 'angular-ui-sortable';
 
 let auditadministration = angular.module('app.auditadministration', [
@@ -25,7 +27,9 @@ let auditadministration = angular.module('app.auditadministration', [
         amCommodityQuery.name,
         amProcessToCommonCrit.name,
         amProcessQuery.name,
-        amProcessCodeList.name
+        amProcessCodeList.name,
+        amAuditTypeList.name,
+        amAuditTypeToCommonCrit.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

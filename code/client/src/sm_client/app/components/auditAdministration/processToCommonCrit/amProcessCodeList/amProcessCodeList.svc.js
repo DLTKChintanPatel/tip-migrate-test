@@ -14,7 +14,7 @@ class AmProcessCodeListService
             {
                 alignment: 'center',
                 dataField: 'processCode',
-                caption: 'Process Code'
+                caption: 'Process Code',
             }, 
             {
                 alignment: 'center',
