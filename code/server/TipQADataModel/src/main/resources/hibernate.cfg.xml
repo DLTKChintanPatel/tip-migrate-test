@@ -248,5 +248,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/QField.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/QOperation.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/QOpGroup.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GPartGroup.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AmPgrpToCrit.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
