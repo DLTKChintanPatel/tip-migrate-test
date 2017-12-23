@@ -1134,6 +1134,8 @@ class DataService {
         }
     }
 
+    // Audit Maintenance/Administration Server Calls
+
     getCommodityListForCommToCommonRel(params){
         return this.doPut('audit/getCommodityListForCommtoCommonCritRel', params);
     }
@@ -1168,6 +1170,10 @@ class DataService {
 
     saveAuditTypeToCommonCritData(params) {
         return this.doPut('audit/amAuditTypeToCommonCritSaveOrUpdate', params);
+    }
+
+    getPartGroupListForPartGroupToCommonRel(params){
+        return this.doPut('audit/getPartGroupListForPartGroupToCommonCritRel', params);
     }
 
     //Code Maintenance server calls

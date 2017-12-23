@@ -15,13 +15,9 @@ class AmProcessQueryController extends AuditAdministrationController {
         this.userData = this.dataService.getUser().getUserData();
         this.auditadministrationdomain.clearScreenFlags();
         this.auditadministrationdomain.isProcessRelationActive = true
-        // this.auditadministrationdomain.cleanOtherStateDomainCommodityToCommonCrit();
         this.scope.$broadcast('STATE_LOADED', this);
-        $("#commodityCode").val("");
-        $("#commCodeDesc").val("");
 
     }
-
     query(){
         let params = {
             description: this.description,

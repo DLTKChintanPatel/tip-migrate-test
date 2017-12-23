@@ -429,7 +429,6 @@ class CaTaskPlanController extends CorrectiveActionController {
             if(this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL"){
                 this.gridCanEdit = false;
             }
-            
         }
 
         deleteTasks() {
