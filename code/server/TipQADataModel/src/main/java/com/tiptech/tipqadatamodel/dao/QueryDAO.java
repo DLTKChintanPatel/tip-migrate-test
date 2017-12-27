@@ -172,7 +172,6 @@ public class QueryDAO {
             query.setParameter("qType", qType);
             query.executeUpdate();
         }
-        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(conditions);
         if ( id == null || id == 0 ) {
             // new query to save
             QSavedQuery newq = new QSavedQuery();
@@ -180,7 +179,7 @@ public class QueryDAO {
             newq.setName(name);
             newq.setqType(qType);
             newq.setqDefault(qDefault);
-            newq.setConditions(clob);
+            newq.setConditions(conditions);
             session.save(newq);
             return newq;
         } else {
@@ -190,7 +189,7 @@ public class QueryDAO {
             cr.add(Restrictions.eq("ownerId", login));
             cr.add(Restrictions.eq("qType", qType));
             QSavedQuery myq = (QSavedQuery) cr.uniqueResult();
-            myq.setConditions(clob);
+            myq.setConditions(conditions);
             myq.setqDefault(qDefault);
             session.save(myq);
             return myq;

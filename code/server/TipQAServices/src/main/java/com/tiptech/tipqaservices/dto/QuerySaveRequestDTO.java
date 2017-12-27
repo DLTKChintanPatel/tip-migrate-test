@@ -18,7 +18,8 @@ public class QuerySaveRequestDTO {
     private String qDefault;
     private String conditions;
     
-    public QuerySaveRequestDTO() {}
+    public QuerySaveRequestDTO() {
+    }
     
     public QuerySaveRequestDTO(long id, String name, String queryType, String qDefault, String conditions) {
         this.id = id;

@@ -17,12 +17,12 @@ public class QSavedQuery {
     private String name;
     private String qType;
     private String qDefault;
-    private Clob conditions;
+    private String conditions;
     
     public QSavedQuery() {
     }
     
-    public QSavedQuery(long id, String ownerId, String name, String qType, String qDefault, Clob conditions) {
+    public QSavedQuery(long id, String ownerId, String name, String qType, String qDefault, String conditions) {
         this.id = id;
         this.ownerId = ownerId;
         this.name = name;
@@ -71,11 +71,11 @@ public class QSavedQuery {
         this.qDefault = qDefault;
     }
 
-    public Clob getConditions() {
+    public String getConditions() {
         return conditions;
     }
 
-    public void setConditions(Clob conditions) {
+    public void setConditions(String conditions) {
         this.conditions = conditions;
     }
     

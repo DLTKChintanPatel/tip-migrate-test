@@ -67,8 +67,8 @@ Contributor(s):
         <comment>Is this the default query?</comment>
       </column>
     </property>
-    <property name="conditions" type="clob">
-      <column name="CONDITIONS">
+    <property name="conditions" type="string">
+      <column length="999999" name="CONDITIONS">
         <comment>JSON text which defines the query params</comment>
       </column>
     </property>
