@@ -1895,6 +1895,22 @@ class DataService {
 	getDefaultVNumbers(params){
         return this.doPut('/supplierMaster/getDefaultVNumbers', params);
     }
+
+    getQuerySetup(params) {
+        return this.doPut('query/getQuerySetup', params);
+    }
+
+    // getUserSavedQueries(params) {
+    //     return this.doPut('query/getUserSavedQueries', params);
+    // }
+
+    saveUserQuery(params) {
+        return this.doPut('query/saveUserQuery', params);
+    }
+    
+    deleteUserQuery(params) {
+        return this.doPut('query/deleteUserQuery', params);
+    }
     
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
