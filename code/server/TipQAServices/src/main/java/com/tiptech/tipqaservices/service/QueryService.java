@@ -8,8 +8,15 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
+import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.QueryDeleteResponseDTO;
+import com.tiptech.tipqaservices.dto.QuerySaveRequestDTO;
+import com.tiptech.tipqaservices.dto.QuerySaveResponseDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
+import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
+import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -41,8 +48,33 @@ public class QueryService {
         List<QField> temp = queryDAO.getQueryFields(req.getQueryType(), needed);
         response.setFields(temp);
         List<QOperation> top = queryDAO.getQueryOperations(needed, userInfo.getBusinessUnit());
+        response.setOperations(top);
         
         return response;
     }
     
+    public QueryUserSavedResponseDTO getUserSavedQueries(QueryUserSavedRequestDTO req) throws Exception {
+        QueryUserSavedResponseDTO response = new QueryUserSavedResponseDTO();
+        List<QSavedQuery> tlist = queryDAO.getSavedQueries(userInfo.getLoginId(), req.getQueryType());
+        response.setQueries(tlist);
+        return response;
+    }
+    
+    public QuerySaveResponseDTO saveUserQuery(QuerySaveRequestDTO req) throws Exception {
+        QuerySaveResponseDTO response = new QuerySaveResponseDTO();
+        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions());
+        response.setId(sq.getId());
+        return response;
+    }
+    
+    public QueryDeleteResponseDTO deleteUserQuery(QueryDeleteRequestDTO req) {
+        QueryDeleteResponseDTO response = new QueryDeleteResponseDTO();
+        QSavedQuery userQuery = queryDAO.getQueryById(req.getId());
+        boolean result = false;
+        if ( userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType()) ) {
+            result = queryDAO.deleteUserQuery(userQuery);
+        }
+        response.setSuccess(result);
+        return response;
+    }
 }

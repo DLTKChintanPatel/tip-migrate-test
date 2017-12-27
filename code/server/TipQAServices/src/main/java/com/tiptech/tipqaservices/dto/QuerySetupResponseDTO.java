@@ -15,19 +15,10 @@ import java.util.List;
  * @author Paul
  */
 public class QuerySetupResponseDTO extends BaseDTO {
-    private List<QField> selections;
     private List<QOperation> operations;
     private List<QField> fields;
     
     public QuerySetupResponseDTO() {
-    }
-
-    public List<QField> getSelections() {
-        return selections;
-    }
-
-    public void setSelections(List<QField> selections) {
-        this.selections = selections;
     }
 
     public List<QOperation> getOperations() {

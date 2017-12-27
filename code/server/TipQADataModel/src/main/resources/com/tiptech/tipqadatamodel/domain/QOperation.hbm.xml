@@ -40,7 +40,7 @@ made subject to such option by the copyright holder.
 Contributor(s):
 -->
 <hibernate-mapping>
-  <class dynamic-insert="false" dynamic-update="false" mutable="false" name="com.tiptech.tipqadatamodel.domain.QOperation" optimistic-lock="version" >
+  <class dynamic-insert="false" dynamic-update="false" mutable="false" name="com.tiptech.tipqadatamodel.domain.QOperation" optimistic-lock="version" table="Q_OPERATION">
     <id name="id" type="string">
       <column name="ID" length="30" />
     </id>
