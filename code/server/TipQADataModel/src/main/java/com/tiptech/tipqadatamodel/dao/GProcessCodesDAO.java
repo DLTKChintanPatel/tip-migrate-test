@@ -67,7 +67,7 @@ public class GProcessCodesDAO {
       return processCodes;
     }
     
-        public List<GProcessCodes> getProcessCodesForCommodityToCommonInAudit(String processCode, String description, List<String> businessUnitList){
+    public List<GProcessCodes> getProcessCodesForProcessToCommonInAudit(String processCode, String description, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProcessCodes.class);
         if(!isNullorEmpty(processCode)){

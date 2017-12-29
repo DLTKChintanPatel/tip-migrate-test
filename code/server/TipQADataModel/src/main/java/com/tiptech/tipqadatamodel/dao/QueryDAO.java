@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
+import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -19,6 +21,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -106,7 +109,9 @@ public class QueryDAO {
                     QueryDAO.opMap.put(name, temp);
                 } else {
                     String sql = grp.getQuery();
-                    SQLQuery query = session.createSQLQuery(sql);
+                    SQLQuery query = session.createSQLQuery(sql)
+                            .addScalar("KEY", StandardBasicTypes.LONG)
+                            .addScalar("VAL", StandardBasicTypes.STRING);
                     if ( sql.contains(":businessUnit") ) {
                         query.setParameter("businessUnit", busUnit);
                     }
@@ -114,7 +119,7 @@ public class QueryDAO {
                     temp = new ArrayList<>();
                     for ( Object[] line : queryResponse ) {
                         QOperation nop = new QOperation();
-                        nop.setId(name + "-" + (String)line[0]);
+                        nop.setId(name + "-" + line[0].toString());
                         nop.setDisplayKey((String)line[1]);
                         nop.setqOpGroupName(name);
                         nop.setTemplate(grp.getTemplate());
@@ -139,6 +144,86 @@ public class QueryDAO {
             QueryDAO.groupMap.put(name, response);
         }
         return response;
+    }
+    
+    public List<QSavedQuery> getSavedQueries(String login, String qType) {
+        List<QSavedQuery> response;
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(QSavedQuery.class);
+        cr.add(Restrictions.eq("ownerId", login));
+        cr.add(Restrictions.eq("qType", qType));
+        
+        response = (List<QSavedQuery>) cr.list();
+        return response;
+    }
+    
+    public QSavedQuery saveQuery(String login, Long id, String name, String qType, String qDefault, String conditions) {
+        Session session = sessionFactory.getCurrentSession();
+        if ( qDefault == "T" ) {
+            // clear existing T flag
+            StringBuilder sql = new StringBuilder(2048);
+            sql.append(" UPDATE Q_SAVED_QUERY");
+            sql.append(" SET Q_DEFAULT = 'F' ");
+            sql.append(" WHERE LOGINID = :login ");
+            sql.append(" AND Q_TYPE = :qType ");
+            sql.append(" AND Q_DEFAULT = 'T' ");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("login", login);
+            query.setParameter("qType", qType);
+            query.executeUpdate();
+        }
+        if ( id == null || id == 0 ) {
+            // new query to save
+            QSavedQuery newq = new QSavedQuery();
+            newq.setOwnerId(login);
+            newq.setName(name);
+            newq.setqType(qType);
+            newq.setqDefault(qDefault);
+            newq.setConditions(conditions);
+            session.save(newq);
+            return newq;
+        } else {
+            // update existing query
+            Criteria cr = session.createCriteria(QSavedQuery.class);
+            cr.add(Restrictions.eq("id", id));
+            cr.add(Restrictions.eq("ownerId", login));
+            cr.add(Restrictions.eq("qType", qType));
+            QSavedQuery myq = (QSavedQuery) cr.uniqueResult();
+            myq.setConditions(conditions);
+            myq.setqDefault(qDefault);
+            session.save(myq);
+            return myq;
+        }
+    }
+    
+    public QSavedQuery getQueryById(long id) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(QSavedQuery.class);
+        cr.add(Restrictions.eq("id", id));
+        QSavedQuery userQuery = (QSavedQuery) cr.uniqueResult();
+        return userQuery;
+    }
+    
+    public boolean deleteUserQuery(QSavedQuery userQuery) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.delete(userQuery);
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
     }
     
 }

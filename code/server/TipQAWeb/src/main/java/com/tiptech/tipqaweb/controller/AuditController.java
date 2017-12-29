@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AMAuditTypeCommCritDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
@@ -22,12 +23,16 @@ import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditTypesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetAmPartGroupToCommonCritListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAmPartGroupToCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAmProcessCodesToCommonCritListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmProcessCodesToCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAuditCommonCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAuditCommonCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
+import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -310,7 +315,7 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/getAmCommtoCommonCritRelList", method = RequestMethod.PUT)
-    public @ResponseBody GetAmCommodityCodeToCommonCritListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAmCommodityCodeToCommonCritListRequestDTO request) {
+    public @ResponseBody GetAmCommodityCodeToCommonCritListResponseDTO getCommodityToCommonCritRelationList(@RequestBody GetAmCommodityCodeToCommonCritListRequestDTO request) {
         GetAmCommodityCodeToCommonCritListResponseDTO response = null;
         try {
             response = auditService.getActivatedAndOrDeactivatedCommodityToCommonCritRelList(request);
@@ -339,22 +344,8 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/getAuditTypeCommonCriteria", method = RequestMethod.PUT)
-    public @ResponseBody AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(@RequestBody AuditTypeCommonCritRequestDTO request) {
-        AuditTypeCommonCritResponseDTO response = null;
-        try {
-            response = auditService.getAuditTypeCommonCriteria(request);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new AuditTypeCommonCritResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }   
-        return response;
-    }
-    
     @RequestMapping(value = "/audit/getAmCommonCriteriaList", method = RequestMethod.PUT)
-    public @ResponseBody GetAuditCommonCriteriaListResponseDTO getCoomodityToCommonCritRelationList(@RequestBody GetAuditCommonCriteriaListRequestDTO request) {
+    public @ResponseBody GetAuditCommonCriteriaListResponseDTO getAmCommonCritRelationList(@RequestBody GetAuditCommonCriteriaListRequestDTO request) {
         GetAuditCommonCriteriaListResponseDTO response = null;
         try {
             response = auditService.getAmCommonCriteriaList(request);
@@ -384,7 +375,7 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/getProcessCodeListForProcessCodesToCommonCritRel", method = RequestMethod.PUT)
-    public @ResponseBody GetProcessCodesResponseDTO getProcessCodeListForCoomodityToCommonCritRelation(@RequestBody GetProcessCodesRequestDTO aRequest) {
+    public @ResponseBody GetProcessCodesResponseDTO getProcessCodeListForProcessToCommonCritRelation(@RequestBody GetProcessCodesRequestDTO aRequest) {
         GetProcessCodesResponseDTO response = null;
         try {
             response = auditService.getProcessCodesForProcessToCommonInAudit(aRequest);
@@ -427,11 +418,25 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/saveAuditTypeCommonCriteria", method = RequestMethod.PUT)
+    @RequestMapping(value = "/audit/getAuditTypeToCommonCriteriaRelList", method = RequestMethod.PUT)
+    public @ResponseBody AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(@RequestBody AuditTypeCommonCritRequestDTO request) {
+        AuditTypeCommonCritResponseDTO response = null;
+        try {
+            response = auditService.getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AuditTypeCommonCritResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/amAuditTypeToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody AuditTypeCommonCritResponseDTO saveAuditTypeCommonCriteria(@RequestBody AuditTypeCommCritSaveRequestDTO request) {
         AuditTypeCommonCritResponseDTO response = null;
         try {
-            response = auditService.saveAuditTypeCommCrit(request);
+            response = auditService.amAuditTypeToCommonCritSaveOrUpdate(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditTypeCommonCritResponseDTO();
@@ -441,28 +446,46 @@ public class AuditController {
         return response;
     }
     
-    @RequestMapping(value = "/audit/reactivateAuditTypeCommonCriteria", method = RequestMethod.PUT)
-    public @ResponseBody AuditTypeCommonCritResponseDTO reactivateAuditTypeCommCrit(@RequestBody AuditTypeCommCritReactivateRequestDTO request) {
-        AuditTypeCommonCritResponseDTO response = null;
+    @RequestMapping(value = "/audit/getPartGroupListForPartGroupToCommonCritRel", method = RequestMethod.PUT)
+    public @ResponseBody GetPartGroupResponseDTO getPartGroupListForPartGroupToCommonCritRelation(@RequestBody GetPartGroupForAMRequestDTO aRequest) {
+        GetPartGroupResponseDTO response = null;
         try {
-            response = auditService.reactivateAuditTypeCommCrit(request);
+            response = auditService.getPartGroupForPartGroupToCommonInAudit(aRequest);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new AuditTypeCommonCritResponseDTO();
+            response = new GetPartGroupResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
         }   
         return response;
     }
     
-    @RequestMapping(value = "/audit/amAuditTypeCommonCritDelete", method = RequestMethod.PUT)
-    public @ResponseBody SuccessDTO deleteAuditTypeCommonCriteria(@RequestBody AMAuditTypeCommCritDeleteRequestDTO request) {
-        SuccessDTO response = null;
+    
+    @RequestMapping(value = "/audit/getAmPartGroupToCommonCritRelList", method = RequestMethod.PUT)
+    public @ResponseBody GetAmPartGroupToCommonCritListResponseDTO getPartGroupToCommonCritRelationList(@RequestBody GetAmPartGroupToCommonCritListRequestDTO request) {
+        GetAmPartGroupToCommonCritListResponseDTO response = null;
         try {
-            response = auditService.deleteAuditTypeCommonCriteria(request);
+            response = auditService.getActivatedAndOrDeactivatedPartGroupToCommonCritRelList(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new SuccessDTO(false);
+            response = new GetAmPartGroupToCommonCritListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            
+        }   
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "/audit/amPartGroupToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
+    public @ResponseBody AmPartGroupToCritSaveOrUpdateRequestDTO amPartGroupToCommonCritSaveOrUpdate(@RequestBody AmPartGroupToCritSaveOrUpdateRequestDTO request) {
+        AmPartGroupToCritSaveOrUpdateRequestDTO response = null;
+        try {
+            response = auditService.amPartGroupToCommonCritSaveOrUpdate(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmPartGroupToCritSaveOrUpdateRequestDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   

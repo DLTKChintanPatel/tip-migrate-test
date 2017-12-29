@@ -1,9 +1,14 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
+import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
+import com.tiptech.tipqadatamodel.domain.AmCommToCritHist;
+import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
+import com.tiptech.tipqadatamodel.domain.AmProcessToCritHist;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
@@ -28,6 +33,7 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -245,11 +251,14 @@ public class CriteriaDAO extends BaseDAO{
         tx.setTimeout(10000);
         
         try {
+            AmCommToCritHist amCommToCritHist = new AmCommToCritHist();
+            BeanUtils.copyProperties(amCommToCrit, amCommToCritHist);
             if (isNewRecord) {
                 session.save(amCommToCrit);
             } else {
                 session.update(amCommToCrit);
             }
+            session.save(amCommToCritHist);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -259,21 +268,21 @@ public class CriteriaDAO extends BaseDAO{
         }
     }
     
-    public void deleteAmCommToCrit(AmCommToCrit amCommToCrit) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-        
-        try {
-            session.delete(amCommToCrit);
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
-        }     
-    }
+//    public void deleteAmCommToCrit(AmCommToCrit amCommToCrit) {
+//        Session session = sessionFactory.openSession();
+//        Transaction tx = session.beginTransaction();
+//        tx.setTimeout(10000);
+//        
+//        try {
+//            session.delete(amCommToCrit);
+//            tx.commit();
+//            session.close();
+//        } catch (Exception e) {
+//            tx.rollback();
+//            session.close();
+//            throw e;
+//        }     
+//    }
     
     public List<AmProcessToCrit> getAmProcessToCritList(String processCode, List<String> businessUnitList){
        Session session = sessionFactory.getCurrentSession();
@@ -328,21 +337,21 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
     
-    public void deleteAmProcessToCrit(AmProcessToCrit amProcessToCrit) {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-        
-        try {
-            session.delete(amProcessToCrit);
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
-            throw e;
-        }     
-    }
+//    public void deleteAmProcessToCrit(AmProcessToCrit amProcessToCrit) {
+//        Session session = sessionFactory.openSession();
+//        Transaction tx = session.beginTransaction();
+//        tx.setTimeout(10000);
+//        
+//        try {
+//            session.delete(amProcessToCrit);
+//            tx.commit();
+//            session.close();
+//        } catch (Exception e) {
+//            tx.rollback();
+//            session.close();
+//            throw e;
+//        }     
+//    }
     
     public void writeAmProcessToCrit(AmProcessToCrit amProcessToCrit, boolean isNewRecord){
         Session session = sessionFactory.openSession();
@@ -350,11 +359,14 @@ public class CriteriaDAO extends BaseDAO{
         tx.setTimeout(10000);
         
         try {
+            AmProcessToCritHist amProcessToCritHist = new AmProcessToCritHist();
+            BeanUtils.copyProperties(amProcessToCrit, amProcessToCritHist);
             if (isNewRecord) {
                 session.save(amProcessToCrit);
             } else {
                 session.update(amProcessToCrit);
             }
+            session.save(amProcessToCritHist);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -364,4 +376,157 @@ public class CriteriaDAO extends BaseDAO{
         }
     }
     
+    
+    
+    public List<AmAuditToCrit> getActiveOrDeactiveAmAuditTypeToCritList(String auditTypeCode, List<String> businessUnitList, boolean activatedCriterias){
+        StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT AM_AUDIT_TO_CRIT.* ,\n" +
+                        "  AM_COMM_CRIT.CRIT_DESC \n" +
+                        " FROM AM_AUDIT_TO_CRIT \n" +
+                        " JOIN AM_COMM_CRIT \n" +
+                        " ON AM_AUDIT_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE \n" +
+                        " AND AM_AUDIT_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
+                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A' AND AM_AUDIT_TO_CRIT.R_STATUS = :rStatus \n" +
+                        " AND AM_AUDIT_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
+                        " AND AM_AUDIT_TO_CRIT.AUDIT_TYPE_CODE = :auditTypeCode");
+            
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("auditTypeCode", auditTypeCode);
+        if(activatedCriterias){
+            query.setParameter("rStatus", "A");
+        }
+        else{
+            query.setParameter("rStatus", "I");
+        }
+        //Execute query and get response:
+         List<Object[]> queryResponseList = query.list();
+        List<AmAuditToCrit> response = new ArrayList<>();
+        for(Object[] element : queryResponseList){
+            AmAuditToCrit record = new AmAuditToCrit();
+            record.setAuditTypeCode((String)element[0]);
+            record.setCritCode((String)element[1]);
+            record.setCritCodeOrder(element[2] != null? ((BigDecimal)element[2]).longValue() : null);
+            record.setBusinessUnit((String)element[3]);
+            record.setOrigBusinessUnit((String)element[4]);
+            record.setAmAuditToCritPk(((BigDecimal)element[5]).longValue());
+            record.setrStatus((String)element[6]);
+            record.setDateModified((Date)element[7]);
+            record.setWhoModified((String)element[8]);
+            record.setCritDesc((String)element[9]);
+            response.add(record);
+        }
+        return response;
+    }
+    
+    public List<AmAuditToCrit> getAmAuditTypeToCritList(String auditTypeCode, List<String> businessUnitList){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(AmAuditToCrit.class);
+       cr.add(Restrictions.in("businessUnit", businessUnitList));
+       cr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
+       List<AmAuditToCrit> response = cr.list();
+       return response;
+    }
+    
+    public void writeAmAuditTypeToCrit(AmAuditToCrit amAuditToCrit, boolean isNewRecord){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            AmAuditToCritHist amAuditToCritHist = new AmAuditToCritHist();
+            BeanUtils.copyProperties(amAuditToCrit, amAuditToCritHist);
+            if (isNewRecord) {
+                session.save(amAuditToCrit);
+            } else {
+                session.update(amAuditToCrit);
+            }
+            session.save(amAuditToCritHist);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public List<AmPgrpToCrit> getAmPartGroupToCritList(String partGroup, List<String> businessUnitList){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(AmPgrpToCrit.class);
+       cr.add(Restrictions.in("businessUnit", businessUnitList));
+       cr.add(Restrictions.eq("partGroup", partGroup));
+       List<AmPgrpToCrit> response = cr.list();
+       return response;
+    }
+    
+    public List<AmPgrpToCrit> getActiveOrDeactiveAmPartGroupToCritList(String partGroup, List<String> businessUnitList, boolean activatedCriterias){
+        StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT AM_PGRP_TO_CRIT.* ,\n" +
+                        "  AM_COMM_CRIT.CRIT_DESC \n" +
+                        " FROM AM_PGRP_TO_CRIT \n" +
+                        " JOIN AM_COMM_CRIT \n" +
+                        " ON AM_PGRP_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE \n" +
+                        " AND AM_PGRP_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
+                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A' AND AM_PGRP_TO_CRIT.R_STATUS = :rStatus \n" +
+                        " AND AM_PGRP_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
+                        " AND AM_PGRP_TO_CRIT.PART_GROUP = :partGroup");
+            
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("partGroup", partGroup);
+        if(activatedCriterias){
+            query.setParameter("rStatus", "A");
+        }
+        else{
+            query.setParameter("rStatus", "I");
+        }
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        List<AmPgrpToCrit> response = new ArrayList<>();
+        for(Object[] element : queryResponseList){
+            AmPgrpToCrit record = new AmPgrpToCrit();
+            record.setPartGroup((String)element[0]);
+            record.setCritCode((String)element[1]);
+            record.setCritCodeOrder(element[2] != null? ((BigDecimal)element[2]).longValue() : null);
+            record.setBusinessUnit((String)element[3]);
+            record.setOrigBusinessUnit((String)element[4]);
+            record.setAmPgrpToCritPk(((BigDecimal)element[5]).longValue());
+//            record.setWhoModified((String)element[6]);
+//            record.setDateModified((Date)element[7]);
+//            record.setrStatus((String)element[8]);
+//            record.setCritDesc((String)element[9]);
+            response.add(record);
+        }
+        return response;
+    }
+    
+    public void writeAmPartGroupToCrit(AmPgrpToCrit amPartGroupToCrit, boolean isNewRecord){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+//            AmProcessToCritHist amProcessToCritHist = new AmProcessToCritHist();
+//            BeanUtils.copyProperties(amProcessToCrit, amProcessToCritHist);
+            if (isNewRecord) {
+                session.save(amPartGroupToCrit);
+            } else {
+                session.update(amPartGroupToCrit);
+            }
+//            session.save(amProcessToCritHist);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
 }

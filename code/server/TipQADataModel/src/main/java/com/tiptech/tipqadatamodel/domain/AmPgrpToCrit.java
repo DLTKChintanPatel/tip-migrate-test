@@ -1,6 +1,9 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
+
+
 
 
 /**
@@ -15,6 +18,10 @@ public class AmPgrpToCrit  implements java.io.Serializable {
      private Long critCodeOrder;
      private String businessUnit;
      private String origBusinessUnit;
+     private String rStatus;
+     private String whoModified;
+     private Date dateModified;
+     private String critDesc;
 
     public AmPgrpToCrit() {
     }
@@ -79,7 +86,39 @@ public class AmPgrpToCrit  implements java.io.Serializable {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    public String getrStatus() {
+        return rStatus;
+    }
 
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getCritDesc() {
+        return critDesc;
+    }
+
+    public void setCritDesc(String critDesc) {
+        this.critDesc = critDesc;
+    }
+
+    
 
 
 }

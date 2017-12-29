@@ -12,6 +12,8 @@ package com.tiptech.tipqadatamodel.dto;
 public class AuditTypeCommonCritRequestDTO {
     private String auditTypeCode;
     private String rStatus;
+    private boolean activatedCriterias;
+    private boolean getAllRecords;
     
     public AuditTypeCommonCritRequestDTO() { }
     
@@ -35,5 +37,23 @@ public class AuditTypeCommonCritRequestDTO {
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
     }
+
+    public boolean isActivatedCriterias() {
+        return activatedCriterias;
+    }
+
+    public void setActivatedCriterias(boolean activatedCriterias) {
+        this.activatedCriterias = activatedCriterias;
+    }
+
+    public boolean isGetAllRecords() {
+        return getAllRecords;
+    }
+
+    public void setGetAllRecords(boolean getAllRecords) {
+        this.getAllRecords = getAllRecords;
+    }
+    
+    
     
 }

@@ -22,7 +22,6 @@ public class AmProcessToCrit  implements java.io.Serializable {
     private Long critCodeOrder;
     private String businessUnit;
     private String origBusinessUnit;
-    private String processDesc;
     private String whoModified;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -51,14 +50,13 @@ public class AmProcessToCrit  implements java.io.Serializable {
        this.origBusinessUnit = origBusinessUnit;
     }
 
-    public AmProcessToCrit(long amProcessToCritPk, String processCode, String critCode, Long critCodeOrder, String businessUnit, String origBusinessUnit, String processDesc, String whoModified, Date dateModified) {
+    public AmProcessToCrit(long amProcessToCritPk, String processCode, String critCode, Long critCodeOrder, String businessUnit, String origBusinessUnit, String whoModified, Date dateModified) {
         this.amProcessToCritPk = amProcessToCritPk;
         this.processCode = processCode;
         this.critCode = critCode;
         this.critCodeOrder = critCodeOrder;
         this.businessUnit = businessUnit;
         this.origBusinessUnit = origBusinessUnit;
-        this.processDesc = processDesc;
         this.whoModified = whoModified;
         this.dateModified = dateModified;
     }
@@ -106,14 +104,6 @@ public class AmProcessToCrit  implements java.io.Serializable {
     
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
-    }
-
-    public String getProcessDesc() {
-        return processDesc;
-    }
-
-    public void setProcessDesc(String processDesc) {
-        this.processDesc = processDesc;
     }
 
     public String getWhoModified() {

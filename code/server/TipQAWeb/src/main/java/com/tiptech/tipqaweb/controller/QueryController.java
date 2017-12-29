@@ -5,8 +5,14 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.QueryDeleteResponseDTO;
+import com.tiptech.tipqaservices.dto.QuerySaveRequestDTO;
+import com.tiptech.tipqaservices.dto.QuerySaveResponseDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
+import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
+import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
 import com.tiptech.tipqaservices.service.QueryService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -46,5 +52,45 @@ public class QueryController {
         return response;
     }
     
+    @RequestMapping(value = "query/getUserSavedQueries", method = RequestMethod.PUT)
+    public QueryUserSavedResponseDTO getUserSavedQueries(@RequestBody QueryUserSavedRequestDTO req) {
+        QueryUserSavedResponseDTO response = null;
+        try {
+            response = queryService.getUserSavedQueries(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response = new QueryUserSavedResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
     
+    @RequestMapping(value = "query/saveUserQuery", method = RequestMethod.PUT)
+    public QuerySaveResponseDTO saveUserQuery(@RequestBody QuerySaveRequestDTO req) {
+        QuerySaveResponseDTO response = null;
+        try {
+            response = queryService.saveUserQuery(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response = new QuerySaveResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "query/deleteUserQuery", method = RequestMethod.PUT)
+    public QueryDeleteResponseDTO deleteUserQuery(@RequestBody QueryDeleteRequestDTO req) {
+        QueryDeleteResponseDTO response = null;
+        try {
+            response = queryService.deleteUserQuery(req);
+        } catch (Exception e){
+            System.out.println(req.toString());
+            logger.error(e.getMessage(),e);
+            response = new QueryDeleteResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
 }

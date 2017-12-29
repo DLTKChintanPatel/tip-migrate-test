@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import java.util.List;
 
 /**
@@ -13,14 +14,9 @@ import java.util.List;
  */
 public class AuditTypeCommCritSaveRequestDTO {
     private String auditTypeCode;
-    private List<AuditTypeCommonCritDTO>  amTypeCrit;
-    
-    public AuditTypeCommCritSaveRequestDTO() {}
-    
-    public AuditTypeCommCritSaveRequestDTO(String auditType, List<AuditTypeCommonCritDTO> items) {
-        this.auditTypeCode = auditType;
-        this.amTypeCrit = items;
-    }
+    private boolean activateCriterias;
+    private List<AmAuditToCrit> auditAuditTypeToCommonCritList;
+    private String loginId;
 
     public String getAuditTypeCode() {
         return auditTypeCode;
@@ -30,12 +26,30 @@ public class AuditTypeCommCritSaveRequestDTO {
         this.auditTypeCode = auditTypeCode;
     }
 
-    public List<AuditTypeCommonCritDTO> getAmTypeCrit() {
-        return amTypeCrit;
+    public List<AmAuditToCrit> getAuditAuditTypeToCommonCritList() {
+        return auditAuditTypeToCommonCritList;
     }
 
-    public void setAmTypeCrit(List<AuditTypeCommonCritDTO> amTypeCrit) {
-        this.amTypeCrit = amTypeCrit;
+    public void setAuditAuditTypeToCommonCritList(List<AmAuditToCrit> auditAuditTypeToCommonCritList) {
+        this.auditAuditTypeToCommonCritList = auditAuditTypeToCommonCritList;
     }
+
+    public boolean isActivateCriterias() {
+        return activateCriterias;
+    }
+
+    public void setActivateCriterias(boolean activateCriterias) {
+        this.activateCriterias = activateCriterias;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+    
+    
     
 }
