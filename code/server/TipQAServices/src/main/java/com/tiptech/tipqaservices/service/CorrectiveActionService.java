@@ -1203,6 +1203,9 @@ public class CorrectiveActionService {
         caAppr.setCasn(req.getCasn());
         caAppr.setPresp(req.getGroupId());
         caAppr.setRevision(correctObj.getCaRev());
+        caAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+        caAppr.setApprovedby(req.getCaWhoResp());
+        caAppr.setNA(req.getNA());
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
         caAppr.setAsmntOrder(new Long(0));
         correctiveActionDAO.saveCaAppr(caAppr);

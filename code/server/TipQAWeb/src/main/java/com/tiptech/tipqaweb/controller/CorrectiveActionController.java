@@ -258,7 +258,7 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "ca/createApproval", method = RequestMethod.PUT)
+    @RequestMapping(value = "ca/createOrUpdateApproval", method = RequestMethod.PUT)
     public @ResponseBody CaProcessResponseDTO createNewCAApproval(@RequestBody CaProcessRequestDTO req){
         CaProcessResponseDTO response = null;
         try {
