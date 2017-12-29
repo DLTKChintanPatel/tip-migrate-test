@@ -19,14 +19,22 @@ class AuditAdministrationController extends ComponentController {
         if(currentStateScope.$state.current.name == "app.auditadministration.amprocessquery"){
             this.auditadministrationdomain.clearCommodityToCommCritDomain();
             this.auditadministrationdomain.clearAuditTypeToCommCritDomain();
+            this.auditadministrationdomain.cleanDomainForPartGroupToCommonCrit();
         }
         else if(currentStateScope.$state.current.name == "app.auditadministration.amcommodityquery"){
             this.auditadministrationdomain.clearProcessToCommCritDomain();
             this.auditadministrationdomain.clearAuditTypeToCommCritDomain();
+            this.auditadministrationdomain.cleanDomainForPartGroupToCommonCrit();
         }
         else if(currentStateScope.$state.current.name == "app.auditadministration.amaudittypelist"){
             this.auditadministrationdomain.clearProcessToCommCritDomain();
             this.auditadministrationdomain.clearCommodityToCommCritDomain();
+            this.auditadministrationdomain.cleanDomainForPartGroupToCommonCrit();
+        }
+        else if(currentStateScope.$state.current.name == "app.auditadministration.ampartgrouplist"){
+            this.auditadministrationdomain.clearProcessToCommCritDomain();
+            this.auditadministrationdomain.clearCommodityToCommCritDomain();
+            this.auditadministrationdomain.clearAuditTypeToCommCritDomain();
         }
     }
 

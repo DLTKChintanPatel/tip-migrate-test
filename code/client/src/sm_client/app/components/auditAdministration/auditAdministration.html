@@ -150,3 +150,56 @@
         <ui-view></ui-view>
     </div>
 </div>
+
+<div ng-if="true">
+    <div class="row white-bk" style="margin:0">
+        <div class="col-sm-2 col-xs-1">
+            <label>Part Group</label>
+        </div>
+        <div class="col-sm-2">
+            <input type="text" id="partGroupHeader" class="form-control" ng-model="vm.partGroupHeader" readonly>
+        </div>
+        <div class="col-sm-2">
+            <input type="text" id="partGroupDescHeader" class="form-control" ng-model="vm.partGroupDescHeader" readonly>
+        </div>
+        <div class="col-sm-offset-3 col-sm-3">
+            <button class="btn btn-default" ng-click="vm.moveToFirstProcess()">
+                <span class="glyphicon glyphicon-step-backward "></span>
+            </button>
+            <button class="btn btn-default" ng-click="vm.moveToPrevProcess()">
+                <span class="glyphicon glyphicon-backward "></span>
+            </button>
+            <button class="btn btn-default" ng-click="vm.moveToNextProcess()">
+                <span class="glyphicon glyphicon-forward "></span>
+            </button>
+            <button class="btn btn-default" ng-click="vm.moveToLastProcess()">
+                <span class="glyphicon glyphicon-step-forward "></span>
+            </button>
+        </div>
+
+    </div>
+    <div class="Header-drawable-wrapper white-bk">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="query_part_group" role="presentation" ui-sref-active="active" style="max-width:6em">
+                <a id="tab_0" ng-attr-title="" class="inner_tab wrap-lablel" ui-sref="app.auditadministration.ampartgroupquery"
+                    aria-controls="" role="tab">
+                    Query
+                </a>
+            </li>
+            <li id="part_group_list" role="presentation" ui-sref-active="active" style="max-width:14em">
+                <!--<li id="auditTypeList" role="presentation">-->
+                <a id="tab_1" ng-attr-title="" class="inner_tab wrap-lablel" ui-sref="app.auditadministration.amprocesscodelist"
+                    aria-controls="" role="tab">
+                        Part Group List
+                    </a>
+            </li>
+            <li id="part_group_to_common_crit" role="presentation" ui-sref-active="active" style="max-width:15em">
+                <a id="tab_2" ng-attr-title="" class="inner_tab wrap-lablel" ui-sref="app.auditadministration.amprocesstocommoncrit"
+                    aria-controls="" role="tab">
+                        Common Criteria Relation
+                    </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

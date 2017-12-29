@@ -7,7 +7,7 @@
             <div class="col-sm-offset-6 col-sm-3">
                 <button type="button" class="btn btn-default" ng-click="vm.activateAuditTypeToCommonCritData()" ng-hide="!vm.queryInactiveCriterias" ng-disabled="vm.isScreenReadOnly">Activate</button>                    
                 <button type="button" class="btn btn-default" ng-click="vm.openCommonCritQueryModal()" ng-hide="vm.queryInactiveCriterias" ng-disabled="vm.isScreenReadOnly">Insert</button>
-                <button type="button" class="btn btn-primary"  ng-click="vm.deactivateAuditTypeToCommonCritData()" ng-disabled="vm.isScreenReadOnly" ng-hide="vm.queryInactiveCriterias">Delete</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.deactivateAuditTypeToCommonCritData()" ng-disabled="vm.isScreenReadOnly" ng-hide="vm.queryInactiveCriterias">Delete</button>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -56,7 +56,7 @@
                         <div class="row">
                             <div class="row margin-btn-rows" style="padding:10px">
                                 <div class="pull-right">
-                                    <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFieldsw()" >Clear</button>
+                                    <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >Clear</button>
                                     <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.closeCommonCritQueryModal()" ng-attr-title="{{vm.lang.CANCEL}}">Cancel</button>
                                     <button type="button" class="btn btn-primary" ng-click="vm.findCommonCrit()" ng-attr-title="{{vm.lang.QUERY}}">Query</button>
                                 </div>

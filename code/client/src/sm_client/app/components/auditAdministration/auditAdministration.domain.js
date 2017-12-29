@@ -10,6 +10,7 @@ class AuditAdministrationDomain {
         this.isProcessRelationActive = false;
         this.isCommodityRelationActive = false;
         this.isAuditTypeRelationActive = false;
+        this.isPartGroupRelationActive = false;
 
         // Commodity to Common Crit Rel
         this.commodityList = []
@@ -32,6 +33,13 @@ class AuditAdministrationDomain {
         this.currentAuditTypeRecordIndex = 0
         this.auditTypeListForUI =[]
         this.auditTypeGridState = {}
+
+        // Part Group to Common Crit Rel
+        this.partGroupList = []
+        this.currentpartGroupData ={};
+        this.currentpartGroupRecordIndex = 0
+        this.partGroupListForUI =[]
+        this.partGroupGridState = {}
 
     }
 
@@ -174,6 +182,39 @@ class AuditAdministrationDomain {
         this.auditTypeGridState = {}
     }
 
+    // Part Group to Common Crit
+
+    setPartGroupList(data){
+        this.partGroupList = data;
+    }
+
+    getPartGroupList(){
+        return this.partGroupList
+    }
+
+    getCurrentPartGroupCodeData(){
+        return this.currentPartGroupData 
+    }
+
+    setCurrentPartGroupCodeData(data){
+        this.currentPartGroupData = data
+    }
+
+    getPartGroupListForUI(){
+        return this.partGroupListForUI
+    }
+
+    setPartGroupListForUI(data){
+        this.partGroupListForUI = data
+    }
+
+    cleanDomainForPartGroupToCommonCrit(){
+        this.partGroupList = []
+        this.currentPartGroupData ={};
+        this.currentPartGroupRecordIndex = 0
+        this.partGroupListForUI =[]
+        this.partGroupGridState = {}
+    }
 
     static factory () {
         return new AuditAdministrationDomain();
