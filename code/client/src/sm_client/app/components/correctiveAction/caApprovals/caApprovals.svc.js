@@ -10,6 +10,10 @@ class caApprovalsService {
         return this.dataService.getCAApprovals(param).then(result => result.data);
     }
 
+    markNotApplicable(param){
+        return this.dataService.markNotApplicable(param).then(result => result.data);
+    }
+
     getApprovalsGridColumns(lang){
         let columns = [
            {            

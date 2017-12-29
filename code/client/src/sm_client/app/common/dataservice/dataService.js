@@ -1325,7 +1325,11 @@ class DataService {
     }
 
     createApproval(params){
-        return this.doPut('ca/createApproval', params);
+        return this.doPut('ca/createOrUpdateApproval', params);
+    }
+
+    markNotApplicable(params){
+        return this.doPut('ca/createOrUpdateApproval', params);
     }
 
     getStandardText(params){
