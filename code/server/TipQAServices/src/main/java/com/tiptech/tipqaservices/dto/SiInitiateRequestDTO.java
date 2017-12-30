@@ -32,6 +32,7 @@ public class SiInitiateRequestDTO {
     private Integer subStepOrder;
     private String inspectionType;
     private String allowRiUseCriteriaStatus;
+    private long releaseNum;
 
     public String getAllowRiUseCriteriaStatus() {
         return allowRiUseCriteriaStatus;
@@ -200,6 +201,14 @@ public class SiInitiateRequestDTO {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(long releaseNum) {
+        this.releaseNum = releaseNum;
     }
     
 }

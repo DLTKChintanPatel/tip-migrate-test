@@ -16,6 +16,7 @@ public class SiRecordsRequestDTO {
     private String masterBusinessUnit;
     private String poNumber;
     private long poLine;
+    private long releaseNum;
     private String reqPoLineNumSi;
 
     public String getReqPoLineNumSi() {
@@ -72,6 +73,14 @@ public class SiRecordsRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(long releaseNum) {
+        this.releaseNum = releaseNum;
     }
     
 }

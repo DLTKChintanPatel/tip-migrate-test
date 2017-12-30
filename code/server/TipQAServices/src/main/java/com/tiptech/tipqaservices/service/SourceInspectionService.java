@@ -266,7 +266,7 @@ public class SourceInspectionService {
     
     public SiRecordsResponseDTO getSIRecord(SiRecordsRequestDTO request) throws Exception{
         SiRecordsResponseDTO response = new SiRecordsResponseDTO();
-        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(),request.getSupplier(),request.getPoNumber(),request.getPoLine(), request.getReqPoLineNumSi());
+        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(),request.getSupplier(),request.getPoNumber(),request.getPoLine(), request.getReqPoLineNumSi(),request.getReleaseNum());
         if(siRecord.getPartNumber()!= null){
          GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(),request.getBusinessUnit(),request.getMasterBusinessUnit());
           response.setSiPartRecord(siItem);
@@ -1110,7 +1110,7 @@ public class SourceInspectionService {
             List<RiCommCrit> criteriaFroCommodity = new ArrayList();
             
             List<RiCommCrit>  siComnPgrpCrit  = criteriaDAO.getCriteriaByPG(siItem.getPartGroup(), siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getIsCriteriaCert());        
-            List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(siInitiateRequestDTO.getBusinessUnit(),siInitiateRequestDTO.getPoNumber(),siInitiateRequestDTO.getPoLine());
+            List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(siInitiateRequestDTO.getBusinessUnit(),siInitiateRequestDTO.getPoNumber(),siInitiateRequestDTO.getPoLine(), siInitiateRequestDTO.getReleaseNum());
             List clauseCodesList = new ArrayList();
             for(int i=0; i<clauseCodes.size(); i++){
                clauseCodesList.add(clauseCodes.get(i).getClauseCode());

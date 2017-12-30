@@ -35,5 +35,10 @@
     <property name="origBusinessUnit" type="string">
       <column length="3" name="ORIG_BUSINESS_UNIT" not-null="true"/>
     </property>
+    <property name="releaseNum" type="long">
+      <column name="RELEASE_NUM" not-null="true" precision="10" scale="0">
+        <comment>Release Number: Release Number (from Host).</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

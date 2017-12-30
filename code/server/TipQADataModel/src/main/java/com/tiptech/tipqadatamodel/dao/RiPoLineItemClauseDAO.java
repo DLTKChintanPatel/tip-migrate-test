@@ -26,12 +26,13 @@ public class RiPoLineItemClauseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<RiPoLineItemClause> getClauseCodes(String businessUnit,String poNumber,long poLine){
+    public List<RiPoLineItemClause> getClauseCodes(String businessUnit,String poNumber,long poLine, long releaseNum){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(RiPoLineItemClause.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("poNumber", poNumber));
        cr.add(Restrictions.eq("poLine", poLine));
+       cr.add(Restrictions.eq("releaseNum", releaseNum));
        List<RiPoLineItemClause> clauseCodeList =  cr.list();
        return clauseCodeList;
     }

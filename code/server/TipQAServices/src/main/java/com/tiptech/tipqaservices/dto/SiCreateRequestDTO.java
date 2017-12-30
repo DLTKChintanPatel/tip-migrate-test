@@ -32,6 +32,7 @@ public class SiCreateRequestDTO {
     private String isSerialized;
     private String whoResp;
     private String manufacturer;
+    private Long releaseNum;
 
     public String getManufacturer() {
         return manufacturer;
@@ -144,6 +145,14 @@ public class SiCreateRequestDTO {
 
     public void setDueDate(Date dueDate) {
         this.dueDate = dueDate;
+    }
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
     }
     
 }
