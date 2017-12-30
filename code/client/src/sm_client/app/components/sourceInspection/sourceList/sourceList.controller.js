@@ -31,7 +31,8 @@ class SourceListController extends SourceInspectionController {
         this.userData = this.dataService.getUser().getUserData();
         this.poNumber = null;
         this.poLineNumber = null;
-        this.siPoPartNumber = null;
+        this.siPoPartNumber = null;       
+        this.releaseNum = 0;
         this.siScheduleDate = null;
         this.supplier =  null;
         this.siteCode = null;
@@ -196,6 +197,7 @@ class SourceListController extends SourceInspectionController {
             siteCode: this.siteCode,    
             poNumber: angular.uppercase(this.poNumber),
             poLineNumber: this.poLineNumber,
+            releaseNum: this.releaseNum,
             reqPoLineNumSi: this.poLineReq
         }
             this.siPoRecord = this.sourceListService.getSIRecordData(requestData)
@@ -204,7 +206,11 @@ class SourceListController extends SourceInspectionController {
                 if (data.message) {
                     this.invalidPO = true;
                     this.invalidInput = true;
-                    //this.$state.go('error', { data: data.message });                    
+                    this.siPoPartNumber = null;
+                    this.siScheduleDate = null;
+                    this.siPoPartRevision = null;
+                    this.internalContact = null; 
+                    this.siPartTraceBySerialNumber = null;             
                 }else{                
                  this.siPoRecord = data.siRecord;
                  this.domain.setPORecord(this.siPoRecord);
@@ -283,6 +289,7 @@ class SourceListController extends SourceInspectionController {
             manufacturer: this.siPomfgPartNumber,
             isSerialized: this.siPartTraceBySerialNumber,
             whoResp: this.internalContact,
+            releaseNum: this.releaseNum
         }
             this.siCreated = this.sourceListService.setSICreateData(params)
             .then(data => {
@@ -336,6 +343,8 @@ class SourceListController extends SourceInspectionController {
     }
 
     clearModelFields(){
+            this.supplier = null;
+            this.siteCode = null;
             this.poNumber = null;
             this.poLineNumber = null;
             this.siPoPartNumber = null;

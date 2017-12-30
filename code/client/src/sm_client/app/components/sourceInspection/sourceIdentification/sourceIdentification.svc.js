@@ -17,6 +17,7 @@ class sourceIdentificationService {
             "whoModified":userData.loginId,
             "poNumber": params.poNumber,
             "poLine": params.lineNumber,
+            "releaseNum": params.releaseNum,
             "partNumber": params.partNumber,
             "partRevision": params.partRevision,
             "manufacturer":params.manufacturer,

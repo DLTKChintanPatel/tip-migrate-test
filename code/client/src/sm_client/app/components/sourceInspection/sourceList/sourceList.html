@@ -70,6 +70,15 @@
                                 </div>
                             </div>
                             <div class="col-sm-12">
+                                    <div class="col-sm-4">
+                                        <label>{{vm.vari[0].RELEASE_NUM}}</label><span ng-show="!vm.siPoLineLock" class="required">*</span>
+                                    </div>
+                                    <div class="col-sm-8">    
+                                        <input type="number"  ng-model="vm.releaseNum" ng-blur="vm.populateFields()" class="form-control uppercase" ng-disabled="vm.siPoLineLock">
+                                        <br/>
+                                    </div>
+                                </div>
+                            <div class="col-sm-12">
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].PO_LINE_NUMBER}}</label><span ng-show="!vm.siPoLineLock" class="required">*</span>
                                 </div>
