@@ -34,6 +34,7 @@ class sourceListService {
             "masterBusinessUnit": userData.masterBusinessUnit,
             "poNumber": requestData.poNumber,
             "poLine": requestData.poLineNumber,
+            "releaseNum": requestData.releaseNum,
             "siteCode": requestData.siteCode,
             "reqPoLineNumSi": requestData.reqPoLineNumSi
         }
@@ -57,6 +58,7 @@ class sourceListService {
             "manufacturer":params.manufacturer,
             "isSerialized": params.isSerialized,
             "whoResp": params.whoResp,
+            "releaseNum": params.releaseNum
         }
         return this.dataService.setSICreate(request).then(result => result.data);
     }
@@ -125,6 +127,11 @@ class sourceListService {
                 alignment: 'center',
                 dataField: 'poNumber',
                 caption: lang.PO_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'releaseNum',
+                caption: lang.RELEASE_NUM
             },
             {            
                 alignment: 'center',

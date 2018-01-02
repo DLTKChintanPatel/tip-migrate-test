@@ -64,7 +64,28 @@ getApprovalsGridConfig(vari){
     }
     gridConfig['onRowClick'] = (e) => {
         $log.info('onRowClick', e);
-    }        
+    }
+    gridConfig['onContentReady'] = (e) => {    
+        $log.info('onContentReady', e);
+        var dataGrid = getGridInstance(this.caApprovalsGridContainer);
+        var keys = dataGrid.getSelectedRowKeys();
+        if(keys.length == 0){
+            e.component.selectRowsByIndexes(0);
+            this.caRowData = e.component.getSelectedRowsData(0)[0];
+        }
+        if(this.caPwadmin.alwApprGroupAdd === "T"){
+            this.initDragging(e.element, this); 
+        }        
+    }
+    
+    gridConfig['forceIsoDateParsing'] = false;
+    gridConfig['onRowPrepared'] = (e) => {
+        $log.info('rowPrepared', e);
+        if (e.rowType != 'data')
+            return;
+        e.rowElement.addClass('myRow').data('keyValue', e.key);
+    }
+    gridConfig['hoverStateEnabled'] = true; 
     //gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
    // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
     return gridConfig;   
@@ -127,6 +148,78 @@ createApproval(params){
     return this.dataService.createApproval(params).then(result => result.data);
 }
 
+initDragging($gridElement, self) {
+    $gridElement.find('.myRow').draggable({
+        cursor: "move",
+        helper: 'clone',
+        start: function(event, ui) {
+        var $originalRow = $(this),
+            $clonedRow = ui.helper;
+        var $originalRowCells = $originalRow.children(),
+            $clonedRowCells = $clonedRow.children();
+        for (var i = 0; i < $originalRowCells.length; i++)
+            $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+        $clonedRow
+        .width($originalRow.width())
+        .addClass('drag-helper');
+        }
+    });
+    $gridElement.find('.myRow').droppable({
+        drop: function(event, ui) {
+            let draggingRowKey = ui.draggable.data("keyValue");
+            let targetRowKey = $(event.target).data("keyValue");
+            let draggingIndex = null;
+            let targetIndex = null;
+            draggingIndex = self.caApprovalsGridData.indexOf(draggingRowKey);
+            targetIndex = self.caApprovalsGridData.indexOf(targetRowKey);
+            let draggingSequence = null;
+            let targetSequence = null;
+            draggingSequence = draggingRowKey.asmntOrder;
+            targetSequence = targetRowKey.asmntOrder;
+            var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
+            var moveTo = angular.copy(self.caApprovalsGridData[targetIndex]);
+            for (var dataIndex = 0; dataIndex < self.caApprovalsGridData.length; dataIndex++) {
+                if ((self.caApprovalsGridData[dataIndex].asmntOrder > Math.min(targetSequence, draggingSequence)) && (self.caApprovalsGridData[dataIndex].asmntOrder < Math.max(targetSequence, draggingSequence))) {
+                    self.caApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
+                }
+            }
+            self.caApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+            self.caApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+            $gridElement.dxDataGrid("instance").refresh();
+        }
+    });
+}
+
+
+markNotAppli(){
+    this.infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to"+ "xyz"+"?"
+    angular.element('#infoMess').modal('show');
+    
+}
+
+yesMarkNotAppli() {
+    let params = {
+        
+            casn: this.caRecord.casn,
+            caType: this.caType.type,
+            businessUnit: this.userData.businessUnit,
+            groupId: "ANP",// update with the selected row data
+            caWhoResp: this.userData.loginId,
+            na: "T",
+        
+    }
+    this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });                    
+            }else{
+                this.caIdentificationData.caResults = data.caRecord;
+                super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
+                this.$state.go('app.correctiveaction.caapprovals', {}, {reload: 'app.correctiveaction.caapprovals'});
+            }
+        });
+}
     
 }
 
