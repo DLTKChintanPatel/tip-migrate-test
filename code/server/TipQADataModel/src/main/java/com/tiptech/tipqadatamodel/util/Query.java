@@ -12,30 +12,20 @@ import java.util.List;
  * @author pkk
  */
 public class Query {
-    private String queryName;
-    private List<QueryCriteria> queryCondition;
+    private List<QueryCriteria> conditions;
     
     public Query() {}
     
-    public Query(String queryName, List<QueryCriteria> queryCondition) {
-        this.queryName = queryName;
-        this.queryCondition = queryCondition;
+    public Query(List<QueryCriteria> conditions) {
+        this.conditions = conditions;
     }
 
-    public String getQueryName() {
-        return queryName;
+    public List<QueryCriteria> getConditions() {
+        return conditions;
     }
 
-    public void setQueryName(String queryName) {
-        this.queryName = queryName;
-    }
-
-    public List<QueryCriteria> getQueryCondition() {
-        return queryCondition;
-    }
-
-    public void setQueryCondition(List<QueryCriteria> queryCondition) {
-        this.queryCondition = queryCondition;
+    public void setConditions(List<QueryCriteria> conditions) {
+        this.conditions = conditions;
     }
     
 }

@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import java.util.List;
+
 /**
  *
  * @author pkk
@@ -12,11 +14,12 @@ package com.tiptech.tipqadatamodel.util;
 public class QueryCriteria {
     private String columnValue;
     private String operationValue;
-    private String criteriaValue;
+    private List criteriaValue;
     
-    public QueryCriteria() {}
+    public QueryCriteria() {
+    }
     
-    public QueryCriteria(String columnValue, String operationValue, String criteriaValue) {
+    public QueryCriteria(String columnValue, String operationValue, List criteriaValue) {
         this.columnValue = columnValue;
         this.operationValue = operationValue;
         this.criteriaValue = criteriaValue;
@@ -38,11 +41,11 @@ public class QueryCriteria {
         this.operationValue = operationValue;
     }
 
-    public String getCriteriaValue() {
+    public List getCriteriaValue() {
         return criteriaValue;
     }
 
-    public void setCriteriaValue(String criteriaValue) {
+    public void setCriteriaValue(List criteriaValue) {
         this.criteriaValue = criteriaValue;
     }
     
