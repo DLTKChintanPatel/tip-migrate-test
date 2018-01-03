@@ -7,6 +7,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.io.Serializable;
 
+
+
 /**
  *
  * @author Paul
