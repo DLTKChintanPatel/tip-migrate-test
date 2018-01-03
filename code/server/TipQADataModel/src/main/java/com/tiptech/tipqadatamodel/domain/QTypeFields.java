@@ -5,11 +5,13 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Paul
  */
-public class QTypeFields {
+public class QTypeFields implements Serializable {
     private String qType;
     private long qFieldId;
     

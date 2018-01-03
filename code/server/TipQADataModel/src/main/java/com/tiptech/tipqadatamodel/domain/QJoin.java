@@ -5,11 +5,13 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Paul
  */
-public class QJoin {
+public class QJoin implements Serializable {
     private String joinTable;
     private String qType;
     private String joinText;
