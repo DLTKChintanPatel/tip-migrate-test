@@ -5,13 +5,13 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import java.sql.Clob;
+import java.io.Serializable;
 
 /**
  *
  * @author Paul
  */
-public class QSavedQuery {
+public class QSavedQuery implements Serializable {
     private long id;
     private String ownerId;
     private String name;
