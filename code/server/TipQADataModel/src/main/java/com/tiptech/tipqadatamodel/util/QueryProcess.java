@@ -88,7 +88,7 @@ public final class QueryProcess {
         Set<String> tj = new HashSet();
         List<String> joins = new ArrayList();
         List<String> criteria = new ArrayList();
-        try {
+        /*try {
             StringReader sr = new StringReader(options);
             ObjectMapper objectMapper = new ObjectMapper();
             Query q = objectMapper.readValue(sr, Query.class);
@@ -126,7 +126,7 @@ public final class QueryProcess {
         }
         catch(Exception e) {
             //
-        }
+        }*/
         for ( String temp : tj ) {
             joins.add(temp);
         }
