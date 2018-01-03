@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
+import org.hibernate.ScrollMode;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 
@@ -100,4 +101,27 @@ public class GUserSettingsDAO extends BaseDAO{
             return result > 0;
         }            
     } 
+    
+    /**
+     *
+     * Fetches all pre-built queries from G_USER_SETTINGS table for the given login id and criteria.
+     * 
+     * @param loginId
+     * @param settingType
+     * @param genericName
+     * @param specificName
+     * @return 
+     */
+    public List<GUserSettings> getAllGUserSettings(String loginId, String settingType, String genericName, String specificName){
+        final String MODULE = "WEB";
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("module", MODULE));
+        cr.add(Restrictions.eq("specificName", specificName));
+        cr.add(Restrictions.eq("settingType", settingType));
+        cr.add(Restrictions.eq("genericName", genericName));
+        return (List<GUserSettings>)cr.list();        
+    }
+    
 }
