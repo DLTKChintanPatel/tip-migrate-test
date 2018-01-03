@@ -235,10 +235,13 @@ public class AuditService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+        if ( auditTypesToView == null || auditTypesToView.isEmpty() ) {
+            throw new NullPointerException("No audit types are viewable");
+        }
         
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         
-        List<AuditListResultDTO> tempList = auditDAO.queryAuditList(userInfo.getRestrictSupplier(), userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions);
+        List<AuditListResultDTO> tempList = auditDAO.queryAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions);
         List<AuditListResultDTO> resultList = new ArrayList<>();
         
         for(AuditListResultDTO audit: tempList){

@@ -266,38 +266,31 @@ public class AuditDAO {
         return response;
     }
     
-    public List<AuditListResultDTO> queryAuditList(String restrictSupplier, List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
-        if ( restrictSupplier != null && (suppliers == null || suppliers.isEmpty()) ) {
-            throw new NullPointerException("supplier with no suppliers list");
+    public List<AuditListResultDTO> queryAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
+        if ( suppliers == null || suppliers.isEmpty() ) {
+            throw new NullPointerException("No suppliers list");
         }
         
         List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");
-        sql.append("    AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, \n");
-        sql.append("    AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, \n");
-        sql.append("    AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, \n");
-        sql.append("    AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, \n");
-        sql.append("    AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, \n");
-        sql.append("    AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, \n");
-        sql.append("    AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, \n");
-        sql.append("    AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n");
-        sql.append("    G_VENDOR.V_NAME,\n");
-        sql.append("    G_CUSTOMER.CUSTOMER_NAME,\n");
-        sql.append("    G_CONTRACT.CONTRACT,\n");
-        sql.append("    G_CONTRACT.PRIORITY_RATING,\n");
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-            sql.append("  AC_IDS1.FIRSTNAME || ' ' || AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n");
-            sql.append("         AC_IDS2.FIRSTNAME || ' ' || AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n");
-            sql.append("         AC_IDS3.FIRSTNAME || ' ' || AC_IDS3.LASTNAME AS TO_BE_AUDITED_FULLNAME,\n");
-            sql.append("         AC_IDS4.FIRSTNAME || ' ' || AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n");
-        } else {
-            sql.append("  AC_IDS1.FIRSTNAME + ' ' + AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n");
-            sql.append("         AC_IDS2.FIRSTNAME + ' ' + AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n");
-            sql.append("         AC_IDS3.FIRSTNAME + ' ' + AC_IDS3.LASTNAME AS TO_BE_AUDITED_FULLNAME,\n");
-            sql.append("         AC_IDS4.FIRSTNAME + ' ' + AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n");
-        }
+        sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
+        sql.append("    AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, \n"); // 3-5
+        sql.append("    AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, \n"); // 6-8
+        sql.append("    AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, \n"); // 9-11
+        sql.append("    AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, \n"); // 12-14
+        sql.append("    AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, \n"); // 15-17
+        sql.append("    AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, \n"); // 18-20
+        sql.append("    AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, \n"); // 21-23
+        sql.append("    AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n"); // 24, 25
+        sql.append("    G_VENDOR.V_NAME,\n"); // 26
+        sql.append("    G_CUSTOMER.CUSTOMER_NAME,\n"); // 27
+        sql.append("    G_CONTRACT.CONTRACT,\n"); // 28
+        sql.append("    G_CONTRACT.PRIORITY_RATING,\n"); // 29
+        sql.append("    AC_IDS1.FIRSTNAME, AC_IDS1.LASTNAME, \n"); // 30, 31
+        sql.append("    AC_IDS2.FIRSTNAME, AC_IDS2.LASTNAME, \n"); // 32, 33
+        sql.append("    AC_IDS3.FIRSTNAME, AC_IDS3.LASTNAME, \n"); // 34, 35
+        sql.append("    AC_IDS4.FIRSTNAME, AC_IDS4.LASTNAME \n");  // 36, 37
         sql.append("FROM AM_RECORD\n");
         sql.append("LEFT JOIN G_VENDOR ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n");
         sql.append("                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
@@ -311,30 +304,28 @@ public class AuditDAO {
         sql.append("LEFT JOIN AC_IDS AC_IDS4 ON (AM_RECORD.INSP_BY = AC_IDS4.LOGINID)\n");
         for ( String join : qOptions.getJoins() ) {
             sql.append(join);
+            sql.append("\n");
         }
         sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C')\n");
         sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n");
-        if ( restrictSupplier != null ) {
-            sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");
-        }
+        sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");
         sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
         sql.append("AND (AUDIT_TYPE IN (:auditTypes))\n");
         for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
+            sql.append("\n");
         }
         sql.append("ORDER BY AM_RECORD.AUDIT_TYPE");
         Session session = sessionFactory.getCurrentSession();
         System.out.println(sql.toString());
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        if ( restrictSupplier != null ) { 
-            query.setParameterList("supplier", suppliers);
-        }
+        query.setParameterList("supplier", suppliers);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("auditTypes", auditTypes);
-        Map<String, List> vars = qOptions.getVariables();
+        Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
-            query.setParameter(key, vars.get(key));
+            query.setParameterList(key, vars.get(key));
         }
         
         List<Object[]> queryResponse = query.list();
@@ -370,10 +361,10 @@ public class AuditDAO {
             audit.setCustomerName((String) item[27]);
             audit.setContract((String) item[28]);
             audit.setPriorityRating((String) item[29]);
-            audit.setAssignedToName((String) item[30]);
-            audit.setAuditperformedByName((String) item[31]);
-            audit.setToBeAuditedName((String) item[32]);
-            audit.setInspByName((String) item[33]);
+            audit.setAssignedToName((String)item[30] + " " + (String)item[31]);
+            audit.setAuditperformedByName((String)item[32] + " " + (String)item[33]);
+            audit.setToBeAuditedName((String)item[34] + " " + (String)item[35]);
+            audit.setInspByName((String)item[36] + " " + (String)item[37]);
             response.add(audit);
         }
 
@@ -384,30 +375,23 @@ public class AuditDAO {
         List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
         if (suppliers != null && !suppliers.isEmpty() && businessUnit != null && auditTypes != null) {
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");
-            sql.append("    AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, \n");
-            sql.append("    AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, \n");
-            sql.append("    AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, \n");
-            sql.append("    AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, \n");
-            sql.append("    AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, \n");
-            sql.append("    AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, \n");
-            sql.append("    AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, \n");
-            sql.append("    AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n");
-            sql.append("    G_VENDOR.V_NAME,\n");
-            sql.append("    G_CUSTOMER.CUSTOMER_NAME,\n");
-            sql.append("    G_CONTRACT.CONTRACT,\n");
-            sql.append("    G_CONTRACT.PRIORITY_RATING,\n");
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  AC_IDS1.FIRSTNAME || ' ' || AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n");
-                sql.append("         AC_IDS2.FIRSTNAME || ' ' || AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n");
-                sql.append("         AC_IDS3.FIRSTNAME || ' ' || AC_IDS3.LASTNAME AS TO_BE_AUDITED_FULLNAME,\n");
-                sql.append("         AC_IDS4.FIRSTNAME || ' ' || AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n");
-            } else {
-                sql.append("  AC_IDS1.FIRSTNAME + ' ' + AC_IDS1.LASTNAME AS ASSIGN_TO_FULLNAME,\n");
-                sql.append("         AC_IDS2.FIRSTNAME + ' ' + AC_IDS2.LASTNAME AS AUDIT_BY_FULLNAME,\n");
-                sql.append("         AC_IDS3.FIRSTNAME + ' ' + AC_IDS3.LASTNAME AS TO_BE_AUDITED_FULLNAME,\n");
-                sql.append("         AC_IDS4.FIRSTNAME + ' ' + AC_IDS4.LASTNAME AS COMPLETED_BY_FULLNAME\n");
-            }
+            sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
+            sql.append("    AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, \n"); // 3-5
+            sql.append("    AM_RECORD.SUPPLIER, AM_RECORD.PROJECT, AM_RECORD.LOCATION, \n"); // 6-8
+            sql.append("    AM_RECORD.FACTORY_CODE, AM_RECORD.PASS_FAIL, AM_RECORD.INSP_BY, \n"); // 9-11
+            sql.append("    AM_RECORD.ASSIGNED_TO, AM_RECORD.TO_BE_AUDITED, AM_RECORD.BUSINESS_UNIT, \n"); // 12-14
+            sql.append("    AM_RECORD.REVISION, AM_RECORD.AUDIT_PERFORMED_BY, AM_RECORD.PROGRAM_CODE, \n"); // 15-17
+            sql.append("    AM_RECORD.CUSTOMER_NUMBER, AM_RECORD.SITE_CODE, AM_RECORD.SUMMARY, \n"); // 18-20
+            sql.append("    AM_RECORD.SCHEDULE_COMMENTS, AM_RECORD.AUDIT_APPROVED, AM_RECORD.WHO_APPROVED, \n"); // 21-23
+            sql.append("    AM_RECORD.DATE_APPROVED, AM_RECORD.AUDIT_TYPE_REV, \n"); // 24, 25
+            sql.append("    G_VENDOR.V_NAME,\n"); // 26
+            sql.append("    G_CUSTOMER.CUSTOMER_NAME,\n"); // 27
+            sql.append("    G_CONTRACT.CONTRACT,\n"); // 28
+            sql.append("    G_CONTRACT.PRIORITY_RATING,\n"); // 29
+            sql.append("    AC_IDS1.FIRSTNAME, AC_IDS1.LASTNAME, \n"); // 30, 31
+            sql.append("    AC_IDS2.FIRSTNAME, AC_IDS2.LASTNAME, \n"); // 32, 33
+            sql.append("    AC_IDS3.FIRSTNAME, AC_IDS3.LASTNAME, \n"); // 34, 35
+            sql.append("    AC_IDS4.FIRSTNAME, AC_IDS4.LASTNAME \n");  // 36, 37
             sql.append("FROM AM_RECORD\n");
             sql.append("LEFT JOIN G_VENDOR ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n");
             sql.append("                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");
@@ -464,10 +448,10 @@ public class AuditDAO {
                 audit.setCustomerName((String) item[27]);
                 audit.setContract((String) item[28]);
                 audit.setPriorityRating((String) item[29]);
-                audit.setAssignedToName((String) item[30]);
-                audit.setAuditperformedByName((String) item[31]);
-                audit.setToBeAuditedName((String) item[32]);
-                audit.setInspByName((String) item[33]);
+                audit.setAssignedToName((String)item[30] + " " + (String)item[31]);
+                audit.setAuditperformedByName((String)item[32] + " " + (String)item[33]);
+                audit.setToBeAuditedName((String)item[34] + " " + (String)item[35]);
+                audit.setInspByName((String)item[36] + " " + (String)item[37]);
                 response.add(audit);
             }
         }
