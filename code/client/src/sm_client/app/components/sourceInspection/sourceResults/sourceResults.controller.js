@@ -13,6 +13,7 @@ class SourceResultsController extends SourceInspectionController {
         super('sourceResults', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
 
         this.userData = super.getUser().getUserData();
+        this.siResultsData = this.domain.getDomainData();
         this.instructions = "";
         this.inpsectionImage = TRANSPARENT_IMAGE;
         this.sourceResultsGenericName = this.enums.SOURCE_INSPECTION_RESULT_GENERIC_NAME;
@@ -576,8 +577,11 @@ class SourceResultsController extends SourceInspectionController {
             saveInspectionRowRequestDTO: null,
             failedCriteria: this.failedCriteria,
             siRecordData: {
-                poNumber : this.data.riRecord.poNumber,
-                partNumber : this.data.riRecord.partNumber,
+                poNumber: this.data.riRecord.poNumber,
+                supplier: this.data.riRecord.supplier,
+                siteCode: this.data.riRecord.siteCode,
+                releaseNum: this.data.riRecord.releaseNum,
+                partNumber: this.data.riRecord.partNumber,
                 lineNumber:  this.data.riRecord.lineNumber,
                 operationCode: this.data.operation,
                 stepOrder: this.data.stepOrder,

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
 import lodash from 'lodash';
 import GridController from '../../grid/grid.controller';
-import { gridSelectAll, gridSelectRows, gridGetSelectedRowKeys, getToolBarConfig, getGridInstance} from '../../grid/grid.controller';
+import { gridSelectAll, gridSelectRows, gridGetSelectedRowKeys, getToolBarConfig, getGridInstance, gridDoubleClick} from '../../grid/grid.controller';
 
 class SourceNcCriteriaSelectController extends SourceInspectionController {
     constructor(sourceNcCriteriaSelectService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout, ncListService) {
@@ -554,7 +554,8 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
             this.ncRecord.ncPn = this.entryStateParams.siRecordData.partNumber;
             this.ncRecord.ncPo = this.entryStateParams.siRecordData.poNumber;
             this.ncRecord.ncLn = this.entryStateParams.siRecordData.lineNumber;
-            this.ncRecord.ncSupplier = this.userData.restrictSupplier; // need to update (this.entryStateParams.siRecordData.supplier)
+            this.ncRecord.ncSupplier = this.entryStateParams.siRecordData.supplier;
+            this.ncRecord.ncReleaseNum =  this.entryStateParams.siRecordData.releaseNumber;
             this.ncRecord.businessUnit = this.userData.businessUnit;
             this.ncRecord.ncType = this.domain.getNcType().typeCode;
             this.ncRecord.ncTypeRev = this.domain.getNcType().typeRev;
@@ -563,7 +564,7 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
             this.ncRecord.ncQtyNc = this.selectedCritUnqSerials().length;
             this.ncRecord.ncLotQty = this.selectedfailedCritData.length;
             this.ncRecord.ncQtyInsp = this.selectedfailedCritData.length; // need to discuss
-            this.ncRecord.siteCode = this.userData.restrictSupplierSite;
+            this.ncRecord.siteCode = this.entryStateParams.siRecordData.siteCode;
             this.ncRecord.customerNumber = this.userData.restrictCustomer;
             this.ncRecord.modLinkSn = this.entryStateParams.siRecordData.risn;
             this.ncRecord.ncRecNum = "SRC"+this.entryStateParams.siRecordData.risn;
