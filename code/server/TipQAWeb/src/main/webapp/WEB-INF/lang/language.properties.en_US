@@ -862,7 +862,7 @@ DATE_MRP_NEEDED = Date MRP Needed
 QUANTITY_SCRAPPED = Quantity Scrapped
 CREATE_SOURCE_INSP = Create Source Inspection
 ENTER_VALID_PO_POLINE = Please enter valid PO, Release and PO Line Numbers.
-INSPQTY = Insprection Quantity
+INSPQTY = Inspection Quantity
 INSPQTY_NOT_GT = Insprection Quantity must not be greater than
 QTY_NOT_AVAILABLE_FOR_INSP = Quantity is not available for Inspection
 INSP_QTY_REQ = Inspection Quantity is required
@@ -876,7 +876,7 @@ INSPECTION_QTY = Inspection
 PASS = Pass
 FAIL = Fail
 INSTRUCTIONS = Instructions
-DATE_SCHEDULING = Date Scheduling
+DATE_SCHEDULING = Inspection Due Date
 
 
 #SOURCE_INSPECTION_SERIAL
