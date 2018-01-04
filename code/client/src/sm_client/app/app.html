@@ -234,20 +234,35 @@
                                 </a>
                             </li>
                         </ul>
-                    </li> 
-                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
-                        <!--<a ui-sref="{{vm.userData.restrictSupplier?'app.auditprocess.auditlist':'app.auditprocess.audittypelist'}}">
-                        <i class="fa fa-search-plus"></i>
-                        <span class="title">Audit Management</span>
-                    </a>-->
-                        <a ng-if="!vm.userData.isWebAdmin" ui-sref="app.auditprocess.auditlist">
-                        <i class="glyphicon glyphicon-edit"></i>
-                        <span class="title">Audit Management</span>
-                    </a>
-                        <a ng-if="vm.userData.isWebAdmin" ui-sref="app.auditprocess.audittypelist">
-                        <i class="glyphicon glyphicon-edit"></i>
-                        <span class="title">Audit Management</span>
-                    </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript:;" class="nav-link nav-toggle">
+                            <i class="glyphicon glyphicon-edit"></i>
+                            <span class="title">Audit Management</span>
+                            <span class="arrow "></span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
+                                <!--<a ui-sref="{{vm.userData.restrictSupplier?'app.auditprocess.auditlist':'app.auditprocess.audittypelist'}}">
+                                    <i class="fa fa-search-plus"></i>
+                                    <span class="title">Audit Management</span>
+                                </a>-->
+                                    <a ng-if="!vm.userData.isWebAdmin" ui-sref="app.auditprocess.auditlist">
+                                    <i class="glyphicon glyphicon-edit"></i>
+                                    <span class="title">Audit Process</span>
+                                </a>
+                                    <a ng-if="vm.userData.isWebAdmin" ui-sref="app.auditprocess.audittypelist">
+                                    <i class="glyphicon glyphicon-edit"></i>
+                                    <span class="title">Audit Process</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a ui-sref="app.auditscheduling.a">
+                                    <i class="glyphicon glyphicon-edit"></i>
+                                    <span class="title">Audit Scheduling</span>
+                                </a>
+                            </li>
+                        </ul>
                     </li>
                     <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.CAfrmCaProcess1 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
                         <a ui-sref="app.correctiveaction.calist">
