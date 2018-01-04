@@ -3,6 +3,7 @@ import angular from 'angular';
 import './nonconformance/nonconformance';
 import './woList/woList';
 import './auditprocess/auditprocess'
+import './auditscheduling/auditscheduling'
 import './supplierCategory/supplierCategory'
 import './codeMaintenance/codeMaintenance'
 import './auditAdministration/auditAdministration'
@@ -19,6 +20,7 @@ import ComponentController from './components.controller';
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.auditprocess',
+    'app.auditscheduling',
     'woList',
     "app.suppliercategory",
     'app.codemaintenance',
