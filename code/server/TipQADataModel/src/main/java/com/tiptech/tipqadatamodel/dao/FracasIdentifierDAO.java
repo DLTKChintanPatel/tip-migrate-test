@@ -38,7 +38,7 @@ public class FracasIdentifierDAO {
         businessUnitList.add(record.getParentBu());
         Criteria cr = session.createCriteria(GFracasIdentifier.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rStatus));
         List<GFracasIdentifier> fracasIdentifierList = cr.list();
         return fracasIdentifierList;     
     }

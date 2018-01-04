@@ -31,7 +31,7 @@ public class FracasIdentifierService {
     
     public FracasIdentifierListResponseDTO getActiveorDeactiveFracasIdentifiersList(BaseRequestDTO req) {
         FracasIdentifierListResponseDTO response = new FracasIdentifierListResponseDTO();
-        List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(req.getBusinessUnit(), req.getRStatus());
+        List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(req.getBusinessUnit(), req.getrStatus());
         response.setgFracasIdentifierList(fracasIdentifierList);
         return response;
     }
