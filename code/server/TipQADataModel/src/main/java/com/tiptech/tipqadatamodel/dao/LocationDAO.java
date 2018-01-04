@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -65,6 +66,23 @@ public class LocationDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("appliesToGt", "T"));
+        List<GLocationCodes> locationCodes = cr.list();
+        return locationCodes;     
+    }
+    
+     public List<GLocationCodes> getLocationCodesBasedOnModule(String businessUnit, String module) {
+        Session session = sessionFactory.getCurrentSession();
+        GBusinessUnit record = businessUnitDAO.getGBusinessUnit(businessUnit);
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(record.getParentBu());
+        Criteria cr = session.createCriteria(GLocationCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(module) && module.equals("AM")){
+            cr.add(Restrictions.eq("appliesToAm", "T"));
+        }
+        
         List<GLocationCodes> locationCodes = cr.list();
         return locationCodes;     
     }

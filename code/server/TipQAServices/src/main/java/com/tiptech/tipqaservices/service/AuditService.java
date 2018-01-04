@@ -28,9 +28,9 @@ import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
-import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
@@ -50,13 +50,13 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.AMAuditTypeCommCritDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
@@ -79,7 +79,6 @@ import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
-import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import java.math.BigDecimal;
 import java.net.UnknownHostException;
@@ -270,6 +269,7 @@ public class AuditService {
         response.setAuditResponseDTO(resultList); 
         return response;
     }
+    
     public AmTypeListResponseDTO getAvailableAmTypeForView() {
         
         AmTypeListResponseDTO response = new AmTypeListResponseDTO();
@@ -1021,6 +1021,51 @@ public class AuditService {
             updatedListOfPartGroupToCommonCrit.add(amPartGroupToCritUpdate);
         }
         response.setAuditPgrpToCommonCritList(updatedListOfPartGroupToCommonCrit);
+        return response;
+    }
+    
+    public AuditSchedulingQueryResponseDTO getAuditSchedulingList(AuditSchedulingQueryRequestDTO request){
+        AuditSchedulingQueryResponseDTO response = new AuditSchedulingQueryResponseDTO();
+//        List<String> availableAuditTypes = auditDAO.getAvailableAuditTypes(request.getBusinessUnit());
+//        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+//        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
+//        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");//            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AuditSchedulingListResponseDTO> tempList = auditDAO.getAuditSchedulingList(request, businessUnitList);
+//        List<AuditListResultDTO> resultList = new ArrayList<>();
+//        for(AuditListResultDTO audit: tempList){
+//            boolean isAllowedToView = true;
+//            List<String> partNumbers = new ArrayList<>();
+//            if(partNumbers.size()>0){
+//                for(String partNumber: partNumbers){
+//                    if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
+//                        isAllowedToView = false;
+//                    }
+//                }
+//            }
+//            if(isAllowedToView){
+//                resultList.add(audit);
+//            }
+//        }sdsdi,.lfnghs
+//        HashMap<String, String> auditTypesAvailableToViewOnly = new HashMap<>();
+//        
+//        //AuditTypes which are available to view and/or edit
+//        for(String key: auditTypesToView){
+//            auditTypesAvailableToViewOnly.put(key, key);    //Key and value both are samejfggvybnyg
+//        }
+//        
+//        //Keep AuditTypes which are available to view only(not available for edit)
+//        for(String key: auditTypesToEdit){
+//            auditTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+//        }
+//        for(AuditListResultDTO audit : resultList){
+//            if (auditTypesAvailableToViewOnly.containsKey(audit.getAuditType())) {
+//                audit.setIsAuditViewOnly(Boolean.TRUE); 
+//            }else{
+//                audit.setIsAuditViewOnly(Boolean.FALSE);
+//            }
+//        }
+        response.setAuditSchedulingListResponse(tempList); 
         return response;
     }
 
