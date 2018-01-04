@@ -48,12 +48,9 @@ public class DashboardService {
     
     @Autowired
     GDashboardChartDAO gDashboardChartDAO;
-    
-    @Autowired
-    FileUtils fileUtils;
-    
+        
     public String createKpiBuilderConfig(){
-        return fileUtils.readFileToString(context.getRealPath("") + File.separator + "kpiBuilder.json");
+        return FileUtils.readFileToString(context.getRealPath("") + File.separator + "kpiBuilder.json");
     }
     
     public void getQueries(String loginId, String businessUnit) throws SQLException {

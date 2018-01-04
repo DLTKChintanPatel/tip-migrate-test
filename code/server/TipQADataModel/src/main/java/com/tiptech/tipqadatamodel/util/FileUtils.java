@@ -20,13 +20,11 @@ import org.springframework.stereotype.Component;
  *
  * @author prashant
  */
-@Component(value="FileUtils")
-@Scope("Singleton")
-public class FileUtils {
+public final class FileUtils {
     
     final static Logger logger = LogManager.getLogger(FileUtils.class);
     
-    public String readFileToString(String filePath) {
+    public static String readFileToString(String filePath) {
         StringBuilder contentBuilder = new StringBuilder();
  
         try (Stream<String> stream = Files.lines( Paths.get(filePath), StandardCharsets.UTF_8)) {
