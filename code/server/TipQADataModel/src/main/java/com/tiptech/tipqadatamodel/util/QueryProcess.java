@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.Level;
 
 /**
  *
@@ -88,7 +89,7 @@ public final class QueryProcess {
         Set<String> tj = new HashSet();
         List<String> joins = new ArrayList();
         List<String> criteria = new ArrayList();
-        try {
+        /*try {
             StringReader sr = new StringReader(options);
             ObjectMapper objectMapper = new ObjectMapper();
             Query q = objectMapper.readValue(sr, Query.class);
@@ -126,12 +127,45 @@ public final class QueryProcess {
         }
         catch(Exception e) {
             //
-        }
+        }*/
         for ( String temp : tj ) {
             joins.add(temp);
         }
         
         QueryOptionsDTO result = new QueryOptionsDTO(joins, criteria);
         return result;
+    }
+    
+    public static String getQueryFromJson(String jsonString) {
+        return getQueryFromJson(jsonString, "");
+    }
+    
+    public static String getQueryFromJson(String jsonString, String parentBU) {
+    
+        QueryOptionsDTO opt = buildOptions(jsonString);
+        
+        StringBuilder sql = new StringBuilder(8192);
+        sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER \n");     //  0              
+        sql.append("FROM G_VENDOR \n");
+        
+        for ( String join : opt.getJoins() ) {
+            sql.append(join);
+            sql.append("\n");
+        }
+        
+        sql.append("WHERE G_VENDOR.R_STATUS = 'A' \n");
+        
+        if ( StringUtils.isEmpty(parentBU) ) {
+            sql.append("AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
+        } else {
+            sql.append("AND (G_VENDOR.BUSINESS_UNIT = :businessUnit OR G_VENDOR.BUSINESS_UNIT = :parentBU) \n");    
+        }
+        
+        for ( String crit : opt.getCriteria() ) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        
+        return sql.toString();
     }
 }

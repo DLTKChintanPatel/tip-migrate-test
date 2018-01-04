@@ -5,10 +5,14 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.util.Query;
+import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.QuerySaveRequestDTO;
@@ -17,9 +21,14 @@ import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
+import java.io.StringReader;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,10 +53,13 @@ public class QueryService {
     
     public QuerySetupResponseDTO getQuerySetup(QuerySetupRequestDTO req) throws Exception {
         QuerySetupResponseDTO response = new QuerySetupResponseDTO();
-        Set<String> needed = new HashSet<>();
-        List<QField> temp = queryDAO.getQueryFields(req.getQueryType(), needed);
+        Set<String> opNeeded = new HashSet<>();
+        List<QField> temp = queryDAO.getQueryFields(req.getQueryType());
         response.setFields(temp);
-        List<QOperation> top = queryDAO.getQueryOperations(needed, userInfo.getBusinessUnit());
+        for ( QField qf : temp ) {
+            opNeeded.add(qf.getqOpGroupName());
+        }
+        List<QOperation> top = queryDAO.getQueryOperations(opNeeded, userInfo.getBusinessUnit());
         response.setOperations(top);
         
         return response;
@@ -76,5 +88,92 @@ public class QueryService {
         }
         response.setSuccess(result);
         return response;
+    }
+    
+    public QueryOptionsDTO processQuery(QSavedQuery sq) {
+        return processQuery(sq.getqType(), sq.getConditions());
+    }
+    
+    public QueryOptionsDTO processQuery(String queryType, String conditions) {
+        QueryOptionsDTO response = new QueryOptionsDTO();
+        List<String> joins = new ArrayList();
+        List<String> criteria = new ArrayList();
+        Map<String,List> variables = new HashMap<>();
+        String busUnit = userInfo.getBusinessUnit();
+        int varCnt = 0;
+        Set<String> tj = new HashSet();
+        
+        try {
+            StringReader sr = new StringReader(conditions);
+            ObjectMapper objectMapper = new ObjectMapper();
+            Query q = objectMapper.readValue(sr, Query.class);
+            
+            for ( QueryCriteria crit : q.getConditions() ) {
+                QField field = queryDAO.getFieldById(new Long(crit.getColumnValue()));
+                String colName = field.getDbField();
+                QOperation op = queryDAO.getOpById(crit.getOperationValue());
+                String template = op.getTemplate();
+                List value = null;
+                if ( op.getId().contains("-") ) {
+                    Set<String> opNeeded = new HashSet<>();
+                    opNeeded.add(op.getqOpGroupName());
+                    List<QOperation> opList = queryDAO.getQueryOperations(opNeeded, busUnit);
+                    for ( QOperation qop : opList ) {
+                        if ( qop.getId().equals(op.getId()) ) {
+                            value = new ArrayList<String>();
+                            value.add(qop.getDisplayKey());
+                            break;
+                        }
+                    }
+                } else {
+                    value = crit.getCriteriaValue();
+                }
+                // add join if needed
+                String[] parts = colName.split("[.]");
+                String join = queryDAO.getJoin(queryType, parts[0]);
+                if ( !StringUtils.isEmpty(join) ) {
+                    tj.add(join);
+                }
+                // add variables if needed
+                String key = null;
+                if ( op.getValueType().endsWith("list") ) {
+                    // add a variable and value pair
+                    varCnt++;
+                    key = "QC" + Integer.toString(varCnt);
+                    variables.put(key, value);
+                }
+                
+                // build criteria string
+                StringBuilder newCrit = new StringBuilder(100);
+                newCrit.append("AND ");
+                template = template.replace("col", colName);
+                String temp = "";
+                if ( value != null && value.size() > 0 ) {
+                    if ( op.getqOpGroupName().equals("text") ) {
+                        if ( key == null ) {
+                            temp = ( (String) value.get(0)).replace("'", "''");
+                        } else {
+                            temp = ":" + key;
+                        }
+                    } else {
+                        temp = value.get(0).toString();
+                    }
+                    template = template.replace("snip", temp);
+                }
+                newCrit.append(template);
+                newCrit.append(" ");
+                criteria.add(newCrit.toString());
+                
+            }
+        }
+        catch(Exception e) {
+            //
+        }
+        for ( String temp : tj ) {
+            joins.add(temp);
+        }
+        
+        QueryOptionsDTO result = new QueryOptionsDTO(joins, criteria, variables);
+        return result;
     }
 }

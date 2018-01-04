@@ -6,7 +6,9 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -15,10 +17,30 @@ import java.util.List;
 public class QueryOptionsDTO {
     private List<String> joins;
     private List<String> criteria;
+    private Map<String,List> lists;
     
     public QueryOptionsDTO() {
         this.joins = new ArrayList();
         this.criteria = new ArrayList();
+        this.lists = new HashMap();
+    }
+    
+    public QueryOptionsDTO(List<String> joins, List<String> criteria, Map<String,List> variables) {
+        if ( joins != null ) {
+            this.joins = joins;
+        } else {
+            this.joins = new ArrayList();
+        }
+        if ( criteria != null ) {
+            this.criteria = criteria;
+        } else {
+            this.criteria = new ArrayList();
+        }
+        if ( variables != null ) {
+            this.lists = variables;
+        } else {
+            this.lists = new HashMap();
+        }
     }
     
     public QueryOptionsDTO(List<String> joins, List<String> criteria) {
@@ -32,6 +54,7 @@ public class QueryOptionsDTO {
         } else {
             this.criteria = new ArrayList();
         }
+        this.lists = new HashMap();
     }
 
     public List<String> getJoins() {
@@ -49,5 +72,13 @@ public class QueryOptionsDTO {
     public void setCriteria(List criteria) {
         this.criteria = criteria;
     }
+
+    public Map<String, List> getLists() {
+        return lists;
+    }
     
+    public void setLists(Map<String, List> lists) {
+        this.lists = lists;
+    }
+
 }

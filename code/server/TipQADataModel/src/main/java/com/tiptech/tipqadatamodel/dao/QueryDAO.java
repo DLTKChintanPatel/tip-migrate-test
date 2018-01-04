@@ -6,10 +6,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.QField;
+import com.tiptech.tipqadatamodel.domain.QJoin;
 import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
-import java.sql.Clob;
+import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -41,51 +42,49 @@ public class QueryDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
+    static Map<Long, QField> allField = new ConcurrentHashMap<>();
+    static Map<String, QOperation> allOps = new ConcurrentHashMap<>();
     static Map<String, List<QField>> fieldMap = new ConcurrentHashMap<>();
     static Map<String, List<QOperation>> opMap = new ConcurrentHashMap<>();
     static Map<String, QOpGroup> groupMap = new ConcurrentHashMap<>();
     
-    public List<QField> getQueryFields(String queryType, Set<String> needed) throws Exception {
+    private void loadAllFields() {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(QField.class);
+        List<QField> items = (List<QField>) cr.list();
+        for ( QField qf : items ) {
+            if ( ! QueryDAO.allField.containsKey(qf.getId()) ) {
+                QueryDAO.allField.put(qf.getId(), qf);
+            }
+        }
+    }
+    
+    private void loadStaticOps() {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(QOperation.class);
+        List<QOperation> items = (List<QOperation>) cr.list();
+        for ( QOperation qop : items ) {
+            if ( ! QueryDAO.allOps.containsKey(qop.getId()) ) {
+                QueryDAO.allOps.put(qop.getId(), qop);
+            }
+        }
+    }
+    
+    public List<QField> getQueryFields(String queryType) throws Exception {
         List<QField> response = QueryDAO.fieldMap.get(queryType);
         if ( response == null ) {
-            StringBuffer sb = new StringBuffer(1024);
-            sb.append("SELECT Q_FIELD.ID, \n");
-            sb.append("Q_FIELD.DISPLAY_KEY, \n");
-            sb.append("Q_FIELD.GROUPING_KEY, \n");
-            sb.append("Q_FIELD.Q_OP_GROUP_NAME, \n");
-            sb.append("Q_FIELD.DB_FIELD \n");
-            sb.append("FROM Q_FIELD \n");
-            sb.append("INNER JOIN Q_TYPE_FIELDS on Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n");
-            sb.append("WHERE Q_TYPE_FIELDS.Q_TYPE = :qType \n");
-            sb.append("ORDER BY Q_FIELD.ID");
-            String sql = sb.toString();
-
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql)
-                    .addScalar("ID", StandardBasicTypes.LONG)
-                    .addScalar("DISPLAY_KEY", StandardBasicTypes.STRING)
-                    .addScalar("GROUPING_KEY", StandardBasicTypes.STRING)
-                    .addScalar("Q_OP_GROUP_NAME", StandardBasicTypes.STRING)
-                    .addScalar("DB_FIELD", StandardBasicTypes.STRING);
-            query.setParameter("qType", queryType);
+            Criteria cr = session.createCriteria(QTypeFields.class);
+            cr.add(Restrictions.eq("qType", queryType));
+            List<QTypeFields> items = (List<QTypeFields>) cr.list();
             response = new ArrayList<>();
-            List<Object[]> items = query.list();
-            for ( Object[] item : items ) {
-                QField qf = new QField();
-                qf.setId((Long)item[0]);
-                qf.setDisplayKey((String)item[1]);
-                qf.setGroupingKey((String)item[2]);
-                qf.setqOpGroupName((String)item[3]);
-                qf.setDbField((String)item[4]);
-                needed.add(qf.getqOpGroupName());
-                response.add(qf);
+            for ( QTypeFields item : items ) {
+                QField qf = getFieldById(item.getqFieldId());
+                if ( qf != null ) {
+                    response.add(qf);
+                }
             }
             QueryDAO.fieldMap.put(queryType, response);
-        } else {
-            // build needed
-            for ( QField qf : response ) {
-                needed.add(qf.getqOpGroupName());
-            }
         }
         return response;
     }
@@ -224,6 +223,44 @@ public class QueryDAO {
             throw e; 
         } 
         return isSuccess;
+    }
+    
+    public QField getFieldById(Long id) {
+        QField response = QueryDAO.allField.get(id);
+        if ( response == null ) {
+            loadAllFields();
+            response = QueryDAO.allField.get(id);
+        }
+        return response;
+    }
+    
+    public QOperation getOpById(String id) {
+        QOperation qop = null;
+        int idx = id.indexOf("-");
+        if ( idx > 0 ) {
+            String groupName = id.substring(0, idx);
+            QOpGroup og = getOpGroup(groupName);
+            qop = new QOperation();
+            qop.setId(id);
+            qop.setTemplate(og.getTemplate());
+            qop.setqOpGroupName(groupName);
+        } else {
+            qop = QueryDAO.allOps.get(id);
+            if ( qop == null ) {
+                loadStaticOps();
+                qop = QueryDAO.allOps.get(id);
+            }
+        }
+        return qop;
+    }
+    
+    public String getJoin(String queryType, String tableName) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(QJoin.class);
+        cr.add(Restrictions.eq("qType", queryType));
+        cr.add(Restrictions.eq("joinTable", tableName));
+        QJoin join  = (QJoin) cr.uniqueResult();
+        return join.getJoinText();
     }
     
 }

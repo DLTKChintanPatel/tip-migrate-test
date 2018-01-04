@@ -451,7 +451,9 @@ public class UserService {
         userInfo.setSecurityGroups(userLoginResponseDTO.getSecurityGroups());
         userInfo.setDeptResp(userLoginResponseDTO.getDeptResp());
         userInfo.setConsolidatedSecurityGroup(userLoginResponseDTO.getConsolidatedSecurityGroup());
-        
+        List suppliers = new ArrayList();
+        suppliers.addAll(userLoginResponseDTO.getSuppliers());
+        userInfo.setSuppliers(suppliers);
     }
    
     //mob: Added logout to remove GAudit for a loginId

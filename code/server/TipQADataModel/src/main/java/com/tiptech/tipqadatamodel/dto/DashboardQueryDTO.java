@@ -1,0 +1,234 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.SqlQuery;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.io.Serializable;
+import java.util.Date;
+
+/**
+ *
+ * @author prashant
+ */
+public class DashboardQueryDTO extends BaseDTO implements Serializable {
+    
+    private boolean active;
+    private String displayType;
+    private String sqlQuery;
+    private String frequency;
+    
+    private Date lastRunTime;
+    private Date nextStartTime;
+    private int threshold;    
+    private int highAlert;
+    private int lowAlert;
+    private boolean emailOnHighAlert;
+    private boolean emailOnLowAlert;
+    private int highAlarm;
+    private int lowAlarm;
+    private String businessUnit;
+    private String lastModifiedBy;
+    private Date lastModifiedDate;
+
+    Long chartId;
+    String chartName;
+    Long queryId;
+    private boolean addChartToInternalDashboard;
+    private boolean removeChartFromInternalDashboard;
+    private boolean addChartToSupplierDashboard;
+    private boolean removeChartFromSupplierDashboard;
+    
+    
+    
+    
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    public String getDisplayType() {
+        return displayType;
+    }
+
+    public void setDisplayType(String displayType) {
+        this.displayType = displayType;
+    }
+
+    public String getSqlQuery() {
+        return sqlQuery;
+    }
+
+    public void setSqlQuery(String sqlQuery) {
+        this.sqlQuery = sqlQuery;
+    }
+
+    public String getFrequency() {
+        return frequency;
+    }
+
+    public void setFrequency(String frequency) {
+        this.frequency = frequency;
+    }
+
+    public Date getLastRunTime() {
+        return lastRunTime;
+    }
+
+    public void setLastRunTime(Date lastRunTime) {
+        this.lastRunTime = lastRunTime;
+    }
+
+    public Date getNextStartTime() {
+        return nextStartTime;
+    }
+
+    public void setNextStartTime(Date nextStartTime) {
+        this.nextStartTime = nextStartTime;
+    }
+
+    public int getThreshold() {
+        return threshold;
+    }
+
+    public void setThreshold(int threshold) {
+        this.threshold = threshold;
+    }
+
+    public int getHighAlert() {
+        return highAlert;
+    }
+
+    public void setHighAlert(int highAlert) {
+        this.highAlert = highAlert;
+    }
+
+    public int getLowAlert() {
+        return lowAlert;
+    }
+
+    public void setLowAlert(int lowAlert) {
+        this.lowAlert = lowAlert;
+    }
+
+    public boolean isEmailOnHighAlert() {
+        return emailOnHighAlert;
+    }
+
+    public void setEmailOnHighAlert(boolean emailOnHighAlert) {
+        this.emailOnHighAlert = emailOnHighAlert;
+    }
+
+    public boolean isEmailOnLowAlert() {
+        return emailOnLowAlert;
+    }
+
+    public void setEmailOnLowAlert(boolean emailOnLowAlert) {
+        this.emailOnLowAlert = emailOnLowAlert;
+    }
+
+    public int getHighAlarm() {
+        return highAlarm;
+    }
+
+    public void setHighAlarm(int highAlarm) {
+        this.highAlarm = highAlarm;
+    }
+
+    public int getLowAlarm() {
+        return lowAlarm;
+    }
+
+    public void setLowAlarm(int lowAlarm) {
+        this.lowAlarm = lowAlarm;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
+    public Date getLastModifiedDate() {
+        return lastModifiedDate;
+    }
+
+    public void setLastModifiedDate(Date lastModifiedDate) {
+        this.lastModifiedDate = lastModifiedDate;
+    }
+
+    public boolean isAddChartToInternalDashboard() {
+        return addChartToInternalDashboard;
+    }
+
+    public void setAddChartToInternalDashboard(boolean addChartToInternalDashboard) {
+        this.addChartToInternalDashboard = addChartToInternalDashboard;
+    }
+
+    public boolean isRemoveChartFromInternalDashboard() {
+        return removeChartFromInternalDashboard;
+    }
+
+    public void setRemoveChartFromInternalDashboard(boolean removeChartFromInternalDashboard) {
+        this.removeChartFromInternalDashboard = removeChartFromInternalDashboard;
+    }
+
+    public boolean isAddChartToSupplierDashboard() {
+        return addChartToSupplierDashboard;
+    }
+
+    public void setAddChartToSupplierDashboard(boolean addChartToSupplierDashboard) {
+        this.addChartToSupplierDashboard = addChartToSupplierDashboard;
+    }
+
+    public boolean isRemoveChartFromSupplierDashboard() {
+        return removeChartFromSupplierDashboard;
+    }
+
+    public void setRemoveChartFromSupplierDashboard(boolean removeChartFromSupplierDashboard) {
+        this.removeChartFromSupplierDashboard = removeChartFromSupplierDashboard;
+    }
+
+    public String getChartName() {
+        return chartName;
+    }
+
+    public void setChartName(String chartName) {
+        this.chartName = chartName;
+    }
+
+    public Long getQueryId() {
+        return queryId;
+    }
+
+    public void setQueryId(Long queryId) {
+        this.queryId = queryId;
+    }
+
+    public Long getChartId() {
+        return chartId;
+    }
+
+    public void setChartId(Long chartId) {
+        this.chartId = chartId;
+    }
+
+    
+    
+}
