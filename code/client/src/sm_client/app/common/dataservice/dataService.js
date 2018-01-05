@@ -1134,6 +1134,11 @@ class DataService {
         }
     }
 
+    // Audit Scheduling Server Calls
+    auditSchedulingQuery(params){
+        return this.doPut('audit/amSchedulingGetList', params);        
+    }
+
     // Audit Maintenance/Administration Server Calls
 
     getCommodityListForCommToCommonRel(params){

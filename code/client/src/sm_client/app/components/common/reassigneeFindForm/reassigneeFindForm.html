@@ -21,7 +21,7 @@
                     <div class="row" id="commentSection">
                         <div class="col-sm-12 "> 
                             <div ng-attr-title="{{vm.lang.OK }}" class="fixed-length" style="width: 160px;"> {{ vm.lang.ENTER_REASSIGNMENT_COMMENT }}</div>
-                            <textarea id="reassignCmntTextArea" ng-model="vm.reassignComntText" class="form-control"></textarea>
+                            <textarea id="reassignCmntTextArea" ng-model="vm.reassignComntText" ng-change="vm.commentTextChanged()" class="form-control"></textarea>
                         </div>
                     </div>
                 </div>
