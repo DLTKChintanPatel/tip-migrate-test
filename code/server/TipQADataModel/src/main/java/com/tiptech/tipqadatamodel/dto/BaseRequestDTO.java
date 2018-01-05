@@ -5,7 +5,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
  *
@@ -14,7 +13,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class BaseRequestDTO extends BaseDTO {
 
     private String businessUnit;
-    private String RStatus;
+    private String rStatus;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -24,12 +23,14 @@ public class BaseRequestDTO extends BaseDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getRStatus() {
-        return RStatus;
+    public String getrStatus() {
+        return rStatus;
     }
 
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
+
+    
    
 }

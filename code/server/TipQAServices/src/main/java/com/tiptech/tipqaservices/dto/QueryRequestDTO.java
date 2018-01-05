@@ -1,0 +1,40 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+/**
+ *
+ * @author Paul
+ */
+public class QueryRequestDTO {
+    private String queryType;
+    private String conditions;
+    
+    public QueryRequestDTO() {
+    }
+    
+    public QueryRequestDTO(String queryType, String conditions) {
+        this.queryType = queryType;
+        this.conditions = conditions;
+    }
+
+    public String getQueryType() {
+        return queryType;
+    }
+
+    public void setQueryType(String queryType) {
+        this.queryType = queryType;
+    }
+
+    public String getConditions() {
+        return conditions;
+    }
+
+    public void setConditions(String conditions) {
+        this.conditions = conditions;
+    }
+    
+}

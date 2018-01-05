@@ -28,9 +28,9 @@ import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
-import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritReactivateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
@@ -46,17 +46,18 @@ import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.AMAuditTypeCommCritDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
@@ -74,12 +75,12 @@ import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
-import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import java.math.BigDecimal;
 import java.net.UnknownHostException;
@@ -89,10 +90,12 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -134,6 +137,9 @@ public class AuditService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private QueryService queryService;
     
     @Autowired
     private MemoService memoService;
@@ -226,13 +232,61 @@ public class AuditService {
         return memoResponse;
     }
     
+    public AuditListResponseDTO queryAuditList(QueryRequestDTO req){
+        AuditListResponseDTO response = new AuditListResponseDTO();
+        
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
+        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
+        if ( auditTypesToView == null || auditTypesToView.isEmpty() ) {
+            throw new NullPointerException("No audit types are viewable");
+        }
+        
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        
+        List<AuditListResultDTO> tempList = auditDAO.queryAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions);
+        List<AuditListResultDTO> resultList = new ArrayList<>();
+        
+        for(AuditListResultDTO audit: tempList){
+            boolean isAllowedToView = true;
+            List<String> partNumbers = new ArrayList<>();
+            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
+            if(partNumbers.size()>0){
+                for(String partNumber: partNumbers){
+                    if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
+                        isAllowedToView = false;
+                    }
+                }
+            }
+            if(isAllowedToView){
+                resultList.add(audit);
+            }
+        }
+        
+        // Get set of those which are ONLY view
+        Set<String> auditTypesAvailableToViewOnly = new HashSet<>();
+        auditTypesAvailableToViewOnly.addAll(auditTypesToView);
+        auditTypesAvailableToViewOnly.removeAll(auditTypesToEdit);
+        
+        for(AuditListResultDTO audit : resultList){
+            if ( auditTypesAvailableToViewOnly.contains(audit.getAuditType()) ) {
+                audit.setIsAuditViewOnly(Boolean.TRUE); 
+            } else {
+                audit.setIsAuditViewOnly(Boolean.FALSE);
+            }
+        }
+        response.setAuditResponseDTO(resultList); 
+        
+        return response;
+    }
+    
     public AuditListResponseDTO getAuditList(AuditListRequestDTO request){
         AuditListResponseDTO response = new AuditListResponseDTO();
 //        List<String> availableAuditTypes = auditDAO.getAvailableAuditTypes(request.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(request.getSuppliers(), request.getBusinessUnit(), auditTypesToView);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView);
         List<AuditListResultDTO> resultList = new ArrayList<>();
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
@@ -249,19 +303,13 @@ public class AuditService {
                 resultList.add(audit);
             }
         }
-        HashMap<String, String> auditTypesAvailableToViewOnly = new HashMap<>();
+        // Get set of those which are ONLY view
+        Set<String> auditTypesAvailableToViewOnly = new HashSet<>();
+        auditTypesAvailableToViewOnly.addAll(auditTypesToView);
+        auditTypesAvailableToViewOnly.removeAll(auditTypesToEdit);
         
-        //AuditTypes which are available to view and/or edit
-        for(String key: auditTypesToView){
-            auditTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
-        }
-        
-        //Keep AuditTypes which are available to view only(not available for edit)
-        for(String key: auditTypesToEdit){
-            auditTypesAvailableToViewOnly.remove(key);    //Key and value both are same
-        }
         for(AuditListResultDTO audit : resultList){
-            if (auditTypesAvailableToViewOnly.containsKey(audit.getAuditType())) {
+            if (auditTypesAvailableToViewOnly.contains(audit.getAuditType())) {
                 audit.setIsAuditViewOnly(Boolean.TRUE); 
             }else{
                 audit.setIsAuditViewOnly(Boolean.FALSE);
@@ -270,6 +318,7 @@ public class AuditService {
         response.setAuditResponseDTO(resultList); 
         return response;
     }
+    
     public AmTypeListResponseDTO getAvailableAmTypeForView() {
         
         AmTypeListResponseDTO response = new AmTypeListResponseDTO();
@@ -1021,6 +1070,51 @@ public class AuditService {
             updatedListOfPartGroupToCommonCrit.add(amPartGroupToCritUpdate);
         }
         response.setAuditPgrpToCommonCritList(updatedListOfPartGroupToCommonCrit);
+        return response;
+    }
+    
+    public AuditSchedulingQueryResponseDTO getAuditSchedulingList(AuditSchedulingQueryRequestDTO request){
+        AuditSchedulingQueryResponseDTO response = new AuditSchedulingQueryResponseDTO();
+//        List<String> availableAuditTypes = auditDAO.getAvailableAuditTypes(request.getBusinessUnit());
+//        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+//        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
+//        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");//            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<AuditSchedulingListResponseDTO> tempList = auditDAO.getAuditSchedulingList(request, businessUnitList);
+//        List<AuditListResultDTO> resultList = new ArrayList<>();
+//        for(AuditListResultDTO audit: tempList){
+//            boolean isAllowedToView = true;
+//            List<String> partNumbers = new ArrayList<>();
+//            if(partNumbers.size()>0){
+//                for(String partNumber: partNumbers){
+//                    if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
+//                        isAllowedToView = false;
+//                    }
+//                }
+//            }
+//            if(isAllowedToView){
+//                resultList.add(audit);
+//            }
+//        }sdsdi,.lfnghs
+//        HashMap<String, String> auditTypesAvailableToViewOnly = new HashMap<>();
+//        
+//        //AuditTypes which are available to view and/or edit
+//        for(String key: auditTypesToView){
+//            auditTypesAvailableToViewOnly.put(key, key);    //Key and value both are samejfggvybnyg
+//        }
+//        
+//        //Keep AuditTypes which are available to view only(not available for edit)
+//        for(String key: auditTypesToEdit){
+//            auditTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+//        }
+//        for(AuditListResultDTO audit : resultList){
+//            if (auditTypesAvailableToViewOnly.containsKey(audit.getAuditType())) {
+//                audit.setIsAuditViewOnly(Boolean.TRUE); 
+//            }else{
+//                audit.setIsAuditViewOnly(Boolean.FALSE);
+//            }
+//        }
+        response.setAuditSchedulingListResponse(tempList); 
         return response;
     }
 

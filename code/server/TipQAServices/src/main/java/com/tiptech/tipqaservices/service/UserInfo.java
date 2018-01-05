@@ -39,6 +39,7 @@ public class UserInfo implements Serializable {
     private Map allowDenyMap;
     private String deptResp;
     private AcSecurityGroup consolidatedSecurityGroup;
+    private List suppliers;
     
     final static Logger logger = LogManager.getLogger(UserInfo.class);
     
@@ -161,6 +162,13 @@ public class UserInfo implements Serializable {
     public void setConsolidatedSecurityGroup(AcSecurityGroup consolidatedSecurityGroup) {
         this.consolidatedSecurityGroup = consolidatedSecurityGroup;
     }
-    
+
+    public List getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(List suppliers) {
+        this.suppliers = suppliers;
+    }
     
 }

@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -14,8 +18,14 @@ public class AmRecord  implements java.io.Serializable {
      private long amRecordPk;
      private long amsn;
      private String auditType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date scheduledDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)    
      private Date dateStarted;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)   
      private Date dateCompleted;
      private String auditStatus;
      private String supplier;
@@ -41,11 +51,15 @@ public class AmRecord  implements java.io.Serializable {
      private String toBeAudited;
      private String assigneeNotified;
      private String auditedNotified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private String businessUnit;
      private String startedBy;
      private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private long attachmentGrp2;
      private long revision;
@@ -61,6 +75,8 @@ public class AmRecord  implements java.io.Serializable {
      private String scheduleComments;
      private String auditApproved;
      private String whoApproved;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateApproved;
 
     public AmRecord() {

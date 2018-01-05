@@ -17,12 +17,12 @@ import java.util.Map;
 public class QueryOptionsDTO {
     private List<String> joins;
     private List<String> criteria;
-    private Map<String,List> variables;
+    private Map<String,List> lists;
     
     public QueryOptionsDTO() {
         this.joins = new ArrayList();
         this.criteria = new ArrayList();
-        this.variables = new HashMap();
+        this.lists = new HashMap();
     }
     
     public QueryOptionsDTO(List<String> joins, List<String> criteria, Map<String,List> variables) {
@@ -37,9 +37,9 @@ public class QueryOptionsDTO {
             this.criteria = new ArrayList();
         }
         if ( variables != null ) {
-            this.variables = variables;
+            this.lists = variables;
         } else {
-            this.variables = new HashMap();
+            this.lists = new HashMap();
         }
     }
     
@@ -54,7 +54,7 @@ public class QueryOptionsDTO {
         } else {
             this.criteria = new ArrayList();
         }
-        this.variables = new HashMap();
+        this.lists = new HashMap();
     }
 
     public List<String> getJoins() {
@@ -73,12 +73,12 @@ public class QueryOptionsDTO {
         this.criteria = criteria;
     }
 
-    public Map<String, List> getVariables() {
-        return variables;
+    public Map<String, List> getLists() {
+        return lists;
     }
     
-    public void setVariables(Map<String, List> variables) {
-        this.variables = variables;
+    public void setLists(Map<String, List> lists) {
+        this.lists = lists;
     }
 
 }

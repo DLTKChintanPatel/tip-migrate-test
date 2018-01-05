@@ -5,14 +5,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
  *
  * @author mob
  */
-public class LocationCodeResponseDTO extends BaseDTO {
+public class LocationCodeResponseDTO {
 
     private String locateCode;
     private String locateCodeDesc;
