@@ -1343,6 +1343,10 @@ class DataService {
         return this.doPut('ca/createOrUpdateApproval', params);
     }
 
+    validateApprovedGrp(params){
+        return this.doPut('ca/validateApprovedGrp', params);
+    }
+
     getStandardText(params){
         return this.doPut('ca/standardText', params);
     }
