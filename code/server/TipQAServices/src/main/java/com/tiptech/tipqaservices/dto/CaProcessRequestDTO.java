@@ -19,6 +19,7 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     private String groupId;
     private String caWhoResp;
     private String NA;
+    private long caApprPk;
     Boolean isInternalUser;
     
     public String getNextState() {
@@ -100,5 +101,13 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     public void setNA(String NA) {
         this.NA = NA;
     }
+    
+    public long getCaApprPk() {
+        return caApprPk;
+    }
+
+    public void setCaApprPk(long caApprPk) {
+        this.caApprPk = caApprPk;
+    } 
    
 }

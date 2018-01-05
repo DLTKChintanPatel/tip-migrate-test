@@ -9,10 +9,10 @@ package com.tiptech.tipqadatamodel.domain;
 public class GSecToApprGrp  implements java.io.Serializable {
 
 
-     private long GSecToApprGrpPk;
-     private String securityGroup;
-     private String approvalGroup;
-     private String businessUnit;
+    private long GSecToApprGrpPk;
+    private String securityGroup;
+    private String approvalGroup;
+    private String businessUnit;
 
     public GSecToApprGrp() {
     }
