@@ -31,9 +31,23 @@
   </div>
   <div class="fixed-footer-button">
     <div class="div-display-inline">
-      <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.recordIsViewOnly" ng-click="vm.createSI()">Serial</button>
+      <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.recordIsViewOnly" ng-click="vm.initiateSI()">Initiate</button>
     </div>
   </div>
+</div>
+<!--UserInput model -->
+<div class="modal" id="userInput" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                   <label>"Assign serial numbers to Source Inspection?"</label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.yesInitSi()" style="width: 30px;">Yes</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                </div>
+            </div>
+        </div>
 </div>
 
 <!--Serial Modal-->
