@@ -211,6 +211,31 @@ class ReassigneeFindFormController{
         
     }
 
+    commentTextChanged(){
+        if((fromModuleScreen == "NC" && pageScope.ncType.reasCmntPrmpt == 'T') || (fromModuleScreen == "CA" && pageScope.caType.reasCmntPrmpt == 'T')){
+            if(parentScope.userData.restrictSupplier){
+                if(this.reassignComntText){
+                    this.isNewAssigneeValid = true;
+                }
+                else{
+                    this.isNewAssigneeValid = false;
+                }
+            }else{
+                if(this.reassignComntText){
+                    if(this.newWhoResp){
+                        this.isNewAssigneeValid = true;
+                    }
+                    else{
+                        this.isNewAssigneeValid = false;
+                    }
+                }
+                else{
+                    this.isNewAssigneeValid = true;
+                }
+            }
+        }
+    }
+
     reassignCmntCancelClick(){
         this.reassignComntText ="";
         this.newWhoResp = ""
@@ -244,9 +269,14 @@ class ReassigneeFindFormController{
                 parentScope.createCAApprovalGroup(this.newWhoResp);
         }else{
             // this.clearFieldsForAssigneeFindForm();
-            this.isNewAssigneeValid = true;
-            angular.element('#findAssigneeModel').modal('hide');
-            angular.element('#reassignModel').modal('show');
+            if(this.newWhoResp){
+                this.isNewAssigneeValid = true;
+                angular.element('#findAssigneeModel').modal('hide');
+                angular.element('#reassignModel').modal('show');
+            }else{
+                angular.element('#findAssigneeModel').modal('hide');
+                angular.element('#reassignModel').modal('show');
+            }
         }
     }
 

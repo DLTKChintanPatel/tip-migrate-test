@@ -1,10 +1,14 @@
 'use strict';
 import $log from 'hlog';
 
-const AP = new WeakMap();
+const AS = new WeakMap();
 class AuditSchedulingDomain {
     constructor(){
-        AP.set(this,{});
+        AS.set(this,{});
+    }
+
+    static factory () {
+        return new AuditSchedulingDomain();
     }
 }
 
