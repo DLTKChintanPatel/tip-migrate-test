@@ -12,7 +12,9 @@ import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
@@ -30,6 +32,8 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
@@ -155,6 +159,9 @@ public class AuditService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
     
     @Autowired
     private RecordLockingService recordLockingService;
@@ -1115,6 +1122,22 @@ public class AuditService {
 //            }
 //        }
         response.setAuditSchedulingListResponse(tempList); 
+        return response;
+    }
+
+    public List<AmType> getAuditSchedulingTypeSelect(AuditSchedulingTypeRequestDTO request) throws Exception {
+        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<AcSecurityGroup> securityGroupList = securityDAO.getSecurityGroups(request.getLoginID(), request.getBusinessUnit());
+        List<String> securityGroup = new ArrayList();
+
+        for (AcSecurityGroup securityGroupList1 : securityGroupList) {  
+             securityGroup.add(securityGroupList1.getSecurityGroup());
+        }
+        
+        List<String> AMTypesToCreate = securityDAO.getUserAMTypesCreate(request.getBusinessUnit(), businessUnitList, securityGroup);
+        List<AmType> response = auditDAO.getAmTypeForScheduling(businessUnitList, AMTypesToCreate);
+        
         return response;
     }
 

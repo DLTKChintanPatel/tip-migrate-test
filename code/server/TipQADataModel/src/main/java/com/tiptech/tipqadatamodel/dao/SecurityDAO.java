@@ -355,7 +355,7 @@ public class SecurityDAO extends BaseDAO {
         userNCTypesEditList.addAll(temp);//Join lists together.
         return userNCTypesEditList;
     }
-    
+  
     public List<GridConfigAccessDTO> getGridConfigPermission(String loginId, String businessUnit){
         StringBuilder sb = new StringBuilder(2000);
         sb.append("select SECURITY_GROUP, ALLOW_MAINTAIN_PUBLIC_GRIDS from AC_ID_SECGRP_REL\n" +
