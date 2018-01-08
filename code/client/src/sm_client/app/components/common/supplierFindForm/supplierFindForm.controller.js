@@ -145,7 +145,13 @@ class SupplierFindFormController{
 
     supplierGridClickOK(){
         parentScope.supplierFindFormGridClickOK(this.supplierRowData.supplierNumber);
-        parentScope.validateSupplierAndGetSiteCodes();
+        if(parentScope.name = "auditSchedulingQuery"){
+            
+        }
+        else{
+            parentScope.validateSupplierAndGetSiteCodes();
+        }
+        
     }
 
     supplierGridClickCancel(){

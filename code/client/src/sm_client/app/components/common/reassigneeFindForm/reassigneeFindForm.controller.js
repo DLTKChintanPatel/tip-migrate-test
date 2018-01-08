@@ -258,29 +258,32 @@ class ReassigneeFindFormController{
             else{
                 this.newWhoResp = this.assigneeRowData.loginId;
             }
-        }
-        
-        if(fromModuleScreen == "AM_SCHEDULEING_QUERY"){
-        
-        }
-        else if(parentScope.isCreateApprovalGroup){
-            if(fromModuleScreen == "CA"){
-                parentScope.createCAApprovalGroup(this.newWhoResp);
-            }
-            //else if fromModuleScreen == "NC"
-        }else if(parentScope.addApprovalGrp){
-                parentScope.createCAApprovalGroup(this.newWhoResp);
-        }else{
-            // this.clearFieldsForAssigneeFindForm();
-            if(this.newWhoResp){
-                this.isNewAssigneeValid = true;
+
+            if(fromModuleScreen == "AM_QUERY"){
+                parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                 angular.element('#findAssigneeModel').modal('hide');
-                angular.element('#reassignModel').modal('show');
+            }
+            else if(parentScope.isCreateApprovalGroup){
+                if(fromModuleScreen == "CA"){
+                    parentScope.createCAApprovalGroup(this.newWhoResp);
+                }
+                //else if fromModuleScreen == "NC"
+            }else if(parentScope.addApprovalGrp){
+                    parentScope.createCAApprovalGroup(this.newWhoResp);
             }else{
-                angular.element('#findAssigneeModel').modal('hide');
-                angular.element('#reassignModel').modal('show');
+                // this.clearFieldsForAssigneeFindForm();
+                if(this.newWhoResp){
+                    this.isNewAssigneeValid = true;
+                    angular.element('#findAssigneeModel').modal('hide');
+                    angular.element('#reassignModel').modal('show');
+                }else{
+                    angular.element('#findAssigneeModel').modal('hide');
+                    angular.element('#reassignModel').modal('show');
+                }
             }
         }
+        
+        
     }
 
     reassign(){

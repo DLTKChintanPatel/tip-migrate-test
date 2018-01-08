@@ -1,12 +1,12 @@
 'use strict';
 import $log from 'hlog';
-import AuditSchedulingController from '../auditScheduling.controller';
-// import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
-// import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller' 
+import AuditProcessController from '../auditProcess.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller' 
 
-class AuditSchedulingQueryController extends AuditSchedulingController {
-    constructor(auditSchedulingQueryService, dataService, $state, auditschedulingdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('auditSchedulingQuery', dataService, auditschedulingdomain, $state, $stateParams, $q, $scope, $timeout, $location);
+class AuditSchedulingQueryController extends AuditProcessController {
+    constructor(auditSchedulingQueryService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('auditSchedulingQuery', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.name = 'auditSchedulingQuery';
         this.stateParams = $stateParams;
         this.location =  $location;
@@ -14,6 +14,9 @@ class AuditSchedulingQueryController extends AuditSchedulingController {
         this.userData = this.dataService.getUser().getUserData();
         this.auditSchedulingQueryService = auditSchedulingQueryService;
         this.amSchedulingQueryObj ={}
+        this.forAssignedTo = false
+        this.forApprovedBy = false
+        this.forToBeAudited = false
         this.activate();
 
     }
@@ -98,14 +101,14 @@ class AuditSchedulingQueryController extends AuditSchedulingController {
         ];
         this.generalView = [
             {
-                id: "sequenceNumber",
+                id: "amSn",
                 elementType: "input",
                 displayLabelID: "SEQUENCE_NUMBER",
                 isVisible: true,
                 isReadOnly: false,
                 width: 'col-sm-4 col-md-4 col-xs-6',
                 dataSourceName: "amSchedulingQueryObj",
-                bindValue: "sequenceNumber",
+                bindValue: "amSn",
             },
             {
                 id: "dateAuditDueFrom",
@@ -131,13 +134,14 @@ class AuditSchedulingQueryController extends AuditSchedulingController {
             },
             {
                 id: "supplier",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "SUPPLIER",
                 isVisible: true,
                 isReadOnly: false,
                 width: 'col-sm-4 col-md-4 col-xs-6',
                 dataSourceName: "amSchedulingQueryObj",
-                bindValue: "supplier",
+                bindValue: "supplierNumber",
+                ngClickEventName: "openFindFormForSupplier",
             },
             {
                 id: "dateStartedFrom",
@@ -204,27 +208,18 @@ class AuditSchedulingQueryController extends AuditSchedulingController {
                 width: 'col-sm-4 col-md-4 col-xs-6',
                 dataSourceName: "amSchedulingQueryObj",
                 bindValue: "assignedTo",
-                // ngClickEventName: "open",
-            },
-            {
-                id: "approvedTo",
-                elementType: "searchableinput",
-                displayLabelID: "APPROVED_TO",
-                isVisible: true,
-                isReadOnly: false,
-                width: 'col-sm-4 col-md-4 col-xs-6',
-                dataSourceName: "amSchedulingQueryObj",
-                bindValue: "approvedTo",
+                ngClickEventName: "openFindFormForAssignedTo",
             },
             {
                 id: "approvedBy",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "APPROVED_BY",
                 isVisible: true,
                 isReadOnly: false,
                 width: 'col-sm-4 col-md-4 col-xs-6',
                 dataSourceName: "amSchedulingQueryObj",
                 bindValue: "approvedBy",
+                ngClickEventName: "openFindFormForApprovedBy",
             },
             {
                 id: "factoryCode",
@@ -238,17 +233,18 @@ class AuditSchedulingQueryController extends AuditSchedulingController {
             },
             {
                 id: "toBeAudited",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "TO_BE_AUDITED",
                 isVisible: true,
                 isReadOnly: false,
                 width: 'col-sm-4 col-md-4 col-xs-6',
                 dataSourceName: "amSchedulingQueryObj",
                 bindValue: "toBeAudited",
+                ngClickEventName: "openFindFormForToBeAudited",
             },
             {
                 id: "dateApprovedFrom",
-                elementType: "date",
+                elementType: "datetoandfrom",
                 displayLabelID: "DATE_APPROVED_FROM",
                 displayLabelID_2: "DATE_APPROVED_TO",                
                 isVisible: true,
@@ -410,7 +406,7 @@ class AuditSchedulingQueryController extends AuditSchedulingController {
             project: this.amSchedulingQueryObj.project,
             auditedBy: this.amSchedulingQueryObj.auditedBy,
             dateAuditDueFrom: this.amSchedulingQueryObj.dateAuditDueFrom ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateAuditDueFrom) : null,
-            dateAuditDueTo: this.amSchedulingQueryObj.dateAuditDueTo ? this.dateToFrmtDate(this.dateAuditDueTo) : null,
+            dateAuditDueTo: this.amSchedulingQueryObj.dateAuditDueTo ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateAuditDueTo) : null,
             dateStartedFrom: this.amSchedulingQueryObj.dateStartedFrom ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateStartedFrom) : null,
             dateStartedTo: this.amSchedulingQueryObj.dateStartedTo ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateStartedTo) : null,
             dateCompletedFrom: this.amSchedulingQueryObj.dateCompletedFrom ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateCompletedFrom) : null,
@@ -433,7 +429,7 @@ class AuditSchedulingQueryController extends AuditSchedulingController {
             rStatus: this.amSchedulingQueryObj.rStatus,
             partGroup: this.amSchedulingQueryObj.partGroup,
             businessUnit: this.userData.businessUnit,
-            loginId: this.businessUnit.loginId
+            loginId: this.userData.loginId
         }
         this.auditSchedulingQueryService.auditSchedulingQuery(params).then(data =>{
             if(data.message){
@@ -442,7 +438,11 @@ class AuditSchedulingQueryController extends AuditSchedulingController {
             }
             else{
                 this.domain.auditSchedulingList = data.auditSchedulingListResponse
-                // this.$state.go("app.auditscheduling.")
+                if(this.domain.auditSchedulingList){
+                    this.domain.setAuditList(this.domain.auditSchedulingList);
+                    this.$state.go("app.auditprocess.auditlist")
+                }
+                
             }
         })
     }
@@ -451,14 +451,54 @@ class AuditSchedulingQueryController extends AuditSchedulingController {
         this.amSchedulingQueryObj = {}
     }
 
+    openFindFormForAssignedTo(){
+        this.forAssignedTo = true
+        openPersonApprovalGroupModal(this, "AM_QUERY");
+    }
+
+    openFindFormForApprovedBy(){
+        this.forApprovedBy = true
+        openPersonApprovalGroupModal(this, "AM_QUERY");
+    }
+
+    openFindFormForToBeAudited(){
+        this.forToBeAudited = true
+        openPersonApprovalGroupModal(this, "AM_QUERY");
+    }
+
+    openFindFormForSupplier(){
+        openSupplierFindForm(this);
+        angular.element("#supplierQuery").modal("show")
+    }
+
+    supplierFindFormGridClickOK(supplierNumber){
+        this.amSchedulingQueryObj.supplierNumber = supplierNumber
+    }
+
+
+    setValueFromAssigneeFindForm(newValue){
+        if(this.forAssignedTo){
+            this.amSchedulingQueryObj.assignedTo = newValue
+            this.forAssignedTo = false
+        }
+        else if(this.forApprovedBy){
+            this.amSchedulingQueryObj.approvedBy = newValue
+            this.forApprovedBy = false
+        }
+        else if(this.forToBeAudited){
+            this.amSchedulingQueryObj.toBeAudited = newValue
+            this.forToBeAudited = false
+        }
+
+    }
+
     /** Convert date object into mm/dd/yyyy format */
     dateToFrmtDate(dateObj) {
         let date = new Date(dateObj);
         let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
         return frmtDate;
     }
-    
-    
+
 }
 
 export default AuditSchedulingQueryController;

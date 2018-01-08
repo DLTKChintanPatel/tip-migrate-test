@@ -18,6 +18,8 @@ class AuditListController extends AuditProcessController {
         var self = this;
         this.parentScope = $scope.$parent.$parent.vm;
         this.parent = AuditProcessController;
+        this.auditListGridData = []
+
         if (this.vari) {
             this.activate(self);
         } else {
@@ -123,7 +125,8 @@ class AuditListController extends AuditProcessController {
     }
 
     loadAuditList() {
-        this.auditListGridData = this.auditListService.getAuditListData()
+        if(this.userData.restrictSupplier){
+            this.auditListService.getAuditListData()
             .then(data => {
                 $log.info('loadAuditList Received: ', data);
                 if (data.message) {
@@ -135,6 +138,13 @@ class AuditListController extends AuditProcessController {
                 }
                 $log.info('RESULTS: ', this.auditListGridData);
             });
+        }
+        else{
+            if(this.domain.auditResults && this.domain.auditResults.length > 0){
+                this.auditListGridData = this.domain.auditResults
+            }
+        }
+
     }
 
 }
