@@ -21,7 +21,7 @@ let auditSchedulingQuery = angular.module('auditSchedulingQuery', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditscheduling.auditschedulingquery', {
+            .state('app.auditprocess.auditschedulingquery', {
                 url: '/auditschedulingquery',
                 template: '<auditschedulingquery></auditschedulingquery>',
             });

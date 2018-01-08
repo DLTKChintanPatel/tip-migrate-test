@@ -260,7 +260,10 @@ class ReassigneeFindFormController{
             }
         }
         
-        if(parentScope.isCreateApprovalGroup){
+        if(fromModuleScreen == "AM_SCHEDULEING_QUERY"){
+        
+        }
+        else if(parentScope.isCreateApprovalGroup){
             if(fromModuleScreen == "CA"){
                 parentScope.createCAApprovalGroup(this.newWhoResp);
             }

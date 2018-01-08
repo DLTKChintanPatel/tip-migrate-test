@@ -1,0 +1,464 @@
+'use strict';
+import $log from 'hlog';
+import AuditSchedulingController from '../auditScheduling.controller';
+// import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+// import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller' 
+
+class AuditSchedulingQueryController extends AuditSchedulingController {
+    constructor(auditSchedulingQueryService, dataService, $state, auditschedulingdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('auditSchedulingQuery', dataService, auditschedulingdomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.name = 'auditSchedulingQuery';
+        this.stateParams = $stateParams;
+        this.location =  $location;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.auditSchedulingQueryService = auditSchedulingQueryService;
+        this.amSchedulingQueryObj ={}
+        this.activate();
+
+    }
+
+    activate(){
+        super.activate();
+        this.initUISortingOptions();
+        this.loadUILayout();
+    }
+
+    /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    initUISortingOptions() {
+        this.sortableOptionsAmSchedulingQueryDrawer = {
+            connectWith: '#AmSchedulingQueryParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.adminDrawerView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+        this.sortableOptionsGeneralView = {
+            connectWith: '#AmSchedulingQueryParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.generalView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+
+        if(this.userData.isWebAdmin == false){
+            this.sortableOptionsAmSchedulingQueryDrawer = {
+                disabled : true
+            }
+            this.sortableOptionsGeneralView = {
+                disabled : true
+            }
+        }
+
+    }
+
+    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    loadUILayout(){
+        let params = {
+            loginId: this.userData.loginId,
+            screenName: this.name,
+            typeCode: "auditSchedulingQuery",
+            businessUnit: this.userData.businessUnit
+        }
+        super.loadUILayout(params).then(result => {
+            if (result && angular.isString(result.layoutObject)) {
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
+                if (uiLayoutObj) {
+                    $log.info("Loading custom layout from server");
+                    if (uiLayoutObj.generalView) {
+                        this.generalView = uiLayoutObj.generalView;
+                    }
+                    if(uiLayoutObj.adminDrawerView) {
+                        this.adminDrawerView = uiLayoutObj.adminDrawerView;
+                    }
+                } else {
+                    this.defaultUiFields();
+                }
+            }
+            else {
+                this.defaultUiFields();
+                $log.info("using default UI Layout for screen:" + params.screenName );
+                if (result && result.message) {
+                    $log.warn("Error from server on uiLoad: ", result.message);
+                }
+            }
+            this.assingViewDataSources(this.generalView, this.adminDrawerView);
+            let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        });
+    }
+
+    defaultUiFields() {
+        this.adminDrawerView = [
+
+        ];
+        this.generalView = [
+            {
+                id: "sequenceNumber",
+                elementType: "input",
+                displayLabelID: "SEQUENCE_NUMBER",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "sequenceNumber",
+            },
+            {
+                id: "dateAuditDueFrom",
+                elementType: "datetoandfrom",
+                displayLabelID: "DATE_AUDIT_DUE_FROM",
+                displayLabelID_2: "DATE_AUDIT_DUE_TO",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "dateAuditDueFrom",
+                bindValue2: "dateAuditDueTo",
+            },
+            {
+                id: "commodityCode",
+                elementType: "input",
+                displayLabelID: "COMMODITY_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "commodityCode",
+            },
+            {
+                id: "supplier",
+                elementType: "input",
+                displayLabelID: "SUPPLIER",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "supplier",
+            },
+            {
+                id: "dateStartedFrom",
+                elementType: "datetoandfrom",
+                displayLabelID: "DATE_STARTED_FROM",
+                displayLabelID_2: "DATE_STARTED_TO",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "dateStartedFrom",
+                bindValue2: "dateStartedTo",
+            },
+            {
+                id: "partGroup",
+                elementType: "input",
+                displayLabelID: "PART_GROUP",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "partGroup",
+                
+            },
+            {
+                id: "siteCode",
+                elementType: "input",
+                displayLabelID: "SITE_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "siteCode",
+            },
+            {
+                id: "dateCompletedFrom",
+                elementType: "datetoandfrom",
+                displayLabelID: "DATE_COMPLETED_FROM",
+                displayLabelID_2: "DATE_COMPLETED_TO",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "dateCompletedFrom",
+                bindValue2: "dateCompletedTo",
+            },
+
+            {
+                id: "locationCode",
+                elementType: "input",
+                displayLabelID: "LOCATION_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "locationCode",
+            },
+            {
+                id: "assignedTo",
+                elementType: "searchableinput",
+                displayLabelID: "ASSIGNED_TO",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "assignedTo",
+                // ngClickEventName: "open",
+            },
+            {
+                id: "approvedTo",
+                elementType: "searchableinput",
+                displayLabelID: "APPROVED_TO",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "approvedTo",
+            },
+            {
+                id: "approvedBy",
+                elementType: "input",
+                displayLabelID: "APPROVED_BY",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "approvedBy",
+            },
+            {
+                id: "factoryCode",
+                elementType: "input",
+                displayLabelID: "FACTORY_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "factoryCode",
+            },
+            {
+                id: "toBeAudited",
+                elementType: "input",
+                displayLabelID: "TO_BE_AUDITED",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "toBeAudited",
+            },
+            {
+                id: "dateApprovedFrom",
+                elementType: "date",
+                displayLabelID: "DATE_APPROVED_FROM",
+                displayLabelID_2: "DATE_APPROVED_TO",                
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "dateApprovedFrom",
+                bindValue2: "dateApprovedTo",
+            },
+            {
+                id: "programCode",
+                elementType: "input",
+                displayLabelID: "PROGRAM_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "programCode",
+            },
+            {
+                id: "auditStatus",
+                elementType: "input",
+                displayLabelID: "AUDIT_STATUS",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "auditStatus",
+            },
+            {
+                id: "auditType",
+                elementType: "input",
+                displayLabelID: "AUDIT_TYPE",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "auditType",
+            },
+            {
+                id: "project",
+                elementType: "input",
+                displayLabelID: "PROJECT",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "project",
+            },
+            {
+                id: "customer",
+                elementType: "input",
+                displayLabelID: "CUSTOMER",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "customer",
+            },
+            {
+                id: "auditedBy",
+                elementType: "input",
+                displayLabelID: "AUDITED_BY",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "auditedBy",
+            },
+            {
+                id: "fracasIdentification",
+                elementType: "input",
+                displayLabelID: "FRACAS_IDENTIFIER",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "fracasIdentification",
+            },
+            {
+                id: "summary",
+                elementType: "input",
+                displayLabelID: "SUMMARY",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "summary",
+            },
+            {
+                id: "partNumber",
+                elementType: "input",
+                displayLabelID: "PART_NUMBER",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "partNumber",
+            },
+            {
+                id: "scheduleComments",
+                elementType: "input",
+                displayLabelID: "SCHEDULE_COMMENTS",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "scheduleComments",
+            },
+            {
+                id: "processCode",
+                elementType: "input",
+                displayLabelID: "PROCESS_CODE",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "processCode",
+            },
+            {
+                id: "auditApproved",
+                elementType: "checkbox",
+                displayLabelID: "AUDIT_APPROVED",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "auditApproved",
+            },
+            {
+                id: "activeStatus",
+                elementType: "checkbox",
+                displayLabelID: "ACTIVE_STATUS",
+                isVisible: true,
+                isReadOnly: false,
+                width: 'col-sm-4 col-md-4 col-xs-6',
+                dataSourceName: "amSchedulingQueryObj",
+                bindValue: "activeStatus",
+            },
+        ];
+
+    }
+
+    assingViewDataSources(generalView, adminDrawerView ) {
+        this.assignUILayoutDataSources(generalView);
+        this.assignUILayoutDataSources(adminDrawerView);
+    }
+    
+
+    auditSchedulingQuery(){
+        // Build auditTypeList
+        let params ={
+            amSn: this.amSchedulingQueryObj.amSn,
+            supplierNumber: this.amSchedulingQueryObj.supplierNumber,
+            siteCode: this.amSchedulingQueryObj.siteCode,
+            locationCode: this.amSchedulingQueryObj.locationCode,
+            factoryCode: this.amSchedulingQueryObj.factoryCode,
+            programCode: this.amSchedulingQueryObj.programCode,
+            project: this.amSchedulingQueryObj.project,
+            auditedBy: this.amSchedulingQueryObj.auditedBy,
+            dateAuditDueFrom: this.amSchedulingQueryObj.dateAuditDueFrom ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateAuditDueFrom) : null,
+            dateAuditDueTo: this.amSchedulingQueryObj.dateAuditDueTo ? this.dateToFrmtDate(this.dateAuditDueTo) : null,
+            dateStartedFrom: this.amSchedulingQueryObj.dateStartedFrom ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateStartedFrom) : null,
+            dateStartedTo: this.amSchedulingQueryObj.dateStartedTo ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateStartedTo) : null,
+            dateCompletedFrom: this.amSchedulingQueryObj.dateCompletedFrom ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateCompletedFrom) : null,
+            dateCompletedTo: this.amSchedulingQueryObj.dateCompletedTo ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateCompletedTo) : null,
+            assignedTo: this.amSchedulingQueryObj.assignedTo,
+            toBeAudited: this.amSchedulingQueryObj.toBeAudited,
+            auditStatus: this.amSchedulingQueryObj.auditStatus,
+            customer: this.amSchedulingQueryObj.customer,
+            fracasIdentifier: this.amSchedulingQueryObj.fracasIdentifier,
+            summary: this.amSchedulingQueryObj.summary,
+            scheduleComments: this.amSchedulingQueryObj.scheduleComments,
+            partNumber: this.amSchedulingQueryObj.partNumber,
+            processCode: this.amSchedulingQueryObj.processCode,
+            commodityCode: this.amSchedulingQueryObj.commodityCode,
+            auditApproved: this.amSchedulingQueryObj.auditApproved,
+            approvedBy: this.amSchedulingQueryObj.approvedBy,
+            dateApprovedFrom: this.amSchedulingQueryObj.dateApprovedFrom ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateApprovedFrom) : null,
+            dateApprovedTo: this.amSchedulingQueryObj.dateApprovedTo ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateApprovedTo) : null,
+            auditTypeList: this.amSchedulingQueryObj.auditTypeList,
+            rStatus: this.amSchedulingQueryObj.rStatus,
+            partGroup: this.amSchedulingQueryObj.partGroup,
+            businessUnit: this.userData.businessUnit,
+            loginId: this.businessUnit.loginId
+        }
+        this.auditSchedulingQueryService.auditSchedulingQuery(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.messsage;
+                angular.element("#warningMessage").modal('show');
+            }
+            else{
+                this.domain.auditSchedulingList = data.auditSchedulingListResponse
+                // this.$state.go("app.auditscheduling.")
+            }
+        })
+    }
+
+    clearQueryFields(){
+        this.amSchedulingQueryObj = {}
+    }
+
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        let date = new Date(dateObj);
+        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+        return frmtDate;
+    }
+    
+    
+}
+
+export default AuditSchedulingQueryController;
