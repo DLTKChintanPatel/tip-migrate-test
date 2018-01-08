@@ -7,6 +7,19 @@ class AuditSchedulingDomain {
         AS.set(this,{});
     }
 
+    clear() {
+        AS.set(this, {});
+        this.AmType = {};
+    }
+
+    setAmType(type){
+        this.AmType = type;
+    }
+
+    getAmType(){
+        return this.AmType;
+    }
+
     static factory () {
         return new AuditSchedulingDomain();
     }
