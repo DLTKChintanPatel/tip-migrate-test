@@ -1,8 +1,10 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
+import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQuery;
@@ -290,4 +292,28 @@ public class UserDAO extends BaseDAO {
         }
         return results;
     }*/
+    
+    public  List<AcIdSecgrpRel> getSecurityGrp (String loginid, String businessUnit) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List securityGrp = cr.list();
+        List<AcIdSecgrpRel> getSecurityGrps = (List<AcIdSecgrpRel>)securityGrp;
+
+        return getSecurityGrps;
+    }
+    
+    public  List<GSecToApprGrp> getApprovalGrp (List<String> securityGroup, String businessUnit) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSecToApprGrp.class);
+        cr.add(Restrictions.in("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List approvalGrp = cr.list();
+        List<GSecToApprGrp> getSecurityGrps = (List<GSecToApprGrp>)approvalGrp;
+
+        return getSecurityGrps;
+    }
 }

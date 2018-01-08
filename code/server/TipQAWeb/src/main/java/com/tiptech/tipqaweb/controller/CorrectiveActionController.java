@@ -41,6 +41,8 @@ import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -251,6 +253,20 @@ public class CorrectiveActionController {
             response = correctiveActionService.processToNextCaState(req);
         } catch (Exception e) {
             response = new CaProcessResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/validateApprovedGrp", method = RequestMethod.PUT)
+    public @ResponseBody ValidateApprovedGrpResponseDTO validateApprovedGrp(@RequestBody ValidateApprovedGrpRequestDTO req){
+        ValidateApprovedGrpResponseDTO response = null;
+        try {
+            response = correctiveActionService.validateApprovedGrp(req);
+        } catch (Exception e) {
+            response = new ValidateApprovedGrpResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

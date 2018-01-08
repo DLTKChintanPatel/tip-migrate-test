@@ -694,9 +694,10 @@ SORT_REQUIREMENT = Sort Requirement
 MARK_NOT_APPLICABLE = Mark Not Applicable
 MARK_AS_APPROVED = Mark As Approved
 RESPONSIBLE_APPRO = Responsible for APPROVAL
-DATE_TIME_APPRO =  Date/Time APPROVED_BY
+DATE_TIME_APPRO =  Date/Time Approved
 APPROVED_BY = Approved By
 N_A = N/A
+CHANGE_APPR = Change Approval
 
 
 #caFollowUp.html

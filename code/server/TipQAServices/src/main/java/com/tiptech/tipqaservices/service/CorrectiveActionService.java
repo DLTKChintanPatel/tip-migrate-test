@@ -22,6 +22,8 @@ import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
@@ -43,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
+import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
@@ -84,6 +87,8 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -202,6 +207,9 @@ public class CorrectiveActionService {
     @Autowired
     private RecordLockingService recordLockingService;
     
+    @Autowired
+    private UserDAO userDAO;
+    
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -291,7 +299,7 @@ public class CorrectiveActionService {
         return response;
     }
     
-     public CaApprovalsListResponseDTO getCAApprovalsList(CaApprovalsListRequestDTO request) throws Exception{
+    public CaApprovalsListResponseDTO getCAApprovalsList(CaApprovalsListRequestDTO request) throws Exception{
         CaApprovalsListResponseDTO response = new CaApprovalsListResponseDTO();
         List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
         response.setApprovalsResponseDTO(approvalGroups);
@@ -1206,6 +1214,7 @@ public class CorrectiveActionService {
         caAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
         caAppr.setApprovedby(req.getCaWhoResp());
         caAppr.setNA(req.getNA());
+        caAppr.setCaApprPk(req.getCaApprPk());
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
         caAppr.setAsmntOrder(new Long(0));
         correctiveActionDAO.saveCaAppr(caAppr);
@@ -1213,6 +1222,52 @@ public class CorrectiveActionService {
         response.setCaRecord(correctObj);
         return response;
     }
+    
+    public ValidateApprovedGrpResponseDTO validateApprovedGrp(ValidateApprovedGrpRequestDTO req) throws Exception{ 
+        ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
+        //Need to update loging validation once we have add code for validating loging with the password. curruntly, we are only looking the logingId.
+        if(req.getPasswd() != null){
+            AcIds acIds = businessUnitDAO.getAcIds(req.getLoginid());
+            if (acIds == null ) {
+                response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
+                response.setIsValid(false);
+                return response;
+            }else if(req.getLoginid().equals(req.getResponsibleForAppr())){
+                response.setIsValid(true);
+                return response;
+            }else{
+                response.setIsValid(false);
+                return response;
+            }
+        }
+        if(req.getLoginid().equals(req.getResponsibleForAppr())){
+            response.setIsValid(true);
+        }else{  
+            
+        // Get Approval List base on login and BU
+        List<AcIdSecgrpRel> securityGrp1  = userDAO.getSecurityGrp(req.getLoginid(), req.getBusinessUnit());
+        List<String> securityGrpList1 = new ArrayList();
+        for(int i=0; i<securityGrp1.size(); i++){
+            securityGrpList1.add(securityGrp1.get(i).getSecurityGroup());
+        }
+        List<GSecToApprGrp> approvalGrp1  = userDAO.getApprovalGrp(securityGrpList1, req.getBusinessUnit());
+        List<String> approvalGrpList1 = new ArrayList();
+        for(int i=0; i<approvalGrp1.size(); i++){
+            approvalGrpList1.add(approvalGrp1.get(i).getApprovalGroup());
+        }
+        
+        // Get Approval List base on Responsible For Approval and BU
+        List<AcIdSecgrpRel> securityGrp2  = userDAO.getSecurityGrp(req.getResponsibleForAppr(), req.getBusinessUnit());
+        
+            if(securityGrp2.isEmpty()){
+               response.setIsValid(approvalGrpList1.contains(req.getResponsibleForAppr()));
+            }else{
+                response.setIsValid(false);       
+            }      
+        }
+        return response;
+    }
+    
     public ReassignCaResponseDTO reassignCaRecord(RassignCaRequestDTO req) throws Exception{
         ReassignCaResponseDTO response = new ReassignCaResponseDTO();
         Correct caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
