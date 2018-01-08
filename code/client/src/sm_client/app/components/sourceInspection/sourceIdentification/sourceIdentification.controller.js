@@ -308,7 +308,7 @@ class SourceIdentificationController extends SourceInspectionController {
         this.defaultUiFields();
         this.assingViewDataSources(this.criticalView, this.quantityView);
         if(this.siIdentificationData.siPartRecord != null){
-            if(this.siIdentificationData.siPartRecord.traceBySerialNumber == "T" && this.siIdentificationData.riRecord.inspStatus == "W"){
+            if(this.siIdentificationData.riRecord.isSerialized == "T" && this.siIdentificationData.riRecord.inspStatus == "W"){
                 angular.element('#siSerial').modal('show'); 
             }
         }
@@ -349,9 +349,17 @@ class SourceIdentificationController extends SourceInspectionController {
         }
     }
 
-    createSI(){
-           angular.element('#siSerial').modal('show'); 
+    initiateSI(){
+        if(this.siRecord.isSerialized == "F"){
+            angular.element('#userInput').modal('show');
+        }else{
+            angular.element('#siSerial').modal('show'); 
+        }         
     };
+
+    yesInitSi(){
+        angular.element('#siSerial').modal('show'); 
+    }
 
     /**set the default isReadOnly status */
     defaultReadOnly(){
