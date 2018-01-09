@@ -129,6 +129,22 @@ BROWSER_DOESNT_SUPPORT_INDEXDB = Browser doesn't support a stable version of Ind
 PASS_FAIL_IS_REQUIRED = Pass/Fail value must be selected.
 PASS_FAIL_IS_REQUIRED_CONTINUE = Pass/Fail value is needed to complete task. Continue?
 
+#AuditScheduling
+DATE_AUDIT_DUE_FROM = Date Audit Due From
+DATE_AUDIT_DUE_TO = Date Audit Due To
+DATE_STARTED_FROM = Date Started From
+DATE_STARTED_TO = Date Started To
+DATE_COMPLETED_FROM = Date Completed From
+DATE_COMPLETED_TO = Date Completed To
+APPROVED_TO = Approved To
+APPROVED_BY = Approved By
+TO_BE_AUDITED = To Be Audited
+DATE_APPROVED_FROM = Date Approved From
+DATE_APPROVED_TO = Date Approved To
+AUDITED_BY = Audited By
+
+
+
 #SrCategorySetup
 #supplierCategory.html
 INACTIVE_CATEGORY_EXIST = Inactive Supplier Category is already exist in history record. Do you wish to load category setup from history?
