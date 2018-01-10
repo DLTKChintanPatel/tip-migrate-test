@@ -421,14 +421,7 @@ class supplierQueryService {
 
 
     getSupplierListData(query){
-        let userData = this.dataService.getUser().getUserData();
-
-        let request = {
-            "businessUnit": userData.businessUnit,
-            "queryRequirements": query
-
-        }
-        return this.dataService.getSupplierListData(request).then(result => result.data);
+        return this.dataService.getSupplierListData(query).then(result => result.data);
     }
 
     getSupplierBySiteCode(request){

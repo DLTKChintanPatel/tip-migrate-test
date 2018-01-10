@@ -2,16 +2,11 @@
     <div id="" class="white-bk">
         <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()">{{vm.vari[0].APPLY}}</button>
     </div> -->
-    <div id="SMSurveyResultsParentId" class="white-bk">
+    <div id="QueryParentId" class="white-bk">
         <!-- <tipadminuidrawer  sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
-        <div>
-            <!-- <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div> -->
-            <div class="panel-group margin-from-upperlower-divs" id="accordion" ng-if="vm.internalUser">
+        <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
+        <!-- <div>
+            <div class="panel-group margin-from-upperlower-divs" id="accordion" ng-if="vm.internalUser"></div>
                 <div class="col-sm-12 ">
                     <div class="panel panel-default panel-border" id="panel1">
                         <div class="panel-heading">
@@ -25,9 +20,6 @@
                                     <a ng-click="vm.openDeleteQueryModal();" class="link-with-no-after-text" ng-disabled="vm.isDefaultQueryLoaded" ng-class="{ 'disable-cursor': vm.isDefaultQueryLoaded }">
                                         <icon class="fa fa-trash-o"></icon>
                                     </a>
-                                    <!-- <a ng-click="vm.openModalToEditQuery();" class="link-with-no-after-text">
-                                        <icon class="fa fa-edit"></icon>
-                                    </a> -->
                                     <select ng-model="vm.currentQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.queryId as query.queryName for query in vm.savedQueries"></select>
                                     <input type="checkbox" class="mark-as-default-checkbox" ng-disabled="vm.isDefaultQueryLoaded" ng-model="vm.markAsDefault" id="defaultQueryInQueryBuilder" ng-class="{ 'disable-cursor': vm.isDefaultQueryLoaded }"/>
                                     <label for="defaultQueryInQueryBuilder" class="mark-as-default-label"> {{ vm.vari[0].MARK_AS_DEFAULT }} </label>
@@ -36,20 +28,11 @@
                             
                         </div>
                         <div id="collapseOne" class="panel-collapse collapse">
-                            <!--<div class="panel-body">
-                                <tipgrid gridcontainer="vm.gridContainerForPartGroupList" gridconfig="vm.gridConfigForPartGroupList" results="vm.partGroupListData"></tipgrid>     
-                            </div>-->
                             <div class="tipitem margin-betn-divs-no-border margin-top-left-twentypx" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
                                 <b>{{vm.vari[0].NEW_QUERY}}</b>
                                 <button style="margin-left: 5px;" class="btn btn-default" ng-disabled="vm.isSmSupplierQueryViewOnly" ng-click="vm.newQuery()">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
-                                <!-- <br>{{vm.vari[0].DROP_FILTER_HERE}}</br>
-                                <div class="tipitem margin-betn-divs-dashed" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
-                            <div class="form-group col-xs-12" ng-repeat="element in vm.standardView">
-                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                            </div>
-                            <div style="clear: both;"></div> -->
                             </div>
                             <div class="form-group col-xs-12 col-sm-6 col-md-4 col-sm-2" ng-repeat="element in vm.quantityView">
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -62,8 +45,10 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </div> 
+        </div> -->
+    </div>
+    <div id="SMSurveyResultsParentId" class="white-bk"></div>
         <div class="tipitem margin-betn-divs-no-border" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
             <div class="form-group col-xs-12" ng-repeat="element in vm.standardView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -71,29 +56,6 @@
             <div style="clear: both;"></div>
         </div>
     </div>     
-    <!--<div class="fixed-footer-button">
-        <div class="div-display-inline"> 
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isSmSupplierQueryViewOnly">{{vm.vari[0].CLEAR_FILTERS}}</button>
-        </div>
-        <div class="div-display-inline"> 
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isSmSupplierQueryViewOnly">{{vm.vari[0].APPLY}}</button>
-        </div>
-        <div class="div-display-inline"> 
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].SAVE}}</button>
-        </div>
-        <div class="div-display-inline"> 
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].CANCEL}}</button>
-        </div>
-        <div class="div-display-inline"> 
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-        </div>
-        <div class="div-display-inline"> 
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].REASSIGN}}</button>
-        </div>   
-        <div class="div-display-inline">
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processToWCA()" ng-show="vm.smPwadmin.allowProcNew == 'T'" ng-disabled="vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
-        </div> 
-    </div> -->
     <div>  
         <tipgrid 
             gridcontainer="vm.smListGridContainer" 
@@ -124,6 +86,7 @@
         </div>
     </div>
 </div>
+<!--
 <div class="modal" id="SaveQueryModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -163,3 +126,4 @@
         </div>
     </div>
 </div>
+-->

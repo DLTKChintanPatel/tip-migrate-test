@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import supplierQueryComponent from './supplierQuery.component';
 import supplierQueryService from './supplierQuery.svc';
+import queryBuilder from '../../common/queryBuilder/queryBuilder';
 
 let supplierQuery = angular.module('supplierquery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'querybuilder'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -1079,7 +1079,11 @@ class DataService {
 
     // Audit Management server calls
     getAuditList(params){
-        return this.doPut('audit/getAuditList', params);
+        return this.doPut('audit/getAuditList');
+    }
+
+    queryAuditList(params) {
+        return this.doPut('audit/queryAuditList', params);
     }
 
     getAuditTypeViewList() {
@@ -1290,6 +1294,10 @@ class DataService {
         return this.doPut('ca/list', params);
     }
 
+    queryCAList(params) {
+        return this.doPut('ca/queryCAList', params);
+    }
+
     getCAApprovals(params){
         return this.doPut('ca/ApprovalsList', params);
     }
@@ -1381,8 +1389,12 @@ class DataService {
     }
 
     //Nonconformance
-    getNcList(params){
-        return this.doPut('nc/list', params);
+    getNcList(){
+        return this.doPut('nc/list');
+    }
+
+    queryNcList(params) {
+        return this.doPut('nc/queryNCList', params);
     }
 
     getNcRecord(params){
@@ -1538,6 +1550,10 @@ class DataService {
         return this.doPut('Si/list', params);
     }
 
+    querySIList(params) {
+        return this.doPut('Si/querySIList', params);
+    }
+
 	getSIRecord(params){
         return this.doPut('Si/getSIRecords', params);
     }
@@ -1663,9 +1679,9 @@ class DataService {
         return this.doPut('/sm/saveUserSavedQuery', params);
     }
 
-    getUserSavedQueries(params) {
-        return this.doPut('/sm/getUserSavedQueries', params);
-    }
+    // getUserSavedQueries(params) {
+    //     return this.doPut('/sm/getUserSavedQueries', params);
+    // }
 
     deleteUserSavedQuery(params) {
         return this.doPut('/sm/deleteUserSavedQuery', params);
@@ -1904,9 +1920,9 @@ class DataService {
         return this.doPut('query/getQuerySetup', params);
     }
 
-    // getUserSavedQueries(params) {
-    //     return this.doPut('query/getUserSavedQueries', params);
-    // }
+    getUserSavedQueries(params) {
+        return this.doPut('query/getUserSavedQueries', params);
+    }
 
     saveUserQuery(params) {
         return this.doPut('query/saveUserQuery', params);

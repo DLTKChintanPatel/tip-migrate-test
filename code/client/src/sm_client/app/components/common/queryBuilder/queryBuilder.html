@@ -1,0 +1,96 @@
+<div>
+    <div class="panel-group margin-from-upperlower-divs" id="accordion" ng-if="vm.internalUser">
+        <div class="col-sm-12 ">
+            <div class="panel panel-default panel-border" id="panel1">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" data-target="#collapseOne" class="collapsed" ng-click="vm.isQueryBuilderExpanded = !vm.isQueryBuilderExpanded;" ng-disabled="vm.SupplierQueryViewOnly">{{vm.lang.QUERY_BUILDER}}</a>
+
+                        <span class="query-builder-action-controls" ng-if="vm.isQueryBuilderExpanded">
+                            <a ng-click="vm.openSaveQueryModal();" class="link-with-no-after-text">
+                                <icon class="fa fa-save"></icon>
+                            </a>
+                            <a ng-click="vm.openDeleteQueryModal();" class="link-with-no-after-text" ng-disabled="vm.isDefaultQueryLoaded" ng-class="{ 'disable-cursor': vm.isDefaultQueryLoaded }">
+                                <icon class="fa fa-trash-o"></icon>
+                            </a>
+                            <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.savedQueries"></select>
+                            <span ng-if="vm.qbContext.useDefault">
+                                <input type="checkbox" class="mark-as-default-checkbox" ng-disabled="vm.isDefault" ng-model="vm.isDefault" id="defaultQueryInQueryBuilder" ng-class="{ 'disable-cursor': vm.isDefault }"/>
+                                <label for="defaultQueryInQueryBuilder" class="mark-as-default-label"> {{ vm.lang.MARK_AS_DEFAULT }} </label>
+                            </span>
+                        </span>
+                    </h4>
+                    
+                </div>
+                <div id="collapseOne" class="panel-collapse collapse">
+                    <div class="tipitem margin-betn-divs-no-border margin-top-left-twentypx" ui-sortable="vm.sortableOptionsQueryView" ng-model="vm.queryView">
+                        <b>{{vm.lang.NEW_QUERY}}</b>
+                        <button style="margin-left: 5px;" class="btn btn-default" ng-disabled="vm.isQueryViewOnly" ng-click="vm.addCondition()">
+                            <span class="glyphicon glyphicon-plus"></span>
+                        </button>
+                    </div>
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4 col-sm-2" ng-repeat="element in vm.queryView">
+                        <tipqaui element="element" lang="vm.lang"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                    <div class="query-builder-buttons-bottom">
+                            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR_FILTERS}}</button>
+                            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.applyQuery()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.APPLY}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="SaveQueryModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ vm.lang.SAVE_QUERY_MODAL_TITLE }}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="padding-sevenpx">
+                        {{ vm.lang.SAVE_QUERY_MODAL_DESC }}
+                </div>
+                <div class="padding-sevenpx">
+                        <input type="text" ng-model="vm.newQueryName" class="form-control"/>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveQuery();" ng-disabled="!vm.newQueryName">{{ vm.lang.SAVE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="DeleteQueryModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ vm.lang.DELETE_QUERY_MODAL_TITLE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="padding-sevenpx">
+                        {{ vm.lang.DELETE_QUERY_MODAL_DESC }}
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteQuery();">{{ vm.lang.DELETE_QUERY_MODAL_TITLE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
