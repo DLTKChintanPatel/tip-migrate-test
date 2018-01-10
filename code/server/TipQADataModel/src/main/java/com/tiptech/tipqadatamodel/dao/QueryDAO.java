@@ -71,7 +71,12 @@ public class QueryDAO {
     }
     
     public List<QField> getQueryFields(String queryType) throws Exception {
-        List<QField> response = QueryDAO.fieldMap.get(queryType);
+        List<QField> response = null;
+        if ( QueryDAO.fieldMap != null ) {
+            response = QueryDAO.fieldMap.get(queryType);
+        } else {
+            QueryDAO.fieldMap = new ConcurrentHashMap<>();
+        }
         if ( response == null ) {
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(QTypeFields.class);
@@ -146,6 +151,8 @@ public class QueryDAO {
     }
     
     public List<QSavedQuery> getSavedQueries(String login, String qType) {
+        logger.debug("login: " + login);
+        logger.debug("qType: " + qType);
         List<QSavedQuery> response;
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(QSavedQuery.class);
@@ -153,6 +160,7 @@ public class QueryDAO {
         cr.add(Restrictions.eq("qType", qType));
         
         response = (List<QSavedQuery>) cr.list();
+        logger.debug("getSavedQueries count = " + response.size());
         return response;
     }
     
@@ -260,7 +268,11 @@ public class QueryDAO {
         cr.add(Restrictions.eq("qType", queryType));
         cr.add(Restrictions.eq("joinTable", tableName));
         QJoin join  = (QJoin) cr.uniqueResult();
-        return join.getJoinText();
+        if ( join != null ) {
+            return join.getJoinText();
+        } else {
+            return "";
+        }
     }
     
 }

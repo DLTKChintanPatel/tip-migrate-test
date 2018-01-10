@@ -77,6 +77,7 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
@@ -84,6 +85,7 @@ import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
+import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -205,6 +207,9 @@ public class CorrectiveActionService {
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
     
     @Autowired
+    private QueryService queryService;
+    
+    @Autowired
     private RecordLockingService recordLockingService;
     
     @Autowired
@@ -234,13 +239,14 @@ public class CorrectiveActionService {
         }
         return receivingCorrectiveActionResponseDTOList;
     }
-
+    
     public CaListResponseDTO getCAList(CaListRequestDTO request) throws Exception{
         CaListResponseDTO response = new CaListResponseDTO();
+        QueryOptionsDTO qOptions = new QueryOptionsDTO();
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), request.getBusinessUnit(), caTypesToView);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), request.getBusinessUnit(), caTypesToView, qOptions);
         List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
         List<CAListResultDTO> caRecords = new ArrayList<>();
         
@@ -293,6 +299,73 @@ public class CorrectiveActionService {
         
         //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
+        
+        response.setCAResponseDTO(caRecords); 
+        response.setCaPwadmin(caPwAdmin);
+        return response;
+    }
+
+    public CaListResponseDTO queryCAList(QueryRequestDTO request) throws Exception {
+        CaListResponseDTO response = new CaListResponseDTO();
+        
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> caTypesToView = allowDenyMap.get("CATypesView");
+        List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
+        
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), caTypesToView, qOptions);
+        List<CAListResultDTO> caRecordsWithCauseCode = new ArrayList<>();
+        List<CAListResultDTO> caRecords = new ArrayList<>();
+        
+        //Filtering with export license
+        for(CAListResultDTO caRecord : tempCaRecords){
+            if(!exportLicenseSvc.exportRestricted(caRecord.getCaPn(), "", Boolean.TRUE)){
+                caRecordsWithCauseCode.add(caRecord);
+            }
+        }
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        //Filter those which doesn't have cause code
+        for(CAListResultDTO caRecord : caRecordsWithCauseCode){
+            CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
+            if("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())){
+                caRecords.add(caRecord);
+            }else{
+                List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+                boolean hasCauseCode = false; 
+                for(int i=0; i<calineCaCo.size() && !hasCauseCode; i++){
+                    hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(calineCaCo.get(i).getCauseCode());
+                }
+                if(hasCauseCode){
+                    caRecords.add(caRecord);
+                }
+            }
+
+        }
+        
+        HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
+        
+        //CATypes which are available to view and/or edit
+        for(String key: caTypesToView){
+            caTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+        }
+        
+        //Keep CATypes which are available to view only(not available for edit)
+        for(String key: caTypesToEdit){
+            caTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+        }
+        
+        //Mark flag in read only CAs.
+        for(CAListResultDTO caRecord : caRecords){
+            if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
+                caRecord.setIsCaViewOnly(Boolean.TRUE); 
+            }else{
+                caRecord.setIsCaViewOnly(Boolean.FALSE);
+            }
+        }
+        
+        //Set Pwadmin object for CA in response
+        CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), CaPwadmin.class);
         
         response.setCAResponseDTO(caRecords); 
         response.setCaPwadmin(caPwAdmin);

@@ -96,6 +96,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusMassUpdateResponseDTO;
@@ -121,6 +122,7 @@ import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
@@ -240,16 +242,20 @@ public class SupplierMasterService {
     @Autowired
     ZNextIdDAO zNextIdDAO; 
 
+    @Autowired
+    QueryService queryService;
     
+    @Autowired
+    UserInfo userInfo;
  
-    public SupplierListResponseDTO getSupplierList(SupplierListRequestDTO req){
+    public SupplierListResponseDTO getSupplierList(QueryRequestDTO req){
         
-        SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
-
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(req.getBusinessUnit(), buInfo, req.getQueryRequirements());
+        SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
+        QueryOptionsDTO qop = queryService.processQuery(req.getQueryType(), req.getConditions());
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qop);
         
         for(SupplierListResultDTO result : temp){
-            if(result.getBusinessUnit().equals(req.getBusinessUnit()))
+            if(result.getBusinessUnit().equals(userInfo.getBusinessUnit()))
             {
                 result.setIsSupplierViewOnly(false);
             }
@@ -263,7 +269,7 @@ public class SupplierMasterService {
         SupplierListResponseDTO response = new SupplierListResponseDTO();
         
         response.setSupplierListResponseDTO(temp);
-        response.setBusinessUnit(req.getBusinessUnit());
+        response.setBusinessUnit(userInfo.getBusinessUnit());
         response.setActivateSupplierBySiteCode(buInfo.getActivateSupplierBySiteCode());
         
         

@@ -241,10 +241,10 @@ public class AuditService {
         if ( auditTypesToView == null || auditTypesToView.isEmpty() ) {
             throw new NullPointerException("No audit types are viewable");
         }
-        
+         
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         
-        List<AuditListResultDTO> tempList = auditDAO.queryAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions);
         List<AuditListResultDTO> resultList = new ArrayList<>();
         
         for(AuditListResultDTO audit: tempList){
@@ -280,13 +280,13 @@ public class AuditService {
         return response;
     }
     
-    public AuditListResponseDTO getAuditList(AuditListRequestDTO request){
+    public AuditListResponseDTO getAuditList(){
         AuditListResponseDTO response = new AuditListResponseDTO();
-//        List<String> availableAuditTypes = auditDAO.getAvailableAuditTypes(request.getBusinessUnit());
+        QueryOptionsDTO qOptions = new QueryOptionsDTO();
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions);
         List<AuditListResultDTO> resultList = new ArrayList<>();
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;

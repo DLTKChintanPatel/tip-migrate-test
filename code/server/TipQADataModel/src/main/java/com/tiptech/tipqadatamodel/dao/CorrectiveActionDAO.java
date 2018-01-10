@@ -19,11 +19,13 @@ import com.tiptech.tipqadatamodel.domain.CorrectHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -162,56 +164,73 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
     }
     
-     public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> caTypes) {
+     public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> caTypes, QueryOptionsDTO qOptions) {
  
-         List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
-         if (suppliers != null && !suppliers.isEmpty() && businessUnit != null) {
-             StringBuilder sql = new StringBuilder(512);
-             sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, CORRECT.CASN, CORRECT.TYPE_REV, CORRECT.CA_PN, CORRECT.CA_PO, CORRECT.CA_LN, CORRECT.RELEASE_NUM, CORRECT.REVISION, CORRECT.WHO_MODIFIED, CORRECT.DATE_MODIFIED, CORRECT.CA_WHO_RESP, CORRECT.CA_SUPPLIER \n"
-                     + " FROM  CORRECT CORRECT \n"
-                     + " WHERE (CORRECT.CA_TYPE IN (:caTypes))\n"
-                     + " AND (CORRECT.CA_STATUS <> 'VD') \n"
-                     + " AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n"
-                     + " AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n"
-                     + " ORDER BY CORRECT.CASN \n");
+        List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
+        if (suppliers != null && !suppliers.isEmpty() && businessUnit != null) {
+            StringBuilder sql = new StringBuilder(512);
+            sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, \n");
+            sql.append("CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, \n");
+            sql.append("CORRECT.CA_DATE_CREAT, CORRECT.CA_DATE_REQ, CORRECT.CA_SUMMARY, \n");
+            sql.append("CORRECT.CASN, CORRECT.TYPE_REV, CORRECT.CA_PN, CORRECT.CA_PO, \n");
+            sql.append("CORRECT.CA_LN, CORRECT.RELEASE_NUM, CORRECT.REVISION, \n");
+            sql.append("CORRECT.WHO_MODIFIED, CORRECT.DATE_MODIFIED, CORRECT.CA_WHO_RESP, \n");
+            sql.append("CORRECT.CA_SUPPLIER \n");
+            sql.append(" FROM CORRECT \n");
+            for ( String join : qOptions.getJoins() ) {
+                sql.append(join);
+                sql.append("\n");
+            }
+            sql.append(" WHERE (CORRECT.CA_TYPE IN (:caTypes))\n");
+            sql.append(" AND (CORRECT.CA_STATUS <> 'VD') \n");
+            sql.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
+            sql.append(" AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
+            for ( String crit : qOptions.getCriteria() ) {
+                sql.append(crit);
+                sql.append("\n");
+            }
+            sql.append(" ORDER BY CORRECT.CASN \n");
 
-             Session session = sessionFactory.getCurrentSession();
-             SQLQuery query = session.createSQLQuery(sql.toString());
-             query.setParameterList("caSupplier", suppliers);
-             query.setParameterList("caTypes", caTypes);
-             query.setParameter("businessUnit", businessUnit);
-             //query.setParameterList("caTypes", caTypes);// need to update 
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameterList("caSupplier", suppliers);
+            query.setParameterList("caTypes", caTypes);
+            query.setParameter("businessUnit", businessUnit);
+            Map<String, List> vars = qOptions.getLists();
+            for ( String key : vars.keySet() ) {
+                query.setParameterList(key, vars.get(key));
+            }
+            
+            List<Object[]> queryResponse = query.list();
 
-             List<Object[]> queryResponse = query.list();
-
-             for (Object item[] : queryResponse) {
-                 CAListResultDTO ca = new CAListResultDTO();
-                 ca.setSiteCode((String) item[0]);
-                 ca.setBusinessUnit((String) item[1]);
-                 ca.setCaType((String) item[2]);
-                 ca.setCanumber((String) item[3]);
-                 ca.setCaStatus((String) item[4]);
-                 ca.setMfgPartNumber((String) item[5]);
-                 ca.setCaDateCreat((Date) item[6]);
-                 ca.setCaDateReq((Date) item[7]);
-                 ca.setCaSummary((String) item[8]);
-                 long casn = ((BigDecimal) item[9]).longValue();
-                 long typeRev = ((BigDecimal) item[10]).longValue();
-                 ca.setCasn(casn);
-                 ca.setTypeRev(typeRev);
-                 ca.setCaPn((String) item[11]);
-                 ca.setCaPo((String) item[12]);
-                 ca.setCaLn((item[13] != null) ? ((BigDecimal) item[13]).longValue() : null);
-                 ca.setReleaseNum((item[14] != null) ? ((BigDecimal) item[14]).longValue() : null);
-                 ca.setRevision(((BigDecimal) item[15]).longValue());
-                 ca.setWhoModified((String) item[16]);
-                 ca.setDateModified((Date) item[17]);
-                 ca.setCaWhoResp((String) item[18]);
-                 ca.setCaSupplier((String) item[19]);
-                 response.add(ca);
-             }
-         }
-         return response;
+            for (Object item[] : queryResponse) {
+                CAListResultDTO ca = new CAListResultDTO();
+                ca.setSiteCode((String) item[0]);
+                ca.setBusinessUnit((String) item[1]);
+                ca.setCaType((String) item[2]);
+                ca.setCanumber((String) item[3]);
+                ca.setCaStatus((String) item[4]);
+                ca.setMfgPartNumber((String) item[5]);
+                ca.setCaDateCreat((Date) item[6]);
+                ca.setCaDateReq((Date) item[7]);
+                ca.setCaSummary((String) item[8]);
+                long casn = ((BigDecimal) item[9]).longValue();
+                long typeRev = ((BigDecimal) item[10]).longValue();
+                ca.setCasn(casn);
+                ca.setTypeRev(typeRev);
+                ca.setCaPn((String) item[11]);
+                ca.setCaPo((String) item[12]);
+                ca.setCaLn((item[13] != null) ? ((BigDecimal) item[13]).longValue() : null);
+                ca.setReleaseNum((item[14] != null) ? ((BigDecimal) item[14]).longValue() : null);
+                ca.setRevision(((BigDecimal) item[15]).longValue());
+                ca.setWhoModified((String) item[16]);
+                ca.setDateModified((Date) item[17]);
+                ca.setCaWhoResp((String) item[18]);
+                ca.setCaSupplier((String) item[19]);
+                response.add(ca);
+            }
+        }
+        return response;
     }
      
     public Correct getCaRecords(String businessUnit,Long casn){

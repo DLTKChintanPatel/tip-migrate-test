@@ -120,13 +120,13 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/getAuditList", method = RequestMethod.PUT)
-    public @ResponseBody AuditListResponseDTO getAuditList(@RequestBody AuditListRequestDTO req){
+    public @ResponseBody AuditListResponseDTO getAuditList(){
         AuditListResponseDTO response = null;
         try {
-            response = auditService.getAuditList(req);
+            response = auditService.getAuditList();
         } catch (Exception e) {
             response = new AuditListResponseDTO();
-            System.out.println(req.toString());
+            System.out.println("AuditController.getAuditList()");
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
         }

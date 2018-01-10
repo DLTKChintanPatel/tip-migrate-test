@@ -54,6 +54,7 @@ public class QueryController {
     
     @RequestMapping(value = "query/getUserSavedQueries", method = RequestMethod.PUT)
     public QueryUserSavedResponseDTO getUserSavedQueries(@RequestBody QueryUserSavedRequestDTO req) {
+        logger.debug("getUserSavedQueries/ queryType: " + req.getQueryType());
         QueryUserSavedResponseDTO response = null;
         try {
             response = queryService.getUserSavedQueries(req);

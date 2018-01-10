@@ -8,10 +8,14 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -31,8 +35,41 @@ public class RiRecordDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
+    public  List<RiRecord> querySiRecords(List<String> suppliers, String businessUnit, QueryOptionsDTO qOptions) {
+        StringBuffer sb = new StringBuffer(8192);
+        sb.append("SELECT RI_RECORD.* \n");  // 0-2
+        sb.append("FROM RI_RECORD \n");
+        for ( String join : qOptions.getJoins() ) {
+            sb.append(join);
+            sb.append("\n");
+        }
+        sb.append("WHERE RI_RECORD.BUSINESS_UNIT = :busUnit \n");
+        sb.append("AND RI_RECORD.INSP_ORIGIN = 'S' \n");
+        sb.append("AND RI_RECORD.R_STATUS = 'A' \n");
+        sb.append("AND RI_RECORD.SUPPLIER in (:supplier) \n");
+        for ( String crit : qOptions.getCriteria() ) {
+            sb.append(crit);
+            sb.append("\n");
+        }
+        sb.append("ORDER BY RI_RECORD.RISN");
+        
+        // set parameters
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(RiRecord.class);
+        query.setParameterList("supplier", suppliers);
+        query.setParameter("busUnit", businessUnit);
+        Map<String, List> vars = qOptions.getLists();
+        for ( String key : vars.keySet() ) {
+            query.setParameterList(key, vars.get(key));
+        }
+        
+        // execute query
+        List<RiRecord> siRecords = (List<RiRecord>) query.list();
+        
+        return siRecords; 
+    }
+    
     public  List<RiRecord> getSiRecords(String businessUnit,List<String> suppliers){
-      
       List<RiRecord> siRecords = new ArrayList<>();
       if (suppliers != null && !suppliers.isEmpty() && businessUnit != null) {
       Session session = sessionFactory.getCurrentSession();

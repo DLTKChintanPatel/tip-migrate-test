@@ -12,16 +12,17 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.NcSQMListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
+import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -48,6 +49,9 @@ public class NonconformanceListService {
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
+    private QueryService queryService;
     
     @Autowired
     private UserInfo userInfo;
@@ -110,38 +114,38 @@ public class NonconformanceListService {
         return response;
     }
     
-    public NcSQMListResponseDTO getListNc(NcSQMListRequestDTO request) throws Exception {
-       NcSQMListResponseDTO response = new NcSQMListResponseDTO();
-       Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-       List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
-       List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
-       List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(request.getSuppliers(), request.getBusinessUnit(), ncTypesToView);
+   private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions) throws Exception {
+        NcSQMListResponseDTO response = new NcSQMListResponseDTO();
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
+        List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
+        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), ncTypesToView, qOptions);
         List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
-       List<NcSQMListDTO> ncRecords = new ArrayList<>();
+        List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
-       //Filtering with export license
-       for(NcSQMListDTO ncRecord : tempNcRecords){
-           if(!exportLicenseSvc.exportRestricted(ncRecord.getNcPartNumber(), "", Boolean.TRUE)){
-               ncRecordsWithCauseCode.add(ncRecord);
-           }
-       }
+        //Filtering with export license
+        for(NcSQMListDTO ncRecord : tempNcRecords){
+            if(!exportLicenseSvc.exportRestricted(ncRecord.getNcPartNumber(), "", Boolean.TRUE)){
+                ncRecordsWithCauseCode.add(ncRecord);
+            }
+        }
        
-       List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         //Filter those which doesn't have cause code
         for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
             NcTypeHist ncType = ncTypeDAO.getNcTypeHistRecord(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
-            if("T".equalsIgnoreCase(ncType.getAllowPortalViewWoCause()) || request.getLoginId().equals(ncRecord.getNcWhoResp())){
+            if("T".equalsIgnoreCase(ncType.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(ncRecord.getNcWhoResp())){
                 ncRecords.add(ncRecord);
             }else{
                 boolean hasCauseCode = false; 
-                List<NclineD> nclinesD =  nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), request.getBusinessUnit());
+                List<NclineD> nclinesD =  nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), userInfo.getBusinessUnit());
                 if(!isNull(nclinesD)){        
                     for(int i=0; i<nclinesD.size() && !hasCauseCode; i++){
                         hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclinesD.get(i).getCauseCode());
                     }
                 }
                 if(!hasCauseCode){
-                    List<NclineC> nclinesC =  nonconformanceDAO.getNclinesCaCo(ncRecord.getNcsn(), request.getBusinessUnit());
+                    List<NclineC> nclinesC =  nonconformanceDAO.getNclinesCaCo(ncRecord.getNcsn(), userInfo.getBusinessUnit());
                     if(!isNull(nclinesC)){        
                         for(int i=0; i<nclinesC.size() && !hasCauseCode; i++){
                             hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclinesC.get(i).getCaCode());
@@ -149,7 +153,7 @@ public class NonconformanceListService {
                     }
                 }
                 if(!hasCauseCode){
-                    List<Ncline> nclines =  nonconformanceDAO.getNclines(ncRecord.getNcsn(), request.getBusinessUnit());
+                    List<Ncline> nclines =  nonconformanceDAO.getNclines(ncRecord.getNcsn(), userInfo.getBusinessUnit());
                     if(!isNull(nclines)){        
                         for(int i=0; i<nclines.size() && !hasCauseCode; i++){
                             hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclines.get(i).getCauseCode());
@@ -163,31 +167,41 @@ public class NonconformanceListService {
 
         }
 
-       HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
+        HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
 
-       //NcTypes which are available to view and/or edit
-       for(String key: ncTypesToView){
-           ncTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
-       }
+        //NcTypes which are available to view and/or edit
+        for(String key: ncTypesToView){
+            ncTypesAvailableToViewOnly.put(key, key);    //Key and value both are same
+        }
 
-       //Keep NcTypes which are available to view only(not available for edit)
-       for(String key: ncTypesToEdit){
-           ncTypesAvailableToViewOnly.remove(key);    //Key and value both are same
-       }
+        //Keep NcTypes which are available to view only(not available for edit)
+        for(String key: ncTypesToEdit){
+            ncTypesAvailableToViewOnly.remove(key);    //Key and value both are same
+        }
 
-       //Mark flag in read only CAs.
-       for(NcSQMListDTO ncRecord : ncRecords){
-           if (ncTypesAvailableToViewOnly.containsKey(ncRecord.getNcType())) {
-               ncRecord.setIsNcViewOnly(Boolean.TRUE); 
-           }else{
-               ncRecord.setIsNcViewOnly(Boolean.FALSE);
-           }
-       }
+        //Mark flag in read only CAs.
+        for(NcSQMListDTO ncRecord : ncRecords){
+            if (ncTypesAvailableToViewOnly.containsKey(ncRecord.getNcType())) {
+                ncRecord.setIsNcViewOnly(Boolean.TRUE); 
+            }else{
+                ncRecord.setIsNcViewOnly(Boolean.FALSE);
+            }
+        }
        
-       //Set Pwadmin object for CA in response
-       NcPwadmin ncPwAdmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), NcPwadmin.class);
-       response.setNcPwadmin(ncPwAdmin);
-       response.setNcList(ncRecords); 
-       return response;
+        //Set Pwadmin object for CA in response
+        NcPwadmin ncPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), NcPwadmin.class);
+        response.setNcPwadmin(ncPwAdmin);
+        response.setNcList(ncRecords); 
+        return response;
+    }
+    
+    public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Exception {
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        return queryList(qOptions);
+    }
+    
+    public NcSQMListResponseDTO getListNc() throws Exception {
+        QueryOptionsDTO qOptions = new QueryOptionsDTO();
+        return queryList(qOptions);
     }
 }

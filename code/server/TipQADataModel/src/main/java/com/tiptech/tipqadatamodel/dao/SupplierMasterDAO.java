@@ -28,6 +28,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import static net.sf.saxon.exslt.Date.date;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -118,9 +119,7 @@ public class SupplierMasterDAO {
         
     }
     
-    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, String queryRequest){
-        
-        QueryOptionsDTO opt = QueryProcess.buildOptions(queryRequest);
+    public List<SupplierListResultDTO> getSupplierList(String businessUnit, SupplierBySiteCodeDTO buInfo, QueryOptionsDTO opt){
         
         StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER, \n");     //  0              
@@ -233,6 +232,11 @@ public class SupplierMasterDAO {
         if ( !StringUtils.isEmpty(buInfo.getParentBU()) ) {
             query.setParameter("parentBU", buInfo.getParentBU());
         }
+        Map<String, List> vars = opt.getLists();
+        for ( String key : vars.keySet() ) {
+            query.setParameterList(key, vars.get(key));
+        }
+        
         List<Object[]> queryResponse = query.list();
         List<SupplierListResultDTO> response = new ArrayList();
         Date date;
