@@ -1121,4 +1121,28 @@ public class AuditDAO {
         
         return response;
     }
+    
+    public List<AmType> getAmTypeForScheduling(List<String> businessUnit, List<String> auditTypesToEdit) throws Exception {
+        List<AmType> amTypeRecord = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(AmType.class);
+            cr.add(Restrictions.eq("RStatus", "A"));
+            cr.add(Restrictions.in("businessUnit", businessUnit));
+            cr.add(Restrictions.in("auditTypeCode", auditTypesToEdit));
+
+            amTypeRecord = cr.list();
+        } catch (Exception ex) {
+            StringBuilder strBuild = new StringBuilder(150);
+            strBuild.append("Exception occured while trying to extract AM types for editing.")
+                    .append("\n The input parameters are : ")
+                    .append("Audit Type Codes :")
+                    .append(auditTypesToEdit.toString())
+                    .append(" and Business Unit :")
+                    .append(businessUnit);
+            logger.log(Level.ERROR, strBuild.toString(), ex);
+            throw new Exception("There are no AM types configured for editing. Please verify user setup.");
+        }
+        return amTypeRecord;
+    }
 }

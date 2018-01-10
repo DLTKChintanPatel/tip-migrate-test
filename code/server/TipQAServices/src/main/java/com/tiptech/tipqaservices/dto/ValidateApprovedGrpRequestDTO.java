@@ -8,6 +8,7 @@ public class ValidateApprovedGrpRequestDTO {
     private String loginid;
     private String responsibleForAppr;
     private String businessUnit;
+    private String passwd;
 
     public String getLoginid() {
         return loginid;
@@ -32,6 +33,13 @@ public class ValidateApprovedGrpRequestDTO {
     public void setResponsibleForAppr(String responsibleForAppr) {
         this.responsibleForAppr = responsibleForAppr;
     }
-    
 
+    public String getPasswd() {
+        return passwd;
+    }
+
+    public void setPasswd(String passwd) {
+        this.passwd = passwd;
+    }
+    
 }

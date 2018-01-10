@@ -5,7 +5,9 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
@@ -51,6 +53,7 @@ import com.tiptech.tipqaservices.service.AuditService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
+import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -522,6 +525,20 @@ public class AuditController {
             response = new AuditSchedulingQueryResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/amSchedulingTypeSelect", method = RequestMethod.PUT)
+    public @ResponseBody List<AmType> amSchedulingTypeSelect(@RequestBody AuditSchedulingTypeRequestDTO request) {
+        List<AmType> response = null;
+        try {
+            response = auditService.getAuditSchedulingTypeSelect(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = null;
+//            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
         return response;
     }

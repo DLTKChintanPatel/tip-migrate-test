@@ -1298,7 +1298,21 @@ public class CorrectiveActionService {
     
     public ValidateApprovedGrpResponseDTO validateApprovedGrp(ValidateApprovedGrpRequestDTO req) throws Exception{ 
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
-        
+        //Need to update loging validation once we have add code for validating loging with the password. curruntly, we are only looking the logingId.
+        if(req.getPasswd() != null){
+            AcIds acIds = businessUnitDAO.getAcIds(req.getLoginid());
+            if (acIds == null ) {
+                response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
+                response.setIsValid(false);
+                return response;
+            }else if(req.getLoginid().equals(req.getResponsibleForAppr())){
+                response.setIsValid(true);
+                return response;
+            }else{
+                response.setIsValid(false);
+                return response;
+            }
+        }
         if(req.getLoginid().equals(req.getResponsibleForAppr())){
             response.setIsValid(true);
         }else{  
