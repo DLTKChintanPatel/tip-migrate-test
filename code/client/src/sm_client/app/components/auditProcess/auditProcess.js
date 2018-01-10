@@ -13,6 +13,7 @@ import auditTypeList from './auditTypeList/auditTypeList';
 import auditIdentification from './auditIdentification/auditIdentification';
 import auditResult from './auditResult/auditResult';
 import offlineAudit from './offlineAudit/offlineAudit';
+import auditSchedulingQuery from './auditSchedulingQuery/auditSchedulingQuery';
 // // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 // import auditResult from './auditResult/auditResult';
 import auditProcessDomain from './auditProcess.domain';
@@ -25,7 +26,9 @@ let auditProcess = angular.module('app.auditprocess', [
     auditTypeList.name,
     auditIdentification.name,
     auditResult.name,
-    offlineAudit.name
+    offlineAudit.name,
+    'auditSchedulingQuery'
+
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

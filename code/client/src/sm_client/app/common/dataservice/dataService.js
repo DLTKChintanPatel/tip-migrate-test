@@ -1138,6 +1138,23 @@ class DataService {
         }
     }
 
+    // Audit Scheduling Server Calls
+    auditSchedulingQuery(params){
+        return this.doPut('audit/amSchedulingGetList', params);        
+    }
+
+    getAuditSchedulingTypeSelect(params){
+        return this.doPut('audit/amSchedulingTypeSelect', params);
+    }
+
+    setAmData(result){
+        this.AmData = result;
+    }
+
+    getAmData(){
+        return this.AmData;
+    }
+
     // Audit Maintenance/Administration Server Calls
 
     getCommodityListForCommToCommonRel(params){
@@ -1344,6 +1361,10 @@ class DataService {
 
     markNotApplicable(params){
         return this.doPut('ca/createOrUpdateApproval', params);
+    }
+
+    validateApprovedGrp(params){
+        return this.doPut('ca/validateApprovedGrp', params);
     }
 
     getStandardText(params){

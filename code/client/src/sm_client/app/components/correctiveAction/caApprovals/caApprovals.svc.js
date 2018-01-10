@@ -14,6 +14,10 @@ class caApprovalsService {
         return this.dataService.markNotApplicable(param).then(result => result.data);
     }
 
+    validateApprovedGrp(param){
+        return this.dataService.validateApprovedGrp(param).then(result => result.data);
+    }
+
     getApprovalsGridColumns(lang){
         let columns = [
            {            

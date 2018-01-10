@@ -1,0 +1,67 @@
+
+    
+</div><div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.auditscheduling.">Audit Scheduling</a>
+        </li>
+    </ul>
+</div>
+
+<!-- <h4 class="header-contents" style="margin: 0px;">
+    <div class="hidden-xs" style="display: inline-block;">
+        <span><i class="glyphicon glyphicon-edit"></i></span>
+    </div>
+    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].SEQUENCE}}">{{vm.vari[0].SEQUENCE}} : &nbsp;</div>
+    <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.sequenceNumber}}">{{vm.sequenceNumber}}</div>
+    <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].AUDIT_STATUS}}">{{vm.vari[0].AUDIT_STATUS}} : &nbsp;</div>
+    <div class="blue-text" style="max-width: 1em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.auditStatus]}}">{{vm.auditStatus}}</div>
+    <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
+    <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.assignedTo}}">{{vm.assignedTo}}</div>
+    <div class="hidden-xs" style="display: inline-block;">
+        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+    </div>
+</h4> -->
+<!-- <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+    <p>{{vm.vari[0].SEQUENCE}}: <span class="blue-text">{{vm.sequenceNumber}}</span></p>
+    <p>{{vm.vari[0].AUDIT_STATUS}}: <span class="blue-text">{{vm.auditStatus}}</span></p>
+    <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.assignedTo}}</span></p>
+    <p>{{vm.vari[0].AUDIT_TYPE}}: <span class="blue-text">{{vm.auditType}}</span></p>
+    <p>{{vm.vari[0].DATE_AUDIT_DUE}}: <span class="blue-text">{{vm.dateAuditDue}}</span></p>
+    <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span></p>
+</div> -->
+<div class="audit-process-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <!-- <li id="auditTypeList" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active" style="max-width:14em">
+            <a id="uiConfig" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.auditprocess.audittypelist"
+                aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].UI_CONFIG}}
+                    </a>
+        </li> -->
+        <li id="auditSchedulingQuery" role="presentation" ui-sref-active="active" style="max-width:7em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.auditscheduling.auditschedulingquery" aria-controls="tab_disposition"
+                role="tab">
+                    {{vm.vari[0].QUERY}}
+                </a>
+        </li>
+        <li id="auditSchedulingList" role="presentation" ui-sref-active="active" style="max-width:16em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.auditscheduling.auditschedulinglist"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+        </li>
+        <li id="auditSchedulingDetail" role="presentation" ui-sref-active="active" style="max-width:16em">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].DETAIL}}" class="inner_tab wrap-lablel" ui-sref="app.auditscheduling.auditschedulingdetail"
+                aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].DETAIL}}
+                </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>

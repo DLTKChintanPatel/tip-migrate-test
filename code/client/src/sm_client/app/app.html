@@ -198,29 +198,23 @@
                         <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
                         <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
                         <!--form class="sidebar-search sidebar-search-bordered" action="#" method="POST">
-                        <a href="javascript:;" class="remove">
-                            <i class="icon-close"></i>
-                        </a>
-                        <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Search...">
-                            <span class="input-group-btn">
-                                <a href="javascript:;" class="btn submit">
-                                    <i class="icon-magnifier"></i>
-                                </a>
-                            </span>
-                        </div>
-                    </form-->
+                            <a href="javascript:;" class="remove">
+                                <i class="icon-close"></i>
+                            </a>
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Search...">
+                                <span class="input-group-btn">
+                                    <a href="javascript:;" class="btn submit">
+                                        <i class="icon-magnifier"></i>
+                                    </a>
+                                </span>
+                            </div>
+                        </form-->
                         <div class="menu-toggler sidebar-toggler">
                             <span></span>
                         </div>
                         <!-- END RESPONSIVE QUICK SEARCH FORM -->
                     </li>
-                    <!-- <li class="start nav-item">
-                        <a ui-sref="app.wolist">
-                        <i class="fa fa-dashboard"></i>
-                        <span class="title">Dashboard</span>
-                    </a>
-                    </li> -->
                     <li class="start nav-item">
                         <a ui-sref="app.wolist" class="nav-link nav-toggle">
                             <i class="fa fa-dashboard"></i>
@@ -234,92 +228,78 @@
                                 </a>
                             </li>
                         </ul>
-                    </li> 
-                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
-                        <!--<a ui-sref="{{vm.userData.restrictSupplier?'app.auditprocess.auditlist':'app.auditprocess.audittypelist'}}">
-                        <i class="fa fa-search-plus"></i>
-                        <span class="title">Audit Management</span>
-                    </a>-->
+                    </li>
+                    <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
                         <a ng-if="!vm.userData.isWebAdmin" ui-sref="app.auditprocess.auditlist">
-                        <i class="glyphicon glyphicon-edit"></i>
-                        <span class="title">Audit Management</span>
-                    </a>
+                            <i class="glyphicon glyphicon-edit"></i>
+                            <span class="title">Audit Process</span>
+                        </a>
                         <a ng-if="vm.userData.isWebAdmin" ui-sref="app.auditprocess.audittypelist">
-                        <i class="glyphicon glyphicon-edit"></i>
-                        <span class="title">Audit Management</span>
-                    </a>
+                            <i class="glyphicon glyphicon-edit"></i>
+                            <span class="title">Audit Process</span>
+                        </a>
                     </li>
                     <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.CAfrmCaProcess1 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
                         <a ui-sref="app.correctiveaction.calist">
-                        <i class="glyphicon glyphicon-ok" aria-hidden="true"></i>
-                        <span class="title">Corrective Action</span>
-                    </a>
+                            <i class="glyphicon glyphicon-ok" aria-hidden="true"></i>
+                            <span class="title">Corrective Action</span>
+                        </a>
                     </li>
+    
                     <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))}">
                         <a ui-sref="app.nonconformance.nclist">
-                        <i class="glyphicon glyphicon-remove-circle"></i>
-                        <span class="title">Non-Conformance</span>
-                    </a>
+                            <i class="glyphicon glyphicon-remove-circle"></i>
+                            <span class="title">Non-Conformance</span>
+                        </a>
                     </li>
                     <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}">
                         <a ui-sref="app.sourceinspection.sourcelist">
-                        <i class="glyphicon glyphicon-check"></i>
-                        <span class="title">Source Inspection</span>
-                    </a>
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Source Inspection</span>
+                        </a>
                     </li>
-                    <li class="nav-item">
-                        <a href="javascript:;" class="nav-link nav-toggle">
-                        <i class="fa fa-truck"></i>
-                        <span class="title">Supplier Management</span>
-                        <span class="arrow "></span>
-                    </a>
-                        <ul class="sub-menu">
-                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSupplier3}">
-                                <a ui-sref="app.suppliermaster.supplierquery">
-                        <i class="fa fa-truck"></i>
-                        <span class="title">Supplier Master</span>
-                    </a>
-                            </li>
-                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRBidCalc3}">
-                                <a ui-sref="app.suppliermanagement.bidcalculator">
-                        <i class="glyphicon glyphicon-th"></i>
-                        <span class="title">Bid Calculator</span>
-                    </a>
-                            </li>
-                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRMonthlyLetter35}">
-                                <a ui-sref="app.suppliermanagement.letterdistribution">
-                        <i class="glyphicon glyphicon-envelope"></i>
-                        <span class="title">Letter Distribution</span>
-                    </a>
-                            </li>
-                            <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmCalcRating3}">
-                                <a ui-sref="app.processmonthlyresults.receivingdelivery">
-                        <i class="icon-wrench"></i>
-                        <span class="title">Process Monthly Results</span>
-                    </a>
-                            </li>
-                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmRiPoLineItem3}">
-                                <a ui-sref="app.suppliermanagement.purchasingdetail.gridview">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSupplier3}">
+                        <a ui-sref="app.suppliermaster.supplierquery">
+                            <i class="fa fa-truck"></i>
+                            <span class="title">Supplier Master</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRBidCalc3}">
+                        <a ui-sref="app.suppliermanagement.bidcalculator">
+                            <i class="glyphicon glyphicon-th"></i>
+                            <span class="title">Bid Calculator</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRMonthlyLetter35}">
+                        <a ui-sref="app.suppliermanagement.letterdistribution">
+                            <i class="glyphicon glyphicon-envelope"></i>
+                            <span class="title">Letter Distribution</span>
+                        </a>
+                    </li>
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmCalcRating3}">
+                        <a ui-sref="app.processmonthlyresults.receivingdelivery">
+                            <i class="icon-wrench"></i>
+                            <span class="title">Process Monthly Results</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmRiPoLineItem3}">
+                        <a ui-sref="app.suppliermanagement.purchasingdetail.gridview">
                             <i class="glyphicon glyphicon-qrcode"></i>
                             <span class="title">Purchasing Detail</span>
                         </a>
-                            </li>
-                            <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSupplierRecovery3}">
-                                <a ui-sref="app.suppliermanagement.supplierrecovery">
-                        <i class="glyphicon glyphicon-qrcode"></i>
-                        <span class="title">Supplier Recovery</span>
-                    </a>
-                            </li>
-                            <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmViewMonthly3}">
-                                <a ui-sref="app.suppliermanagement.viewmonthlyresults.suppliergridview">
-                        <i class="icon-wrench"></i>
-                        <span class="title">View Monthly Results</span>
-                    </a>
-                            </li>
-
-                        </ul>
                     </li>
-
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSupplierRecovery3}">
+                        <a ui-sref="app.suppliermanagement.supplierrecovery">
+                            <i class="glyphicon glyphicon-qrcode"></i>
+                            <span class="title">Supplier Recovery</span>
+                        </a>
+                    </li>
+                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmViewMonthly3}">
+                        <a ui-sref="app.suppliermanagement.viewmonthlyresults.suppliergridview">
+                            <i class="icon-wrench"></i>
+                            <span class="title">View Monthly Results</span>
+                        </a>
+                    </li>
                 </ul>
                 <!-- END SIDEBAR MENU -->
             </div>

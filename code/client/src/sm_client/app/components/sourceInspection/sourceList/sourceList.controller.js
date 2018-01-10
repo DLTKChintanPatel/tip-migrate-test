@@ -220,7 +220,7 @@ class SourceListController extends SourceInspectionController {
                  this.vendorDetail = data.vendorDetails;
                  this.domain.setVendorDetail(this.vendorDetail);
                  this.siPoPartNumber = this.siPoRecord.partNumber;
-                 this.siScheduleDate = this.siPoRecord.scheduleDate;
+                 //this.siScheduleDate = this.siPoRecord.scheduleDate;
                  this.formatDate();
                  this.siPoPartRevision = this.siPoRecord.partRevision;
                  this.internalContact = this.userData.loginId;

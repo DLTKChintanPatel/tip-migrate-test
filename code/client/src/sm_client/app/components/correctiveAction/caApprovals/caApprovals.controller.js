@@ -64,6 +64,7 @@ getApprovalsGridConfig(vari){
     }
     gridConfig['onRowClick'] = (e) => {
         $log.info('onRowClick', e);
+        this.selectedRowData = e.data;
     }
     gridConfig['onContentReady'] = (e) => {    
         $log.info('onContentReady', e);
@@ -72,6 +73,7 @@ getApprovalsGridConfig(vari){
         if(keys.length == 0){
             e.component.selectRowsByIndexes(0);
             this.caRowData = e.component.getSelectedRowsData(0)[0];
+            this.selectedRowData = this.caRowData;
         }
         if(this.caPwadmin.alwApprGroupAdd === "T"){
             this.initDragging(e.element, this); 
@@ -192,20 +194,25 @@ initDragging($gridElement, self) {
 
 
 markNotAppli(){
-    this.infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to"+ "xyz"+"?"
-    angular.element('#infoMess').modal('show');
-    
+    if(this.selectedRowData.na == "T"){
+        this.WarningMessage = "This approval has already been marked."
+        angular.element('#WarningMess').modal('show');
+    }else{
+        this.infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to " +this.selectedRowData.presp+ " ?"
+        angular.element('#infoMess').modal('show');
+    } 
 }
 
-yesMarkNotAppli() {
+yesMarkNotAppli(){
     let params = {
-        
-            casn: this.caRecord.casn,
-            caType: this.caType.type,
-            businessUnit: this.userData.businessUnit,
-            groupId: "ANP",// update with the selected row data
-            caWhoResp: this.userData.loginId,
-            na: "T",
+
+        casn: this.caRecord.casn,
+        caType: this.caType.type,
+        businessUnit: this.userData.businessUnit,
+        groupId: this.selectedRowData.presp,
+        caWhoResp: this.userData.loginId,
+        na: "T",
+        caApprPk: this.selectedRowData.caApprPk
         
     }
     this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
@@ -220,6 +227,100 @@ yesMarkNotAppli() {
             }
         });
 }
+
+markAsApprove(){
+    if(this.selectedRowData.na == "T"){
+        this.WarningMessage = "This approval has already been marked."
+        angular.element('#WarningMess').modal('show');
+    }else{
+        let params={
+            loginid: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            responsibleForAppr: this.selectedRowData.presp
+        }
+        this.validateApprovedGrp = this.caApprovalsService.validateApprovedGrp(params)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });                    
+            }else{
+                if(data.isValid == true){
+                    this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to "+ this.selectedRowData.presp +" ?";
+                    angular.element('#markAsApproval').modal('show');
+                }else{
+                    angular.element('#changeApprovalModel').modal('show');
+                }
+                
+            }
+        });
+
+    }
+    
+}
+
+changeAppr(){
+
+    let params={
+        loginid: this.ApprUserName,
+        passwd: this.ApprPassword,
+        businessUnit: this.userData.businessUnit,
+        responsibleForAppr: this.selectedRowData.presp
+    }    
+    this.validateApprovedGrp = this.caApprovalsService.validateApprovedGrp(params)
+    .then(data => {
+        $log.info('Received: ', data);
+        if (data.message) {
+            angular.element('#changeApprovalModel').modal('hide');
+            this.WarningMessage = data.message;
+            angular.element('#WarningMess').modal('show');                
+        }else{
+            if(data.isValid == true){
+                angular.element('#changeApprovalModel').modal('hide');
+                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to "+ this.selectedRowData.presp +" ?";
+                angular.element('#markAsApproval').modal('show');
+            }else{       
+                apprModelClear();
+                angular.element('#changeApprovalModel').modal('show');
+            }
+            
+        }
+    });
+
+}
+
+apprModelClear(){
+    this.ApprUserName = null;
+    this.ApprPassword = null;
+}
+
+yesMarkAsApproved(){
+
+    let params = {
+        
+                casn: this.caRecord.casn,
+                caType: this.caType.type,
+                businessUnit: this.userData.businessUnit,
+                groupId: this.selectedRowData.presp,
+                caWhoResp: this.userData.loginId,
+                na: "F",
+                caApprPk: this.selectedRowData.caApprPk
+                
+            }
+            this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }else{
+                        this.caIdentificationData.caResults = data.caRecord;
+                        super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
+                        this.$state.go('app.correctiveaction.caapprovals', {}, {reload: 'app.correctiveaction.caapprovals'});
+                    }
+                });
+
+}
+
+
     
 }
 

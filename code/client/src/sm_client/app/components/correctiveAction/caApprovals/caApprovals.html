@@ -18,7 +18,7 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.alwApprGroupAdd =='F'" ng-click="">{{vm.vari[0].SORT_REQUIREMENT}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.userData.menuAccessMap.CAfrmCaApprovals160 != 'E' && vm.caPwadmin.apprOverride == 'F'" ng-click="vm.markNotAppli()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].COMMENTS}}</button>         
             </div>
         </div>
@@ -38,6 +38,68 @@
             </div>
         </div>
 </div>
-    
+<!-- Change Approval model -->
+<div class="modal" id="changeApprovalModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">    
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">                    
+            <div class="panel panel-info" >
+                <div class="modal-header" style="background-color:#3f4f62;">
+                    <div class="modal-title text-center" style="color:white;">{{vm.vari[0].CHANGE_APPR}}</div>
+                </div>     
+                <div style="padding-top:30px" class="panel-body" >
+                    <div style="display:none" class="alert alert-danger col-sm-12"></div> 
+                    <div>
+                        <label>You have not been authorized to mark approvals for this Login ID / Group. Mark as another user?</label>
+                    </div>     
+                <form  class="form-horizontal" role="form">       
+                    <div style="margin-bottom: 25px" class="input-group">
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                        <input  type="text" class="form-control" ng-model="vm.ApprUserName" name="username" value="" placeholder="username">                                        
+                    </div>  
+                    <div style="margin-bottom: 25px" class="input-group">
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
+                        <input type="password" class="form-control" ng-model="vm.ApprPassword" name="password" placeholder="password">
+                    </div> 
+                    <div style="margin-top:10px" class="form-group">
+                        <!-- Button -->
+                        <div class="col-sm-12 controls">
+                            <a href="#" class="btn btn-success" ng-click="vm.changeAppr()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
+                            <a href="#" class="btn btn-primary" ng-click="vm.apprModelClear()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                        </div>
+                    </div>
+                </form>     
+                </div>                     
+            </div>  
+        </div>
+    </div>
+</div>
+<!-- Approval model -->
+<div class="modal" id="markAsApproval" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                        {{vm.markAsApprovalMsg}}
+                   <label></label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.yesMarkAsApproved()" style="width: 30px;">Yes</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                </div>
+            </div>
+        </div>
+</div>
+<!-- Warning model -->
+<div class="modal" id="WarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.WarningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                </div>
+            </div>
+        </div>
+</div>   
 <!-- Reassign and Find Assignee model -->
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
