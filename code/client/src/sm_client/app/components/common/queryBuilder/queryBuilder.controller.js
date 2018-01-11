@@ -124,7 +124,7 @@ class QueryBuilderController extends ComponentController {
         }
     }
 
-    getUserSavedQueries() {
+    getUserSavedQueries(eid) {
         $log.info("getUserSavedQueries:queryType: " + this.qbContext.queryType);
         let params = { "queryType": this.qbContext.queryType };
         
@@ -156,8 +156,15 @@ class QueryBuilderController extends ComponentController {
                         }
                     }
                 }
+                if ( eid ) {
+                    this.selectQueryId = eid;
+                    this.currentQuery = this.getSavedQueryById(eid);
+                    this.currentQueryId = eid;
+                    this.isDefault = this.currentQuery.isDefault;
+                    this.runQuery(this.currentQuery);
+                }
 
-                if ( this.defaultQuery ) {
+                if ( this.currentQuery ) {
                     this.prepareUIFields();
                 } else {
                     this.getSupplierQuery();
@@ -241,8 +248,8 @@ class QueryBuilderController extends ComponentController {
     }
 
     getSavedQueryByName(name) {
-        return this.savedQueries.find(function (query) {
-            return query.name === name;
+        return this.savedQueries.find(function (q) {
+            return q.name === name;
         });
     }
 
@@ -356,20 +363,6 @@ class QueryBuilderController extends ComponentController {
         }
     }
 
-    onOperationChange(bindValue,id) {
-        let menu = this.lookUpUIElementById[id];
-        let oid = menu.dataSource[menu.bindValue];
-        $log.info("onOperationChange.oid = " + oid);
-        if ( oid ) {
-            let op = this.getOpById(oid);
-            if ( op.valAllowed == "F" ) {
-                this.lookUpUIElementById[id+1].isReadOnly = true;
-                this.lookUpUIElementById[id+1].bindValue = "";
-            } else {
-                this.lookUpUIElementById[id+1].isReadOnly = false;
-            }
-        }
-    }
 
     defaultUIFields() {
         this.queryView = [         
@@ -380,7 +373,7 @@ class QueryBuilderController extends ComponentController {
                 isRequired: true,
                 isVisible: true,
                 isReadOnly: false,
-                dataSourceName: "smSupplierInformationLineItem",
+                dataSourceName: "colsrc",
                 dropdownselection: "columns",
                 bindValue: "column" + this.bindCounter,
                 ngChangeEventName: "onColumnChange"
@@ -392,7 +385,7 @@ class QueryBuilderController extends ComponentController {
                 isRequired: true,
                 isVisible: true,
                 isReadOnly: false,
-                dataSourceName: "",
+                dataSourceName: "opsrc",
                 dropdownselection: "",
                 bindValue: "operation" + this.bindCounter,
                 ngChangeEventName: "onOperationChange",
@@ -405,7 +398,7 @@ class QueryBuilderController extends ComponentController {
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
-                dataSourceName: "smRecord",
+                dataSourceName: "valsrc",
                 bindValue: "criteria" + this.bindCounter,
                 ngClickEventName: "deleteCondition"
             }
@@ -414,13 +407,16 @@ class QueryBuilderController extends ComponentController {
 
     onChangeOfSavedQueryDropdown() {
         $log.info("onChangeOfSavedQueryDropdown");
-        this.defaultUiFields();
+        //this.defaultUiFields();
         this.clearFilters();
-        this.currentQuery = this.findSavedQueryById(this.currentQueryId);
-        this.domain.query = this.currentQuery;
+        $log.info("selectQueryId: " + this.selectQueryId);
+        this.currentQuery = this.getSavedQueryById(this.selectQueryId);
+        this.currentQueryId = this.selectQueryId;
+        this.qbContext.ctx.domain.query = this.currentQuery;
+        this.isDefault = this.currentQuery.isDefault;
         this.prepareUIFields();
         // this.triggerDependencyChangesForQuantityViewUiFields();
-        let unusefulVar = this.currentQuery.isDefault ? this.updateDefaultQueryVars(true) : this.updateDefaultQueryVars(false);
+        //let unusefulVar = this.currentQuery.isDefault ? this.updateDefaultQueryVars(true) : this.updateDefaultQueryVars(false);
         this.runQuery(this.currentQuery);
     }
 
@@ -432,6 +428,43 @@ class QueryBuilderController extends ComponentController {
         let ogName = field.opGroup;
         $log.info("ogName: " + ogName);
         this.lookUpUIElementById[id+1].dropdownselection = "op" + ogName;
+    }
+
+    onOperationChange(bindValue,id) {
+        let menu = this.lookUpUIElementById[id];
+        let oid = menu.dataSource[menu.bindValue];
+        $log.info("onOperationChange.oid = " + oid);
+        if ( oid ) {
+            let op = this.getOpById(oid);
+            var element = this.lookUpUIElementById[id+1];
+            if ( op.valAllowed == "F" ) {
+                element.isReadOnly = true;
+                element.bindValue = "";
+            } else {
+                element.isReadOnly = false;
+                switch ( op.valType ) {
+                    case "date":
+                        element.elementType = "QBinputDate";
+                        break;
+                    case "number":
+                        element.elementType = "QBinputNumber";
+                        break;
+                    case "doubledate":
+                        element.elementType = "QBinputDoubledate";
+                        break;
+                    case "doublenumber":
+                        element.elementType = "QBinputDoublenumber";
+                        break;
+                    case "listtext":
+                        element.elementType = "QBinputListtext";
+                        break;
+                    default:
+                        element.elementType = "QBinput";
+                        break;
+                }
+            }
+            
+        }
     }
 
     captureConditions() {
@@ -483,9 +516,10 @@ class QueryBuilderController extends ComponentController {
            angular.element('#warningMess').modal('show');
            return;
         }
-        if (this.currentQuery) {
-            this.newQueryName = this.currentQuery.queryName;
+        if ( this.currentQuery ) {
+            this.newQueryName = this.currentQuery.name;
         }
+        this.markDefault = this.isDefault;
        angular.element('#SaveQueryModal').modal('show');
     }
 
@@ -569,45 +603,48 @@ class QueryBuilderController extends ComponentController {
     saveQuery() {
         let crit = this.captureConditions();
         
-        let equery = this.getSavedQueryByName(this.queryName);
-
-        let qdef = this.isDefault ? "T" : "F";
-        if (!this.savedQueries.length && this.usesDefault ) {
-            qdef = "T";
-        }
-        if ( !this.usesDefault ) {
+        let equery = this.getSavedQueryByName(this.newQueryName);
+        
+        let qdef = this.markDefault ? "T" : "F";
+        if ( this.qbContext.useDefault ) {
+            if ( !this.savedQueries || this.savedQueries.length == 0 ) {
+                qdef = "T";
+            }
+            if ( this.savedQueries.length == 1 && equery ) {
+                qdef = "T";
+            }
+        } else {
             qdef = "F"
         }
         let q = {
             "conditions" : crit
         }
-
+       
+        let qId = 0;
         if ( equery ) {
-            equery.conditions = JSON.stringify(q);
-            equery.qDefault = qdef;
-        } else {
-            equery = {
-                "id": 0,
-                "name": this.queryName,
-                "queryType": this.queryType,
-                "qDefault":  qdef,
-                "conditions": JSON.stringify(q)
-            }
+            qId = equery.id;
+        }
+
+        var params = {
+            "id": qId,
+            "name": this.newQueryName,
+            "queryType": this.qbContext.queryType,
+            "qDefault":  qdef,
+            "conditions": JSON.stringify(q)
         }
        
         var self = this;
         
         //TODO
-        this
-            .dataService
-            .saveUserQuery(equery)
-            .then(data => {
+        this.dataService.saveUserQuery(params).then(data => {
                 $log.info('Received: ', data);
                 self.querySaveComplete = true;
-                if ( this.internalUser && markAsDefault ) {
+                var savedId = data.data.id;
+                $log.info("savedId: " + savedId)
+                if ( this.internalUser && this.isDefault ) {
                     self.defaultSuppliers();
                 }
-                self.getUserSavedQueries();
+                self.getUserSavedQueries(savedId);
             });
     }
 
@@ -618,12 +655,11 @@ class QueryBuilderController extends ComponentController {
             id: this.currentQuery.id,
             queryType: this.qbContext.queryType
         }
-        this
-            .dataService
-            .deleteUserQuery(params).then(data => {
+        this.dataService.deleteUserQuery(params).then(data => {
                 console.log('query deleted successfully');
                 self.newQueryName = "";
                 self.getUserSavedQueries();
+                self.waitForDefaultQuery(this.$timeout, 1);
             });
     }
 
