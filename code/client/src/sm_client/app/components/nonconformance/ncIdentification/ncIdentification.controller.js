@@ -590,7 +590,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
         else{
-            this.warningMessForLot = this.vari[0].ASSIGN_LOT_TRACEBILLITY;
+            this.warningMessForLot = this.vari[0].REQUIRE_LOT_TRACEABILITY;
             angular.element('#traceByLot').modal('hide');
             angular.element('#warningMessForLot').modal('show');
             return false

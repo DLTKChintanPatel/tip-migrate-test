@@ -590,7 +590,7 @@ class SmRatingHistoryController extends SupplierMasterController {
             {
                 id: "piecesTotal",
                 elementType: "input",
-                displayLabelID: "PIECES_RECIEVED",
+                displayLabelID: "PIECES_RECEIVED",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,
@@ -634,7 +634,7 @@ class SmRatingHistoryController extends SupplierMasterController {
             {
                 id: "qtyPercentLate",
                 elementType: "input",
-                displayLabelID: "PCT_PIECES_RECIEVED_LATE",
+                displayLabelID: "PCT_PIECES_RECEIVED_LATE",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,
@@ -645,7 +645,7 @@ class SmRatingHistoryController extends SupplierMasterController {
             {
                 id: "qtyPercentOnTime",
                 elementType: "input",
-                displayLabelID: "PCT_PIECES_RECIEVED_ONTIME",
+                displayLabelID: "PCT_PIECES_RECEIVED_ONTIME",
                 isVisible: true,
                 isReadOnly: true,
                 isRequired: false,

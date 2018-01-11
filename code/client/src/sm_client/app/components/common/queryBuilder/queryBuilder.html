@@ -5,20 +5,19 @@
                 <div class="panel-heading">
                     <h4 class="panel-title">
                         <a data-toggle="collapse" data-target="#collapseOne" class="collapsed" ng-click="vm.isQueryBuilderExpanded = !vm.isQueryBuilderExpanded;" ng-disabled="vm.SupplierQueryViewOnly">{{vm.lang.QUERY_BUILDER}}</a>
-
-                        <span class="query-builder-action-controls" ng-if="vm.isQueryBuilderExpanded">
-                            <a ng-click="vm.openSaveQueryModal();" class="link-with-no-after-text">
+                        <div class="query-builder-action-controls" ng-if="vm.isQueryBuilderExpanded">
+                            <button type="button" class="btn btn-md" ng-click="vm.openSaveQueryModal();">
                                 <icon class="fa fa-save"></icon>
-                            </a>
-                            <a ng-click="vm.openDeleteQueryModal();" class="link-with-no-after-text" ng-disabled="vm.isDefaultQueryLoaded" ng-class="{ 'disable-cursor': vm.isDefaultQueryLoaded }">
+                            </button>
+                            <button type="button" class="btn btn-md" ng-click="vm.openDeleteQueryModal();" ng-disabled="vm.isDefault" ng-class="{ 'disable-cursor': vm.isDefault }">
                                 <icon class="fa fa-trash-o"></icon>
-                            </a>
+                            </button>
                             <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.savedQueries"></select>
                             <span ng-if="vm.qbContext.useDefault">
-                                <input type="checkbox" class="mark-as-default-checkbox" ng-disabled="vm.isDefault" ng-model="vm.isDefault" id="defaultQueryInQueryBuilder" ng-class="{ 'disable-cursor': vm.isDefault }"/>
+                                <input type="checkbox" class="mark-as-default-checkbox" ng-model="vm.isDefault" id="defaultQueryInQueryBuilder" disabled/>
                                 <label for="defaultQueryInQueryBuilder" class="mark-as-default-label"> {{ vm.lang.MARK_AS_DEFAULT }} </label>
                             </span>
-                        </span>
+                        </div>
                     </h4>
                     
                 </div>
@@ -67,6 +66,12 @@
                 </div>
                 <div class="padding-sevenpx">
                         <input type="text" ng-model="vm.newQueryName" class="form-control"/>
+                </div>
+                <div>
+                    <span ng-if="vm.qbContext.useDefault">
+                        <input type="checkbox" class="mark-as-default-checkbox" ng-model="vm.markDefault" id="defaultQueryInQueryBuilder2" />
+                        <label for="defaultQueryInQueryBuilder2" class="mark-as-default-label"> {{ vm.lang.MARK_AS_DEFAULT }} </label>
+                    </span>
                 </div>
             </div>
             <div class="modal-footer">
