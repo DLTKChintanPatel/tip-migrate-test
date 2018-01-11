@@ -198,7 +198,7 @@ DESCRIPTION = Description
 COMMON_CRITERIA = Common Criteria
 INSERT_CRITERIA_INSTRUCTION = Insert Criteria Instruction
 DONE = Done
-STANDARD_REMAARK = Standard Remark
+STANDARD_REMARK = Standard Remark
 OK = Ok
 EXISTING_NONCONFORMANCES = Existing Nonconformances
 ADD_TO_EXISTING =  Add to Existing
@@ -317,7 +317,7 @@ NC_PO_LN = NC PO Line
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
-SET_THE_INSPECTION_AND_NONCONFORMING_QUANTITIES_ASSOCIATED_WITH_THIS_NON_SERIALIZED_NONCONFORMANCE =Set the Inspection and Nonconforming Quantities associated with this Non-Serialized Nonconformance
+SET_THE_INSPECTION_AND_NONCONFORMING_QUANTITIES_ASSOCIATED_WITH_THIS_NON_SERIALIZED_NONCONFORMANCE = Set the Inspection and Nonconforming Quantities associated with this Non-Serialized Nonconformance
 
 
 
@@ -341,7 +341,7 @@ APPROVAL_GROUP_LOGIN_ID_SELECT = Approval Group Login ID Select
 
 
 #ncSerailNumbersAllocateCreate.html
-NC_LETTER_ALLOCATE_OR_UNALLOCATE_SERIAL_NUMBERS = NC Letter Allocate/Unallocate Serial Numbers
+NC_LETTER_ALLOCATE_OR_UNALLOCATE_SERIAL_NUMBERS = NC Letter Allocate/Deallocate Serial Numbers
 ALL_SERIAL_NUMBERS = All Serial Numbers
 SUBMIT = Submit
 
@@ -433,7 +433,7 @@ TRACEABLE_CONFIGURATION = Traceable Configuration
 SELECT_LANGUAGE = Select Language
 SELECT_BUSINESS_UNIT = Select Business Unit
 CHANGE_LANGUAGE = Change Language
-SELECT_DATA_TO_CHANGE_THE_BUSSINESS_UNIT = Select data to change the Business Unit
+SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT = Select data to change the Business Unit
 SET_DEFAULT = Set Default
 USERNAME = Username
 CHANGE_PASSWORD = Change Password
@@ -468,19 +468,18 @@ AM_COMMODITY_TO_COMMON_CRITERIA = Commodity to Common Criteria
 AUDIT_ADMINISTRATION =  Audit Administration
 
 
-
 LOGIN_EXPIRED_RELOGIN= Your login session has expired.
 
 #SRCAT General screen
 ACTIVE = Active
-CALENDER = Calender
+CALENDAR = Calendar
 SUPPLIER_MASTER = Supplier Master
 BOTH = Both
 WINDOW = Window
 SCALE = Scale
 SCALE_FACTOR = Scale Factor
-USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calender months when processing Blended Ratings
-COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
+USER_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calendar months when processing Blended Ratings
+CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
 REVISION = Revision
 VERSION =  Version
 REVISION_BY =  Revision By
@@ -514,9 +513,9 @@ RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING = Rating require
 SKIP_LOT_USE_RATING_OF = Skip Lot Use Rating of
 SKIP_LOTS = Skip Lots
 QUALIFYING_LOTS_REQUESTED = Qualifying Lots Requested
-OVERRRIDE_NUMBER_OF_DAYS = Override number of days
-WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TUERN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS = When ratings drop below eligible ratings, turn off Skip Lot for supplier's parts
-RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS = Reset Qual Lots to Zero for supplier's parts
+OVERRIDE_NUMBER_OF_DAYS = Override number of days
+WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS = When ratings drop below eligible ratings, turn off Skip Lot for supplier's parts
+RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS = Reset Qualified Lots to Zero for supplier's parts
 
 
 #SRCAT CA screen
@@ -524,12 +523,12 @@ CORRECTIVE_ACTIONS_POINTS =  Corrective Actions Points
 POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED =  Points to be Subtracted for Each Corrective  Action Generated
 POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION = Points to be Subtracted for Each Late Response to a Corrective Action
 POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION = Points to be Subtracted for Each Late Action on a Corrective Action
-INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED = Include Late Task Planning Tasks When Action Due Points are Being Subtracted
+INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED = Include Late Task Planning Tasks When Action Due Points are Being Subtracted
 
 #SRCAT Receiving screen
 RATE_METHOD = Rate Method
 ALLOW_RECEIVERS_WITH_PURCHASE_TYPE = Allow Receivers with Purchase Type(s)
-BASE_QUALITY_RATINGS_ON_RECIVED_DATE = Base Quality Ratings on Received Date
+BASE_QUALITY_RATINGS_ON_RECEIVED_DATE = Base Quality Ratings on Received Date
 DATE_TYPE = Date Type
 DATE_SCHEDULED = Date Scheduled
 DATE_ORIGINALLY_PROMISED = Date Originally Promised
@@ -541,7 +540,7 @@ DELIVERY_WEIGHTING = Delivery Weighting
 PIECES = Pieces
 LOTS = Lots
 QUALITY_WEIGHTING = Quality Weighting
-DELIEVERY_WINDOW = Delivery Window
+DELIVERY_WINDOW = Delivery Window
 ALLOWABLE_DAYS_EARLY = Allowable days Early
 ALLOWABLE_LATE = Allowable Late
 DAYS_EARLY_LATE = Days(Early/Late)
@@ -577,8 +576,8 @@ N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES = N to turn validations On to allo
 LOCK = Lock
 CAPABILITY = Capability
 SUPPLIER_TYPE = Supplier Type
-PUT_STATUS_EFFECTIVE_FROM = Put Status Effective From
-PUT_STATUS_EFFECTIVE_TO = Put Status Effective To
+PART_STATUS_EFFECTIVE_FROM = PART Status Effective From
+PART_STATUS_EFFECTIVE_TO = PART Status Effective To
 
 #SRCAT Reporting screen
 DEFAULT_RATING_ALERT_NOTIFICATION = Default Rating Alert Notification
@@ -586,7 +585,7 @@ EMAIL_RECIPIENT_LOGINID = Email Recipient Login ID
 SENDING_ALERT_NOTIFICATION = Send Rating Alert Notification if selected Rating Falls Below
 SUPPLIER_RATING_SCORECARD_REPORT = Supplier Rating Scorecard Report
 DEFAULT_DELIVERY_TARGET = Default Delivery Target
-DEFAULT_PERFOAMANCE_TARGET = Default Performance Target
+DEFAULT_PERFORMANCE_TARGET = Default Performance Target
 
 #SRCAT LIST SCREEN
 SR_CATEGORY = SR Category
@@ -597,7 +596,7 @@ DATE_TYPE = Date Type
 
 #SRCAT HISTORY SCREEN
 COMMENTS = Comments
-ATTACHEMENT_BAR = Attachment Bar
+ATTACHMENT_BAR = Attachment Bar
 ENTER_COMMENTS = Enter Comments
 Receiving_Date_Scheduled = Receiving Date Scheduled
 Receiving_Date_Originally_Promised = Receiving Date Originally Promised
@@ -840,7 +839,7 @@ COULD_NOT_MOVE_TO_NEXT_NC_STATUS = Nonconformance could not move to next status.
 STANDARD_CLOSURE = Standard Closure
 SHORT_DESC = Short Desc
 DATE_INSPECTED = Date Inspected
-NC_AT_WA = The Nonconformance is at Status WA(Waiting Approval). Please go to TipQA Client to review or process further.
+NC_AT_WA = The Nonconformance is at Status WA (Waiting Approval). Please go to TipQA Client to review or process further.
 DM_IS_ACTIVE = Disposition Manager is Active. Please go to TipQa Client to review or process further.
 NC_REASSIGNED_TO = Nonconformance has been reassigned to
 SAVE_NC_FIRST = Please save nonconformance first in order to reassign.
@@ -880,7 +879,7 @@ QUANTITY_SCRAPPED = Quantity Scrapped
 CREATE_SOURCE_INSP = Create Source Inspection
 ENTER_VALID_PO_POLINE = Please enter valid PO, Release and PO Line Numbers.
 INSPQTY = Inspection Quantity
-INSPQTY_NOT_GT = Insprection Quantity must not be greater than
+INSPQTY_NOT_GT = Inspection Quantity must not be greater than
 QTY_NOT_AVAILABLE_FOR_INSP = Quantity is not available for Inspection
 INSP_QTY_REQ = Inspection Quantity is required
 MANUFACTURER = Manufacturer
@@ -913,7 +912,7 @@ FAIL_QTY = Fail Qty
 ROW_ORDER = Row Order
 
 #NC
-MOSITURE = Moisture Sensitivity
+MOISTURE = Moisture Sensitivity
 RECEIVER_NUMBER = Receiver Number
 LOT_QTY_NOT_EMPTY = Lot quantity cannot not be empty or zero.
 NC_QTY_NOT_EMPTY = Nonconforming quantity cannot be empty or zero.
@@ -953,12 +952,12 @@ NOT_ALLOCATED = not allocated.
 QTY_DO_NOT_MATCH = Sum of letter quantity does not match Nonconformance Quantity
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of quantity must be less than or equal to Nonconformance Quantity
 DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE = Defect Qty must be greater than or equal to Line Qty for Letter
-ASSIGN_LOT_TRACEBILITY = Assign Lot, Date or Heat Code traceability
+ASSIGN_LOT_TRACEABILITY = Assign Lot, Date or Heat Code traceability
 SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY = Serial Numbers cannot be more than Lot Quantity
 TASK_PLAN_REQUIRED = Detail Task Planning Required for this line item
 NCNUMBER = NC Number
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of all quantities must be less than or equal to Nonconformance Quantity
-ASSIGN_LOT_TRACEBILLITY = Lot Traceability assignment is required
+REQUIRE_LOT_TRACEABILITY = Lot Traceability assignment is required
 CAUSE_DESCRIPTION = Cause Description
 DISP_TASK_INSTR = Disposition Task Instruction
 RESULTS = Results
@@ -980,11 +979,11 @@ MRP_STATUS = MRP Status
 PARENT_SUPPLIER_ID = Parent Supplier ID 
 NUMBER = Number
 NAME = Name
-SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY = Supplier Limted To Tool Manufacturing Only
-ISSUING_AGENCY_CODE = Issueing Agency Code
-ENTERPRIZE_IDENTIFIER = Enterprize Identifier
-DATE_LAST_SURVAYED_FROM = Date Last Survayed From
-DATE_LAST_SURVAYED_TO = To
+SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY = Supplier Limited To Tool Manufacturing Only
+ISSUING_AGENCY_CODE = Issuing Agency Code
+ENTERPRISE_IDENTIFIER = Enterprise Identifier
+DATE_LAST_SURVEYED_FROM = Date Last Surveyed From
+DATE_LAST_SURVEYED_TO = To
 SUPPLIER_NAME_2 = Supplier Site Name
 END_USE_PART_MODEL_NUM = End Use Part/Model Number
 PERSON_APPR_GRP = Person/Approval Group
@@ -1062,7 +1061,7 @@ LOTS_RATED = Lots Rated
 TRUE_NC_RATING = True NC Rating
 FINAL_NC_RATING = Final NC Rating
 DPMO_VALUE = DPMO Value
-DPMO_YEILD_PERCENT = DPMO Yield %
+DPMO_YIELD_PERCENT = DPMO Yield %
 RANK = Rank
 SCORE = Score
 QUALITATIVE_RATING = Qualitative Rating
@@ -1252,12 +1251,12 @@ NC_FINAL_RATING = Final NC Rating
 CA_FINAL_RATING = Final CA Rating
 QMI_RATING = Qualitative Analysis Rating
 NCCA = NC/CA
-PIECES_RECIEVED = Pieces Received
+PIECES_RECEIVED = Pieces Received
 PIECES_RECEIVED_EARLY = Pieces Early
 PIECES_RECEIVED_LATE = Pieces Late
 PCT_PIECES_RECEIVED_EARLY = % Pieces Early
-PCT_PIECES_RECIEVED_LATE = % Pieces Late
-PCT_PIECES_RECIEVED_ONTIME = % Pieces On Time
+PCT_PIECES_RECEIVED_LATE = % Pieces Late
+PCT_PIECES_RECEIVED_ONTIME = % Pieces On Time
 LOTS_RECEIVED = Lots Received
 LOTS_RECEIVED_EARLY = Lots Early
 LOTS_RECEIVED_LATE = Lots Late
@@ -1380,7 +1379,7 @@ PART_NUMBER_OPERATION_NOT_SUPPORTED = Operation Not Supported for Commodity or P
 PROCESS_CODE_OPERATION_NOT_SUPPORTED = Operation Not Supported for Process Code or Capability Code
 #Letter Distribution
 LETTER_DISTRIBUTION = Letter Distribution
-END_YEAR_MONTH_PER_THESH = End Year/Month Percentage Threshold
+END_YEAR_MONTH_PER_THRESHOLD = End Year/Month Percentage Threshold
 QUALITY = Quality
 DELIVERY = Delivery
 OVERALL = Overall
@@ -1459,7 +1458,7 @@ LATE = Late
 OUTSTANDING = Outstanding
 GOALS = Display Goals
 
-COMMUNICATIONS_CHART_NOTE = Note: Delivery / Quality Performance Target Values are required for Charting.  See Supplier Master and SR Setup parameter screens for more details.
+COMMUNICATIONS_CHART_NOTE = Note: Delivery / Quality Performance Target Values are required for Charting. See Supplier Master and SR Setup parameter screens for more details.
 USE_AS_DEFAULT_MONTHLY_LETTER_TYPE = Use as the default Monthly Letter Type for the Summary Tab charts in the Portal System
 SHOW_DELIVERY_PERFORMANCE_CHART = Delivery Performance Chart
 PERFORMANCE_CHART_LABEL = Chart Label
