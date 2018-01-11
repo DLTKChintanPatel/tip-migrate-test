@@ -476,7 +476,7 @@ class ViewMonthlyResultsService {
             {
                 alignment: 'center',
                 dataField: 'yieldPercent',
-                caption: lang.DPMO_YEILD_PERCENT,
+                caption: lang.DPMO_YIELD_PERCENT,
             },
             {
                 alignment: 'center',
