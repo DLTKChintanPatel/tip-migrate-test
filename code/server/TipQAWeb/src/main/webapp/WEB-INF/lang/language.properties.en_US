@@ -220,7 +220,7 @@ PART_NUMBER = Part Number
 #ipnccriteriaselect.html
 SELECT_TRANSACTIONS_TO_ASSIGN_TO_NC = Select Transactions to Assign to NC
 SELECT_THE_UNASSIGNED_TRANSACTIONS_THAT_SHOULD_BE_INCLUDED_IN_THE_NONCONFORMANCE_YOU_ARE_ABOUT_TO_CREATE = Select the unassigned transactions that should be included in the Nonconformance you are about to create
-CERATE_NC = Create NC
+CREATE_NC = Create NC
 
 
 #ipshowheader.html
