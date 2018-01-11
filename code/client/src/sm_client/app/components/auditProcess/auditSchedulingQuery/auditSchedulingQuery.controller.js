@@ -396,6 +396,11 @@ class AuditSchedulingQueryController extends AuditProcessController {
 
     auditSchedulingQuery(){
         // Build auditTypeList
+        let auditType = []
+        if(this.amSchedulingQueryObj.auditType){
+            auditType.push(this.amSchedulingQueryObj.auditType)
+        }
+        
         let params ={
             amSn: this.amSchedulingQueryObj.amSn,
             supplierNumber: this.amSchedulingQueryObj.supplierNumber,
@@ -425,8 +430,8 @@ class AuditSchedulingQueryController extends AuditProcessController {
             approvedBy: this.amSchedulingQueryObj.approvedBy,
             dateApprovedFrom: this.amSchedulingQueryObj.dateApprovedFrom ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateApprovedFrom) : null,
             dateApprovedTo: this.amSchedulingQueryObj.dateApprovedTo ? this.dateToFrmtDate(this.amSchedulingQueryObj.dateApprovedTo) : null,
-            auditTypeList: this.amSchedulingQueryObj.auditTypeList,
-            rStatus: this.amSchedulingQueryObj.rStatus,
+            auditTypeList: auditType,
+            rStatus: this.amSchedulingQueryObj.activeStatus == "T" ? "A" : "I",
             partGroup: this.amSchedulingQueryObj.partGroup,
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
