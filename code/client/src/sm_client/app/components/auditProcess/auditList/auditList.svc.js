@@ -34,7 +34,7 @@ class AuditListService {
             }, 
             {
                 alignment: 'center',
-                dataField: 'amSn',
+                dataField: 'amsn',
                 caption: lang.SEQUENCE_NUMBER //'Sequence Number'
             }, 
             {
@@ -66,122 +66,200 @@ class AuditListService {
                 alignment: 'center',
                 dataField: 'project',
                 caption: lang.PROJECT,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'location',
                 caption: lang.LOCATION_CODE,
-                visible: false,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'factoryCode',
+                caption: lang.FACTORY_CODE,
+
             },
             {
                 alignment: 'center',
                 dataField: 'passFail',
                 caption: lang.PASS_OR_FAIL,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'inspBy',
                 caption: lang.COMPLETED_BY,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'inspByName',
                 caption: lang.COMPLETED_BY_NAME,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'assignedTo',
                 caption: lang.ASSIGNED_TO,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'assignedToName',
                 caption: lang.ASSIGNED_TO_NAME,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'auditTypeRev',
                 caption: lang.TYPE_REVISION,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'toBeAudited',
                 caption: lang.TO_BE_AUDITED,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'toBeAuditedName',
                 caption: lang.TO_BE_AUDITED_NAME,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'customerNumber',
                 caption: lang.CUSTOMER,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'customerName',
                 caption: lang.CUSTOMER_NAME,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'auditPerformedBy',
                 caption: lang.AUDIT_PERFORMED_BY,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'auditperformedByName',
                 caption: lang.AUDIT_PERFORMED_BY_NAME,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'summary',
                 caption: lang.SUMMARY,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'scheduleComments',
                 caption: lang.SCHEDULE_COMMENTS,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'auditApproved',
                 caption: this.AUDIT_APPROVED,
-                visible: false,
+
                 dataType: 'boolean'                
             },
             {
                 alignment: 'center',
                 dataField: 'whoApproved',
                 caption: lang.APPROVED_BY,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'dateApproved',
                 caption: lang.DATE_APPROVED,
-                visible: false,
+
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT,
-                visible: false,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'programCode',
+                caption: lang.PROGRAM_CODE,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'pcntPassed',
+                caption: lang.PCNT_PASSED,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'totalPassed',
+                caption: lang.TOTAL_PASSED,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'totalFailed',
+                caption: lang.TOTAL_FAILED,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'pcntMaxWeighted',
+                caption: lang.PCNT_MAX_WEIGHTED_SCORE,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'totalScore',
+                caption: lang.TOTAL_SCORE,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'totalPossible',
+                caption: lang.TOTAL_POSSIBLE_SCORE,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'totalWeighted',
+                caption: lang.TOTAL_WEIGHTED_SCORE,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'totalPosWeighted',
+                caption: lang.TOTAL_POS_WEIGHTED_SCORE,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.WHO_REVISED,
+
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED,
+
             },
         ];
         return columns;

@@ -113,6 +113,9 @@ class AuditIdentificationController extends AuditProcessController {
             attachmentGrp: 0,
             viewingDoc: false
         };
+        if(!this.userData.restrictSupplier){
+            this.standardAuditObjectiveAttachSettings.isViewOnly = false;
+        }
         this.setupAttachBars(this.standardAuditObjectiveAttachSettings);
     }
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -244,7 +247,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "APPROVED_BY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "whoApproved",
             },
@@ -253,7 +256,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "ASSIGNED_TO_NAME",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "assignedToName",
             },
@@ -262,7 +265,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "checkbox",
                 displayLabelID: "AUDIT_APPROVED",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditApproved",
             },
@@ -271,7 +274,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "AUDIT_PERFORMED_BY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditPerformedBy",
             },
@@ -280,7 +283,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "AUDIT_PERFORMED_BY_NAME",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditPerformedByName",
             },
@@ -289,7 +292,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "COMPLETED_BY_NAME",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "completedByName",
             },
@@ -298,7 +301,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "COMPLETED_BY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "inspBy",
             },
@@ -307,7 +310,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "CUSTOMER_NAME",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "customerNumber",
             },
@@ -316,7 +319,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "DATE_APPROVED",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "dateApproved",
             },
@@ -325,7 +328,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "PASS_OR_FAIL",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "passFail",
             },
@@ -334,7 +337,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "textarea",
                 displayLabelID: "SCHEDULE_COMMENTS",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "scheduleComments",
             },
@@ -343,7 +346,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "TYPE_REVISION",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditTypeRev",
             },                        
@@ -354,7 +357,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "textarea",
                 displayLabelID: "AUDIT_SUMMARY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "summary",
             },
@@ -363,7 +366,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "STANDARD_AUDIT_OBJECTIVE",  //"Standard Audit Objective",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData",
                 bindValue: "objCommentText",
                 attachmentSettingsName: "standardAuditObjectiveAttachSettings",
@@ -374,7 +377,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "SUPPLIER_NAME", //Supplier Name",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "vname",
             },
@@ -383,7 +386,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "SUPPLIER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "supplier",
             },
@@ -392,7 +395,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "SITE_CODE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "siteCode",
             },
@@ -401,7 +404,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "DATE_AUDIT_DUE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "scheduledDate",
             },
@@ -410,7 +413,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "TO_BE_AUDITED",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "toBeAudited",
             },
@@ -428,10 +431,10 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "ASSIGNED_TO",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "assignedTo",
-            },
+            }
         ];
         this.standardView = [
             {
@@ -439,7 +442,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "LOCATION_CODE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "location",
             },   
@@ -448,7 +451,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "FACTORY_CODE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "factoryCode",
             },   
@@ -457,7 +460,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "PROGRAM_CODE",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "programCode",
             },   
@@ -475,7 +478,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "STARTED_BY",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "startedBy",
             }, 
@@ -484,7 +487,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "PROJECT",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "project",
             },
@@ -493,7 +496,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "FRACAS_IDENTIFIER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "fracasIdentifier",
             },  
@@ -529,7 +532,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "CUSTOMER",
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "customerNumber",
             },   
@@ -538,7 +541,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "AUDIT_STATUS", 
                 isVisible: true,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditStatus",
             }, 
@@ -574,7 +577,7 @@ class AuditIdentificationController extends AuditProcessController {
     loadAuditIdentificationData(auditParams) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            amSn: auditParams.amSn,
+            amSn: auditParams.amsn,
             auditTypeRev: auditParams.auditTypeRev,
             loginId: userData.loginId,
             businessUnit: auditParams.businessUnit,
@@ -582,22 +585,21 @@ class AuditIdentificationController extends AuditProcessController {
             lockRecord: !this.isAuditReadOnly
         }
         if(request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
-        this.auditIdentificationService.getAuditIdentificationData(request)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message && data.messageType == 'ERROR') {
-                    this.$state.go('error', { data: data.message });
-                } else if(data.message && data.messageType == 'INFO'){
-                    this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');
-
-                    /*Make read only screen when record is locked*/
-                    this.isRecordViewOnly = true;
-                    this.bindDataToScreen(data);
-                }else {
-                    this.bindDataToScreen(data);
-                }
-            });
+            this.auditIdentificationService.getAuditIdentificationData(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message && data.messageType == 'ERROR') {
+                        this.$state.go('error', { data: data.message });
+                    } else if(data.message && data.messageType == 'INFO'){
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                        /*Make read only screen when record is locked*/
+                        this.isRecordViewOnly = true;
+                        this.bindDataToScreen(data);
+                    }else {
+                        this.bindDataToScreen(data);
+                    }
+                });
         }
     }
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
@@ -651,8 +653,11 @@ class AuditIdentificationController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-       if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V"){
+        if(this.userData.restrictSupplier){
             this.setScreenViewOnly();
+        }
+        else if(!this.userData.restrictSupplier){
+            // this.setScreenEdit
         }
     }
 

@@ -1079,7 +1079,7 @@ class DataService {
 
     // Audit Management server calls
     getAuditList(params){
-        return this.doPut('audit/getAuditList');
+        return this.doPut('audit/getAuditList', params);
     }
 
     queryAuditList(params) {
@@ -1410,8 +1410,8 @@ class DataService {
     }
 
     //Nonconformance
-    getNcList(){
-        return this.doPut('nc/list');
+    getNcList(params){
+        return this.doPut('nc/list',params);
     }
 
     queryNcList(params) {

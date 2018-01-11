@@ -33,7 +33,13 @@ class ReassigneeFindFormController{
 
     findAssigneeModalClickCancel(){
         angular.element('#findAssigneeModel').modal('hide');
-        angular.element('#reassignModel').modal('show');
+        if(fromModuleScreen != "AM_QUERY"){
+            angular.element('#reassignModel').modal('show');
+        }
+        else{
+            angular.element('#reassignModel').modal('show');
+        }
+       
 
     }
 
