@@ -131,7 +131,7 @@ class SupplierFindFormController{
             {
                 alignment: 'center',
                 dataField: 'enterprizeIdentifier',
-                caption: lang.ENTERPRIZE_IDENTIFIER,
+                caption: lang.ENTERPRISE_IDENTIFIER,
             },
             {
                 alignment: 'center',
