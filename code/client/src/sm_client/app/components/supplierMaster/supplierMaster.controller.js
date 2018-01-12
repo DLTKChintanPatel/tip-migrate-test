@@ -181,12 +181,18 @@ class SupplierMasterController extends ComponentController{
 
     //Set the header information using jQuery. 
     setHeaderInfo(smRecord) { 
-                $("#headerMrpStatus").text(smRecord.mrp_Status);
-                $("#headerSuppStatus").text(smRecord.supplierStatus);
-                $("#headerBusinessUnit").text(smRecord.businessUnit);
-                $("#headerSupplierMaster").text(smRecord.supplier + '       ' + smRecord.supplierName );
-                $("#headerSupplierCode").text(smRecord.siteCode);
-                $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
+        var supplierText = '';
+        
+        if (smRecord.supplier != null) {
+            supplierText = smRecord.supplier + ' - ' + smRecord.supplierName;
+        }
+        
+        $("#headerMrpStatus").text(smRecord.mrp_Status);
+        $("#headerSuppStatus").text(smRecord.supplierStatus);
+        $("#headerBusinessUnit").text(smRecord.businessUnit);
+        $("#headerSupplierMaster").text(supplierText);
+        $("#headerSupplierCode").text(smRecord.siteCode);
+        $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
     }
         
             
