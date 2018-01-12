@@ -15,6 +15,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caIdentificationData = this.domain.getDomainData();
         this.caPwadmin = this.domain.getCaPwadmin();
         this.caRecord = this.caIdentificationData.caResults;
+        this.caIdentificationData.descriptionText= "";
         this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
@@ -29,6 +30,33 @@ class CaApprovalsController extends CorrectiveActionController {
                 self.caApprovalsGridConfig = self.getApprovalsGridConfig(self.vari);
             });       
         }
+
+        this.commentsAttachSettings = {
+            isViewOnly: true,
+            moduleType: "CA",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+        this.updatecommentsAttachSettings = {
+            isViewOnly: false,
+            moduleType: "CA",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+    this.setupAttachBars(this.commentsAttachSettings);
+    this.setupAttachBars(this.updatecommentsAttachSettings);
     this.activate();
     this.loadCAApprovalsGrid();    
 
@@ -38,7 +66,9 @@ activate() {
     super.activate();
     this.userData = this.dataService.getUser().getUserData();
     this.caApprovalsData = this.domain.getDomainData();
+    this.setupAttachBars(this.commentsAttachSettings);
     this.addApprovalGrp = false;
+    this.loadCommentMemoText();
 }
 
 
@@ -194,7 +224,7 @@ initDragging($gridElement, self) {
 
 
 markNotAppli(){
-    if(this.selectedRowData.na == "T"){
+    if(this.selectedRowData.na != null){
         this.WarningMessage = "This approval has already been marked."
         angular.element('#WarningMess').modal('show');
     }else{
@@ -229,7 +259,7 @@ yesMarkNotAppli(){
 }
 
 markAsApprove(){
-    if(this.selectedRowData.na == "T"){
+    if(this.selectedRowData.na != null){
         this.WarningMessage = "This approval has already been marked."
         angular.element('#WarningMess').modal('show');
     }else{
@@ -260,31 +290,36 @@ markAsApprove(){
 
 changeAppr(){
 
-    let params={
-        loginid: this.ApprUserName,
-        passwd: this.ApprPassword,
-        businessUnit: this.userData.businessUnit,
-        responsibleForAppr: this.selectedRowData.presp
-    }    
-    this.validateApprovedGrp = this.caApprovalsService.validateApprovedGrp(params)
-    .then(data => {
-        $log.info('Received: ', data);
-        if (data.message) {
-            angular.element('#changeApprovalModel').modal('hide');
-            this.WarningMessage = data.message;
-            angular.element('#WarningMess').modal('show');                
-        }else{
-            if(data.isValid == true){
+    if(!this.ApprUserName && !this.ApprPassword){
+        this.WarningMessage = "Please enter a valid login and Password combination before continuing."
+        angular.element('#WarningMess').modal('show');
+    }else{
+        let params={
+            loginid: this.ApprUserName,
+            passwd: this.ApprPassword,
+            businessUnit: this.userData.businessUnit,
+            responsibleForAppr: this.selectedRowData.presp
+        }    
+        this.validateApprovedGrp = this.caApprovalsService.validateApprovedGrp(params)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
                 angular.element('#changeApprovalModel').modal('hide');
-                this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to "+ this.selectedRowData.presp +" ?";
-                angular.element('#markAsApproval').modal('show');
-            }else{       
-                apprModelClear();
-                angular.element('#changeApprovalModel').modal('show');
+                this.WarningMessage = data.message;
+                angular.element('#WarningMess').modal('show');                
+            }else{
+                if(data.isValid == true){
+                    angular.element('#changeApprovalModel').modal('hide');
+                    this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to "+ this.selectedRowData.presp +" ?";
+                    angular.element('#markAsApproval').modal('show');
+                }else{       
+                    apprModelClear();
+                    angular.element('#changeApprovalModel').modal('show');
+                }
+                
             }
-            
-        }
-    });
+        });
+    }
 
 }
 
@@ -318,6 +353,38 @@ yesMarkAsApproved(){
                     }
                 });
 
+}
+
+loadCommentMemoText(){
+    let descriptionMemoReqDto = {
+        moduleType: "CA",
+        rStatus: "A",
+        mtsn: this.caRecord.approvalMtsn,
+        businessUnit: this.userData.businessUnit
+    };
+    this.caApprovalsService.getMemoText(descriptionMemoReqDto)
+    .then(data => {
+        this.caIdentificationData.descriptionText = data.text;
+    });
+}
+
+addMemoText(){
+    angular.element('#approvalCommentsModel').modal('show'); 
+}
+
+saveComments(){
+    let descriptionMemoReqDto = {
+        casn: this.caRecord.casn,
+        approvalDescription: this.caIdentificationData.descriptionText,
+        approvalMtsn: this.caRecord.approvalMtsn,
+        businessUnit: this.userData.businessUnit
+    };
+    this.caApprovalsService.updateApprovalMemoText(descriptionMemoReqDto)
+    .then(data => {
+        this.caIdentificationData.caResults = data.caRecord;
+        angular.element('#approvalCommentsModel').modal('hide');
+    });
+    
 }
 
 

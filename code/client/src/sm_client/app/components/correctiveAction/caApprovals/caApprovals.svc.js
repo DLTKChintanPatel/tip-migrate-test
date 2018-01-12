@@ -18,6 +18,14 @@ class caApprovalsService {
         return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
 
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    updateApprovalMemoText(request) {
+        return this.dataService.updateApprovalMemoText(request).then(result => result.data);
+    }
+
     getApprovalsGridColumns(lang){
         let columns = [
            {            
