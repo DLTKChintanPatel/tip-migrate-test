@@ -49,6 +49,8 @@ import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
+import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
@@ -1608,4 +1610,15 @@ public class CorrectiveActionService {
         }
         return true;
     }
+    
+    public CAApprovalCommentsResponseDTO saveUpdateApprovalComments (CAApprovalCommentsRequestDTO req) throws Exception {
+        CAApprovalCommentsResponseDTO response = new CAApprovalCommentsResponseDTO();
+        Correct caRecord = null;
+        caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
+        correctiveActionDAO.updateCaRecord(caRecord);
+        response.setCaRecord(caRecord);
+        return response;
+    }
+    
 }

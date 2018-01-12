@@ -166,19 +166,22 @@ public class QueryDAO {
     
     public QSavedQuery saveQuery(String login, Long id, String name, String qType, String qDefault, String conditions) {
         Session session = sessionFactory.getCurrentSession();
-        if ( qDefault == "T" ) {
+        if ( "T".equals(qDefault) ) {
             // clear existing T flag
             StringBuilder sql = new StringBuilder(2048);
-            sql.append(" UPDATE Q_SAVED_QUERY");
-            sql.append(" SET Q_DEFAULT = 'F' ");
-            sql.append(" WHERE LOGINID = :login ");
-            sql.append(" AND Q_TYPE = :qType ");
-            sql.append(" AND Q_DEFAULT = 'T' ");
+            sql.append("UPDATE Q_SAVED_QUERY \n");
+            sql.append("SET Q_DEFAULT = 'F' \n");
+            sql.append("WHERE OWNER_ID = :login \n");
+            sql.append("AND Q_TYPE = :qType \n");
+            sql.append("AND Q_DEFAULT = 'T' ");
+            logger.debug(sql.toString());
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("login", login);
             query.setParameter("qType", qType);
-            query.executeUpdate();
+            int changeCnt = query.executeUpdate();
+            logger.debug("QueryDAO.saveQuery.changeCnt: " + changeCnt);
         }
+        
         if ( id == null || id == 0 ) {
             // new query to save
             QSavedQuery newq = new QSavedQuery();
