@@ -83,9 +83,9 @@
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DESCRIPTION}}</label>
                             <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></textarea>
                         </div>
-                        <div class="equal-margin" ng-attr-title="{{vm.vari[0].USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
-                            <label>{{vm.vari[0].USER_ACTIVE_OR_CALENDER_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
-                            <select ng-options="key as value for (key, value) in vm.activeOrCalenderMonths" class="form-control" ng-model="vm.calcActiveOrCal" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                        <div class="equal-margin" ng-attr-title="{{vm.vari[0].USER_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
+                            <label>{{vm.vari[0].USER_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
+                            <select ng-options="key as value for (key, value) in vm.activeOrCalendarMonths" class="form-control" ng-model="vm.calcActiveOrCal" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}">{{vm.vari[0].COSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
@@ -193,11 +193,11 @@
                                 <input type="number"  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.qualLotsReq" ng-change="vm.updateField()">
                             </div>
                             <div >
-                                <label ng-attr-title="{{vm.vari[0].OVERRRIDE_NUMBER_OF_DAYS}}" class="wrap-lablel" style="width:170px">{{vm.vari[0].OVERRRIDE_NUMBER_OF_DAYS}}</label>
+                                <label ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" class="wrap-lablel" style="width:170px">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
                                 <input type="number"  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.overrideDays" ng-change="vm.updateField()">
                             </div>
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TUERN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TUERN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>
+                                <label ng-attr-title="{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>
                                 <input type="checkbox" ng-model="vm.lowRatingDisableSkipLot"  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" ng-disabled="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-change="vm.updateField()"/><br/>
                                 <label ng-attr-title="{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}</label>
                                 <input type="checkbox" ng-model="vm.lowRatingResetQualLots"  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" style="float:right" ng-disabled="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-change="vm.updateField()"/>
@@ -235,7 +235,7 @@
                         <input type="number" class="form-control" ng-model="vm.caLateFlwPnts" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNIG_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>
+                        <label ng-attr-title="{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>
                         <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.includeLateTasks" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly">
                     </div>
                 </div>
@@ -331,7 +331,7 @@
                         </div>
                         <div class="col-sm-7 col-md-7">
                             <div class="equal-margin">
-                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].DELIEVERY_WINDOW}}">{{vm.vari[0].DELIEVERY_WINDOW}}</label>
+                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].DELIVERY_WINDOW}}">{{vm.vari[0].DELIVERY_WINDOW}}</label>
                                 <hr class="sqm-hr">
                             </div>
                             <div class="row">
@@ -536,11 +536,11 @@
                             <select ng-model="vm.commodityValidate" ng-options="code for code in vm.commodityCodeValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].PUT_STATUS_EFFECTIVE_FROM}}">{{vm.vari[0].PUT_STATUS_EFFECTIVE_FROM}}</label>
+                            <label ng-attr-title="{{vm.vari[0].PART_STATUS_EFFECTIVE_FROM}}">{{vm.vari[0].PART_STATUS_EFFECTIVE_FROM}}</label>
                             <input class="sqm-checkbox" type="checkbox" ng-model="vm.partStatusEffectiveFrom"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"/><br/>
                         </div>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].PUT_STATUS_EFFECTIVE_TO}}">{{vm.vari[0].PUT_STATUS_EFFECTIVE_TO}}</label>
+                            <label ng-attr-title="{{vm.vari[0].PART_STATUS_EFFECTIVE_TO}}">{{vm.vari[0].PART_STATUS_EFFECTIVE_TO}}</label>
                             <input class="sqm-checkbox" type="checkbox" ng-model="vm.partStatusEffectiveTo"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"/><br/>
                         </div>
                 </div>
@@ -581,7 +581,7 @@
                         <input type="number" class="form-control" ng-model="vm.gblDlvrPrfmTrgt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:190px;" ng-attr-title="{{vm.vari[0].DEFAULT_PERFOAMANCE_TARGET}}">{{vm.vari[0].DEFAULT_PERFOAMANCE_TARGET}}</label>
+                        <label class="wrap-lablel" style="width:190px;" ng-attr-title="{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}">{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}</label>
                         <input type="number" class="form-control" ng-model="vm.gblQltyPrfmTrgt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                 </div>
@@ -665,7 +665,7 @@
                         </div>
                         <div class="col-sm-7 col-md-7">
                             <div class="equal-margin">
-                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].DELIEVERY_WINDOW}}">{{vm.vari[0].DELIEVERY_WINDOW}}</label>
+                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].DELIVERY_WINDOW}}">{{vm.vari[0].DELIVERY_WINDOW}}</label>
                                 <hr class="sqm-hr">
                             </div>
                             <div class="row">

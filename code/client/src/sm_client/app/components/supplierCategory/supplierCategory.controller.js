@@ -181,9 +181,9 @@ class SupplierCategoryController extends ComponentController {
     }
 
     setLanguageAfterInit() {
-        this.activeOrCalenderMonths = {
+        this.activeOrCalendarMonths = {
             "A": this.vari[0].ACTIVE,
-            "C": this.vari[0].CALENDER,
+            "C": this.vari[0].CALENDAR,
         };
         this.certValue = {
             "S": this.vari[0].SUPPLIER_MASTER,

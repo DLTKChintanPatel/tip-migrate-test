@@ -14,14 +14,81 @@
 		</div>
 		<div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="height: 59px; position: relative;">	
 			<div style="position: absolute; bottom: 0px;">
-					<label>Delete</label><span ng-show="vm.element.isRequired" class="required">*</span>
-					<button style="margin-left: 7px;" class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.element.ngClickEvent(vm.element.id)">
-						<span class="glyphicon glyphicon-remove"></span>
-					</button>
+				<label>Delete</label><span ng-show="vm.element.isRequired" class="required">*</span>
+				<button style="margin-left: 7px;" class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.element.ngClickEvent(vm.element.id)">
+					<span class="glyphicon glyphicon-remove"></span>
+				</button>
 			</div>
+		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'QBinputDate'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-xs-8 col-sm-8 col-lg-8 col-md-8">
+			<label>{{vm.lang[vm.element.displayLabelID]  || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+		</div>
+		<div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="height: 59px; position: relative;">	
+			<div style="position: absolute; bottom: 0px;">
+				<label>Delete</label><span ng-show="vm.element.isRequired" class="required">*</span>
+				<button style="margin-left: 7px;" class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.element.ngClickEvent(vm.element.id)">
+					<span class="glyphicon glyphicon-remove"></span>
+				</button>
+			</div>
+		</div>
+	</div>
 </div>
+<div ng-if="vm.element.elementType == 'QBinputDoubledate'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-xs-8 col-sm-8 col-lg-8 col-md-8">
+			<label>{{vm.lang[vm.element.displayLabelID]  || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+			<input type="date" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+		</div>
+		<div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="height: 59px; position: relative;">	
+			<div style="position: absolute; bottom: 0px;">
+				<label>Delete</label><span ng-show="vm.element.isRequired" class="required">*</span>
+				<button style="margin-left: 7px;" class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.element.ngClickEvent(vm.element.id)">
+					<span class="glyphicon glyphicon-remove"></span>
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div ng-if="vm.element.elementType == 'QBinputNumber'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-xs-8 col-sm-8 col-lg-8 col-md-8">
+			<label>{{vm.lang[vm.element.displayLabelID]  || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input type="number" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+		</div>
+		<div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="height: 59px; position: relative;">	
+			<div style="position: absolute; bottom: 0px;">
+				<label>Delete</label><span ng-show="vm.element.isRequired" class="required">*</span>
+				<button style="margin-left: 7px;" class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.element.ngClickEvent(vm.element.id)">
+					<span class="glyphicon glyphicon-remove"></span>
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div ng-if="vm.element.elementType == 'QBinputDoublenumber'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-xs-8 col-sm-8 col-lg-8 col-md-8">
+			<label>{{vm.lang[vm.element.displayLabelID]  || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input type="number" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+			<input type="number" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+		</div>
+		<div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="height: 59px; position: relative;">	
+			<div style="position: absolute; bottom: 0px;">
+				<label>Delete</label><span ng-show="vm.element.isRequired" class="required">*</span>
+				<button style="margin-left: 7px;" class="btn btn-default" ng-disabled="vm.isSmViewOnly" ng-click="vm.element.ngClickEvent(vm.element.id)">
+					<span class="glyphicon glyphicon-remove"></span>
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+	
 <div ng-if="vm.element.elementType == 'number'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
@@ -64,7 +131,7 @@
 </div>
 <div ng-if="vm.element.elementType == 'checkbox'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
-		<div class="col-sm-12" style="margin-top:32px;" ng-class="{'required-field': vm.element.drawRedBorder}" >
+		<div class="col-sm-12" style="margin-top:32px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" >
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'" />
 		</div>
@@ -127,6 +194,18 @@
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+		</div>
+	</div>
+</div>
+<div ng-if="vm.element.elementType == 'datetoandfrom'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-sm-6">
+			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+		</div>
+		<div class="col-sm-6">
+			<label>{{vm.lang[vm.element.displayLabelID_2]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 	</div>
 </div>

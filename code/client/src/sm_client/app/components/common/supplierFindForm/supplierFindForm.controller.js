@@ -131,7 +131,7 @@ class SupplierFindFormController{
             {
                 alignment: 'center',
                 dataField: 'enterprizeIdentifier',
-                caption: lang.ENTERPRIZE_IDENTIFIER,
+                caption: lang.ENTERPRISE_IDENTIFIER,
             },
             {
                 alignment: 'center',
@@ -145,7 +145,13 @@ class SupplierFindFormController{
 
     supplierGridClickOK(){
         parentScope.supplierFindFormGridClickOK(this.supplierRowData.supplierNumber);
-        parentScope.validateSupplierAndGetSiteCodes();
+        if(parentScope.name = "auditSchedulingQuery"){
+            
+        }
+        else{
+            parentScope.validateSupplierAndGetSiteCodes();
+        }
+        
     }
 
     supplierGridClickCancel(){

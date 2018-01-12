@@ -12,6 +12,8 @@ class AuditSchedulingListController extends AuditSchedulingController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.dataService = dataService;
+        this.domain = auditschedulingdomain;
+        this.amTypeListGridContainer = 'amTypeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.auditSchedulingListService = auditSchedulingListService;
         this.gridContainer = this.enums.AUDIT_SCHEDULE_LIST_GRID_CONTAINER;
@@ -56,13 +58,79 @@ class AuditSchedulingListController extends AuditSchedulingController {
 
     }
 
+    scheduleAudit() {
     
-    scheduleAudit(){
+        this.amTypeListGridConfig = this.getAmTypeListGridConfigs();
         this.auditSchedulingListService.getAuditSchedulingTypeSelect()
-        .then(data => {
-            console.log(data);
-        });
-        angular.element('#auditType').modal('show');
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                    this.amTypeListGridData = data;
+                    angular.element('#AmTypeSelect').modal('show');
+                }
+
+            });
+    };
+
+
+    getAmTypeListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.auditSchedulingListService.getAmTypeListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['editing'] = {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.amTypeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                // this.caType = e.component.getSelectedRowsData(0)[0];
+                // if(this.caType){
+                //     this.getCA(this.caType);
+                // }
+            }
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+        }
+        gridConfig['onRowClick'] = (e) => {
+            if ( gridDoubleClick(e) ) {
+                this.amTypeSelectOkClick();
+            }
+        }
+        gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.amTypeSelectOkClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#AmTypeSelect').modal('hide');
+                    break;
+            }
+        }
+        return gridConfig;
+    }
+
+    amTypeSelectOkClick() {
+        $log.info('Submit AM type');
+        let dataGrid = getGridInstance(this.amTypeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        
+        if(selectedRows.length > 0){
+            let amType = selectedRows[0];
+            this.domain.clear();
+            this.domain.setAmType(amType);
+            angular.element('#AmTypeSelect').modal('hide');
+            this.navigateToDetail();
+        }
     }
 
     

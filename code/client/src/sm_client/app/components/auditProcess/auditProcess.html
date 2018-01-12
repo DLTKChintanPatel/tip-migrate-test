@@ -36,10 +36,17 @@
 </div>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
+        
         <li id="auditTypeList" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active" style="max-width:14em">
             <a id="uiConfig" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.auditprocess.audittypelist"
                 aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].UI_CONFIG}}
+                    </a>
+        </li>
+        <li id="auditSchedulingQuery" ng-if="!vm.userData.restrictSupplier" role="presentation" ui-sref-active="active" style="max-width:7em">
+                <a id="tab_1" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.auditprocess.auditschedulingquery" aria-controls="tab_disposition"
+                    role="tab">
+                        {{vm.vari[0].QUERY}}
                     </a>
         </li>
         <li id="auditList" role="presentation" ui-sref-active="active" style="max-width:7em">

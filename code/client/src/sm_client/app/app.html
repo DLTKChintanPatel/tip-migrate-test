@@ -229,30 +229,15 @@
                             </li>
                         </ul>
                     </li>
-                    <li class="nav-item">
-                        <a href="javascript:;" class="nav-link nav-toggle">
+                    <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
+                        <a ng-if="!vm.userData.isWebAdmin" ui-sref="app.auditprocess.auditlist">
                             <i class="glyphicon glyphicon-edit"></i>
-                            <span class="title">Audit Management</span>
-                            <span class="arrow "></span>
+                            <span class="title">Audit Process</span>
                         </a>
-                        <ul class="sub-menu">
-                            <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
-                                <a ng-if="!vm.userData.isWebAdmin" ui-sref="app.auditprocess.auditlist">
-                                    <i class="glyphicon glyphicon-edit"></i>
-                                    <span class="title">Audit Process</span>
-                                </a>
-                                <a ng-if="vm.userData.isWebAdmin" ui-sref="app.auditprocess.audittypelist">
-                                    <i class="glyphicon glyphicon-edit"></i>
-                                    <span class="title">Audit Process</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a ui-sref="app.auditscheduling.auditschedulingquery">
-                                    <i class="glyphicon glyphicon-edit"></i>
-                                    <span class="title">Audit Scheduling</span>
-                                </a>
-                            </li>
-                        </ul>
+                        <a ng-if="vm.userData.isWebAdmin" ui-sref="app.auditprocess.audittypelist">
+                            <i class="glyphicon glyphicon-edit"></i>
+                            <span class="title">Audit Process</span>
+                        </a>
                     </li>
                     <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.CAfrmCaProcess1 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
                         <a ui-sref="app.correctiveaction.calist">
@@ -408,7 +393,7 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSSINESS_UNIT }}">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT }}">
                     <div class="fixed-length" style="width: 270px;">Select Data to change Business Unit</div>
                 </h5>
             </div>

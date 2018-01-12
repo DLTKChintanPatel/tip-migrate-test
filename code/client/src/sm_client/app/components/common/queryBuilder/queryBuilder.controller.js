@@ -1,0 +1,757 @@
+'use strict';
+import $log from 'hlog';
+import ComponentController from '../../components.controller';
+
+// var qbContext;
+
+class QueryBuilderController extends ComponentController {
+    constructor(dataService, $state, $q, $scope, $timeout) {
+        super('QueryBuilderController', dataService, $state, $q, $scope);
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.$timeout = $timeout;
+        this.defaultQueryId = null;
+        this.isDefault = false;
+        this.colsrc = {};
+        this.columns = [];
+        this.colsrc.columns = this.columns;
+        this.ops = new Map(); // group name, then array of operations for that group
+        this.opsrc = {};
+        this.valsrc = {};
+        this.queryView = [];
+        this.isQueryBuilderExpanded = false;
+        this.bindCounter = 1;
+        this.isQueryViewOnly = false;
+        this.internalUser = (this.userData.restrictSupplier==null? true:false);
+        this.queryType = null;
+        this.accessName = null;
+        this.useDefault = false;
+        this.sortableOptionsQueryView = {
+            connectWith: '#QueryParentId .tipitem',
+            'ui-floating': true,
+            stop: (e, ui) => {
+                var logEntry = this.queryView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        }
+
+        this.qbContext = {};
+        var self1 = this;
+        
+        this.vari = this.dataService.returnLanguage();
+        if (this.vari) {
+            this.lang = this.vari[0];  
+        } else {
+            
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self1.vari = self1.dataService.returnLanguage();
+                self1.lang = this.vari[0];
+            });
+        }
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self1.vari = this.dataService.returnLanguage();
+        });   
+
+        $scope.$on('PREP_QUERYBUILDER', function(event, arg) {
+            self1.qbContext = arg
+            
+            if ( self1.qbContext.queryType ) {
+                self1.getSetup();
+            }
+        });
+        $log.info("Ready to receive prep_querybuilder")
+        $log.info("Broadcast for SEND_QB_PREP");
+        $scope.$emit("SEND_QB_PREP", "ready");
+    }
+
+    getSetup() {
+        $log.info("getSetup: " + this.qbContext.queryType);
+        let params = { "queryType": this.qbContext.queryType };
+        // var self = qbContext_;
+        this.dataService.getQuerySetup(params).then(data => {
+            $log.info('querySetup Received: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });                    
+            } else {
+                this.setup = data.data;
+                
+                for ( var item of this.setup.fields ) {
+                    var newc = { "id": item.id,
+                             "name": this.lang[item.displayKey],
+                             "group": this.lang[item.groupingKey],
+                             "opGroup": item.qOpGroupName
+                            };
+                    this.columns.push(newc);
+                }
+                let newName;
+                for ( var item of this.setup.operations ) {
+                    var newo = { "id": item.id,
+                             "name": /^\d/.test(item.id) ? this.lang[item.displayKey] : item.displayKey,
+                             "opGroup": item.qOpGroupName,
+                             "valAllowed": item.valueAllowed,
+                             "valType": item.valueType
+                            };
+                    if ( this.ops.get(item.qOpGroupName) ) {
+                        this.ops.get(item.qOpGroupName).push(newo);
+                    } else {
+                        this.ops.set(item.qOpGroupName, [newo]);
+                    }
+                }
+                let this_ = this;
+                this.ops.forEach(function(val, key, map){
+                    let name = "op" + key;
+                    this_.opsrc[name] = val;
+                });
+                if ( this.internalUser ) {
+                    this.getUserSavedQueries();
+                } else {
+                    this.getSupplierQuery();
+                }
+                // run the default
+                this.waitForDefaultQuery(this.$timeout, 1);
+            } 
+        });
+    }
+
+    waitForDefaultQuery($timeout, loop) {
+        $log.info("waitForDefaultQuery", loop );
+        if (!this.defaultQuery && loop < 20){
+            $timeout(() => { this.waitForDefaultQuery($timeout, ++loop);}, 100);
+        } else{
+            $log.info("defaultQueryId: " + this.defaultQueryId);
+            this.runQuery(this.defaultQuery);
+        }
+    }
+
+    getUserSavedQueries(eid) {
+        $log.info("getUserSavedQueries:queryType: " + this.qbContext.queryType);
+        let params = { "queryType": this.qbContext.queryType };
+        
+        this.dataService.getUserSavedQueries(params).then(data => {
+            $log.info('getUserSavedQueries Received: ', data);
+            if ( data.message ) {
+                this.$state.go('error', { data: data.message });                    
+            } else {
+                let tempQueries = data.data.queries; 
+                
+                this.savedQueries = [];
+               
+                if ( tempQueries && tempQueries.length > 0 ) {
+                    for ( var item of tempQueries ) {
+                        let queryDetails = JSON.parse(item.conditions);
+                        var newq = { "id": item.id,
+                                "name": item.name,
+                                "isDefault": (item.qDefault === 'T'),
+                                "conditions": queryDetails.conditions
+                                };
+                        this.savedQueries.push(newq);
+                        if ( newq.isDefault ) {
+                            this.defaultQuery = newq;
+                            this.defaultQueryId = newq.id;
+                            this.currentQuery = this.defaultQuery;
+                            this.currentQueryId = newq.id;
+                            this.isDefault = true;
+                            this.selectQueryId = newq.id;
+                        }
+                    }
+                }
+                if ( eid ) {
+                    this.selectQueryId = eid;
+                    this.currentQuery = this.getSavedQueryById(eid);
+                    this.currentQueryId = eid;
+                    this.isDefault = this.currentQuery.isDefault;
+                    this.runQuery(this.currentQuery);
+                }
+
+                if ( this.currentQuery ) {
+                    this.prepareUIFields();
+                } else {
+                    this.getSupplierQuery();
+                }
+                
+                
+            } 
+        });
+    }
+
+    applyQuery() {
+        $log.info("applyQuery");
+        if( this.validateQueryBuilderRequiredFields() ) {
+            var params = { queryType: this.queryType };
+            $log.info("applyQuery: " + params);   
+            var crit = this.captureConditions(); 
+            let q = {
+                "conditions" : crit
+            }
+            params.conditions = JSON.stringify(q);
+            this.loadData(params);
+        }
+    }
+
+    runQuery(query) {
+        var params = { "queryType": this.qbContext.queryType };
+        let q = {
+            "conditions" : query.conditions
+        }
+        params.conditions = JSON.stringify(q);
+        this.loadData(params);
+    }
+
+    loadData(params) {
+        $log.info("loadData called");
+        $log.info("loadFunction: " + typeof this.qbContext.loadFunction);
+        this.qbContext.loadFunction.call(this.qbContext.ctx, params);
+    }
+
+    getSupplierQuery() {
+        var suppliers =  this.userData.suppliers;
+        let query = {
+            "id": -1,
+            "name" : "defaultSupplier",
+            "isDefault": false,
+            "conditions" : [{
+                    "columnValue": 2,
+                    "operationValue": 10,
+                    "criteriaValue": suppliers
+                }
+            ]
+        };
+        this.defaultQuery = query;
+        this.defaultQueryId = -1;
+    }
+    
+    getColumnById(cid) {
+        return this.columns.find(function(o){return o.id == cid});
+    }
+
+    getOpByGroupAndId(opGroup, oid) {
+        var arr = this.ops.get(opGroup);
+        return arr.find(function(o){return o.id == oid});
+    }
+
+    getOpById(oid) {
+        var iter = this.ops.values();
+        var arr;
+        while ( arr = iter.next().value ) {
+            var op = arr.find(function(o){return o.id === oid;});
+            if ( op ) {
+                return op;
+            }
+        }
+    }
+
+    getSavedQueryById(id) {
+        return this.savedQueries.find(function (q) {
+            return q.id === id;
+        });
+    }
+
+    getSavedQueryByName(name) {
+        return this.savedQueries.find(function (q) {
+            return q.name === name;
+        });
+    }
+
+    applyMenuItemAccess() {
+        /*Based on menu item access set following flag
+        For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap[this.accessName].accessType == "V"){
+            this.setScreenViewOnly();
+        }
+    }
+
+    setScreenViewOnly() {
+        this.isQueryViewOnly = true;
+        super.setScreenViewOnly(this.queryView);   
+    }    
+
+    prepareUIFields() {
+        
+        let column = {
+            // id: this.counter++,
+            elementType: "dropdownOper",
+            displayLabelID: "BLANK",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            datasourceName: "colsrc",
+            dropdownselection: "columns",
+            // bindValue: "column" + this.bindCounter,
+            ngChangeEventName: "onColumnChange"
+        },
+        operation = {
+            // id: this.counter++,
+            elementType: "dropdownOper",
+            displayLabelID: "BLANK",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            dataSourceName: "opsrc",
+            //dropdownselection: "ops",
+            // bindValue: "operation" + this.bindCounter,
+            ngChangeEventName: "onOperationChange",
+        },
+        criteria = {
+            // id: this.counter++,
+            elementType: "QBinput",
+            displayLabelID: "CRITERIA",
+            isVisible: true,
+            isReadOnly: false,
+            isRequired: false,
+            drawRedBorder: false,
+            // bindValue: "criteria" + this.bindCounter,
+            ngClickEventName: "deleteCondition"
+        };
+
+        this.queryView = [];
+        this.counter = 1;
+        this.bindCounter = 0;
+
+        var self = this;
+
+        if (this.currentQuery && this.currentQuery.conditions) {
+            this.currentQuery.conditions.forEach(function (item, index) {
+                self.bindCounter++;
+    
+                $log.info("columnValue: " + item.columnValue);
+                let columnField = angular.copy(column);
+                columnField.id = self.counter++;
+                columnField.bindValue = "column" + self.bindCounter;
+                columnField.defaultValue = item.columnValue;
+                columnField.dataSource = self.colsrc;
+                columnField.dataSource[columnField.bindValue] = columnField.defaultValue;
+
+                let field = self.getColumnById(item.columnValue);
+                let opGroup = "op" + field.opGroup;
+                $log.info("prepareUIFields opGroup: " + opGroup);
+    
+                let operationField = angular.copy(operation);
+                operationField.id = self.counter++;
+                operationField.dropdownselection = opGroup;
+                operationField.bindValue = "operation" + self.bindCounter;
+                operationField.defaultValue = String(item.operationValue);
+                operationField.dataSource = self.opsrc;
+                operationField.dataSource[operationField.bindValue] = operationField.defaultValue;
+    
+                let criteriaField = angular.copy(criteria);
+                criteriaField.id = self.counter++;
+                criteriaField.bindValue = "criteria" + self.bindCounter;
+                criteriaField.defaultValue = item.criteriaValue[0];
+                $log.info("criteriaField: " + item.criteriaValue[0]);
+                criteriaField.dataSource = self.valsrc;
+                criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                
+                //self.queryView.push.apply(self.queryView, [ columnField, operationField, criteriaField ]);
+                self.queryView.push(columnField);
+                self.queryView.push(operationField);
+                self.queryView.push(criteriaField);
+                
+            });
+        }
+        this.assignUILayoutDataSources(this.queryView);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
+    }
+
+    clearFilters() {
+        $log.info("clear");
+        try {
+            while(this.queryView.length)
+                this.deleteCondition(this.queryView[2].id);
+        } catch (e) {
+            // do nothing. this catch block is added so that the app doesnt break.
+        }
+    }
+
+
+    defaultUIFields() {
+        this.queryView = [         
+            {
+                id: this.counter++,
+                elementType: "dropdownOper",
+                displayLabelID: "BLANK",
+                isRequired: true,
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "colsrc",
+                dropdownselection: "columns",
+                bindValue: "column" + this.bindCounter,
+                ngChangeEventName: "onColumnChange"
+            },
+            {
+                id: this.counter++,
+                elementType: "dropdownOper",
+                displayLabelID: "BLANK",
+                isRequired: true,
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "opsrc",
+                dropdownselection: "",
+                bindValue: "operation" + this.bindCounter,
+                ngChangeEventName: "onOperationChange",
+            },
+            {
+                id: this.counter++,
+                elementType: "QBinput",
+                displayLabelID: "CRITERIA",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "valsrc",
+                bindValue: "criteria" + this.bindCounter,
+                ngClickEventName: "deleteCondition"
+            }
+        ];
+    }
+
+    onChangeOfSavedQueryDropdown() {
+        $log.info("onChangeOfSavedQueryDropdown");
+        //this.defaultUiFields();
+        this.clearFilters();
+        $log.info("selectQueryId: " + this.selectQueryId);
+        this.currentQuery = this.getSavedQueryById(this.selectQueryId);
+        this.currentQueryId = this.selectQueryId;
+        this.qbContext.ctx.domain.query = this.currentQuery;
+        this.isDefault = this.currentQuery.isDefault;
+        this.prepareUIFields();
+        // this.triggerDependencyChangesForQuantityViewUiFields();
+        //let unusefulVar = this.currentQuery.isDefault ? this.updateDefaultQueryVars(true) : this.updateDefaultQueryVars(false);
+        this.runQuery(this.currentQuery);
+    }
+
+    onColumnChange(bindValue,id) {
+        let menu = this.lookUpUIElementById[id];
+        let oid = menu.dataSource[menu.bindValue];
+        $log.info("onColumnChange.oid = " + oid);
+        let field = this.getColumnById(oid);
+        let ogName = field.opGroup;
+        $log.info("ogName: " + ogName);
+        this.lookUpUIElementById[id+1].dropdownselection = "op" + ogName;
+    }
+
+    onOperationChange(bindValue,id) {
+        let menu = this.lookUpUIElementById[id];
+        let oid = menu.dataSource[menu.bindValue];
+        $log.info("onOperationChange.oid = " + oid);
+        if ( oid ) {
+            let op = this.getOpById(oid);
+            var element = this.lookUpUIElementById[id+1];
+            if ( op.valAllowed == "F" ) {
+                element.isReadOnly = true;
+                element.bindValue = "";
+            } else {
+                element.isReadOnly = false;
+                switch ( op.valType ) {
+                    case "date":
+                        element.elementType = "QBinputDate";
+                        break;
+                    case "number":
+                        element.elementType = "QBinputNumber";
+                        break;
+                    case "doubledate":
+                        element.elementType = "QBinputDoubledate";
+                        break;
+                    case "doublenumber":
+                        element.elementType = "QBinputDoublenumber";
+                        break;
+                    case "listtext":
+                        element.elementType = "QBinputListtext";
+                        break;
+                    default:
+                        element.elementType = "QBinput";
+                        break;
+                }
+            }
+            
+        }
+    }
+
+    captureConditions() {
+        $log.info("captureConditions");
+        let conditions = [];
+        
+        let tempCondition = {};
+        this.queryView.forEach(function (element, index) {
+            let key = null;
+            switch ( index%3 ) {
+                case 0:
+                    key = "columnValue";
+                    if (element.dataSource && element.dataSource[element.bindValue]) {
+                        tempCondition[key] = element.dataSource[element.bindValue];
+                    }
+                    break;
+                case 1:
+                    key = "operationValue";
+                    if (element.dataSource && element.dataSource[element.bindValue]) {
+                        tempCondition[key] = element.dataSource[element.bindValue];
+                    }
+                    break;
+                case 2:
+                    key = "criteriaValue";
+                    if (element.dataSource && element.dataSource[element.bindValue]) {
+                        tempCondition[key] = [(element.dataSource[element.bindValue])];
+                    }
+                    conditions.push(tempCondition);
+                    tempCondition = {};
+                    break;
+                default:
+                    break;
+            }
+        });
+
+       $log.info("captureConditions: " + JSON.stringify(conditions) );
+       return  conditions;
+    }
+
+    openSaveQueryModal() {
+        let isValid = false;
+        try {
+           isValid = this.validateQueryBuilderRequiredFields();
+        } catch (e) {
+           console.log('some error while validating query builder');
+        }
+        if(!isValid) {
+           this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+           angular.element('#warningMess').modal('show');
+           return;
+        }
+        if ( this.currentQuery ) {
+            this.newQueryName = this.currentQuery.name;
+        }
+        this.markDefault = this.isDefault;
+       angular.element('#SaveQueryModal').modal('show');
+    }
+
+    openDeleteQueryModal() {
+        if (!this.currentQueryId || this.isDefaultQueryLoaded) {
+            return;
+        }
+        angular.element('#DeleteQueryModal').modal('show');
+    }
+
+    addCondition() {
+        $log.info('addCondition:counter: ', this.counter);
+        this.bindCounter++;
+        this.queryView.push({
+                id: this.counter++,
+                elementType: "dropdownOper",
+                isRequired: true,
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "colsrc",
+                dataSource: this.colsrc,
+                dropdownselection: "columns",
+                bindValue: "column" + this.bindCounter,
+                ngChangeEventName: "onColumnChange"    
+            });
+        
+        this.queryView.push({
+                id: this.counter++,
+                elementType: "dropdownOper",
+                isRequired: true,
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "opsrc",
+                dataSource: this.opsrc,
+                dropdownselection: "",
+                bindValue: "operation" + this.bindCounter,
+                ngChangeEventName: "onOperationChange"
+            });
+        
+        this.queryView.push({
+                id: this.counter++,
+                elementType: "QBinput",
+                isVisible: true,
+                isReadOnly: false,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "valsrc",
+                dataSource: this.valsrc,
+                bindValue: "criteria" + this.bindCounter,
+                displayLabelID: "BLANK",
+                ngClickEventName: "deleteCondition"                
+            });
+       
+    //    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+    //let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+        this.assignUILayoutDataSources(this.queryView);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
+        $log.info('addCondition:counter: ', this.counter);
+    }
+
+    deleteCondition(id) {
+        var index = -1;
+        var i;
+        for (i in this.queryView) {
+            if (this.queryView[i].id == id) {
+                index = i;
+                break;
+            }
+        }
+        
+        if (index !== -1) {
+            for (var j = index-2; j <= index; j++) {
+                if (this.queryView[j].dataSource && this.queryView[j].bindValue) {
+                    delete this.queryView[j].dataSource[this.queryView[j].bindValue];
+                }
+            }
+            this.queryView.splice(index-2, 3);
+        }
+    }
+
+    saveQuery() {
+        let crit = this.captureConditions();
+        
+        let equery = this.getSavedQueryByName(this.newQueryName);
+        
+        let qdef = this.markDefault ? "T" : "F";
+        if ( this.qbContext.useDefault ) {
+            if ( !this.savedQueries || this.savedQueries.length == 0 ) {
+                qdef = "T";
+            }
+            if ( this.savedQueries.length == 1 && equery ) {
+                qdef = "T";
+            }
+        } else {
+            qdef = "F"
+        }
+        let q = {
+            "conditions" : crit
+        }
+       
+        let qId = 0;
+        if ( equery ) {
+            qId = equery.id;
+        }
+
+        var params = {
+            "id": qId,
+            "name": this.newQueryName,
+            "queryType": this.qbContext.queryType,
+            "qDefault":  qdef,
+            "conditions": JSON.stringify(q)
+        }
+       
+        var self = this;
+        
+        //TODO
+        this.dataService.saveUserQuery(params).then(data => {
+                $log.info('Received: ', data);
+                self.querySaveComplete = true;
+                var savedId = data.data.id;
+                $log.info("savedId: " + savedId)
+                if ( this.internalUser && this.isDefault ) {
+                    self.defaultSuppliers();
+                }
+                self.getUserSavedQueries(savedId);
+            });
+    }
+
+    //TODO
+    deleteQuery() {
+        var self = this;
+        var params = {
+            id: this.currentQuery.id,
+            queryType: this.qbContext.queryType
+        }
+        this.dataService.deleteUserQuery(params).then(data => {
+                console.log('query deleted successfully');
+                self.newQueryName = "";
+                self.getUserSavedQueries();
+                self.waitForDefaultQuery(this.$timeout, 1);
+            });
+    }
+
+    defaultSuppliers() {
+        var params = {
+            "loginId" : this.userData.loginId,
+            "businessUnit" : this.userData.businessUnit
+        }
+        this.dataService.getDefaultVNumbers(params).then(data =>{
+            $log.info("defaultSuppliers: " + data.data);
+            if ( data ) {
+                $log.info("vnumbers: " + data.data.vnumbers.length);
+                this.dataService.getUser().getUserData().suppliers = data.data.vnumbers;
+                $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
+            }
+        }); 
+    }
+
+    drawRedBorders() {        
+        this.queryView.forEach(function (element, index) {
+               if (element.isRequired && !element.dataSource[element.bindValue]) {
+                    element.drawRedBorder = true;
+               }
+           }); 
+    }
+
+    eraseRedBorders() {
+        this.queryView.forEach(function (element, index) {
+                element.drawRedBorder = false;
+        });
+    }
+
+    //TODO
+    validateQueryBuilderRequiredFields() {
+        $log.info("validateQueryBuilderRequiredFields");
+        let isValid = true;
+        try {   
+            
+            var columnname;
+            let queryConditions = this.captureConditions();
+            let columnValue;
+            let operationValue;
+            let criteriaValue;
+            let indexModulo3;
+            $log.info("queryConditions.length: " + queryConditions.length);
+            for (let i = 0; i < queryConditions.length; i++) {
+
+                columnValue = queryConditions[i].columnValue;
+                $log.info("columnValue: " + columnValue);
+                operationValue = queryConditions[i].operationValue;
+                $log.info("operationValue: " + operationValue);
+                criteriaValue = queryConditions[i].criteriaValue;
+                $log.info("criteriaValue: " + criteriaValue);
+
+                if ( !columnValue ) {
+                    isValid = false;
+                    break;
+                }
+                if ( !operationValue ) {
+                    isValid = false;
+                    break
+                }
+                let operation = this.getOpById(operationValue);
+                if ( operation.valAllowed && !criteriaValue && !criteriaValue.length == 0 ) {
+                    isValid = false;
+                    break;
+                }
+
+                
+            } //for
+
+        }   catch (e) {
+            $log.info("catch block");
+            isValid = false;
+        }
+        
+        if(!isValid){
+            try {
+                this.drawRedBorders();    
+            } catch (e) {
+                // do nothing. this catch block is added so that the app doesnt break.
+            }
+            // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+            // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+            // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            angular.element('#warningMess').modal('show');
+        }
+        return isValid;    
+    }
+
+}
+
+
+export default QueryBuilderController;

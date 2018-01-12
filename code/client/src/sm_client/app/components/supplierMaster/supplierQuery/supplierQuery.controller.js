@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
+import QueryBuilderController from '../../common/queryBuilder/queryBuilder.controller'  
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class SupplierQueryController extends SupplierMasterController {
@@ -18,9 +19,8 @@ class SupplierQueryController extends SupplierMasterController {
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = this.userData.suppliers;
         this.domain.setSupplierSelected(false);
-        this.querySaveComplete = false;
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
-
+        
        // this.smListGridConfig = this.getListGridConfig();
         //
         this.vari = this.dataService.returnLanguage();        
@@ -42,152 +42,167 @@ class SupplierQueryController extends SupplierMasterController {
         this.parent = SupplierMasterController;
         this.fromState = $stateParams.fromState;
         this.location =  $location;
-        this.smFilterOperationsLineItem = {};
-        this.smSupplierInformationLineItem = {};
-        this.smRelationInformationLineItem = {};
-        this.smComboLineItem = {};
+        //this.smFilterOperationsLineItem = {};
+        //this.smSupplierInformationLineItem = {};
+        //this.smRelationInformationLineItem = {};
+        //this.smComboLineItem = {};
         this.smDataLabels = {};
         this.counter = 1;
-        this.bindCounter = 1;
-        this.isSmSupplierQueryViewOnly = false; 
+        //this.bindCounter = 1;
+        //this.isSmSupplierQueryViewOnly = false; 
         this.gridCanEdit = true;
         this.activate();
-        if ( this.internalUser ) {
-            this.getUserSavedQueries();
-        } else {
-            //TODO what with supplier?()
-            let query = this.getSupplierQuery();
-            $log.info("query: " + query);
-            this.loadSupplierList(query);
-            this.domain.setQuery(query);
-        }
+        // query builder component initialization
+        this.queryArg = {
+            queryType: 'SM', 
+            accessName: 'SRfrmSupplier3', 
+            useDefault: true, 
+            loadFunction: this.loadSupplierList, 
+            ctx: this
+        };
+        
+        // if ( this.internalUser ) {
+        //     this.getUserSavedQueries();
+        // } else {
+        //     //TODO what with supplier?()
+        //     let query = this.getSupplierQuery();
+        //     $log.info("query: " + query);
+        //     this.loadSupplierList(query);
+        //     this.domain.setQuery(query);
+        // }
         this.loadUILayout();     
         this.loadGVendor(); 
         this.initUISortingOptions();
-        this.isQueryBuilderExpanded = false;
-        // this.populateCodes();
+        //this.isQueryBuilderExpanded = false;
+        this.populateCodes();
         this.bindDataToScreen();
         //this.loadUILayout();     
      
         let self = this;
+        
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
                 self.loadGVendor();    
-           });  
+           });
+
+        $scope.$on('SEND_QB_PREP', function(event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
     }
 
-    getUserSavedQueries() {
-        this
-            .supplierQueryService
-            .getUserSavedQueries({
-                loginId: this.userData.loginId
-            })
-            .then(this.configureSavedQueryData.bind(this));
-    }
+    // getUserSavedQueries() {
+    //     this
+    //         .supplierQueryService
+    //         .getUserSavedQueries({
+    //             loginId: this.userData.loginId
+    //         })
+    //         .then(this.configureSavedQueryData.bind(this));
+    // }
 
-    configureSavedQueryData(data) {
-        let tempQueries = data.savedQueries; //changed from data.data.savedQueries to data.savedQueries
-        let self = this;
+    // configureSavedQueryData(data) {
+    //     let tempQueries = data.savedQueries; //changed from data.data.savedQueries to data.savedQueries
+    //     let self = this;
 
-        self.savedQueries = [];
-        if (tempQueries && tempQueries.length) {
-            $log.info("configureSavedQueryData: " + tempQueries.length);
-            for (let i = 0; i < tempQueries.length; i++) {
-                let thizQuery = tempQueries[i];
-                try {
-                    let queryDetails = JSON.parse(thizQuery.queryDetails);
-                    queryDetails.isDefault = thizQuery.isDefault;
-                    self.savedQueries.push(queryDetails);
-                } catch (e) {
-                    // do nothing. this catch block is added so that the app doesnt break.
-                }
-            }
-        } else {
-            $log.info("configureSavedQueryData: no data!");
-        }
+    //     self.savedQueries = [];
+    //     if (tempQueries && tempQueries.length) {
+    //         $log.info("configureSavedQueryData: " + tempQueries.length);
+    //         for (let i = 0; i < tempQueries.length; i++) {
+    //             let thizQuery = tempQueries[i];
+    //             try {
+    //                 let queryDetails = JSON.parse(thizQuery.queryDetails);
+    //                 queryDetails.isDefault = thizQuery.isDefault;
+    //                 self.savedQueries.push(queryDetails);
+    //             } catch (e) {
+    //                 // do nothing. this catch block is added so that the app doesnt break.
+    //             }
+    //         }
+    //     } else {
+    //         $log.info("configureSavedQueryData: no data!");
+    //     }
 
-        // self.isSavedQueryLoaded = false;
+    //     // self.isSavedQueryLoaded = false;
 
-        let savedQueryCounter = 1;
-        self.isDefaultQueryLoaded = false;
-        self.markAsDefault = false;
+    //     let savedQueryCounter = 1;
+    //     self.isDefaultQueryLoaded = false;
+    //     self.markAsDefault = false;
 
-        self.savedQueries.forEach(function (query, index) {
-            // generate a queryId for each query, which can be used for the select box
-            query.queryId = savedQueryCounter++;
+    //     self.savedQueries.forEach(function (query, index) {
+    //         // generate a queryId for each query, which can be used for the select box
+    //         query.queryId = savedQueryCounter++;
             
-           if (query.isDefault) {
-                self.currentQueryId = query.queryId;
-                self.currentQuery = query;
+    //        if (query.isDefault) {
+    //             self.currentQueryId = query.queryId;
+    //             self.currentQuery = query;
 
-                self.updateDefaultQueryVars(true);
+    //             self.updateDefaultQueryVars(true);
                 
-                // self.isSavedQueryLoaded = true;
-            }
+    //             // self.isSavedQueryLoaded = true;
+    //         }
 
-            // if sortOrder for the query is defined, use that. Otherwise define custom sortOrder
-            // this will be used to display the queries in the correct order in the dropdown
-            // if (!query.sortOrder) {
-            //     query.sortOrder = index + 1;
-            // }
-        });
-        // if save query action was completed, find the newly saved query and load it.
-        if (self.querySaveComplete && self.savedQueries.length) {
-            self.querySaveComplete = false;
-            let savedQuery = self.findSavedQueryByName(self.newQueryName);
-            self.currentQueryId = savedQuery.queryId;
-            self.currentQuery = savedQuery;
+    //         // if sortOrder for the query is defined, use that. Otherwise define custom sortOrder
+    //         // this will be used to display the queries in the correct order in the dropdown
+    //         // if (!query.sortOrder) {
+    //         //     query.sortOrder = index + 1;
+    //         // }
+    //     });
+    //     // if save query action was completed, find the newly saved query and load it.
+    //     if (self.querySaveComplete && self.savedQueries.length) {
+    //         self.querySaveComplete = false;
+    //         let savedQuery = self.findSavedQueryByName(self.newQueryName);
+    //         self.currentQueryId = savedQuery.queryId;
+    //         self.currentQuery = savedQuery;
 
-            if (savedQuery.isDefault) {
-                self.updateDefaultQueryVars(true);
-            } else {
-                self.updateDefaultQueryVars(false);
-            }
-            // self.isSavedQueryLoaded = true;
-        }
+    //         if (savedQuery.isDefault) {
+    //             self.updateDefaultQueryVars(true);
+    //         } else {
+    //             self.updateDefaultQueryVars(false);
+    //         }
+    //         // self.isSavedQueryLoaded = true;
+    //     }
 
-        if (self.currentQueryId) {
-            self.onChangeOfSavedQueryDropdown();
-        } else {
-            //self.loadSupplierList(" AND  G_VENDOR.V_NUMBER  IN ('')");
-            self.clearFilters();
+    //     if (self.currentQueryId) {
+    //         self.onChangeOfSavedQueryDropdown();
+    //     } else {
+    //         //self.loadSupplierList(" AND  G_VENDOR.V_NUMBER  IN ('')");
+    //         self.clearFilters();
             
-        }
-    }
+    //     }
+    // }
 
-    findSavedQueryById(id) {
-        return this.savedQueries.find(function (query) {
-            return query.queryId === id;
-        });
-    }
+    // findSavedQueryById(id) {
+    //     return this.savedQueries.find(function (query) {
+    //         return query.queryId === id;
+    //     });
+    // }
 
-    findSavedQueryByName(name) {
-        return this.savedQueries.find(function (query) {
-            return query.queryName === name;
-        });
-    }
+    // findSavedQueryByName(name) {
+    //     return this.savedQueries.find(function (query) {
+    //         return query.queryName === name;
+    //     });
+    // }
 
-    openDeleteQueryModal() {
-        if (!this.currentQueryId || this.isDefaultQueryLoaded) {
-            return;
-        }
-        angular.element('#DeleteQueryModal').modal('show');
-    }
+    // openDeleteQueryModal() {
+    //     if (!this.currentQueryId || this.isDefaultQueryLoaded) {
+    //         return;
+    //     }
+    //     angular.element('#DeleteQueryModal').modal('show');
+    // }
 
-    deleteQuery() {
-        var self = this;
-        this
-            .supplierQueryService
-            .deleteUserSavedQuery({
-                loginId: this.userData.loginId,
-                queryName: this.currentQuery.queryName,
-                queryDetails: 'na'
-            }).then(data => {
-                console.log('query deleted successfully');
-                self.newQueryName = "";
-                self.getUserSavedQueries();
-            });
-    }
+    // deleteQuery() {
+    //     var self = this;
+    //     this
+    //         .supplierQueryService
+    //         .deleteUserSavedQuery({
+    //             loginId: this.userData.loginId,
+    //             queryName: this.currentQuery.queryName,
+    //             queryDetails: 'na'
+    //         }).then(data => {
+    //             console.log('query deleted successfully');
+    //             self.newQueryName = "";
+    //             self.getUserSavedQueries();
+    //         });
+    // }
 
     getListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
@@ -318,15 +333,15 @@ class SupplierQueryController extends SupplierMasterController {
                 }).join(', ');
             }
         }
-         this.sortableOptionsQuantityView = {
-            connectWith: '#SMSurveyResultsParentId .tipitem',
-            'ui-floating': true,
-            stop: (e, ui) => {
-                var logEntry = this.quantityView.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        }
+        // this.sortableOptionsQuantityView = {
+        //     connectWith: '#SMSurveyResultsParentId .tipitem',
+        //     'ui-floating': true,
+        //     stop: (e, ui) => {
+        //         var logEntry = this.quantityView.map(function (i) {
+        //             return i.id;
+        //         }).join(', ');
+        //     }
+        // }
         this.sortableOptionsStandardView = {
             connectWith: '#SMSurveyResultsParentId .tipitem',
             'ui-floating': true,
@@ -338,10 +353,11 @@ class SupplierQueryController extends SupplierMasterController {
         }
     }
 
-    assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
+    //assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
+    assingViewDataSources(criticalView, standardView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(standardView)
-        this.assignUILayoutDataSources(quantityView);
+        //this.assignUILayoutDataSources(quantityView);
         this.assignUILayoutDataSources(adminDrawerView);
         
     }
@@ -382,9 +398,9 @@ class SupplierQueryController extends SupplierMasterController {
                     if(uiLayoutObj.criticalView) {
                         this.criticalView = uiLayoutObj.criticalView;
                     }
-                    if(uiLayoutObj.quantityView) {
-                        this.quantityView = uiLayoutObj.quantityView;
-                    }
+                    // if(uiLayoutObj.quantityView) {
+                    //     this.quantityView = uiLayoutObj.quantityView;
+                    // }
                     if(uiLayoutObj.standardView) {
                         this.standardView = uiLayoutObj.standardView;
                     }
@@ -402,8 +418,10 @@ class SupplierQueryController extends SupplierMasterController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-            let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+            //this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+            this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
+            //let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+            let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             //this.enableDisableField();
             if(this.smRecord){
@@ -411,7 +429,7 @@ class SupplierQueryController extends SupplierMasterController {
                     this.setScreenViewOnly();
                 } 
             }
-            this.drawAsterisks();
+            //this.drawAsterisks();
             this.applyMenuItemAccess();  
             // this.domain.query = this.getDefaultQuery();
             // this.domain.setQuery(this.domain.query);
@@ -437,94 +455,96 @@ class SupplierQueryController extends SupplierMasterController {
         // this.populateCodes();
     }
 
-    applyQuery() {
-        //let query = " AND  G_VENDOR.V_NUMBER  IN ('')";
-        if( this.validateQueryBuilderRequiredFields() ) {
-            var query = this.queryBuilder();
-            $log.info("applyQuery: " + query);
-            this.loadSupplierList(query); 
-            this.domain.setQuery(query);   
-        }
-    }
+    // applyQuery() {
+    //     //let query = " AND  G_VENDOR.V_NUMBER  IN ('')";
+    //     if( this.validateQueryBuilderRequiredFields() ) {
+    //         var query = this.queryBuilder();
+    //         $log.info("applyQuery: " + query);    
+    //         this.loadSupplierList(query); 
+    //         this.domain.setQuery(query);   
+    //     }
+    // }
 
-    openSaveQueryModal() {
-         let isValid = false;
-         try {
-            isValid = this.validateQueryBuilderRequiredFields();
-         } catch (e) {
-            console.log('some error while validating query builder');
-         }
-         if(!isValid) {
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
-            angular.element('#warningMess').modal('show');
-            return;
-         }
-         if (this.currentQuery) {
-             this.newQueryName = this.currentQuery.queryName;
-         }
-        angular.element('#SaveQueryModal').modal('show');
-    }
+    // openSaveQueryModal() {
+    //      let isValid = false;
+    //      try {
+    //         isValid = this.validateQueryBuilderRequiredFields();
+    //      } catch (e) {
+    //         console.log('some error while validating query builder');
+    //      }
+    //      if(!isValid) {
+    //         this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+    //         angular.element('#warningMess').modal('show');
+    //         return;
+    //      }
+    //      if (this.currentQuery) {
+    //          this.newQueryName = this.currentQuery.queryName;
+    //      }
+    //     angular.element('#SaveQueryModal').modal('show');
+    // }
 
-    saveQuery() {
-        let thizQueryData = this.captureQuery();
-        var self = this;
+    // saveQuery() {
+    //     let thizQueryData = this.captureQuery();
+    //     var self = this;
         
-        let markAsDefault = this.markAsDefault ? 1 : 0;
-        if (!this.savedQueries.length) {
-            markAsDefault = 1;
-        }
+    //     let markAsDefault = this.markAsDefault ? 1 : 0;
+    //     if (!this.savedQueries.length) {
+    //         markAsDefault = 1;
+    //     }
 
-        this
-            .supplierQueryService
-            .saveUserSavedQuery({
-                loginId: this.userData.loginId,
-                queryName: thizQueryData.queryName,
-                queryDetails: JSON.stringify(thizQueryData),
-                isDefault: markAsDefault
-                // sortOrder: query.sortOrder
-            })
-            .then(data => {
-                $log.info('Received: ', data);
-                self.querySaveComplete = true;
-                if ( this.internalUser && markAsDefault ) {
-                    self.defaultSuppliers();
-                }
-                self.getUserSavedQueries();
-            });
-    }
+    //     this
+    //         .supplierQueryService
+    //         .saveUserSavedQuery({
+    //             loginId: this.userData.loginId,
+    //             queryName: thizQueryData.queryName,
+    //             queryDetails: JSON.stringify(thizQueryData),
+    //             isDefault: markAsDefault
+    //             // sortOrder: query.sortOrder
+    //         })
+    //         .then(data => {
+    //             $log.info('Received: ', data);
+    //             self.querySaveComplete = true;
+    //             if ( this.internalUser && markAsDefault ) {
+    //                 self.defaultSuppliers();
+    //             }
+    //             self.getUserSavedQueries();
+    //         });
+    // }
 
-    onChangeOfSavedQueryDropdown() {
-        $log.info("onChangeOfSavedQueryDropdown");
-        this.defaultUiFields();
-        this.clearFilters();
-        this.currentQuery = this.findSavedQueryById(this.currentQueryId);
-        this.domain.query = this.currentQuery;
-        this.prepareQuantityViewUiFields();
-        this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        this.triggerDependencyChangesForQuantityViewUiFields();
-        let unusefulVar = this.currentQuery.isDefault ? this.updateDefaultQueryVars(true) : this.updateDefaultQueryVars(false);
-        this.applyQuery();
-    }
+    // onChangeOfSavedQueryDropdown() {
+    //     $log.info("onChangeOfSavedQueryDropdown");
+    //     this.defaultUiFields();
+    //     this.clearFilters();
+    //     this.currentQuery = this.findSavedQueryById(this.currentQueryId);
+    //     this.domain.query = this.currentQuery;
+    //     this.prepareQuantityViewUiFields();
+    //     this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+    //     let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+    //     this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+    //     this.triggerDependencyChangesForQuantityViewUiFields();
+    //     let unusefulVar = this.currentQuery.isDefault ? this.updateDefaultQueryVars(true) : this.updateDefaultQueryVars(false);
+    //     this.applyQuery();
+    // }
 
-    updateDefaultQueryVars(bool) {
-        this.isDefaultQueryLoaded = bool;
-        this.markAsDefault = bool;
-    }
+    // updateDefaultQueryVars(bool) {
+    //     this.isDefaultQueryLoaded = bool;
+    //     this.markAsDefault = bool;
+    // }
 
-    getSRCategoryList(){
-        let userData = this.dataService.getUser().getUserData();
-        let listRequest = {
-            "businessUnit": userData.businessUnit,
-            "loginId": this.userData.loginId
-        }
-        return this.dataService.getSupplierList(listRequest).then(result => result.data);
-    }
+    // getSRCategoryList(){
+    //     let userData = this.dataService.getUser().getUserData();
+    //     let listRequest = {
+    //         "businessUnit": userData.businessUnit,
+    //         "loginId": this.userData.loginId
+    //     }
+    //     return this.dataService.getSupplierList(listRequest).then(result => result.data);
+    // }
 
     loadSupplierList(query) {
         //query = ( query? query:" AND  G_VENDOR.V_NUMBER  IN ('')" );
+        $log.info("loadSupplierList: " + query);
         if ( query ) {
+            this.domain.setQuery(query);
             this.smListGridData = this.supplierQueryService.getSupplierListData(query)
                 .then(data => {
                     $log.info('Received: ', data);
@@ -801,175 +821,175 @@ getVNumbers(query) {
            
         ];
            
-        this.quantityView = [         
-            {
-                id: this.counter++,
-                elementType: "dropdownOper",
-                displayLabelID: "BLANK",
-                isRequired: true,
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "smSupplierInformationLineItem",
-                dropdownselection: "supplierInformationList",
-                bindValue: "column" + this.bindCounter,
-                ngChangeEventName: "onColumnChange"
-            },
-            {
-                id: this.counter++,
-                elementType: "dropdownOper",
-                displayLabelID: "BLANK",
-                isRequired: true,
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "smFilterOperationsLineItem",
-                dropdownselection: "filterOperationsList",
-                bindValue: "operation" + this.bindCounter,
-                ngChangeEventName: "onOperationChange",
-            },
-            {
-                id: this.counter++,
-                elementType: "QBinput",
-                displayLabelID: "CRITERIA",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "criteria" + this.bindCounter,
-                ngClickEventName: "deleteRow"
-            }
-        ];
+        // this.quantityView = [         
+        //     {
+        //         id: this.counter++,
+        //         elementType: "dropdownOper",
+        //         displayLabelID: "BLANK",
+        //         isRequired: true,
+        //         isVisible: true,
+        //         isReadOnly: false,
+        //         dataSourceName: "smSupplierInformationLineItem",
+        //         dropdownselection: "supplierInformationList",
+        //         bindValue: "column" + this.bindCounter,
+        //         ngChangeEventName: "onColumnChange"
+        //     },
+        //     {
+        //         id: this.counter++,
+        //         elementType: "dropdownOper",
+        //         displayLabelID: "BLANK",
+        //         isRequired: true,
+        //         isVisible: true,
+        //         isReadOnly: false,
+        //         dataSourceName: "smFilterOperationsLineItem",
+        //         dropdownselection: "filterOperationsList",
+        //         bindValue: "operation" + this.bindCounter,
+        //         ngChangeEventName: "onOperationChange",
+        //     },
+        //     {
+        //         id: this.counter++,
+        //         elementType: "QBinput",
+        //         displayLabelID: "CRITERIA",
+        //         isVisible: true,
+        //         isReadOnly: false,
+        //         isRequired: false,
+        //         drawRedBorder: false,
+        //         dataSourceName: "smRecord",
+        //         bindValue: "criteria" + this.bindCounter,
+        //         ngClickEventName: "deleteRow"
+        //     }
+        // ];
 
         this.standardView = [         
     ];
         
     }
 
-    prepareQuantityViewUiFields() {
-        let column = {
-            // id: this.counter++,
-            elementType: "dropdownOper",
-            displayLabelID: "BLANK",
-            isRequired: true,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "smSupplierInformationLineItem",
-            dropdownselection: "supplierInformationList",
-            // bindValue: "column" + this.bindCounter,
-            ngChangeEventName: "onColumnChange"
-        },
-        operation = {
-            // id: this.counter++,
-            elementType: "dropdownOper",
-            displayLabelID: "BLANK",
-            isRequired: true,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "smFilterOperationsLineItem",
-            dropdownselection: "filterOperationsList",
-            // bindValue: "operation" + this.bindCounter,
-            ngChangeEventName: "onOperationChange",
-        },
-        criteria = {
-            // id: this.counter++,
-            elementType: "QBinput",
-            displayLabelID: "CRITERIA",
-            isVisible: true,
-            isReadOnly: false,
-            isRequired: false,
-            drawRedBorder: false,
-            dataSourceName: "smRecord",
-            // bindValue: "criteria" + this.bindCounter,
-            ngClickEventName: "deleteRow"
-        };
+    // prepareQuantityViewUiFields() {
+    //     let column = {
+    //         // id: this.counter++,
+    //         elementType: "dropdownOper",
+    //         displayLabelID: "BLANK",
+    //         isRequired: true,
+    //         isVisible: true,
+    //         isReadOnly: false,
+    //         dataSourceName: "smSupplierInformationLineItem",
+    //         dropdownselection: "supplierInformationList",
+    //         // bindValue: "column" + this.bindCounter,
+    //         ngChangeEventName: "onColumnChange"
+    //     },
+    //     operation = {
+    //         // id: this.counter++,
+    //         elementType: "dropdownOper",
+    //         displayLabelID: "BLANK",
+    //         isRequired: true,
+    //         isVisible: true,
+    //         isReadOnly: false,
+    //         dataSourceName: "smFilterOperationsLineItem",
+    //         dropdownselection: "filterOperationsList",
+    //         // bindValue: "operation" + this.bindCounter,
+    //         ngChangeEventName: "onOperationChange",
+    //     },
+    //     criteria = {
+    //         // id: this.counter++,
+    //         elementType: "QBinput",
+    //         displayLabelID: "CRITERIA",
+    //         isVisible: true,
+    //         isReadOnly: false,
+    //         isRequired: false,
+    //         drawRedBorder: false,
+    //         dataSourceName: "smRecord",
+    //         // bindValue: "criteria" + this.bindCounter,
+    //         ngClickEventName: "deleteRow"
+    //     };
 
-        this.quantityView = [];
-        this.counter = 1;
-        this.bindCounter = 0;
+    //     this.quantityView = [];
+    //     this.counter = 1;
+    //     this.bindCounter = 0;
 
-        var self = this;
+    //     var self = this;
 
-        if (this.currentQuery && this.currentQuery.queryCondition) {
-            this.currentQuery.queryCondition.forEach(function (item, index) {
-                self.bindCounter++;
+    //     if (this.currentQuery && this.currentQuery.queryCondition) {
+    //         this.currentQuery.queryCondition.forEach(function (item, index) {
+    //             self.bindCounter++;
     
-                let columnField = angular.copy(column);
-                columnField.id = self.counter++;
-                columnField.bindValue = "column" + self.bindCounter;
-                columnField.defaultValue = item.columnValue;
+    //             let columnField = angular.copy(column);
+    //             columnField.id = self.counter++;
+    //             columnField.bindValue = "column" + self.bindCounter;
+    //             columnField.defaultValue = item.columnValue;
     
-                let operationField = angular.copy(operation);
-                operationField.id = self.counter++;
-                operationField.bindValue = "operation" + self.bindCounter;
-                operationField.defaultValue = item.operationValue;
+    //             let operationField = angular.copy(operation);
+    //             operationField.id = self.counter++;
+    //             operationField.bindValue = "operation" + self.bindCounter;
+    //             operationField.defaultValue = item.operationValue;
     
-                let criteriaField = angular.copy(criteria);
-                criteriaField.id = self.counter++;
-                criteriaField.bindValue = "criteria" + self.bindCounter;
-                criteriaField.defaultValue = item.criteriaValue;
+    //             let criteriaField = angular.copy(criteria);
+    //             criteriaField.id = self.counter++;
+    //             criteriaField.bindValue = "criteria" + self.bindCounter;
+    //             criteriaField.defaultValue = item.criteriaValue;
     
-                self.quantityView.push.apply(self.quantityView, [ columnField, operationField, criteriaField ]);
-            });
-        }
+    //             self.quantityView.push.apply(self.quantityView, [ columnField, operationField, criteriaField ]);
+    //         });
+    //     }
         
-    }
+    // }
 
      /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
-        this.populateCodes();
+        //this.populateCodes();
         this.loadUILayout();
     }
 
-populateCodes() {
-    this.smFilterOperationsLineItem.filterOperationsList = [];
+    populateCodes() {
+//     this.smFilterOperationsLineItem.filterOperationsList = [];
     var lang = this.vari[0];
 
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:1, name: lang.TextWhichStartsWith, group: lang.TEXT_OP_GROUP, template:"col like 'snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:2, name: lang.TextWhichContains, group: lang.TEXT_OP_GROUP, template:"col like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:3, name: lang.TextWhichIsNotBlank, group: lang.TEXT_OP_GROUP, template:"(col is not null or col != '')"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:4, name: lang.TextWhichIsBlank, group: lang.TEXT_OP_GROUP, template:"(col is null or col = '')"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:5, name: lang.TextDoesNotContain, group: lang.TEXT_OP_GROUP, template:"col not like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:6, name: lang.TextEndsWith, group: lang.TEXT_OP_GROUP, template:"col like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:7, name: lang.TextDoesNotEndWith, group: lang.TEXT_OP_GROUP, template:"col not like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:8, name: lang.NumericEquals, group: lang.NUMERIC_OP_GROUP, template:"col = snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:9, name: lang.NumericIsLessThan, group: lang.NUMERIC_OP_GROUP, template:"col < snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:10, name: lang.NumericIsGreaterThan, group: lang.NUMERIC_OP_GROUP, template:"col > snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:11, name: lang.NumericIsLessThanOrEqualTo, group: lang.NUMERIC_OP_GROUP, template:"col <= snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:12, name: lang.NumericIsGreaterThanOrEqual, group: lang.NUMERIC_OP_GROUP, template:"col >= snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:13, name: lang.NumericIsNotEqualTo, group: lang.NUMERIC_OP_GROUP, template:"col != snip"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:14, name: lang.DateIsBefore, group: lang.DATE_OP_GROUP, template:"col < 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:15, name: lang.DateIsAfter, group: lang.DATE_OP_GROUP, template:"col > 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:16, name: lang.DateIsOn, group: lang.DATE_OP_GROUP, template:"col = 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:17, name: lang.DateIsBetween, group: lang.DATE_OP_GROUP, template:"col BETWEEN 'snip' AND 'snip1'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:18, name: '', group: lang.MRP_OP_GROUP, template:"col = ''"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:19, name: 'A', group: lang.MRP_OP_GROUP, template:"col = 'A'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:20, name: 'D', group: lang.MRP_OP_GROUP, template:"col = 'D'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:21, name: 'U', group: lang.MRP_OP_GROUP, template:"col = 'U'"}); 
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:22, name: lang.TextEquals, group: lang.TEXT_OP_GROUP, template:"col = 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsList.push({id:23, name: lang.TextContainedInList, group: lang.TEXT_OP_GROUP, template:"col IN (snip)"});
-   this.smSupplierInformationLineItem.supplierInformationList = [];
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:1,name: lang.SUPPLIER_NAME, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_NAME'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:2,name: lang.SUPPLIER_NUMBER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:3,name: lang.SUPPLIER_TYPE, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_TYPE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:4,name: lang.SR_CATEGORY, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.SR_CATEGORY'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:5,name: lang.PARENT_SUPPLIER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.PARENT_V_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:6,name: lang.SUBTIER_SUPPLIER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.PARENT_V_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:7,name: lang.SM_SUPPLIER_STATUS, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.SUPPLIER_STATUS'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name: lang.SM_MRP_STATUS, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_STATUS'});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:1, name: lang.TEXT_WHICH_STARTS_WITH, group: lang.TEXT_OP_GROUP, template:"col like 'snip%'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:2, name: lang.TEXT_WHICH_CONTAINS, group: lang.TEXT_OP_GROUP, template:"col like '%snip%'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:3, name: lang.TEXT_WHICH_IS_NOT_BLANK, group: lang.TEXT_OP_GROUP, template:"(col is not null or col != '')"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:4, name: lang.TEXT_WHICH_IS_BLANK, group: lang.TEXT_OP_GROUP, template:"(col is null or col = '')"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:5, name: lang.TEXT_NOT_CONTAIN, group: lang.TEXT_OP_GROUP, template:"col not like '%snip%'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:6, name: lang.TEXT_ENDS_WITH, group: lang.TEXT_OP_GROUP, template:"col like '%snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:7, name: lang.TEXT_NOT_ENDS_WITH, group: lang.TEXT_OP_GROUP, template:"col not like '%snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:8, name: lang.NUMERIC_EQUALS, group: lang.NUMERIC_OP_GROUP, template:"col = snip"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:9, name: lang.NUMERIC_LESS_THAN, group: lang.NUMERIC_OP_GROUP, template:"col < snip"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:10, name: lang.NUMERIC_GREATER_THAN, group: lang.NUMERIC_OP_GROUP, template:"col > snip"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:11, name: lang.NUMERIC_LESS_OR_EQUAL, group: lang.NUMERIC_OP_GROUP, template:"col <= snip"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:12, name: lang.NUMERIC_GREATER_OR_EQUAL, group: lang.NUMERIC_OP_GROUP, template:"col >= snip"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:13, name: lang.NUMERIC_NOT_EQUAL, group: lang.NUMERIC_OP_GROUP, template:"col != snip"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:14, name: lang.DATE_IS_BEFORE, group: lang.DATE_OP_GROUP, template:"col < 'snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:15, name: lang.DATE_IS_AFTER, group: lang.DATE_OP_GROUP, template:"col > 'snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:16, name: lang.DATE_IS_ON, group: lang.DATE_OP_GROUP, template:"col = 'snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:17, name: lang.DATE_IS_BETWEEN, group: lang.DATE_OP_GROUP, template:"col BETWEEN 'snip' AND 'snip1'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:18, name: '', group: lang.MRP_OP_GROUP, template:"col = ''"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:19, name: 'A', group: lang.MRP_OP_GROUP, template:"col = 'A'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:20, name: 'D', group: lang.MRP_OP_GROUP, template:"col = 'D'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:21, name: 'U', group: lang.MRP_OP_GROUP, template:"col = 'U'"}); 
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:22, name: lang.TEXT_EQUALS, group: lang.TEXT_OP_GROUP, template:"col = 'snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsList.push({id:23, name: lang.TEXT_CONTAINED_IN_LIST, group: lang.TEXT_OP_GROUP, template:"col IN (snip)"});
+//    this.smSupplierInformationLineItem.supplierInformationList = [];
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:1,name: lang.SUPPLIER_NAME, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_NAME'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:2,name: lang.SUPPLIER_NUMBER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_NUMBER'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:3,name: lang.SUPPLIER_TYPE, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_TYPE'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:4,name: lang.SR_CATEGORY, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.SR_CATEGORY'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:5,name: lang.PARENT_SUPPLIER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.PARENT_V_NUMBER'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:6,name: lang.SUBTIER_SUPPLIER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.PARENT_V_NUMBER'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:7,name: lang.SM_SUPPLIER_STATUS, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.SUPPLIER_STATUS'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:8,name: lang.SM_MRP_STATUS, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.V_STATUS'});
         
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name: lang.PROCESS_CODE, group: lang.RELATION_INFO_GROUP,column: 'SR_P_CODES.PROCESS_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name: lang.COMMODITY_CODE, group: lang.RELATION_INFO_GROUP,column: 'SR_COMMODITY_STATUS.COMM_REF_NUM'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:11,name: lang.CITY, group: lang.RELATION_INFO_GROUP,column: 'G_VENDOR_SITES.CITY'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:12,name: lang.STATE, group: lang.RELATION_INFO_GROUP,column: 'G_VENDOR_SITES.STATE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:13,name: lang.ZIP, group: lang.RELATION_INFO_GROUP,column: 'G_VENDOR_SITES.ZIP'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:9,name: lang.PROCESS_CODE, group: lang.RELATION_INFO_GROUP,column: 'SR_P_CODES.PROCESS_CODE'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:10,name: lang.COMMODITY_CODE, group: lang.RELATION_INFO_GROUP,column: 'SR_COMMODITY_STATUS.COMM_REF_NUM'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:11,name: lang.CITY, group: lang.RELATION_INFO_GROUP,column: 'G_VENDOR_SITES.CITY'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:12,name: lang.STATE, group: lang.RELATION_INFO_GROUP,column: 'G_VENDOR_SITES.STATE'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:13,name: lang.ZIP, group: lang.RELATION_INFO_GROUP,column: 'G_VENDOR_SITES.ZIP'});
 
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:14,name: lang.PART_NUMBER, group: lang.PART_INFO_GROUP,column: 'SR_PART_NUMBER_STATUS.PART_NUMBER'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:15,name: lang.DUNS_NUMBER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.ENTID_UN_DUNS'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:16,name: lang.CAGE_CODE, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.ENTID_D_CAGE_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:17,name: lang.BUSINESS_UNIT, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.BUSINESS_UNIT'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:18,name: lang.SITE_CODE, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.SITE_CODE'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:19,name: lang.HOST_ID, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.HOST_SITE_ID'});
-    this.smSupplierInformationLineItem.supplierInformationList.push({id:20,name: lang.CAPABILITY_CODE, group: lang.RELATION_INFO_GROUP,column: 'SR_P_CODES.STATUS'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:14,name: lang.PART_NUMBER, group: lang.PART_INFO_GROUP,column: 'SR_PART_NUMBER_STATUS.PART_NUMBER'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:15,name: lang.DUNS_NUMBER, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.ENTID_UN_DUNS'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:16,name: lang.CAGE_CODE, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.ENTID_D_CAGE_CODE'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:17,name: lang.BUSINESS_UNIT, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR.BUSINESS_UNIT'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:18,name: lang.SITE_CODE, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.SITE_CODE'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:19,name: lang.HOST_ID, group: lang.SUPPLIER_INFO_GROUP,column: 'G_VENDOR_SITES.HOST_SITE_ID'});
+//     this.smSupplierInformationLineItem.supplierInformationList.push({id:20,name: lang.CAPABILITY_CODE, group: lang.RELATION_INFO_GROUP,column: 'SR_P_CODES.STATUS'});
     
 
     this.smDataLabels.smSupplierName = lang.SUPPLIER_NAME;
@@ -992,49 +1012,49 @@ populateCodes() {
     this.smDataLabels.smHostId = lang.HOST_ID;
     this.smDataLabels.smCapabilityCode = lang.CAPABILITY_CODE;
 
-    this.smFilterOperationsLineItem.filterOperationsTextList = [];
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:1, name: lang.TextWhichStartsWith, group: lang.TEXT_OP_GROUP, template:"col not like 'snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:2, name: lang.TextWhichContains, group: lang.TEXT_OP_GROUP, template:"col like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:3, name: lang.TextWhichIsNotBlank, group: lang.TEXT_OP_GROUP, template:"(col is not null or col != '')"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:4, name: lang.TextWhichIsBlank, group: lang.TEXT_OP_GROUP, template:"(col is null or col = '')"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:5, name: lang.TextDoesNotContain, group: lang.TEXT_OP_GROUP, template:"col not like '%snip%'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:6, name: lang.TextEndsWith, group: lang.TEXT_OP_GROUP, template:"col like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:7, name: lang.TextDoesNotEndWith, group: lang.TEXT_OP_GROUP, template:"col not like '%snip'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:22, name: lang.TextEquals, group: lang.TEXT_OP_GROUP, template:"col = 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsTextList.push({id:23, name: lang.TextContainedInList, group: lang.TEXT_OP_GROUP, template:"col in ('snip')"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList = [];
+//     this.smFilterOperationsLineItem.filterOperationsTextList = [];
+//     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:1, name: lang.TEXT_WHICH_STARTS_WITH, group: lang.TEXT_OP_GROUP, template:"col not like 'snip%'"});
+//     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:2, name: lang.TEXT_WHICH_CONTAINS, group: lang.TEXT_OP_GROUP, template:"col like '%snip%'"});
+//     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:3, name: lang.TEXT_WHICH_IS_NOT_BLANK, group: lang.TEXT_OP_GROUP, template:"(col is not null or col != '')"});
+//     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:4, name: lang.TEXT_WHICH_IS_BLANK, group: lang.TEXT_OP_GROUP, template:"(col is null or col = '')"});
+//     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:5, name: lang.TEXT_NOT_CONTAIN, group: lang.TEXT_OP_GROUP, template:"col not like '%snip%'"});
+//     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:6, name: lang.TEXT_ENDS_WITH, group: lang.TEXT_OP_GROUP, template:"col like '%snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:7, name: lang.TEXT_NOT_ENDS_WITH, group: lang.TEXT_OP_GROUP, template:"col not like '%snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:22, name: lang.TEXT_EQUALS, group: lang.TEXT_OP_GROUP, template:"col = 'snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsTextList.push({id:23, name: lang.TEXT_CONTAINED_IN_LIST, group: lang.TEXT_OP_GROUP, template:"col in ('snip')"});
+//     this.smFilterOperationsLineItem.filterOperationsNumericList = [];
 
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:8, name: lang.NumericEquals, group: lang.NUMERIC_OP_GROUP, template:"col = snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:9, name: lang.NumericIsLessThan, group: lang.NUMERIC_OP_GROUP, template:"col < snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:10, name: lang.NumericIsGreaterThan, group: lang.NUMERIC_OP_GROUP, template:"col > snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:11, name: lang.NumericIsLessThanOrEqualTo, group: lang.NUMERIC_OP_GROUP, template:"col <= snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:12, name: lang.NumericIsGreaterThanOrEqual, group: lang.NUMERIC_OP_GROUP, template:"col >= snip"});
-    this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:13, name: lang.NumericIsNotEqualTo, group: lang.NUMERIC_OP_GROUP, template:"col != snip"});
-    this.smFilterOperationsLineItem.filterOperationsDateList = [];
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:14, name: lang.DateIsBefore, group: lang.DATE_OP_GROUP, template:"col < 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:15, name: lang.DateIsAfter, group: lang.DATE_OP_GROUP, template:"col > 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:16, name: lang.DateIsOn, group: lang.DATE_OP_GROUP, template:"col = 'snip'"});
-    this.smFilterOperationsLineItem.filterOperationsDateList.push({id:17, name: lang.DateIsBetween, group: lang.DATE_OP_GROUP, template:"col BETWEEN 'snip' AND 'snip1'"});
+//     this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:8, name: lang.NUMERIC_EQUALS, group: lang.NUMERIC_OP_GROUP, template:"col = snip"});
+//     this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:9, name: lang.NUMERIC_LESS_THAN, group: lang.NUMERIC_OP_GROUP, template:"col < snip"});
+//     this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:10, name: lang.NUMERIC_GREATER_THAN, group: lang.NUMERIC_OP_GROUP, template:"col > snip"});
+//     this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:11, name: lang.NUMERIC_LESS_OR_EQUAL, group: lang.NUMERIC_OP_GROUP, template:"col <= snip"});
+//     this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:12, name: lang.NUMERIC_GREATER_OR_EQUAL, group: lang.NUMERIC_OP_GROUP, template:"col >= snip"});
+//     this.smFilterOperationsLineItem.filterOperationsNumericList.push({id:13, name: lang.NUMERIC_NOT_EQUAL, group: lang.NUMERIC_OP_GROUP, template:"col != snip"});
+//     this.smFilterOperationsLineItem.filterOperationsDateList = [];
+//     this.smFilterOperationsLineItem.filterOperationsDateList.push({id:14, name: lang.DATE_IS_BEFORE, group: lang.DATE_OP_GROUP, template:"col < 'snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsDateList.push({id:15, name: lang.DATE_IS_AFTER, group: lang.DATE_OP_GROUP, template:"col > 'snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsDateList.push({id:16, name: lang.DATE_IS_ON, group: lang.DATE_OP_GROUP, template:"col = 'snip'"});
+//     this.smFilterOperationsLineItem.filterOperationsDateList.push({id:17, name: lang.DATE_IS_BETWEEN, group: lang.DATE_OP_GROUP, template:"col BETWEEN 'snip' AND 'snip1'"});
      
-    this.smFilterOperationsLineItem.filterOperationsMRPStatusList = [];
-    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:18, name: lang.MRP_IS_BLANK, group: lang.MRP_OP_GROUP, template:"col is blank or col is null"});
-    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:19, name: lang.MRP_A, group: lang.MRP_OP_GROUP, template:"col = 'A'"});
-    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:20, name: lang.MRP_D, group: lang.MRP_OP_GROUP, template:"col = 'D'"});
-    this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:21, name: lang.MRP_U, group: lang.MRP_OP_GROUP, template:"col = 'U'"});    
+//     this.smFilterOperationsLineItem.filterOperationsMRPStatusList = [];
+//     this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:18, name: lang.MRP_IS_BLANK, group: lang.MRP_OP_GROUP, template:"col is blank or col is null"});
+//     this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:19, name: lang.MRP_A, group: lang.MRP_OP_GROUP, template:"col = 'A'"});
+//     this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:20, name: lang.MRP_D, group: lang.MRP_OP_GROUP, template:"col = 'D'"});
+//     this.smFilterOperationsLineItem.filterOperationsMRPStatusList.push({id:21, name: lang.MRP_U, group: lang.MRP_OP_GROUP, template:"col = 'U'"});    
 
-    this.smFilterOperationsLineItem.srList = [];
-    this.idMaker = 1001;
-    this.getSRCategoryList().then(data => {
-        this.smFilterOperationsLineItem.srList = data.srCategoryList;
-        this.smFilterOperationsLineItem.src = [];
-        for(var i=0; i < this.smFilterOperationsLineItem.srList.length; i++){
-            this.smFilterOperationsLineItem.src.push(
-                {id: this.idMaker++, name: this.smFilterOperationsLineItem.srList[i].srCategory, group: lang.SR_CAT_OP_GROUP, template: "col = 'snip'"});
-        }
-    })
+//     this.smFilterOperationsLineItem.srList = [];
+//     this.idMaker = 1001;
+//     this.getSRCategoryList().then(data => {
+//         this.smFilterOperationsLineItem.srList = data.srCategoryList;
+//         this.smFilterOperationsLineItem.src = [];
+//         for(var i=0; i < this.smFilterOperationsLineItem.srList.length; i++){
+//             this.smFilterOperationsLineItem.src.push(
+//                 {id: this.idMaker++, name: this.smFilterOperationsLineItem.srList[i].srCategory, group: lang.SR_CAT_OP_GROUP, template: "col = 'snip'"});
+//         }
+//     })
 
        
-}
+    }
 
 loadGVendor(){
     let gVendorRequestDto = {
@@ -1068,207 +1088,207 @@ loadGVendor(){
 }
 
 
-onOperationChange(bindValue,id) {
-    let menu = this.lookUpUIElementById[id];
+// onOperationChange(bindValue,id) {
+//     let menu = this.lookUpUIElementById[id];
 
-    if (( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.IS_NOT_BLANK )    ||
-        ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.IS_BLANK )        ||
-        ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_BLANK) ||
-        ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_A)     ||
-        ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_D)     ||
-        ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_U)     ||           
-        ( menu.dataSource[menu.bindValue] > 1000 )) {
-        this.lookUpUIElementById[id+1].isReadOnly = true;
-        this.lookUpUIElementById[id+1].bindValue = "";
-    } else {
-        this.lookUpUIElementById[id+1].isReadOnly = false;
-        }
+//     if (( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.IS_NOT_BLANK )    ||
+//         ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.IS_BLANK )        ||
+//         ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_BLANK) ||
+//         ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_A)     ||
+//         ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_D)     ||
+//         ( menu.dataSource[menu.bindValue] == this.enums.OperationEnum.MRP_STATUS_U)     ||           
+//         ( menu.dataSource[menu.bindValue] > 1000 )) {
+//         this.lookUpUIElementById[id+1].isReadOnly = true;
+//         this.lookUpUIElementById[id+1].bindValue = "";
+//     } else {
+//         this.lookUpUIElementById[id+1].isReadOnly = false;
+//         }
 
-}
+// }
 
 
-    onColumnChange(bindValue,id) {
-        var text = [
-            this.enums.ColumnEnum.G_VENDOR_V_NAME,
-            this.enums.ColumnEnum.G_VENDOR_V_NUMBER,
-            this.enums.ColumnEnum.G_VENDOR_V_TYPE,
-            this.enums.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
-            this.enums.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
-            this.enums.ColumnEnum.G_VENDOR_SUPPLIER_STATUS,
-            this.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE,
-            this.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM,
-            this.enums.ColumnEnum.G_VENDOR_SITES_CITY,
-            this.enums.ColumnEnum.G_VENDOR_SITES_STATE,
-            this.enums.ColumnEnum.G_VENDOR_SITES_ZIP,
-            this.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER,
-            this.enums.ColumnEnum.G_VENDOR_SITES_ENTID_UN_DUNS,
-            this.enums.ColumnEnum.G_VENDOR_SITES_ENTID_D_CAGE_CODE,
-            this.enums.ColumnEnum.G_VENDOR_BUSINESS_UNIT,
-            this.enums.ColumnEnum.G_VENDOR_SITES_SITE_CODE,
-            this.enums.ColumnEnum.G_VENDOR_SITES_HOST_SITE_ID,
-            this.enums.ColumnEnum.SR_P_CODES_STATUS
-        ];
-        var dates = [];
-        var numeric = [];
-        var mrpStatus = [this.enums.ColumnEnum.G_VENDOR_V_STATUS];
-        let columnname = this.lookUpUIElementById[id];
-        $log.info("columnname: " + columnname);
+    // onColumnChange(bindValue,id) {
+    //     var text = [
+    //         this.enums.ColumnEnum.G_VENDOR_V_NAME,
+    //         this.enums.ColumnEnum.G_VENDOR_V_NUMBER,
+    //         this.enums.ColumnEnum.G_VENDOR_V_TYPE,
+    //         this.enums.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
+    //         this.enums.ColumnEnum.G_VENDOR_PARENT_V_NUMBER,
+    //         this.enums.ColumnEnum.G_VENDOR_SUPPLIER_STATUS,
+    //         this.enums.ColumnEnum.SR_P_CODES_PROCESS_CODE,
+    //         this.enums.ColumnEnum.SR_COMMODITY_STATUS_COMM_REF_NUM,
+    //         this.enums.ColumnEnum.G_VENDOR_SITES_CITY,
+    //         this.enums.ColumnEnum.G_VENDOR_SITES_STATE,
+    //         this.enums.ColumnEnum.G_VENDOR_SITES_ZIP,
+    //         this.enums.ColumnEnum.SR_PART_NUMBER_STATUS_PART_NUMBER,
+    //         this.enums.ColumnEnum.G_VENDOR_SITES_ENTID_UN_DUNS,
+    //         this.enums.ColumnEnum.G_VENDOR_SITES_ENTID_D_CAGE_CODE,
+    //         this.enums.ColumnEnum.G_VENDOR_BUSINESS_UNIT,
+    //         this.enums.ColumnEnum.G_VENDOR_SITES_SITE_CODE,
+    //         this.enums.ColumnEnum.G_VENDOR_SITES_HOST_SITE_ID,
+    //         this.enums.ColumnEnum.SR_P_CODES_STATUS
+    //     ];
+    //     var dates = [];
+    //     var numeric = [];
+    //     var mrpStatus = [this.enums.ColumnEnum.G_VENDOR_V_STATUS];
+    //     let columnname = this.lookUpUIElementById[id];
+    //     $log.info("columnname: " + columnname);
 
-        if ( columnname.dataSource[columnname.bindValue] == this.enums.ColumnEnum.G_VENDOR_SR_CATEGORY){
-            this.lookUpUIElementById[id+2].elementType = "QBinput";
-            this.lookUpUIElementById[id+2].isReadOnly = true;
-            this.lookUpUIElementById[id+1].dropdownselection = "src";
-            this.lookUpUIElementById[id+2].bindValue = "";
-            return;
-        }       
-        let a = text.indexOf(columnname.dataSource[columnname.bindValue]) 
-        if ( a != -1){
-            this.lookUpUIElementById[id+2].elementType = "QBinput";
-            this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsTextList";
+    //     if ( columnname.dataSource[columnname.bindValue] == this.enums.ColumnEnum.G_VENDOR_SR_CATEGORY){
+    //         this.lookUpUIElementById[id+2].elementType = "QBinput";
+    //         this.lookUpUIElementById[id+2].isReadOnly = true;
+    //         this.lookUpUIElementById[id+1].dropdownselection = "src";
+    //         this.lookUpUIElementById[id+2].bindValue = "";
+    //         return;
+    //     }       
+    //     let a = text.indexOf(columnname.dataSource[columnname.bindValue]) 
+    //     if ( a != -1){
+    //         this.lookUpUIElementById[id+2].elementType = "QBinput";
+    //         this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsTextList";
         
-            this.lookUpUIElementById[id+2].isReadOnly = false;
-            return;
+    //         this.lookUpUIElementById[id+2].isReadOnly = false;
+    //         return;
 
-        }
-        a = numeric.indexOf(columnname.dataSource[columnname.bindValue]) 
-        if ( a != -1){
-            this.lookUpUIElementById[id+2].elementType = "number";
-            this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsNumericList";
-            this.lookUpUIElementById[id+2].isReadOnly = false;
-            return;
-        }   
-        a = dates.indexOf(columnname.dataSource[columnname.bindValue]) 
-        if ( a != -1){
-            this.lookUpUIElementById[id+2].elementType = "date";
-            this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsDateList";
-            this.lookUpUIElementById[id+2].isReadOnly = false;
-            return;
-        }
-        a = mrpStatus.indexOf(columnname.dataSource[columnname.bindValue]) 
-        if ( a != -1){
-            this.lookUpUIElementById[id+2].elementType = "QBinput";
-            this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsMRPStatusList";
-            this.lookUpUIElementById[id+2].isReadOnly = true;
-            this.lookUpUIElementById[id+2].bindValue = "";
-            return;
-        }
+    //     }
+    //     a = numeric.indexOf(columnname.dataSource[columnname.bindValue]) 
+    //     if ( a != -1){
+    //         this.lookUpUIElementById[id+2].elementType = "number";
+    //         this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsNumericList";
+    //         this.lookUpUIElementById[id+2].isReadOnly = false;
+    //         return;
+    //     }   
+    //     a = dates.indexOf(columnname.dataSource[columnname.bindValue]) 
+    //     if ( a != -1){
+    //         this.lookUpUIElementById[id+2].elementType = "date";
+    //         this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsDateList";
+    //         this.lookUpUIElementById[id+2].isReadOnly = false;
+    //         return;
+    //     }
+    //     a = mrpStatus.indexOf(columnname.dataSource[columnname.bindValue]) 
+    //     if ( a != -1){
+    //         this.lookUpUIElementById[id+2].elementType = "QBinput";
+    //         this.lookUpUIElementById[id+1].dropdownselection = "filterOperationsMRPStatusList";
+    //         this.lookUpUIElementById[id+2].isReadOnly = true;
+    //         this.lookUpUIElementById[id+2].bindValue = "";
+    //         return;
+    //     }
         
         
-    }
+    // }
 
-    deleteRow(id) {
-        var index = -1;
-        var i;
-        for (i in this.quantityView) {
-            if (this.quantityView[i].id == id) {
-                index = i;
-                break;
-            }
-        }
+    // deleteRow(id) {
+    //     var index = -1;
+    //     var i;
+    //     for (i in this.quantityView) {
+    //         if (this.quantityView[i].id == id) {
+    //             index = i;
+    //             break;
+    //         }
+    //     }
         
-        if (index !== -1) {
-            for (var j = index-2; j <= index; j++) {
-                if (this.quantityView[j].dataSource && this.quantityView[j].bindValue) {
-                    delete this.quantityView[j].dataSource[this.quantityView[j].bindValue];
-                }
-            }
-            this.quantityView.splice(index-2, 3);
-        }
-    }
+    //     if (index !== -1) {
+    //         for (var j = index-2; j <= index; j++) {
+    //             if (this.quantityView[j].dataSource && this.quantityView[j].bindValue) {
+    //                 delete this.quantityView[j].dataSource[this.quantityView[j].bindValue];
+    //             }
+    //         }
+    //         this.quantityView.splice(index-2, 3);
+    //     }
+    // }
 
 
-    newQuery() {
-        this.bindCounter++;
-         this.quantityView.push({
-                id: this.counter++,
-                elementType: "dropdownOper",
-                isRequired: true,
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "smSupplierInformationLineItem",
-                dropdownselection: "supplierInformationList",
-                bindValue: "column" + this.bindCounter,
-                ngChangeEventName: "onColumnChange"    
-            });
+    // newQuery() {
+    //     this.bindCounter++;
+    //      this.quantityView.push({
+    //             id: this.counter++,
+    //             elementType: "dropdownOper",
+    //             isRequired: true,
+    //             isVisible: true,
+    //             isReadOnly: false,
+    //             dataSourceName: "smSupplierInformationLineItem",
+    //             dropdownselection: "supplierInformationList",
+    //             bindValue: "column" + this.bindCounter,
+    //             ngChangeEventName: "onColumnChange"    
+    //         });
         
-        this.quantityView.push({
-                id: this.counter++,
-                elementType: "dropdownOper",
-                isRequired: true,
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "smFilterOperationsLineItem",
-                dropdownselection: "filterOperationsList",
-                bindValue: "operation" + this.bindCounter,
-                ngChangeEventName: "onOperationChange"
-            });
+    //     this.quantityView.push({
+    //             id: this.counter++,
+    //             elementType: "dropdownOper",
+    //             isRequired: true,
+    //             isVisible: true,
+    //             isReadOnly: false,
+    //             dataSourceName: "smFilterOperationsLineItem",
+    //             dropdownselection: "filterOperationsList",
+    //             bindValue: "operation" + this.bindCounter,
+    //             ngChangeEventName: "onOperationChange"
+    //         });
         
-        this.quantityView.push({
-                id: this.counter++,
-                elementType: "QBinput",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "criteria" + this.bindCounter,
-                displayLabelID: "BLANK",
-                ngClickEventName: "deleteRow"                
-            });
+    //     this.quantityView.push({
+    //             id: this.counter++,
+    //             elementType: "QBinput",
+    //             isVisible: true,
+    //             isReadOnly: false,
+    //             isRequired: false,
+    //             drawRedBorder: false,
+    //             dataSourceName: "smRecord",
+    //             bindValue: "criteria" + this.bindCounter,
+    //             displayLabelID: "BLANK",
+    //             ngClickEventName: "deleteRow"                
+    //         });
        
-       this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-       let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-       this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-       $log.info('newQuery:counter: ', this.counter);
-    }
+    //    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+    //    let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+    //    this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+    //    $log.info('newQuery:counter: ', this.counter);
+    // }
 
-    queryBuilder() {
-           return this.builderQuery();       
-    }
+    // queryBuilder() {
+    //        return this.builderQuery();       
+    // }
 
-    clearFilters() {
-        $log.info("clear");
-        try {
-            while(this.quantityView.length)
-                this.deleteRow(this.quantityView[2].id);
-        } catch (e) {
-            // do nothing. this catch block is added so that the app doesnt break.
-        }
-    }
+    // clearFilters() {
+    //     $log.info("clear");
+    //     try {
+    //         while(this.quantityView.length)
+    //             this.deleteRow(this.quantityView[2].id);
+    //     } catch (e) {
+    //         // do nothing. this catch block is added so that the app doesnt break.
+    //     }
+    // }
 
-    getSRCategory(id) {
-        var i;
-        for (i in this.smFilterOperationsLineItem.src) {
-            if (this.smFilterOperationsLineItem.src[i].id == id) {
-                return this.smFilterOperationsLineItem.src[i].name;
-            }
-        }
-    }
+    // getSRCategory(id) {
+    //     var i;
+    //     for (i in this.smFilterOperationsLineItem.src) {
+    //         if (this.smFilterOperationsLineItem.src[i].id == id) {
+    //             return this.smFilterOperationsLineItem.src[i].name;
+    //         }
+    //     }
+    // }
 
 
-    getColumn(id) {
-        var i;
-        for (i in this.smSupplierInformationLineItem.supplierInformationList) {
-            if (this.smSupplierInformationLineItem.supplierInformationList[i].id == id) {
-                return this.smSupplierInformationLineItem.supplierInformationList[i].column;
-            }
-        }
-    }
+    // getColumn(id) {
+    //     var i;
+    //     for (i in this.smSupplierInformationLineItem.supplierInformationList) {
+    //         if (this.smSupplierInformationLineItem.supplierInformationList[i].id == id) {
+    //             return this.smSupplierInformationLineItem.supplierInformationList[i].column;
+    //         }
+    //     }
+    // }
     
-    drawRedBorders() {        
-     this.quantityView.forEach(function (element, index) {
-            if (element.isRequired && !element.dataSource[element.bindValue]) {
-                 element.drawRedBorder = true;
-            }
-        }); 
-    }
+    // drawRedBorders() {        
+    //  this.quantityView.forEach(function (element, index) {
+    //         if (element.isRequired && !element.dataSource[element.bindValue]) {
+    //              element.drawRedBorder = true;
+    //         }
+    //     }); 
+    // }
 
     /**Draw red borders around required fields. */    
-    eraseRedBorders() {
-        this.quantityView.forEach(function (element, index) {
-                element.drawRedBorder = false;
-        });
-    }
+    // eraseRedBorders() {
+    //     this.quantityView.forEach(function (element, index) {
+    //             element.drawRedBorder = false;
+    //     });
+    // }
 
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
@@ -1281,120 +1301,120 @@ onOperationChange(bindValue,id) {
     setScreenViewOnly() {
         this.isSmSupplierQueryViewOnly = true;
         this.gridCanEdit = false;
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);   
     }    
 
 /**Draw red asterisk after field label */
-    drawAsterisks() {
-                ;
-    }
+    // drawAsterisks() {
+    //             ;
+    // }
 
-    captureQuery() {
-        let thizQueryData = {};
-        thizQueryData.queryName = this.newQueryName;
-        if ( !thizQueryData.queryName ) {
-            thizQueryData.queryName = "ad hoc";
-        }
+    // captureQuery() {
+    //     let thizQueryData = {};
+    //     thizQueryData.queryName = this.newQueryName;
+    //     if ( !thizQueryData.queryName ) {
+    //         thizQueryData.queryName = "ad hoc";
+    //     }
         
-        thizQueryData.queryCondition = [];
-        let tempCondition = {};
-        this.quantityView.forEach(function (element, index) {
-            let key = "columnValue";
-            let indexModulo3 = index%3;
-            if (indexModulo3 === 1) {
-                key = "operationValue";
-            } else if (indexModulo3  === 2) {
-                key = "criteriaValue";
-            }
+    //     thizQueryData.queryCondition = [];
+    //     let tempCondition = {};
+    //     this.quantityView.forEach(function (element, index) {
+    //         let key = "columnValue";
+    //         let indexModulo3 = index%3;
+    //         if (indexModulo3 === 1) {
+    //             key = "operationValue";
+    //         } else if (indexModulo3  === 2) {
+    //             key = "criteriaValue";
+    //         }
 
-            if (element.dataSource && element.dataSource[element.bindValue]) {
-                tempCondition[key] = element.dataSource[element.bindValue];
-            }
+    //         if (element.dataSource && element.dataSource[element.bindValue]) {
+    //             tempCondition[key] = element.dataSource[element.bindValue];
+    //         }
 
-            if (indexModulo3 === 2) {
-                thizQueryData.queryCondition.push(tempCondition);
-                tempCondition = {};
-            }
-        });
+    //         if (indexModulo3 === 2) {
+    //             thizQueryData.queryCondition.push(tempCondition);
+    //             tempCondition = {};
+    //         }
+    //     });
 
-       $log.info("captureQuery " + JSON.stringify(thizQueryData) );
-       return  thizQueryData;
-    }
+    //    $log.info("captureQuery " + JSON.stringify(thizQueryData) );
+    //    return  thizQueryData;
+    // }
 
-    builderQuery() {
-        let queryData = this.captureQuery();
-        return JSON.stringify(queryData);
-    }
+    // builderQuery() {
+    //     let queryData = this.captureQuery();
+    //     return JSON.stringify(queryData);
+    // }
 
-    validateQueryBuilderRequiredFields() {
-        let isValid = true;
-        try {   
+    // validateQueryBuilderRequiredFields() {
+    //     let isValid = true;
+    //     try {   
             
-            var columnname;
-            let queryData = this.captureQuery();
-            let columnValue;
-            let operationValue;
-            let criteriaValue;
-            let indexModulo3;
-            for (let i = 0; i < queryData.queryCondition.length; i++) {
+    //         var columnname;
+    //         let queryData = this.captureQuery();
+    //         let columnValue;
+    //         let operationValue;
+    //         let criteriaValue;
+    //         let indexModulo3;
+    //         for (let i = 0; i < queryData.queryCondition.length; i++) {
 
-                columnValue = queryData.queryCondition[i].columnValue;
-                operationValue = queryData.queryCondition[i].operationValue;
-                criteriaValue = queryData.queryCondition[i].criteriaValue;
+    //             columnValue = queryData.queryCondition[i].columnValue;
+    //             operationValue = queryData.queryCondition[i].operationValue;
+    //             criteriaValue = queryData.queryCondition[i].criteriaValue;
 
-                let objectLength = Object.keys(queryData.queryCondition[i]).length;
-                indexModulo3 = objectLength%4;
-                if (indexModulo3 === 0 || indexModulo3 === 1) {
-                    isValid = false;
-                    break;
-                } else if (indexModulo3 === 2) {
-                    if (( operationValue == this.enums.OperationEnum.IS_NOT_BLANK )    ||
-                    ( operationValue == this.enums.OperationEnum.IS_BLANK )        ||
-                    ( operationValue == this.enums.OperationEnum.MRP_STATUS_BLANK) ||
-                    ( operationValue == this.enums.OperationEnum.MRP_STATUS_A)     ||
-                    ( operationValue == this.enums.OperationEnum.MRP_STATUS_D)     ||
-                    ( operationValue == this.enums.OperationEnum.MRP_STATUS_U)     &&
-                    (columnValue)) {
-                        continue;
-                    } else if ( columnValue == this.enums.ColumnEnum.G_VENDOR_SR_CATEGORY && operationValue ) {
-                        continue;
-                    } else {
-                        isValid = false;
-                        break;
-                    }
-                } else if (indexModulo3  === 3) {
-                    if (( columnValue )    &&
-                        ( operationValue ) &&
-                        ( criteriaValue ))  {
-                        continue;
-                    } else {
-                        isValid = false;
-                        break;
-                    }
-                } else {
-                    isValid = false;
-                    break;
-                }
-            } //for
+    //             let objectLength = Object.keys(queryData.queryCondition[i]).length;
+    //             indexModulo3 = objectLength%4;
+    //             if (indexModulo3 === 0 || indexModulo3 === 1) {
+    //                 isValid = false;
+    //                 break;
+    //             } else if (indexModulo3 === 2) {
+    //                 if (( operationValue == this.enums.OperationEnum.IS_NOT_BLANK )    ||
+    //                 ( operationValue == this.enums.OperationEnum.IS_BLANK )        ||
+    //                 ( operationValue == this.enums.OperationEnum.MRP_STATUS_BLANK) ||
+    //                 ( operationValue == this.enums.OperationEnum.MRP_STATUS_A)     ||
+    //                 ( operationValue == this.enums.OperationEnum.MRP_STATUS_D)     ||
+    //                 ( operationValue == this.enums.OperationEnum.MRP_STATUS_U)     &&
+    //                 (columnValue)) {
+    //                     continue;
+    //                 } else if ( columnValue == this.enums.ColumnEnum.G_VENDOR_SR_CATEGORY && operationValue ) {
+    //                     continue;
+    //                 } else {
+    //                     isValid = false;
+    //                     break;
+    //                 }
+    //             } else if (indexModulo3  === 3) {
+    //                 if (( columnValue )    &&
+    //                     ( operationValue ) &&
+    //                     ( criteriaValue ))  {
+    //                     continue;
+    //                 } else {
+    //                     isValid = false;
+    //                     break;
+    //                 }
+    //             } else {
+    //                 isValid = false;
+    //                 break;
+    //             }
+    //         } //for
 
-        }   catch (e) {
-            isValid = false;
-        }
+    //     }   catch (e) {
+    //         isValid = false;
+    //     }
         
-        if(!isValid){
-            try {
-                this.drawRedBorders();    
-            } catch (e) {
-                // do nothing. this catch block is added so that the app doesnt break.
-            }
-            // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-            // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-            // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
-            angular.element('#warningMess').modal('show');
-        }
-        return isValid;    
-    }
+    //     if(!isValid){
+    //         try {
+    //             this.drawRedBorders();    
+    //         } catch (e) {
+    //             // do nothing. this catch block is added so that the app doesnt break.
+    //         }
+    //         // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+    //         // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+    //         // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+    //         this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+    //         angular.element('#warningMess').modal('show');
+    //     }
+    //     return isValid;    
+    // }
 }
 export default SupplierQueryController;

@@ -11,6 +11,10 @@ class AuditSchedulingController extends ComponentController{
         this.vari = this.dataService.returnLanguage();
     }
 
+    navigateToDetail(params) {
+        this.$state.go('app.auditscheduling.auditschedulingdetail', params);
+    }
+
 }
 
 export default AuditSchedulingController;

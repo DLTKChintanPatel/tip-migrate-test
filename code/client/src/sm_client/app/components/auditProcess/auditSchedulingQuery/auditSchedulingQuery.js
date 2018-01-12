@@ -11,17 +11,17 @@ import auditSchedulingQueryComponent from './auditSchedulingQuery.component';
 import auditSchedulingQueryService from './auditSchedulingQuery.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
-// import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
-// import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
-//,'reassigneefindform','supplierfindform'
+import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
+import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+
 let auditSchedulingQuery = angular.module('auditSchedulingQuery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.auditscheduling.auditschedulingquery', {
+            .state('app.auditprocess.auditschedulingquery', {
                 url: '/auditschedulingquery',
                 template: '<auditschedulingquery></auditschedulingquery>',
             });
