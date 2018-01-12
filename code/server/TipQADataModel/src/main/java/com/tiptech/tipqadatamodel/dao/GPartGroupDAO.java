@@ -42,5 +42,13 @@ public class GPartGroupDAO {
        List<GPartGroup> gPartGroupList = cr.list();
        return gPartGroupList;
     }
+      
+    public List<GPartGroup> getPartGroupList(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GPartGroup.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<GPartGroup> partGroup = cr.list();   
+        return partGroup;
+    }
 }
 
