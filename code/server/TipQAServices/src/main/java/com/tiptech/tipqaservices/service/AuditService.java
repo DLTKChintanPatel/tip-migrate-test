@@ -760,10 +760,10 @@ public class AuditService {
         return response;
     }
     
-    public GetCommodityCodesResponseDTO getCommodityCodeForCommodityToCommonInAudit(GetCommodityCodesRequestDTO request){
+    public GetCommodityCodesResponseDTO getCommodityCodeList(GetCommodityCodesRequestDTO request){
         GetCommodityCodesResponseDTO response = new GetCommodityCodesResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeForCommodityToCommonInAudit(request.getCommodityCode(), request.getDescription(), businessUnitList);
+        List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeList(request.getCommodityCode(), request.getDescription(), businessUnitList);
         response.setCommodityCodeList(commCodeList);
         return response;
     }
