@@ -1409,6 +1409,10 @@ class DataService {
         return this.doPut('ca/reassigCorrectiveAction', params);
     }
 
+    updateApprovalMemoText(params){
+        return this.doPut('ca/saveUpdateApprovalComments', params);
+    }
+
     //Nonconformance
     getNcList(params){
         return this.doPut('nc/list',params);

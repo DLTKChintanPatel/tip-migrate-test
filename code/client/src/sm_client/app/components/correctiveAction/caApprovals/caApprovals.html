@@ -13,13 +13,27 @@
             deletestate= "vm.onGridConfigDeleteClick"
             pagescope= "vm">
         </tipgrid>
+        <div class="row"> 
+            <div class="col-sm-12" style=" margin: 10px 20px 20px 20px; position: fixed; bottom: 8%;">
+                    <div class="row">
+                            <div class="col-sm-12" id="resultInstructionsContainer">
+                                <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.caIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                            </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <attachmentbar  settings="vm.commentsAttachSettings"></attachmentbar>
+                        </div>
+                    </div>
+            </div>
+        </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.alwApprGroupAdd =='F'" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.alwApprGroupAdd =='F'" ng-click="">{{vm.vari[0].SORT_REQUIREMENT}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.userData.menuAccessMap.CAfrmCaApprovals160 != 'E' && vm.caPwadmin.apprOverride == 'F'" ng-click="vm.markNotAppli()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="">{{vm.vari[0].COMMENTS}}</button>         
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>         
             </div>
         </div>
     </div>
@@ -100,6 +114,40 @@
                 </div>
             </div>
         </div>
+</div>
+<!-- ApprovalComments model -->
+<div class="modal" id="approvalCommentsModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">    
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">                    
+            <div class="panel panel-info" >
+                <div class="modal-header" style="background-color:#3f4f62;">
+                    <div class="modal-title text-center" style="color:white;">Approval Comments</div>
+                </div>     
+                <div style="padding-top:30px" class="panel-body" >
+                    <div style="display:none" class="alert alert-danger col-sm-12"></div>   
+                <form  class="form-horizontal" role="form">       
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.caIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <attachmentbar  settings="vm.updatecommentsAttachSettings"></attachmentbar>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px" class="form-group">
+                        <!-- Button -->
+                        <div class="col-sm-12 controls">
+                            <a href="#" class="btn btn-primary" ng-click="vm.apprModelClear()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            <a href="#" class="btn btn-success" ng-click="vm.saveComments()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>       
+                        </div>
+                    </div>
+                </form>     
+                </div>                     
+            </div>  
+        </div>
+    </div>
 </div>   
 <!-- Reassign and Find Assignee model -->
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
