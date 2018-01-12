@@ -148,7 +148,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caPo",
-                ngBlurEventName: "lookUpPart",
+                ngBlurEventName: "lookUpPO",
                 ngChangeEventName: "updateReleaseNum"
             },
             {
@@ -183,7 +183,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caLn",
-                ngBlurEventName: "lookUpPart",
+                ngBlurEventName: "lookUpPO",
             },
             {
                 id: "mfgPartNumber",
@@ -216,7 +216,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 isReadOnly: false,
                 dataSourceName: "caRecord",
                 bindValue: "releaseNum",
-                ngBlurEventName: "lookUpPart"
+                ngBlurEventName: "lookUpPO"
             },
             {
                 id: "caSupPn",
@@ -250,9 +250,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 dataSourceName: "caRecord",
                 bindValue: "caSupplier",
                 dropdownselection: "supplierList",
-                ngChangeEventName:"updateSiteCode",
+                ngChangeEventName:"onSupplierChange",
                 ngClickEventName: "openCaSupplierFindForm",
-                ngBlurEventName: "lookUpPart"
+                ngBlurEventName: "lookUpPO"
             },
             {
                 id: "caSiteCode",
@@ -469,6 +469,11 @@ class CaIdentificationController extends CorrectiveActionController {
         }
     }
 
+    onSupplierChange() {
+        this.updateSiteCode();
+        this.lookUpPO();
+    }
+
     updateSiteCode(){
         if(this.caRecord) {
             if(this.userData.restrictSupplier){
@@ -497,7 +502,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     }
 
-    lookUpPart() {
+    lookUpPO() {
         if(this.caIdentificationData.caTypes.poNumberValidate === "O"){
             return;    
         }
@@ -528,6 +533,8 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.caRecord.partDescription = data.partDesc;
                         this.caRecord.mslLevel = data.mslLevel;
                         this.caRecord.caBuyer = data.partBuyer;
+                        this.caRecord.caModelNumber = data.modelNumber;
+                        this.caRecord.caPartCriticality = data.partCriticalityCode;
                         // this.domain.setCAList(this.caListGridData);
                     }
                 });
