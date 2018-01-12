@@ -18,7 +18,6 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
-//import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
@@ -272,7 +271,7 @@ public class AuditDAO {
         return response;
     }
     
-    public List<AuditListResultDTO> queryAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
+    public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
         if ( suppliers == null || suppliers.isEmpty() ) {
             throw new NullPointerException("No suppliers list");
         }
@@ -293,10 +292,10 @@ public class AuditDAO {
         sql.append("    G_CUSTOMER.CUSTOMER_NAME,\n"); // 27
         sql.append("    G_CONTRACT.CONTRACT,\n"); // 28
         sql.append("    G_CONTRACT.PRIORITY_RATING,\n"); // 29
-        sql.append("    AC_IDS1.FIRSTNAME, AC_IDS1.LASTNAME, \n"); // 30, 31
-        sql.append("    AC_IDS2.FIRSTNAME, AC_IDS2.LASTNAME, \n"); // 32, 33
-        sql.append("    AC_IDS3.FIRSTNAME, AC_IDS3.LASTNAME, \n"); // 34, 35
-        sql.append("    AC_IDS4.FIRSTNAME, AC_IDS4.LASTNAME \n");  // 36, 37
+        sql.append("    AC_IDS1.FIRSTNAME F1, AC_IDS1.LASTNAME L1, \n"); // 30, 31
+        sql.append("    AC_IDS2.FIRSTNAME F2, AC_IDS2.LASTNAME L2, \n"); // 32, 33
+        sql.append("    AC_IDS3.FIRSTNAME F3, AC_IDS3.LASTNAME L3, \n"); // 34, 35
+        sql.append("    AC_IDS4.FIRSTNAME F4, AC_IDS4.LASTNAME L4 \n");  // 36, 37
         sql.append("FROM AM_RECORD\n");
         sql.append("LEFT JOIN G_VENDOR ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n");
         sql.append("                AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n");

@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.domain.QField;
@@ -95,6 +96,7 @@ public class QueryService {
     }
     
     public QueryOptionsDTO processQuery(String queryType, String conditions) {
+        logger.debug("conditions: " + conditions);
         QueryOptionsDTO response = new QueryOptionsDTO();
         List<String> joins = new ArrayList();
         List<String> criteria = new ArrayList();
@@ -106,9 +108,11 @@ public class QueryService {
         try {
             StringReader sr = new StringReader(conditions);
             ObjectMapper objectMapper = new ObjectMapper();
+            //objectMapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
             Query q = objectMapper.readValue(sr, Query.class);
             
             for ( QueryCriteria crit : q.getConditions() ) {
+                logger.debug("process.columnValue: " + crit.getColumnValue());
                 QField field = queryDAO.getFieldById(new Long(crit.getColumnValue()));
                 String colName = field.getDbField();
                 QOperation op = queryDAO.getOpById(crit.getOperationValue());
@@ -168,6 +172,7 @@ public class QueryService {
         }
         catch(Exception e) {
             //
+            logger.error("QueryService.processQuery", e);
         }
         for ( String temp : tj ) {
             joins.add(temp);

@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
@@ -36,6 +38,7 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
+import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
@@ -76,6 +79,20 @@ public class CorrectiveActionController {
     
     @Autowired
     private RecordLockingService recordLockingService;
+    
+    @RequestMapping(value = "/ca/queryCAList", method = RequestMethod.PUT)
+    public @ResponseBody CaListResponseDTO queryCAList(@RequestBody QueryRequestDTO req){
+        CaListResponseDTO response = null;
+        try {
+            response = correctiveActionService.queryCAList(req);
+        } catch (Exception e) {
+            response = new CaListResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/ca/list", method = RequestMethod.PUT)
     public @ResponseBody CaListResponseDTO getCAList(@RequestBody CaListRequestDTO req){
@@ -309,6 +326,20 @@ public class CorrectiveActionController {
             response = correctiveActionService.getStandardText(req);
         } catch (Exception e) {
             response = new CaStdLinesResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/saveUpdateApprovalComments", method = RequestMethod.PUT)
+    public @ResponseBody CAApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody CAApprovalCommentsRequestDTO req){
+        CAApprovalCommentsResponseDTO response = null;
+        try {
+            response = correctiveActionService.saveUpdateApprovalComments(req);
+        } catch (Exception e) {
+            response = new CAApprovalCommentsResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
