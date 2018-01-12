@@ -41,6 +41,7 @@ import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -50,7 +51,10 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.AuditService;
+import com.tiptech.tipqaservices.service.CommodityCodeService;
 import com.tiptech.tipqaservices.service.LocationService;
+import com.tiptech.tipqaservices.service.PartGroupService;
+import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import java.util.List;
@@ -87,6 +91,15 @@ public class AuditController {
     
     @Autowired
     private LocationService locationCodeService;
+    
+    @Autowired
+    private ProcessCodeService processCodeService;
+    
+    @Autowired
+    private CommodityCodeService commodityCodeService;
+    
+    @Autowired
+    private PartGroupService partGroupService;
     
     @Autowired
     ServletContext context;
@@ -539,6 +552,48 @@ public class AuditController {
             response = null;
 //            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
 //            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/amProcessCodeList", method = RequestMethod.PUT)
+    public @ResponseBody ProcessCodeListDTO getProcessCodeList() {
+        ProcessCodeListDTO response = null;
+        try {
+            response = processCodeService.getProcessCodeList();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = null;
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/amCommodityCodeList", method = RequestMethod.PUT)
+    public @ResponseBody GetCommodityCodesResponseDTO getCommodityCodeList() {
+        GetCommodityCodesResponseDTO response = null;
+        try {
+            response = commodityCodeService.getCommodityCodeList();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = null;
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/amPartGroupList", method = RequestMethod.PUT)
+    public @ResponseBody GetPartGroupResponseDTO getPartGroupList() {
+        GetPartGroupResponseDTO response = null;
+        try {
+            response = partGroupService.getPartGroupList();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = null;
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
         return response;
     }
