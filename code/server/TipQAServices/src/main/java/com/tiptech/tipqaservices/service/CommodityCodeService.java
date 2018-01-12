@@ -9,11 +9,15 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author rs
  */
+@Service(value = "CommodityCodeService")
+@Scope("singleton")
 public class CommodityCodeService {
     
     @Autowired

@@ -96,16 +96,15 @@ public class LookupController {
         return response;
     }
     
-    @RequestMapping(value = "/find/getActiveorDeactiveCustomerList", method = RequestMethod.PUT)
-    public CustomerListResponseDTO getActiveorDeactiveCustomerList(@RequestBody CustomerListRequestDTO req) {
+    @RequestMapping(value = "/find/CustomerList", method = RequestMethod.PUT)
+    public CustomerListResponseDTO findCustomerList(@RequestBody CustomerListRequestDTO req) {
         CustomerListResponseDTO response = null;
         try {
-             response = lookupService.getActiveorDeactiveCustomerList(req);
+             response = lookupService.getCustomerList(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CustomerListResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

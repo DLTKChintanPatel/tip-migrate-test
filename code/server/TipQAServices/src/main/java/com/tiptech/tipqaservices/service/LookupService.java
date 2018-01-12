@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -57,6 +58,9 @@ public class LookupService {
     
     @Autowired
     private FindPersonOrApprGrpDAO findpersonOrApprGrpDAO;
+    
+    @Autowired
+    private CustomerDAO customerDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -188,8 +192,11 @@ public class LookupService {
         return response;
     }
     
-    public CustomerListResponseDTO getActiveorDeactiveCustomerList(CustomerListRequestDTO req){
-        return null;
+    public CustomerListResponseDTO getCustomerList(CustomerListRequestDTO req){
+        CustomerListResponseDTO response = new CustomerListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        response.setgCustomerList(customerDAO.getCustomerList(req, businessUnitList));
+        return response;
     }
     
 }

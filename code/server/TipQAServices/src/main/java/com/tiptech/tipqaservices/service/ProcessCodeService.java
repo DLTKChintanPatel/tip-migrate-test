@@ -11,11 +11,15 @@ import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import java.sql.SQLException;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author rs
  */
+@Service(value = "ProcessCodeService")
+@Scope("singleton")
 public class ProcessCodeService {
     
     @Autowired
