@@ -105,7 +105,7 @@ public class LookupController {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CustomerListResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            //response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

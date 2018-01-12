@@ -8,7 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 
 public class PartNumberResponseDTO extends BaseDTO{
-    
+   
     private String businessUnit;
     private String poNumber;
     private long poLine;
@@ -23,6 +23,8 @@ public class PartNumberResponseDTO extends BaseDTO{
     private String traceByLotCode;
     private String traceByHeatCode;
     private String traceByDateCode;
+    private String modelNumber;
+    private String partCriticalityCode;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -135,7 +137,21 @@ public class PartNumberResponseDTO extends BaseDTO{
     public void setTraceByDateCode(String traceByDateCode) {
         this.traceByDateCode = traceByDateCode;
     }
+
+    public String getModelNumber() {
+        return modelNumber;
+    }
+
+    public void setModelNumber(String modelNumber) {
+        this.modelNumber = modelNumber;
+    }
     
-    
+    public String getPartCriticalityCode() {
+        return partCriticalityCode;
+    }
+
+    public void setPartCriticalityCode(String partCriticalityCode) {
+        this.partCriticalityCode = partCriticalityCode;
+    }
     
 }
