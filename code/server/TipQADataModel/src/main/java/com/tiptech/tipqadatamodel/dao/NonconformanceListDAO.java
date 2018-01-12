@@ -3,10 +3,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -190,27 +192,41 @@ public class NonconformanceListDAO extends BaseDAO{
         return response;
     }
     
-    public List<NcSQMListDTO> getListNc(List<String> suppliers, String businessUnit, List<String> ncTypes) {
+    public List<NcSQMListDTO> getListNc(List<String> suppliers, String businessUnit, List<String> ncTypes, QueryOptionsDTO qOptions) {
 
         List<NcSQMListDTO> response = new ArrayList<>();
         if (suppliers != null && !suppliers.isEmpty() && businessUnit != null && ncTypes != null) {
             
             StringBuilder sql = new StringBuilder(512);
-            sql.append(" SELECT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, NONCONFORM.NC_STATUS, NONCONFORM.NC_PN, NONCONFORM.NC_DATE_CREAT,")
-                    .append(" NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_SUMMARY, NONCONFORM.NC_PO, NONCONFORM.NC_LN, NONCONFORM.NCSN, NONCONFORM.NC_TYPE_REV, NONCONFORM.NC_WHO_RESP, NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER")
-                    .append(" FROM NONCONFORM NONCONFORM ")
-                    .append(" WHERE  (NONCONFORM.nc_status <> 'VD') and (NONCONFORM.BUSINESS_UNIT =  :businessUnit )")
-                    .append(" and  (NONCONFORM.NC_TYPE IN (:ncTypes))")
-                    .append(" and  (NONCONFORM.NC_SUPPLIER IN (:supplier ))")
-                    .append(" order by NONCONFORM.ncsn");
+            sql.append("SELECT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, \n");
+            sql.append("  NONCONFORM.NC_STATUS, NONCONFORM.NC_PN, NONCONFORM.NC_DATE_CREAT, \n");
+            sql.append("  NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_SUMMARY, NONCONFORM.NC_PO, \n");
+            sql.append("  NONCONFORM.NC_LN, NONCONFORM.NCSN, NONCONFORM.NC_TYPE_REV, NONCONFORM.NC_WHO_RESP, \n");
+            sql.append("  NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER \n");
+            sql.append("FROM NONCONFORM NONCONFORM \n");
+            for ( String join : qOptions.getJoins() ) {
+                sql.append(join);
+                sql.append("\n");
+            }
+            sql.append("WHERE  (NONCONFORM.nc_status <> 'VD') and (NONCONFORM.BUSINESS_UNIT =  :businessUnit ) \n");
+            sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
+            sql.append("AND  (NONCONFORM.NC_SUPPLIER IN (:supplier )) \n");
+            for ( String crit : qOptions.getCriteria() ) {
+                sql.append(crit);
+                sql.append("\n");
+            }
+            sql.append("ORDER BY NONCONFORM.NCSN");
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameterList("supplier", suppliers);
             query.setParameterList("ncTypes", ncTypes);
             query.setParameter("businessUnit", businessUnit);
-            //query.setParameterList("caTypes", caTypes);// need to update 
-
+            Map<String, List> vars = qOptions.getLists();
+            for ( String key : vars.keySet() ) {
+                query.setParameterList(key, vars.get(key));
+            }
+            
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {

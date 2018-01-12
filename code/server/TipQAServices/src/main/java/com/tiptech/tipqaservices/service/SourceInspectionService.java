@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -93,6 +94,7 @@ import static java.util.Objects.nonNull;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
@@ -190,13 +192,30 @@ public class SourceInspectionService {
     private ToolUsageService toolUsageService;
     
     @Autowired
+    private QueryService queryService;
+    
+    @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+   public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
+        SiListResponseDTO response = new SiListResponseDTO();
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        List<RiRecord> siResults = riRecordDAO.querySiRecords(userInfo.getSuppliers(), userInfo.getBusinessUnit(), qOptions);
+        //Set Pwadmin object for SI in response
+        RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
+        response.setRiPwadmin(riPwadmin);
+        response.setSiRecords(siResults);
+        return response;
+    }
       
     public SiListResponseDTO getSiList(SiListRequestDTO request) throws Exception{
         SiListResponseDTO response = new SiListResponseDTO();
-        List<RiRecord> siResults = riRecordDAO.getSiRecords(request.getBusinessUnit(),request.getSuppliers());
+        List<RiRecord> siResults = riRecordDAO.getSiRecords(userInfo.getBusinessUnit(),userInfo.getSuppliers());
         //Set Pwadmin object for SI in response
-        RiPwadmin riPwadmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), RiPwadmin.class);
+        RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
         response.setRiPwadmin(riPwadmin);
         response.setSiRecords(siResults);
         return response;

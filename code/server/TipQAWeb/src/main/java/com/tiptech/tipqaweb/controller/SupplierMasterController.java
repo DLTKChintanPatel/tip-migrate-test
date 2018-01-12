@@ -76,6 +76,7 @@ import com.tiptech.tipqaservices.dto.SupplierListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqaservices.dto.PartValidateRequestDTO;
+import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrCategoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertListDTO;
 import com.tiptech.tipqaservices.dto.SrPnCertParamsResponseDTO;
@@ -144,7 +145,7 @@ public class SupplierMasterController {
     }
     
     @RequestMapping(value = "/supplierMaster/getSupplierList", method = RequestMethod.PUT)
-    public @ResponseBody SupplierListResponseDTO getSupplierList(@RequestBody SupplierListRequestDTO req){
+    public @ResponseBody SupplierListResponseDTO getSupplierList(@RequestBody QueryRequestDTO req){
         SupplierListResponseDTO response = null;
         try {
             response = supplierMasterService.getSupplierList(req);

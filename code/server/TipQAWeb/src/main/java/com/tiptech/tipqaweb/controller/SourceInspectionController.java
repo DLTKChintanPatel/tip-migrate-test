@@ -6,6 +6,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
@@ -51,6 +52,20 @@ public class SourceInspectionController {
     private UserService userService;
     
     final static Logger logger = LogManager.getLogger(SourceInspectionController.class);
+    
+    @RequestMapping(value = "/Si/querySIList", method = RequestMethod.PUT)
+    public @ResponseBody SiListResponseDTO querySiList(@RequestBody QueryRequestDTO req){
+        SiListResponseDTO response = null;
+        try {
+            response = sourceInspectionService.querySiList(req);
+        } catch (Exception e) {
+            response = new SiListResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/Si/list", method = RequestMethod.PUT)
     public @ResponseBody SiListResponseDTO getSiList(@RequestBody SiListRequestDTO req){
