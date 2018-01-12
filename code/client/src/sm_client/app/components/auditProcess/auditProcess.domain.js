@@ -5,12 +5,7 @@ const AP = new WeakMap();
 class AuditProcessDomain {
     constructor(){
         AP.set(this,{});
-        this.auditResults = [];
-        this.auditListGridState = "";
-        this.auditTypeListGridState = "";
-        this.auditIdentificationTabParams = "";
-        this.auditResultsTabParams = "";
-        this.selectedListRow = null;
+        this.clearAndInitiate()
     }
 
     dumpToLog(){
@@ -21,6 +16,16 @@ class AuditProcessDomain {
         */
         $log.info('apDomain ',AP.get(this));
     }
+
+    clearAndInitiate(){
+        this.auditResults = [];
+        this.auditListGridState = "";
+        this.auditTypeListGridState = "";
+        this.auditIdentificationTabParams = "";
+        this.auditResultsTabParams = "";
+        this.selectedListRow = null;
+    }
+
     getSelectedListRow(){
         return this.selectedListRow;
     }

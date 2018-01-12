@@ -67,6 +67,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.setCommodityCodeListGridAndData(self.vari);
         this.setPartGroupListGridAndData(self.vari);
         this.setPartNumberListGridAndData(self.vari);
+        
     }
 
     cleanup(eventType) {
@@ -202,6 +203,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
             this.applyMenuItemAccess();
+            this.drawAsterisks();
         });
     }
     assingViewDataSources(criticalView, standardView, adminDrawerView) {
@@ -653,7 +655,7 @@ class AuditIdentificationController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier){
+        if(this.userData.restrictSupplier || this.auditIdentificationData.amRecord.rstatus == "I"){
             this.setScreenViewOnly();
         }
         else if(!this.userData.restrictSupplier){
@@ -666,6 +668,10 @@ class AuditIdentificationController extends AuditProcessController {
         this.isAuditReadOnly = true; 
         let combinedArrayOfAllSection = [this.criticalView, this.standardView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
+    drawAsterisks(){
+        
     }
 
     clickSave() {

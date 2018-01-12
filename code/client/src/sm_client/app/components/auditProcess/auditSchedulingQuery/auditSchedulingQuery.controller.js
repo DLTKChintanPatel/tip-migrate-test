@@ -18,6 +18,7 @@ class AuditSchedulingQueryController extends AuditProcessController {
         this.forAssignedTo = false
         this.forApprovedBy = false
         this.forToBeAudited = false
+        this.parentScope = $scope.$parent.$parent.vm;
         this.activate();
 
     }
@@ -444,6 +445,8 @@ class AuditSchedulingQueryController extends AuditProcessController {
             }
             else{
                 if(data.amRecordList){
+                    this.domain.clearAndInitiate();
+                    super.setHeaderInfo({},this.parentScope)
                     this.domain.auditResults = data.amRecordList
                     this.$state.go("app.auditprocess.auditlist")
                 }

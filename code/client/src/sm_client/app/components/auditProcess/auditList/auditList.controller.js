@@ -118,6 +118,16 @@ class AuditListController extends AuditProcessController {
                 self.setHeaderInfo(lastSelectedRow, this.parentScope);
             }
         }   
+
+        this.gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    
+                    break;
+            }
+        }
         this.gridConfig['selectedRowKeys'] = [1];
         /*this.gridConfig['onDisposing'] = (e) =>{
             self.domain.setAuditListState(e.component.state());
