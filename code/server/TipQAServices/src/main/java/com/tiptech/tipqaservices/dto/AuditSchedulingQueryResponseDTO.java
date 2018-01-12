@@ -6,7 +6,6 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.AmRecord;
-import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -15,15 +14,17 @@ import java.util.List;
  * @author Dhaivat
  */
 public class AuditSchedulingQueryResponseDTO extends BaseDTO{
-    List<AuditSchedulingListResponseDTO> auditSchedulingListResponse;
+    private List<AmRecord> amRecordList;
 
-    public List<AuditSchedulingListResponseDTO> getAuditSchedulingListResponse() {
-        return auditSchedulingListResponse;
+    public List<AmRecord> getAmRecordList() {
+        return amRecordList;
     }
 
-    public void setAuditSchedulingListResponse(List<AuditSchedulingListResponseDTO> auditSchedulingListResponse) {
-        this.auditSchedulingListResponse = auditSchedulingListResponse;
+    public void setAmRecordList(List<AmRecord> amRecordList) {
+        this.amRecordList = amRecordList;
     }
+
+
      
     
 }

@@ -1,0 +1,96 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class GetContractRequestDTO {
+     private String project;
+     private String contract;
+     private String priorityRating;
+     private String RStatus;
+     private String useProjMrbAppr;
+     private String businessUnit;
+     private String appliesToFracas;
+     private String projectDesc;
+     private String contractType;
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    public String getUseProjMrbAppr() {
+        return useProjMrbAppr;
+    }
+
+    public void setUseProjMrbAppr(String useProjMrbAppr) {
+        this.useProjMrbAppr = useProjMrbAppr;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getAppliesToFracas() {
+        return appliesToFracas;
+    }
+
+    public void setAppliesToFracas(String appliesToFracas) {
+        this.appliesToFracas = appliesToFracas;
+    }
+
+    public String getProjectDesc() {
+        return projectDesc;
+    }
+
+    public void setProjectDesc(String projectDesc) {
+        this.projectDesc = projectDesc;
+    }
+
+    public String getContractType() {
+        return contractType;
+    }
+
+    public void setContractType(String contractType) {
+        this.contractType = contractType;
+    }
+     
+     
+}

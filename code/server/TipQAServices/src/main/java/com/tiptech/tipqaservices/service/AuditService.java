@@ -33,7 +33,7 @@ import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeResponseDTO;
+//import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
@@ -257,7 +257,7 @@ public class AuditService {
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
             List<String> partNumbers = new ArrayList<>();
-            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
+            partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
             if(partNumbers.size()>0){
                 for(String partNumber: partNumbers){
                     if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
@@ -298,7 +298,7 @@ public class AuditService {
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
             List<String> partNumbers = new ArrayList<>();
-            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
+            partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
             if(partNumbers.size()>0){
                 for(String partNumber: partNumbers){
                     if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
@@ -1087,7 +1087,7 @@ public class AuditService {
 //        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
 //        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");//            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<AuditSchedulingListResponseDTO> tempList = auditDAO.getAuditSchedulingList(request, businessUnitList);
+        List<AmRecord> tempList = auditDAO.getAuditSchedulingList(request, businessUnitList);
 //        List<AuditListResultDTO> resultList = new ArrayList<>();
 //        for(AuditListResultDTO audit: tempList){
 //            boolean isAllowedToView = true;
@@ -1121,7 +1121,7 @@ public class AuditService {
 //                audit.setIsAuditViewOnly(Boolean.FALSE);
 //            }
 //        }
-        response.setAuditSchedulingListResponse(tempList); 
+        response.setAmRecordList(tempList); 
         return response;
     }
 

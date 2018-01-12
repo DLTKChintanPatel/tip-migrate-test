@@ -18,7 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeResponseDTO;
+//import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
@@ -337,7 +337,7 @@ public class AuditDAO {
         List<Object[]> queryResponse = query.list();
         for (Object item[] : queryResponse) {
             AuditListResultDTO audit = new AuditListResultDTO();
-            audit.setAmSn(((Number) item[0]).longValue());
+            audit.setAmsn(((Number) item[0]).longValue());
             audit.setAuditType((String) item[1]);
             audit.setScheduledDate((Date) item[2]);
             audit.setDateStarted((Date) item[3]);
@@ -424,7 +424,7 @@ public class AuditDAO {
             List<Object[]> queryResponse = query.list();
             for (Object item[] : queryResponse) {
                 AuditListResultDTO audit = new AuditListResultDTO();
-                audit.setAmSn(((Number) item[0]).longValue());
+                audit.setAmsn(((Number) item[0]).longValue());
                 audit.setAuditType((String) item[1]);
                 audit.setScheduledDate((Date) item[2]);
                 audit.setDateStarted((Date) item[3]);
@@ -837,8 +837,8 @@ public class AuditDAO {
 //        return response;
 //    }
     
-    public List<AuditSchedulingListResponseDTO> getAuditSchedulingList(AuditSchedulingQueryRequestDTO request, List<String> businessUnitList) {
-        List<AuditSchedulingListResponseDTO> response = new ArrayList<>();
+    public List<AmRecord> getAuditSchedulingList(AuditSchedulingQueryRequestDTO request, List<String> businessUnitList) {
+        List<AmRecord> response = new ArrayList<>();
             StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT AM_RECORD.*, \n");
             sql.append("         G_VENDOR.V_NAME,\n");
@@ -857,7 +857,7 @@ public class AuditDAO {
                 "         LEFT JOIN G_CUSTOMER G_CUSTOMER\n" +
                 "             ON     (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n" +
                 "                AND (G_CUSTOMER.BUSINESS_UNIT IN\n" +
-                "                         (AM_RECORD.BUSINESS_UNIT, 'MBU'))\n" +
+                "                         (AM_RECORD.BUSINESS_UNIT, ''))\n" +
                 "         LEFT JOIN AC_IDS AC_IDS1 ON (AM_RECORD.ASSIGNED_TO = AC_IDS1.LOGINID)\n" +
                 "         LEFT JOIN AC_IDS AC_IDS2\n" +
                 "             ON (AM_RECORD.TO_BE_AUDITED = AC_IDS2.LOGINID)\n" +
@@ -884,6 +884,11 @@ public class AuditDAO {
                     else{
                         sql.append("  AND (AM_RECORD.SUPPLIER = :supplierNumber) \n");
                     }
+                }
+                
+                if(!StringHelper.isNullorEmpty(request.getAuditStatus())){
+                    sql.append("  AND (AM_RECORD.AUDIT_STATUS = :auditStatus) \n");
+                    
                 }
                 if(!StringHelper.isNullorEmpty(request.getSiteCode())){
                     if(request.getSiteCode().contains("%")){
@@ -987,7 +992,7 @@ public class AuditDAO {
                         sql.append(" AND (AM_RECORD.TO_BE_AUDITED = :toBeAudited )\n");
                     }
                 }
-                if(!isNull(request.getAuditTypeList())){
+                if(!isNull(request.getAuditTypeList()) &&  !(request.getAuditTypeList()).isEmpty()){
                     sql.append(" AND (AM_RECORD.AUDIT_TYPE IN (:auditTypeList))\n");
                 }
                 if(!StringHelper.isNullorEmpty(request.getPartNumber())){
@@ -1015,7 +1020,7 @@ public class AuditDAO {
                     }
                 }
                 if(!StringHelper.isNullorEmpty(request.getPartGroup())){
-                    if(request.getCommodityCode().contains("%")){
+                    if(request.getPartGroup().contains("%")){
                         sql.append(" AND (AM_AUDIT_TO_PGRP.PART_GROUP = :partGroup) \n");
                     }
                     else{
@@ -1071,6 +1076,9 @@ public class AuditDAO {
             if(!StringHelper.isNullorEmpty(request.getSupplierNumber())){
                 query.setParameter("supplierNumber", request.getSupplierNumber());
             }
+            if(!StringHelper.isNullorEmpty(request.getAuditStatus())){
+                query.setParameter("auditStatus", request.getAuditStatus());
+            }
             if(!StringHelper.isNullorEmpty(request.getSiteCode())){
                 query.setParameter("siteCode",request.getSiteCode());
             }
@@ -1104,7 +1112,7 @@ public class AuditDAO {
             if(!isNull(request.getDateApprovedTo())){
                 query.setParameter("dateApprovedTo", request.getDateApprovedTo());
             }
-            if(!StringHelper.isNullorEmpty(request.getApprovedBy())){
+            if(!StringHelper.isNullorEmpty(request.getAuditApproved())){
                 query.setParameter("auditApproved", request.getAuditApproved());
             }
             if(!StringHelper.isNullorEmpty(request.getSummary())){
@@ -1130,7 +1138,10 @@ public class AuditDAO {
             }
             if(!StringHelper.isNullorEmpty(request.getPartGroup())){
                 query.setParameter("partGroup", request.getPartGroup());
-            }           
+            }       
+            if(!StringHelper.isNullorEmpty(request.getProject())){
+                query.setParameter("project", request.getProject());
+            }  
             if(!StringHelper.isNullorEmpty(request.getProgramCode())){
                 query.setParameter("programCode", request.getProgramCode());
             }             
@@ -1146,7 +1157,6 @@ public class AuditDAO {
             
             List<Object[]> queryResponse = query.list();
             for (Object item[] : queryResponse) {
-                AuditSchedulingListResponseDTO audit = new AuditSchedulingListResponseDTO();
                 AmRecord amRecord = new AmRecord();
                 amRecord.setAmsn(((Number) item[0]).longValue());
                 amRecord.setAuditType((String) item[1]);
@@ -1190,7 +1200,7 @@ public class AuditDAO {
                 amRecord.setProgramCode((String) item[39]);
                 amRecord.setCustomerNumber((String) item[40]);
                 amRecord.setSiteCode((String) item[41]);
-                amRecord.setObjCommentMtsn((item[40] != null)?  ((Long)item[40]) : 0);
+                amRecord.setObjCommentMtsn((item[42] != null)?((BigDecimal)item[42]).longValueExact() : 0);
                 amRecord.setFracasIdentifier((String) item[43]);
                 amRecord.setEscsn((item[44] != null)? ((BigDecimal)item[44]).longValueExact() : 0);
                 amRecord.setSummary((String) item[45]);
@@ -1199,12 +1209,11 @@ public class AuditDAO {
                 amRecord.setWhoApproved((String) item[48]);
                 amRecord.setDateApproved((Date) item[49]);
                 amRecord.setAmRecordPk(((Number) item[50]).longValue());
-                audit.setAuditRecord(amRecord);
-                audit.setSupplierName((String) item[51]);
-                audit.setCustomerName((String) item[52]);
-                audit.setAssignToFullName((String) item[53]);
-                audit.setToBeAuditedFullName((String) item[54]);
-                response.add(audit);
+                amRecord.setSupplierName((String) item[51]);
+                amRecord.setCustomerName((String) item[52]);
+                amRecord.setAssignToFullName((String) item[53]);
+                amRecord.setToBeAuditedFullName((String) item[54]);
+                response.add(amRecord);
             }
         
         return response;

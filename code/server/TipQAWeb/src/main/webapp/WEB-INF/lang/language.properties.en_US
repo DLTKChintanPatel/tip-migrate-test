@@ -107,6 +107,7 @@ COMMODITY_CODE_DESCRIPTION = Description
 PART_GROUP = Part Group
 PART_GROUP_DESCRIPTION = Description
 PART_NUMBER_DESCRIPTION = Description
+PROJECT_DESC = Project Description
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -142,6 +143,7 @@ TO_BE_AUDITED = To Be Audited
 DATE_APPROVED_FROM = Date Approved From
 DATE_APPROVED_TO = Date Approved To
 AUDITED_BY = Audited By
+
 
 
 

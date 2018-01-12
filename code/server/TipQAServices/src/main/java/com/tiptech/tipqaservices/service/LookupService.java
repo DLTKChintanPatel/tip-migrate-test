@@ -5,19 +5,23 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
+import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -45,6 +49,9 @@ public class LookupService {
     
     @Autowired
     private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private ContractDAO contractDAO;
     
     @Autowired
     private FindPersonOrApprGrpDAO findpersonOrApprGrpDAO;
@@ -168,6 +175,15 @@ public class LookupService {
             assigneeData.setLoginId((String)apprGrpRecord[4]);
             assigneeList.add(assigneeData);
         }
+    }
+    
+    public GetContractListRequestDTO getContractList(GetContractRequestDTO gContractReq){
+        GetContractListRequestDTO response = new GetContractListRequestDTO();
+        List<GContract> contractList = new ArrayList<>();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        contractList = contractDAO.getContractList(gContractReq, businessUnitList);
+        response.setContractList(contractList);
+        return response;
     }
     
 }

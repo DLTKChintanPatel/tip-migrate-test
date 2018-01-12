@@ -16,7 +16,7 @@ import java.util.Date;
  * @author Dhaivat
  */
 public class AuditListResultDTO {
-    private long amSn;
+    private long amsn;
     private String auditType;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -59,15 +59,15 @@ public class AuditListResultDTO {
     private String contract;
     private String priorityRating;
     private Boolean isAuditViewOnly;
+
+    public long getAmsn() {
+        return amsn;
+    }
+
+    public void setAmsn(long amsn) {
+        this.amsn = amsn;
+    }
     
-    public long getAmSn() {
-        return amSn;
-    }
-
-    public void setAmSn(long amSn) {
-        this.amSn = amSn;
-    }
-
     public String getAuditType() {
         return auditType;
     }
