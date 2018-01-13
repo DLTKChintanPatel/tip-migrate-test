@@ -1084,7 +1084,7 @@ class DataService {
 
     // Audit Management server calls
     getAuditList(params){
-        return this.doPut('audit/getAuditList');
+        return this.doPut('audit/getAuditList', params);
     }
 
     queryAuditList(params) {
@@ -1152,13 +1152,13 @@ class DataService {
         return this.doPut('audit/amSchedulingTypeSelect', params);
     }
 
-    setAmData(result){
-        this.AmData = result;
-    }
+    // setAmData(result){
+    //     this.AmData = result;
+    // }
 
-    getAmData(){
-        return this.AmData;
-    }
+    // getAmData(){
+    //     return this.AmData;
+    // }
 
     // Audit Maintenance/Administration Server Calls
 
@@ -1419,8 +1419,8 @@ class DataService {
     }
 
     //Nonconformance
-    getNcList(){
-        return this.doPut('nc/list');
+    getNcList(params){
+        return this.doPut('nc/list',params);
     }
 
     queryNcList(params) {

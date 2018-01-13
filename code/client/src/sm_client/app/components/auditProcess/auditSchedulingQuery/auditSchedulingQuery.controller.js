@@ -14,9 +14,11 @@ class AuditSchedulingQueryController extends AuditProcessController {
         this.userData = this.dataService.getUser().getUserData();
         this.auditSchedulingQueryService = auditSchedulingQueryService;
         this.amSchedulingQueryObj ={}
+        this.amSchedulingQueryObj.activeStatus = "T"
         this.forAssignedTo = false
         this.forApprovedBy = false
         this.forToBeAudited = false
+        this.parentScope = $scope.$parent.$parent.vm;
         this.activate();
 
     }
@@ -420,7 +422,7 @@ class AuditSchedulingQueryController extends AuditProcessController {
             toBeAudited: this.amSchedulingQueryObj.toBeAudited,
             auditStatus: this.amSchedulingQueryObj.auditStatus,
             customer: this.amSchedulingQueryObj.customer,
-            fracasIdentifier: this.amSchedulingQueryObj.fracasIdentifier,
+            fracasIdentifier: this.amSchedulingQueryObj.fracasIdentification,
             summary: this.amSchedulingQueryObj.summary,
             scheduleComments: this.amSchedulingQueryObj.scheduleComments,
             partNumber: this.amSchedulingQueryObj.partNumber,
@@ -442,9 +444,10 @@ class AuditSchedulingQueryController extends AuditProcessController {
                 angular.element("#warningMessage").modal('show');
             }
             else{
-                this.domain.auditSchedulingList = data.auditSchedulingListResponse
-                if(this.domain.auditSchedulingList){
-                    this.domain.setAuditList(this.domain.auditSchedulingList);
+                if(data.amRecordList){
+                    this.domain.clearAndInitiate();
+                    super.setHeaderInfo({},this.parentScope)
+                    this.domain.auditResults = data.amRecordList
                     this.$state.go("app.auditprocess.auditlist")
                 }
                 
@@ -453,7 +456,37 @@ class AuditSchedulingQueryController extends AuditProcessController {
     }
 
     clearQueryFields(){
-        this.amSchedulingQueryObj = {}
+        this.amSchedulingQueryObj.amSn ="";
+        this.amSchedulingQueryObj.supplierNumber =""
+        this.amSchedulingQueryObj.siteCode =""
+        this.amSchedulingQueryObj.locationCode =""
+        this.amSchedulingQueryObj.factoryCode=""
+        this.amSchedulingQueryObj.programCode=""
+        this.amSchedulingQueryObj.project=""
+        this.amSchedulingQueryObj.auditedBy=""
+        this.amSchedulingQueryObj.dateAuditDueFrom = null;
+        this.amSchedulingQueryObj.dateAuditDueTo = null
+        this.amSchedulingQueryObj.dateStartedFrom = null
+        this.amSchedulingQueryObj.dateStartedTo = null
+        this.amSchedulingQueryObj.dateCompletedFrom = null
+        this.amSchedulingQueryObj.dateCompletedTo = null
+        this.amSchedulingQueryObj.assignedTo=""
+        this.amSchedulingQueryObj.toBeAudited=""
+        this.amSchedulingQueryObj.auditStatus=""
+        this.amSchedulingQueryObj.customer=""
+        this.amSchedulingQueryObj.fracasIdentification=""
+        this.amSchedulingQueryObj.summary=""
+        this.amSchedulingQueryObj.scheduleComments=""
+        this.amSchedulingQueryObj.partNumber=""
+        this.amSchedulingQueryObj.processCode=""
+        this.amSchedulingQueryObj.commodityCode=""
+        this.amSchedulingQueryObj.auditApproved="F"
+        this.amSchedulingQueryObj.approvedBy=""
+        this.amSchedulingQueryObj.dateApprovedFrom = null
+        this.amSchedulingQueryObj.dateApprovedTo = null
+        this.amSchedulingQueryObj.auditType =""
+        this.amSchedulingQueryObj.activeStatus = "T"
+        this.amSchedulingQueryObj.partGroup =""
     }
 
     openFindFormForAssignedTo(){

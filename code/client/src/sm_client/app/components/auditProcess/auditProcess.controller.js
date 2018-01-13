@@ -21,7 +21,7 @@ class AuditProcessController extends ComponentController{
     }
 
     setHeaderInfo(rowData, thisScope){
-        thisScope.sequenceNumber = rowData.amSn;
+        thisScope.sequenceNumber = rowData.amsn;
         thisScope.auditType = rowData.auditType;
         thisScope.auditStatus = rowData.auditStatus;
         thisScope.businessUnit = rowData.businessUnit;

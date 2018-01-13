@@ -47,6 +47,7 @@ class AuditListController extends AuditProcessController {
 
     }
     navigateBasedOnStatus(rowData) {
+        console.log("rowdata", rowData)
         this.domain.setSelectedListRow(rowData);
         var status = rowData.auditStatus.toLowerCase();
         switch (status) {
@@ -79,7 +80,13 @@ class AuditListController extends AuditProcessController {
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
 
         this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns(self.vari[0]);
-        this.gridConfig['columnResizingMode'] = 'widget';
+        // this.gridConfig['columnResizingMode'] = 'widget';
+        this.gridConfig['columnAutoWidth'] = true;
+        this.gridConfig['wordWrapEnabled'] = true;
+        this.gridConfig['paging'] = {
+            pageSize: 10
+        }
+        this.gridConfig['height'] = 500
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
             this.navigateBasedOnStatus(e.data, this.fromState);
@@ -111,6 +118,16 @@ class AuditListController extends AuditProcessController {
                 self.setHeaderInfo(lastSelectedRow, this.parentScope);
             }
         }   
+
+        this.gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    
+                    break;
+            }
+        }
         this.gridConfig['selectedRowKeys'] = [1];
         /*this.gridConfig['onDisposing'] = (e) =>{
             self.domain.setAuditListState(e.component.state());
