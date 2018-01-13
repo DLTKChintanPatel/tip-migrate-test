@@ -255,6 +255,8 @@ public class QueryDAO {
             qop.setId(id);
             qop.setTemplate(og.getTemplate());
             qop.setqOpGroupName(groupName);
+            qop.setValueAllowed(og.getValueAllowed());
+            qop.setValueType(og.getValueType());
         } else {
             qop = QueryDAO.allOps.get(id);
             if ( qop == null ) {
