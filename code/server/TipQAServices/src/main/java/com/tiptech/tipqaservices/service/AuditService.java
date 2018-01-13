@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
+import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
@@ -54,6 +55,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.AmAuditToCommSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
@@ -1142,4 +1144,67 @@ public class AuditService {
     }
    
   
+        public AmAuditToCommSaveRequestDTO saveAmAuditToComm(AmAuditToCommSaveRequestDTO request) throws SQLException{
+        AmAuditToCommSaveRequestDTO response = new AmAuditToCommSaveRequestDTO();
+        List<AmAuditToComm> amAuditToCommList = request.getAmAuditToCommList();
+//        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<Object[]> objectList = auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToComm> amAuditToCommListFromDb = loadAmAuditToComm(objectList);
+        List<AmAuditToComm> updatedListOfAmAuditToComm = new ArrayList<>();
+        for(AmAuditToComm amAuditToCommRecord : amAuditToCommList){
+            AmAuditToComm fectchedAmAuditToComm = null;
+            AmAuditToComm amAuditToCommUpdate = null;
+            boolean found = false;
+            for(int i = 0; i < amAuditToCommListFromDb.size() && !found; i++) {
+                if (amAuditToCommListFromDb.get(i).getCommRefNum().equals(amAuditToCommRecord.getCommRefNum())) {
+                    fectchedAmAuditToComm = amAuditToCommListFromDb.get(i);
+                    found = true; 
+                }   
+            }
+            
+            boolean isNew = isNull(fectchedAmAuditToComm);
+            boolean canSave = false;
+            
+            AmAuditToComm updatesAmAuditToComm = new AmAuditToComm();
+            BeanUtils.copyProperties(amAuditToCommRecord, updatesAmAuditToComm,PropertyHelper.getNullPropertyNames(amAuditToCommRecord));
+            
+            if (isNew) {
+                canSave = true;
+                amAuditToCommUpdate = updatesAmAuditToComm;    
+            }
+            if (!canSave) {
+                updatedListOfAmAuditToComm.add(amAuditToCommUpdate);
+            }
+            if (!canSave) {
+                continue;
+            }
+            
+            if (isNew){
+                amAuditToCommUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                auditDAO.saveAuditToCommodityData(amAuditToCommUpdate);
+            }
+            updatedListOfAmAuditToComm.add(amAuditToCommUpdate);
+        }
+        response.setAmAuditToCommList(updatedListOfAmAuditToComm);
+        return response;
+    }
+        
+    
+    private List<AmAuditToComm> loadAmAuditToComm(List<Object[]> objectArrayList){
+        List<AmAuditToComm> response = new ArrayList<>();
+        for (Object[] temp : objectArrayList) {
+            AmAuditToComm tempAmAuditToCommCodeObj = new AmAuditToComm();
+            tempAmAuditToCommCodeObj.setAmsn(((BigDecimal)temp[0]).longValueExact());
+            tempAmAuditToCommCodeObj.setCommRefNum((String) temp[1]);
+            tempAmAuditToCommCodeObj.setBusinessUnit((String) temp[2]);
+            tempAmAuditToCommCodeObj.setWhoModified((String) temp[3]);
+            tempAmAuditToCommCodeObj.setDateModified((Date) temp[4]);
+            tempAmAuditToCommCodeObj.setOrigBusinessUnit((String) temp[6]);
+            tempAmAuditToCommCodeObj.setDescription((String) temp[7]);
+            response.add(tempAmAuditToCommCodeObj);
+        }
+        
+        return response;
+    }
+
 }

@@ -17,6 +17,7 @@ import java.util.Date;
  */
 public class AmAuditToCommCodeTabDTO {
     
+    private long amAuditToCommPk;
     private long amsn;
     private String commRefNum;
     private String businessUnit;
@@ -26,6 +27,14 @@ public class AmAuditToCommCodeTabDTO {
     private Date dateModified;
     private String origBusinessUnit;
     private String description;
+
+    public long getAmAuditToCommPk() {
+        return amAuditToCommPk;
+    }
+
+    public void setAmAuditToCommPk(long amAuditToCommPk) {
+        this.amAuditToCommPk = amAuditToCommPk;
+    }
 
     public long getAmsn() {
         return amsn;
