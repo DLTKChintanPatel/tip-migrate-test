@@ -5,7 +5,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.domain.QField;
@@ -23,13 +22,17 @@ import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
 import java.io.StringReader;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -105,6 +108,9 @@ public class QueryService {
         int varCnt = 0;
         Set<String> tj = new HashSet();
         
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        DateFormat df2 = new SimpleDateFormat("yyyyMMdd");
+        
         try {
             StringReader sr = new StringReader(conditions);
             ObjectMapper objectMapper = new ObjectMapper();
@@ -117,10 +123,11 @@ public class QueryService {
                 String colName = field.getDbField();
                 QOperation op = queryDAO.getOpById(crit.getOperationValue());
                 String template = op.getTemplate();
+                String opGroup = op.getqOpGroupName();
                 List value = null;
                 if ( op.getId().contains("-") ) {
                     Set<String> opNeeded = new HashSet<>();
-                    opNeeded.add(op.getqOpGroupName());
+                    opNeeded.add(opGroup);
                     List<QOperation> opList = queryDAO.getQueryOperations(opNeeded, busUnit);
                     for ( QOperation qop : opList ) {
                         if ( qop.getId().equals(op.getId()) ) {
@@ -138,29 +145,122 @@ public class QueryService {
                 if ( !StringUtils.isEmpty(join) ) {
                     tj.add(join);
                 }
-                // add variables if needed
+                
+                // add variables
                 String key = null;
-                if ( op.getValueType().endsWith("list") ) {
-                    // add a variable and value pair
-                    varCnt++;
-                    key = "QC" + Integer.toString(varCnt);
-                    variables.put(key, value);
+                if ( "T".equals(op.getValueAllowed()) ) {
+                    if ( "listtext".equals(op.getValueType()) ) {
+                        varCnt++;
+                        key = "QC" + Integer.toString(varCnt);
+                        variables.put(key, value);
+                    }
                 }
                 
                 // build criteria string
-                StringBuilder newCrit = new StringBuilder(100);
-                newCrit.append("AND ");
+                StringBuilder newCrit = new StringBuilder(200);
+                newCrit.append(" AND ");
                 template = template.replace("col", colName);
                 String temp = "";
+                String temp2 = "";
+                String ds;
+                String ds2;
+                Date dres;
+                Date dres2;
+                int shift;
+                int shift2;
                 if ( value != null && value.size() > 0 ) {
-                    if ( op.getqOpGroupName().equals("text") ) {
-                        if ( key == null ) {
-                            temp = ( (String) value.get(0)).replace("'", "''");
-                        } else {
-                            temp = ":" + key;
-                        }
+                    if ( key != null ) {
+                        temp = ":" + key;
                     } else {
-                        temp = value.get(0).toString();
+                        switch ( opGroup ) {
+                            case "text":
+                                temp = ((String) value.get(0)).replace("'", "''");
+                                break;
+                            case "number":
+                                temp = value.get(0).toString();
+                                break;
+                            case "date":
+                                switch ( op.getId() ) {
+                                    case "101":
+                                        ds = value.get(0).toString();
+                                        dres =  df.parse(ds);
+                                        temp = df2.format(dres);
+                                        temp2 = df2.format(DateUtils.addDays(dres, 1));
+                                        break;
+                                    case "102":
+                                    case "103":
+                                        ds = value.get(0).toString();
+                                        dres =  df.parse(ds);
+                                        temp = df2.format(dres);
+                                        break;
+                                    case "104":
+                                        ds = value.get(0).toString();
+                                        dres =  df.parse(ds);
+                                        temp = df2.format(dres);
+                                        ds2 = value.get(1).toString();
+                                        dres2 =  df.parse(ds2);
+                                        temp2 = df2.format(dres2);
+                                        break;
+                                    case "105":
+                                        ds = value.get(0).toString();
+                                        shift = Integer.parseInt(ds);
+                                        shift = ( shift > 0 ? shift * -1 : shift );
+                                        dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                        temp = df2.format(DateUtils.addDays(dres, shift));
+                                        temp2 = df2.format(DateUtils.addDays(dres, 1));
+                                        break;
+                                    case "106":
+                                        dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                        ds = value.get(0).toString();
+                                        shift = Integer.parseInt(ds);
+                                        shift = ( shift < 0 ? shift * -1 : shift );
+                                        temp = df2.format(dres);
+                                        temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                        break;
+                                    case "107":
+                                        dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                        ds = value.get(0).toString();
+                                        shift = Integer.parseInt(ds);
+                                        shift = ( shift > 0 ? shift * -1 : shift );
+                                        ds2 = value.get(1).toString();
+                                        shift2 = Integer.parseInt(ds2);
+                                        shift2 = ( shift2 > 0 ? shift2 * -1 : shift2 );
+                                        if (shift2 > shift) {
+                                            temp = df2.format(DateUtils.addDays(dres, shift));
+                                            temp2 = df2.format(DateUtils.addDays(dres, shift2));
+                                        } else {
+                                            temp = df2.format(DateUtils.addDays(dres, shift2));
+                                            temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                        }
+                                        break;
+                                    case "108":
+                                        dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                        ds = value.get(0).toString();
+                                        shift = Integer.parseInt(ds);
+                                        shift = ( shift < 0 ? shift * -1 : shift );
+                                        ds2 = value.get(1).toString();
+                                        shift2 = Integer.parseInt(ds2);
+                                        shift2 = ( shift2 < 0 ? shift2 * -1 : shift2 );
+                                        if (shift2 > shift) {
+                                            temp = df2.format(DateUtils.addDays(dres, shift));
+                                            temp2 = df2.format(DateUtils.addDays(dres, shift2));
+                                        } else {
+                                            temp = df2.format(DateUtils.addDays(dres, shift2));
+                                            temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                        }
+                                        break;
+                                    default:
+                                        ds = value.get(0).toString();
+                                        dres =  df.parse(ds);
+                                        temp = df2.format(dres);
+                                        break;
+                                }
+                            default:
+                                temp = ((String) value.get(0)).replace("'", "''");
+                        }
+                    }
+                    if ( !StringUtils.isEmpty(temp2) ) {
+                        template = template.replace("snip2", temp2);
                     }
                     template = template.replace("snip", temp);
                 }
