@@ -46,19 +46,12 @@ public class LocationService {
     
     public LocationCodeResponseListDTO getLocationCodesBasedOnModule(LocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = new LocationCodeResponseListDTO();
-        LocationCodeResponseDTO locationDTO;
         String module = null;
         if(req.getAppliesToAm().equals("T")){
             module = "AM";
         }
         List<GLocationCodes> locations = locationDAO.getLocationCodesBasedOnModule(req.getBusinessUnit(), module);
-        List<LocationCodeResponseDTO> locationList = new ArrayList(locations.size());
-        for (GLocationCodes location : locations) {
-            locationDTO = new LocationCodeResponseDTO();
-            PropertyHelper.copyProperties(location, locationDTO);
-            locationList.add(locationDTO);
-        }
-        response.setLocationCodes(locationList);
+        response.setLocationCodesList(locations);
         return response;
     }
  

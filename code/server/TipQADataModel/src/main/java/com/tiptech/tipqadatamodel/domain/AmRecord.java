@@ -78,6 +78,12 @@ public class AmRecord  implements java.io.Serializable {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateApproved;
+    
+    // non db fields
+    private String supplierName;
+    private String customerName;
+    private String assignToFullName;
+    private String toBeAuditedFullName;
 
     public AmRecord() {
     }
@@ -506,6 +512,38 @@ public class AmRecord  implements java.io.Serializable {
     
     public void setDateApproved(Date dateApproved) {
         this.dateApproved = dateApproved;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getAssignToFullName() {
+        return assignToFullName;
+    }
+
+    public void setAssignToFullName(String assignToFullName) {
+        this.assignToFullName = assignToFullName;
+    }
+
+    public String getToBeAuditedFullName() {
+        return toBeAuditedFullName;
+    }
+
+    public void setToBeAuditedFullName(String toBeAuditedFullName) {
+        this.toBeAuditedFullName = toBeAuditedFullName;
     }
 
 

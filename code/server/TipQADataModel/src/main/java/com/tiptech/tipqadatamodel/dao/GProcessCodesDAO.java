@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
@@ -65,6 +66,27 @@ public class GProcessCodesDAO {
       cr.add(Restrictions.eq("appliesToSr", "T"));
       List<GProcessCodes> processCodes = cr.list();   
       return processCodes;
+    }
+    
+    public List<GProcessCodes> getProcessCodesForAM (List<String> businessUnitList){
+      Session session = sessionFactory.getCurrentSession();
+      Criteria cr = session.createCriteria(GProcessCodes.class);
+      cr.add(Restrictions.in("businessUnit", businessUnitList));
+      cr.add(Restrictions.eq("appliesToAm", "T"));
+      List<GProcessCodes> processCodes = cr.list();   
+      return processCodes;
+    }
+    
+    
+    public boolean isProcessCodeInList(String amsn, String processCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmAuditToProc.class);
+        cr.add(Restrictions.eq("amsn", amsn));
+        cr.add(Restrictions.eq("processCode", processCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<AmAuditToProc> processCodes = cr.list();
+        return processCodes.size()>0? true : false;
+        
     }
     
     public List<GProcessCodes> getProcessCodesForProcessToCommonInAudit(String processCode, String description, List<String> businessUnitList){

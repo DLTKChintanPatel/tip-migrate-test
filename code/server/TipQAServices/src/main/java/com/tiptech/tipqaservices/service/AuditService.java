@@ -78,6 +78,7 @@ import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -256,7 +257,7 @@ public class AuditService {
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
             List<String> partNumbers = new ArrayList<>();
-            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
+            partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
             if(partNumbers.size()>0){
                 for(String partNumber: partNumbers){
                     if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
@@ -297,7 +298,7 @@ public class AuditService {
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
             List<String> partNumbers = new ArrayList<>();
-            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
+            partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
             if(partNumbers.size()>0){
                 for(String partNumber: partNumbers){
                     if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
@@ -1086,7 +1087,7 @@ public class AuditService {
 //        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
 //        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");//            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<AuditSchedulingListResponseDTO> tempList = auditDAO.getAuditSchedulingList(request, businessUnitList);
+        List<AmRecord> tempList = auditDAO.getAuditSchedulingList(request, businessUnitList);
 //        List<AuditListResultDTO> resultList = new ArrayList<>();
 //        for(AuditListResultDTO audit: tempList){
 //            boolean isAllowedToView = true;
@@ -1120,7 +1121,7 @@ public class AuditService {
 //                audit.setIsAuditViewOnly(Boolean.FALSE);
 //            }
 //        }
-        response.setAuditSchedulingListResponse(tempList); 
+        response.setAmRecordList(tempList); 
         return response;
     }
 
@@ -1139,6 +1140,6 @@ public class AuditService {
         
         return response;
     }
-
+   
   
 }

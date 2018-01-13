@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -17,7 +18,8 @@ import java.util.List;
 public class LocationCodeResponseListDTO extends BaseDTO {
     
     private List<LocationCodeResponseDTO> locationCodes;
-
+    private List<GLocationCodes> locationCodesList;
+    
     public List<LocationCodeResponseDTO> getLocationCodes() {
         return locationCodes;
     }
@@ -25,5 +27,15 @@ public class LocationCodeResponseListDTO extends BaseDTO {
     public void setLocationCodes(List<LocationCodeResponseDTO> locationCodes) {
         this.locationCodes = locationCodes;
     }
+
+    public List<GLocationCodes> getLocationCodesList() {
+        return locationCodesList;
+    }
+
+    public void setLocationCodesList(List<GLocationCodes> locationCodesList) {
+        this.locationCodesList = locationCodesList;
+    }
+    
+    
     
 }

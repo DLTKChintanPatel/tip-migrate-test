@@ -259,7 +259,7 @@ public class QueryService {
                                 temp = ((String) value.get(0)).replace("'", "''");
                         }
                     }
-                    if ( !StringUtils.isEmpty(temp2) ) {
+					if ( !StringUtils.isEmpty(temp2) ) {
                         template = template.replace("snip2", temp2);
                     }
                     template = template.replace("snip", temp);
