@@ -27,6 +27,7 @@ class DataService {
         this.hasLangObj = false;
          
         this.systemDelimiter = '';
+        this.listDelimiters = ',';
     }
    
     isUndefinedOrNull(obj) {
@@ -51,6 +52,10 @@ class DataService {
             this.systemDelimiter = ",";
         }
         return this.systemDelimiter;
+    }
+
+    getListDelimiters() {
+        return this.listDelimiters;
     }
 
     setSelectedRowKey(key){
