@@ -140,7 +140,7 @@ public class QueryService {
                 }
                 // add variables if needed
                 String key = null;
-                if ( op.getValueType().endsWith("list") ) {
+                if ( op.getValueType().startsWith("list") ) {
                     // add a variable and value pair
                     varCnt++;
                     key = "QC" + Integer.toString(varCnt);
