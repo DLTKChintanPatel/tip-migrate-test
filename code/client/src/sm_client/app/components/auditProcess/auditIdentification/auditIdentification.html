@@ -28,7 +28,7 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" ng-click="">
+                                            <button class="btn btn-default" ng-click="vm.openFindFormForPartGroup()">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
                                             <button class="btn btn-default" ng-click="">
@@ -65,7 +65,7 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" ng-click="">
+                                            <button class="btn btn-default" ng-click="vm.openFindFormForProcessCode()">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
                                             <button class="btn btn-default" ng-click="">
@@ -187,3 +187,9 @@
         </div>
     </div>
 </div>
+
+<!-- ProcessCode Find Form -->
+<tipprocesscodefindform lang='vm.vari[0]' pagescope='vm'></tipprocesscodefindform>
+
+<!-- PartGroup Find Form -->
+<tippartgroupfindform lang='vm.vari[0]' pagescope='vm'></tippartgroupfindform>

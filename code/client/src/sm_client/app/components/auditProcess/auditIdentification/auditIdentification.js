@@ -11,9 +11,11 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
+import PartGroupFindForm from '../../common/partGroupFindForm/partGroupFindForm';
 
 let auditIdentification = angular.module('auditIdentification', [
-	'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent'
+	'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent','processcodefindform','partgroupfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
