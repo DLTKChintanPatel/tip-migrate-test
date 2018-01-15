@@ -16,6 +16,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caPwadmin = this.domain.getCaPwadmin();
         this.caRecord = this.caIdentificationData.caResults;
         this.caIdentificationData.descriptionText= "";
+        this.viewOnly = true;
         this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
@@ -66,11 +67,20 @@ activate() {
     super.activate();
     this.userData = this.dataService.getUser().getUserData();
     this.caApprovalsData = this.domain.getDomainData();
+    this.allowAccess();
     this.setupAttachBars(this.commentsAttachSettings);
     this.addApprovalGrp = false;
     this.loadCommentMemoText();
 }
 
+allowAccess(){
+    if(this.userData.menuAccessMap.CAtsApprovals336){
+        if(this.userData.menuAccessMap.CAtsApprovals336.accessType == 'E'){
+            this.viewOnly = false;
+        }
+    }
+ 
+}
 
 getApprovalsGridConfig(vari){
     let self = this;
