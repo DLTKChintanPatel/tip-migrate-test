@@ -471,8 +471,10 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
-            this.setScreenViewOnly();
+        /*If user is restrictSupplier, they have no permission to edit docs regardless of menu security*/
+
+        if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+          this.setScreenViewOnly();
         }
     }
 
