@@ -17,7 +17,8 @@ public class AmAuditToComm  implements java.io.Serializable {
      private String whoModified;
      private Date dateModified;
      private String origBusinessUnit;
-
+     private String description;
+     
     public AmAuditToComm() {
     }
 
@@ -87,6 +88,14 @@ public class AmAuditToComm  implements java.io.Serializable {
     
     public void setOrigBusinessUnit(String origBusinessUnit) {
         this.origBusinessUnit = origBusinessUnit;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
 

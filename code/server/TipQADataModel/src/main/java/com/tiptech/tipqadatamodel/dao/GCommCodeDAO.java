@@ -38,7 +38,7 @@ public class GCommCodeDAO {
         return commCodes;
     }
      
-    public List<GCommCode> getCommodityCodeForCommodityToCommonInAudit(String commodityCode, String description, List<String> businessUnitList){
+    public List<GCommCode> getCommodityCodeList(String commodityCode, String description, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCommCode.class);
         if(!isNullorEmpty(commodityCode)){

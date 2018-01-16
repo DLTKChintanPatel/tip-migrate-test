@@ -32,7 +32,7 @@ public class ProcessCodeService {
     private UserInfo userInfo;
     
     
-    
+
     public ProcessCodeListDTO getProcessCodeList(){
         
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());

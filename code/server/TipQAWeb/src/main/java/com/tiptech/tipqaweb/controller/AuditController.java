@@ -51,7 +51,6 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.AuditService;
-import com.tiptech.tipqaservices.service.CommodityCodeService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.PartGroupService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
@@ -94,10 +93,8 @@ public class AuditController {
     
     @Autowired
     private ProcessCodeService processCodeService;
+
     
-    
-    @Autowired
-    private CommodityCodeService commodityCodeService;
     
     @Autowired
     private PartGroupService partGroupService;
@@ -336,11 +333,11 @@ public class AuditController {
         return response;   
     }
     
-    @RequestMapping(value = "/audit/getCommodityListForCommtoCommonCritRel", method = RequestMethod.PUT)
-    public @ResponseBody GetCommodityCodesResponseDTO getCommodityCodeListForCoomodityToCommonCritRelation(@RequestBody GetCommodityCodesRequestDTO aRequest) {
+    @RequestMapping(value = "/audit/getCommodityList", method = RequestMethod.PUT)
+    public @ResponseBody GetCommodityCodesResponseDTO getCommodityCodeList(@RequestBody GetCommodityCodesRequestDTO aRequest) {
         GetCommodityCodesResponseDTO response = null;
         try {
-            response = auditService.getCommodityCodeForCommodityToCommonInAudit(aRequest);
+            response = auditService.getCommodityCodeList(aRequest);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetCommodityCodesResponseDTO();
@@ -562,20 +559,6 @@ public class AuditController {
         ProcessCodeListDTO response = null;
         try {
             response = processCodeService.getProcessCodeList();
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = null;
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }   
-        return response;
-    }
-    
-    @RequestMapping(value = "/audit/amCommodityCodeList", method = RequestMethod.PUT)
-    public @ResponseBody GetCommodityCodesResponseDTO getCommodityCodeList() {
-        GetCommodityCodesResponseDTO response = null;
-        try {
-            response = commodityCodeService.getCommodityCodeList();
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = null;

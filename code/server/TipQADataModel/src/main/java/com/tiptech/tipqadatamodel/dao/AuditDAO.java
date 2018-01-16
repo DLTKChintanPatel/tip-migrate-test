@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
@@ -222,6 +223,22 @@ public class AuditDAO {
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> response = query.list();
         return response;
+    }
+    
+    public void saveAuditToCommodityData(AmAuditToComm amAuditToComm){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.save(amAuditToComm);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
     }
     
     public List<Object[]> getAmAuditToPgrpTab(long amSn, String businessUnit){
