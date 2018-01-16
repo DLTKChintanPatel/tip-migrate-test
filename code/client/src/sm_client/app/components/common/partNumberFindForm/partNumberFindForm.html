@@ -40,7 +40,7 @@
                             <label >{{vm.lang.DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partDesc" />
                         </div>
                     </div>     
                     <div class="row margin-btn-rows">
@@ -65,27 +65,45 @@
                         </div>
                         <div class="col-sm-9">
                             <div class="row">
-                                <div class="col-sm-6">
-                                    <label>{{vm.lang.MAKE}}</label>
+                                <div class="col-sm-3">
                                     <input type="checkbox"  ng-model="vm.findForm.itemMake" ng-true-value="'T'" ng-false-value="'F'"/>
+                                    <label>{{vm.lang.MAKE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <label>{{vm.lang.INSPECTION_REQUIRED}}</label>
                                     <input type="checkbox"  ng-model="vm.findForm.inspRequired" ng-true-value="'T'" ng-false-value="'F'"/>
+                                    <label>{{vm.lang.INSPECTION_REQUIRED}}</label>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-6">
-                                    <label>{{vm.lang.BUY}}</label>
+                                <div class="col-sm-3">
                                     <input type="checkbox"  ng-model="vm.findForm.itemBuy" ng-true-value="'T'" ng-false-value="'F'"/>
+                                    <label>{{vm.lang.BUY}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <label>{{vm.lang.RI_PLANNING_REQUIRED}}</label>
                                     <input type="checkbox"  ng-model="vm.findForm.riPlanningRequired" ng-true-value="'T'" ng-false-value="'F'"/>
+                                    <label>{{vm.lang.RI_PLANNING_REQUIRED}}</label>
                                 </div>
                             </div>
                         </div>
                     </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.lang.ITEM_TYPE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label><input type="radio"  ng-model="vm.findForm.itemType" value="E"/> {{vm.lang.ENGINEERING}}</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label><input type="radio"  ng-model="vm.findForm.itemType" value="M"/> {{vm.lang.MANUFACTURING}}</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label><input type="radio"  ng-model="vm.findForm.itemType" value="P"/> {{vm.lang.PHANTOM}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label >{{vm.lang.ROUTE_CODE}}</label>

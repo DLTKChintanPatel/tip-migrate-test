@@ -39,6 +39,7 @@ class CommodityFindFormController{
         this.dataService.getCommodityList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
+                angular.element('#commodityQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             }
             else{

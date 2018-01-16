@@ -43,19 +43,17 @@ class PartNumberFindFormController{
             itemMake: this.findForm.itemMake,
             inspRequired: this.findForm.inspRequired,
             riPlanningRequired: this.findForm.riPlanningRequired,
-            itemType: this.findForm.itemBuy,
+            itemType: this.findForm.itemType,
             businessUnit: this.userData.businessUnit
         }
         this.dataService.getPartNumberList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
+                angular.element('#partNumberQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             }
             else{
                 this.partNumberQueryListGridData = data.data.gItemMasterList;
-                if(!this.partNumberQueryListGridData || !(this.partNumberQueryListGridData.length > 0) ){
-                    this.isOKDisabled = true
-                }
             }
         });
     }
