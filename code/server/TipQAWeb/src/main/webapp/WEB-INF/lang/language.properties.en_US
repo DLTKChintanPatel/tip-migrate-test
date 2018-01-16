@@ -48,7 +48,7 @@ AUDIT_IDENTIFICATION = Audit Identification
 AUDIT_RESULTS = Audit Results
 AUDIT_MANAGEMENT = Audit Management
 AUDIT_TYPE = Audit Type
-AUDIT_STATUS = Status
+AUDIT_STATUS = Audit Status
 SEQUENCE_NUMBER = Sequence Number
 UI_CONFIG = UI Configuration
 STARTED = Started
@@ -246,11 +246,8 @@ INSPECTION_STYLE = Inspection Style
 INSPECTION_TYPE = Inspection Type
 PART_CRITICALITY_CODE = Part Criticality Code
 DATE_INSPECTION_STARTED = Date Inspection Started
-LOCATION_CODE = Location Code
 STARTED_BY = Started By
 WAREHOUSE = Warehouse
-FACTORY_CODE = Factory Code
-PROGRAM_CODE = Program Code
 REINSPECTION = Reinspection
 
 
@@ -663,6 +660,15 @@ TYPE_STYLE = Type Style
 SELECT_CA_TYPE = Please Select a CA Type
 SAVE_CA_FIRST = Please save corrective action first in order to reassign.
 CA_REASSIGNED_TO = Corrective Action has been reassign to 
+END_ITEM_SN = End Item Serial Number
+PROD_SUB_GROUP = Product Sub Group
+PROGRAM = Program
+RESP_APPROVAL = Responsible Approval
+SALES_ORDER_NUM = Sales Order Number
+SALES_ORDER_LINE = Sales Order Line Number
+SUBSCRIBED_DEPT = Subscribed Department
+SUPPLIER = Supplier
+WORK_SUPERVISOR = Work Supervisor
 
 #caIdentification.html
 PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
@@ -695,6 +701,7 @@ COMPLETE_TASK_PLAN_WARN = The CA Task Plan for this document must be completed b
 TASK_PLAN_TEMPLATE_NAME = Task Plan Template Name
 TASK_PLAN_DESCRIPTION = Description
 DELETE_TASKS = Delete Tasks
+PLANNER = Planner
 
 #caApprovals
 CA_APPROVALS =  Approvals
@@ -835,7 +842,6 @@ CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = CA type or CA revision or CA supplie
 NC_DISP_DESC_REQ = Dispostion Description required for Line
 LINE_QTY_MUSTBE_GREATER_THAN_ZERO = Quantity must be greater than zero for Line
 STANDARD_DISP_TEXT = Standard Disposition Description
-FACTORY_CODE = Factory Code
 CLS_COMMENTS = Closure Comments
 PHYSICAL_QUANTITY = Physical Quantity
 CLS_COMMENTS_REQ = Closure Comments required for Line
@@ -870,7 +876,6 @@ SOURCE_INSPECTION = Source Inspection
 SUPPLIER_NUMBER = Supplier Number
 SOURCE_INSPECTION_NUMBER = Source Inspection Number
 PO_LINE = Po Line
-ASSIGNED_TO = Assigned To
 INSPECTED_BY = Inspected By
 RISN = RISN
 DATE_SOURCE_INSERTED = Date Source Inserted
@@ -1168,6 +1173,8 @@ CERTIFIED_SUPPLIER = Certified Supplier
 SUPPLIER_INFO_GROUP = - Supplier Information -
 RELATION_INFO_GROUP = - Relation Information -
 PART_INFO_GROUP = - Part Information -
+AUDIT_INFO_GROUP = - Audit Info Group -
+CA_INFO_GROUP = - CA Information -
 TEXT_OP_GROUP = - TEXT -
 NUMERIC_OP_GROUP = - NUMERIC -
 DATE_OP_GROUP = - DATE -
@@ -1495,7 +1502,6 @@ RELEASE_NUMBER = Release Number
 SHIPMENT_NUMBER = Shipment Number
 ALT_PART_NUMBER = Alternate Part Number
 PART_FAMILY = Part Family
-PART_CRITICALITY_CODE = Part Criticality Code
 ROUTE_CODE = Route Code
 
 INSPECTION_REQUIRED = Inspection Required

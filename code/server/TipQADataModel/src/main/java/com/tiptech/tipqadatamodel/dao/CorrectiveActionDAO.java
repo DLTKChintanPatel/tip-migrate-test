@@ -26,6 +26,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -48,6 +50,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "CorrectiveActionDAO")
 @Transactional
 public class CorrectiveActionDAO extends BaseDAO {
+    final static Logger logger = LogManager.getLogger(CorrectiveActionDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
    
@@ -190,6 +194,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("\n");
             }
             sql.append(" ORDER BY CORRECT.CASN \n");
+            logger.debug("getCAList: " + sql.toString());
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());

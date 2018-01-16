@@ -178,75 +178,95 @@ public class QueryService {
                                 break;
                             case "number":
                                 temp = value.get(0).toString();
+                                if ( value.size() > 1 ) {
+                                    temp2 = value.get(1).toString();
+                                }
                                 break;
                             case "date":
-                                switch ( op.getId() ) {
-                                    case "101":
-                                        ds = value.get(0).toString();
-                                        dres =  df.parse(ds);
-                                        temp = df2.format(dres);
-                                        temp2 = df2.format(DateUtils.addDays(dres, 1));
+                                switch ( op.getValueType() ) {
+                                    case "date":
+                                        switch( op.getId() ) {
+                                            case "101":
+                                                ds = value.get(0).toString();
+                                                dres =  df.parse(ds);
+                                                temp = df2.format(dres);
+                                                temp2 = df2.format(DateUtils.addDays(dres, 1));
+                                                break;
+                                            default:
+                                                ds = value.get(0).toString();
+                                                dres =  df.parse(ds);
+                                                temp = df2.format(dres);
+                                                break;
+                                        }
                                         break;
-                                    case "102":
-                                    case "103":
-                                        ds = value.get(0).toString();
-                                        dres =  df.parse(ds);
-                                        temp = df2.format(dres);
-                                        break;
-                                    case "104":
+                                    case "doubledate":                             
                                         ds = value.get(0).toString();
                                         dres =  df.parse(ds);
                                         temp = df2.format(dres);
                                         ds2 = value.get(1).toString();
                                         dres2 =  df.parse(ds2);
                                         temp2 = df2.format(dres2);
-                                        break;
-                                    case "105":
-                                        ds = value.get(0).toString();
-                                        shift = Integer.parseInt(ds);
-                                        shift = ( shift > 0 ? shift * -1 : shift );
-                                        dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
-                                        temp = df2.format(DateUtils.addDays(dres, shift));
-                                        temp2 = df2.format(DateUtils.addDays(dres, 1));
-                                        break;
-                                    case "106":
-                                        dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
-                                        ds = value.get(0).toString();
-                                        shift = Integer.parseInt(ds);
-                                        shift = ( shift < 0 ? shift * -1 : shift );
-                                        temp = df2.format(dres);
-                                        temp2 = df2.format(DateUtils.addDays(dres, shift));
-                                        break;
-                                    case "107":
-                                        dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
-                                        ds = value.get(0).toString();
-                                        shift = Integer.parseInt(ds);
-                                        shift = ( shift > 0 ? shift * -1 : shift );
-                                        ds2 = value.get(1).toString();
-                                        shift2 = Integer.parseInt(ds2);
-                                        shift2 = ( shift2 > 0 ? shift2 * -1 : shift2 );
-                                        if (shift2 > shift) {
-                                            temp = df2.format(DateUtils.addDays(dres, shift));
-                                            temp2 = df2.format(DateUtils.addDays(dres, shift2));
-                                        } else {
-                                            temp = df2.format(DateUtils.addDays(dres, shift2));
-                                            temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                        break;    
+                                    case "number":
+                                        switch( op.getId() ) {
+                                            case "105":
+                                                ds = value.get(0).toString();
+                                                shift = Integer.parseInt(ds);
+                                                shift = ( shift > 0 ? shift * -1 : shift );
+                                                dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                                temp = df2.format(DateUtils.addDays(dres, shift));
+                                                temp2 = df2.format(DateUtils.addDays(dres, 1));
+                                                break;
+                                            case "106":
+                                                dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                                ds = value.get(0).toString();
+                                                shift = Integer.parseInt(ds);
+                                                shift = ( shift < 0 ? shift * -1 : shift );
+                                                temp = df2.format(dres);
+                                                temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                                break;
+                                            default:
+                                                temp = value.get(0).toString();
+                                                break;
                                         }
-                                        break;
-                                    case "108":
-                                        dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
-                                        ds = value.get(0).toString();
-                                        shift = Integer.parseInt(ds);
-                                        shift = ( shift < 0 ? shift * -1 : shift );
-                                        ds2 = value.get(1).toString();
-                                        shift2 = Integer.parseInt(ds2);
-                                        shift2 = ( shift2 < 0 ? shift2 * -1 : shift2 );
-                                        if (shift2 > shift) {
-                                            temp = df2.format(DateUtils.addDays(dres, shift));
-                                            temp2 = df2.format(DateUtils.addDays(dres, shift2));
-                                        } else {
-                                            temp = df2.format(DateUtils.addDays(dres, shift2));
-                                            temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                    case "doublenumber":
+                                        switch ( op.getId() ) {
+                                            case "107":
+                                                dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                                ds = value.get(0).toString();
+                                                shift = Integer.parseInt(ds);
+                                                shift = ( shift > 0 ? shift * -1 : shift );
+                                                ds2 = value.get(1).toString();
+                                                shift2 = Integer.parseInt(ds2);
+                                                shift2 = ( shift2 > 0 ? shift2 * -1 : shift2 );
+                                                if (shift2 > shift) {
+                                                    temp = df2.format(DateUtils.addDays(dres, shift));
+                                                    temp2 = df2.format(DateUtils.addDays(dres, shift2));
+                                                } else {
+                                                    temp = df2.format(DateUtils.addDays(dres, shift2));
+                                                    temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                                }
+                                                break;
+                                            case "108":
+                                                dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                                ds = value.get(0).toString();
+                                                shift = Integer.parseInt(ds);
+                                                shift = ( shift < 0 ? shift * -1 : shift );
+                                                ds2 = value.get(1).toString();
+                                                shift2 = Integer.parseInt(ds2);
+                                                shift2 = ( shift2 < 0 ? shift2 * -1 : shift2 );
+                                                if (shift2 > shift) {
+                                                    temp = df2.format(DateUtils.addDays(dres, shift));
+                                                    temp2 = df2.format(DateUtils.addDays(dres, shift2));
+                                                } else {
+                                                    temp = df2.format(DateUtils.addDays(dres, shift2));
+                                                    temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                                }
+                                                break;
+                                            default:
+                                                temp =  value.get(0).toString();
+                                                temp2 = value.get(1).toString();
+                                                break;
                                         }
                                         break;
                                     default:
@@ -259,7 +279,7 @@ public class QueryService {
                                 temp = ((String) value.get(0)).replace("'", "''");
                         }
                     }
-					if ( !StringUtils.isEmpty(temp2) ) {
+                    if ( !StringUtils.isEmpty(temp2) ) {
                         template = template.replace("snip2", temp2);
                     }
                     template = template.replace("snip", temp);
