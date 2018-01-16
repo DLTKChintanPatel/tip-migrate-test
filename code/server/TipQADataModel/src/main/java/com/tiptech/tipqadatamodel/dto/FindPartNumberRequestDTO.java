@@ -14,10 +14,16 @@ public class FindPartNumberRequestDTO {
     private String businessUnit;
     private String partNumber;
     private String partGroup;
+    private String partDesc;
     private String commodityCode;
     private String routeCode;
     private String altMfgPart;
     private boolean isTypeAhead;    //Used when fire from auto complete textbox(Not find form)
+    private String itemMake;
+    private String itemBuy;
+    private String inspRequired;
+    private String riPlanningRequired;
+    private String itemType;
     
     public String getBusinessUnit() {
         return businessUnit;
@@ -74,4 +80,56 @@ public class FindPartNumberRequestDTO {
     public void setIsTypeAhead(boolean isTypeAhead) {
         this.isTypeAhead = isTypeAhead;
     }
+
+    public String getItemMake() {
+        return itemMake;
+    }
+
+    public void setItemMake(String itemMake) {
+        this.itemMake = itemMake;
+    }
+
+    public String getItemBuy() {
+        return itemBuy;
+    }
+
+    public void setItemBuy(String itemBuy) {
+        this.itemBuy = itemBuy;
+    }
+
+    public String getInspRequired() {
+        return inspRequired;
+    }
+
+    public void setInspRequired(String inspRequired) {
+        this.inspRequired = inspRequired;
+    }
+
+    public String getRiPlanningRequired() {
+        return riPlanningRequired;
+    }
+
+    public void setRiPlanningRequired(String riPlanningRequired) {
+        this.riPlanningRequired = riPlanningRequired;
+    }
+
+    public String getItemType() {
+        return itemType;
+    }
+
+    public void setItemType(String itemType) {
+        this.itemType = itemType;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+    
+    
+    
+    
 }

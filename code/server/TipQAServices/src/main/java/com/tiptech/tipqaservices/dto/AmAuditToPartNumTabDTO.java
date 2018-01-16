@@ -27,6 +27,7 @@ public class AmAuditToPartNumTabDTO {
     private String partRevision;
     private String origBusinessUnit;
     private String description;
+    private long amAuditToPnPk;
 
     public long getAmsn() {
         return amsn;
@@ -90,6 +91,14 @@ public class AmAuditToPartNumTabDTO {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public long getAmAuditToPnPk() {
+        return amAuditToPnPk;
+    }
+
+    public void setAmAuditToPnPk(long amAuditToPnPk) {
+        this.amAuditToPnPk = amAuditToPnPk;
     }
     
     

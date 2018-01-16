@@ -674,6 +674,21 @@ public class ItemDAO extends BaseDAO {
                 cr.add(Restrictions.eq("routeCodeSn", routeCode));
             }
         }
+        if(!StringHelper.isNullorEmpty(request.getItemMake()) ){
+            cr.add(Restrictions.eq("itemMake", request.getItemMake()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getItemBuy()) ){
+            cr.add(Restrictions.eq("itemMake", request.getItemBuy()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getInspRequired()) ){
+            cr.add(Restrictions.eq("inspRequired", request.getInspRequired()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getRiPlanningRequired()) ){
+            cr.add(Restrictions.eq("riPlanningRequired", request.getRiPlanningRequired()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getItemType())){
+            cr.add(Restrictions.eq("itemType", request.getItemType()));
+        }
         
         if(!StringHelper.isNullorEmpty(altMfgPart)){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(GAltItem.class);
