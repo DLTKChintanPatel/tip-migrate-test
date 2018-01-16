@@ -16,26 +16,41 @@ class CaListController extends CorrectiveActionController {
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caListgridCanEdit = false;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
-        if(this.internalUser){
-            this.qyeryButton = true;
-        }else{
-            this.qyeryButton = false;
-        }
+
+        this.queryArg = {
+            queryType: 'CA', 
+            accessName: '', 
+            useDefault: false, 
+            loadFunction: this.loadCAList, 
+            autoLoad: true,
+            ctx: this
+        };
+
+        // if(this.internalUser){
+        //     this.qyeryButton = true;
+        // }else{
+        //     this.qyeryButton = false;
+        // }
+        this.qyeryButton = false;
+
         this.parentScope = $scope.$parent.$parent.vm;
         this.gridConfigName = "";
         this.caListConfigGenericName = this.enums.CORRECTIVE_ACTION_LIST_GENERIC_NAME;
         this.caTypeListConfigGenericName = 'catypelist';
+
+        var self = this;
+
         $scope.$on('tip:logout', (event) => {
             $log.info("caList tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
                 doLogout = true;
             }
             if (doLogout) {
-                this.logout(true);
+                self.logout(true);
             } else {
-                this.springlogout();
+                self.springlogout();
             }
         });
 
@@ -43,7 +58,6 @@ class CaListController extends CorrectiveActionController {
         //    $log.info("this.vari", this.vari );
             this.caListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY',function(event,arg){
                 self.vari = self.dataService.returnLanguage();
                 self.caListGridConfig = self.getListGridConfig(self.vari);
@@ -52,9 +66,19 @@ class CaListController extends CorrectiveActionController {
         this.domain.setIsStateFromCaUIConfig(false);
         if(this.domain.getCAList().length > 0){
             this.caListGridData = this.domain.getCAList();
-        }else{
-            this.loadCAListGrid();
+        } else {
+            var params;
+            if ( this.domain.query ) {
+                this.queryArg.autoLoad = false;
+                params = this.domain.query;
+                this.loadCAList(params);
+            }
         }
+        
+        $scope.$on('SEND_QB_PREP', function(event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
 }
     
   getListGridConfig(vari){
@@ -162,20 +186,38 @@ class CaListController extends CorrectiveActionController {
         return gridConfig;
     }
 
-     loadCAListGrid() {
-        this.caListGridData = this.caListService.getCAListData()
+    loadCAList(params) {
+        this.domain.query = params;
+        this.caListGridData = this.dataService.queryCAList(params)
             .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                $log.info('loadCAList Received: ', data);
+                if (data.data.message) {
+                    this.$state.go('error', { data: data.data.message });                    
                 }else{
-                    this.caListGridData = data.caresponseDTO;
-                    this.caPwadmin = data.caPwadmin;
+                    $log.info("loadCAList.messageType: " + data.data.messageType);
+                    this.caListGridData = data.data.caresponseDTO;
+                    this.caPwadmin = data.data.caPwadmin;
                     this.domain.setCaPwadmin(this.caPwadmin);
-                    // this.domain.setCAList(this.caListGridData);
+                    //this.domain.setCAList(this.caListGridData);
                 }
             });
     }
+
+    //  loadCAListGrid() {
+    //     this.caListGridData = this.caListService.getCAListData()
+    //         .then(data => {
+    //             $log.info('loadCAListGrid Received: ', data);
+    //             if (data.message) {
+    //                 this.$state.go('error', { data: data.message });                    
+    //             }else{
+    //                 $log.info("loadCAListGrid.messageType: " + data.messageType);
+    //                 this.caListGridData = data.caresponseDTO;
+    //                 this.caPwadmin = data.caPwadmin;
+    //                 this.domain.setCaPwadmin(this.caPwadmin);
+    //                 this.domain.setCAList(this.caListGridData);
+    //             }
+    //         });
+    // }
 
     //**Get all the data to process CA and store into domain for use in another tabs*/
     getCA(rowData){
