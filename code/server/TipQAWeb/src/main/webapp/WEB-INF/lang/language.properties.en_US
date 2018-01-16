@@ -1426,6 +1426,9 @@ DATE_IS_ON = Is on
 DATE_IS_BETWEEN = Is between
 DATE_IN_LAST = In past days
 DATE_IN_NEXT = In next days
+DATE_BEFORE_RANGE = Before x to y days
+DATE_AFTER_RANGE = After x to y days
+DATE_AROUND_RANGE = Before x to after y days
 
 # Supplier Comm Admin
 SUPPLIER_COMM_ADMIN = Supplier Communication Admin

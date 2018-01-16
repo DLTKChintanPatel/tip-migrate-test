@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,14 +19,16 @@ public class QueryOptionsDTO {
     private List<String> joins;
     private List<String> criteria;
     private Map<String,List> lists;
+    private Map<String,Date> dates;
     
     public QueryOptionsDTO() {
         this.joins = new ArrayList();
         this.criteria = new ArrayList();
-        this.lists = new HashMap();
+        this.lists = new HashMap<>();
+        this.dates = new HashMap<>();
     }
     
-    public QueryOptionsDTO(List<String> joins, List<String> criteria, Map<String,List> variables) {
+    public QueryOptionsDTO(List<String> joins, List<String> criteria, Map<String,List> variables, Map<String,Date> dates) {
         if ( joins != null ) {
             this.joins = joins;
         } else {
@@ -40,6 +43,11 @@ public class QueryOptionsDTO {
             this.lists = variables;
         } else {
             this.lists = new HashMap();
+        }
+        if ( dates != null ) {
+            this.dates = dates;
+        } else {
+            this.dates = new HashMap();
         }
     }
     
@@ -61,7 +69,7 @@ public class QueryOptionsDTO {
         return joins;
     }
 
-    public void setJoins(List joins) {
+    public void setJoins(List<String> joins) {
         this.joins = joins;
     }
 
@@ -69,7 +77,7 @@ public class QueryOptionsDTO {
         return criteria;
     }
 
-    public void setCriteria(List criteria) {
+    public void setCriteria(List<String> criteria) {
         this.criteria = criteria;
     }
 
@@ -81,4 +89,13 @@ public class QueryOptionsDTO {
         this.lists = lists;
     }
 
+    public Map<String, Date> getDates() {
+        return dates;
+    }
+
+    public void setDates(Map<String, Date> dates) {
+        this.dates = dates;
+    }
+
+    
 }
