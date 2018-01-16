@@ -1,0 +1,128 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+
+class CommodityFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'commodityFindForm';
+        this.dataService = dataService
+        this.scope = $scope;
+        this.commodityListGridContainer = 'commodityListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.commodityListGridConfig = this.getCommodityListGridConfig();
+        this.commodityListGridData = [];
+        this.findForm ={}
+        this.isOKDisabled = false
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findCommodities(){
+        openTab(event, 'findCommodityQueryResult')
+        this.commodityListGridData = [];
+        let params ={
+            description: this.findForm.description,
+            commodityCode: this.findForm.commodityCode ? this.findForm.commodityCode.toUpperCase(): this.findForm.commodityCode,
+        }
+        this.dataService.getCommodityList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.commodityListGridData = data.data.commodityCodeList;
+                if(!this.commodityListGridData || !(this.commodityListGridData.length > 0) ){
+                    this.isOKDisabled = true
+                }
+            }
+        });
+    }
+
+    getCommodityListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getCommodityListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['selection'] = {
+            mode: "multiple"
+        }
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.commodityListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.commodityRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.commodityRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getCommodityListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'commRefNum',
+                caption: 'Commodity Code'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'commDesc',
+                caption: 'Description'
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: 'Business Unit'
+            }
+            
+        ];
+        return columns;
+    }
+
+    clickCommodityOkFunction(){
+        let dataGrid = getGridInstance(this.commodityListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        parentScope.commodityFindFormGridClickOK(selectedRows)
+        
+    }
+
+    commodityGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.commodityRowData = {}
+    }
+
+}
+
+export function openCommodityFindForm(pageScope){
+    
+    openTab(event, 'findCommodityQuery')
+    parentScope = pageScope;
+    // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
+}
+
+export default CommodityFindFormController;

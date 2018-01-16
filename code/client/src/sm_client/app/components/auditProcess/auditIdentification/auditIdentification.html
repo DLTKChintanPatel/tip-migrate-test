@@ -102,10 +102,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" ng-click="">
+                                            <button class="btn btn-default" ng-click="vm.insertCommodityCode()">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" ng-click="">
+                                            <button class="btn btn-default" ng-click="vm.deleteCommodityCode()">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -139,10 +139,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" ng-click="">
+                                            <button class="btn btn-default" ng-click="vm.insertPartNumber()">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" ng-click="">
+                                            <button class="btn btn-default" ng-click="vm.deletePartNumber()">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -187,3 +187,9 @@
         </div>
     </div>
 </div>
+
+<!-- Commodity Find Form -->
+<tipcommodityfindform lang='vm.vari[0]' pagescope='vm' ></tipcommodityfindform>
+
+<!-- Commodity Find Form -->
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>
