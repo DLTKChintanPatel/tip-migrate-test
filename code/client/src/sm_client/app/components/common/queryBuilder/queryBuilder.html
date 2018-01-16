@@ -1,4 +1,3 @@
-<div>
     <div class="panel-group margin-from-upperlower-divs" id="accordion" ng-if="vm.internalUser">
         <div class="col-sm-12 ">
             <div class="panel panel-default panel-border" id="panel1">
@@ -7,10 +6,10 @@
                         <a data-toggle="collapse" data-target="#collapseOne" class="collapsed" ng-click="vm.isQueryBuilderExpanded = !vm.isQueryBuilderExpanded;" ng-disabled="vm.SupplierQueryViewOnly">{{vm.lang.QUERY_BUILDER}}</a>
                         <div class="query-builder-action-controls" ng-if="vm.isQueryBuilderExpanded">
                             <button type="button" class="btn btn-md" ng-click="vm.openSaveQueryModal();">
-                                <icon class="fa fa-save"></icon>
+                                <i class="fa fa-save"></i>
                             </button>
                             <button type="button" class="btn btn-md" ng-click="vm.openDeleteQueryModal();" ng-disabled="vm.isDefault" ng-class="{ 'disable-cursor': vm.isDefault }">
-                                <icon class="fa fa-trash-o"></icon>
+                                <i class="fa fa-trash-o"></i>
                             </button>
                             <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.savedQueries"></select>
                             <span ng-if="vm.qbContext.useDefault">
@@ -28,7 +27,7 @@
                             <span class="glyphicon glyphicon-plus"></span>
                         </button>
                     </div>
-                    <div class="form-group col-xs-12 col-sm-6 col-md-4 col-sm-2" ng-repeat="element in vm.queryView">
+                    <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.queryView">
                         <tipqaui element="element" lang="vm.lang"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
@@ -40,7 +39,6 @@
             </div>
         </div>
     </div>
-</div>
 
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">

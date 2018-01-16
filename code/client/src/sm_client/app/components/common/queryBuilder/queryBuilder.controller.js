@@ -20,11 +20,11 @@ class QueryBuilderController extends ComponentController {
         this.valsrc = {};
         this.queryView = [];
         this.isQueryBuilderExpanded = false;
-        this.bindCounter = 1;
+        this.bindCounter = 0;
+        this.counter = 1;
         this.isQueryViewOnly = false;
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
         this.queryType = null;
-        this.accessName = null;
         this.useDefault = false;
         this.sortableOptionsQueryView = {
             connectWith: '#QueryParentId .tipitem',
@@ -77,6 +77,9 @@ class QueryBuilderController extends ComponentController {
                 this.setup = data.data;
                 
                 for ( var item of this.setup.fields ) {
+                    if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
+                        this.supplierField = item.id;
+                    }
                     var newc = { "id": item.id,
                              "name": this.lang[item.displayKey],
                              "group": this.lang[item.groupingKey],
@@ -109,7 +112,9 @@ class QueryBuilderController extends ComponentController {
                     this.getSupplierQuery();
                 }
                 // run the default
-                this.waitForDefaultQuery(this.$timeout, 1);
+                if ( this.qbContext.autoLoad ) {
+                    this.waitForDefaultQuery(this.$timeout, 1);
+                }
             } 
         });
     }
@@ -178,7 +183,7 @@ class QueryBuilderController extends ComponentController {
     applyQuery() {
         $log.info("applyQuery");
         if( this.validateQueryBuilderRequiredFields() ) {
-            var params = { queryType: this.queryType };
+            var params = { queryType: this.qbContext.queryType };
             $log.info("applyQuery: " + params);   
             var crit = this.captureConditions(); 
             let q = {
@@ -205,20 +210,25 @@ class QueryBuilderController extends ComponentController {
     }
 
     getSupplierQuery() {
-        var suppliers =  this.userData.suppliers;
         let query = {
             "id": -1,
             "name" : "defaultSupplier",
-            "isDefault": false,
-            "conditions" : [{
-                    "columnValue": 2,
-                    "operationValue": 10,
-                    "criteriaValue": suppliers
-                }
-            ]
+            "isDefault": false
         };
+        if ( this.supplierField == 2 ) {
+            var suppliers =  this.userData.suppliers;
+            query.conditions = [{
+                        "columnValue": this.supplierField,
+                        "operationValue": 10,
+                        "criteriaValue": suppliers
+                    }];
+            this.defaultQuery = query;
+            this.defaultQueryId = -1;
+        } else {
+            query.conditions = [];
+        }
         this.defaultQuery = query;
-        this.defaultQueryId = -1;
+            this.defaultQueryId = -1;
     }
     
     getColumnById(cid) {
@@ -256,7 +266,7 @@ class QueryBuilderController extends ComponentController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap[this.accessName].accessType == "V"){
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap[this.qbContext.accessName].accessType == "V"){
             this.setScreenViewOnly();
         }
     }
@@ -277,6 +287,7 @@ class QueryBuilderController extends ComponentController {
             isReadOnly: false,
             datasourceName: "colsrc",
             dropdownselection: "columns",
+            width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2',
             // bindValue: "column" + this.bindCounter,
             ngChangeEventName: "onColumnChange"
         },
@@ -288,18 +299,20 @@ class QueryBuilderController extends ComponentController {
             isVisible: true,
             isReadOnly: false,
             dataSourceName: "opsrc",
+            width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
             //dropdownselection: "ops",
             // bindValue: "operation" + this.bindCounter,
             ngChangeEventName: "onOperationChange",
         },
         criteria = {
             // id: this.counter++,
-            elementType: "QBinput",
+            //elementType: "QBinput",
             displayLabelID: "CRITERIA",
             isVisible: true,
             isReadOnly: false,
             isRequired: false,
             drawRedBorder: false,
+            width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
             // bindValue: "criteria" + this.bindCounter,
             ngClickEventName: "deleteCondition"
         };
@@ -321,6 +334,7 @@ class QueryBuilderController extends ComponentController {
                 columnField.defaultValue = item.columnValue;
                 columnField.dataSource = self.colsrc;
                 columnField.dataSource[columnField.bindValue] = columnField.defaultValue;
+                columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
 
                 let field = self.getColumnById(item.columnValue);
                 let opGroup = "op" + field.opGroup;
@@ -333,23 +347,59 @@ class QueryBuilderController extends ComponentController {
                 operationField.defaultValue = String(item.operationValue);
                 operationField.dataSource = self.opsrc;
                 operationField.dataSource[operationField.bindValue] = operationField.defaultValue;
+                operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+
+                let op = self.getOpById(item.operationValue);
+                $log.info("prepareUIFields op: " + op);
     
+               
                 let criteriaField = angular.copy(criteria);
                 criteriaField.id = self.counter++;
                 criteriaField.bindValue = "criteria" + self.bindCounter;
-                criteriaField.defaultValue = item.criteriaValue[0];
-                $log.info("criteriaField: " + item.criteriaValue[0]);
                 criteriaField.dataSource = self.valsrc;
-                criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                switch ( op.valType ) {
+                    case "date":
+                        criteriaField.elementType = "QBinputDate";
+                        break;
+                    case "number":
+                        criteriaField.elementType = "QBinputNumber";
+                        break;
+                    case "doubledate":
+                        criteriaField.elementType = "QBinputDoubledate";
+                        break;
+                    case "doublenumber":
+                        criteriaField.elementType = "QBinputDoublenumber";
+                        break;
+                    default:
+                        criteriaField.elementType = "QBinput";
+                        break;
+                }
+                switch ( op.valType ) {
+                    case "listtext":
+                        criteriaField.defaultValue = item.criteriaValue.join(',');
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                        break;
+                    case "doubledate":
+                    case "doublenumber":
+                        criteriaField.defaultValue2 = item.criteriaValue[1];
+                        criteriaField.bindValue2 = criteriaField.bindValue + "-2";
+                        criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
+                        // this rolls through to default to do the main fields
+                    default:
+                        criteriaField.defaultValue = item.criteriaValue[0];
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                        break;
+                }
+                criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
+                $log.info("criteriaField.length: " + item.criteriaValue.length);
                 
-                //self.queryView.push.apply(self.queryView, [ columnField, operationField, criteriaField ]);
                 self.queryView.push(columnField);
                 self.queryView.push(operationField);
                 self.queryView.push(criteriaField);
                 
             });
         }
-        this.assignUILayoutDataSources(this.queryView);
+        //this.assignUILayoutDataSources(this.queryView);
         this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
     }
 
@@ -412,7 +462,6 @@ class QueryBuilderController extends ComponentController {
         $log.info("selectQueryId: " + this.selectQueryId);
         this.currentQuery = this.getSavedQueryById(this.selectQueryId);
         this.currentQueryId = this.selectQueryId;
-        this.qbContext.ctx.domain.query = this.currentQuery;
         this.isDefault = this.currentQuery.isDefault;
         this.prepareUIFields();
         // this.triggerDependencyChangesForQuantityViewUiFields();
@@ -455,9 +504,6 @@ class QueryBuilderController extends ComponentController {
                     case "doublenumber":
                         element.elementType = "QBinputDoublenumber";
                         break;
-                    case "listtext":
-                        element.elementType = "QBinputListtext";
-                        break;
                     default:
                         element.elementType = "QBinput";
                         break;
@@ -470,6 +516,12 @@ class QueryBuilderController extends ComponentController {
     captureConditions() {
         $log.info("captureConditions");
         let conditions = [];
+        let delim = "[" + this.dataService.getListDelimiters() + "]";
+        $log.info("delim: " + delim);
+        let sreg = new RegExp(delim)
+        $log.info("sreg: " + sreg);
+
+        let self = this;
         
         let tempCondition = {};
         this.queryView.forEach(function (element, index) {
@@ -489,9 +541,41 @@ class QueryBuilderController extends ComponentController {
                     break;
                 case 2:
                     key = "criteriaValue";
-                    if (element.dataSource && element.dataSource[element.bindValue]) {
-                        tempCondition[key] = [(element.dataSource[element.bindValue])];
+                    let op = self.getOpById(tempCondition.operationValue);
+                    if ( op.valAllowed == "T" ) {
+                        switch ( op.valType ) {
+                            case "listtext":
+                                var result = [];
+                                let str = element.dataSource[element.bindValue];
+                                $log.info("str: " + str);
+                                let temp = str.split(sreg);
+                                temp.forEach(function(s){
+                                    $log.info("s: " + s);
+                                    if ( s.trim() ) {
+                                        result.push(s.trim());
+                                    }
+                                });
+                                tempCondition[key] = result;
+                                break;
+                            case "doubledate":
+                                tempCondition[key] = [self.dateToFrmtDate(element.dataSource[element.bindValue])];
+                                tempCondition[key].push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
+                                break;
+                            case "doublenumber":
+                                tempCondition[key] = [(element.dataSource[element.bindValue])];
+                                tempCondition[key].push(element.dataSource[element.bindValue2]);
+                                break;
+                            case "date":
+                                let tdate = element.dataSource[element.bindValue];
+                                let tstr = self.dateToFrmtDate(tdate);
+                                tempCondition[key] = [tstr];
+                                break;
+                            default:
+                                tempCondition[key] = [(element.dataSource[element.bindValue])];
+                                break;
+                        }
                     }
+                    
                     conditions.push(tempCondition);
                     tempCondition = {};
                     break;
@@ -531,51 +615,61 @@ class QueryBuilderController extends ComponentController {
     }
 
     addCondition() {
+        var self = this;
         $log.info('addCondition:counter: ', this.counter);
         this.bindCounter++;
-        this.queryView.push({
-                id: this.counter++,
-                elementType: "dropdownOper",
-                isRequired: true,
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "colsrc",
-                dataSource: this.colsrc,
-                dropdownselection: "columns",
-                bindValue: "column" + this.bindCounter,
-                ngChangeEventName: "onColumnChange"    
-            });
+        let columnField = {
+            id: this.counter++,
+            elementType: "dropdownOper",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            dataSourceName: "colsrc",
+            dataSource: this.colsrc,
+            dropdownselection: "columns",
+            bindValue: "column" + this.bindCounter,
+            width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2',
+            ngChangeEventName: "onColumnChange"    
+        };
+        columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+        this.queryView.push(columnField);
         
-        this.queryView.push({
-                id: this.counter++,
-                elementType: "dropdownOper",
-                isRequired: true,
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "opsrc",
-                dataSource: this.opsrc,
-                dropdownselection: "",
-                bindValue: "operation" + this.bindCounter,
-                ngChangeEventName: "onOperationChange"
-            });
+        let operationField = {
+            id: this.counter++,
+            elementType: "dropdownOper",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            dataSourceName: "opsrc",
+            dataSource: this.opsrc,
+            dropdownselection: "",
+            bindValue: "operation" + this.bindCounter,
+            width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
+            ngChangeEventName: "onOperationChange"
+        };
+        operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+        this.queryView.push(operationField);
         
-        this.queryView.push({
-                id: this.counter++,
-                elementType: "QBinput",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "valsrc",
-                dataSource: this.valsrc,
-                bindValue: "criteria" + this.bindCounter,
-                displayLabelID: "BLANK",
-                ngClickEventName: "deleteCondition"                
-            });
+        let criteriaField = {
+            id: this.counter++,
+            elementType: "QBinput",
+            isVisible: true,
+            isReadOnly: false,
+            isRequired: false,
+            drawRedBorder: false,
+            dataSourceName: "valsrc",
+            dataSource: this.valsrc,
+            bindValue: "criteria" + this.bindCounter,
+            displayLabelID: "BLANK",
+            width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+            ngClickEventName: "deleteCondition"                
+        };
+        criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
+        this.queryView.push(criteriaField);
        
     //    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     //let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-        this.assignUILayoutDataSources(this.queryView);
+        //this.assignUILayoutDataSources(this.queryView);
         this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
         $log.info('addCondition:counter: ', this.counter);
     }
@@ -749,6 +843,12 @@ class QueryBuilderController extends ComponentController {
             angular.element('#warningMess').modal('show');
         }
         return isValid;    
+    }
+
+    dateToFrmtDate(dateObj) {
+        let date = new Date(dateObj);
+        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+        return frmtDate;
     }
 
 }
