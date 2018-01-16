@@ -17,6 +17,7 @@ public class GDashboardChart implements Serializable{
 
     public GDashboardChart() { }
     
+    private Long gDashboardChartPK;
     private Long chartId;
     private String chartName;
     private Clob chart;
@@ -99,6 +100,15 @@ public class GDashboardChart implements Serializable{
         this.supplierDashboard = supplierDashboard;
     }
 
+    public Long getgDashboardChartPK() {
+        return gDashboardChartPK;
+    }
+
+    public void setgDashboardChartPK(Long gDashboardChartPK) {
+        this.gDashboardChartPK = gDashboardChartPK;
+    }
+
+    
     @Override
     public String toString() {
         return "GDashboardChart{" + "chartId=" + chartId + ", chartName=" + chartName + ", chart=" + chart + ", queryId=" + queryId + ", rStatus=" + rStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", internatDashboard=" + internatDashboard + ", supplierDashboard=" + supplierDashboard + '}';
