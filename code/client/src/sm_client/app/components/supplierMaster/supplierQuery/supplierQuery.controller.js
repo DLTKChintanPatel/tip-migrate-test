@@ -57,6 +57,7 @@ class SupplierQueryController extends SupplierMasterController {
             queryType: 'SM', 
             accessName: 'SRfrmSupplier3', 
             useDefault: true, 
+            autoLoad: true,
             loadFunction: this.loadSupplierList, 
             ctx: this
         };
