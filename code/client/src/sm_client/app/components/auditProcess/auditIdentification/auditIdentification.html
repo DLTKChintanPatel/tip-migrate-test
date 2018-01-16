@@ -31,7 +31,7 @@
                                             <button class="btn btn-default" ng-click="vm.openFindFormForPartGroup()">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" ng-click="">
+                                            <button class="btn btn-default" ng-click="" ng-disabled="">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -68,7 +68,7 @@
                                             <button class="btn btn-default" ng-click="vm.openFindFormForProcessCode()">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" ng-click="">
+                                            <button class="btn btn-default" ng-click="" ng-disabled="">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -102,10 +102,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" ng-click="vm.insertCommodityCode()">
+                                            <button class="btn btn-default" ng-click="vm.insertCommodityCode()" ng-disabled="vm.isAmSchedulingDisabled">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" ng-click="vm.deleteCommodityCode()">
+                                            <button class="btn btn-default" ng-click="vm.deleteCommodityCode()" ng-disabled="vm.isAmSchedulingDisabled">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -139,10 +139,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" ng-click="vm.insertPartNumber()">
+                                            <button class="btn btn-default" ng-click="vm.insertPartNumber()" ng-disabled="vm.isAmSchedulingDisabled">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" ng-click="vm.deletePartNumber()">
+                                            <button class="btn btn-default" ng-click="vm.deletePartNumber()" ng-disabled="vm.isAmSchedulingDisabled">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
