@@ -315,12 +315,13 @@ NC_SUMMARY = NC Summary
 NC_PO = NC PO
 NC_PO_LN = NC PO Line
 
+#ncIdentification.html
+NC_MODEL_NUMBER = End Use Part/Model Number
 
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
 SET_THE_INSPECTION_AND_NONCONFORMING_QUANTITIES_ASSOCIATED_WITH_THIS_NON_SERIALIZED_NONCONFORMANCE = Set the Inspection and Nonconforming Quantities associated with this Non-Serialized Nonconformance
-
 
 
 #ncReassign.html
