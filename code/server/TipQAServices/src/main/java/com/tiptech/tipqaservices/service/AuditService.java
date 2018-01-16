@@ -1234,7 +1234,6 @@ public class AuditService {
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         List<Object[]> objectList = auditDAO.getAmAuditToPartNumTab(request.getAmsn(), userInfo.getBusinessUnit());
         List<AmAuditToPn> amAuditToPnListFromDb = loadAmAuditToPartNumber(objectList);
-        List<AmAuditToPn> updatedListOfAmAuditToPn = new ArrayList<>();
         for(AmAuditToPn amAuditToPnRecord : amAuditToPnList){
             AmAuditToPn fectchedAmAuditToPn = null;
             AmAuditToPn amAuditToPnUpdate = null;
@@ -1257,9 +1256,6 @@ public class AuditService {
                 amAuditToPnUpdate = updatesAmAuditToPn;    
             }
             if (!canSave) {
-                updatedListOfAmAuditToPn.add(amAuditToPnUpdate);
-            }
-            if (!canSave) {
                 continue;
             }
             
@@ -1267,9 +1263,10 @@ public class AuditService {
                 amAuditToPnUpdate.setDateModified(dateUtils.getCurrentDBDate());
                 auditDAO.saveAuditToPartNumberData(amAuditToPnUpdate);
             }
-            updatedListOfAmAuditToPn.add(amAuditToPnUpdate);
         }
-        response.setAmAuditToPnList(updatedListOfAmAuditToPn);
+        List<Object[]> objectArrayList = auditDAO.getAmAuditToPartNumTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToPn> updatedAmAuditToPnListFromDb = loadAmAuditToPartNumber(objectArrayList);
+        response.setAmAuditToPnList(updatedAmAuditToPnListFromDb);
         return response;
     }
     
@@ -1292,7 +1289,7 @@ public class AuditService {
         return response;
     }
     
-    public AmAuditToPartNumberSaveOrDeleteRequestDTO deleteAmAuditToPn(AmAuditToPartNumberSaveOrDeleteRequestDTO request) throws SQLException{
+    public AmAuditToPartNumberSaveOrDeleteRequestDTO deleteAmAuditToPartNumber(AmAuditToPartNumberSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToPartNumberSaveOrDeleteRequestDTO response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
         List<AmAuditToPn> amAuditToPnList = request.getAmAuditToPnList();
         for(AmAuditToPn element : amAuditToPnList){

@@ -653,6 +653,13 @@ public class ItemDAO extends BaseDAO {
                 cr.add(Restrictions.eq("partNumber", partNumber));
             }
         }
+        if(!StringHelper.isNullorEmpty(request.getPartDesc())){
+            if(request.getPartDesc().contains("%") || request.getPartDesc().contains("_")){
+                cr.add(Restrictions.like("partDesc", request.getPartDesc()));
+            }else{
+                cr.add(Restrictions.eq("partDesc", request.getPartDesc()));
+            }
+        }
         if(!StringHelper.isNullorEmpty(commodityCode)){
             if(commodityCode.contains("%") || commodityCode.contains("_")){
                 cr.add(Restrictions.like("commRefNum", commodityCode));
