@@ -108,6 +108,14 @@ PART_GROUP = Part Group
 PART_GROUP_DESCRIPTION = Description
 PART_NUMBER_DESCRIPTION = Description
 PROJECT_DESC = Project Description
+MAKE = Make
+BUY = Buy
+RI_PLANNING_REQUIRED = RI Planning Required
+RI_PLANNING = RI Planning
+ITEM_TYPE = Item Type
+ENGINEERING = Engineering
+MANUFACTURING = Manufacturing
+PHANTOM = Phantom
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -1428,6 +1436,9 @@ DATE_IS_ON = Is on
 DATE_IS_BETWEEN = Is between
 DATE_IN_LAST = In past days
 DATE_IN_NEXT = In next days
+DATE_BEFORE_RANGE = Before x to y days
+DATE_AFTER_RANGE = After x to y days
+DATE_AROUND_RANGE = Before x to after y days
 
 # Supplier Comm Admin
 SUPPLIER_COMM_ADMIN = Supplier Communication Admin

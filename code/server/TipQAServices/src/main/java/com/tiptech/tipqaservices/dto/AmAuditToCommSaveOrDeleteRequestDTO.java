@@ -6,13 +6,14 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
-public class AmAuditToCommSaveRequestDTO {
+public class AmAuditToCommSaveOrDeleteRequestDTO extends BaseDTO{
     private List<AmAuditToComm> amAuditToCommList;
     private long amsn;
 

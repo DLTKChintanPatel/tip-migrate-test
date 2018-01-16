@@ -100,16 +100,16 @@ public class QueryService {
     
     public QueryOptionsDTO processQuery(String queryType, String conditions) {
         logger.debug("conditions: " + conditions);
-        QueryOptionsDTO response = new QueryOptionsDTO();
         List<String> joins = new ArrayList();
         List<String> criteria = new ArrayList();
         Map<String,List> variables = new HashMap<>();
+        Map<String,Date> dates = new HashMap<>();
         String busUnit = userInfo.getBusinessUnit();
         int varCnt = 0;
         Set<String> tj = new HashSet();
         
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        DateFormat df2 = new SimpleDateFormat("yyyyMMdd");
+        Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
         
         try {
             StringReader sr = new StringReader(conditions);
@@ -151,7 +151,7 @@ public class QueryService {
                 if ( "T".equals(op.getValueAllowed()) ) {
                     if ( "listtext".equals(op.getValueType()) ) {
                         varCnt++;
-                        key = "QC" + Integer.toString(varCnt);
+                        key = "QB" + Integer.toString(varCnt);
                         variables.put(key, value);
                     }
                 }
@@ -168,6 +168,7 @@ public class QueryService {
                 Date dres2;
                 int shift;
                 int shift2;
+                
                 if ( value != null && value.size() > 0 ) {
                     if ( key != null ) {
                         temp = ":" + key;
@@ -185,54 +186,93 @@ public class QueryService {
                             case "date":
                                 switch ( op.getValueType() ) {
                                     case "date":
+                                        // opGroup: date, valueType: date
                                         switch( op.getId() ) {
                                             case "101":
+                                                // opGroup: date, valueType: date, opId: 101
                                                 ds = value.get(0).toString();
                                                 dres =  df.parse(ds);
-                                                temp = df2.format(dres);
-                                                temp2 = df2.format(DateUtils.addDays(dres, 1));
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres);
+                                                temp = ":" + key;
+                                                dres2 = DateUtils.addDays(dres, 1);
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres2);
+                                                temp2 = ":" + key;
                                                 break;
                                             default:
                                                 ds = value.get(0).toString();
                                                 dres =  df.parse(ds);
-                                                temp = df2.format(dres);
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres);
+                                                temp = ":" + key;
                                                 break;
                                         }
                                         break;
-                                    case "doubledate":                             
+                                    case "doubledate":   
+                                        // opGroup: date, valueType: doubledate
                                         ds = value.get(0).toString();
                                         dres =  df.parse(ds);
-                                        temp = df2.format(dres);
+                                        varCnt++;
+                                        key = "QB" + Integer.toString(varCnt);
+                                        dates.put(key, dres);
+                                        temp = ":" + key;
                                         ds2 = value.get(1).toString();
                                         dres2 =  df.parse(ds2);
-                                        temp2 = df2.format(dres2);
+                                        varCnt++;
+                                        key = "QB" + Integer.toString(varCnt);
+                                        dates.put(key, dres2);
+                                        temp2 = ":" + key;
                                         break;    
                                     case "number":
+                                        // opGroup: date, valueType: number
                                         switch( op.getId() ) {
                                             case "105":
+                                                // opGroup: date, valueType: number, opId: 105
                                                 ds = value.get(0).toString();
                                                 shift = Integer.parseInt(ds);
                                                 shift = ( shift > 0 ? shift * -1 : shift );
-                                                dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
-                                                temp = df2.format(DateUtils.addDays(dres, shift));
-                                                temp2 = df2.format(DateUtils.addDays(dres, 1));
+                                                dres = DateUtils.addDays(today, shift);
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres);
+                                                temp = ":" + key;
+                                                dres2 = DateUtils.addDays(today, 1);
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres2);
+                                                temp2 = ":" + key;
                                                 break;
                                             case "106":
-                                                dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                                // opGroup: date, valueType: number, opId: 106
                                                 ds = value.get(0).toString();
                                                 shift = Integer.parseInt(ds);
                                                 shift = ( shift < 0 ? shift * -1 : shift );
-                                                temp = df2.format(dres);
-                                                temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                                dres = today;
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres);
+                                                temp = ":" + key;
+                                                dres2 = DateUtils.addDays(today, shift);
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres2);
+                                                temp2 = ":" + key;
                                                 break;
                                             default:
+                                                // opGroup: date, valueType: number, opId: --
                                                 temp = value.get(0).toString();
                                                 break;
                                         }
+                                        break;
                                     case "doublenumber":
+                                        // opGroup: date, valueType: doublenumber
                                         switch ( op.getId() ) {
                                             case "107":
-                                                dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                                // opGroup: date, valueType: doublenumber, opId: 107
                                                 ds = value.get(0).toString();
                                                 shift = Integer.parseInt(ds);
                                                 shift = ( shift > 0 ? shift * -1 : shift );
@@ -240,15 +280,23 @@ public class QueryService {
                                                 shift2 = Integer.parseInt(ds2);
                                                 shift2 = ( shift2 > 0 ? shift2 * -1 : shift2 );
                                                 if (shift2 > shift) {
-                                                    temp = df2.format(DateUtils.addDays(dres, shift));
-                                                    temp2 = df2.format(DateUtils.addDays(dres, shift2));
+                                                    dres = DateUtils.addDays(today, shift);
+                                                    dres2 = DateUtils.addDays(today, shift2);
                                                 } else {
-                                                    temp = df2.format(DateUtils.addDays(dres, shift2));
-                                                    temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                                    dres =DateUtils.addDays(today, shift2);
+                                                    dres2 = DateUtils.addDays(today, shift);
                                                 }
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres);
+                                                temp = ":" + key;
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres2);
+                                                temp2 = ":" + key;
                                                 break;
                                             case "108":
-                                                dres = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+                                                // opGroup: date, valueType: doublenumber, opId: 108
                                                 ds = value.get(0).toString();
                                                 shift = Integer.parseInt(ds);
                                                 shift = ( shift < 0 ? shift * -1 : shift );
@@ -256,32 +304,58 @@ public class QueryService {
                                                 shift2 = Integer.parseInt(ds2);
                                                 shift2 = ( shift2 < 0 ? shift2 * -1 : shift2 );
                                                 if (shift2 > shift) {
-                                                    temp = df2.format(DateUtils.addDays(dres, shift));
-                                                    temp2 = df2.format(DateUtils.addDays(dres, shift2));
+                                                    dres = DateUtils.addDays(today, shift);
+                                                    dres2 = DateUtils.addDays(today, shift2);
                                                 } else {
-                                                    temp = df2.format(DateUtils.addDays(dres, shift2));
-                                                    temp2 = df2.format(DateUtils.addDays(dres, shift));
+                                                    dres = DateUtils.addDays(today, shift2);
+                                                    dres2 = DateUtils.addDays(today, shift);
                                                 }
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres);
+                                                temp = ":" + key;
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres2);
+                                                temp2 = ":" + key;
                                                 break;
                                             default:
-                                                temp =  value.get(0).toString();
-                                                temp2 = value.get(1).toString();
+                                                // opGroup: date, valueType: doublenumber, opId: --
+                                                ds = value.get(0).toString();
+                                                shift = Integer.parseInt(ds);
+                                                shift = ( shift > 0 ? shift * -1 : shift );
+                                                ds2 = value.get(1).toString();
+                                                shift2 = Integer.parseInt(ds2);
+                                                shift2 = ( shift2 < 0 ? shift2 * -1 : shift2 );
+                                                dres = DateUtils.addDays(today, shift);
+                                                dres2 = DateUtils.addDays(today, shift2);
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres);
+                                                temp = ":" + key;
+                                                varCnt++;
+                                                key = "QB" + Integer.toString(varCnt);
+                                                dates.put(key, dres2);
+                                                temp2 = ":" + key;
                                                 break;
-                                        }
+                                        } // end date / doublenumber
                                         break;
                                     default:
                                         ds = value.get(0).toString();
                                         dres =  df.parse(ds);
-                                        temp = df2.format(dres);
+                                        varCnt++;
+                                        key = "QB" + Integer.toString(varCnt);
+                                        dates.put(key, dres);
+                                        temp = ":" + key;
                                         break;
-                                }
+                                } // end of opgroup = date
+                                break;
                             default:
                                 temp = ((String) value.get(0)).replace("'", "''");
-                        }
+                                break;
+                        } // end of switch on opGroup 
                     }
-                    if ( !StringUtils.isEmpty(temp2) ) {
-                        template = template.replace("snip2", temp2);
-                    }
+                    template = template.replace("snip2", temp2);
                     template = template.replace("snip", temp);
                 }
                 newCrit.append(template);
@@ -298,7 +372,7 @@ public class QueryService {
             joins.add(temp);
         }
         
-        QueryOptionsDTO result = new QueryOptionsDTO(joins, criteria, variables);
+        QueryOptionsDTO result = new QueryOptionsDTO(joins, criteria, variables, dates);
         return result;
     }
 }
