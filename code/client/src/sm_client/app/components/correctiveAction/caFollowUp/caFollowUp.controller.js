@@ -808,7 +808,7 @@ class CaFollowUpController extends CorrectiveActionController {
 
     updateNcRecordFieldAfterReassign(caRecord){
         this.caRecord.whoModified = caRecord.whoModified
-        this.caRecord.dateModified = caRecord.dataModified
+        this.caRecord.dateModified = caRecord.dateModified
         this.caRecord.revision = caRecord.revision
         this.caRecord.nextEscDate = caRecord.nextEscDate
         this.caRecord.lastEscLoginId = caRecord.lastEscLoginId

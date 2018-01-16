@@ -2,11 +2,12 @@
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
-import {getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import {getToolBarConfig, initGridStateStoring, getGridInstance  } from '../../grid/grid.controller';
+import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller' 
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller' 
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller'
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
-
 
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
@@ -20,6 +21,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.params = this.domain.getAuditIdentificationParams();
         this.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly)? true : false);
         this.lookUp = {};
+        this.openCommodityFindForm = openCommodityFindForm
 
 		//Check if fromState is Ui configuration state, if it is, load data without data
         if(this.auditParams){
@@ -627,6 +629,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.loadUILayout(data.amRecord.auditType)
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
     }
+
     setProcessCodeListGridAndData(vari) {
         this.gridContainerForProcessCodeList = this.enums.AUDIT_PROCESS_CODE_GRID_CONTAINER;
         this.processCodeListGenericName = this.enums.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
@@ -690,6 +693,160 @@ class AuditIdentificationController extends AuditProcessController {
     }
     clickHideWarning() {
         angular.element('#warningMess').modal('hide');
+    }
+
+    //Commodity Code tab
+    insertCommodityCode(){
+        angular.element('#commodityQuery').modal('show');
+        openCommodityFindForm(this)
+    }
+
+    commodityFindFormGridClickOK(selectedRows){
+        angular.element('#commodityQuery').modal('hide');
+        //valid
+        if(selectedRows){
+            let isCommodityExist = false
+            let duplicateCode = ""
+            parentLoop: for(let j=0;j<selectedRows.length ;j++){
+            childLoop:    for(let i=0;i<this.commodityCodeListData.length; i++){
+                        if(selectedRows[j].commRefNum == this.commodityCodeListData[i].commRefNum){
+                            isCommodityExist = true
+                            duplicateCode = selectedRows[j].commRefNum
+                            break parentLoop;
+                        }
+                    }
+            }
+
+            if(isCommodityExist){
+                this.warningMessage = "A duplicate Commodity Code already exist in the database. Please re re-enter."
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                // save grid data
+                for(let i =0;i<selectedRows.length;i++){
+                    let element = {
+                        commRefNum: selectedRows[i].commRefNum,
+                        whoModified: this.userData.loginId,
+                        dateModified: null,
+                        amsn: this.auditIdentificationData.amRecord.amsn,
+                        businessUnit: this.userData.businessUnit,
+                        origBusinessUnit: selectedRows[i].businessUnit
+                    }
+                    this.commodityCodeListData.push(element)
+                }
+                let params = {
+                    amAuditToCommList: this.commodityCodeListData,
+                    amsn: this.auditIdentificationData.amRecord.amsn
+                }
+                this.auditIdentificationService.saveAmAuditToCommodity(params).then(data =>{
+                    if(data.message){
+                        this.warningMessage = data.message
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.commodityCodeListData = data.amAuditToCommList
+                    }
+                })
+            }
+        }
+    }
+
+    deleteCommodityCode(){
+        let dataGrid = getGridInstance(this.gridContainerForCommodityCodeList);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows){
+            let params = {
+                amAuditToCommList: selectedRows,
+                amsn: this.auditIdentificationData.amRecord.amsn
+            }
+            this.auditIdentificationService.deleteAmAuditToCommodity(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.commodityCodeListData = data.amAuditToCommList
+                }
+            })
+        }
+    }
+
+    // Part Number tab
+
+    insertPartNumber(){
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this)
+    }
+
+    partNumberFindFormGridClickOK(selectedRows){
+        angular.element('#partNumberQuery').modal('hide');
+        //valid
+        if(selectedRows){
+            let isPartNumberExist = false
+            let duplicatePn = ""
+            parentLoop: for(let j=0;j<selectedRows.length ;j++){
+            childLoop:    for(let i=0;i<this.partNumberListData.length; i++){
+                        if(selectedRows[j].partNumber == this.partNumberListData[i].partNumber){
+                            isPartNumberExist = true
+                            duplicatePn = selectedRows[j].partNumber
+                            break parentLoop;
+                        }
+                    }
+            }
+
+            if(isPartNumberExist){
+                this.warningMessage = "A duplicate Part Number already exist in the database. Please re-enter."
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                // save grid data
+                for(let i =0;i<selectedRows.length;i++){
+                    let element = {
+                        partNumber: selectedRows[i].partNumber,
+                        partRevision: selectedRows[i].partRevision,
+                        whoModified: this.userData.loginId,
+                        dateModified: null,
+                        amsn: this.auditIdentificationData.amRecord.amsn,
+                        businessUnit: this.userData.businessUnit,
+                        origBusinessUnit: selectedRows[i].businessUnit
+                    }
+                    this.partNumberListData.push(element)
+                }
+                let params = {
+                    amAuditToPnList: this.partNumberListData,
+                    amsn: this.auditIdentificationData.amRecord.amsn
+                }
+                this.auditIdentificationService.saveAmAuditToPartNumber(params).then(data =>{
+                    if(data.message){
+                        this.warningMessage = data.message
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.partNumberListData = data.amAuditToPnList
+                    }
+                })
+            }
+        }
+    }
+    
+    deletePartNumber(){
+        let dataGrid = getGridInstance(this.gridContainerForPartNumberList);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows){
+            let params = {
+                amAuditToPnList: selectedRows,
+                amsn: this.auditIdentificationData.amRecord.amsn
+            }
+            this.auditIdentificationService.deleteAmAuditToPartNumber(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.partNumberListData = data.amAuditToPnList
+                }
+            })
+        }
     }
 
     unlockAudit(cleanup) {

@@ -8,7 +8,7 @@ class AmCommodityQueryService
     }
 
     getCommodityListForCommToCommonRel(request){
-        return this.dataService.getCommodityListForCommToCommonRel(request).then(result => result.data);
+        return this.dataService.getCommodityList(request).then(result => result.data);
     }
 
 

@@ -11,6 +11,22 @@ class AuditIdentificationService
         return this.dataService.getAuditIdentificationData(request).then(result => result.data);
     }
 
+    saveAmAuditToCommodity(request){
+        return this.dataService.saveAmAuditToCommodity(request).then(result => result.data);
+    }
+
+    deleteAmAuditToCommodity(request){
+        return this.dataService.deleteAmAuditToCommodity(request).then(result => result.data);
+    }
+
+    saveAmAuditToPartNumber(request){
+        return this.dataService.saveAmAuditToPartNumber(request).then(result => result.data);
+    }
+
+    deleteAmAuditToPartNumber(request){
+        return this.dataService.deleteAmAuditToPartNumber(request).then(result => result.data);
+    }
+
     getProcessCodeListGridColumns(lang) {
         let columns = [
             {
