@@ -38,6 +38,7 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -436,5 +437,19 @@ public class CorrectiveActionController {
         } 
         
         return response;   
+    }
+    
+    @RequestMapping(value = "/ca/createLinkedCAFromAM", method = RequestMethod.PUT)
+    public @ResponseBody CorrectiveActionResponseDTO createLinkedCaFromAM(@RequestBody CreateLinkedCAFromAMRequestDTO req){
+        CorrectiveActionResponseDTO response = null;
+        try {
+//            response = correctiveActionService.createOrUpdate(req);
+        } catch (Exception e) {
+            response = new CorrectiveActionResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
 }

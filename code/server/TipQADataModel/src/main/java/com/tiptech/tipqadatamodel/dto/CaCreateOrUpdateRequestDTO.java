@@ -24,6 +24,8 @@ public class CaCreateOrUpdateRequestDTO {
     private boolean isCaDeleting;
     
     private long typeRev;
+    private String modLinkFrom;
+    private String modLinkSn;
     private long casn;
     private String businessUnit;
     private String caSummary;
@@ -61,6 +63,11 @@ public class CaCreateOrUpdateRequestDTO {
     private String siteCode;
     private String caRev;
     private String caWhoResp;
+    private String caLocation;
+    private String caFactoryCode;
+    private String fracasIdentifier;
+    private String caProject;
+    private String caProgramCode;
     
     //followup request
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -99,6 +106,22 @@ public class CaCreateOrUpdateRequestDTO {
     private String isFollowupAttachmentRevised;
     private String followupText;
     private String effectivenessText; 
+
+    public String getModLinkFrom() {
+        return modLinkFrom;
+    }
+
+    public void setModLinkFrom(String modLinkFrom) {
+        this.modLinkFrom = modLinkFrom;
+    }
+
+    public String getModLinkSn() {
+        return modLinkSn;
+    }
+
+    public void setModLinkSn(String modLinkSn) {
+        this.modLinkSn = modLinkSn;
+    }
     
     public long getTypeRev() {
         return typeRev;

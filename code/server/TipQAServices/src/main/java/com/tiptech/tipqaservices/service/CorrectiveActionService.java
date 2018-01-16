@@ -87,6 +87,7 @@ import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
+import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -1621,4 +1622,24 @@ public class CorrectiveActionService {
         return response;
     }
     
+    public CorrectiveActionResponseDTO createLinkedCAFromAM(CreateLinkedCAFromAMRequestDTO request)throws Exception {
+        CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
+        CaCreateOrUpdateResponseDTO createdCaInfo = createOrUpdate(request.getCaRecordDataInfo());
+        CalineDListDTO calineDListDTO = new CalineDListDTO();
+            calineDListDTO.setCasn(createdCaInfo.getCaRecord().getCasn());
+            calineDListDTO.setLoginId(userInfo.getLoginId());
+            calineDListDTO.setBusinessUnit(userInfo.getBusinessUnit());
+            saveDiscrepancy(calineDListDTO);
+        CorrectiveActionRequestDTO caRecordRequest =  new CorrectiveActionRequestDTO();
+            caRecordRequest.setBusinessUnit(userInfo.getBusinessUnit());
+            caRecordRequest.setCaType(createdCaInfo.getCaRecord().getCaType());
+            caRecordRequest.setTypeRev(createdCaInfo.getCaRecord().getTypeRev());
+            caRecordRequest.setCasn(createdCaInfo.getCaRecord().getCasn());
+            caRecordRequest.setIsCaViewOnly(Boolean.FALSE);
+            caRecordRequest.setLoginId(userInfo.getLoginId());
+            caRecordRequest.setSiteCode(createdCaInfo.getCaRecord().getSiteCode());
+            caRecordRequest.setSupplierNumber(createdCaInfo.getCaRecord().getCaSupplier());
+        response = getCorrectiveAction(caRecordRequest);
+        return response;
+    }
 }
