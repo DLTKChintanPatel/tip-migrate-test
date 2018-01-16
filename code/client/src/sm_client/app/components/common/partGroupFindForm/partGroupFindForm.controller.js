@@ -1,0 +1,119 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+
+class PartGroupFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'partGroupFindForm';
+        this.dataService = dataService
+        this.partGroupListGridContainer = 'partGroupListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.partGroupListGridConfig = this.getPartGroupListGridConfig();
+        this.partGroupListGridData = [];
+        this.findForm ={}
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findPartGroup(){
+        openTab(event, 'findPartGroupQueryResult')
+
+        this.partGroupListGridData = [];
+        let params ={
+            partGroup:this.findForm.partGroup,
+            description:this.findForm.description,
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.findPartGroupList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.partGroupListGridData = data.data.partGroupList;
+            }
+        });
+    }
+
+    getPartGroupListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getPartGroupListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.partGroupListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.partGroupRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.partGroupRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getPartGroupListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'partGroup',
+                caption: lang.PART_GROUP,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partGroupDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT,
+            },
+        ]
+
+        return columns;
+    }
+
+    partGroupGridClickOK(){
+        parentScope.partGroupFindFormGridClickOK(this.partGroupRowData.partGroup);  
+    }
+
+    partGroupGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.partGroupRowData = {}
+    }
+
+    
+
+}
+
+export function openPartGroupFindForm(pageScope){
+    openTab(event, 'findPartGroupQuery')
+    parentScope = pageScope;
+}
+
+export default PartGroupFindFormController;

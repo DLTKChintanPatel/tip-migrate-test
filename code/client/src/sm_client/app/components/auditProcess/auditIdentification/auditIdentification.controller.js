@@ -5,11 +5,14 @@ import GridController from '../../grid/grid.controller';
 import {getToolBarConfig, initGridStateStoring, getGridInstance  } from '../../grid/grid.controller';
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller' 
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller' 
+import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller'
+import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
+import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
         super('auditIdentification', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
-
+        this.name = 'auditIdentification';
         this.auditParams = $stateParams.auditDTO;
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
@@ -218,6 +221,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(standardView);
         this.assignUILayoutDataSources(adminDrawerView);
+       
     }
     /** saveUILayout takes the current audit type and saves the 3 ui views to the server. */
     saveUILayout(auditType) {
@@ -243,6 +247,11 @@ class AuditIdentificationController extends AuditProcessController {
                 angular.element('#warningMess').modal('show');
             }
         });
+    }
+    insertMemoText(){
+        openMemoTextFindForm(this);
+        angular.element("#memoTextQuery").modal("show");
+        
     }
 
     saveConfiguration() {
@@ -373,8 +382,10 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 2,
-                elementType: "attachmentbarWithTextarea",
+                elementType: "attachmentbarWithTextareaAndButton",
                 displayLabelID: "STANDARD_AUDIT_OBJECTIVE",  //"Standard Audit Objective",
+                displayButtonID:"INSERT",
+                ngClickEventName: "insertMemoText",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData",
@@ -857,6 +868,60 @@ class AuditIdentificationController extends AuditProcessController {
         $log.info('params: ' + params);
         this.dataService.unlockAudit(params, cleanup);
     }
+
+    openFindFormForProcessCode(){
+        openProcessCodeFindForm(this);
+        angular.element("#processCodeQuery").modal("show");
+        console.log(this.processCodeListData);
+    }
+
+    processCodeFindFormGridClickOK(processCode){
+        
+
+        angular.element("#processCodeQuery").modal("toggle");
+    }
+
+    openFindFormForPartGroup(){
+        openPartGroupFindForm(this);
+        angular.element("#partGroupQuery").modal("show");
+    }
+
+    partGroupFindFormGridClickOK(selectedRows){
+        angular.element("#partGroupQuery").modal("toggle");
+        //valid
+        if(selectedRows){
+            let isPartGroupExist = false
+            let duplicateGroup = ""
+            parentLoop: for(let j=0;j<selectedRows.length;j++){
+            childLoop:      for(let i=0;i<this.partGroupListData.length; i++){
+                        if(selectedRows[j].processCode == this.partGroupListData[i].processCode){
+                            isPartGroupExist = true
+                            duplicateGroup = selectedRows[j].partGroup
+                            break parentLoop;
+                        }
+                }    
+            }
+
+            if(isPartGroupExist){
+                this.warningMessage = "A duplicate Part Grouop already exists in the database. Please re-enter."
+                angular.element("#warningMess").modal("show");
+
+            }
+            else{
+                //save grid data
+                for(let i=0;i<selectedRows.length;i++){
+                    let element = {
+
+                    }
+                    this.partGroupListData.push(element)
+                }
+            }
+        
+
+        }
+        
+    }
+
 }
 
 export default AuditIdentificationController;

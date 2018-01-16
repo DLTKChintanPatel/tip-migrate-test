@@ -1152,6 +1152,22 @@ class DataService {
         return this.doPut('audit/amSchedulingTypeSelect', params);
     }
 
+    findProcessCodeList(params){
+        return this.doPut('audit/getProcessCodeListForProcessCodesToCommonCritRel', params);
+    }
+
+    saveProcessCodeList(params){
+        return this.doPut('audit/amProcessToCommonCritSaveOrUpdate', params);
+    }
+
+    findPartGroupList(params){
+        return this.doPut('/audit/getPartGroupListForPartGroupToCommonCritRel', params);
+    }
+
+    savePartGroupList(params){
+        return this.doPut('audit/amPartGroupToCommonCritSaveOrUpdate', params);
+    }
+
     // setAmData(result){
     //     this.AmData = result;
     // }
