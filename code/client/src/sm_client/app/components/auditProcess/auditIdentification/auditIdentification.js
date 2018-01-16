@@ -13,9 +13,10 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
 import PartGroupFindForm from '../../common/partGroupFindForm/partGroupFindForm';
+import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
 
 let auditIdentification = angular.module('auditIdentification', [
-	'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent','processcodefindform','partgroupfindform'
+	'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent','processcodefindform','partgroupfindform','memotextfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

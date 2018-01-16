@@ -5,6 +5,7 @@ import GridController from '../../grid/grid.controller';
 import {getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller'
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
+import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 
 class AuditIdentificationController extends AuditProcessController {
@@ -240,7 +241,9 @@ class AuditIdentificationController extends AuditProcessController {
         });
     }
     insertMemoText(){
-        alert("hello");
+        openMemoTextFindForm(this);
+        angular.element("#memoTextQuery").modal("show");
+        
     }
 
     saveConfiguration() {
