@@ -302,7 +302,6 @@ SUB_STEP_ORDER = Sub Step Order
 REWORK_OR_REPAIR = Rework/Repair
 
 
-
 #nclist.html
 NONCONFORMANCE_STATUS = Nonconformance Status
 CREATE_NC = Create NC
@@ -311,6 +310,8 @@ NC_DATE_CLOSED = NC Date Closed
 NC_SUMMARY = NC Summary
 NC_PO = NC PO
 NC_PO_LN = NC PO Line
+NC_TYPE = NC Type
+NC_TYPE_DESCRIPTION = Description
 
 #ncIdentification.html
 NC_MODEL_NUMBER = End Use Part/Model Number
