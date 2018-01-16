@@ -7,13 +7,13 @@
                 </button>
             </div>
         </div>
-        <tipgrid 
-            gridcontainer="vm.smSupplierStatusGridContainer" 
-            gridconfig="vm.smSupplierStatusGridConfig" 
-            results="vm.smSupplierStatusGridData" 
+        <tipgrid
+            gridcontainer="vm.smSupplierStatusGridContainer"
+            gridconfig="vm.smSupplierStatusGridConfig"
+            results="vm.smSupplierStatusGridData"
             gridcanedit="vm.gridCanEdit"
             stategenericname= "vm.smSupplierStatusGridGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smSupplierStatusGridContainer]" 
+            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smSupplierStatusGridContainer]"
             lang= "vm.vari[0]"
             securitygroups= "vm.securityGroups"
             savestate= "vm.saveGridConfigOkClick"
@@ -21,7 +21,12 @@
             pagescope= "vm">
         </tipgrid>
     </div>
-</div> 
+    <div class="fixed-footer-button">
+        <div class="div-display-inline">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveSupplierStatus()"  ng-hide="!vm.gridCanEdit" ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
+        </div>
+    </div>
+</div>
 <!-- General warning model -->
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">

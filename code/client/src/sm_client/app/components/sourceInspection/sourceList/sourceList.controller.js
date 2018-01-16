@@ -14,7 +14,7 @@ class SourceListController extends SourceInspectionController {
         this.sourceListService = sourceListService;
         this.sourceListGridContainer = 'sourceListGridContainer';
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
-        this.queryButton = this.internalUser;
+        this.queryButton = false;
         this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         if (this.vari) {
@@ -46,7 +46,22 @@ class SourceListController extends SourceInspectionController {
         if(this.domain.getSIAuth()){
             this.siUserAuth = this.domain.getSIAuth();
         }
-            this.loadSIListGrid();
+
+        this.queryArg = {
+            queryType: 'SI', 
+            accessName: '', 
+            useDefault: false, 
+            loadFunction: this.loadSIListGrid, 
+            autoLoad: true,
+            ctx: this
+        };
+
+        var self = this;
+        //this.loadSIListGrid();
+        $scope.$on('SEND_QB_PREP', function(event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
     }
 
     listGridConfig(){
@@ -117,15 +132,15 @@ class SourceListController extends SourceInspectionController {
     }
 
 
-    loadSIListGrid() {
-        this.sourceListService.getSIListData()
+    loadSIListGrid(params) {
+        this.dataService.querySIList(params)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
+                if (data.data.message) {
+                    this.$state.go('error', { data: data.data.message });                    
                 }
-                this.siListGridData = data.siRecords;
-                this.riPwadmin = data.riPwadmin;
+                this.siListGridData = data.data.siRecords;
+                this.riPwadmin = data.data.riPwadmin;
                 this.domain.setSIAuth(this.riPwadmin);
                 if(this.siListGridData){
                     this.domain.setSIList(this.siListGridData);

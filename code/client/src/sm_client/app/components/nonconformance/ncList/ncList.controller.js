@@ -16,11 +16,12 @@ class NcListController extends NonconformanceController {
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUserOrAdmin = (this.userData.restrictSupplier == null? true:false);
         this.parentScope = $scope.$parent.$parent.vm;
-        if(this.internalUserOrAdmin){
-            this.qyeryButton = true;
-        }else{
-            this.qyeryButton = false;
-        }
+        // if(this.internalUserOrAdmin){
+        //     this.qyeryButton = true;
+        // }else{
+        //     this.qyeryButton = false;
+        // }
+        this.qyeryButton = false;
         let self = this;
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
@@ -43,12 +44,28 @@ class NcListController extends NonconformanceController {
                 this.springlogout();
             }
         });
+
+        this.queryArg = {
+            queryType: 'NC', 
+            accessName: '', 
+            useDefault: false, 
+            loadFunction: this.loadNcListGrid, 
+            autoLoad: true,
+            ctx: this
+        };
+
         this.ncListgridCanEdit = this.gridCanEdit;
         this.userData = dataService.getUser().getUserData();
         this.domain.setIsStateFromNcUIConfig(false);
-        this.loadNcListGrid();
+
+        //this.loadNcListGrid();
+
         $('#ncDisposition').show();
 
+        $scope.$on('SEND_QB_PREP', function(event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+        });
     }
 
     listGetGridConfig() {
@@ -173,15 +190,15 @@ class NcListController extends NonconformanceController {
         return gridConfig;
     }
 
-    loadNcListGrid() {
-        this.ncListGridData = this.ncListService.getNcListData()
+    loadNcListGrid(params) {
+        this.ncListGridData = this.dataService.queryNcList(params)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                if (data.data.message) {
+                    this.$state.go('error', { data: data.data.message });
                 } else {
-                    this.ncListGridData = data.ncList;
-                    this.ncPwAdmin = data.ncPwadmin;
+                    this.ncListGridData = data.data.ncList;
+                    this.ncPwAdmin = data.data.ncPwadmin;
                     this.domain.setNcList(this.ncListGridData);
                 }
                 $log.info('RESULTS: ', data);

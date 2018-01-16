@@ -1152,6 +1152,22 @@ class DataService {
         return this.doPut('audit/amSchedulingTypeSelect', params);
     }
 
+    findProcessCodeList(params){
+        return this.doPut('audit/getProcessCodeListForProcessCodesToCommonCritRel', params);
+    }
+
+    saveProcessCodeList(params){
+        return this.doPut('audit/amProcessToCommonCritSaveOrUpdate', params);
+    }
+
+    findPartGroupList(params){
+        return this.doPut('/audit/getPartGroupListForPartGroupToCommonCritRel', params);
+    }
+
+    savePartGroupList(params){
+        return this.doPut('audit/amPartGroupToCommonCritSaveOrUpdate', params);
+    }
+
     // setAmData(result){
     //     this.AmData = result;
     // }
@@ -1162,8 +1178,8 @@ class DataService {
 
     // Audit Maintenance/Administration Server Calls
 
-    getCommodityListForCommToCommonRel(params){
-        return this.doPut('audit/getCommodityListForCommtoCommonCritRel', params);
+    getCommodityList(params){
+        return this.doPut('audit/getCommodityList', params);
     }
 
     getCommodityToCommonCriteriaList(params){
@@ -1200,6 +1216,22 @@ class DataService {
 
     getPartGroupListForPartGroupToCommonRel(params){
         return this.doPut('audit/getPartGroupListForPartGroupToCommonCritRel', params);
+    }
+
+    saveAmAuditToCommodity(params){
+        return this.doPut('audit/saveAmAuditToCommodity', params);
+    }
+
+    deleteAmAuditToCommodity(params){
+        return this.doPut('audit/deleteAmAuditToCommodity', params);
+    }
+
+    saveAmAuditToPartNumber(params){
+        return this.doPut('audit/saveAmAuditToPartNumber', params);
+    }
+
+    deleteAmAuditToPartNumber(params){
+        return this.doPut('audit/deleteAmAuditToPartNumber', params);
     }
 
     //Code Maintenance server calls

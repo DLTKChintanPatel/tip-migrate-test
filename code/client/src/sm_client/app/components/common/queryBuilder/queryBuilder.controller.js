@@ -125,7 +125,11 @@ class QueryBuilderController extends ComponentController {
             $timeout(() => { this.waitForDefaultQuery($timeout, ++loop);}, 100);
         } else{
             $log.info("defaultQueryId: " + this.defaultQueryId);
-            this.runQuery(this.defaultQuery);
+            if(this.defaultQuery){ 
+              this.runQuery(this.defaultQuery);
+            } else {
+                this.loadData();
+            }
         }
     }
 
@@ -171,11 +175,7 @@ class QueryBuilderController extends ComponentController {
 
                 if ( this.currentQuery ) {
                     this.prepareUIFields();
-                } else {
-                    this.getSupplierQuery();
-                }
-                
-                
+                }     
             } 
         });
     }
@@ -228,7 +228,7 @@ class QueryBuilderController extends ComponentController {
             query.conditions = [];
         }
         this.defaultQuery = query;
-            this.defaultQueryId = -1;
+        this.defaultQueryId = -1;
     }
     
     getColumnById(cid) {

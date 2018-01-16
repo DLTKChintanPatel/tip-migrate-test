@@ -15,17 +15,18 @@ class AuditResultController extends AuditProcessController {
         this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
         this.auditCriteriaGridData = [];
+        this.params = this.domain.getAuditIdentificationParams();
         var self = this;
+
         if (this.vari) {
-            this.activate(self);
+            this.activate();
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.activate(self);
+                self.activate();
             });
         }
-        this.params = this.domain.getAuditIdentificationParams();
-
+        
         this.gridCanEdit = this.params.isAuditViewOnly ? false : true;
         this.isRecordViewOnly = this.params.isAuditViewOnly ? true : false;
 
@@ -100,6 +101,7 @@ class AuditResultController extends AuditProcessController {
                 console.log('After: ' + logEntry3);
             }
         }
+
         //If auditTypeCode is present in parameter that means, User is in UI config mode so we do not need to load data
         if (!this.params.auditTypeCode) {
             this.offlineStatus(this.params);
@@ -132,8 +134,9 @@ class AuditResultController extends AuditProcessController {
         this.setupAttachBars(this.auditorsRemarksAttachSettings);
     }
 
-    activate(self) {
+    activate() {
         super.activate();
+        let self1 = this
         this.isFirstLoad = true;
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
         this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns();
@@ -148,14 +151,14 @@ class AuditResultController extends AuditProcessController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'amResult.pfCode') {
                     col.lookup = {
-                        dataSource: self.auditCriteriaAndDetails.passFailCodesListDTO,
+                        dataSource: self1.auditCriteriaAndDetails.passFailCodesListDTO,
                         valueExpr: 'pfCode',
                         displayExpr: 'pfCode'
                     }
                 }
                 if (col.dataField === 'amResult.operationStatus') {
                     col.lookup = {
-                        dataSource: self.auditCriteriaAndDetails.gOperationStatusList,
+                        dataSource: self1.auditCriteriaAndDetails.gOperationStatusList,
                         valueExpr: 'statusCode',
                         displayExpr: 'statusCode'
                     }
@@ -621,7 +624,7 @@ class AuditResultController extends AuditProcessController {
 
     loadCriteria(params) {
         let request = {
-            amSn: params.amSn,
+            amSn: params.amsn,
             loginId: this.userData.loginId,
             businessUnit: params.businessUnit,
             auditTypeCode: params.auditType,
