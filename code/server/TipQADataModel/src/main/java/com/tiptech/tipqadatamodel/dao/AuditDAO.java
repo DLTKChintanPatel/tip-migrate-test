@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
+import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
@@ -196,6 +197,7 @@ public class AuditDAO {
                 + "       WHO_MODIFIED,\n"
                 + "       DATE_MODIFIED,\n"
                 + "       BUSINESS_UNIT,\n"
+                + "       AM_AUDIT_TO_PN_PK,\n"
                 + "       ORIG_BUSINESS_UNIT,\n"
                 + "       (SELECT PART_DESC\n"
                 + "          FROM G_ITEM_MASTER\n"
@@ -209,6 +211,38 @@ public class AuditDAO {
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> response = query.list();
         return response;
+    }
+    
+    public void saveAuditToPartNumberData(AmAuditToPn amAuditToPn){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.save(amAuditToPn);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteAuditToPnData(AmAuditToPn amAuditToPn){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(amAuditToPn);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
     }
     
     public List<Object[]> getAmAuditToCommCodeTab(long amSn, String businessUnit){
@@ -232,6 +266,22 @@ public class AuditDAO {
         
         try {
             session.save(amAuditToComm);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteAuditToCommodityData(AmAuditToComm amAuditToComm){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(amAuditToComm);
             tx.commit();
             session.close();
         } catch (Exception e) {

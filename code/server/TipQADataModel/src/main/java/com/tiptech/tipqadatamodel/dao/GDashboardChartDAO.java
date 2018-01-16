@@ -64,13 +64,18 @@ public class GDashboardChartDAO extends BaseDAO{
         return cr.list();
     }
     
-    public List<GDashboardChart> getSupplierCharts(String loginId) {
+    public List<GDashboardChart> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDashboardChart.class);
-        cr.add(
-                Restrictions.and(
-                        Restrictions.eq("SUPPLIER_DASHBOARD", "1"), 
-                        Restrictions.eq("R_STATUS", "1")));
+        
+        if (getInternalCharts) {
+            cr.add(Restrictions.eq("INTERNAL_DASHBOARD", "1"));
+            cr.add(Restrictions.eq("WHO_MODIFIED", loginId));
+        } else if (getSupplierCharts) {
+            cr.add(Restrictions.eq("SUPPLIER_DASHBOARD", "1"));
+        }
+        
+        cr.add(Restrictions.eq("R_STATUS", "1"));
         return cr.list();
     }
     
