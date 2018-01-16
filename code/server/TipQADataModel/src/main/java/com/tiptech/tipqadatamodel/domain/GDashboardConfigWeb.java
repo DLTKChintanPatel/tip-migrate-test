@@ -15,7 +15,7 @@ import java.util.Date;
  */
 public class GDashboardConfigWeb implements Serializable {
     
-    String itemId;
+    int itemId;
     String description;
     int alertHigh;
     int alertLow;
@@ -33,11 +33,11 @@ public class GDashboardConfigWeb implements Serializable {
     Date lastRunTime;
     Date nextStartTime; 
 
-    public String getItemId() {
+    public int getItemId() {
         return itemId;
     }
 
-    public void setItemId(String itemId) {
+    public void setItemId(int itemId) {
         this.itemId = itemId;
     }
 
