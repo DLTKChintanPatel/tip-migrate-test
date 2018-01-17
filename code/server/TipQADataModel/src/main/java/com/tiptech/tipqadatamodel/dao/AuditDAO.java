@@ -340,11 +340,11 @@ public class AuditDAO {
     }
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
-        if ( suppliers == null || suppliers.isEmpty() ) {
-            throw new NullPointerException("No suppliers list");
-        }
         
         List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
+        if ( suppliers == null || suppliers.isEmpty() ) {
+            return response;
+        }
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
