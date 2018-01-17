@@ -24,10 +24,10 @@
         </div>     
         <div class="fixed-footer-button" ng-show="!vm.isNcViewOnly">
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isSaveDisable">{{vm.vari[0].SAVE}}</button>
+                <button id="save" class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isSaveDisable">{{vm.vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelData()" >{{vm.vari[0].CANCEL}}</button>
+                <button id="cancel" class="btn btn-primary btn-md" type="button" name="button" ng-mousedown="vm.cancelData()" >{{vm.vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignNcPrompt()" >{{vm.vari[0].REASSIGN}}</button>

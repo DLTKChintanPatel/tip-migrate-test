@@ -22,6 +22,12 @@ class AuditIdentificationController extends AuditProcessController {
         this.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly)? true : false);
         this.lookUp = {};
         this.openCommodityFindForm = openCommodityFindForm
+        this.isAmSchedulingDisabled = true 
+        if(!this.userData.restrictSupplier && this.userData.menuAccessMap.AMfrmAmAuditMaint384){
+            if(this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && (this.isAuditReadOnly == false)){
+                this.isAmSchedulingDisabled = false
+            }
+        }
 
 		//Check if fromState is Ui configuration state, if it is, load data without data
         if(this.auditParams){
@@ -630,6 +636,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.gridContainerForProcessCodeList = this.enums.AUDIT_PROCESS_CODE_GRID_CONTAINER;
         this.processCodeListGenericName = this.enums.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
         this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig();
+        this.gridConfigForProcessCodeList['selection'] = { mode: "multiple" }
         this.gridConfigForProcessCodeList['columns'] = this.auditIdentificationService.getProcessCodeListGridColumns(vari[0]);
         this.gridConfigForProcessCodeList['stateStoring'] = initGridStateStoring(this, this.gridContainerForProcessCodeList, this.processCodeListGenericName);                                                    
         this.gridConfigForProcessCodeList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.gridConfigList, this.vari[0]);
@@ -639,6 +646,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.gridContainerForCommodityCodeList = this.enums.AUDIT_COMMODITY_CODE_GRID_CONTAINER;
         this.commodityCodeListGenericName = this.enums.AUDIT_COMMODITY_CODE_GRID_GENERIC_NAME;
         this.gridConfigForCommodityCodeList = new GridController().getGridDefaultConfig();
+        this.gridConfigForCommodityCodeList['selection'] = { mode: "multiple" }
         this.gridConfigForCommodityCodeList['columns'] = this.auditIdentificationService.getCommodityCodeListGridColumns(vari[0]);
         this.gridConfigForCommodityCodeList['stateStoring'] = initGridStateStoring(this, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName);                                                    
         this.gridConfigForCommodityCodeList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.gridConfigList, this.vari[0]);
@@ -648,6 +656,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.gridContainerForPartGroupList = this.enums.AUDIT_PART_GROUP_GRID_CONTAINER;
         this.partGroupListGenericName = this.enums.AUDIT_PART_GROUP_GRID_GENERIC_NAME;
         this.gridConfigForPartGroupList = new GridController().getGridDefaultConfig();
+        this.gridConfigForPartGroupList['selection'] = { mode: "multiple" }
         this.gridConfigForPartGroupList['columns'] = this.auditIdentificationService.getPartGroupListGridColumns(vari[0]);
         this.gridConfigForPartGroupList['stateStoring'] = initGridStateStoring(this, this.gridContainerForPartGroupList, this.partGroupListGenericName);                                                    
         this.gridConfigForPartGroupList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.gridConfigList, this.vari[0]);
@@ -657,6 +666,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.gridContainerForPartNumberList = this.enums.AUDIT_PART_NUMBER_GRID_CONTAINER;
         this.partNumberListGenericName = this.enums.AUDIT_PART_NUMBER_GRID_GENERIC_NAME;
         this.gridConfigForPartNumberList = new GridController().getGridDefaultConfig();
+        this.gridConfigForPartNumberList['selection'] = { mode: "multiple" }
         this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns(vari[0]);
         this.gridConfigForPartNumberList['stateStoring'] = initGridStateStoring(this, this.gridContainerForPartNumberList, this.partNumberListGenericName);                                                    
         this.gridConfigForPartNumberList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.gridConfigList, this.vari[0]);
