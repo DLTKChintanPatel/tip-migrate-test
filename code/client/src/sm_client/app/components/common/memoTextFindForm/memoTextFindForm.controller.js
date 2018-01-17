@@ -35,15 +35,19 @@ class MemoTextFindFormController{
             description:this.findForm.description,
             businessUnit: this.userData.businessUnit
         }
-        this.dataService.findMemoTextList(params).then(data =>{
-            if(data.data.message){
-                this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
-            }
-            else{
-                this.memoTextListGridData = data.data.memoTextList;
-            }
-        });
+        //memo text related to moudle AM
+        if(parentScope.name == 'auditIdentification'){
+            this.dataService.findMemoTextListAM(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.memoTextListGridData = data.data.objectiveComments;
+                }
+            });
+        }
+
     }
 
     getMemoTextListGridConfig(){
@@ -62,20 +66,45 @@ class MemoTextFindFormController{
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.memoTextRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+                if(this.memoTextRowData){
+                    this.getMemoText();
+                }  
+            }   
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.memoTextRowData = e.data;
+            this.getMemoText();
         }
         return gridConfig; 
+    }
+
+    getMemoText(){
+        //Memo Text related to module AM
+        if(parentScope.name == 'auditIdentification'){
+            let params ={
+                moduleType: "AM",
+                rStatus: "A",
+                mtsn: this.memoTextRowData.objCommentMtsn,
+                businessUnit: this.memoTextRowData.businessUnit
+            }
+            this.dataService.getMemoText(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.memoTextTextArea = data.data.text;
+                }
+            });
+        }
     }
 
     getMemoTextListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'text',
+                dataField: 'shortDesc',
                 caption: lang.DESCRIPTION,
             },
             {
@@ -89,7 +118,7 @@ class MemoTextFindFormController{
     }
 
     memoTextGridClickOK(){
-        parentScope.memoTextFindFormGridClickOK(this.memoTextRowData.memoText);  
+        parentScope.memoTextFindFormGridClickOK(this.memoTextTextArea);  
     }
 
     memoTextGridClickCancel(){

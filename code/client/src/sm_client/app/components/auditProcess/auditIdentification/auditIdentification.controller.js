@@ -242,11 +242,7 @@ class AuditIdentificationController extends AuditProcessController {
             }
         });
     }
-    insertMemoText(){
-        openMemoTextFindForm(this);
-        angular.element("#memoTextQuery").modal("show");
-        
-    }
+
 
     saveConfiguration() {
 		//Get auditType eigther from audit record or domain
@@ -859,6 +855,8 @@ class AuditIdentificationController extends AuditProcessController {
         this.dataService.unlockAudit(params, cleanup);
     }
 
+    //ProcessCode Find Form
+
     openFindFormForProcessCode(){
         openProcessCodeFindForm(this);
         angular.element("#processCodeQuery").modal("show");
@@ -870,6 +868,8 @@ class AuditIdentificationController extends AuditProcessController {
 
         angular.element("#processCodeQuery").modal("toggle");
     }
+
+    //PartGroup Find Form
 
     openFindFormForPartGroup(){
         openPartGroupFindForm(this);
@@ -912,6 +912,23 @@ class AuditIdentificationController extends AuditProcessController {
         
     }
 
+    //Audit Objective/ memo Text
+    insertMemoText(){
+        openMemoTextFindForm(this);
+        angular.element("#memoTextQuery").modal("show");
+        
+    }
+
+    memoTextFindFormGridClickOK(data){
+        angular.element("#memoTextQuery").modal("hide");
+
+        if(this.auditIdentificationData.objCommentText){
+            this.auditIdentificationData.objCommentText = data + this.auditIdentificationData.objCommentText;
+        }
+        else{
+            this.auditIdentificationData.objCommentText = data;
+        }
+    }
 }
 
 export default AuditIdentificationController;
