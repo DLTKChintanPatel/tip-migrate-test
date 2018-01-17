@@ -364,6 +364,17 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     }
     
+    public CalineCaCo getCalineCaCoByLetterA(long casn, String businessUnit, String caLetter){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria ca = session.createCriteria(CalineCaCo.class);
+       ca.add(Restrictions.eq("businessUnit", businessUnit));
+       ca.add(Restrictions.eq("casn", casn));
+       ca.add(Restrictions.eq("caLetter", caLetter));
+       CalineCaCo calineCaCo = (CalineCaCo) ca.uniqueResult();
+       return calineCaCo;
+
+    }
+     
     public Boolean deleteCaCoLetter(CalineCaCo calineCaCo) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
