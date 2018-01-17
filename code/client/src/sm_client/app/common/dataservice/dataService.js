@@ -1364,6 +1364,10 @@ class DataService {
         return this.doPut('ca/createOrUpdate', params);
     }
 
+    createLinkedCA(params){
+        return this.doPut('ca/createLinkedCA', params);
+    }
+
     validatePO(params){
         return this.doPut('ca/validateAndGetPart', params);
     }

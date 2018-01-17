@@ -39,6 +39,10 @@ class AuditResultService
     return this.dataService.unlockAudit(request).then(result => result.data);
   }
 
+  createLinkedCA(request){
+    return this.dataService.createLinkedCA(request).then(result => result.data);
+  }
+
   getAuditResultGridColumns(){
       let columns = [
                 {
