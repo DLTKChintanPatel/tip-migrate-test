@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
@@ -42,6 +43,7 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     private List<CaTaskPlan> caTaskPlan;
     private List<CalineCls> CaClosure;
     private List<String> subtierSuppliers;
+    private CaPwadmin caPwadmin;
 
     public List<String> getSubtierSuppliers() {
         return subtierSuppliers;
@@ -162,4 +164,14 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     public void setRecordAlreadyLocked(boolean recordAlreadyLocked) {
         this.recordAlreadyLocked = recordAlreadyLocked;
     }
+
+    public CaPwadmin getCaPwadmin() {
+        return caPwadmin;
+    }
+
+    public void setCaPwadmin(CaPwadmin caPwadmin) {
+        this.caPwadmin = caPwadmin;
+    }
+    
+    
 }
