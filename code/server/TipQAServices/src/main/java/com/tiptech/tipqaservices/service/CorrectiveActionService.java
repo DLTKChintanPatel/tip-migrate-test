@@ -400,7 +400,9 @@ public class CorrectiveActionService {
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn());
 //        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());
         List<CalineCls> CaClosure = calineClsDAO.getCaClosureForCa(request.getBusinessUnit(), request.getCasn());
-        
+         //Set Pwadmin object for CA in response
+        CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
+        response.setCaPwadmin(caPwAdmin);
         if(!isNull(caRecords.getCaPn())){
             GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), caRecords.getBusinessUnit(), userService.getParentBusinessUnit(caRecords.getBusinessUnit()));
             if(gItem != null){
@@ -1657,7 +1659,7 @@ public class CorrectiveActionService {
         return response;
     }
     
-    public CorrectiveActionResponseDTO createLinkedCAFromAM(CreateLinkedCAFromAMRequestDTO request)throws Exception {
+    public CorrectiveActionResponseDTO createLinkedCA(CreateLinkedCAFromAMRequestDTO request)throws Exception {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         CaCreateOrUpdateResponseDTO createdCaInfo = createOrUpdate(request.getCaRecordDataInfo());
         CalineDListDTO calineDListDTO = new CalineDListDTO();

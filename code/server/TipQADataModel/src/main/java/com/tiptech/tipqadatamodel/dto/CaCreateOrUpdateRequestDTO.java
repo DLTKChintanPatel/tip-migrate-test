@@ -594,5 +594,46 @@ public class CaCreateOrUpdateRequestDTO {
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
+
+    public String getCaLocation() {
+        return caLocation;
+    }
+
+    public void setCaLocation(String caLocation) {
+        this.caLocation = caLocation;
+    }
+
+    public String getCaFactoryCode() {
+        return caFactoryCode;
+    }
+
+    public void setCaFactoryCode(String caFactoryCode) {
+        this.caFactoryCode = caFactoryCode;
+    }
+
+    public String getFracasIdentifier() {
+        return fracasIdentifier;
+    }
+
+    public void setFracasIdentifier(String fracasIdentifier) {
+        this.fracasIdentifier = fracasIdentifier;
+    }
+
+    public String getCaProject() {
+        return caProject;
+    }
+
+    public void setCaProject(String caProject) {
+        this.caProject = caProject;
+    }
+
+    public String getCaProgramCode() {
+        return caProgramCode;
+    }
+
+    public void setCaProgramCode(String caProgramCode) {
+        this.caProgramCode = caProgramCode;
+    }
   
+    
 }

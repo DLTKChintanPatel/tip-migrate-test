@@ -439,11 +439,11 @@ public class CorrectiveActionController {
         return response;   
     }
     
-    @RequestMapping(value = "/ca/createLinkedCAFromAM", method = RequestMethod.PUT)
-    public @ResponseBody CorrectiveActionResponseDTO createLinkedCaFromAM(@RequestBody CreateLinkedCAFromAMRequestDTO req){
+    @RequestMapping(value = "/ca/createLinkedCA", method = RequestMethod.PUT)
+    public @ResponseBody CorrectiveActionResponseDTO createLinkedCa(@RequestBody CreateLinkedCAFromAMRequestDTO req){
         CorrectiveActionResponseDTO response = null;
         try {
-//            response = correctiveActionService.createOrUpdate(req);
+            response = correctiveActionService.createLinkedCA(req);
         } catch (Exception e) {
             response = new CorrectiveActionResponseDTO();
             System.out.println(req.toString());
