@@ -19,11 +19,11 @@ class AuditResultController extends AuditProcessController {
         var self = this;
 
         if (this.vari) {
-            this.activate();
+            this.activate(self);
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.activate();
+                self.activate(self);
             });
         }
         
@@ -134,7 +134,7 @@ class AuditResultController extends AuditProcessController {
         this.setupAttachBars(this.auditorsRemarksAttachSettings);
     }
 
-    activate() {
+    activate(self) {
         super.activate();
         this.isFirstLoad = true;
     }

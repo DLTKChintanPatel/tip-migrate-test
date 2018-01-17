@@ -79,6 +79,9 @@ allowAccess(){
             this.viewOnly = false;
         }
     }
+    if(this.caRecord.caStatus != "WA"){
+        this.viewOnly = true;
+    }
  
 }
 
@@ -95,10 +98,7 @@ getApprovalsGridConfig(vari){
         'editing.allowUpdating': false,  
         'editing.allowDeleting': false, 
         'editing.allowAdding': false, 
-    }
-    gridConfig['onContentReady'] = (e) => {    
-        $log.info('onContentReady', e);
-    }        
+    }     
     gridConfig['onSelectionChanged'] = (e) => {    
         $log.info('onSelectionChanged', e);      
     }
@@ -117,6 +117,9 @@ getApprovalsGridConfig(vari){
         }
         if(this.caPwadmin.alwApprGroupAdd === "T"){
             this.initDragging(e.element, this); 
+        }
+        if(this.caApprovalsGridData.length > 0 && this.caRecord.caStatus == "WA"){
+            this.process(); 
         }        
     }
     
@@ -171,9 +174,7 @@ createCAApprovalGroup(newWhoResp){
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
-                } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = "A duplicate Approval Requirement already exists in the database. Please re-enter.";
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -235,8 +236,8 @@ initDragging($gridElement, self) {
 
 markNotAppli(){
     if(this.selectedRowData.na != null){
-        this.WarningMessage = "This approval has already been marked."
-        angular.element('#WarningMess').modal('show');
+        this.warningMessage = "This approval has already been marked."
+        angular.element('#warningMess').modal('show');
     }else{
         this.infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to " +this.selectedRowData.presp+ " ?"
         angular.element('#infoMess').modal('show');
@@ -270,8 +271,8 @@ yesMarkNotAppli(){
 
 markAsApprove(){
     if(this.selectedRowData.na != null){
-        this.WarningMessage = "This approval has already been marked."
-        angular.element('#WarningMess').modal('show');
+        this.warningMessage = "This approval has already been marked."
+        angular.element('#warningMess').modal('show');
     }else{
         let params={
             loginid: this.userData.loginId,
@@ -301,8 +302,8 @@ markAsApprove(){
 changeAppr(){
 
     if(!this.ApprUserName && !this.ApprPassword){
-        this.WarningMessage = "Please enter a valid login and Password combination before continuing."
-        angular.element('#WarningMess').modal('show');
+        this.warningMessage = "Please enter a valid login and Password combination before continuing."
+        angular.element('#warningMess').modal('show');
     }else{
         let params={
             loginid: this.ApprUserName,
@@ -315,8 +316,8 @@ changeAppr(){
             $log.info('Received: ', data);
             if (data.message) {
                 angular.element('#changeApprovalModel').modal('hide');
-                this.WarningMessage = data.message;
-                angular.element('#WarningMess').modal('show');                
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');                
             }else{
                 if(data.isValid == true){
                     angular.element('#changeApprovalModel').modal('hide');
@@ -397,7 +398,51 @@ saveComments(){
     
 }
 
+process(){
+    let approvedList = [];
+    for(var i=0; i<this.caApprovalsGridData.length; i++){
+        approvedList.push(this.caApprovalsGridData[i].datetimeAppr);
+    }
+    var count = 0;
+    for(var j=0; j<approvedList.length; j++){
+        if(approvedList[j] == null){
+            count = count + 1;
+        }
+    }
+    if(count == 0){
+        this.processToWFL();
+    }
+}
 
+processToWFL(){
+    let params = {
+        nextState: 'WFL',
+        currentState: this.caRecord.caStatus,
+        casn: this.caRecord.casn,
+        caType: this.caType.type,
+        enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
+        locateCode: this.caRecord.caLocation,
+        businessUnit: this.userData.businessUnit,   
+        loginId: this.userData.loginId,
+        isCreateApprovalGroup: false,
+        isInternalUser: this.internalUser
+    }
+    this.processCa(params).then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.caIdentificationData.caResults = data.caRecord;
+                this.$state.go('app.correctiveaction.cafollowup', params)
+                super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);              
+            }    
+    }); 
+}
     
 }
 

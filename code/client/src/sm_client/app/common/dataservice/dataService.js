@@ -1168,6 +1168,10 @@ class DataService {
         return this.doPut('audit/amPartGroupToCommonCritSaveOrUpdate', params);
     }
 
+    findMemoTextListAM(params){
+        return this.doPut('audit/amObjectiveComments', params);
+    }
+
     // setAmData(result){
     //     this.AmData = result;
     // }
@@ -1996,6 +2000,10 @@ class DataService {
     
     deleteUserQuery(params) {
         return this.doPut('query/deleteUserQuery', params);
+    }
+
+    getMemoText(params){
+        return this.doPut('getMemoText', params);
     }
     
     static factory($q, $http, restService) {
