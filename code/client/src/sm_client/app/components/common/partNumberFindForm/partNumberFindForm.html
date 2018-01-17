@@ -1,0 +1,133 @@
+<!-- Part Number Find Form -->
+<div class="modal" id="partNumberQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.FIND_COMMODITY}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findPartNumberQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findPartNumberQuery')">
+                        <a id="tab_1" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.QUERY}}
+                        </a>
+                    </li>
+                    <li id="findPartNumberQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findPartNumberQueryResult')">
+                        <a id="tab_2" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findPartNumberQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findPartNumbers()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label >{{vm.lang.PART_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.partNumber" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.lang.DESCRIPTION}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partDesc" />
+                        </div>
+                    </div>     
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.lang.PART_GROUP}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.partGroup" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.lang.COMMODITY_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.commodityCode" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.lang.RI_PLANNING}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <input type="checkbox"  ng-model="vm.findForm.itemMake" ng-true-value="'T'" ng-false-value="'F'"/>
+                                    <label>{{vm.lang.MAKE}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="checkbox"  ng-model="vm.findForm.inspRequired" ng-true-value="'T'" ng-false-value="'F'"/>
+                                    <label>{{vm.lang.INSPECTION_REQUIRED}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <input type="checkbox"  ng-model="vm.findForm.itemBuy" ng-true-value="'T'" ng-false-value="'F'"/>
+                                    <label>{{vm.lang.BUY}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="checkbox"  ng-model="vm.findForm.riPlanningRequired" ng-true-value="'T'" ng-false-value="'F'"/>
+                                    <label>{{vm.lang.RI_PLANNING_REQUIRED}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.lang.ITEM_TYPE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label><input type="radio"  ng-model="vm.findForm.itemType" value="E"/> {{vm.lang.ENGINEERING}}</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label><input type="radio"  ng-model="vm.findForm.itemType" value="M"/> {{vm.lang.MANUFACTURING}}</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label><input type="radio"  ng-model="vm.findForm.itemType" value="P"/> {{vm.lang.PHANTOM}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.lang.ROUTE_CODE}}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.routeCode" />
+                        </div>
+                    </div>             
+                </div>
+                <div id="findPartNumberQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-offset-8 col-sm-4">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.partNumberGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary"  ng-click="vm.clickPartNumberOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.partNumberListGridContainer" gridconfig="vm.partNumberListGridConfig" results="vm.partNumberQueryListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

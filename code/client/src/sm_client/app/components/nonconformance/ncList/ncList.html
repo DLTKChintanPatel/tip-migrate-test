@@ -1,5 +1,18 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="" class="white-bk">
+        <div id="QueryParentId" class="white-bk">
+            <!-- <tipadminuidrawer  sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
+            <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
+        </div>
+        <div id="NCSurveyResultsParentId" class="white-bk"></div>
+        <div class="tipitem margin-betn-divs-no-border" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
+            <div class="form-group col-xs-12" ng-repeat="element in vm.standardView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+    </div>
+    <div id="" class="white-bk">
          <tipgrid 
             gridcontainer="vm.ncListGridContainer" 
             gridconfig="vm.ncListGridConfig" 

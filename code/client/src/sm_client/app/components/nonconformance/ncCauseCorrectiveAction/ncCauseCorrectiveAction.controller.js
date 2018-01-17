@@ -776,7 +776,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     updateNcRecordFieldAfterReassign(ncRecord){
         this.ncRecord.whoModified = ncRecord.whoModified,
-        this.ncRecord.dateModified = ncRecord.dataModified,
+        this.ncRecord.dateModified = ncRecord.dateModified,
         this.ncRecord.revision = ncRecord.revision,
         this.ncRecord.nextEscDate = ncRecord.nextEscDate,
         this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,

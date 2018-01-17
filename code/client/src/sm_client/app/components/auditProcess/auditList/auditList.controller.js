@@ -28,8 +28,17 @@ class AuditListController extends AuditProcessController {
                 self.activate(self);;
             });
         }
+
+        this.queryArg = {
+            queryType: 'AM', 
+            accessName: '', 
+            useDefault: false, 
+            loadFunction: this.loadAuditList, 
+            autoLoad: true,
+            ctx: this
+        };
         
-        this.loadAuditList();
+        //this.loadAuditList();
         
         $scope.$on('tip:logout', (event) => {
             $log.info("auditList tip:logout");
@@ -43,6 +52,13 @@ class AuditListController extends AuditProcessController {
             } else {
                 this.springlogout();
             }
+        });
+
+        var self = this;
+
+        $scope.$on('SEND_QB_PREP', function(event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
 
     }
@@ -141,6 +157,22 @@ class AuditListController extends AuditProcessController {
 
     }
 
+    // loadAuditList(params) {
+    //     this.dataService.queryAuditList(params)
+    //         .then(data => {
+    //             $log.info('loadAuditList Received: ', data);
+    //             if (data.data.message) {
+    //                 this.$state.go('error', { data: data.data.message });
+    //             }
+    //             this.auditListGridData = data.data.auditResponseDTO;
+    //             if (this.auditListGridData) {
+    //                 this.domain.setAuditList(this.auditListGridData);
+    //             }
+    //             $log.info('RESULTS: ', this.auditListGridData);
+    //         });
+        
+    // }
+
     loadAuditList() {
         if(this.userData.restrictSupplier){
             this.auditListService.getAuditListData()
@@ -161,7 +193,7 @@ class AuditListController extends AuditProcessController {
                 this.auditListGridData = this.domain.auditResults
             }
         }
-
+    
     }
 
 }

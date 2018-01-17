@@ -1,0 +1,144 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+
+class ProcessCodeFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'processCodeFindForm';
+        this.dataService = dataService
+        this.processCodeListGridContainer = 'processCodeListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.processCodeListGridConfig = this.getProcessCodeListGridConfig();
+        this.processCodeListGridData = [];
+        this.findForm ={}
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findProcessCode(){
+        openTab(event, 'findProcessCodeQueryResult')
+
+        this.processCodeListGridData = [];
+        let params ={
+            processCode:this.findForm.processCode,
+            description:this.findForm.description,
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.findProcessCodeList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.processCodeListGridData = data.data.processCodeList;
+            }
+        });
+    }
+
+    getProcessCodeListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getProcessCodeListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.processCodeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.processCodeRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.processCodeRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getProcessCodeListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'processCode',
+                caption: lang.PROCESS_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processSpec',
+                caption: lang.SPECIFICATION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processSRev',
+                caption: lang.REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processCategory',
+                caption: lang.CATEGORY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processIntS',
+                caption: lang.INTERNAL_SPECIFICATION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processIntSRev',
+                caption: lang.REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESSS_UNIT,
+            },
+        ]
+
+        return columns;
+    }
+
+    processCodeGridClickOK(){
+        parentScope.processCodeFindFormGridClickOK(this.processCodeRowData.processCode);  
+    }
+
+    processCodeGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.processCodeRowData = {}
+    }
+
+    
+
+}
+
+export function openProcessCodeFindForm(pageScope){
+    openTab(event, 'findProcessCodeQuery')
+    parentScope = pageScope;
+}
+
+export default ProcessCodeFindFormController;

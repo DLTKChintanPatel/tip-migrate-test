@@ -20,11 +20,11 @@ class QueryBuilderController extends ComponentController {
         this.valsrc = {};
         this.queryView = [];
         this.isQueryBuilderExpanded = false;
-        this.bindCounter = 1;
+        this.bindCounter = 0;
+        this.counter = 1;
         this.isQueryViewOnly = false;
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
         this.queryType = null;
-        this.accessName = null;
         this.useDefault = false;
         this.sortableOptionsQueryView = {
             connectWith: '#QueryParentId .tipitem',
@@ -77,6 +77,9 @@ class QueryBuilderController extends ComponentController {
                 this.setup = data.data;
                 
                 for ( var item of this.setup.fields ) {
+                    if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
+                        this.supplierField = item.id;
+                    }
                     var newc = { "id": item.id,
                              "name": this.lang[item.displayKey],
                              "group": this.lang[item.groupingKey],
@@ -109,7 +112,9 @@ class QueryBuilderController extends ComponentController {
                     this.getSupplierQuery();
                 }
                 // run the default
-                this.waitForDefaultQuery(this.$timeout, 1);
+                if ( this.qbContext.autoLoad ) {
+                    this.waitForDefaultQuery(this.$timeout, 1);
+                }
             } 
         });
     }
@@ -120,7 +125,11 @@ class QueryBuilderController extends ComponentController {
             $timeout(() => { this.waitForDefaultQuery($timeout, ++loop);}, 100);
         } else{
             $log.info("defaultQueryId: " + this.defaultQueryId);
-            this.runQuery(this.defaultQuery);
+            if(this.defaultQuery){ 
+              this.runQuery(this.defaultQuery);
+            } else {
+                this.loadData();
+            }
         }
     }
 
@@ -166,11 +175,7 @@ class QueryBuilderController extends ComponentController {
 
                 if ( this.currentQuery ) {
                     this.prepareUIFields();
-                } else {
-                    this.getSupplierQuery();
-                }
-                
-                
+                }     
             } 
         });
     }
@@ -178,7 +183,7 @@ class QueryBuilderController extends ComponentController {
     applyQuery() {
         $log.info("applyQuery");
         if( this.validateQueryBuilderRequiredFields() ) {
-            var params = { queryType: this.queryType };
+            var params = { queryType: this.qbContext.queryType };
             $log.info("applyQuery: " + params);   
             var crit = this.captureConditions(); 
             let q = {
@@ -205,18 +210,23 @@ class QueryBuilderController extends ComponentController {
     }
 
     getSupplierQuery() {
-        var suppliers =  this.userData.suppliers;
         let query = {
             "id": -1,
             "name" : "defaultSupplier",
-            "isDefault": false,
-            "conditions" : [{
-                    "columnValue": 2,
-                    "operationValue": 10,
-                    "criteriaValue": suppliers
-                }
-            ]
+            "isDefault": false
         };
+        if ( this.supplierField == 2 ) {
+            var suppliers =  this.userData.suppliers;
+            query.conditions = [{
+                        "columnValue": this.supplierField,
+                        "operationValue": 10,
+                        "criteriaValue": suppliers
+                    }];
+            this.defaultQuery = query;
+            this.defaultQueryId = -1;
+        } else {
+            query.conditions = [];
+        }
         this.defaultQuery = query;
         this.defaultQueryId = -1;
     }
@@ -256,7 +266,7 @@ class QueryBuilderController extends ComponentController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap[this.accessName].accessType == "V"){
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap[this.qbContext.accessName].accessType == "V"){
             this.setScreenViewOnly();
         }
     }
@@ -452,7 +462,6 @@ class QueryBuilderController extends ComponentController {
         $log.info("selectQueryId: " + this.selectQueryId);
         this.currentQuery = this.getSavedQueryById(this.selectQueryId);
         this.currentQueryId = this.selectQueryId;
-        this.qbContext.ctx.domain.query = this.currentQuery;
         this.isDefault = this.currentQuery.isDefault;
         this.prepareUIFields();
         // this.triggerDependencyChangesForQuantityViewUiFields();
@@ -548,10 +557,18 @@ class QueryBuilderController extends ComponentController {
                                 });
                                 tempCondition[key] = result;
                                 break;
-                            case "doublenumber":
                             case "doubledate":
+                                tempCondition[key] = [self.dateToFrmtDate(element.dataSource[element.bindValue])];
+                                tempCondition[key].push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
+                                break;
+                            case "doublenumber":
                                 tempCondition[key] = [(element.dataSource[element.bindValue])];
                                 tempCondition[key].push(element.dataSource[element.bindValue2]);
+                                break;
+                            case "date":
+                                let tdate = element.dataSource[element.bindValue];
+                                let tstr = self.dateToFrmtDate(tdate);
+                                tempCondition[key] = [tstr];
                                 break;
                             default:
                                 tempCondition[key] = [(element.dataSource[element.bindValue])];
@@ -826,6 +843,12 @@ class QueryBuilderController extends ComponentController {
             angular.element('#warningMess').modal('show');
         }
         return isValid;    
+    }
+
+    dateToFrmtDate(dateObj) {
+        let date = new Date(dateObj);
+        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+        return frmtDate;
     }
 
 }
