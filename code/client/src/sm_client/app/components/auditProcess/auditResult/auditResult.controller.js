@@ -189,9 +189,9 @@ class AuditResultController extends AuditProcessController {
             if (this.selRowData && this.selRowKey) {
                 let deferred = gridSaveEditData(this.gridContainer);
                 deferred.done(function (result) {
-                    cont = self.saveCriteriaRow(self.selRowData.amResult, self.selRowData.amResult, self.selRowKey);
+                    cont = self1.saveCriteriaRow(self1.selRowData.amResult, self1.selRowData.amResult, self1.selRowKey);
                     if (cont){
-                        self.changeRow(e.selectedRowKeys[0], dataGrid);
+                        self1.changeRow(e.selectedRowKeys[0], dataGrid);
                     }
                 });    
             }else{
@@ -227,20 +227,20 @@ class AuditResultController extends AuditProcessController {
                         return skill.skillLevel === rowData.amResult.skillLevel;
                     })
                     if (!hasSkill) {
-                        self.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.amResult.skillLevel).concat(") or the required Skill Level has expired.");
+                        self1.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.amResult.skillLevel).concat(") or the required Skill Level has expired.");
                         angular.element('#warningMess').modal('show');
                         // var dataGrid = getGridInstance(this.gridContainer);
                         this.hasRequiredSkill = false;
                         e.cancel = true;
                     }
                 }
-                self.isFirstLoad = false
+                self1.isFirstLoad = false
             }
         }
         this.gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             //this.saveCriteriaRow(e.data.amResult, e.key.amResult, e.key);
-            self.isFirstLoad = false
+            self1.isFirstLoad = false
         }
         this.gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
@@ -711,9 +711,11 @@ class AuditResultController extends AuditProcessController {
             this.auditResultService.getMemoText(instMemoReqDto)
                 .then(data => {
                     this.uiDataSource.instructionText = data.text;
+                    rowData.instructionText = data.text
                 });
         } else {
             this.uiDataSource.instructionText = '';
+            
         }
 
         let resultMemoReqDto = {
@@ -724,6 +726,7 @@ class AuditResultController extends AuditProcessController {
             this.auditResultService.getMemoText(resultMemoReqDto)
                 .then(data => {
                     this.uiDataSource.resultText = data.text;
+                    rowData.resultText = data.text
                     this.resultText = data.text;
                 });
         } else {
@@ -1252,7 +1255,8 @@ class AuditResultController extends AuditProcessController {
                 "riskAttachmentGrp": 0,
                 "isRiskTextRevised": 'F',
                 "isRiskAttachmentRevised": 'F',
-                "riskAssessmentLevel": ''
+                "riskAssessmentLevel": '',
+                "descriptionText":''
             }
             caLineDList.push(caLineObject);
         }
