@@ -130,19 +130,22 @@
                 <div class="div-display-inline"> 
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.isAuditReadOnly" ng-click="vm.saveAudit()">{{vm.vari[0].SAVE}}</button>
                 </div>
+                <div class="div-display-inline"> 
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="!vm.checkForCaRequired()" ng-click="vm.generateCA()">{{vm.vari[0].GENERATE_CA}}</button>
+                </div>
                 <div class="div-display-inline" style="margin-left:15px">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.userData.restrictSupplier" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
                 </div>
                 <div class="div-display-inline" style="margin-left:15px">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignAudit()">{{vm.vari[0].REASSIGN_AUDIT}}</button>
                 </div>
-                <div class="div-display-inline" style="margin-left:15px">
+                <!-- <div class="div-display-inline" style="margin-left:15px">
                     <a>
                     <button id="offlineButton" ng-click="vm.offlineAudit()" class="btn btn-primary btn-md"  type="submit" name="button">
                         <i class="fa fa-dashboard"></i>
                     </button>
                     </a>
-                </div>
+                </div> -->
             </div>
         </div>
     </div>
@@ -171,6 +174,43 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.clickNo()">{{vm.vari[0].NO}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.clickYes()">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AM Generate CA -->
+<div class="modal" id="generateCaSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_CRITERIA_FOR_GENERATING_CA}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid 
+                                gridcontainer="vm.generatingCaSelectListGridContainer" 
+                                gridconfig="vm.generatingCaSelectListGridConfig" 
+                                results="vm.generatingCaSelectListGridData"
+                                gridcanedit= "vm.generatingCaSelectgridCanEdit",
+                                stategenericname= "vm.generatingCaSelectListConfigGenericName",
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.generatingCaSelectListGridContainer]" 
+                                lang= "vm.vari[0]",
+                                securitygroups= "vm.securityGroups"
+                                savestate= "vm.saveGridConfigOkClick"
+                                deletestate= "vm.onGridConfigDeleteClick"
+                                pagescope= "vm"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.generatingCaSelectOKClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
