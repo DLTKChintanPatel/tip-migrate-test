@@ -226,6 +226,10 @@ public class NonconformanceListDAO extends BaseDAO{
             for ( String key : vars.keySet() ) {
                 query.setParameterList(key, vars.get(key));
             }
+            Map<String, Date> dates = qOptions.getDates();
+            for ( String key : dates.keySet() ) {
+                query.setParameter(key, dates.get(key));
+            }
             
             List<Object[]> queryResponse = query.list();
 

@@ -90,6 +90,8 @@ import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
 import java.math.BigDecimal;
 import java.net.UnknownHostException;
 import java.sql.SQLException;
@@ -1223,6 +1225,13 @@ public class AuditService {
             response.add(tempAmAuditToCommCodeObj);
         }
         
+        return response;
+    }
+    
+    public amObjectiveCommentsResponseDTO getObjectiveComments(amObjectiveCommentsRequestDTO req){
+        amObjectiveCommentsResponseDTO response = new amObjectiveCommentsResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        response.setObjectiveComments(auditDAO.getObjectiveComments(req.getDescription(),businessUnitList));
         return response;
     }
     

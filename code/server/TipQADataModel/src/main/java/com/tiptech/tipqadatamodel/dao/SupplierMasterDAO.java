@@ -236,6 +236,10 @@ public class SupplierMasterDAO {
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
         }
+        Map<String, Date> dates = opt.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter(key, dates.get(key));
+        }
         
         List<Object[]> queryResponse = query.list();
         List<SupplierListResultDTO> response = new ArrayList();

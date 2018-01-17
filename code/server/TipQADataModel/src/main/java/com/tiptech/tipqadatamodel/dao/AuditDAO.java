@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
 import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
+import com.tiptech.tipqadatamodel.domain.AmObjComments;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
@@ -398,6 +399,10 @@ public class AuditDAO {
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter(key, dates.get(key));
         }
         
         List<Object[]> queryResponse = query.list();
@@ -1307,5 +1312,42 @@ public class AuditDAO {
             throw new Exception("There are no AM types configured for editing. Please verify user setup.");
         }
         return amTypeRecord;
+    }
+    
+    public List<AmObjComments> getObjectiveComments(String description,List<String>businessUnitList){
+
+         StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT AM_OBJ_COMMENTS.* \n");
+            sql.append("         FROM AM_OBJ_COMMENTS\n");
+            sql.append("         WHERE AM_OBJ_COMMENTS.BUSINESS_UNIT IN :businessUnit \n");
+            if(!isNull(description)){
+                sql.append("  AND (AM_OBJ_COMMENTS.SHORT_DESC = :description)\n");
+            }
+            
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            
+            query.setParameterList("businessUnit", businessUnitList);
+            if(!StringHelper.isNullorEmpty(description)){
+                query.setParameter("description", description);
+            }
+            
+            List<Object[]> queryResponse = query.list();
+            List<AmObjComments> response = new ArrayList();
+            for (Object item[] : queryResponse) {
+                AmObjComments temp = new AmObjComments();
+                temp.setUniquesn(((Number) item[0]).longValue());
+                temp.setShortDesc((String)item[1]);
+                temp.setObjCommentMtsn(((Number) item[2]).longValue());
+                temp.setWhoModified((String)item[3]);
+                temp.setDateModified((Date) item[4]);
+                temp.setBusinessUnit((String)item[5]);
+                temp.setRStatus((String)item[6]);
+                temp.setAmObjCommentsPk(((Number) item[7]).longValue());
+                response.add(temp);
+            }
+            
+
+        return response;
     }
 }
