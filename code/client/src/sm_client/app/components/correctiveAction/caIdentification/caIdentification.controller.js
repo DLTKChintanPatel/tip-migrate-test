@@ -9,7 +9,7 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 class CaIdentificationController extends CorrectiveActionController {
     constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
-        
+        this.state = $state
         this.stateParams = $stateParams;
         this.location =  $location;
         this.caIdentificationService = caIdentificationService;
@@ -39,12 +39,19 @@ class CaIdentificationController extends CorrectiveActionController {
      activate() {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
-
+        this.loadDataBasedOnPreviousState()
         this.lookUp = {};
         this.caRecord = {};
         this.caIdentificationData = this.domain.getDomainData();
-        this.caPwadmin = this.domain.getCaPwadmin();
+        this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caIdentificationData.caPwadmin;
         this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
+    }
+
+    loadDataBasedOnPreviousState(){
+        if(this.state == "app.auditprocess.auditresult"){
+            console.log("Generated Ca Info:", this.stateParams)
+            this.domain.setDomainData(this.stateParams.caParams) 
+        }
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -695,14 +702,17 @@ class CaIdentificationController extends CorrectiveActionController {
     /**Draw red asterisk after field label */
     drawAsterisks() {
         let caType = this.caIdentificationData.caTypes;
-        this.lookUpUIElementById["caSummary"].isRequired = caType.forceCaSummary === 'T'? true : false;
-        this.lookUpUIElementById["caPo"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
-        this.lookUpUIElementById["caLn"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
-        this.lookUpUIElementById["releaseNum"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
-        this.lookUpUIElementById["caSupplier"].isRequired = true;
-        if(this.lookUpUIElementById["siteCode"] && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'){
-            this.lookUpUIElementById["siteCode"].isRequired =  true;
+        if(caType){
+            this.lookUpUIElementById["caSummary"].isRequired = caType.forceCaSummary === 'T'? true : false;
+            this.lookUpUIElementById["caPo"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
+            this.lookUpUIElementById["caLn"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
+            this.lookUpUIElementById["releaseNum"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
         }
+            this.lookUpUIElementById["caSupplier"].isRequired = true;
+            if(this.lookUpUIElementById["siteCode"] && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'){
+                this.lookUpUIElementById["siteCode"].isRequired =  true;
+            }
+
         
     }
 

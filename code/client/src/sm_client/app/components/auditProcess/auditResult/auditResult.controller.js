@@ -135,10 +135,13 @@ class AuditResultController extends AuditProcessController {
     }
 
     activate(self) {
-        super.activate(self);
-        let self1 = this;
-        this.checkForCaRequired();
+        super.activate();
         this.isFirstLoad = true;
+		//this.checkForCaRequired();
+    }
+
+    setGridConfigForCriteriaGrid(){
+        let self1 = this
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
         this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns();
         this.gridConfig['editing'] = {
@@ -651,6 +654,7 @@ class AuditResultController extends AuditProcessController {
                     this.loadUILayout(data.auditRecord.auditType)
                     this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
                     this.setAttachmentBars();
+                    this.setGridConfigForCriteriaGrid()
                 });
         }
     }
@@ -1228,10 +1232,129 @@ class AuditResultController extends AuditProcessController {
                 hiddenElement.download = 'offlineaudit_' + params.amSn + '.URL';
                 hiddenElement.click();
             }
+        }
+    }
 
+    generateLinkedCA(){
+        let caRecordDataInfo ={
+             loginId: this.userData.loginId,
+             isCaCreating: true,
+             isCaUpdating: false,
+             isCaDeleting: false,
+             typeRev: '',
+             modLinkFrom: "AM",
+             modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
+             businessUnit: this.userData.businessUnit,
+             caSummary: this.auditCriteriaAndDetails.auditRecord.summary,
+             caPn: '',
+             caPo: '',
+             caPnRev: '',
+             caLn: 0,
+             releaseNum: 0,
+             mfgPartNumber:'',
+             caCommodity: '',
+             caSupPn: '',
+             caLotQty: '',
+             caQtyInsp: '',
+             caQtyNc: '',
+             caBuyer: '',
+             caInspector: this.userData.loginId,
+             caType:'',
+             caSupplier:'',
+             siteCode:'',
+             caRev: '',
+             caWhoResp: this.userData.loginId,
+             caLocation: '',
+             caFactoryCode: '',
+             fracasIdentifier: '',
+             caProject: '',
+             caProgramCode:  ''
         }
 
+        let params ={
+            caRecordDataInfo: caRecordDataInfo,
+            calineList: this.generateCalineDList()
+        }
 
+        this.auditResultService.createLinkedCA(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                let stateParams = {
+                    caParams: data
+                }
+                this.$state.go('app.correctiveactoin.caidentification', stateParams);
+            }
+        })
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    generateCalineDList(){
+        let caLineDList = []
+        for(let i=0;i<setectedCriterias.length;i++){
+            let caLineObject ={
+                "casn": 0,
+                "caLetter": this.getLetterFromNumber(i),
+                "discrepMtsn": 0,
+                "revisedBy": null,
+                "revisedDate": null,
+                "popupComplete": 'F',
+                "attachmentGrp": 0,
+                "caCategory": '',
+                "businessUnit": this.userData.businessUnit,
+                "revision": 1,
+                "isTextRevised": 'F',
+                "processCode": '',
+                "caLetterOrd": 0,
+                "isPopupRevised": 'F',
+                "isAttachmentRevised": 'F',
+                "eraImplemented": 'F',
+                "eraPerformedBy": '',
+                "dateEraComplete": null,
+                "eraMtsn": 0,
+                "eraAttachmentGrp": 0,
+                "isEraTextRevised": 'F',
+                "isEraAttachmentRevised": 'F',
+                "containImplemented": 'F',
+                "containPerformedBy": '',
+                "dateContainComplete": null,
+                "containMtsn": 0,
+                "containAttachmentGrp": 0,
+                "isContainTextRevised": 'F',
+                "isContainAttachmentRevised": 'F',
+                "d2ProblemDefined": 'F',
+                "dateContainmentDue": null,
+                "isLetterDeleted": 'F',
+                "defectLocation": '',
+                "riskCompleted": 'F',
+                "riskCompletedBy": '',
+                "dateRiskCompleted": null,
+                "riskMtsn": 0,
+                "riskAttachmentGrp": 0,
+                "isRiskTextRevised": 'F',
+                "isRiskAttachmentRevised": 'F',
+                "riskAssessmentLevel": ''
+            }
+            caLineDList.push(caLineObject);
+        }
+
+        return caLineDList;
     }
 
 }
