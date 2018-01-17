@@ -48,7 +48,7 @@ AUDIT_IDENTIFICATION = Audit Identification
 AUDIT_RESULTS = Audit Results
 AUDIT_MANAGEMENT = Audit Management
 AUDIT_TYPE = Audit Type
-AUDIT_STATUS = Status
+AUDIT_STATUS = Audit Status
 SEQUENCE_NUMBER = Sequence Number
 UI_CONFIG = UI Configuration
 STARTED = Started
@@ -108,6 +108,14 @@ PART_GROUP = Part Group
 PART_GROUP_DESCRIPTION = Description
 PART_NUMBER_DESCRIPTION = Description
 PROJECT_DESC = Project Description
+MAKE = Make
+BUY = Buy
+RI_PLANNING_REQUIRED = RI Planning Required
+RI_PLANNING = RI Planning
+ITEM_TYPE = Item Type
+ENGINEERING = Engineering
+MANUFACTURING = Manufacturing
+PHANTOM = Phantom
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -238,11 +246,8 @@ INSPECTION_STYLE = Inspection Style
 INSPECTION_TYPE = Inspection Type
 PART_CRITICALITY_CODE = Part Criticality Code
 DATE_INSPECTION_STARTED = Date Inspection Started
-LOCATION_CODE = Location Code
 STARTED_BY = Started By
 WAREHOUSE = Warehouse
-FACTORY_CODE = Factory Code
-PROGRAM_CODE = Program Code
 REINSPECTION = Reinspection
 
 
@@ -305,7 +310,6 @@ SUB_STEP_ORDER = Sub Step Order
 REWORK_OR_REPAIR = Rework/Repair
 
 
-
 #nclist.html
 NONCONFORMANCE_STATUS = Nonconformance Status
 CREATE_NC = Create NC
@@ -314,13 +318,16 @@ NC_DATE_CLOSED = NC Date Closed
 NC_SUMMARY = NC Summary
 NC_PO = NC PO
 NC_PO_LN = NC PO Line
+NC_TYPE = NC Type
+NC_TYPE_DESCRIPTION = Description
 
+#ncIdentification.html
+NC_MODEL_NUMBER = End Use Part/Model Number
 
 
 #ncQtySelect.html
 ESTABLISH_NONCOFORMANCE_QUANTITIES = Establish Nonconformance Quantities
 SET_THE_INSPECTION_AND_NONCONFORMING_QUANTITIES_ASSOCIATED_WITH_THIS_NON_SERIALIZED_NONCONFORMANCE = Set the Inspection and Nonconforming Quantities associated with this Non-Serialized Nonconformance
-
 
 
 #ncReassign.html
@@ -655,6 +662,15 @@ TYPE_STYLE = Type Style
 SELECT_CA_TYPE = Please Select a CA Type
 SAVE_CA_FIRST = Please save corrective action first in order to reassign.
 CA_REASSIGNED_TO = Corrective Action has been reassign to 
+END_ITEM_SN = End Item Serial Number
+PROD_SUB_GROUP = Product Sub Group
+PROGRAM = Program
+RESP_APPROVAL = Responsible Approval
+SALES_ORDER_NUM = Sales Order Number
+SALES_ORDER_LINE = Sales Order Line Number
+SUBSCRIBED_DEPT = Subscribed Department
+SUPPLIER = Supplier
+WORK_SUPERVISOR = Work Supervisor
 
 #caIdentification.html
 PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
@@ -687,6 +703,7 @@ COMPLETE_TASK_PLAN_WARN = The CA Task Plan for this document must be completed b
 TASK_PLAN_TEMPLATE_NAME = Task Plan Template Name
 TASK_PLAN_DESCRIPTION = Description
 DELETE_TASKS = Delete Tasks
+PLANNER = Planner
 
 #caApprovals
 CA_APPROVALS =  Approvals
@@ -827,7 +844,6 @@ CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = CA type or CA revision or CA supplie
 NC_DISP_DESC_REQ = Dispostion Description required for Line
 LINE_QTY_MUSTBE_GREATER_THAN_ZERO = Quantity must be greater than zero for Line
 STANDARD_DISP_TEXT = Standard Disposition Description
-FACTORY_CODE = Factory Code
 CLS_COMMENTS = Closure Comments
 PHYSICAL_QUANTITY = Physical Quantity
 CLS_COMMENTS_REQ = Closure Comments required for Line
@@ -862,7 +878,6 @@ SOURCE_INSPECTION = Source Inspection
 SUPPLIER_NUMBER = Supplier Number
 SOURCE_INSPECTION_NUMBER = Source Inspection Number
 PO_LINE = Po Line
-ASSIGNED_TO = Assigned To
 INSPECTED_BY = Inspected By
 RISN = RISN
 DATE_SOURCE_INSERTED = Date Source Inserted
@@ -1160,6 +1175,8 @@ CERTIFIED_SUPPLIER = Certified Supplier
 SUPPLIER_INFO_GROUP = - Supplier Information -
 RELATION_INFO_GROUP = - Relation Information -
 PART_INFO_GROUP = - Part Information -
+AUDIT_INFO_GROUP = - Audit Info Group -
+CA_INFO_GROUP = - CA Information -
 TEXT_OP_GROUP = - TEXT -
 NUMERIC_OP_GROUP = - NUMERIC -
 DATE_OP_GROUP = - DATE -
@@ -1419,6 +1436,9 @@ DATE_IS_ON = Is on
 DATE_IS_BETWEEN = Is between
 DATE_IN_LAST = In past days
 DATE_IN_NEXT = In next days
+DATE_BEFORE_RANGE = Before x to y days
+DATE_AFTER_RANGE = After x to y days
+DATE_AROUND_RANGE = Before x to after y days
 
 # Supplier Comm Admin
 SUPPLIER_COMM_ADMIN = Supplier Communication Admin
@@ -1487,7 +1507,6 @@ RELEASE_NUMBER = Release Number
 SHIPMENT_NUMBER = Shipment Number
 ALT_PART_NUMBER = Alternate Part Number
 PART_FAMILY = Part Family
-PART_CRITICALITY_CODE = Part Criticality Code
 ROUTE_CODE = Route Code
 
 INSPECTION_REQUIRED = Inspection Required

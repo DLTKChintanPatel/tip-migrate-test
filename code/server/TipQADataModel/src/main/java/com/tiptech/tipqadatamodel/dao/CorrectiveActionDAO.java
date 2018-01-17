@@ -26,6 +26,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -48,6 +50,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "CorrectiveActionDAO")
 @Transactional
 public class CorrectiveActionDAO extends BaseDAO {
+    final static Logger logger = LogManager.getLogger(CorrectiveActionDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
    
@@ -190,6 +194,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("\n");
             }
             sql.append(" ORDER BY CORRECT.CASN \n");
+            logger.debug("getCAList: " + sql.toString());
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -199,6 +204,10 @@ public class CorrectiveActionDAO extends BaseDAO {
             Map<String, List> vars = qOptions.getLists();
             for ( String key : vars.keySet() ) {
                 query.setParameterList(key, vars.get(key));
+            }
+            Map<String, Date> dates = qOptions.getDates();
+            for ( String key : dates.keySet() ) {
+                query.setParameter(key, dates.get(key));
             }
             
             List<Object[]> queryResponse = query.list();
@@ -364,6 +373,17 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     }
     
+    public CalineCaCo getCalineCaCoByLetterA(long casn, String businessUnit, String caLetter){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria ca = session.createCriteria(CalineCaCo.class);
+       ca.add(Restrictions.eq("businessUnit", businessUnit));
+       ca.add(Restrictions.eq("casn", casn));
+       ca.add(Restrictions.eq("caLetter", caLetter));
+       CalineCaCo calineCaCo = (CalineCaCo) ca.uniqueResult();
+       return calineCaCo;
+
+    }
+     
     public Boolean deleteCaCoLetter(CalineCaCo calineCaCo) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();

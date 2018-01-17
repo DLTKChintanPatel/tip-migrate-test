@@ -42,7 +42,7 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     private boolean addChartToSupplierDashboard;
     private boolean removeChartFromSupplierDashboard;
     
-    
+    private String userType;
     
     
     public boolean isActive() {
@@ -229,6 +229,17 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
         this.chartId = chartId;
     }
 
-    
-    
+    public String getUserType() {
+        return userType;
+    }
+
+    public void setUserType(String userType) {
+        this.userType = userType;
+    }
+
+    @Override
+    public String toString() {
+        return "DashboardQueryDTO{" + "active=" + active + ", displayType=" + displayType + ", sqlQuery=" + sqlQuery + ", frequency=" + frequency + ", lastRunTime=" + lastRunTime + ", nextStartTime=" + nextStartTime + ", threshold=" + threshold + ", highAlert=" + highAlert + ", lowAlert=" + lowAlert + ", emailOnHighAlert=" + emailOnHighAlert + ", emailOnLowAlert=" + emailOnLowAlert + ", highAlarm=" + highAlarm + ", lowAlarm=" + lowAlarm + ", businessUnit=" + businessUnit + ", lastModifiedBy=" + lastModifiedBy + ", lastModifiedDate=" + lastModifiedDate + ", chartId=" + chartId + ", chartName=" + chartName + ", queryId=" + queryId + ", addChartToInternalDashboard=" + addChartToInternalDashboard + ", removeChartFromInternalDashboard=" + removeChartFromInternalDashboard + ", addChartToSupplierDashboard=" + addChartToSupplierDashboard + ", removeChartFromSupplierDashboard=" + removeChartFromSupplierDashboard + ", userType=" + userType + '}';
+    }
+
 }
