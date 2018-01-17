@@ -50,6 +50,8 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.service.AuditService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.PartGroupService;
@@ -573,6 +575,21 @@ public class AuditController {
         GetPartGroupResponseDTO response = null;
         try {
             response = partGroupService.getPartGroupList();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = null;
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+        
+    @RequestMapping(value = "/audit/amObjectiveComments", method = RequestMethod.PUT)
+    public @ResponseBody amObjectiveCommentsResponseDTO getObjectiveComments(@RequestBody amObjectiveCommentsRequestDTO req) {
+        amObjectiveCommentsResponseDTO response = null;
+        try {
+            response = auditService.getObjectiveComments(req);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = null;
