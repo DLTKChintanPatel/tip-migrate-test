@@ -48,7 +48,7 @@
                 </a>
         </li>
         <li id="ncList" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="tab_7" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.nclist"
+            <a id="tab_8" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.nclist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].LIST}}
                 </a>
@@ -71,14 +71,20 @@
                     {{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}
                 </a>
         </li>
+        <li id="ncApprovals" role="presentation" ui-sref-active="active"  style="max-width:19em">
+                <a id="tab_5" ng-attr-title="{{vm.vari[0].NC_APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncapprovals"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].NC_APPROVALS}}
+                    </a>
+        </li>
         <li id="ncDisposition" role="presentation" ui-sref-active="active"  style="max-width:11em">
-            <a id="tab_4" ng-attr-title="{{vm.vari[0].DISPOSITION}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncdisposition"
+            <a id="tab_6" ng-attr-title="{{vm.vari[0].DISPOSITION}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncdisposition"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].DISPOSITION}}
                 </a>
         </li>
         <li id="ncClosure" role="presentation" ui-sref-active="active" style="max-width:8em">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].CLOSURE}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncclosure"
+            <a id="tab_7" ng-attr-title="{{vm.vari[0].CLOSURE}}" class="inner_tab wrap-lablel" ui-sref="app.nonconformance.ncclosure"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].CLOSURE}}
                 </a>
