@@ -137,6 +137,8 @@ ERROR_SAVING_UI_LAYOUT = Error saving.  The layout was not saved. Error:
 BROWSER_DOESNT_SUPPORT_INDEXDB = Browser doesn't support a stable version of IndexedDB.
 PASS_FAIL_IS_REQUIRED = Pass/Fail value must be selected.
 PASS_FAIL_IS_REQUIRED_CONTINUE = Pass/Fail value is needed to complete task. Continue?
+SELECT_CRITERIA_FOR_GENERATING_CA = Select criteria for generating CA
+GENERATE_CA = Generate CA
 
 #AuditScheduling
 DATE_AUDIT_DUE_FROM = Date Audit Due From
@@ -146,7 +148,6 @@ DATE_STARTED_TO = Date Started To
 DATE_COMPLETED_FROM = Date Completed From
 DATE_COMPLETED_TO = Date Completed To
 APPROVED_TO = Approved To
-APPROVED_BY = Approved By
 TO_BE_AUDITED = To Be Audited
 DATE_APPROVED_FROM = Date Approved From
 DATE_APPROVED_TO = Date Approved To
@@ -320,6 +321,8 @@ NC_PO = NC PO
 NC_PO_LN = NC PO Line
 NC_TYPE = NC Type
 NC_TYPE_DESCRIPTION = Description
+BIN_LOC_CODE = Bin Location Code
+CUSTOMER_NC_NUM = Customer NC Number
 
 #ncIdentification.html
 NC_MODEL_NUMBER = End Use Part/Model Number
@@ -669,7 +672,6 @@ RESP_APPROVAL = Responsible Approval
 SALES_ORDER_NUM = Sales Order Number
 SALES_ORDER_LINE = Sales Order Line Number
 SUBSCRIBED_DEPT = Subscribed Department
-SUPPLIER = Supplier
 WORK_SUPERVISOR = Work Supervisor
 
 #caIdentification.html
@@ -713,7 +715,6 @@ MARK_NOT_APPLICABLE = Mark Not Applicable
 MARK_AS_APPROVED = Mark As Approved
 RESPONSIBLE_APPRO = Responsible for APPROVAL
 DATE_TIME_APPRO =  Date/Time Approved
-APPROVED_BY = Approved By
 N_A = N/A
 CHANGE_APPR = Change Approval
 
@@ -1175,8 +1176,10 @@ CERTIFIED_SUPPLIER = Certified Supplier
 SUPPLIER_INFO_GROUP = - Supplier Information -
 RELATION_INFO_GROUP = - Relation Information -
 PART_INFO_GROUP = - Part Information -
-AUDIT_INFO_GROUP = - Audit Info Group -
+AUDIT_INFO_GROUP = - Audit Information -
 CA_INFO_GROUP = - CA Information -
+SI_INFO_GROUP = - SI Information -
+NC_INFO_GROUP = - NC Information -
 TEXT_OP_GROUP = - TEXT -
 NUMERIC_OP_GROUP = - NUMERIC -
 DATE_OP_GROUP = - DATE -

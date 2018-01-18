@@ -177,6 +177,12 @@ public class AuditService {
         
         AuditIdentificationResponseDTO  response = new AuditIdentificationResponseDTO();
         
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(req.getBusinessUnit());
+        businessUnits.add(gBusinessUnit.getParentBu());
+        
         AmRecordAndDescriptionDTO mainRecord = null;
         Object[] temp =  auditDAO.getAuditIdentification(req.getAmSn(), req.getBusinessUnit());
         mainRecord = setDataIntoAuditIdentificationDTO(temp);
@@ -187,7 +193,7 @@ public class AuditService {
         memoRequestDTO.setMtsn(objCommentMtsn);
         MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
         response.setObjCommentText(memoResponse.getText());
-        AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), req.getBusinessUnit());
+        AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), businessUnits);
         response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
         response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
         response.setProcCodeTabVisible("T".equals(amTypeRecord.getShowTabProcessCode()));
@@ -641,7 +647,7 @@ public class AuditService {
 
         Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmSn(), request.getBusinessUnit());
         AmRecordAndDescriptionDTO amRecord = setDataIntoAuditIdentificationDTO(amRecordObj);
-        AmType amTypeRecord  = auditDAO.getAmType(request.getAuditTypeCode(), request.getAuditTypeRev(), request.getBusinessUnit());
+        AmType amTypeRecord  = auditDAO.getAmType(request.getAuditTypeCode(), request.getAuditTypeRev(), businessUnits);
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
 
         List<GSkillsToEmp> gSkillsToEmp = userDao.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit());

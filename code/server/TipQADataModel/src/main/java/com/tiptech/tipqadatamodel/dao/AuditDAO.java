@@ -123,12 +123,12 @@ public class AuditDAO {
         return response;
     }
     
-    public AmType getAmType(String amType, long typeRev, String businessUnit){
+    public AmType getAmType(String amType, long typeRev, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmType.class);
         cr.add(Restrictions.eq("auditTypeCode", amType));
         cr.add(Restrictions.eq("typeRev", typeRev));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         AmType amTypeRecord = (AmType)cr.uniqueResult();
         return amTypeRecord; 
     }
@@ -354,11 +354,11 @@ public class AuditDAO {
     }
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
-        if ( suppliers == null || suppliers.isEmpty() ) {
-            throw new NullPointerException("No suppliers list");
-        }
         
         List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
+        if ( suppliers == null || suppliers.isEmpty() ) {
+            return response;
+        }
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2

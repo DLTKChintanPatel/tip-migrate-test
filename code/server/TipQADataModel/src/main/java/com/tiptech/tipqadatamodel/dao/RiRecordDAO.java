@@ -37,8 +37,15 @@ public class RiRecordDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public  List<RiRecord> querySiRecords(List<String> suppliers, String businessUnit, QueryOptionsDTO qOptions) {
+        List<RiRecord> siRecords;
+        
+        if ( suppliers == null || suppliers.isEmpty() ) {
+            siRecords = new ArrayList<>();
+            return siRecords;
+        }
+        
         StringBuffer sb = new StringBuffer(8192);
-        sb.append("SELECT RI_RECORD.* \n");  // 0-2
+        sb.append("SELECT DISTINCT RI_RECORD.* \n");  // 0-2
         sb.append("FROM RI_RECORD \n");
         for ( String join : qOptions.getJoins() ) {
             sb.append(join);
@@ -69,7 +76,7 @@ public class RiRecordDAO extends BaseDAO{
         }
         
         // execute query
-        List<RiRecord> siRecords = (List<RiRecord>) query.list();
+        siRecords = (List<RiRecord>) query.list();
         
         return siRecords; 
     }
