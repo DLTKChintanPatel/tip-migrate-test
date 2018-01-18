@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
@@ -276,26 +277,23 @@ public class SupplierMasterService {
         return response;
     }
 
-    public List<String> getVNumbers(SupplierListRequestDTO req){
-        
-        SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
-        List<String> temp = supplierMasterDAO.getVNumbers(req.getBusinessUnit(),siteCode.getParentBU(),req.getQueryRequirements());
+    public List<String> getVNumbers(QueryRequestDTO req){
+        SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
+        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+        List<String> temp = supplierMasterDAO.getVNumbers(userInfo.getBusinessUnit(), buInfo.getParentBU(), qOptions);
         return temp;
     }
     
-    public SupplierDefaultResponseDTO getDefaultVNumbers(SupplierDefaultRequestDTO req) throws Exception {
-        
-        GUserSettings settings = supplierMasterDAO.getUserDefaultQuery(req.getLoginId());
+    public SupplierDefaultResponseDTO getDefaultVNumbers() throws Exception {
+        String queryType = "SM";
+        QSavedQuery query = queryService.getUserDefaultQuery(queryType);
         SupplierDefaultResponseDTO response = new SupplierDefaultResponseDTO();
         List<String> temp;
-        if(settings != null){ //only if default query is there
-            Clob ldata = settings.getLData();
-                String queryReq = ldata.getSubString(1, (int)ldata.length());
-                logger.debug("queryReq: " + queryReq);
-
+        if(query != null){ //only if default query is there
             // get supplier list
-            SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(req.getBusinessUnit());
-            temp = supplierMasterDAO.getVNumbers(req.getBusinessUnit(),buInfo.getParentBU(),queryReq);
+            SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
+            QueryOptionsDTO qOptions = queryService.processQuery(queryType, query.getConditions());
+            temp = supplierMasterDAO.getVNumbers(userInfo.getBusinessUnit(), buInfo.getParentBU(), qOptions);
             // add to supplierList
             response.setVnumbers(temp);       
         } else {

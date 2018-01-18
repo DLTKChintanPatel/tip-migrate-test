@@ -164,6 +164,17 @@ public class QueryDAO {
         return response;
     }
     
+    public QSavedQuery getDefaultQuery(String login, String qType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(QSavedQuery.class);
+        cr.add(Restrictions.eq("ownerId", login));
+        cr.add(Restrictions.eq("qType", qType));
+        cr.add(Restrictions.eq("qDefault", "T"));
+        
+        QSavedQuery response = (QSavedQuery) cr.uniqueResult();
+        return response;
+    }
+    
     public QSavedQuery saveQuery(String login, Long id, String name, String qType, String qDefault, String conditions) {
         Session session = sessionFactory.getCurrentSession();
         if ( "T".equals(qDefault) ) {
