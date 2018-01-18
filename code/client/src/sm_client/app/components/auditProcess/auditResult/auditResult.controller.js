@@ -3,13 +3,14 @@ import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, gridDoubleClick} from '../../grid/grid.controller';
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
         super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
         this.generatingCaSelectListGridContainer = 'generatingCaSelectListGridContainer';
+        this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.auditResultGenericName = this.enums.AUDIT_RESULT_GRID_GENERIC_NAME;
         this.gridInstance = null;
         this.gridConfig = null;
@@ -190,9 +191,9 @@ class AuditResultController extends AuditProcessController {
             if (this.selRowData && this.selRowKey) {
                 let deferred = gridSaveEditData(this.gridContainer);
                 deferred.done(function (result) {
-                    cont = self.saveCriteriaRow(self.selRowData.amResult, self.selRowData.amResult, self.selRowKey);
+                    cont = self1.saveCriteriaRow(self1.selRowData.amResult, self1.selRowData.amResult, self1.selRowKey);
                     if (cont){
-                        self.changeRow(e.selectedRowKeys[0], dataGrid);
+                        self1.changeRow(e.selectedRowKeys[0], dataGrid);
                     }
                 });    
             }else{
@@ -228,20 +229,20 @@ class AuditResultController extends AuditProcessController {
                         return skill.skillLevel === rowData.amResult.skillLevel;
                     })
                     if (!hasSkill) {
-                        self.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.amResult.skillLevel).concat(") or the required Skill Level has expired.");
+                        self1.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.amResult.skillLevel).concat(") or the required Skill Level has expired.");
                         angular.element('#warningMess').modal('show');
                         // var dataGrid = getGridInstance(this.gridContainer);
                         this.hasRequiredSkill = false;
                         e.cancel = true;
                     }
                 }
-                self.isFirstLoad = false
+                self1.isFirstLoad = false
             }
         }
         this.gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             //this.saveCriteriaRow(e.data.amResult, e.key.amResult, e.key);
-            self.isFirstLoad = false
+            self1.isFirstLoad = false
         }
         this.gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
@@ -712,9 +713,11 @@ class AuditResultController extends AuditProcessController {
             this.auditResultService.getMemoText(instMemoReqDto)
                 .then(data => {
                     this.uiDataSource.instructionText = data.text;
+                    rowData.instructionText = data.text
                 });
         } else {
             this.uiDataSource.instructionText = '';
+            
         }
 
         let resultMemoReqDto = {
@@ -725,6 +728,7 @@ class AuditResultController extends AuditProcessController {
             this.auditResultService.getMemoText(resultMemoReqDto)
                 .then(data => {
                     this.uiDataSource.resultText = data.text;
+                    rowData.resultText = data.text
                     this.resultText = data.text;
                 });
         } else {
@@ -1226,9 +1230,83 @@ class AuditResultController extends AuditProcessController {
 
     generatingCaSelectOKClick(){
         angular.element('#generateCaSelect').modal('hide');
+        
+        if(selectedRows.length > 0){
+            this.caTypeListGridConfig = this.getCaTypeListGrid();
+            let request = {
+                businessUnit: this.userData.businessUnit,
+                amType: this.auditCriteriaAndDetails.auditSettings.auditTypeCode 
+            }
+            
+            this.auditResultService.getCaTypetoAMList(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }else{
+                        this.caTypeListGridData = data.caTypes;
+                    }
+                });
+            angular.element('#CaTypeSelect').modal('show');
+        }
 
-        let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData();
+    }
+
+
+    getCaTypeListGrid() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.auditResultService.getCaTypeListGridColumns(this.vari[0]);
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.caTypeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                // this.caType = e.component.getSelectedRowsData(0)[0];
+                // if(this.caType){
+                //     this.getCA(this.caType);
+                // }
+            }       
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);           
+        }
+        gridConfig['onRowClick'] = (e) => {
+            if ( gridDoubleClick(e) ) {
+                this.caTypeSelectOKClick();
+            }
+        }
+        gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.caTypeSelectOKClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#CaTypeSelect').modal('hide');
+                    break;
+            }
+        }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);                                                    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.gridConfigList, this.vari[0]);
+
+        return gridConfig;
+    }
+
+    caTypeSelectOKClick(){
+        angular.element('#CaTypeSelect').modal('hide');
+        let dataGridCaType = getGridInstance(this.caTypeListGridContainer);
+        let selectedRowCaType = dataGridCaType.getSelectedRowsData();
+
+        if(selectedRowCaType.length > 0){
+            let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+        }
 
     }
     
@@ -1258,15 +1336,15 @@ class AuditResultController extends AuditProcessController {
              caBuyer: '',
              caInspector: this.userData.loginId,
              caType:'',
-             caSupplier:'',
-             siteCode:'',
+             caSupplier: this.auditCriteriaAndDetails.auditRecord.supplier,
+             siteCode: this.auditCriteriaAndDetails.auditRecord.siteCode,
              caRev: '',
              caWhoResp: this.userData.loginId,
-             caLocation: '',
-             caFactoryCode: '',
-             fracasIdentifier: '',
-             caProject: '',
-             caProgramCode:  ''
+             caLocation: this.auditCriteriaAndDetails.auditRecord.location,
+             caFactoryCode: this.auditCriteriaAndDetails.auditRecord.factoryCode,
+             fracasIdentifier: this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
+             caProject: this.auditCriteriaAndDetails.auditRecord.project,
+             caProgramCode: this.auditCriteriaAndDetails.auditRecord.programCode
         }
 
         let params ={
@@ -1303,9 +1381,22 @@ class AuditResultController extends AuditProcessController {
         return firstLetter + secondLetter;
     }
 
-    generateCalineDList(setectedCriterias){
+    generateCalineDList(){
+        let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
+        let selectedCriterias = dataGrid.getSelectedRowsData();
         let caLineDList = []
-        for(let i=0;i<setectedCriterias.length;i++){
+        for(let i=0;i<selectedCriterias.length;i++){
+            let descriptionText ="";
+            if(this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T'){
+                if(selectedCriterias.instructionText){
+                    descriptionText = "Instructions: <br/>" + selectedCriterias.instructionText
+                }
+                if(selectedCriterias.resultText){
+                    descriptionText = "<br/> Result: <br/>" + selectedCriterias.resultText
+                }
+            }
+
+             
             let caLineObject ={
                 "casn": 0,
                 "caLetter": this.getLetterFromNumber(i),
@@ -1347,7 +1438,8 @@ class AuditResultController extends AuditProcessController {
                 "riskAttachmentGrp": 0,
                 "isRiskTextRevised": 'F',
                 "isRiskAttachmentRevised": 'F',
-                "riskAssessmentLevel": ''
+                "riskAssessmentLevel": '',
+                "descriptionText": descriptionText
             }
             caLineDList.push(caLineObject);
         }

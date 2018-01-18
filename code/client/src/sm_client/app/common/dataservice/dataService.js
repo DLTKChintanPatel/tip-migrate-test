@@ -1143,6 +1143,10 @@ class DataService {
         }
     }
 
+    getCaTypetoAMList(params){
+        return this.doPut('**');
+    }
+
     // Audit Scheduling Server Calls
     auditSchedulingQuery(params){
         return this.doPut('audit/amSchedulingGetList', params);        
