@@ -3,13 +3,14 @@ import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, gridDoubleClick } from '../../grid/grid.controller';
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
         super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
         this.generatingCaSelectListGridContainer = 'generatingCaSelectListGridContainer';
+        this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.auditResultGenericName = this.enums.AUDIT_RESULT_GRID_GENERIC_NAME;
         this.gridInstance = null;
         this.gridConfig = null;
@@ -1229,6 +1230,83 @@ class AuditResultController extends AuditProcessController {
 
         let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
+
+        if(selectedRows.length > 0){
+            this.caTypeListGridConfig = this.getCaTypeListGrid();
+            let request = {
+                businessUnit: this.userData.businessUnit,
+                amType: this.auditCriteriaAndDetails.auditSettings.auditTypeCode 
+            }
+            
+            this.auditResultService.getCaTypetoAMList(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }else{
+                        this.caTypeListGridData = data.caTypes;
+                    }
+                });
+            angular.element('#CaTypeSelect').modal('show');
+        }
+
+    }
+
+
+    getCaTypeListGrid() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.auditResultService.getCaTypeListGridColumns(this.vari[0]);
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.caTypeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                // this.caType = e.component.getSelectedRowsData(0)[0];
+                // if(this.caType){
+                //     this.getCA(this.caType);
+                // }
+            }       
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);           
+        }
+        gridConfig['onRowClick'] = (e) => {
+            if ( gridDoubleClick(e) ) {
+                this.caTypeSelectOKClick();
+            }
+        }
+        gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.caTypeSelectOKClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#CaTypeSelect').modal('hide');
+                    break;
+            }
+        }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);                                                    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.gridConfigList, this.vari[0]);
+
+        return gridConfig;
+    }
+
+    caTypeSelectOKClick(){
+        angular.element('#CaTypeSelect').modal('hide');
+        let dataGridCaType = getGridInstance(this.caTypeListGridContainer);
+        let selectedRowCaType = dataGridCaType.getSelectedRowsData();
+
+        if(selectedRowCaType.length > 0){
+            let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+        }
 
     }
     
