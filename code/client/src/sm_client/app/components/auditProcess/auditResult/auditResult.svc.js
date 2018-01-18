@@ -43,6 +43,10 @@ class AuditResultService
     return this.dataService.createLinkedCA(request).then(result => result.data);
   }
 
+  getCaTypetoAMList(request) {
+    return this.dataService.getCaTypetoAMList(request).then(result => result.data);
+  }
+
   getAuditResultGridColumns(){
       let columns = [
                 {
@@ -151,6 +155,32 @@ class AuditResultService
            dataField: 'amResult.critRev',
            caption: lang.CRITERIA_REVISION
        }
+   ];
+   return columns;
+}
+
+getCaTypeListGridColumns(lang){
+    let columns = [
+       {            
+           alignment: 'center',
+           dataField: 'type',
+           caption: lang.CA_TYPE
+       }, 
+       {
+           alignment: 'center',
+           dataField: 'typeDesc',
+           caption: lang.CA_TYPE_DESCRIPTION
+       }, 
+       {
+           alignment: 'center',
+           dataField: 'typeStyle',
+           caption: lang.TYPE_STYLE
+       },
+       {
+           alignment: 'center',
+           dataField: 'caTypeClass',
+           caption: lang.TYPE_CLASSIFICATION
+       } 
    ];
    return columns;
 }
