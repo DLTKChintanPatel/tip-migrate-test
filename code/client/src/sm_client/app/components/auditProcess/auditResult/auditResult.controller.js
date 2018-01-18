@@ -3,7 +3,7 @@ import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, gridDoubleClick} from '../../grid/grid.controller';
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
         super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
@@ -1229,10 +1229,7 @@ class AuditResultController extends AuditProcessController {
 
     generatingCaSelectOKClick(){
         angular.element('#generateCaSelect').modal('hide');
-
-        let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData();
-
+        
     }
     
 
@@ -1261,15 +1258,15 @@ class AuditResultController extends AuditProcessController {
              caBuyer: '',
              caInspector: this.userData.loginId,
              caType:'',
-             caSupplier:'',
-             siteCode:'',
+             caSupplier: this.auditCriteriaAndDetails.auditRecord.supplier,
+             siteCode: this.auditCriteriaAndDetails.auditRecord.siteCode,
              caRev: '',
              caWhoResp: this.userData.loginId,
-             caLocation: '',
-             caFactoryCode: '',
-             fracasIdentifier: '',
-             caProject: '',
-             caProgramCode:  ''
+             caLocation: this.auditCriteriaAndDetails.auditRecord.location,
+             caFactoryCode: this.auditCriteriaAndDetails.auditRecord.factoryCode,
+             fracasIdentifier: this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
+             caProject: this.auditCriteriaAndDetails.auditRecord.project,
+             caProgramCode: this.auditCriteriaAndDetails.auditRecord.programCode
         }
 
         let params ={
@@ -1306,9 +1303,20 @@ class AuditResultController extends AuditProcessController {
         return firstLetter + secondLetter;
     }
 
-    generateCalineDList(setectedCriterias){
+    generateCalineDList(){
+        let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
+        let selectedCriterias = dataGrid.getSelectedRowsData();
         let caLineDList = []
-        for(let i=0;i<setectedCriterias.length;i++){
+        for(let i=0;i<selectedCriterias.length;i++){
+            let descriptionText ="";
+            // if(this.)
+            if(selectedCriterias.instructionText){
+                descriptionText = "Instructions: <br/>" + selectedCriterias.instructionText
+            }
+            if(selectedCriterias.resultText){
+                descriptionText = "<br/> Result: <br/>" + selectedCriterias.resultText
+            }
+             
             let caLineObject ={
                 "casn": 0,
                 "caLetter": this.getLetterFromNumber(i),
@@ -1351,7 +1359,7 @@ class AuditResultController extends AuditProcessController {
                 "isRiskTextRevised": 'F',
                 "isRiskAttachmentRevised": 'F',
                 "riskAssessmentLevel": '',
-                "descriptionText":''
+                "descriptionText": descriptionText
             }
             caLineDList.push(caLineObject);
         }
