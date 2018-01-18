@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -21,6 +23,8 @@ public class SavedCriteriaListResponseDTO extends BaseDTO{
     private List<GSkillsToEmpDTO> employeeSkills;
     private AmRecordAndDescriptionDTO auditRecord;
     private AmTypeDTO auditSettings;
+    private CaPwadmin caPwadmin;
+    private AmType amType;
     
     public List<CriteriaDetailsResponseDTO> getCriteriaDetailsResponseListDTO() {
         return criteriaDetailsResponseListDTO;
@@ -68,4 +72,23 @@ public class SavedCriteriaListResponseDTO extends BaseDTO{
     public void setAuditSettings(AmTypeDTO auditSettings) {
         this.auditSettings = auditSettings;
     }
+
+    public CaPwadmin getCaPwadmin() {
+        return caPwadmin;
+    }
+
+    public void setCaPwadmin(CaPwadmin caPwadmin) {
+        this.caPwadmin = caPwadmin;
+    }
+
+    public AmType getAmType() {
+        return amType;
+    }
+
+    public void setAmType(AmType amType) {
+        this.amType = amType;
+    }
+    
+    
+    
 }

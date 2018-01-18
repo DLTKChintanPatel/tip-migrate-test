@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.AmType;
+
 /**
  *
  * @author Dhaivat

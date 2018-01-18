@@ -1,6 +1,8 @@
 package com.tiptech.tipqaservices.service;
 
+import com.sun.javafx.scene.control.skin.VirtualFlow;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.CaLinkedDocumentsDAO;
@@ -25,6 +27,7 @@ import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
@@ -87,6 +90,7 @@ import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
+import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
@@ -217,6 +221,9 @@ public class CorrectiveActionService {
     
     @Autowired
     private UserDAO userDAO;
+    
+    @Autowired
+    private AuditDAO auditDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -1677,6 +1684,32 @@ public class CorrectiveActionService {
             caRecordRequest.setSiteCode(createdCaInfo.getCaRecord().getSiteCode());
             caRecordRequest.setSupplierNumber(createdCaInfo.getCaRecord().getCaSupplier());
         response = getCorrectiveAction(caRecordRequest);
+        return response;
+    }
+    
+    public CaTypesResponseDTO getCATypesToGenerateCAFromAM(CaTypesForAmRequestDTO request){
+        CaTypesResponseDTO response = new CaTypesResponseDTO();
+        AmType amTypeRecord  = auditDAO.getAmType(request.getAmType(), request.getAmTypeRev(), userInfo.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> caListBySecurityGrp = securityDAO.getUserCATypesCreate(userInfo.getBusinessUnit(), buList, userInfo.getSecurityGroups());
+        List<String> caTypesFromAmType = new ArrayList<>();
+        List<String> finalCaTypes = new ArrayList<>();
+        if(amTypeRecord.getUseTypeToCaTypeRel().equals("T")){
+            caTypesFromAmType = auditDAO.getCaTypesBasedOnAmType(request.getAmType(), userInfo.getBusinessUnit());
+        }
+        if(caTypesFromAmType != null && !caTypesFromAmType.isEmpty()){
+            for(int i=0;i<caListBySecurityGrp.size();i++){
+                for(int j=0;j<caTypesFromAmType.size();j++){
+                    if(caListBySecurityGrp.get(i) == caTypesFromAmType.get(j)){
+                        finalCaTypes.add(caListBySecurityGrp.get(i));
+                    }
+                }
+            }
+        }else{
+            finalCaTypes = caListBySecurityGrp;
+        }
+        List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(finalCaTypes, buList);
+        response.setCaTypes(caTypes);
         return response;
     }
 }
