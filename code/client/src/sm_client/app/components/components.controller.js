@@ -141,11 +141,7 @@ class ComponentController {
 
         let userDatas = this.dataService.getUser().getUserData();
         userDatas.businessUnit = BU;
-        let params = {
-            loginId : userDatas.getLoginId(),
-            businessUnit : BU
-        }
-        this.dataService.getDefaultVNumbers(params).then(data => {
+        this.dataService.getDefaultVNumbers().then(data => {
             $log.info("vnumbers: " + data.data.vnumbers);
             userDatas.suppliers = data.data.vnumbers;
         });

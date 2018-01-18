@@ -1974,10 +1974,6 @@ class DataService {
         return this.doPut('/sm/deleteGDmVendorRel', params);
     }
     
-    getVNumbers(params){
-        return this.doPut('/supplierMaster/getVNumbers', params);
-    }
-
     setNcData(result){
         this.ncData = result;
     }
@@ -1986,8 +1982,8 @@ class DataService {
         return this.ncData;
     }
 
-	getDefaultVNumbers(params){
-        return this.doPut('/supplierMaster/getDefaultVNumbers', params);
+	getDefaultVNumbers(){
+        return this.doPut('/supplierMaster/getDefaultVNumbers');
     }
 
     getQuerySetup(params) {
