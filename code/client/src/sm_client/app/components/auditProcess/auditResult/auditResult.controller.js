@@ -1309,13 +1309,15 @@ class AuditResultController extends AuditProcessController {
         let caLineDList = []
         for(let i=0;i<selectedCriterias.length;i++){
             let descriptionText ="";
-            // if(this.)
-            if(selectedCriterias.instructionText){
-                descriptionText = "Instructions: <br/>" + selectedCriterias.instructionText
+            if(this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T'){
+                if(selectedCriterias.instructionText){
+                    descriptionText = "Instructions: <br/>" + selectedCriterias.instructionText
+                }
+                if(selectedCriterias.resultText){
+                    descriptionText = "<br/> Result: <br/>" + selectedCriterias.resultText
+                }
             }
-            if(selectedCriterias.resultText){
-                descriptionText = "<br/> Result: <br/>" + selectedCriterias.resultText
-            }
+
              
             let caLineObject ={
                 "casn": 0,
