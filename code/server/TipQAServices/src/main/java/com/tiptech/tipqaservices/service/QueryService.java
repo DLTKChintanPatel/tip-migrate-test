@@ -7,10 +7,12 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.util.Query;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
@@ -53,6 +55,9 @@ public class QueryService {
     private QueryDAO queryDAO;
     
     @Autowired
+    private SupplierMasterDAO supplierMasterDAO;
+    
+    @Autowired
     private UserInfo userInfo;
     
     public QuerySetupResponseDTO getQuerySetup(QuerySetupRequestDTO req) throws Exception {
@@ -76,9 +81,21 @@ public class QueryService {
         return response;
     }
     
+    public QSavedQuery getUserDefaultQuery(String queryType) {
+        QSavedQuery temp = queryDAO.getDefaultQuery(userInfo.getLoginId(), queryType);
+        return temp;
+    }
+    
     public QuerySaveResponseDTO saveUserQuery(QuerySaveRequestDTO req) throws Exception {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
         QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions());
+        if ( "SM".equals(req.getQueryType()) && "T".equals(req.getqDefault()) ) {
+            // run VNumber and put into userInfo
+            SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
+            QueryOptionsDTO qOptions = processQuery(req.getQueryType(), req.getConditions());
+            List<String> temp = supplierMasterDAO.getVNumbers(userInfo.getBusinessUnit(), buInfo.getParentBU(), qOptions);
+            userInfo.setSuppliers(temp);
+        }
         response.setId(sq.getId());
         return response;
     }
