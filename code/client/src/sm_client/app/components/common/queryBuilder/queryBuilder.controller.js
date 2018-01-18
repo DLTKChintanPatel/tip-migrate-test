@@ -132,7 +132,7 @@ class QueryBuilderController extends ComponentController {
             if(this.defaultQuery){ 
                 this.runQuery(this.defaultQuery);
             } else {
-                this.applyQuery();
+                this.loadData();
             }
         }
     }
