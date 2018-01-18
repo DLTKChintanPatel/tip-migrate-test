@@ -51,10 +51,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class CorrectiveActionDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(CorrectiveActionDAO.class);
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-   
+
     public List<Correct> getPortalCorrectiveActions(PortalRequestDTO aRequest, List<String> allowedTypes) {
         try {
             StringBuilder sql = new StringBuilder(2048);
@@ -88,7 +88,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 //            sql.append("AND (c.BUSINESS_UNIT=CA_TYPE_HIST.BUSINESS_UNIT (+)) ");
 //            sql.append("AND (c.CASN=CALINE_CA_CO.CASN (+)) ");
 //            sql.append("AND (c.BUSINESS_UNIT=CALINE_CA_CO.BUSINESS_UNIT(+)) ");
-            
+
             sql.append(" FROM CORRECT c ");
             sql.append(" join CA_TYPE_HIST on c.CA_TYPE = CA_TYPE_HIST.TYPE ");
             sql.append(" AND c.TYPE_REV = CA_TYPE_HIST.TYPE_REV ");
@@ -102,11 +102,11 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
             if (aRequest.getSupplier() != null) {
                 sql.append(" AND (c.CA_SUPPLIER = :SUPPLIER)");
-            
+
                 if (aRequest.getActivateSupplierBySiteCode() && aRequest.getSiteCode() != null) {
                     sql.append(" AND (c.SITE_CODE = :SUPPLIER_SITE) ");
                 }
-                
+
                 sql.append(" AND (c.CA_WHO_RESP = :CA_WHO_RESP ");
                 sql.append(" OR CA_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T' ");
                 sql.append(" OR (CALINE_CA_CO.CAUSE_CODE IN ");
@@ -137,41 +137,41 @@ public class CorrectiveActionDAO extends BaseDAO {
             query.addEntity(Correct.class);
             //Set up the sql bindings:
             query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
-            
+
             if (aRequest.getCustomer() != null) {
                 query.setParameter("CUST_NUM", aRequest.getCustomer());
             }
-            
+
             if (aRequest.getSupplier() != null) {
                 query.setParameter("SUPPLIER", aRequest.getSupplier());
                 query.setParameter("CA_WHO_RESP", aRequest.getLoginId());
-            
+
                 if (aRequest.getSiteCode() != null) {
                     query.setParameter("SUPPLIER_SITE", aRequest.getSiteCode());
                 }
             }
-            
+
             if (allowedTypes != null && !allowedTypes.isEmpty()) {
                 query.setParameterList("CA_TYPES", allowedTypes);
             }
-            
+
             if (aRequest.getRecordStatus().toString().compareToIgnoreCase("ClosedInLast365") == 0) {
                 Calendar calendar = Calendar.getInstance(); // this would default to now
                 calendar.add(Calendar.DAY_OF_YEAR, -365);
                 query.setParameter("DATE", calendar.getTime());
             }
-            
+
             List correctiveActions = query.list();
             return correctiveActions;
         } catch (Exception e) {
             throw e;
         }
     }
-    
+
      public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> caTypes, QueryOptionsDTO qOptions) {
- 
+
         List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
-        if (suppliers != null && !suppliers.isEmpty() && businessUnit != null) {
+        if (businessUnit != null) {
             StringBuilder sql = new StringBuilder(512);
             sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, \n");
             sql.append("CORRECT.CANUMBER, CORRECT.CA_STATUS, CORRECT.MFG_PART_NUMBER, \n");
@@ -188,7 +188,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(" WHERE (CORRECT.CA_TYPE IN (:caTypes))\n");
             sql.append(" AND (CORRECT.CA_STATUS <> 'VD') \n");
             sql.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
-            sql.append(" AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
+            if (suppliers != null && !suppliers.isEmpty() ) {
+                sql.append(" AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
+            }
             for ( String crit : qOptions.getCriteria() ) {
                 sql.append(crit);
                 sql.append("\n");
@@ -198,7 +200,9 @@ public class CorrectiveActionDAO extends BaseDAO {
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
-            query.setParameterList("caSupplier", suppliers);
+            if (suppliers != null && !suppliers.isEmpty() ) {
+                query.setParameterList("caSupplier", suppliers);
+            }
             query.setParameterList("caTypes", caTypes);
             query.setParameter("businessUnit", businessUnit);
             Map<String, List> vars = qOptions.getLists();
@@ -209,7 +213,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             for ( String key : dates.keySet() ) {
                 query.setParameter(key, dates.get(key));
             }
-            
+
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
@@ -241,7 +245,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         return response;
     }
-     
+
     public Correct getCaRecords(String businessUnit,Long casn){
        Session session = sessionFactory.getCurrentSession();
        Criteria ca = session.createCriteria(Correct.class);
@@ -250,7 +254,7 @@ public class CorrectiveActionDAO extends BaseDAO {
        Correct caRecords = (Correct) ca.uniqueResult();
        return caRecords;
     }
-    
+
     public Correct getCaRecordByCaNumber(String businessUnit,String canumber){
        Session session = sessionFactory.getCurrentSession();
        Criteria ca = session.createCriteria(Correct.class);
@@ -259,36 +263,36 @@ public class CorrectiveActionDAO extends BaseDAO {
        Correct caRecords = (Correct) ca.uniqueResult();
        return caRecords;
     }
-      
+
     public Boolean updateCaRecord(Correct caRecord) throws Exception{
         Transaction tx = null;
          ZNextId zNextIdNonconform = null;
         if(caRecord.getCasn() == 0){
-            zNextIdNonconform = getNext("CORRECT", caRecord.getBusinessUnit(), "CASN");   
+            zNextIdNonconform = getNext("CORRECT", caRecord.getBusinessUnit(), "CASN");
             caRecord.setCasn(zNextIdNonconform.getNextId());
             String caNumber = caRecord.getCaType() + getPaddedCasn(caRecord.getCasn());
             caRecord.setCanumber(caNumber);
         }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             CorrectHist caRecordHist = new CorrectHist();
             BeanUtils.copyProperties(caRecord, caRecordHist);
-            session.saveOrUpdate(caRecord); 
+            session.saveOrUpdate(caRecord);
             session.save(caRecordHist);
-            tx.commit(); 
-            session.close(); 
+            tx.commit();
+            session.close();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             isSuccess = false;
-            throw e; 
-        } 
+            throw e;
+        }
         return isSuccess;
     }
 
@@ -300,69 +304,69 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<CalineD> calineDList = (List<CalineD>) ca.list();
         return calineDList;
     }
-    
+
     public Boolean deleteCaLetter(CalineD calineD) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         CalineDHist calineDHist = new CalineDHist();
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.delete(calineD);
             BeanUtils.copyProperties(calineD, calineDHist);
-            calineDHist.setIsLetterDeleted("T"); 
-            calineDHist.setRevision(calineDHist.getRevision() +1); 
+            calineDHist.setIsLetterDeleted("T");
+            calineDHist.setRevision(calineDHist.getRevision() +1);
             session.save(calineDHist);
-            tx.commit(); 
-            session.close(); 
+            tx.commit();
+            session.close();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             isSuccess = false;
-            throw e; 
-        } 
+            throw e;
+        }
         return isSuccess;
-    } 
-    
+    }
+
     public void saveCalineD(CalineD calineD) throws Exception{
         writeCalineD(calineD, true);
     }
-    
+
     public void updateCalineD(CalineD calineD) throws Exception{
         writeCalineD(calineD, false);
     }
-        
+
     private void writeCalineD(CalineD calineD, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
-            
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
             CalineDHist caLineDHist = new CalineDHist();
             BeanUtils.copyProperties(calineD, caLineDHist);
             if(isNewRecord){
                 session.save(calineD);
-            } 
+            }
             else{
                 session.update(calineD);
             }
             session.save(caLineDHist);
-            tx.commit(); 
-            session.close(); 
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
-            throw e; 
-        } 
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
-    
+
      public List<CalineCaCo> getCalineCaCoList(long casn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CalineCaCo.class);
@@ -372,7 +376,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return calineCaCoList;
 
     }
-    
+
     public CalineCaCo getCalineCaCoByLetterA(long casn, String businessUnit, String caLetter){
        Session session = sessionFactory.getCurrentSession();
        Criteria ca = session.createCriteria(CalineCaCo.class);
@@ -383,64 +387,64 @@ public class CorrectiveActionDAO extends BaseDAO {
        return calineCaCo;
 
     }
-     
+
     public Boolean deleteCaCoLetter(CalineCaCo calineCaCo) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
-            session.delete(calineCaCo); 
-            tx.commit(); 
-            session.close(); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(calineCaCo);
+            tx.commit();
+            session.close();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             isSuccess = false;
-            throw e; 
-        } 
+            throw e;
+        }
         return isSuccess;
-    } 
-    
+    }
+
     public void saveCalineCaCo(CalineCaCo calineCaCo) throws Exception{
         writeCalineCaCo(calineCaCo, true);
     }
-    
+
     public void updateCalineCaCo(CalineCaCo calineCaCo) throws Exception{
         writeCalineCaCo(calineCaCo, false);
     }
-        
+
     private void writeCalineCaCo(CalineCaCo calineCaCo, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             CalineCaCoHist caLineCaCoHist = new CalineCaCoHist();
             BeanUtils.copyProperties(calineCaCo, caLineCaCoHist);
             if(isNewRecord){
                 session.save(calineCaCo);
-            } 
+            }
             else{
                 session.update(calineCaCo);
             }
             session.save(caLineCaCoHist);
-            tx.commit(); 
-            session.close(); 
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
-            throw e; 
-        } 
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
-    
-    
+
+
     public List<CalineCls> getCalineClsList(long casn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CalineCls.class);
@@ -449,113 +453,113 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<CalineCls> calineClsList = (List<CalineCls>) ca.list();
         return calineClsList;
     }
-    
+
     public Boolean deleteClsLetter(CalineCls calineCls) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
-            session.delete(calineCls); 
-            tx.commit(); 
-            session.close(); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(calineCls);
+            tx.commit();
+            session.close();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             isSuccess = false;
-            throw e; 
-        } 
+            throw e;
+        }
         return isSuccess;
-    } 
-    
+    }
+
     public void saveCalineCls(CalineCls calineCls) throws Exception{
         writeCalineCls(calineCls, true);
     }
-    
+
     public void updateCalineCls(CalineCls calineCls) throws Exception{
         writeCalineCls(calineCls, false);
     }
-        
+
     private void writeCalineCls(CalineCls calineCls, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             CalineClsHist caLineClsHist = new CalineClsHist();
             BeanUtils.copyProperties(calineCls, caLineClsHist);
             if(isNewRecord){
                 session.save(calineCls);
-            } 
+            }
             else{
                 session.update(calineCls);
             }
             session.save(caLineClsHist);
-            tx.commit(); 
-            session.close(); 
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
-            throw e; 
-        } 
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
-    
+
     public Boolean insertCaAgingRecord(CaAging caAging){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.save(caAging);
-            tx.commit(); 
-            session.close(); 
+            tx.commit();
+            session.close();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             isSuccess = false;
-            throw e; 
-        } 
+            throw e;
+        }
         return isSuccess;
     }
-    
+
     private String getPaddedCasn(long aCasn) {
         String casn = String.valueOf(aCasn);
         String paddedCasn = "00000000".substring(casn.length()) + casn;
         return paddedCasn;
     }
-      
+
     public Boolean saveCaAppr(CaAppr caAppr) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.saveOrUpdate(caAppr);
-            tx.commit(); 
-            session.close(); 
+            tx.commit();
+            session.close();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
             isSuccess = false;
-            throw e; 
-        } 
+            throw e;
+        }
         return isSuccess;
-    }  
-    
+    }
+
     public List<CaApprovals> getCaApprovalGroups(String caType, String locateCode,Boolean isEnableApprovalByLocateCode,List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaApprovals.class);
@@ -568,12 +572,12 @@ public class CorrectiveActionDAO extends BaseDAO {
             cr.add(orExp);
         }else{
             cr.add(Restrictions.isNull("locateCode"));
-        }   
+        }
         cr.addOrder(Order.asc("asmntOrder"));
         List<CaApprovals> caApprovals = (List<CaApprovals>) cr.list();
         return caApprovals;
     }
-    
+
         public List<CaAppr> getCaApprovals(long casn, String businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaAppr.class);
