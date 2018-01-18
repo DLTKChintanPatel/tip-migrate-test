@@ -148,7 +148,6 @@ DATE_STARTED_TO = Date Started To
 DATE_COMPLETED_FROM = Date Completed From
 DATE_COMPLETED_TO = Date Completed To
 APPROVED_TO = Approved To
-APPROVED_BY = Approved By
 TO_BE_AUDITED = To Be Audited
 DATE_APPROVED_FROM = Date Approved From
 DATE_APPROVED_TO = Date Approved To
@@ -322,6 +321,8 @@ NC_PO = NC PO
 NC_PO_LN = NC PO Line
 NC_TYPE = NC Type
 NC_TYPE_DESCRIPTION = Description
+BIN_LOC_CODE = Bin Location Code
+CUSTOMER_NC_NUM = Customer NC Number
 
 #ncIdentification.html
 NC_MODEL_NUMBER = End Use Part/Model Number
@@ -714,7 +715,6 @@ MARK_NOT_APPLICABLE = Mark Not Applicable
 MARK_AS_APPROVED = Mark As Approved
 RESPONSIBLE_APPRO = Responsible for APPROVAL
 DATE_TIME_APPRO =  Date/Time Approved
-APPROVED_BY = Approved By
 N_A = N/A
 CHANGE_APPR = Change Approval
 

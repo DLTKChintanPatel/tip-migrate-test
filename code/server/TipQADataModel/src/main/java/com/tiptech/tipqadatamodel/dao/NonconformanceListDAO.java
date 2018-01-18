@@ -198,17 +198,17 @@ public class NonconformanceListDAO extends BaseDAO{
         if (suppliers != null && !suppliers.isEmpty() && businessUnit != null && ncTypes != null) {
             
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, \n");
+            sql.append("SELECT DISTINCT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, \n");
             sql.append("  NONCONFORM.NC_STATUS, NONCONFORM.NC_PN, NONCONFORM.NC_DATE_CREAT, \n");
             sql.append("  NONCONFORM.NC_DATE_CLS, NONCONFORM.NC_SUMMARY, NONCONFORM.NC_PO, \n");
             sql.append("  NONCONFORM.NC_LN, NONCONFORM.NCSN, NONCONFORM.NC_TYPE_REV, NONCONFORM.NC_WHO_RESP, \n");
             sql.append("  NONCONFORM.RELEASE_NUM, NONCONFORM.NC_SUPPLIER \n");
-            sql.append("FROM NONCONFORM NONCONFORM \n");
+            sql.append("FROM NONCONFORM \n");
             for ( String join : qOptions.getJoins() ) {
                 sql.append(join);
                 sql.append("\n");
             }
-            sql.append("WHERE  (NONCONFORM.nc_status <> 'VD') and (NONCONFORM.BUSINESS_UNIT =  :businessUnit ) \n");
+            sql.append("WHERE  (NONCONFORM.nc_status <> 'VD') AND (NONCONFORM.BUSINESS_UNIT =  :businessUnit ) \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
             sql.append("AND  (NONCONFORM.NC_SUPPLIER IN (:supplier )) \n");
             for ( String crit : qOptions.getCriteria() ) {
