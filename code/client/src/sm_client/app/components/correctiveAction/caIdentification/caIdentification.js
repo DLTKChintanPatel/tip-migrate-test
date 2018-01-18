@@ -25,7 +25,9 @@ let caIdentification = angular.module('caIdentification', [
                 url: '/caidentification',
                 template: '<caidentification></caidentification>',
                 params: { 
-                    caType : null   //Used on create of new CA
+                    caParams : null,
+                    caType : null,   //Used on create of new CA
+                    amIdentificationParams: null,
                 },
             });
     })

@@ -43,8 +43,8 @@ class AuditResultService
     return this.dataService.createLinkedCA(request).then(result => result.data);
   }
 
-  getCaTypetoAMList(request) {
-    return this.dataService.getCaTypetoAMList(request).then(result => result.data);
+  getCaTypesListForCaGeneration(request) {
+    return this.dataService.getCaTypesListForCaGeneration(request).then(result => result.data);
   }
 
   getAuditResultGridColumns(){

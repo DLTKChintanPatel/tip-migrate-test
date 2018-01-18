@@ -19,6 +19,9 @@ class AuditResultController extends AuditProcessController {
         this.auditCriteriaGridData = [];
         this.params = this.domain.getAuditIdentificationParams();
         var self = this;
+        this.state = $state
+        this.stateParams = $stateParams;
+        this.loadDataBasedOnPreviousState()
         if (this.vari) {
             this.activate(self);
         } else {
@@ -135,10 +138,16 @@ class AuditResultController extends AuditProcessController {
         this.setupAttachBars(this.auditorsRemarksAttachSettings);
     }
 
+    loadDataBasedOnPreviousState(){
+        if(this.state.previousState.name == "app.auditprocess.auditresult"){
+            console.log("AmIdentification params from CA Info:", this.stateParams)
+            this.domain.setAuditIdentificationParams(this.stateParams.amIdentificationPrams) 
+        }
+    }
+
     activate(self) {
         super.activate();
         this.isFirstLoad = true;
-		
     }
 
     setGridConfigForCriteriaGrid(){
@@ -373,6 +382,7 @@ class AuditResultController extends AuditProcessController {
                 passFailCode: modifiedData.pfCode ? modifiedData.pfCode : rowData.pfCode,
                 operationStatus: modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
                 caRequired: rowData.caRequired,
+                caNumber: rowData.caNumber,
                 resultMtsn: rowData.resultMtsn,
                 resultMemoText: this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
                 resultAttachmentGrp: this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
@@ -1229,25 +1239,27 @@ class AuditResultController extends AuditProcessController {
     }
 
     generatingCaSelectOKClick(){
-        angular.element('#generateCaSelect').modal('hide');
-        
-        if(selectedRows.length > 0){
+        let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
+        let selectedCriterias = dataGrid.getSelectedRowsData();
+        if(selectedCriterias && selectedCriterias.length > 0){
+            angular.element('#generateCaSelect').modal('hide');
+            this.caTypeListGridData =[]
             this.caTypeListGridConfig = this.getCaTypeListGrid();
             let request = {
-                businessUnit: this.userData.businessUnit,
-                amType: this.auditCriteriaAndDetails.auditSettings.auditTypeCode 
+                amType: this.auditCriteriaAndDetails.amType.auditTypeCode,
+                amTypeRev: this.auditCriteriaAndDetails.amType.typeRev
             }
             
-            this.auditResultService.getCaTypetoAMList(request)
+            this.auditResultService.getCaTypesListForCaGeneration(request)
                 .then(data => {
-                    $log.info('Received: ', data);
                     if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
+                        this.warningMessage = data.message
+                        angular.element('#warningMess').modal('show');                 
                     }else{
                         this.caTypeListGridData = data.caTypes;
+                        angular.element('#CaTypeSelect').modal('show');
                     }
                 });
-            angular.element('#CaTypeSelect').modal('show');
         }
 
     }
@@ -1299,71 +1311,77 @@ class AuditResultController extends AuditProcessController {
     }
 
     caTypeSelectOKClick(){
-        angular.element('#CaTypeSelect').modal('hide');
-        let dataGridCaType = getGridInstance(this.caTypeListGridContainer);
-        let selectedRowCaType = dataGridCaType.getSelectedRowsData();
-
-        if(selectedRowCaType.length > 0){
-            let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
-            let selectedRows = dataGrid.getSelectedRowsData();
-        }
-
+        this.generateLinkedCA();
     }
     
 
     generateLinkedCA(){
-        let caRecordDataInfo ={
-             loginId: this.userData.loginId,
-             isCaCreating: true,
-             isCaUpdating: false,
-             isCaDeleting: false,
-             typeRev: '',
-             modLinkFrom: "AM",
-             modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
-             businessUnit: this.userData.businessUnit,
-             caSummary: this.auditCriteriaAndDetails.auditRecord.summary,  //Look into passing audit summary
-             caPn: '',
-             caPo: '',
-             caPnRev: '',
-             caLn: 0,
-             releaseNum: 0,
-             mfgPartNumber:'',
-             caCommodity: '',
-             caSupPn: '',
-             caLotQty: '',
-             caQtyInsp: '',
-             caQtyNc: '',
-             caBuyer: '',
-             caInspector: this.userData.loginId,
-             caType:'',
-             caSupplier: this.auditCriteriaAndDetails.auditRecord.supplier,
-             siteCode: this.auditCriteriaAndDetails.auditRecord.siteCode,
-             caRev: '',
-             caWhoResp: this.userData.loginId,
-             caLocation: this.auditCriteriaAndDetails.auditRecord.location,
-             caFactoryCode: this.auditCriteriaAndDetails.auditRecord.factoryCode,
-             fracasIdentifier: this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
-             caProject: this.auditCriteriaAndDetails.auditRecord.project,
-             caProgramCode: this.auditCriteriaAndDetails.auditRecord.programCode
-        }
-
-        let params ={
-            caRecordDataInfo: caRecordDataInfo,
-            calineList: this.generateCalineDList()
-        }
-
-        this.auditResultService.createLinkedCA(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
-                angular.element('#warningMess').modal('show');
+        let dataGridCaType = getGridInstance(this.caTypeListGridContainer);
+        let selectedRowCaType = dataGridCaType.getSelectedRowsData();
+        if(selectedRowCaType && selectedRowCaType.length > 0){
+            angular.element('#CaTypeSelect').modal('hide');
+            let caRecordDataInfo ={
+                loginId: this.userData.loginId,
+                isCaCreating: true,
+                isCaUpdating: false,
+                isCaDeleting: false,
+                typeRev: selectedRowCaType[0].typeRev,
+                modLinkFrom: "AM",
+                modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
+                businessUnit: this.userData.businessUnit,
+                caSummary: this.auditCriteriaAndDetails.auditRecord.summary,  //Look into passing audit summary
+                caPn: '',
+                caPo: '',
+                caLn: 0,
+                releaseNum: 0,
+                mfgPartNumber:'',
+                caCommodity: '',
+                caSupPn: '',
+                caLotQty: 0,
+                caQtyInsp: 0,
+                caQtyNc: 0,
+                caBuyer: '',
+                caInspector: this.userData.loginId,
+                caType:selectedRowCaType[0].type,
+                caSupplier: this.auditCriteriaAndDetails.auditRecord.supplier,
+                siteCode: this.auditCriteriaAndDetails.auditRecord.siteCode,
+                caRev: '',
+                caWhoResp: this.userData.loginId,
+                caLocation: this.auditCriteriaAndDetails.auditRecord.location,
+                caFactoryCode: this.auditCriteriaAndDetails.auditRecord.factoryCode,
+                fracasIdentifier: this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
+                caProject: this.auditCriteriaAndDetails.auditRecord.project,
+                caProgramCode: this.auditCriteriaAndDetails.auditRecord.programCode
             }
-            else{
-                let stateParams = {
-                    caParams: data
+            let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
+            let selectedCriterias = dataGrid.getSelectedRowsData();
+            let amResultList = []
+            if(selectedCriterias){
+                for(let i = 0;i<selectedCriterias.length;i++){
+                    amResultList.push(selectedCriterias[i].amResult)
                 }
-                this.$state.go('app.correctiveactoin.caidentification', stateParams);
             }
-        })
+            
+            let params ={
+                caRecordDataInfo: caRecordDataInfo,
+                calineList: this.generateCalineDList(),
+                amResultList: amResultList
+            }
+
+            this.auditResultService.createLinkedCA(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    let stateParams = {
+                        caParams: data,
+                        amIdentificationParams: this.params
+                    }
+                    this.$state.go('app.correctiveaction.caidentification', stateParams); 
+                }
+            })
+        }
     }
 
     getLetterFromNumber(currentNumber) {
@@ -1384,19 +1402,18 @@ class AuditResultController extends AuditProcessController {
     generateCalineDList(){
         let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
         let selectedCriterias = dataGrid.getSelectedRowsData();
+
         let caLineDList = []
         for(let i=0;i<selectedCriterias.length;i++){
             let descriptionText ="";
             if(this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T'){
-                if(selectedCriterias.instructionText){
-                    descriptionText = "Instructions: <br/>" + selectedCriterias.instructionText
+                if(selectedCriterias[i].instructionText){
+                    descriptionText = "Instructions: <br/>" + selectedCriterias[i].instructionText
                 }
-                if(selectedCriterias.resultText){
-                    descriptionText = "<br/> Result: <br/>" + selectedCriterias.resultText
+                if(selectedCriterias[i].resultText){
+                    descriptionText = descriptionText + "<br/> Result: <br/>" + selectedCriterias[i].resultText
                 }
             }
-
-             
             let caLineObject ={
                 "casn": 0,
                 "caLetter": this.getLetterFromNumber(i),

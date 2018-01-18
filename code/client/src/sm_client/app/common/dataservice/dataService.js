@@ -1143,8 +1143,8 @@ class DataService {
         }
     }
 
-    getCaTypetoAMList(params){
-        return this.doPut('**');
+    getCaTypesListForCaGeneration(params){
+        return this.doPut('ca/getCATypesToGenerateCAFromAM', params);
     }
 
     // Audit Scheduling Server Calls
