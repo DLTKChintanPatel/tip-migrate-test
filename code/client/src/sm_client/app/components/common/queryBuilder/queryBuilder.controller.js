@@ -113,7 +113,11 @@ class QueryBuilderController extends ComponentController {
                 }
                 // run the default
                 if ( this.qbContext.autoLoad ) {
-                    this.waitForDefaultQuery(this.$timeout, 1);
+                    if ( this.qbContext.useDefault ) {
+                        this.waitForDefaultQuery(this.$timeout, 1);
+                    } else {
+                        this.applyQuery();
+                    }
                 }
             } 
         });
@@ -126,9 +130,9 @@ class QueryBuilderController extends ComponentController {
         } else{
             $log.info("defaultQueryId: " + this.defaultQueryId);
             if(this.defaultQuery){ 
-              this.runQuery(this.defaultQuery);
+                this.runQuery(this.defaultQuery);
             } else {
-                this.loadData();
+                this.applyQuery();
             }
         }
     }

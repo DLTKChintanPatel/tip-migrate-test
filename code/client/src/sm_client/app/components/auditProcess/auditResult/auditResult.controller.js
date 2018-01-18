@@ -9,6 +9,7 @@ class AuditResultController extends AuditProcessController {
         super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
+        this.generatingCaSelectListGridContainer = 'generatingCaSelectListGridContainer';
         this.auditResultGenericName = this.enums.AUDIT_RESULT_GRID_GENERIC_NAME;
         this.gridInstance = null;
         this.gridConfig = null;
@@ -17,13 +18,12 @@ class AuditResultController extends AuditProcessController {
         this.auditCriteriaGridData = [];
         this.params = this.domain.getAuditIdentificationParams();
         var self = this;
-
         if (this.vari) {
-            this.activate();
+            this.activate(self);
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.activate();
+                self.activate(self);
             });
         }
         
@@ -134,10 +134,14 @@ class AuditResultController extends AuditProcessController {
         this.setupAttachBars(this.auditorsRemarksAttachSettings);
     }
 
-    activate() {
+    activate(self) {
         super.activate();
-        let self1 = this
         this.isFirstLoad = true;
+		
+    }
+
+    setGridConfigForCriteriaGrid(){
+        let self1 = this
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
         this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns();
         this.gridConfig['editing'] = {
@@ -650,6 +654,7 @@ class AuditResultController extends AuditProcessController {
                     this.loadUILayout(data.auditRecord.auditType)
                     this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
                     this.setAttachmentBars();
+                    this.setGridConfigForCriteriaGrid()
                 });
         }
     }
@@ -777,6 +782,10 @@ class AuditResultController extends AuditProcessController {
         }
         this.auditResultService.unlockAudit(params);
     }
+
+
+
+
 
     //offline
     offlineStatus(params) {
@@ -1131,10 +1140,219 @@ class AuditResultController extends AuditProcessController {
                 hiddenElement.download = 'offlineaudit_' + params.amSn + '.URL';
                 hiddenElement.click();
             }
+        }
+    }
 
+
+
+    //CA Generation
+    checkForCaRequired(){
+        var isCaRequired = false;
+        var displayGenerateCa = false;
+        for(let i=0;i<this.auditCriteriaGridData.length;i++){
+            if(this.auditCriteriaGridData[i].amResult.caRequired == "T"){
+                if(this.auditCriteriaGridData[i].amResult.caNumber == null){
+                    isCaRequired = true;
+                    break
+                }
+            }
+        }
+        if(this.isRecordViewOnly == false && isCaRequired == true){
+            displayGenerateCa = true;
+        }
+        else{
+            displayGenerateCa = false;
         }
 
+        return displayGenerateCa;
+    }
 
+    generateCA(){
+
+        var element = [];
+        for(let i=0;i<this.auditCriteriaGridData.length;i++){
+            if(this.auditCriteriaGridData[i].amResult.caRequired == "T"){
+                if(this.auditCriteriaGridData[i].amResult.caNumber == null){
+                    element.push(this.auditCriteriaGridData[i]);
+                }
+            }            
+        }
+
+        this.generatingCaSelectListGridConfig = this.getGeneratingCaSelectListGrid();
+        this.generatingCaSelectListGridData = element;
+        angular.element('#generateCaSelect').modal('show');
+
+    }
+
+    getGeneratingCaSelectListGrid() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['selection'] = { mode: "multiple" }
+        gridConfig['columns'] = this.auditResultService.getGeneratingCaSelectGridColumns(this.vari[0]);
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+            }       
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);           
+        }
+        gridConfig['onRowClick'] = (e) => {
+            if ( gridDoubleClick(e) ) {
+                this.generatingCaSelectOKClick();
+            }
+        }
+        gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.generatingCaSelectOKClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#generateCaSelect').modal('hide');
+                    break;
+            }
+        }
+
+        return gridConfig;
+    }
+
+    generatingCaSelectOKClick(){
+        angular.element('#generateCaSelect').modal('hide');
+
+        let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+
+    }
+    
+
+    generateLinkedCA(){
+        let caRecordDataInfo ={
+             loginId: this.userData.loginId,
+             isCaCreating: true,
+             isCaUpdating: false,
+             isCaDeleting: false,
+             typeRev: '',
+             modLinkFrom: "AM",
+             modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
+             businessUnit: this.userData.businessUnit,
+             caSummary: this.auditCriteriaAndDetails.auditRecord.summary,  //Look into passing audit summary
+             caPn: '',
+             caPo: '',
+             caPnRev: '',
+             caLn: 0,
+             releaseNum: 0,
+             mfgPartNumber:'',
+             caCommodity: '',
+             caSupPn: '',
+             caLotQty: '',
+             caQtyInsp: '',
+             caQtyNc: '',
+             caBuyer: '',
+             caInspector: this.userData.loginId,
+             caType:'',
+             caSupplier:'',
+             siteCode:'',
+             caRev: '',
+             caWhoResp: this.userData.loginId,
+             caLocation: '',
+             caFactoryCode: '',
+             fracasIdentifier: '',
+             caProject: '',
+             caProgramCode:  ''
+        }
+
+        let params ={
+            caRecordDataInfo: caRecordDataInfo,
+            calineList: this.generateCalineDList()
+        }
+
+        this.auditResultService.createLinkedCA(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                let stateParams = {
+                    caParams: data
+                }
+                this.$state.go('app.correctiveactoin.caidentification', stateParams);
+            }
+        })
+    }
+
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
+            return '';
+        }
+        let firstLetter = '';
+        let secondLetter = '';
+        if (currentNumber / 26 < 1) {
+            firstLetter = '';
+        } else {
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
+        }
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
+        return firstLetter + secondLetter;
+    }
+
+    generateCalineDList(setectedCriterias){
+        let caLineDList = []
+        for(let i=0;i<setectedCriterias.length;i++){
+            let caLineObject ={
+                "casn": 0,
+                "caLetter": this.getLetterFromNumber(i),
+                "discrepMtsn": 0,
+                "revisedBy": null,
+                "revisedDate": null,
+                "popupComplete": 'F',
+                "attachmentGrp": 0,
+                "caCategory": '',
+                "businessUnit": this.userData.businessUnit,
+                "revision": 1,
+                "isTextRevised": 'F',
+                "processCode": '',
+                "caLetterOrd": 0,
+                "isPopupRevised": 'F',
+                "isAttachmentRevised": 'F',
+                "eraImplemented": 'F',
+                "eraPerformedBy": '',
+                "dateEraComplete": null,
+                "eraMtsn": 0,
+                "eraAttachmentGrp": 0,
+                "isEraTextRevised": 'F',
+                "isEraAttachmentRevised": 'F',
+                "containImplemented": 'F',
+                "containPerformedBy": '',
+                "dateContainComplete": null,
+                "containMtsn": 0,
+                "containAttachmentGrp": 0,
+                "isContainTextRevised": 'F',
+                "isContainAttachmentRevised": 'F',
+                "d2ProblemDefined": 'F',
+                "dateContainmentDue": null,
+                "isLetterDeleted": 'F',
+                "defectLocation": '',
+                "riskCompleted": 'F',
+                "riskCompletedBy": '',
+                "dateRiskCompleted": null,
+                "riskMtsn": 0,
+                "riskAttachmentGrp": 0,
+                "isRiskTextRevised": 'F',
+                "isRiskAttachmentRevised": 'F',
+                "riskAssessmentLevel": ''
+            }
+            caLineDList.push(caLineObject);
+        }
+
+        return caLineDList;
     }
 
 }

@@ -39,6 +39,10 @@ class AuditResultService
     return this.dataService.unlockAudit(request).then(result => result.data);
   }
 
+  createLinkedCA(request){
+    return this.dataService.createLinkedCA(request).then(result => result.data);
+  }
+
   getAuditResultGridColumns(){
       let columns = [
                 {
@@ -129,6 +133,27 @@ class AuditResultService
             ];
           return columns; 
   }
+
+  getGeneratingCaSelectGridColumns(lang){
+    let columns = [
+       {            
+           alignment: 'center',
+           dataField: 'amResult.critCode',
+           caption: lang.CRITERIA_CODE
+       }, 
+       {
+           alignment: 'center',
+           dataField: 'critDesc',
+           caption: lang.DESCRIPTION
+       }, 
+       {
+           alignment: 'center',
+           dataField: 'amResult.critRev',
+           caption: lang.CRITERIA_REVISION
+       }
+   ];
+   return columns;
+}
 
   loadDeafaultUiLayoutObj( ){
       let layout={

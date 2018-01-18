@@ -22,6 +22,9 @@ let auditResult = angular.module('auditResult', [
         $stateProvider
             .state('app.auditprocess.auditresult', {
                 url: '/auditresult',
+                params: { 
+                    caParams : null
+                },
                 template: '<auditresult></auditresult>'
             });
     })
