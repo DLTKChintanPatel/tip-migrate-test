@@ -120,12 +120,12 @@ public class AuditDAO {
         return response;
     }
     
-    public AmType getAmType(String amType, long typeRev, String businessUnit){
+    public AmType getAmType(String amType, long typeRev, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmType.class);
         cr.add(Restrictions.eq("auditTypeCode", amType));
         cr.add(Restrictions.eq("typeRev", typeRev));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         AmType amTypeRecord = (AmType)cr.uniqueResult();
         return amTypeRecord; 
     }
