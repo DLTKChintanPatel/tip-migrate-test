@@ -27,6 +27,8 @@ import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
@@ -1673,6 +1675,7 @@ public class CorrectiveActionService {
             calineDListDTO.setCasn(createdCaInfo.getCaRecord().getCasn());
             calineDListDTO.setLoginId(userInfo.getLoginId());
             calineDListDTO.setBusinessUnit(userInfo.getBusinessUnit());
+            calineDListDTO.setCaLineDList(request.getCalineList());
             saveDiscrepancy(calineDListDTO);
         CorrectiveActionRequestDTO caRecordRequest =  new CorrectiveActionRequestDTO();
             caRecordRequest.setBusinessUnit(userInfo.getBusinessUnit());
@@ -1684,13 +1687,18 @@ public class CorrectiveActionService {
             caRecordRequest.setSiteCode(createdCaInfo.getCaRecord().getSiteCode());
             caRecordRequest.setSupplierNumber(createdCaInfo.getCaRecord().getCaSupplier());
         response = getCorrectiveAction(caRecordRequest);
+        for(AmResult amResult: request.getAmResultList()){
+            amResult.setCaNumber(response.getCaResults().getCanumber());
+            amResult.setRevision(amResult.getRevision() + 1);
+            auditDAO.updateAmResult(amResult);
+        }
         return response;
     }
     
-    public CaTypesResponseDTO getCATypesToGenerateCAFromAM(CaTypesForAmRequestDTO request){
+    public CaTypesResponseDTO getCATypesToGenerateCAFromAM(CaTypesForAmRequestDTO request) throws Exception{
         CaTypesResponseDTO response = new CaTypesResponseDTO();
-        AmType amTypeRecord  = auditDAO.getAmType(request.getAmType(), request.getAmTypeRev(), userInfo.getBusinessUnit());
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        AmType amTypeRecord  = auditDAO.getAmType(request.getAmType(), request.getAmTypeRev(), buList);
         List<String> caListBySecurityGrp = securityDAO.getUserCATypesCreate(userInfo.getBusinessUnit(), buList, userInfo.getSecurityGroups());
         List<String> caTypesFromAmType = new ArrayList<>();
         List<String> finalCaTypes = new ArrayList<>();

@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
@@ -591,6 +592,9 @@ public class AuditService {
         amResult.setWhoModified(userInfo.getLoginId());
         Date currentDBDate = dateUtils.getCurrentDBDate();
         amResult.setRevisionDate(currentDBDate);
+        if(!isNullorEmpty(request.getCaNumber())){
+            amResult.setCaNumber(request.getCaNumber());
+        }
         String[] excludedProperties = {"amResultPk", "whoModified", "revisionDate", "revision", "isTextRevised", "revision"};
         boolean canSave = (PropertyHelper.isModified(originalAmResult, amResult, false, excludedProperties) || 
                     ("T".equalsIgnoreCase(amResult.getIsTextRevised())));

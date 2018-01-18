@@ -22,6 +22,7 @@ public class UpdateCriteriaRequestDTO {
     private long resultMtsn;
     private String resultMemoText;
     private long resultAttachmentGrp;
+    private String caNumber;
             
     public long getAmsn() {
         return amsn;
@@ -111,11 +112,20 @@ public class UpdateCriteriaRequestDTO {
         this.critType = critType;
     }
 
+    public String getCaNumber() {
+        return caNumber;
+    }
+
+    public void setCaNumber(String caNumber) {
+        this.caNumber = caNumber;
+    }
+
     @Override
     public String toString() {
         return "UpdateCriteriaRequestDTO{" + "amsn=" + amsn + ", critSn=" + critSn + ", critCode=" + critCode + ", passFailCode=" + passFailCode + ", operationStatus=" + operationStatus + ", caRequired=" + caRequired + ", businessUnit=" + businessUnit + ", critType=" + critType + ", resultMtsn=" + resultMtsn + ", resultMemoText=" + resultMemoText + ", resultAttachmentGrp=" + resultAttachmentGrp + '}';
     }
 
+    
     
     
 }

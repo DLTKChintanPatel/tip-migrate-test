@@ -5,6 +5,9 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.AmResult;
+import java.util.List;
+
 /**
  *
  * @author Dhaivat
@@ -28,6 +31,5 @@ public class CaTypesForAmRequestDTO {
     public void setAmTypeRev(long amTypeRev) {
         this.amTypeRev = amTypeRev;
     }
-    
-    
+ 
 }
