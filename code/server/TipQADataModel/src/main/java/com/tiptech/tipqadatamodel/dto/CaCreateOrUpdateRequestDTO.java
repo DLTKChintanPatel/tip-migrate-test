@@ -24,6 +24,8 @@ public class CaCreateOrUpdateRequestDTO {
     private boolean isCaDeleting;
     
     private long typeRev;
+    private String modLinkFrom;
+    private String modLinkSn;
     private long casn;
     private String businessUnit;
     private String caSummary;
@@ -61,6 +63,11 @@ public class CaCreateOrUpdateRequestDTO {
     private String siteCode;
     private String caRev;
     private String caWhoResp;
+    private String caLocation;
+    private String caFactoryCode;
+    private String fracasIdentifier;
+    private String caProject;
+    private String caProgramCode;
     
     //followup request
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -99,6 +106,22 @@ public class CaCreateOrUpdateRequestDTO {
     private String isFollowupAttachmentRevised;
     private String followupText;
     private String effectivenessText; 
+
+    public String getModLinkFrom() {
+        return modLinkFrom;
+    }
+
+    public void setModLinkFrom(String modLinkFrom) {
+        this.modLinkFrom = modLinkFrom;
+    }
+
+    public String getModLinkSn() {
+        return modLinkSn;
+    }
+
+    public void setModLinkSn(String modLinkSn) {
+        this.modLinkSn = modLinkSn;
+    }
     
     public long getTypeRev() {
         return typeRev;
@@ -571,5 +594,46 @@ public class CaCreateOrUpdateRequestDTO {
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
+
+    public String getCaLocation() {
+        return caLocation;
+    }
+
+    public void setCaLocation(String caLocation) {
+        this.caLocation = caLocation;
+    }
+
+    public String getCaFactoryCode() {
+        return caFactoryCode;
+    }
+
+    public void setCaFactoryCode(String caFactoryCode) {
+        this.caFactoryCode = caFactoryCode;
+    }
+
+    public String getFracasIdentifier() {
+        return fracasIdentifier;
+    }
+
+    public void setFracasIdentifier(String fracasIdentifier) {
+        this.fracasIdentifier = fracasIdentifier;
+    }
+
+    public String getCaProject() {
+        return caProject;
+    }
+
+    public void setCaProject(String caProject) {
+        this.caProject = caProject;
+    }
+
+    public String getCaProgramCode() {
+        return caProgramCode;
+    }
+
+    public void setCaProgramCode(String caProgramCode) {
+        this.caProgramCode = caProgramCode;
+    }
   
+    
 }

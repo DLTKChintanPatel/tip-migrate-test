@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
 import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
+import com.tiptech.tipqadatamodel.domain.AmObjComments;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
@@ -119,12 +120,12 @@ public class AuditDAO {
         return response;
     }
     
-    public AmType getAmType(String amType, long typeRev, String businessUnit){
+    public AmType getAmType(String amType, long typeRev, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmType.class);
         cr.add(Restrictions.eq("auditTypeCode", amType));
         cr.add(Restrictions.eq("typeRev", typeRev));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         AmType amTypeRecord = (AmType)cr.uniqueResult();
         return amTypeRecord; 
     }
@@ -339,11 +340,11 @@ public class AuditDAO {
     }
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
-        if ( suppliers == null || suppliers.isEmpty() ) {
-            throw new NullPointerException("No suppliers list");
-        }
         
         List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
+        if ( suppliers == null || suppliers.isEmpty() ) {
+            return response;
+        }
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
@@ -1311,5 +1312,42 @@ public class AuditDAO {
             throw new Exception("There are no AM types configured for editing. Please verify user setup.");
         }
         return amTypeRecord;
+    }
+    
+    public List<AmObjComments> getObjectiveComments(String description,List<String>businessUnitList){
+
+         StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT AM_OBJ_COMMENTS.* \n");
+            sql.append("         FROM AM_OBJ_COMMENTS\n");
+            sql.append("         WHERE AM_OBJ_COMMENTS.BUSINESS_UNIT IN :businessUnit \n");
+            if(!isNull(description)){
+                sql.append("  AND (AM_OBJ_COMMENTS.SHORT_DESC = :description)\n");
+            }
+            
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            
+            query.setParameterList("businessUnit", businessUnitList);
+            if(!StringHelper.isNullorEmpty(description)){
+                query.setParameter("description", description);
+            }
+            
+            List<Object[]> queryResponse = query.list();
+            List<AmObjComments> response = new ArrayList();
+            for (Object item[] : queryResponse) {
+                AmObjComments temp = new AmObjComments();
+                temp.setUniquesn(((Number) item[0]).longValue());
+                temp.setShortDesc((String)item[1]);
+                temp.setObjCommentMtsn(((Number) item[2]).longValue());
+                temp.setWhoModified((String)item[3]);
+                temp.setDateModified((Date) item[4]);
+                temp.setBusinessUnit((String)item[5]);
+                temp.setRStatus((String)item[6]);
+                temp.setAmObjCommentsPk(((Number) item[7]).longValue());
+                response.add(temp);
+            }
+            
+
+        return response;
     }
 }
