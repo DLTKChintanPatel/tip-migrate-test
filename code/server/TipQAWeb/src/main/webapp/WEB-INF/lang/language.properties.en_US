@@ -1008,6 +1008,7 @@ ASSIGNEE_LOGINID_APPR_GRP = Assignee LoginID/Approval Group
 VIEW_PERSON_APPR_GRP = View Person/Approval Group
 DOC_REASSIGNMENTS =  Documents Reassignments
 INVALID_ASSIGNEE = Entered Login Id/Approval Group is Invalid
+NC_APPROVALS =  Approvals
 
 #SRProcessMonthlyResults
 PROCESS_MONTHLY_RESULTS = Process Monthly Results
