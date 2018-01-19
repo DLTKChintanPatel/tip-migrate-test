@@ -48,9 +48,10 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     loadDataBasedOnPreviousState(){
-        if(this.state == "app.auditprocess.auditresult"){
+        if(this.state.previousState.name == "app.auditprocess.auditresult"){
             console.log("Generated Ca Info:", this.stateParams)
             this.domain.setDomainData(this.stateParams.caParams) 
+            super.setHeaderInfo(this.stateParams.caParams.caResults, this.parentScope);
         }
     }
 
@@ -262,7 +263,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 ngBlurEventName: "lookUpPO"
             },
             {
-                id: "caSiteCode",
+                id: "siteCode",
                 elementType: "dropdown",
                 displayLabelID: "SITE_CODE",
                 isVisible: true,
@@ -593,17 +594,22 @@ class CaIdentificationController extends CorrectiveActionController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
-                        this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
-                        super.setHeaderInfo(this.caRecord, this.parentScope);
-                        this.caIdentificationData.caProcessCodes = data.caProcessCodes;
-                        this.caIdentificationData.caDefectLocation = data.caDefectLocation;
-                        this.caIdentificationData.caCode = data.caCode;
-                        this.caIdentificationData.caCauseCodes = data.caCauseCodes;
-                        this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
-                        this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
-                        this.caIdentificationData.caCategories = data.caCategories;
-                        this.eraseRedBorders();
-                        this.updateViews();
+                        if(this.state.previousState.name == "app.auditprocess.auditresult"){
+                            this.$state.go('app.auditprocess.auditresult', this.stateParams);
+                        }
+                        else{
+                            this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
+                            super.setHeaderInfo(this.caRecord, this.parentScope);
+                            this.caIdentificationData.caProcessCodes = data.caProcessCodes;
+                            this.caIdentificationData.caDefectLocation = data.caDefectLocation;
+                            this.caIdentificationData.caCode = data.caCode;
+                            this.caIdentificationData.caCauseCodes = data.caCauseCodes;
+                            this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
+                            this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
+                            this.caIdentificationData.caCategories = data.caCategories;
+                            this.eraseRedBorders();
+                            this.updateViews();
+                        }
                         // this.domain.setCAList(this.caListGridData);
                     }
                 });
@@ -661,7 +667,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if(this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary){
             isValid = isValid ? false : isValid;
         }
-        if(this.lookUpUIElementById["caSiteCode"].isRequired && !this.caRecord.caSiteCode){
+        if(this.lookUpUIElementById["siteCode"].isRequired && !this.caRecord.siteCode){
             isValid = isValid ? false : isValid;
         }
         if(this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo){

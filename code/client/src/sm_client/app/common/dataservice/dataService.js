@@ -1143,8 +1143,8 @@ class DataService {
         }
     }
 
-    getCaTypetoAMList(params){
-        return this.doPut('**');
+    getCaTypesListForCaGeneration(params){
+        return this.doPut('ca/getCATypesToGenerateCAFromAM', params);
     }
 
     // Audit Scheduling Server Calls
@@ -1978,10 +1978,6 @@ class DataService {
         return this.doPut('/sm/deleteGDmVendorRel', params);
     }
     
-    getVNumbers(params){
-        return this.doPut('/supplierMaster/getVNumbers', params);
-    }
-
     setNcData(result){
         this.ncData = result;
     }
@@ -1990,8 +1986,8 @@ class DataService {
         return this.ncData;
     }
 
-	getDefaultVNumbers(params){
-        return this.doPut('/supplierMaster/getDefaultVNumbers', params);
+	getDefaultVNumbers(){
+        return this.doPut('/supplierMaster/getDefaultVNumbers');
     }
 
     getQuerySetup(params) {
