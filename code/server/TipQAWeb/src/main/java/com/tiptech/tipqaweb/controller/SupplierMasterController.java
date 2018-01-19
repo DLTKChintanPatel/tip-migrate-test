@@ -157,28 +157,14 @@ public class SupplierMasterController {
         }
         return response;
     }
- 
-    @RequestMapping(value = "/supplierMaster/getVNumbers", method = RequestMethod.PUT)
-    public @ResponseBody List<String> getVNumbers(@RequestBody SupplierListRequestDTO req){
-        List<String> response = null;
-        try {
-            response = supplierMasterService.getVNumbers(req);
-        } catch (Exception e){
-            System.out.println(req.toString());
-            logger.error(e.getMessage(),e);
-            response = new ArrayList<String> ();
-        }
-        return response;
-    }
-    
+     
     @RequestMapping(value = "/supplierMaster/getDefaultVNumbers", method = RequestMethod.PUT)
-    public @ResponseBody SupplierDefaultResponseDTO getDefaultVNumbers(@RequestBody SupplierDefaultRequestDTO req){
+    public @ResponseBody SupplierDefaultResponseDTO getDefaultVNumbers(){
         SupplierDefaultResponseDTO response = null;
         try {
-            response = supplierMasterService.getDefaultVNumbers(req);
+            response = supplierMasterService.getDefaultVNumbers();
         } catch (Exception e){
             response = new SupplierDefaultResponseDTO();
-            System.out.println(req.toString());
             logger.error(e.getMessage(),e);
             response.setMessage(e.getMessage());
         }

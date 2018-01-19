@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
@@ -45,8 +46,10 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.transform.Transformers;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -128,6 +131,17 @@ public class AuditDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         AmType amTypeRecord = (AmType)cr.uniqueResult();
         return amTypeRecord; 
+    }
+    
+    public List<String> getCaTypesBasedOnAmType(String amType, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmTypeCaTypeRel.class);
+        cr.setProjection(Projections.projectionList()
+          .add(Projections.property("caType")));
+        cr.add(Restrictions.eq("amType", amType));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<String> caTypes = cr.list();
+        return caTypes; 
     }
     
     public List<AmType> getAmType(String supplierStatus, List<String> businessUnits){
