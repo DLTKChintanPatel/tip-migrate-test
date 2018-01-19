@@ -93,6 +93,8 @@ import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestD
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
+import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
@@ -3403,6 +3405,13 @@ public class NonconformanceService {
             nclineListResponse.add(nclineUpdate);
         }
         response.setNcLineList(nclineListResponse);
+        return response;
+    }
+    
+    public NcApprovalsListResponseDTO getCAApprovalsList(NcApprovalsListRequestDTO request) throws Exception{
+        NcApprovalsListResponseDTO response = new NcApprovalsListResponseDTO();
+        List<NcAppr> approvalGroups = nonconformanceDAO.getNcApprovals(request.getNcsn(), request.getBusinessUnit());
+        response.setApprovalsResponseDTO(approvalGroups);
         return response;
     }
 }            

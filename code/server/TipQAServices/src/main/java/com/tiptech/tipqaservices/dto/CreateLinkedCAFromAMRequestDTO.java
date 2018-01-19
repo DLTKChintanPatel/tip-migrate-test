@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
@@ -17,6 +18,7 @@ import java.util.List;
 public class CreateLinkedCAFromAMRequestDTO {
     private CaCreateOrUpdateRequestDTO caRecordDataInfo;
     private List<CalineD> calineList;
+    private List<AmResult> amResultList;
 //    private long typeRev;
 //    private String caType;
 //    private String supplierNumber;
@@ -36,5 +38,14 @@ public class CreateLinkedCAFromAMRequestDTO {
     public void setCalineList(List<CalineD> calineList) {
         this.calineList = calineList;
     }
+
+    public List<AmResult> getAmResultList() {
+        return amResultList;
+    }
+
+    public void setAmResultList(List<AmResult> amResultList) {
+        this.amResultList = amResultList;
+    }
      
+    
 }

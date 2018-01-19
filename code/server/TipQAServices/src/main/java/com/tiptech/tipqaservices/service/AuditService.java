@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -58,6 +59,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
@@ -594,6 +596,9 @@ public class AuditService {
         amResult.setWhoModified(userInfo.getLoginId());
         Date currentDBDate = dateUtils.getCurrentDBDate();
         amResult.setRevisionDate(currentDBDate);
+        if(!isNullorEmpty(request.getCaNumber())){
+            amResult.setCaNumber(request.getCaNumber());
+        }
         String[] excludedProperties = {"amResultPk", "whoModified", "revisionDate", "revision", "isTextRevised", "revision"};
         boolean canSave = (PropertyHelper.isModified(originalAmResult, amResult, false, excludedProperties) || 
                     ("T".equalsIgnoreCase(amResult.getIsTextRevised())));
@@ -651,6 +656,7 @@ public class AuditService {
         Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmSn(), request.getBusinessUnit());
         AmRecordAndDescriptionDTO amRecord = setDataIntoAuditIdentificationDTO(amRecordObj);
         AmType amTypeRecord  = auditDAO.getAmType(request.getAuditTypeCode(), request.getAuditTypeRev(), businessUnits);
+        CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
 
         List<GSkillsToEmp> gSkillsToEmp = userDao.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit());
         List<GSkillsToEmpDTO> empSkillList = new ArrayList<>();
@@ -665,6 +671,8 @@ public class AuditService {
         response.setgOperationStatusList(operationStatus);
         response.setEmployeeSkills(empSkillList); 
         response.setAuditRecord(amRecord);
+        response.setCaPwadmin(caPwAdmin);
+        response.setAmType(amTypeRecord);
         
         AmTypeDTO amTypeDto = new AmTypeDTO();
         amTypeDto.setRequestPassFail(amTypeRecord.getReqPassFail());

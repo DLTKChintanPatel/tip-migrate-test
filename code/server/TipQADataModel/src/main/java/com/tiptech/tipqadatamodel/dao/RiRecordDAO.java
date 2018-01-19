@@ -45,7 +45,7 @@ public class RiRecordDAO extends BaseDAO{
         }
         
         StringBuffer sb = new StringBuffer(8192);
-        sb.append("SELECT RI_RECORD.* \n");  // 0-2
+        sb.append("SELECT DISTINCT RI_RECORD.* \n");  // 0-2
         sb.append("FROM RI_RECORD \n");
         for ( String join : qOptions.getJoins() ) {
             sb.append(join);

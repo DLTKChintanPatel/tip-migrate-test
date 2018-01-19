@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import java.io.Serializable;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -25,6 +26,10 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private String chart;
     private String rStatus;
     private Long gDashboardChartPK;
+    
+    private List<DashboardFieldDTO> fields;
+    private Map<String, List<FieldOperatorDTO>> fieldOperators;
+    private List<String> queryTypes;
     
     public String getQuery() {
         return query;
@@ -104,6 +109,30 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
 
     public void setgDashboardChartPK(Long gDashboardChartPK) {
         this.gDashboardChartPK = gDashboardChartPK;
+    }
+
+    public List<DashboardFieldDTO> getFields() {
+        return fields;
+    }
+
+    public void setFields(List<DashboardFieldDTO> fields) {
+        this.fields = fields;
+    }
+
+    public Map<String, List<FieldOperatorDTO>> getFieldOperators() {
+        return fieldOperators;
+    }
+
+    public void setFieldOperators(Map<String, List<FieldOperatorDTO>> fieldOperators) {
+        this.fieldOperators = fieldOperators;
+    }
+
+    public List<String> getQueryTypes() {
+        return queryTypes;
+    }
+
+    public void setQueryTypes(List<String> queryTypes) {
+        this.queryTypes = queryTypes;
     }
     
     

@@ -6,13 +6,17 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.beust.jcommander.internal.Lists;
+import com.beust.jcommander.internal.Maps;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
+import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqaservices.service.DashboardService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeMap;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -56,20 +60,20 @@ public class DashboardController {
         return queries;
     }
     
-    @RequestMapping(value = "/dashboard/deleteQuery", method = RequestMethod.DELETE)
-    public @ResponseBody String deleteQuery(@RequestBody DashboardQueryDTO query, HttpServletRequest request) {
+    @RequestMapping(value = "/dashboard/deleteQuery", method = RequestMethod.PUT)
+    public @ResponseBody boolean deleteQuery(@RequestBody DashboardQueryDTO query, HttpServletRequest request) {
         dashboardService.deleteQuery(query.getSqlQuery());        
         //TODO need to figure out response        
         
-        return "Hello World";
+        return true;
     }
     
-    @RequestMapping(value = "/dashboard/getKpiBuilderConfig")
+    @RequestMapping(value = "/dashboard/getKpiBuilderConfig", method = RequestMethod.PUT)
     public String getKpiBuilderConfig(HttpServletRequest request) {
         return dashboardService.createKpiBuilderConfig();
     }
     
-    @RequestMapping(value = "/dashboard/getCharts")
+    @RequestMapping(value = "/dashboard/getCharts", method = RequestMethod.PUT)
     public List<DashboardResponseDTO> getCharts(@RequestBody DashboardQueryDTO request) {
         return dashboardService.getCharts(
                 userInfo.getLoginId(),
@@ -77,12 +81,12 @@ public class DashboardController {
                 userInfo.getRestrictSupplier() == null);        
     }
     
-    @RequestMapping(value = "/dashboard/addChartToDashboard")
+    @RequestMapping(value = "/dashboard/addChartToDashboard", method = RequestMethod.PUT)
     public @ResponseBody boolean addChartToDashboard(@RequestBody DashboardQueryDTO request) {
         return dashboardService.addChartToDashboard(userInfo.getLoginId(), request);
     }
     
-    @RequestMapping(value = "/dashboard/removeChartFromDashboard")
+    @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)
     public @ResponseBody String removeChartFromDashboard(@RequestBody DashboardQueryDTO request) {
         
         LOGGER.info(request);
@@ -96,16 +100,16 @@ public class DashboardController {
         return "Success";
     }
     
-    @RequestMapping(value = "/dashboard/assignChartToDashboard")
-    public @ResponseBody String assignChartToChart() {
+    @RequestMapping(value = "/dashboard/assignChartToDashboard", method = RequestMethod.PUT)
+    public @ResponseBody String assignChartToChart(@RequestBody DashboardQueryDTO request) {
         LOGGER.info(userInfo.toString());
 
-//        dashboardService.assignChartToDashboard(userInfo.getLoginId(), request);
+        dashboardService.assignChartToDashboard(userInfo.getLoginId(), request);
         //TODO need to figure out response format
         return null;
     }
     
-    @RequestMapping(value = "/dashboard/loadChartData")
+    @RequestMapping(value = "/dashboard/loadChartData", method = RequestMethod.PUT)
     public @ResponseBody List<DashboardResponseDTO> loadChartData(@RequestBody DashboardQueryDTO request) {
         LOGGER.info(userInfo.toString());
         LOGGER.info(request.toString());
@@ -115,11 +119,66 @@ public class DashboardController {
         return Lists.newArrayList();
     }
     
-//    @RequestMapping(value = "/dashboard/loadChartData")
-//    public String loadChartDat() {
-//        LOGGER.debug("loadChartData is called.");
-//        
-//        System.out.println(userInfo.toString());
-//        return null;
-//    }
+    @RequestMapping (value = "/dashboard/queryTypes", method = RequestMethod.PUT)
+    public @ResponseBody DashboardResponseDTO getQueryTypes(@RequestBody DashboardQueryDTO request) {
+        DashboardResponseDTO response = new DashboardResponseDTO();
+        response.setQueryTypes(Lists.newArrayList("NC", "AM", "IT"));
+        return response;
+    }
+    
+    @RequestMapping(value = "/dashboard/getFieldsForQueryType", method = RequestMethod.PUT )
+    public @ResponseBody DashboardResponseDTO getFieldsForQueryType(DashboardQueryDTO request){
+        LOGGER.info("Sending fields for query type " + request.getQueryType());
+        DashboardResponseDTO response = new DashboardResponseDTO();
+        
+        DashboardFieldDTO f1 = new DashboardFieldDTO();
+        f1.setId(1);
+        f1.setDisplayName("AUDIT_TYPE");
+        f1.setDbField("AM_RECORD.AUDIT_TYPE");
+        f1.setOpType("text");
+        
+        DashboardFieldDTO f2 = new DashboardFieldDTO();
+        f2.setId(2);
+        f1.setDisplayName("SCHEDULED_DATE");
+        f1.setDbField("AM_RECORD.SCHEDULED_DATE");
+        f1.setOpType("date");
+        
+        response.setFields(Lists.newArrayList(f1, f2));
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/dashboard/getFieldOperators", method = RequestMethod.PUT)
+    public @ResponseBody DashboardResponseDTO getFieldsOperators(DashboardQueryDTO request) {
+        DashboardResponseDTO response = new DashboardResponseDTO();
+        
+        FieldOperatorDTO f1 = new FieldOperatorDTO();
+        f1.setDisplayKey("TEXT_EQUALS");
+        f1.setOpType("text");
+        f1.setTemplate("col = 'snip'");
+        f1.setValueAllowed("T");
+        f1.setValueType("text");
+        
+        FieldOperatorDTO f2 = new FieldOperatorDTO();
+        f2.setDisplayKey("TEXT_WHICH_IS_BLANK");
+        f2.setOpType("text");
+        f2.setTemplate("(col is null or col = '')");
+        f2.setValueAllowed("F");
+        f2.setValueType("text");
+           
+        FieldOperatorDTO f3 = new FieldOperatorDTO();
+        f3.setDisplayKey("DATE_IS_ON");
+        f3.setOpType("date");
+        f3.setTemplate("(col >= snip AND col < snip2)");
+        f3.setValueAllowed("T");
+        f3.setValueType("date");
+        
+        Map<String, List<FieldOperatorDTO>> fields = Maps.newHashMap();
+        fields.put("text", Lists.newArrayList(f1, f2));
+        fields.put("date", Lists.newArrayList(f3));
+        
+        response.setFieldOperators(fields);
+        
+        return response;
+    }
 }
