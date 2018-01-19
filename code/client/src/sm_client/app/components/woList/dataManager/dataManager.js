@@ -17,9 +17,8 @@ let dataManagerModule = angular.module('dataManager', [
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
         $stateProvider
-            .state('app.wolist.dataManager', {
+            .state('app.wolistdataManager', {
                 url: '/dataManager',
-                // parent: 'app.wolist',
                 template: '<datamanager></datamanager>'
             });
     })
