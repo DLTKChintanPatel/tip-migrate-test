@@ -1162,7 +1162,11 @@ class DataService {
     }
 
     saveProcessCodeList(params){
-        return this.doPut('audit/amProcessToCommonCritSaveOrUpdate', params);
+        return this.doPut('audit/saveAmAuditToProcessCode', params);
+    }
+
+    deleteProcessCodeList(params){
+        return this.doPut('audit/deleteAmAuditToProcessCode', params);
     }
 
     findPartGroupList(params){
@@ -1170,7 +1174,11 @@ class DataService {
     }
 
     savePartGroupList(params){
-        return this.doPut('audit/amPartGroupToCommonCritSaveOrUpdate', params);
+        return this.doPut('audit/saveAmAuditToPartGroup', params);
+    }
+
+    deletePartGroupList(params){
+        return this.doPut('audit/deleteAmAuditToPartGroup', params);
     }
 
     findMemoTextListAM(params){
