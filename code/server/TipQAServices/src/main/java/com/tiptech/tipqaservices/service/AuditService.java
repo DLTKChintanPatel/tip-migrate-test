@@ -17,7 +17,9 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
+import com.tiptech.tipqadatamodel.domain.AmAuditToPgrp;
 import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
+import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
@@ -57,7 +59,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
@@ -1313,6 +1317,152 @@ public class AuditService {
         List<Object[]> objectList = auditDAO.getAmAuditToPartNumTab(request.getAmsn(), userInfo.getBusinessUnit());
         List<AmAuditToPn> amAuditToPnListFromDb = loadAmAuditToPartNumber(objectList);
         response.setAmAuditToPnList(amAuditToPnListFromDb);
+        return response;
+    }
+    
+    public AmAuditToPartGroupSaveOrDeleteRequestDTO saveAmAuditToPartGroup(AmAuditToPartGroupSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToPartGroupSaveOrDeleteRequestDTO response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+        List<AmAuditToPgrp> amAuditToPgrpList = request.getAmAuditToPartGrp();
+
+        List<Object[]> objectList = auditDAO.getAmAuditToPgrpTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToPgrp> AmAuditToPgrpListFromDb = loadAmAuditToPartGroup(objectList);
+        for(AmAuditToPgrp amAuditToPgrpRecord : amAuditToPgrpList){
+            AmAuditToPgrp fectchedAmAuditToPgrp = null;
+            AmAuditToPgrp amAuditToPgrpUpdate = null;
+            boolean found = false;
+            for(int i = 0; i < AmAuditToPgrpListFromDb.size() && !found; i++) {
+                if (AmAuditToPgrpListFromDb.get(i).getPartGroup().equals(amAuditToPgrpRecord.getPartGroup())) {
+                    fectchedAmAuditToPgrp = AmAuditToPgrpListFromDb.get(i);
+                    found = true; 
+                }   
+            }
+            
+            boolean isNew = isNull(fectchedAmAuditToPgrp);
+            boolean canSave = false;
+            
+            AmAuditToPgrp updatesAmAuditToPgrp = new AmAuditToPgrp();
+            BeanUtils.copyProperties(amAuditToPgrpRecord, updatesAmAuditToPgrp,PropertyHelper.getNullPropertyNames(amAuditToPgrpRecord));
+            
+            if (isNew) {
+                canSave = true;
+                amAuditToPgrpUpdate = updatesAmAuditToPgrp;    
+            }
+            if (!canSave) {
+                continue;
+            }
+            
+            if (isNew){
+                amAuditToPgrpUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                auditDAO.saveAuditToPartGroupData(amAuditToPgrpUpdate);
+            }
+        }
+        List<Object[]> objectArrayList = auditDAO.getAmAuditToPgrpTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToPgrp> updatedAmAuditToPgrpListFromDb = loadAmAuditToPartGroup(objectArrayList);
+        response.setAmAuditToPartGrp(updatedAmAuditToPgrpListFromDb);
+        return response;
+    }
+    
+    private List<AmAuditToPgrp> loadAmAuditToPartGroup(List<Object[]> objectArrayList){
+        List<AmAuditToPgrp> response = new ArrayList<>();
+        for (Object[] temp : objectArrayList) {
+            AmAuditToPgrp tempAmAuditToPartGroupObj = new AmAuditToPgrp();
+            tempAmAuditToPartGroupObj.setAmsn(((BigDecimal)temp[0]).longValueExact());
+            tempAmAuditToPartGroupObj.setPartGroup((String) temp[1]);
+            tempAmAuditToPartGroupObj.setBusinessUnit((String) temp[2]);
+            tempAmAuditToPartGroupObj.setWhoModified((String) temp[3]);
+            tempAmAuditToPartGroupObj.setDateModified((Date) temp[4]);
+            tempAmAuditToPartGroupObj.setAmAuditToPgrpPk(((BigDecimal)temp[5]).longValueExact());
+            tempAmAuditToPartGroupObj.setOrigBusinessUnit((String) temp[6]);
+            tempAmAuditToPartGroupObj.setDescription((String) temp[7]);
+            response.add(tempAmAuditToPartGroupObj);
+        }
+        
+        return response;
+    }
+    
+    public AmAuditToPartGroupSaveOrDeleteRequestDTO deleteAmAuditToPartGroup(AmAuditToPartGroupSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToPartGroupSaveOrDeleteRequestDTO response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+        List<AmAuditToPgrp> amAuditToPgrpList = request.getAmAuditToPartGrp();
+        for(AmAuditToPgrp element : amAuditToPgrpList){
+            auditDAO.deleteAuditTopartGroupData(element);
+        }
+        List<Object[]> objectList = auditDAO.getAmAuditToPgrpTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToPgrp> amAuditToPgrpListFromDb = loadAmAuditToPartGroup(objectList);
+        response.setAmAuditToPartGrp(amAuditToPgrpListFromDb);
+ 
+        return response;
+    }
+    
+    public AmAuditToProcessCodeSaveOrDeleteRequestDTO saveAmAuditToProcessCode(AmAuditToProcessCodeSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+        List<AmAuditToProc> amAuditToProcList = request.getAmAuditToProcessCode();
+
+        List<Object[]> objectList = auditDAO.getAmAuditToProcTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToProc> AmAuditToProcListFromDb = loadAmAuditToProcessCode(objectList);
+        for(AmAuditToProc amAuditToProcRecord : amAuditToProcList){
+            AmAuditToProc fectchedAmAuditToProc = null;
+            AmAuditToProc amAuditToProcUpdate = null;
+            boolean found = false;
+            for(int i = 0; i < AmAuditToProcListFromDb.size() && !found; i++) {
+                if (AmAuditToProcListFromDb.get(i).getProcessCode().equals(amAuditToProcRecord.getProcessCode())) {
+                    fectchedAmAuditToProc = AmAuditToProcListFromDb.get(i);
+                    found = true; 
+                }   
+            }
+            
+            boolean isNew = isNull(fectchedAmAuditToProc);
+            boolean canSave = false;
+            
+            AmAuditToProc updatesAmAuditToProc = new AmAuditToProc();
+            BeanUtils.copyProperties(amAuditToProcRecord, updatesAmAuditToProc,PropertyHelper.getNullPropertyNames(amAuditToProcRecord));
+            
+            if (isNew) {
+                canSave = true;
+                amAuditToProcUpdate = updatesAmAuditToProc;    
+            }
+            if (!canSave) {
+                continue;
+            }
+            
+            if (isNew){
+                amAuditToProcUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                auditDAO.saveAuditToProcessCodeData(amAuditToProcUpdate);
+            }
+        }
+        List<Object[]> objectArrayList = auditDAO.getAmAuditToProcTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToProc> updatedAmAuditToProcListFromDb = loadAmAuditToProcessCode(objectArrayList);
+        response.setAmAuditToProcessCode(updatedAmAuditToProcListFromDb);
+        return response;
+    }
+    
+    private List<AmAuditToProc> loadAmAuditToProcessCode(List<Object[]> objectArrayList){
+        List<AmAuditToProc> response = new ArrayList<>();
+        for (Object[] temp : objectArrayList) {
+            AmAuditToProc tempAmAuditToProcessObj = new AmAuditToProc();
+            tempAmAuditToProcessObj.setAmsn(((BigDecimal)temp[0]).longValueExact());
+            tempAmAuditToProcessObj.setProcessCode((String) temp[1]);
+            tempAmAuditToProcessObj.setBusinessUnit((String) temp[2]);
+            tempAmAuditToProcessObj.setWhoModified((String) temp[3]);
+            tempAmAuditToProcessObj.setDateModified((Date) temp[4]);
+            tempAmAuditToProcessObj.setAmAuditToProcPk(((BigDecimal)temp[5]).longValueExact());
+            tempAmAuditToProcessObj.setOrigBusinessUnit((String) temp[6]);
+            tempAmAuditToProcessObj.setDescription((String) temp[7]);
+            response.add(tempAmAuditToProcessObj);
+        }
+        
+        return response;
+    }
+    
+    public AmAuditToProcessCodeSaveOrDeleteRequestDTO deleteAmAuditToProcessCode(AmAuditToProcessCodeSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+        List<AmAuditToProc> amAuditToProcList = request.getAmAuditToProcessCode();
+        for(AmAuditToProc element : amAuditToProcList){
+            auditDAO.deleteAuditToProcessCodeData(element);
+        }
+        List<Object[]> objectList = auditDAO.getAmAuditToProcTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToProc> amAuditToProcListFromDb = loadAmAuditToProcessCode(objectList);
+        response.setAmAuditToProcessCode(amAuditToProcListFromDb);
+ 
         return response;
     }
 

@@ -153,6 +153,7 @@ TO_BE_AUDITED = To Be Audited
 DATE_APPROVED_FROM = Date Approved From
 DATE_APPROVED_TO = Date Approved To
 AUDITED_BY = Audited By
+SELECT_STANDARD_TEXT = Select standard text
 
 
 
