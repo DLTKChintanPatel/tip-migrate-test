@@ -2,13 +2,13 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-
+import chartWizardComponent from './chartWizard.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import chartWizardService from './chartWizard.svc';
-import Grid from '../grid/grid';
+import Grid from '../../grid/grid';
 // import domain from './chartWizard.domain';
 
 let chartWizardModule = angular.module('chartWizard', [
@@ -20,10 +20,11 @@ let chartWizardModule = angular.module('chartWizard', [
         $stateProvider
             .state('app.wolist.chartWizard', {
                 url: '/chartWizard',
-                template: '<chartWizard></chartWizard>'
+                // parent: 'app.wolist',
+                template: '<chartwizard></chartwizard>'
             });
     })
-    .directive('chartWizard', chartWizardComponent)
+    .directive('chartwizard', chartWizardComponent)
     .factory('ChartWizardService', chartWizardService.factory);
 
 export default chartWizardModule;

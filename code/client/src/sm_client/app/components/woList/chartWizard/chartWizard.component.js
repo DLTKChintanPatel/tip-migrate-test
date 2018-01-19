@@ -2,7 +2,7 @@
 import template from './chartWizard.html!text';
 import controller from './chartWizard.controller';
 
-let ChartWizardComponent = function(){
+let chartWizardComponent = function(){
 	return {
 		template,
 		controller,

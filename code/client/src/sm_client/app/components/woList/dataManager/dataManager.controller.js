@@ -1,8 +1,8 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
-import GridController from '../grid/grid.controller';
-import { gridOption } from '../grid/grid.controller';
+import GridController from '../../grid/grid.controller';
+import { gridOption } from '../../grid/grid.controller';
 import controller from '../../../app.controller';
 import lodash from 'lodash';
 import queryBuild from '../../supplierManagement/purchasingDetail/queryBuild/queryBuild';
@@ -97,4 +97,4 @@ class DataManagerController extends ComponentController {
 
 
 }
-export default WoListController;
+export default DataManagerController;
