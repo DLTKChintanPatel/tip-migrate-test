@@ -29,7 +29,7 @@ public class GDashboardConfigWeb implements Serializable {
     Date dateModified;
     String scheduleType;
     String scheduleInterval;
-    Date scheduleIntervalTime;
+    int scheduleIntervalTime;
     Date lastRunTime;
     Date nextStartTime; 
 
@@ -145,11 +145,11 @@ public class GDashboardConfigWeb implements Serializable {
         this.scheduleInterval = scheduleInterval;
     }
 
-    public Date getScheduleIntervalTime() {
+    public int getScheduleIntervalTime() {
         return scheduleIntervalTime;
     }
 
-    public void setScheduleIntervalTime(Date scheduleIntervalTime) {
+    public void setScheduleIntervalTime(int scheduleIntervalTime) {
         this.scheduleIntervalTime = scheduleIntervalTime;
     }
 

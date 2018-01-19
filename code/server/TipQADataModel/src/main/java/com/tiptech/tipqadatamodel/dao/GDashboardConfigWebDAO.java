@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.beust.jcommander.internal.Lists;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import java.util.Date;
 import java.util.List;
@@ -15,6 +16,7 @@ import org.hibernate.Hibernate;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +27,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository("GDashboardConfigWebDAO")
 @Transactional
 public class GDashboardConfigWebDAO extends BaseDAO {
+    
+    @Autowired
+    UtilDAO utilDAO;
     
     @Deprecated
     public void createUserQuery(DashboardQueryDTO request) {
@@ -83,6 +88,13 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         return  (GDashboardConfigWeb) cr.uniqueResult();
     }
     
+    public GDashboardConfigWeb getDashboardQuery(long itemId) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
+        cr.add(Restrictions.eq("itemId", itemId));
+        return  (GDashboardConfigWeb) cr.uniqueResult();
+    }
     
     public List<GDashboardConfigWeb> getQueries() {
         
@@ -100,5 +112,23 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 //                    " ORDER BY DISPLAY_ORDER");
             
         return sessionFactory.getCurrentSession().createCriteria(GDashboardConfigWeb.class).list();
+    }
+    
+    public long executeQuery(String query) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(query);
+        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+        return (Long)sqlQuery.uniqueResult();
+    }
+    
+    public void saveDashboardValue(long itemId, long value) {
+        GDashboardValueWeb valueWeb = new GDashboardValueWeb();
+        valueWeb.setItemId(itemId);
+        valueWeb.setSnapshotDatetime(utilDAO.getDBCurrentDate());
+        valueWeb.setValue(value);
+        
+        saveOrUpdate(valueWeb);
+        return;
     }
 }   
