@@ -23,7 +23,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caApprovalsgridCanEdit = false;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         if (this.vari){
-                this.caApprovalsGridConfig = this.getApprovalsGridConfig(this.vari);
+            this.caApprovalsGridConfig = this.getApprovalsGridConfig(this.vari);
         } else {
             let self = this;
             $scope.$on('LANGUAGE_READY',function(event,arg){
@@ -59,18 +59,22 @@ class CaApprovalsController extends CorrectiveActionController {
     this.setupAttachBars(this.commentsAttachSettings);
     this.setupAttachBars(this.updatecommentsAttachSettings);
     this.activate();
-    this.loadCAApprovalsGrid();    
 
 }
 
 activate() {
     super.activate();
     this.userData = this.dataService.getUser().getUserData();
-    this.caApprovalsData = this.domain.getDomainData();
-    this.allowAccess();
+    this.caApprovalsData = this.domain.getDomainData(); 
+    if(this.caApprovalsData.caResults){
+        this.loadCAApprovalsGrid();    
+    }
     this.setupAttachBars(this.commentsAttachSettings);
     this.addApprovalGrp = false;
-    this.loadCommentMemoText();
+    if(this.caRecord){
+        this.allowAccess();
+        this.loadCommentMemoText();
+    }
 }
 
 allowAccess(){
@@ -109,20 +113,24 @@ getApprovalsGridConfig(vari){
     gridConfig['onContentReady'] = (e) => {    
         $log.info('onContentReady', e);
         var dataGrid = getGridInstance(this.caApprovalsGridContainer);
-        var keys = dataGrid.getSelectedRowKeys();
-        if(keys.length == 0){
-            e.component.selectRowsByIndexes(0);
-            this.caRowData = e.component.getSelectedRowsData(0)[0];
-            this.selectedRowData = this.caRowData;
+        if(dataGrid){
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                this.caRowData = e.component.getSelectedRowsData(0)[0];
+            	this.selectedRowData = this.caRowData;
+            }
         }
         if(this.caPwadmin.alwApprGroupAdd === "T"){
             this.initDragging(e.element, this); 
         }
-        if(this.caApprovalsGridData.length > 0 && this.caRecord.caStatus == "WA"){
-            this.process(); 
-        }        
+        if(this.caApprovalsGridData){
+            if(this.caApprovalsGridData.length > 0 && this.caRecord.caStatus == "WA"){
+                this.process(); 
+            }      
+        }
+         
     }
-    
     gridConfig['forceIsoDateParsing'] = false;
     gridConfig['onRowPrepared'] = (e) => {
         $log.info('rowPrepared', e);

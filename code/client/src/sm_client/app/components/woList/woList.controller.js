@@ -28,7 +28,7 @@ class WoListController extends ComponentController {
         // frcPasswordChg = this.userData.setupObj.frcPasswordChg;
         // this.checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element);
 
-        console.log("LogedIn UserId",this.userData.loginId);
+        console.log("LoggedIn UserId",this.userData.loginId);
         let hasLangObj = this.userData.hasLangObj;
         if(!hasLangObj){
             let loginIdObj ={loginId:this.userData.loginId};
@@ -129,6 +129,8 @@ class WoListController extends ComponentController {
         this.currentUserType = 'INTERNAL';
         
         this.fetchDashboardPreferences();
+        this.loadChartsData(this.currentUserType);
+
         this.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
 
         $scope.$on('DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL', this.openAddChartModal.bind(this));
@@ -278,7 +280,7 @@ class WoListController extends ComponentController {
             })[0];
         }
         
-        this.dashboardLayout = currentDashboardLayout.prefDetails;
+        this.dashboardLayout = currentDashboardLayout.prefDetails;        
     }
 
     getCurrentView() {
@@ -309,6 +311,7 @@ class WoListController extends ComponentController {
     }
 
     refreshChart(queryDetails, data) {
+        
     }
 
     openRemoveChartModal(index) {
@@ -321,6 +324,7 @@ class WoListController extends ComponentController {
             return;
         }
         this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
+        this.woListService.deleteChart(this.currChartToBeRemoved);
         this.currChartToBeRemoved = null;
         this.saveNewLayoutPreference();
     }
@@ -741,5 +745,11 @@ class WoListController extends ComponentController {
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
     }       
+
+    loadChartsData(userType) {
+        let chartData = this.woListService.loadCharts({"userType": userType});
+        
+    }
+
 }
 export default WoListController;

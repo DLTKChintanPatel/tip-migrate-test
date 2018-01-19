@@ -31,6 +31,15 @@ class WoListService {
         return this.dataservice.getDataForDashboardQuery(params).then(result => result.data);
     }
 
+    loadCharts(params) {
+        console.log("wolistsvc:: loadcharts:: ", params);
+        return this.dataservice.loadCharts(params);
+    }
+
+    deleteChart(params) {
+        return this.dataservice.removeChart(params);
+    }
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new WoListService(dataService);

@@ -762,11 +762,7 @@ class QueryBuilderController extends ComponentController {
     }
 
     defaultSuppliers() {
-        var params = {
-            "loginId" : this.userData.loginId,
-            "businessUnit" : this.userData.businessUnit
-        }
-        this.dataService.getDefaultVNumbers(params).then(data =>{
+        this.dataService.getDefaultVNumbers().then(data =>{
             $log.info("defaultSuppliers: " + data.data);
             if ( data ) {
                 $log.info("vnumbers: " + data.data.vnumbers.length);

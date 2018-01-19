@@ -11,6 +11,7 @@ import ncList from './ncList/ncList';
 import ncIdentification from './ncIdentification/ncIdentification';
 import ncCauseCorrectiveAction from './ncCauseCorrectiveAction/ncCauseCorrectiveAction';
 import ncClosure from './ncClosure/ncClosure';
+import ncApprovals from './ncApprovals/ncApprovals';
 import ncDiscrepancy from './ncDiscrepancy/ncDiscrepancy';
 import ncTaskPlan from './ncTaskPlan/ncTaskPlan';
 import ncDisposition from './ncDisposition/ncDisposition';
@@ -26,6 +27,7 @@ let nonconformance = angular.module('app.nonconformance', [
      ncIdentification.name,
      ncDiscrepancy.name,
      ncCauseCorrectiveAction.name,
+     ncApprovals.name,
      ncTaskPlan.name,
      ncDisposition.name,
      ncClosure.name,

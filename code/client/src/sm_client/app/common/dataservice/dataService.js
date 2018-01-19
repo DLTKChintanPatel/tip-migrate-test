@@ -896,6 +896,7 @@ class DataService {
         request.inclNullProjects = params.inclNullProjects;
         request.loginId = params.loginId;
         console.log(request);
+
         // // do more error checking
         return this.doPut('sfs/worklistquery', request);
     }
@@ -1143,8 +1144,8 @@ class DataService {
         }
     }
 
-    getCaTypetoAMList(params){
-        return this.doPut('**');
+    getCaTypesListForCaGeneration(params){
+        return this.doPut('ca/getCATypesToGenerateCAFromAM', params);
     }
 
     // Audit Scheduling Server Calls
@@ -1622,6 +1623,10 @@ class DataService {
         return this.doPut('nc/getLoginidListForApprovalGroup', params);
     }
 
+    getNCApprovals(params){
+        return this.doPut('nc/ApprovalsList', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm(params){
         return this.doPut('nc/createNcForViaCreateForm', params);
@@ -1982,10 +1987,6 @@ class DataService {
         return this.doPut('/sm/deleteGDmVendorRel', params);
     }
     
-    getVNumbers(params){
-        return this.doPut('/supplierMaster/getVNumbers', params);
-    }
-
     setNcData(result){
         this.ncData = result;
     }
@@ -1994,8 +1995,8 @@ class DataService {
         return this.ncData;
     }
 
-	getDefaultVNumbers(params){
-        return this.doPut('/supplierMaster/getDefaultVNumbers', params);
+	getDefaultVNumbers(){
+        return this.doPut('/supplierMaster/getDefaultVNumbers');
     }
 
     getQuerySetup(params) {
@@ -2018,6 +2019,18 @@ class DataService {
         return this.doPut('getMemoText', params);
     }
     
+    getCharts(params) {
+        return this.doPut('dashboard/getCharts', params);
+    }
+
+    loadCharts(params) {
+        return this.doPut('dashboard/loadChartData', params);
+    }
+    
+    deleteChart(params) {
+        return this.doPost("dashboard/removeChartFromDashboard", params, true);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

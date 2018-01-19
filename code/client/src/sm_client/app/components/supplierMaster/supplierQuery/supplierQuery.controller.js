@@ -296,11 +296,7 @@ class SupplierQueryController extends SupplierMasterController {
     }
 
     defaultSuppliers() {
-        var params = {
-            "loginId" : this.userData.loginId,
-            "businessUnit" : this.userData.businessUnit
-        }
-        this.dataService.getDefaultVNumbers(params).then(data =>{
+        this.dataService.getDefaultVNumbers().then(data =>{
             $log.info("defaultSuppliers: " + data.data);
             if ( data ) {
                 $log.info("vnumbers: " + data.data.vnumbers.length);
@@ -636,24 +632,6 @@ class SupplierQueryController extends SupplierMasterController {
             $log.info('loadSupplierList RESULTS: ', this.smListGridData);
         }
     }
-
-getVNumbers(query) {
-
-    let userData = this.dataService.getUser().getUserData();
-    let request = {
-            "businessUnit": userData.businessUnit,
-            "queryRequirements": query
-
-    }
-    this.vnumbers = this.dataService.getVNumbers(request)
-         .then(data => {
-             $log.info('Received: ', data);
-             this.vnumbers = data.data;
-         });
-         $log.info('vnumbers: ', this.vnumbers);
-}
-
-
 
     defaultUiFields() {
         this.adminDrawerView = [
