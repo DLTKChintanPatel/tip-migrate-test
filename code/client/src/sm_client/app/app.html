@@ -354,14 +354,14 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <h2>
-                                    <div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE }}" class="fixed-length" style="width:500px; font-size:20px">{{vm.vari[0].CHANGE_LANGUAGE }}</div>
+                                    <div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE}}" class="fixed-length" style="width:500px; font-size:20px">{{vm.vari[0].CHANGE_LANGUAGE}}</div>
                                 </h2>
                                 <div class="changePWDModal" style="height:100px; overflow:hidden">
                                     <select ng-model="vm.selectedLang" class="form-control" ng-options="lang for lang in vm.languages" style="width:290px; margin-top:20px;"></select>
                                 </div>
                                 <div style="margin-top:10px">
-                                    <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.submitLANG()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT }} </div></button>
-                                    <button class="btn btn-default changePWDModal" type="button" ng-click="vm.cancelLANG()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
+                                    <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.submitLANG()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div></button>
+                                    <button class="btn btn-default changePWDModal" type="button" ng-click="vm.cancelLANG()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div></button>
                                 </div>
                             </div>
                         </div>
@@ -383,15 +383,15 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <h2>
-                                    <div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE }}" class="fixed-length" style="width:500px; font-size:20px;">{{vm.vari[0].CHANGE_LANGUAGE }}</div>
+                                    <div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE}}" class="fixed-length" style="width:500px; font-size:20px;">{{vm.vari[0].CHANGE_LANGUAGE}}</div>
                                 </h2>
                                 <div ng-dropdown-multiselect="" selected-model="vm.selectedLanguages" options="vm.allLanguages" checkboxes="true" extra-settings="vm.dropdownSettings"
                                     style="width:300px; margin-top:20px"></div>
                                 <!--<pre>Selected Model: {{vm.selectedLanguages}} | json</pre>-->
 
                                 <div style="margin-top:20px">
-                                    <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.saveEnabledLanguages()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT }} </div></button>
-                                    <button class="btn btn-default changePWDModal" type="button" ng-click="vm.cancelEnabledLanguages()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
+                                    <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.saveEnabledLanguages()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div></button>
+                                    <button class="btn btn-default changePWDModal" type="button" ng-click="vm.cancelEnabledLanguages()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div></button>
                                 </div>
                             </div>
                         </div>
@@ -409,7 +409,7 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT }}">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}">
                     <div class="fixed-length" style="width: 270px;">Select Data to change Business Unit</div>
                 </h5>
             </div>
@@ -421,11 +421,11 @@
                                 <!--<div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>-->
                                 <!--Injecting Grid Directive-->
                                 <div style="text-align:left;display:inline-block;margin-left:2%">
-                                    <button id="defaultBUBtn" class="btn btn-md btn-default" type="button" disabled ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT }}"><div class="fixed-length" style="width: 80px;">Set Default</div></button>
+                                    <button id="defaultBUBtn" class="btn btn-md btn-default" type="button" disabled ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT}}"><div class="fixed-length" style="width: 80px;">Set Default</div></button>
                                 </div>
                                 <div style="display:inline-block;margin-left:65%;">
-                                    <button class="btn btn-md btn-default" type="button" data-dismiss="modal" ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 55px;">Cancel</div></button>
-                                    <button id="submitBU" class="btn btn-md btn-default" type="button" disabled ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT }}"><div class="fixed-length" style="width: 50px;">Submit</div></button>
+                                    <button class="btn btn-md btn-default" type="button" data-dismiss="modal" ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 55px;">Cancel</div></button>
+                                    <button id="submitBU" class="btn btn-md btn-default" type="button" disabled ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 50px;">Submit</div></button>
                                 </div>
                             </div>
                         </div>
@@ -447,8 +447,8 @@
 <div class="modal fade" id="loggedoutMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].LOGIN_EXPIRED_RELOGIN }}">
-                {{vm.vari[0].LOGIN_EXPIRED_RELOGIN }}
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].LOGIN_EXPIRED_RELOGIN}}">
+                {{vm.vari[0].LOGIN_EXPIRED_RELOGIN}}
                 <br/>
             </div>
             <div class="modal-footer">
