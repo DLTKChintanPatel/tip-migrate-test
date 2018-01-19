@@ -72,14 +72,18 @@
         <div class="col-sm-4">
             <select ng-model="vm.currentUserType" class="form-control" ng-options="userType.value as userType.label for userType in vm.userTypes" ng-change="vm.onChangeOfUserType();"></select>
         </div>
+        <div class="col-sm-2">
+            <button class="btn btn-primary ng-binding" ng-click="vm.openAddChartModal();">Add Chart</button>
+        </div>
     </div>
 </div>
+
 <!-- <div class="container"> -->
     
         <!-- <div ng-repeat="item in vm.dashboardLayout" ng-class="{ 'row': $index%2===0 }"> -->
             <div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout">
                 <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.dashboardLayout.length > 1 && vm.userData.isWebAdmin">
-                    <icon class="fa fa-times"></icon>
+                    <icon class="fa fa-times"></icon>   
                 </a>
                 <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.queryId">
                     <div ng-switch-when="DPC" id="bar" dx-chart="vm.getBarChartOptions(item);"></div>

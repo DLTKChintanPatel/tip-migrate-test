@@ -219,15 +219,31 @@
                         <a ui-sref="app.wolist" class="nav-link nav-toggle">
                             <i class="fa fa-dashboard"></i>
                             <span class="title">Dashboard</span>
-                            <span class="arrow "></span>
+                            <span ng-if="vm.userData.isWebAdmin" class="arrow "></span>
                         </a>
                         <ul class="sub-menu">
+                            <li class="nav-item" ng-if="vm.userData.isWebAdmin">
+                                <a ui-sref="app.woList.dataManager">
+                                        <i class="fa fa-dashboard"></i>
+                                    <span class="title" title="Data Manager">Data Manager</span>
+                                </a>
+                            </li>
+                            <li class="nav-item" ng-if="vm.userData.isWebAdmin">
+                                <a ng-click="app.woList.chartWizard">
+                                        <i class="fa fa-dashboard"></i>
+                                    <span class="title" title="Chart Wizard">Chart Wizard</span>
+                                </a>
+                            </li>
+                        </ul>
+
+
+                        <!-- <ul class="sub-menu">
                             <li class="nav-item" ng-repeat="query in vm.userData.listOfDashboardQueries">
                                 <a ng-click="vm.openAddChartModal(query);">
                                     <span class="title" title="{{ query.description }}"> {{ query.title }} </span>
                                 </a>
                             </li>
-                        </ul>
+                        </ul> -->
                     </li>
                     <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
                         <a ng-if="!vm.userData.isWebAdmin" ui-sref="app.auditprocess.auditlist">

@@ -896,6 +896,7 @@ class DataService {
         request.inclNullProjects = params.inclNullProjects;
         request.loginId = params.loginId;
         console.log(request);
+
         // // do more error checking
         return this.doPut('sfs/worklistquery', request);
     }
@@ -2010,6 +2011,18 @@ class DataService {
         return this.doPut('getMemoText', params);
     }
     
+    getCharts(params) {
+        return this.doPut('dashboard/getCharts', params);
+    }
+
+    loadCharts(params) {
+        return this.doPut('dashboard/loadChartData', params);
+    }
+    
+    deleteChart(params) {
+        return this.doPost("dashboard/removeChartFromDashboard", params, true);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
