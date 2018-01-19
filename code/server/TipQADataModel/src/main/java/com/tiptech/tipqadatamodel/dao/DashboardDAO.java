@@ -16,11 +16,17 @@ import org.hibernate.transform.Transformers;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * @author vinod
  *
  */
+
+@Repository(value = "DashboardDAO")
+@Transactional
+
 public class DashboardDAO extends BaseDAO {
 
     public List<String> getQueryTypes() {
