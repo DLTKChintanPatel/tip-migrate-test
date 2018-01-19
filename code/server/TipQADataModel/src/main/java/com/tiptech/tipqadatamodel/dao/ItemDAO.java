@@ -653,6 +653,13 @@ public class ItemDAO extends BaseDAO {
                 cr.add(Restrictions.eq("partNumber", partNumber));
             }
         }
+        if(!StringHelper.isNullorEmpty(request.getPartDesc())){
+            if(request.getPartDesc().contains("%") || request.getPartDesc().contains("_")){
+                cr.add(Restrictions.like("partDesc", request.getPartDesc()));
+            }else{
+                cr.add(Restrictions.eq("partDesc", request.getPartDesc()));
+            }
+        }
         if(!StringHelper.isNullorEmpty(commodityCode)){
             if(commodityCode.contains("%") || commodityCode.contains("_")){
                 cr.add(Restrictions.like("commRefNum", commodityCode));
@@ -673,6 +680,21 @@ public class ItemDAO extends BaseDAO {
             }else{
                 cr.add(Restrictions.eq("routeCodeSn", routeCode));
             }
+        }
+        if(!StringHelper.isNullorEmpty(request.getItemMake()) ){
+            cr.add(Restrictions.eq("itemMake", request.getItemMake()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getItemBuy()) ){
+            cr.add(Restrictions.eq("itemMake", request.getItemBuy()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getInspRequired()) ){
+            cr.add(Restrictions.eq("inspRequired", request.getInspRequired()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getRiPlanningRequired()) ){
+            cr.add(Restrictions.eq("riPlanningRequired", request.getRiPlanningRequired()));
+        }
+        if(!StringHelper.isNullorEmpty(request.getItemType())){
+            cr.add(Restrictions.eq("itemType", request.getItemType()));
         }
         
         if(!StringHelper.isNullorEmpty(altMfgPart)){

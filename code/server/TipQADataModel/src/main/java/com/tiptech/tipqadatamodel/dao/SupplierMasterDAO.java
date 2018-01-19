@@ -236,6 +236,10 @@ public class SupplierMasterDAO {
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
         }
+        Map<String, Date> dates = opt.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter(key, dates.get(key));
+        }
         
         List<Object[]> queryResponse = query.list();
         List<SupplierListResultDTO> response = new ArrayList();
@@ -691,15 +695,13 @@ public class SupplierMasterDAO {
         
     }
         
-    public List<String> getVNumbers(String businessUnit,String parentBU, String queryRequest){
-        
-        QueryOptionsDTO opt = QueryProcess.buildOptions(queryRequest);
+    public List<String> getVNumbers(String businessUnit,String parentBU, QueryOptionsDTO qOptions){
         
         StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER \n");     //  0              
         sql.append("FROM G_VENDOR \n");
         
-        for ( String join : opt.getJoins() ) {
+        for ( String join : qOptions.getJoins() ) {
             sql.append(join);
             sql.append("\n");
         }
@@ -712,7 +714,7 @@ public class SupplierMasterDAO {
             sql.append("AND (G_VENDOR.BUSINESS_UNIT = :businessUnit OR G_VENDOR.BUSINESS_UNIT = :parentBU) \n");    
         }
         
-        for ( String crit : opt.getCriteria() ) {
+        for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
             sql.append("\n");
         }
@@ -725,6 +727,15 @@ public class SupplierMasterDAO {
         if(parentBU != null){
             query.setParameter("parentBU", parentBU);
         }
+        Map<String, List> vars = qOptions.getLists();
+        for ( String key : vars.keySet() ) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter(key, dates.get(key));
+        }
+        
         List<String> queryResponse = query.list();
         List<String> response = new ArrayList<>();
         for(String item : queryResponse){

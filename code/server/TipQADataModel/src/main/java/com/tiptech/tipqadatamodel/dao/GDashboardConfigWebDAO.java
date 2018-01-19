@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.beust.jcommander.internal.Lists;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import java.util.Date;
 import java.util.List;
@@ -15,6 +16,7 @@ import org.hibernate.Hibernate;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +27,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository("GDashboardConfigWebDAO")
 @Transactional
 public class GDashboardConfigWebDAO extends BaseDAO {
+    
+    @Autowired
+    UtilDAO utilDAO;
     
     @Deprecated
     public void createUserQuery(DashboardQueryDTO request) {
@@ -62,40 +67,68 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     }
     
     
-    public String deactivateDashboardWebQuery(String query) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
-        cr.add(Restrictions.eq("query", query));
-        GDashboardConfigWeb gDashboardConfigWeb = (GDashboardConfigWeb) cr.uniqueResult();
+    public int deactivateDashboardWebQuery(String query) {
+        //TODO should work on item_id ideally
         
+        Session session = sessionFactory.getCurrentSession();
+        GDashboardConfigWeb gDashboardConfigWeb = getDashboardQuery(query);
         gDashboardConfigWeb.setrStatus("l");
+
         session.update(gDashboardConfigWeb);
         
         return gDashboardConfigWeb.getItemId();
     }
     
-    public List<GDashboardConfigWeb> getQueries(String loginId, String businessUnit) {
+    
+    public GDashboardConfigWeb getDashboardQuery(String query) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
+        cr.add(Restrictions.eq("query", query));
+        return  (GDashboardConfigWeb) cr.uniqueResult();
+    }
+    
+    public GDashboardConfigWeb getDashboardQuery(long itemId) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
+        cr.add(Restrictions.eq("itemId", itemId));
+        return  (GDashboardConfigWeb) cr.uniqueResult();
+    }
+    
+    public List<GDashboardConfigWeb> getQueries() {
         
         //SELECT config.* FROM G_DASHBOARD_USER_WEB AS user 
         //LEFT JOIN G_DASHBOARD_CONFIG_WEB AS config ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_CONFIG_WEB.ITEM_ID 
         // WHERE G_DASHBOARD_USER_WEB.LOGINID = '' AND G_DASHBOARD_USER_WEB.BUSINESS_UNIT = '' ORDER BY DISPLAY_ORDER
         
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT G_DASHBOARD_CONFIG_WEB.*, " +
-                    " FROM G_DASHBOARD_USER_WEB " +
-                    " JOIN G_DASHBOARD_CONFIG_WEB " +
-                    " ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_CONFIG_WEB.ITEM_ID " +
-                    " WHERE G_DASHBOARD_USER_WEB.LOGINID = ':loginId'\n" +
-                    " AND G_DASHBOARD_USER_WEB.BUSINESS_UNIT = :businessUnit \n" +
-                    " ORDER BY DISPLAY_ORDER");
+//        StringBuilder sql = new StringBuilder(2048);
+//        sql.append("SELECT G_DASHBOARD_CONFIG_WEB.*, " +
+//                    " FROM G_DASHBOARD_USER_WEB " +
+//                    " JOIN G_DASHBOARD_CONFIG_WEB " +
+//                    " ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_CONFIG_WEB.ITEM_ID " +
+//                    " WHERE G_DASHBOARD_USER_WEB.LOGINID = ':loginId'\n" +
+//                    " AND G_DASHBOARD_USER_WEB.BUSINESS_UNIT = :businessUnit \n" +
+//                    " ORDER BY DISPLAY_ORDER");
             
-        //Get current session and create query:
+        return sessionFactory.getCurrentSession().createCriteria(GDashboardConfigWeb.class).list();
+    }
+    
+    public long executeQuery(String query) {
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.addEntity(GDashboardConfigWeb.class);
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(query);
+        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+        return (Long)sqlQuery.uniqueResult();
+    }
+    
+    public void saveDashboardValue(long itemId, long value) {
+        GDashboardValueWeb valueWeb = new GDashboardValueWeb();
+        valueWeb.setItemId(itemId);
+        valueWeb.setSnapshotDatetime(utilDAO.getDBCurrentDate());
+        valueWeb.setValue(value);
         
-        query.setParameter("businessUnit", businessUnit);
-        return query.list();
+        saveOrUpdate(valueWeb);
+        return;
     }
 }   

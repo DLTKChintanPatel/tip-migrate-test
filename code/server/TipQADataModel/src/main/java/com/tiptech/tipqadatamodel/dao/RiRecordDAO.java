@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import org.apache.commons.beanutils.BeanUtils;
@@ -36,8 +37,15 @@ public class RiRecordDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public  List<RiRecord> querySiRecords(List<String> suppliers, String businessUnit, QueryOptionsDTO qOptions) {
+        List<RiRecord> siRecords;
+        
+        if ( suppliers == null || suppliers.isEmpty() ) {
+            siRecords = new ArrayList<>();
+            return siRecords;
+        }
+        
         StringBuffer sb = new StringBuffer(8192);
-        sb.append("SELECT RI_RECORD.* \n");  // 0-2
+        sb.append("SELECT DISTINCT RI_RECORD.* \n");  // 0-2
         sb.append("FROM RI_RECORD \n");
         for ( String join : qOptions.getJoins() ) {
             sb.append(join);
@@ -62,9 +70,13 @@ public class RiRecordDAO extends BaseDAO{
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
         }
+        Map<String, Date> dates = qOptions.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter(key, dates.get(key));
+        }
         
         // execute query
-        List<RiRecord> siRecords = (List<RiRecord>) query.list();
+        siRecords = (List<RiRecord>) query.list();
         
         return siRecords; 
     }

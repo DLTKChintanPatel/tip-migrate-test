@@ -17,7 +17,9 @@ import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
 import com.tiptech.tipqaservices.dto.CustomerListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
@@ -71,10 +73,23 @@ public class LookupService {
         List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request);
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
         for(GItemMaster item : gItemMasterList){
-            if (!exportLicenseSvc.exportRestricted(item.getPartNumber(), "", true)) {  
+            if (!exportLicenseSvc.exportRestricted(item.getPartNumber(), "", true)) {
+                item.setItemBuyBoolean(simpleStringToBoolean(item.getItemBuy()));
+                item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
+                item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));
+                item.setRiPlanningRequiredBooelan(simpleStringToBoolean(item.getRiPlanningRequired()));
+                if(item.getItemType().equals("E")){
+                    item.setItemTypeFullName("Enginnering");
+                }
+//                else if(){
+//                }
+//                else if(){
+//                }
+                
                 filteredItemMaster.add(item);
             }
         }
+        
         response.setgItemMasterList(filteredItemMaster);
         return response;
     }

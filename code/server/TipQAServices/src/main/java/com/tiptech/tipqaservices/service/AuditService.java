@@ -17,6 +17,9 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
+import com.tiptech.tipqadatamodel.domain.AmAuditToPgrp;
+import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
+import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
@@ -24,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -55,7 +59,11 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.AmAuditToCommSaveRequestDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
@@ -88,6 +96,8 @@ import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
 import java.math.BigDecimal;
 import java.net.UnknownHostException;
 import java.sql.SQLException;
@@ -172,6 +182,12 @@ public class AuditService {
         
         AuditIdentificationResponseDTO  response = new AuditIdentificationResponseDTO();
         
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(req.getBusinessUnit());
+        businessUnits.add(gBusinessUnit.getParentBu());
+        
         AmRecordAndDescriptionDTO mainRecord = null;
         Object[] temp =  auditDAO.getAuditIdentification(req.getAmSn(), req.getBusinessUnit());
         mainRecord = setDataIntoAuditIdentificationDTO(temp);
@@ -182,7 +198,7 @@ public class AuditService {
         memoRequestDTO.setMtsn(objCommentMtsn);
         MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
         response.setObjCommentText(memoResponse.getText());
-        AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), req.getBusinessUnit());
+        AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), businessUnits);
         response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
         response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
         response.setProcCodeTabVisible("T".equals(amTypeRecord.getShowTabProcessCode()));
@@ -403,6 +419,7 @@ public class AuditService {
             tempAmAuditToCommCodeObj.setBusinessUnit((String) temp[2]);
             tempAmAuditToCommCodeObj.setWhoModified((String) temp[3]);
             tempAmAuditToCommCodeObj.setDateModified((Date) temp[4]);
+            tempAmAuditToCommCodeObj.setAmAuditToCommPk(((BigDecimal)temp[5]).longValueExact());
             tempAmAuditToCommCodeObj.setOrigBusinessUnit((String) temp[6]);
             tempAmAuditToCommCodeObj.setDescription((String) temp[7]);
             amAuditToCommCodeTabObj.add(tempAmAuditToCommCodeObj);
@@ -422,8 +439,9 @@ public class AuditService {
             tempAmAuditToPartNumObj.setWhoModified((String) temp[3]);
             tempAmAuditToPartNumObj.setDateModified((Date) temp[4]);
             tempAmAuditToPartNumObj.setBusinessUnit((String) temp[5]);
-            tempAmAuditToPartNumObj.setOrigBusinessUnit((String) temp[6]);
-            tempAmAuditToPartNumObj.setDescription((String) temp[7]);
+            tempAmAuditToPartNumObj.setAmAuditToPnPk(((BigDecimal)temp[6]).longValueExact());
+            tempAmAuditToPartNumObj.setOrigBusinessUnit((String) temp[7]);
+            tempAmAuditToPartNumObj.setDescription((String) temp[8]);
             amAuditToPartNumTabObj.add(tempAmAuditToPartNumObj);
         }
         
@@ -578,6 +596,9 @@ public class AuditService {
         amResult.setWhoModified(userInfo.getLoginId());
         Date currentDBDate = dateUtils.getCurrentDBDate();
         amResult.setRevisionDate(currentDBDate);
+        if(!isNullorEmpty(request.getCaNumber())){
+            amResult.setCaNumber(request.getCaNumber());
+        }
         String[] excludedProperties = {"amResultPk", "whoModified", "revisionDate", "revision", "isTextRevised", "revision"};
         boolean canSave = (PropertyHelper.isModified(originalAmResult, amResult, false, excludedProperties) || 
                     ("T".equalsIgnoreCase(amResult.getIsTextRevised())));
@@ -634,7 +655,8 @@ public class AuditService {
 
         Object[] amRecordObj =  auditDAO.getAuditIdentification(request.getAmSn(), request.getBusinessUnit());
         AmRecordAndDescriptionDTO amRecord = setDataIntoAuditIdentificationDTO(amRecordObj);
-        AmType amTypeRecord  = auditDAO.getAmType(request.getAuditTypeCode(), request.getAuditTypeRev(), request.getBusinessUnit());
+        AmType amTypeRecord  = auditDAO.getAmType(request.getAuditTypeCode(), request.getAuditTypeRev(), businessUnits);
+        CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
 
         List<GSkillsToEmp> gSkillsToEmp = userDao.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit());
         List<GSkillsToEmpDTO> empSkillList = new ArrayList<>();
@@ -649,6 +671,8 @@ public class AuditService {
         response.setgOperationStatusList(operationStatus);
         response.setEmployeeSkills(empSkillList); 
         response.setAuditRecord(amRecord);
+        response.setCaPwadmin(caPwAdmin);
+        response.setAmType(amTypeRecord);
         
         AmTypeDTO amTypeDto = new AmTypeDTO();
         amTypeDto.setRequestPassFail(amTypeRecord.getReqPassFail());
@@ -1144,13 +1168,13 @@ public class AuditService {
     }
    
   
-        public AmAuditToCommSaveRequestDTO saveAmAuditToComm(AmAuditToCommSaveRequestDTO request) throws SQLException{
-        AmAuditToCommSaveRequestDTO response = new AmAuditToCommSaveRequestDTO();
+    public AmAuditToCommSaveOrDeleteRequestDTO saveAmAuditToComm(AmAuditToCommSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToCommSaveOrDeleteRequestDTO response = new AmAuditToCommSaveOrDeleteRequestDTO();
         List<AmAuditToComm> amAuditToCommList = request.getAmAuditToCommList();
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         List<Object[]> objectList = auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), userInfo.getBusinessUnit());
         List<AmAuditToComm> amAuditToCommListFromDb = loadAmAuditToComm(objectList);
-        List<AmAuditToComm> updatedListOfAmAuditToComm = new ArrayList<>();
+//        List<AmAuditToComm> updatedListOfAmAuditToComm = new ArrayList<>();
         for(AmAuditToComm amAuditToCommRecord : amAuditToCommList){
             AmAuditToComm fectchedAmAuditToComm = null;
             AmAuditToComm amAuditToCommUpdate = null;
@@ -1173,7 +1197,7 @@ public class AuditService {
                 amAuditToCommUpdate = updatesAmAuditToComm;    
             }
             if (!canSave) {
-                updatedListOfAmAuditToComm.add(amAuditToCommUpdate);
+//                updatedListOfAmAuditToComm.add(amAuditToCommUpdate);
             }
             if (!canSave) {
                 continue;
@@ -1183,9 +1207,23 @@ public class AuditService {
                 amAuditToCommUpdate.setDateModified(dateUtils.getCurrentDBDate());
                 auditDAO.saveAuditToCommodityData(amAuditToCommUpdate);
             }
-            updatedListOfAmAuditToComm.add(amAuditToCommUpdate);
+//            updatedListOfAmAuditToComm.add(amAuditToCommUpdate);
         }
-        response.setAmAuditToCommList(updatedListOfAmAuditToComm);
+        List<Object[]> objectArrayList = auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToComm> updatedAmAuditToCommListFromDb = loadAmAuditToComm(objectArrayList);
+        response.setAmAuditToCommList(updatedAmAuditToCommListFromDb);
+        return response;
+    }
+    
+    public AmAuditToCommSaveOrDeleteRequestDTO deleteAmAuditToComm(AmAuditToCommSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToCommSaveOrDeleteRequestDTO response = new AmAuditToCommSaveOrDeleteRequestDTO();
+        List<AmAuditToComm> amAuditToCommList = request.getAmAuditToCommList();
+        for(AmAuditToComm element : amAuditToCommList){
+            auditDAO.deleteAuditToCommodityData(element);
+        }
+        List<Object[]> objectList = auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToComm> amAuditToCommListFromDb = loadAmAuditToComm(objectList);
+        response.setAmAuditToCommList(amAuditToCommListFromDb);
         return response;
     }
         
@@ -1199,11 +1237,240 @@ public class AuditService {
             tempAmAuditToCommCodeObj.setBusinessUnit((String) temp[2]);
             tempAmAuditToCommCodeObj.setWhoModified((String) temp[3]);
             tempAmAuditToCommCodeObj.setDateModified((Date) temp[4]);
+            tempAmAuditToCommCodeObj.setAmAuditToCommPk(((BigDecimal)temp[5]).longValueExact());
             tempAmAuditToCommCodeObj.setOrigBusinessUnit((String) temp[6]);
             tempAmAuditToCommCodeObj.setDescription((String) temp[7]);
             response.add(tempAmAuditToCommCodeObj);
         }
         
+        return response;
+    }
+    
+    public amObjectiveCommentsResponseDTO getObjectiveComments(amObjectiveCommentsRequestDTO req){
+        amObjectiveCommentsResponseDTO response = new amObjectiveCommentsResponseDTO();
+        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        response.setObjectiveComments(auditDAO.getObjectiveComments(req.getDescription(),businessUnitList));
+        return response;
+    }
+    
+    
+    
+    public AmAuditToPartNumberSaveOrDeleteRequestDTO saveAmAuditToPartNumber(AmAuditToPartNumberSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToPartNumberSaveOrDeleteRequestDTO response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
+        List<AmAuditToPn> amAuditToPnList = request.getAmAuditToPnList();
+//        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        List<Object[]> objectList = auditDAO.getAmAuditToPartNumTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToPn> amAuditToPnListFromDb = loadAmAuditToPartNumber(objectList);
+        for(AmAuditToPn amAuditToPnRecord : amAuditToPnList){
+            AmAuditToPn fectchedAmAuditToPn = null;
+            AmAuditToPn amAuditToPnUpdate = null;
+            boolean found = false;
+            for(int i = 0; i < amAuditToPnListFromDb.size() && !found; i++) {
+                if (amAuditToPnListFromDb.get(i).getPartNumber().equals(amAuditToPnRecord.getPartNumber())) {
+                    fectchedAmAuditToPn = amAuditToPnListFromDb.get(i);
+                    found = true; 
+                }   
+            }
+            
+            boolean isNew = isNull(fectchedAmAuditToPn);
+            boolean canSave = false;
+            
+            AmAuditToPn updatesAmAuditToPn = new AmAuditToPn();
+            BeanUtils.copyProperties(amAuditToPnRecord, updatesAmAuditToPn,PropertyHelper.getNullPropertyNames(amAuditToPnRecord));
+            
+            if (isNew) {
+                canSave = true;
+                amAuditToPnUpdate = updatesAmAuditToPn;    
+            }
+            if (!canSave) {
+                continue;
+            }
+            
+            if (isNew){
+                amAuditToPnUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                auditDAO.saveAuditToPartNumberData(amAuditToPnUpdate);
+            }
+        }
+        List<Object[]> objectArrayList = auditDAO.getAmAuditToPartNumTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToPn> updatedAmAuditToPnListFromDb = loadAmAuditToPartNumber(objectArrayList);
+        response.setAmAuditToPnList(updatedAmAuditToPnListFromDb);
+        return response;
+    }
+    
+    private List<AmAuditToPn> loadAmAuditToPartNumber(List<Object[]> objectArrayList){
+        List<AmAuditToPn> response = new ArrayList<>();
+        for (Object[] temp : objectArrayList) {
+            AmAuditToPn tempAmAuditToPartNumberObj = new AmAuditToPn();
+            tempAmAuditToPartNumberObj.setAmsn(((BigDecimal)temp[0]).longValueExact());
+            tempAmAuditToPartNumberObj.setPartNumber((String) temp[1]);
+            tempAmAuditToPartNumberObj.setPartRevision((String) temp[2]);
+            tempAmAuditToPartNumberObj.setWhoModified((String) temp[3]);
+            tempAmAuditToPartNumberObj.setDateModified((Date) temp[4]);
+            tempAmAuditToPartNumberObj.setBusinessUnit((String) temp[5]);
+            tempAmAuditToPartNumberObj.setAmAuditToPnPk(((BigDecimal)temp[6]).longValueExact());
+            tempAmAuditToPartNumberObj.setOrigBusinessUnit((String) temp[7]);
+            tempAmAuditToPartNumberObj.setDescription((String) temp[8]);
+            response.add(tempAmAuditToPartNumberObj);
+        }
+        
+        return response;
+    }
+    
+    public AmAuditToPartNumberSaveOrDeleteRequestDTO deleteAmAuditToPartNumber(AmAuditToPartNumberSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToPartNumberSaveOrDeleteRequestDTO response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
+        List<AmAuditToPn> amAuditToPnList = request.getAmAuditToPnList();
+        for(AmAuditToPn element : amAuditToPnList){
+            auditDAO.deleteAuditToPnData(element);
+        }
+        List<Object[]> objectList = auditDAO.getAmAuditToPartNumTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToPn> amAuditToPnListFromDb = loadAmAuditToPartNumber(objectList);
+        response.setAmAuditToPnList(amAuditToPnListFromDb);
+        return response;
+    }
+    
+    public AmAuditToPartGroupSaveOrDeleteRequestDTO saveAmAuditToPartGroup(AmAuditToPartGroupSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToPartGroupSaveOrDeleteRequestDTO response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+        List<AmAuditToPgrp> amAuditToPgrpList = request.getAmAuditToPartGrp();
+
+        List<Object[]> objectList = auditDAO.getAmAuditToPgrpTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToPgrp> AmAuditToPgrpListFromDb = loadAmAuditToPartGroup(objectList);
+        for(AmAuditToPgrp amAuditToPgrpRecord : amAuditToPgrpList){
+            AmAuditToPgrp fectchedAmAuditToPgrp = null;
+            AmAuditToPgrp amAuditToPgrpUpdate = null;
+            boolean found = false;
+            for(int i = 0; i < AmAuditToPgrpListFromDb.size() && !found; i++) {
+                if (AmAuditToPgrpListFromDb.get(i).getPartGroup().equals(amAuditToPgrpRecord.getPartGroup())) {
+                    fectchedAmAuditToPgrp = AmAuditToPgrpListFromDb.get(i);
+                    found = true; 
+                }   
+            }
+            
+            boolean isNew = isNull(fectchedAmAuditToPgrp);
+            boolean canSave = false;
+            
+            AmAuditToPgrp updatesAmAuditToPgrp = new AmAuditToPgrp();
+            BeanUtils.copyProperties(amAuditToPgrpRecord, updatesAmAuditToPgrp,PropertyHelper.getNullPropertyNames(amAuditToPgrpRecord));
+            
+            if (isNew) {
+                canSave = true;
+                amAuditToPgrpUpdate = updatesAmAuditToPgrp;    
+            }
+            if (!canSave) {
+                continue;
+            }
+            
+            if (isNew){
+                amAuditToPgrpUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                auditDAO.saveAuditToPartGroupData(amAuditToPgrpUpdate);
+            }
+        }
+        List<Object[]> objectArrayList = auditDAO.getAmAuditToPgrpTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToPgrp> updatedAmAuditToPgrpListFromDb = loadAmAuditToPartGroup(objectArrayList);
+        response.setAmAuditToPartGrp(updatedAmAuditToPgrpListFromDb);
+        return response;
+    }
+    
+    private List<AmAuditToPgrp> loadAmAuditToPartGroup(List<Object[]> objectArrayList){
+        List<AmAuditToPgrp> response = new ArrayList<>();
+        for (Object[] temp : objectArrayList) {
+            AmAuditToPgrp tempAmAuditToPartGroupObj = new AmAuditToPgrp();
+            tempAmAuditToPartGroupObj.setAmsn(((BigDecimal)temp[0]).longValueExact());
+            tempAmAuditToPartGroupObj.setPartGroup((String) temp[1]);
+            tempAmAuditToPartGroupObj.setBusinessUnit((String) temp[2]);
+            tempAmAuditToPartGroupObj.setWhoModified((String) temp[3]);
+            tempAmAuditToPartGroupObj.setDateModified((Date) temp[4]);
+            tempAmAuditToPartGroupObj.setAmAuditToPgrpPk(((BigDecimal)temp[5]).longValueExact());
+            tempAmAuditToPartGroupObj.setOrigBusinessUnit((String) temp[6]);
+            tempAmAuditToPartGroupObj.setDescription((String) temp[7]);
+            response.add(tempAmAuditToPartGroupObj);
+        }
+        
+        return response;
+    }
+    
+    public AmAuditToPartGroupSaveOrDeleteRequestDTO deleteAmAuditToPartGroup(AmAuditToPartGroupSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToPartGroupSaveOrDeleteRequestDTO response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+        List<AmAuditToPgrp> amAuditToPgrpList = request.getAmAuditToPartGrp();
+        for(AmAuditToPgrp element : amAuditToPgrpList){
+            auditDAO.deleteAuditTopartGroupData(element);
+        }
+        List<Object[]> objectList = auditDAO.getAmAuditToPgrpTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToPgrp> amAuditToPgrpListFromDb = loadAmAuditToPartGroup(objectList);
+        response.setAmAuditToPartGrp(amAuditToPgrpListFromDb);
+ 
+        return response;
+    }
+    
+    public AmAuditToProcessCodeSaveOrDeleteRequestDTO saveAmAuditToProcessCode(AmAuditToProcessCodeSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+        List<AmAuditToProc> amAuditToProcList = request.getAmAuditToProcessCode();
+
+        List<Object[]> objectList = auditDAO.getAmAuditToProcTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToProc> AmAuditToProcListFromDb = loadAmAuditToProcessCode(objectList);
+        for(AmAuditToProc amAuditToProcRecord : amAuditToProcList){
+            AmAuditToProc fectchedAmAuditToProc = null;
+            AmAuditToProc amAuditToProcUpdate = null;
+            boolean found = false;
+            for(int i = 0; i < AmAuditToProcListFromDb.size() && !found; i++) {
+                if (AmAuditToProcListFromDb.get(i).getProcessCode().equals(amAuditToProcRecord.getProcessCode())) {
+                    fectchedAmAuditToProc = AmAuditToProcListFromDb.get(i);
+                    found = true; 
+                }   
+            }
+            
+            boolean isNew = isNull(fectchedAmAuditToProc);
+            boolean canSave = false;
+            
+            AmAuditToProc updatesAmAuditToProc = new AmAuditToProc();
+            BeanUtils.copyProperties(amAuditToProcRecord, updatesAmAuditToProc,PropertyHelper.getNullPropertyNames(amAuditToProcRecord));
+            
+            if (isNew) {
+                canSave = true;
+                amAuditToProcUpdate = updatesAmAuditToProc;    
+            }
+            if (!canSave) {
+                continue;
+            }
+            
+            if (isNew){
+                amAuditToProcUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                auditDAO.saveAuditToProcessCodeData(amAuditToProcUpdate);
+            }
+        }
+        List<Object[]> objectArrayList = auditDAO.getAmAuditToProcTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToProc> updatedAmAuditToProcListFromDb = loadAmAuditToProcessCode(objectArrayList);
+        response.setAmAuditToProcessCode(updatedAmAuditToProcListFromDb);
+        return response;
+    }
+    
+    private List<AmAuditToProc> loadAmAuditToProcessCode(List<Object[]> objectArrayList){
+        List<AmAuditToProc> response = new ArrayList<>();
+        for (Object[] temp : objectArrayList) {
+            AmAuditToProc tempAmAuditToProcessObj = new AmAuditToProc();
+            tempAmAuditToProcessObj.setAmsn(((BigDecimal)temp[0]).longValueExact());
+            tempAmAuditToProcessObj.setProcessCode((String) temp[1]);
+            tempAmAuditToProcessObj.setBusinessUnit((String) temp[2]);
+            tempAmAuditToProcessObj.setWhoModified((String) temp[3]);
+            tempAmAuditToProcessObj.setDateModified((Date) temp[4]);
+            tempAmAuditToProcessObj.setAmAuditToProcPk(((BigDecimal)temp[5]).longValueExact());
+            tempAmAuditToProcessObj.setOrigBusinessUnit((String) temp[6]);
+            tempAmAuditToProcessObj.setDescription((String) temp[7]);
+            response.add(tempAmAuditToProcessObj);
+        }
+        
+        return response;
+    }
+    
+    public AmAuditToProcessCodeSaveOrDeleteRequestDTO deleteAmAuditToProcessCode(AmAuditToProcessCodeSaveOrDeleteRequestDTO request) throws SQLException{
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+        List<AmAuditToProc> amAuditToProcList = request.getAmAuditToProcessCode();
+        for(AmAuditToProc element : amAuditToProcList){
+            auditDAO.deleteAuditToProcessCodeData(element);
+        }
+        List<Object[]> objectList = auditDAO.getAmAuditToProcTab(request.getAmsn(), userInfo.getBusinessUnit());
+        List<AmAuditToProc> amAuditToProcListFromDb = loadAmAuditToProcessCode(objectList);
+        response.setAmAuditToProcessCode(amAuditToProcListFromDb);
+ 
         return response;
     }
 

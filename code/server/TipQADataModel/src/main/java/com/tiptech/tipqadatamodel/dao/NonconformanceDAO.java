@@ -1249,7 +1249,17 @@ public class NonconformanceDAO extends BaseDAO {
             throw e; 
         } 
         return isSuccess;
-    }  
+    }
+    
+    public List<NcAppr> getNcApprovals(long ncsn, String businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcAppr.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.addOrder(Order.asc("asmntOrder"));
+        List<NcAppr> ncApprovals = (List<NcAppr>) cr.list();
+        return ncApprovals;
+    }
 }
 
     

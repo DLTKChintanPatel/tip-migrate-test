@@ -8,12 +8,17 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
+import com.tiptech.tipqadatamodel.domain.AmAuditToPgrp;
+import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
+import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
+import com.tiptech.tipqadatamodel.domain.AmObjComments;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
@@ -43,8 +48,10 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.transform.Transformers;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -118,14 +125,25 @@ public class AuditDAO {
         return response;
     }
     
-    public AmType getAmType(String amType, long typeRev, String businessUnit){
+    public AmType getAmType(String amType, long typeRev, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmType.class);
         cr.add(Restrictions.eq("auditTypeCode", amType));
         cr.add(Restrictions.eq("typeRev", typeRev));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         AmType amTypeRecord = (AmType)cr.uniqueResult();
         return amTypeRecord; 
+    }
+    
+    public List<String> getCaTypesBasedOnAmType(String amType, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmTypeCaTypeRel.class);
+        cr.setProjection(Projections.projectionList()
+          .add(Projections.property("caType")));
+        cr.add(Restrictions.eq("amType", amType));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<String> caTypes = cr.list();
+        return caTypes; 
     }
     
     public List<AmType> getAmType(String supplierStatus, List<String> businessUnits){
@@ -196,6 +214,7 @@ public class AuditDAO {
                 + "       WHO_MODIFIED,\n"
                 + "       DATE_MODIFIED,\n"
                 + "       BUSINESS_UNIT,\n"
+                + "       AM_AUDIT_TO_PN_PK,\n"
                 + "       ORIG_BUSINESS_UNIT,\n"
                 + "       (SELECT PART_DESC\n"
                 + "          FROM G_ITEM_MASTER\n"
@@ -209,6 +228,103 @@ public class AuditDAO {
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> response = query.list();
         return response;
+    }
+    
+    public void saveAuditToPartNumberData(AmAuditToPn amAuditToPn){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.save(amAuditToPn);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+
+    public void deleteAuditToPnData(AmAuditToPn amAuditToPn){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(amAuditToPn);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveAuditToPartGroupData(AmAuditToPgrp amAuditToPgrp){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.save(amAuditToPgrp);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteAuditTopartGroupData(AmAuditToPgrp amAuditToPgrp){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(amAuditToPgrp);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveAuditToProcessCodeData(AmAuditToProc amAuditToProc){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.save(amAuditToProc);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteAuditToProcessCodeData(AmAuditToProc amAuditToProc){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(amAuditToProc);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
     }
     
     public List<Object[]> getAmAuditToCommCodeTab(long amSn, String businessUnit){
@@ -232,6 +348,22 @@ public class AuditDAO {
         
         try {
             session.save(amAuditToComm);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteAuditToCommodityData(AmAuditToComm amAuditToComm){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(amAuditToComm);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -289,11 +421,11 @@ public class AuditDAO {
     }
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
-        if ( suppliers == null || suppliers.isEmpty() ) {
-            throw new NullPointerException("No suppliers list");
-        }
         
         List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
+        if ( suppliers == null || suppliers.isEmpty() ) {
+            return response;
+        }
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
@@ -348,6 +480,10 @@ public class AuditDAO {
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter(key, dates.get(key));
         }
         
         List<Object[]> queryResponse = query.list();
@@ -1257,5 +1393,42 @@ public class AuditDAO {
             throw new Exception("There are no AM types configured for editing. Please verify user setup.");
         }
         return amTypeRecord;
+    }
+    
+    public List<AmObjComments> getObjectiveComments(String description,List<String>businessUnitList){
+
+         StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT AM_OBJ_COMMENTS.* \n");
+            sql.append("         FROM AM_OBJ_COMMENTS\n");
+            sql.append("         WHERE AM_OBJ_COMMENTS.BUSINESS_UNIT IN :businessUnit \n");
+            if(!isNull(description)){
+                sql.append("  AND (AM_OBJ_COMMENTS.SHORT_DESC = :description)\n");
+            }
+            
+            Session session = sessionFactory.getCurrentSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            
+            query.setParameterList("businessUnit", businessUnitList);
+            if(!StringHelper.isNullorEmpty(description)){
+                query.setParameter("description", description);
+            }
+            
+            List<Object[]> queryResponse = query.list();
+            List<AmObjComments> response = new ArrayList();
+            for (Object item[] : queryResponse) {
+                AmObjComments temp = new AmObjComments();
+                temp.setUniquesn(((Number) item[0]).longValue());
+                temp.setShortDesc((String)item[1]);
+                temp.setObjCommentMtsn(((Number) item[2]).longValue());
+                temp.setWhoModified((String)item[3]);
+                temp.setDateModified((Date) item[4]);
+                temp.setBusinessUnit((String)item[5]);
+                temp.setRStatus((String)item[6]);
+                temp.setAmObjCommentsPk(((Number) item[7]).longValue());
+                response.add(temp);
+            }
+            
+
+        return response;
     }
 }

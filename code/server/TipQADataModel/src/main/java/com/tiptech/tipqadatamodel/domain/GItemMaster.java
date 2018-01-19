@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -83,6 +87,8 @@ public class GItemMaster  implements java.io.Serializable {
      private String softwareType;
      private String hostMrpType;
      private String hostOrganization;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String lineReplaceableUnit;
      private String mslLevel;
@@ -99,6 +105,12 @@ public class GItemMaster  implements java.io.Serializable {
      private String allowSnSpecialChars;
      private String allowDupLlForAQty;//Added for issue 31427.
      private Long allowDupLlForQty;//Added for issue 31427.
+     // Non db fields
+     private boolean itemMakeBoolean;
+     private boolean itemBuyBoolean;
+     private boolean inspRequiredBoolean;
+     private boolean riPlanningRequiredBooelan;
+     private String itemTypeFullName;
 
     public GItemMaster() {
         super();
@@ -725,7 +737,47 @@ public class GItemMaster  implements java.io.Serializable {
         this.allowDupLlForQty = allowDupLlForQty;
     }
 
+    public boolean isItemMakeBoolean() {
+        return itemMakeBoolean;
+    }
 
+    public void setItemMakeBoolean(boolean itemMakeBoolean) {
+        this.itemMakeBoolean = itemMakeBoolean;
+    }
+
+    public boolean isItemBuyBoolean() {
+        return itemBuyBoolean;
+    }
+
+    public void setItemBuyBoolean(boolean itemBuyBoolean) {
+        this.itemBuyBoolean = itemBuyBoolean;
+    }
+
+    public boolean isInspRequiredBoolean() {
+        return inspRequiredBoolean;
+    }
+
+    public void setInspRequiredBoolean(boolean inspRequiredBoolean) {
+        this.inspRequiredBoolean = inspRequiredBoolean;
+    }
+
+    public boolean isRiPlanningRequiredBooelan() {
+        return riPlanningRequiredBooelan;
+    }
+
+    public void setRiPlanningRequiredBooelan(boolean riPlanningRequiredBooelan) {
+        this.riPlanningRequiredBooelan = riPlanningRequiredBooelan;
+    }
+
+    public String getItemTypeFullName() {
+        return itemTypeFullName;
+    }
+
+    public void setItemTypeFullName(String itemTypeFullName) {
+        this.itemTypeFullName = itemTypeFullName;
+    }
+
+    
 
 
 }

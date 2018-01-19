@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.LicenseDAO;
+import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -16,10 +17,12 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
@@ -74,7 +77,13 @@ public class UserService {
     
     @Autowired
     private GSetupDAO gSetupDAO;
-
+    
+    @Autowired
+    private QueryDAO queryDAO;
+   
+    @Autowired
+    private QueryService queryService;
+    
     @Autowired
     private SecurityDAO securityDAO;
     
@@ -181,17 +190,13 @@ public class UserService {
                 }
             }
         } else {
-            //TODO run default query for internal users.
-            // get default query
-            GUserSettings setting = supplierMasterDAO.getUserDefaultQuery(loginId);
-            if(setting != null){ //only if default query is there
-                Clob ldata = setting.getLData();
-                String queryReq = ldata.getSubString(1, (int)ldata.length());
-                logger.debug("queryReq: " + queryReq);
-        
-                // get supplier list
-                SupplierBySiteCodeDTO siteCode = supplierMasterDAO.getSupplierBySiteCode(businessUnitName);
-                List<String> temp = supplierMasterDAO.getVNumbers(businessUnitName,siteCode.getParentBU(),queryReq);
+            // get default query for internal users
+            String queryType = "SM";
+            QSavedQuery query =  queryDAO.getDefaultQuery(loginId, queryType);
+            if(query != null){ //only if default query is there
+                SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(businessUnitName);
+                QueryOptionsDTO qOptions = queryService.processQuery(queryType, query.getConditions());
+                List<String> temp = supplierMasterDAO.getVNumbers(businessUnitName, buInfo.getParentBU(), qOptions);
                 // add to supplierList
                 supplierList.addAll(temp);       
             }

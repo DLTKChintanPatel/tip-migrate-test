@@ -12,6 +12,10 @@ import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
@@ -50,6 +54,8 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.service.AuditService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.PartGroupService;
@@ -581,6 +587,136 @@ public class AuditController {
         }   
         return response;
     }
+    
+        
+    @RequestMapping(value = "/audit/amObjectiveComments", method = RequestMethod.PUT)
+    public @ResponseBody amObjectiveCommentsResponseDTO getObjectiveComments(@RequestBody amObjectiveCommentsRequestDTO req) {
+        amObjectiveCommentsResponseDTO response = null;
+        try {
+            response = auditService.getObjectiveComments(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = null;
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "/audit/saveAmAuditToCommodity", method = RequestMethod.PUT)
+    public @ResponseBody AmAuditToCommSaveOrDeleteRequestDTO saveAmAuditToCommodity(@RequestBody AmAuditToCommSaveOrDeleteRequestDTO request) {
+        AmAuditToCommSaveOrDeleteRequestDTO response = null;
+        try {
+            response = auditService.saveAmAuditToComm(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmAuditToCommSaveOrDeleteRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/deleteAmAuditToCommodity", method = RequestMethod.PUT)
+    public @ResponseBody AmAuditToCommSaveOrDeleteRequestDTO deleteAmAuditToCommodity(@RequestBody AmAuditToCommSaveOrDeleteRequestDTO request) {
+        AmAuditToCommSaveOrDeleteRequestDTO response = null;
+        try {
+            response = auditService.deleteAmAuditToComm(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmAuditToCommSaveOrDeleteRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/saveAmAuditToPartNumber", method = RequestMethod.PUT)
+    public @ResponseBody AmAuditToPartNumberSaveOrDeleteRequestDTO saveAmAuditToPartNumber(@RequestBody AmAuditToPartNumberSaveOrDeleteRequestDTO request) {
+        AmAuditToPartNumberSaveOrDeleteRequestDTO response = null;
+        try {
+            response = auditService.saveAmAuditToPartNumber(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/deleteAmAuditToPartNumber", method = RequestMethod.PUT)
+    public @ResponseBody AmAuditToPartNumberSaveOrDeleteRequestDTO deleteAmAuditToPartNumber(@RequestBody AmAuditToPartNumberSaveOrDeleteRequestDTO request) {
+        AmAuditToPartNumberSaveOrDeleteRequestDTO response = null;
+        try {
+            response = auditService.deleteAmAuditToPartNumber(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/saveAmAuditToPartGroup", method = RequestMethod.PUT)
+    public @ResponseBody AmAuditToPartGroupSaveOrDeleteRequestDTO saveAmAuditToPartGroup(@RequestBody AmAuditToPartGroupSaveOrDeleteRequestDTO request) {
+        AmAuditToPartGroupSaveOrDeleteRequestDTO response = null;
+        try {
+            response = auditService.saveAmAuditToPartGroup(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/deleteAmAuditToPartGroup", method = RequestMethod.PUT)
+    public @ResponseBody AmAuditToPartGroupSaveOrDeleteRequestDTO deleteAmAuditToPartGroup(@RequestBody AmAuditToPartGroupSaveOrDeleteRequestDTO request) {
+        AmAuditToPartGroupSaveOrDeleteRequestDTO response = null;
+        try {
+            response = auditService.deleteAmAuditToPartGroup(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/saveAmAuditToProcessCode", method = RequestMethod.PUT)
+    public @ResponseBody AmAuditToProcessCodeSaveOrDeleteRequestDTO saveAmAuditToProcessCode(@RequestBody AmAuditToProcessCodeSaveOrDeleteRequestDTO request) {
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO response = null;
+        try {
+            response = auditService.saveAmAuditToProcessCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/deleteAmAuditToProcessCode", method = RequestMethod.PUT)
+    public @ResponseBody AmAuditToProcessCodeSaveOrDeleteRequestDTO deleteAmAuditToProcessCode(@RequestBody AmAuditToProcessCodeSaveOrDeleteRequestDTO request) {
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO response = null;
+        try {
+            response = auditService.deleteAmAuditToProcessCode(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    
     
 
 }

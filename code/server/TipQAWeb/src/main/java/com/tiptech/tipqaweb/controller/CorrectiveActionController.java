@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
@@ -37,7 +38,9 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
+import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -141,6 +144,20 @@ public class CorrectiveActionController {
         CaTypesResponseDTO response = null;
         try {
             response = correctiveActionService.getCaTypesToCreate(req);
+        } catch (Exception e) {
+            response = new CaTypesResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getCATypesToGenerateCAFromAM", method = RequestMethod.PUT)
+    public @ResponseBody CaTypesResponseDTO getCATypesToGenerateCAFromAM(@RequestBody CaTypesForAmRequestDTO req){
+        CaTypesResponseDTO response = null;
+        try {
+            response = correctiveActionService.getCATypesToGenerateCAFromAM(req);
         } catch (Exception e) {
             response = new CaTypesResponseDTO();
             System.out.println(req.toString());
@@ -436,5 +453,19 @@ public class CorrectiveActionController {
         } 
         
         return response;   
+    }
+    
+    @RequestMapping(value = "/ca/createLinkedCA", method = RequestMethod.PUT)
+    public @ResponseBody CorrectiveActionResponseDTO createLinkedCa(@RequestBody CreateLinkedCAFromAMRequestDTO req){
+        CorrectiveActionResponseDTO response = null;
+        try {
+            response = correctiveActionService.createLinkedCA(req);
+        } catch (Exception e) {
+            response = new CorrectiveActionResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
 }

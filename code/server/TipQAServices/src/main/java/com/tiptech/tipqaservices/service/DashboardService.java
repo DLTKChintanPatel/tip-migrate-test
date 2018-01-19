@@ -5,23 +5,36 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.beust.jcommander.internal.Lists;
+import com.tiptech.tipqadatamodel.dao.DashboardDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+import com.tiptech.tipqadatamodel.domain.GDashboardValue;
+import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.dto.ChartDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import java.io.File;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import javax.servlet.ServletContext;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -33,6 +46,8 @@ import org.springframework.stereotype.Service;
 @Service(value = "DashboardService")
 @Scope("singleton")
 public class DashboardService {
+    
+    final static Logger LOGGER = LogManager.getLogger(DashboardService.class);
     
     @Autowired
     private ServletContext context;
@@ -49,36 +64,31 @@ public class DashboardService {
     @Autowired
     GDashboardChartDAO gDashboardChartDAO;
         
+    @Autowired
+    SchedulerService schedulerService;
+    
+    @Autowired
+    DashboardDAO dashboardDAO;
+    
     public String createKpiBuilderConfig(){
         return FileUtils.readFileToString(context.getRealPath("") + File.separator + "kpiBuilder.json");
     }
     
-    public void getQueries(String loginId, String businessUnit) throws SQLException {
-        
-        //NOTE: Dont need this functionality. Removed from requirements.
-        
-//        String settingType = "4";
-//        String genericName = "suppliermaster";
-//        String specificName = "SAVED_QUERIES";
-//                
-//        List<GUserSettings> preBuiltQueries = gUserSettingsDAO.getAllGUserSettings(loginId, settingType, genericName, specificName);
-//        for (GUserSettings preBuiltQuery : preBuiltQueries) {
-//            String query = QueryProcess.getQueryFromJson(preBuiltQuery.getLData().getSubString(1, (int) preBuiltQuery.getLData().length()));
-//            
-//            
-//            
-//        }
-        
-        List<GDashboardConfigWeb> customQueries = gDashboardConfigWebDAO.getQueries(loginId, businessUnit);
-        //TODO figure out the JSON response format to send to frontend
-       
+    public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
+        return gDashboardConfigWebDAO.getQueries()
+                .parallelStream()
+                .map(query -> generateResponseDTO(query))
+                .collect(Collectors.toList());
     }
     
     public void createOrUpdateQuery(DashboardQueryDTO request) {
         
+        
+        schedulerService.executeQuery(0);
     }
     
     public boolean createUserQuery(DashboardQueryDTO request) { 
+        
         
         return false;
     }
@@ -91,17 +101,15 @@ public class DashboardService {
      */
     //TODO Need to determine the expected response in case of success/failure
     public void deleteQuery(String query) {
-        String itemId = gDashboardConfigWebDAO.deactivateDashboardWebQuery(query);
+        int itemId = gDashboardConfigWebDAO.deactivateDashboardWebQuery(query);
         gDashboardUserWebDAO.deleteRecordFromUserWeb(itemId);
     }
 
-    public List<GDashboardChart> getCharts(DashboardQueryDTO request, String loginId) {
-        //TODO need to figure out security implementation to call appropriate method below.       
-        
-//        if (isInternalUser)
-//          return gDashboardChartDAO.getInternalCharts(loginId);
-//        else 
-            return gDashboardChartDAO.getSupplierCharts(loginId);
+    public List<DashboardResponseDTO> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
+        return gDashboardChartDAO.getCharts(loginId, getSupplierCharts, getInternalCharts)
+                .parallelStream()
+                .map(chart -> generateResponseDTO(chart))
+                .collect(Collectors.toList());
     }
     
     public void assignChartToDashboard(String loginId, DashboardQueryDTO request) {
@@ -128,7 +136,7 @@ public class DashboardService {
         gDashboardChartDAO.assignChart(chart);
     }
     
-    public void addChartToDashboard(String loginId, DashboardQueryDTO request) {
+    public boolean addChartToDashboard(String loginId, DashboardQueryDTO request) {
         
         GDashboardChart chart = new GDashboardChart();
         
@@ -139,9 +147,76 @@ public class DashboardService {
         chart.setWhoModified(loginId);
         chart.setrStatus("1");
         gDashboardChartDAO.assignChart(chart);
+        return true;
     }
     
     public boolean removeChartFromDashboard(String loginId, Long chartId, boolean removeFromSupplier, boolean removeFromInternal){
         return gDashboardChartDAO.removeChartFromDashboard(loginId, chartId, removeFromInternal, removeFromSupplier);
+    }
+    
+    public List<ChartDTO> loadCharts(String userType, String loginId) {
+
+        List<GDashboardChart> charts;
+        if (userType.equals("ÏNTERNAL")) {
+            charts = gDashboardChartDAO.getCharts(loginId, false, true);
+        } else {
+            charts = gDashboardChartDAO.getCharts(loginId, true, false);
+        }
+        
+        return charts.stream()
+                .map(chart -> loadChart(chart.getQueryId()))
+                .map(value -> generateChartData(value))
+                .collect(Collectors.toList());
+
+    }
+
+    public GDashboardValueWeb loadChart(long itemId) {
+        //Read bean from database based on itemId and possibly chart id
+        
+        return new GDashboardValueWeb();
+    }
+
+    public ChartDTO generateChartData(GDashboardValueWeb chart) {
+    
+        return new ChartDTO();
+    }
+    
+    private DashboardResponseDTO generateResponseDTO(GDashboardConfigWeb query) {
+        DashboardResponseDTO response = new DashboardResponseDTO();
+        response.setDescription(query.getDescription());
+        response.setItemId(query.getItemId());
+        response.setgDashboardConfigWebPk(query.getgDashboardConfigWebPkNumber());
+        try {
+            response.setQuery(query.getQuery().getSubString(1, (int) query.getQuery().length()));
+        } catch (Exception e) {
+            LOGGER.warn("Error generating response object", e);
+            //TODO need to identify response here.
+        }      
+        return response;
+    }
+    
+    private DashboardResponseDTO generateResponseDTO(GDashboardChart chart) {
+        DashboardResponseDTO response = new DashboardResponseDTO();
+        response.setChartId(chart.getChartId());
+        response.setChartName(chart.getChartName());
+        try {
+            response.setChart(chart.getChart().getSubString(1, (int)chart.getChart().length()));
+        } catch (SQLException e) {
+            LOGGER.warn("Error generating response object", e);
+            //TODO need to identify response here.
+        }
+        response.setQueryId(chart.getQueryId());
+        response.setrStatus(chart.getrStatus());
+        response.setgDashboardChartPK(chart.getgDashboardChartPK());
+        
+        return response;
+    }
+    
+    public List<DashboardFieldDTO> getFieldsForQueryType(String queryType) {
+        return dashboardDAO.getFieldsForQueryType(queryType);
+    }
+    
+    public List<String> getQueryTypes() {
+        return dashboardDAO.getQueryTypes();
     }
 }
