@@ -14,8 +14,11 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.transform.Transformers;
 
 import com.tiptech.tipqadatamodel.domain.QField;
+import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
+import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
+
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -64,4 +67,11 @@ public class DashboardDAO extends BaseDAO {
         return fieldsForQueryType;
 
     }
+
+	public List<QOperation> getFieldOperators() {
+		Session session = sessionFactory.getCurrentSession();
+		Criteria cr = session.createCriteria(QOperation.class);
+		List<QOperation> qOperationList = cr.list();
+		return qOperationList;
+	}
 }

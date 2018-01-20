@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.beust.jcommander.internal.Lists;
+import com.beust.jcommander.internal.Maps;
 import com.tiptech.tipqadatamodel.dao.DashboardDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
@@ -17,18 +18,24 @@ import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValue;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
+
 import java.io.File;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -219,4 +226,32 @@ public class DashboardService {
     public List<String> getQueryTypes() {
         return dashboardDAO.getQueryTypes();
     }
+
+	public Map<String, List<FieldOperatorDTO>> getFieldOperators() {
+		//get Qoperation List
+		List<QOperation> qOperationList=dashboardDAO.getFieldOperators();
+		Iterator<QOperation> itr=qOperationList.iterator();
+		FieldOperatorDTO fieldOperatorDTO=null;
+		QOperation qOperation=null;
+		//map of Operation Type and fieldOperators list DTO
+		Map<String, List<FieldOperatorDTO>> fields = Maps.newHashMap();
+		//iterate over Qoperation list to fill map
+		while(itr.hasNext()){
+			qOperation=itr.next();
+			fieldOperatorDTO=new FieldOperatorDTO();
+			fieldOperatorDTO.setDisplayKey(qOperation.getDisplayKey());
+			fieldOperatorDTO.setTemplate(qOperation.getTemplate());
+			fieldOperatorDTO.setOpType(qOperation.getqOpGroupName());
+			fieldOperatorDTO.setValueType(qOperation.getValueType());
+			fieldOperatorDTO.setValueAllowed(qOperation.getValueAllowed());
+			if (!fields.containsKey(fieldOperatorDTO.getOpType())) {
+				fields.put(fieldOperatorDTO.getOpType(), Lists.newArrayList(fieldOperatorDTO));
+			} else {
+				List<FieldOperatorDTO> list=fields.get(fieldOperatorDTO.getOpType());
+				list.add(fieldOperatorDTO);
+				fields.put(fieldOperatorDTO.getOpType(),list);
+			}
+		}
+		return fields;
+	}
 }

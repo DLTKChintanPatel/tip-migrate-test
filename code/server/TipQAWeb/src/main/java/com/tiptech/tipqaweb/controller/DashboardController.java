@@ -170,8 +170,9 @@ public class DashboardController {
     @RequestMapping(value = "/dashboard/getFieldOperators", method = RequestMethod.PUT)
     public @ResponseBody DashboardResponseDTO getFieldsOperators(DashboardQueryDTO request) {
         DashboardResponseDTO response = new DashboardResponseDTO();
+        Map<String, List<FieldOperatorDTO>> fields= dashboardService.getFieldOperators();
         
-        FieldOperatorDTO f1 = new FieldOperatorDTO();
+/*        FieldOperatorDTO f1 = new FieldOperatorDTO();
         f1.setDisplayKey("TEXT_EQUALS");
         f1.setOpType("text");
         f1.setTemplate("col = 'snip'");
@@ -194,7 +195,7 @@ public class DashboardController {
         
         Map<String, List<FieldOperatorDTO>> fields = Maps.newHashMap();
         fields.put("text", Lists.newArrayList(f1, f2));
-        fields.put("date", Lists.newArrayList(f3));
+        fields.put("date", Lists.newArrayList(f3));*/
         
         response.setFieldOperators(fields);
         
