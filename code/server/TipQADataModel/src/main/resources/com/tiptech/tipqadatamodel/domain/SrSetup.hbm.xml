@@ -716,5 +716,11 @@
     <property name="poDelivLots" type="java.lang.Long">
       <column name="PO_DELIVERY_LOTS" precision="10" scale="0"/>
     </property>
+    <property name="defaultInternalContact1" type="string">
+      <column length="8" name="DEFAULT_INTERNAL_CONTACT1"/>
+    </property>
+    <property name="defaultInternalContact2" type="string">
+      <column length="8" name="DEFAULT_INTERNAL_CONTACT2"/>
+    </property>
   </class>
 </hibernate-mapping>

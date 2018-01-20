@@ -144,8 +144,8 @@ public class SrSetup  implements java.io.Serializable {
      private String poNullDateOntime;
      private Long poDelivPieces;
      private Long poDelivLots;
-     private String dfltIntQualContactApprvlGroup;
-     private String dfltIntQualContactLoginId;
+     private String defaultInternalContact1;
+     private String defaultInternalContact2;
     
     public SrSetup() {
     }
@@ -1201,21 +1201,21 @@ public class SrSetup  implements java.io.Serializable {
         this.ncWeightPieces = ncWeightPieces;
     }
 
-    public String getDfltIntQualContactApprvlGroup() {
-        return this.dfltIntQualContactApprvlGroup;
-    }
-    
-    public void setDfltIntQualContactApprvlGroup(String dfltIntQualContactApprvlGroup) {
-        this.dfltIntQualContactApprvlGroup = dfltIntQualContactApprvlGroup;
-    }
-    public String getDfltIntQualContactLoginId() {
-        return this.dfltIntQualContactLoginId;
-    }
-    
-    public void setDfltIntQualContactLoginId(String dfltIntQualContactLoginId) {
-        this.dfltIntQualContactLoginId = dfltIntQualContactLoginId;
+    public String getDefaultInternalContact1() {
+        return defaultInternalContact1;
     }
 
+    public void setDefaultInternalContact1(String defaultInternalContact1) {
+        this.defaultInternalContact1 = defaultInternalContact1;
+    }
+
+    public String getDefaultInternalContact2() {
+        return defaultInternalContact2;
+    }
+
+    public void setDefaultInternalContact2(String defaultInternalContact2) {
+        this.defaultInternalContact2 = defaultInternalContact2;
+    }
 
 }
 

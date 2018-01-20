@@ -151,22 +151,11 @@ public class SrSetupDAO extends BaseDAO{
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             SrSetupHist srSetupHist = new SrSetupHist();
-            SrConfigurationHist srConfigurationHist = new SrConfigurationHist();
             BeanUtils.copyProperties(supplierCategory, srSetupHist, PropertyHelper.getNullPropertyNames(supplierCategory)); 
-            SrConfiguration srConfiguration = this.getSrConfiguration(supplierCategory);
             
-            //!!!TODO Remove code - Temporary block for TUG
-            /** TEMP STARTS */
-            if(srConfiguration.getDfltIntQualContactApprvlGroup() == null) {
-                srConfiguration.setDfltIntQualContactApprvlGroup("");
-            }
-            /** TEMP ENDS   */
-            BeanUtils.copyProperties(srConfiguration, srConfigurationHist); 
-            session.saveOrUpdate(srConfiguration);
             session.saveOrUpdate(supplierCategory); 
             session.save(srSetupHist);
-            BeanUtils.copyProperties(srConfiguration, srConfigurationHist); 
-            session.save(srConfigurationHist);
+            
             if(srDelScale != null){
                 List<SrDelScale> oldSrDelScale = new ArrayList<>();
                 oldSrDelScale = getRecDeliveryScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
@@ -590,14 +579,5 @@ public class SrSetupDAO extends BaseDAO{
             insertRiMasterAuditTrail.executeUpdate();
         }
     }
-    public SrConfiguration getSrConfiguration(SrSetup supplierCategory){
-        SrConfiguration srConfiguration = new SrConfiguration();
-        srConfiguration.setDfltIntQualContactApprvlGroup( supplierCategory.getDfltIntQualContactApprvlGroup());
-        srConfiguration.setDfltIntQualContactLoginId( supplierCategory.getDfltIntQualContactLoginId());
-        srConfiguration.setBusinessUnit(supplierCategory.getBusinessUnit());
-        srConfiguration.setSrCategory(supplierCategory.getSrCategory());
-        srConfiguration.setSrCategoryRev(supplierCategory.getSrCategoryRev());
-        
-        return srConfiguration;
-    }
+    
 }
