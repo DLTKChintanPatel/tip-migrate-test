@@ -9,8 +9,11 @@ import com.beust.jcommander.internal.Lists;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -67,16 +70,43 @@ public class GDashboardChartDAO extends BaseDAO{
     public List<GDashboardChart> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDashboardChart.class);
+        cr.addOrder(Order.asc("rStatus"));
         
-        if (getInternalCharts) {
+  /*      if (getInternalCharts) {
             cr.add(Restrictions.eq("INTERNAL_DASHBOARD", "1"));
             cr.add(Restrictions.eq("WHO_MODIFIED", loginId));
         } else if (getSupplierCharts) {
             cr.add(Restrictions.eq("SUPPLIER_DASHBOARD", "1"));
         }
         
-        cr.add(Restrictions.eq("R_STATUS", "1"));
+        cr.add(Restrictions.eq("R_STATUS", "1"));*/
         return cr.list();
     }
+    
+	public boolean disableChart(Long chartId) {
+		Session session = sessionFactory.getCurrentSession();
+		Query query=session.createQuery("Update G_DASHBOARD_CHART set R_STATUS=:R_STATUS where CHART_ID=:CHART_ID");
+		query.setParameter("R_STATUS", "N");
+		query.setParameter("CHART_ID", chartId);
+		return query.executeUpdate()>0;
+	}
+
+	public GDashboardChart getChart(Long chartId) {
+		Session session = sessionFactory.getCurrentSession();
+		Criteria cr=session.createCriteria(GDashboardChart.class);
+		cr.add(Restrictions.eq("chartId",chartId));
+		return (GDashboardChart) cr.list().get(0);
+		
+	}
+
+	public boolean saveChart(GDashboardChart dashboardChart) {
+		Session session = sessionFactory.getCurrentSession();
+		boolean isSaved=false;
+		Transaction tx=session.beginTransaction();
+		session.persist(dashboardChart);
+		isSaved=true;
+		tx.commit();
+		return isSaved;
+	}
     
 }

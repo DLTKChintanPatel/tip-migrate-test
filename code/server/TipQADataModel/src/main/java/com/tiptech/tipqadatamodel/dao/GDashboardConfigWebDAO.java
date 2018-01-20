@@ -13,8 +13,11 @@ import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Hibernate;
+import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -67,11 +70,11 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     }
     
     
-    public int deactivateDashboardWebQuery(String query) {
+    public int deactivateDashboardWebQuery(long queryId) {
         //TODO should work on item_id ideally
         
         Session session = sessionFactory.getCurrentSession();
-        GDashboardConfigWeb gDashboardConfigWeb = getDashboardQuery(query);
+        GDashboardConfigWeb gDashboardConfigWeb = getDashboardQuery(queryId);
         gDashboardConfigWeb.setrStatus("l");
 
         session.update(gDashboardConfigWeb);
@@ -111,7 +114,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 //                    " AND G_DASHBOARD_USER_WEB.BUSINESS_UNIT = :businessUnit \n" +
 //                    " ORDER BY DISPLAY_ORDER");
             
-        return sessionFactory.getCurrentSession().createCriteria(GDashboardConfigWeb.class).list();
+        return sessionFactory.getCurrentSession().createCriteria(GDashboardConfigWeb.class).addOrder(Order.asc("rStatus")).list();
+        		
     }
     
     public long executeQuery(String query) {
@@ -131,4 +135,33 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         saveOrUpdate(valueWeb);
         return;
     }
+
+	public GDashboardConfigWeb getQuery(long dashboardConfigWebPk) {
+		Session session = sessionFactory.getCurrentSession();
+		Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
+				.add(Restrictions.eq("gDashboardConfigWebPkNumber", dashboardConfigWebPk));
+		return (GDashboardConfigWeb)cr.list().get(0);
+
+	}
+
+	public boolean saveQuery(GDashboardConfigWeb gDashboardConfigWeb) {
+		Session session = sessionFactory.getCurrentSession();
+		boolean success=false;
+		Transaction tx = session.beginTransaction();
+		session.saveOrUpdate(gDashboardConfigWeb);
+		success=true;
+		tx.commit();
+
+		return success;
+	}
+
+	public boolean updateUserQuery(GDashboardConfigWeb gDashboardConfigWeb, long getgDashboardConfigWebPk) {
+		Session session = sessionFactory.getCurrentSession();
+		boolean success=false;
+		Transaction tx = session.beginTransaction();
+		session.saveOrUpdate(gDashboardConfigWeb);
+		success=true;
+		tx.commit();
+		return success;
+	}
 }   

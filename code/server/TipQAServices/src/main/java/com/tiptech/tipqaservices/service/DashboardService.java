@@ -77,6 +77,11 @@ public class DashboardService {
     @Autowired
     DashboardDAO dashboardDAO;
     
+    @Autowired
+    UtilDAO utilDao;
+    @Autowired
+    private UserInfo userInfo;
+    
     public String createKpiBuilderConfig(){
         return FileUtils.readFileToString(context.getRealPath("") + File.separator + "kpiBuilder.json");
     }
@@ -107,8 +112,8 @@ public class DashboardService {
      * @param query
      */
     //TODO Need to determine the expected response in case of success/failure
-    public void deleteQuery(String query) {
-        int itemId = gDashboardConfigWebDAO.deactivateDashboardWebQuery(query);
+    public void deleteQuery(long queryId) {
+        int itemId = gDashboardConfigWebDAO.deactivateDashboardWebQuery(queryId);
         gDashboardUserWebDAO.deleteRecordFromUserWeb(itemId);
     }
 
@@ -253,5 +258,75 @@ public class DashboardService {
 			}
 		}
 		return fields;
+	}
+
+	public DashboardResponseDTO getQuery(String loginId, String businessUnit, long dashboardConfigWebPk) {
+		
+		GDashboardConfigWeb gDashBoardConfigWeb=gDashboardConfigWebDAO.getQuery(dashboardConfigWebPk);
+		DashboardResponseDTO dashboardResponseDTO=new DashboardResponseDTO();
+		dashboardResponseDTO.setItemId(gDashBoardConfigWeb.getItemId());
+		dashboardResponseDTO.setDescription(gDashBoardConfigWeb.getDescription());
+		dashboardResponseDTO.setQuery(gDashBoardConfigWeb.getQuery().toString());
+		dashboardResponseDTO.setrStatus(gDashBoardConfigWeb.getrStatus());
+		dashboardResponseDTO.setgDashboardConfigWebPk(gDashBoardConfigWeb.getgDashboardConfigWebPkNumber());
+		return dashboardResponseDTO;
+		
+	}
+
+	public boolean saveQuery(String loginId, String businessUnit, DashboardQueryDTO query) {
+		GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
+		gDashboardConfigWeb.setItemId(query.getQueryId().intValue());
+		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
+		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
+		gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
+		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
+		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
+		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
+		gDashboardConfigWeb.setgDashboardConfigWebPkNumber((int) query.getgDashboardConfigWebPk());
+		gDashboardConfigWeb.setrStatus(query.getrStatus());
+		return gDashboardConfigWebDAO.saveQuery(gDashboardConfigWeb);
+
+	}
+
+	public boolean updateQuery(DashboardQueryDTO query, long getgDashboardConfigWebPk) {
+		GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
+		gDashboardConfigWeb.setgDashboardConfigWebPkNumber((int)getgDashboardConfigWebPk);
+		gDashboardConfigWeb.setItemId(query.getQueryId().intValue());
+		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
+		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
+		gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
+		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
+		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
+		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
+		gDashboardConfigWeb.setrStatus(query.getrStatus());
+		
+		return gDashboardConfigWebDAO.updateUserQuery(gDashboardConfigWeb,getgDashboardConfigWebPk );
+		 
+	}
+
+	public boolean disableChart(Long chartId) {
+		return gDashboardChartDAO.disableChart(chartId);
+	}
+
+	public DashboardResponseDTO getChart(Long chartId) {
+		GDashboardChart dashboardChart=gDashboardChartDAO.getChart(chartId);
+		DashboardResponseDTO dashboardResponseDTO=new DashboardResponseDTO();
+		dashboardResponseDTO.setChartId(dashboardChart.getChartId());
+		dashboardResponseDTO.setgDashboardChartPK(dashboardChart.getgDashboardChartPK());
+		dashboardResponseDTO.setrStatus(dashboardChart.getrStatus());
+		
+		
+		return dashboardResponseDTO;
+	}
+
+	public boolean saveChart(DashboardQueryDTO request) {
+		GDashboardChart dashboardChart = new GDashboardChart();
+		//dashboardChart.setChartId(request.getChartId());
+		dashboardChart.setgDashboardChartPK(request.getgDashboardChartPK());
+		dashboardChart.setrStatus(request.getrStatus());
+		dashboardChart.setChartName(request.getChartName());
+		dashboardChart.setDateModified(new Timestamp(utilDao.getDBCurrentDate().getTime()));
+		dashboardChart.setWhoModified(userInfo.getLoginId());		
+		return gDashboardChartDAO.saveChart(dashboardChart);
 	}
 }

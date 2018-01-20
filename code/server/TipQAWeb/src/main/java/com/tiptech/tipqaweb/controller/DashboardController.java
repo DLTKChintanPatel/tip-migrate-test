@@ -62,7 +62,7 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/deleteQuery", method = RequestMethod.PUT)
     public @ResponseBody boolean deleteDataset(@RequestBody DashboardQueryDTO query) {
-        dashboardService.deleteQuery(query.getSqlQuery());
+        dashboardService.deleteQuery(query.getQueryId());
         //TODO need to figure out response        
         
         return true;
@@ -70,32 +70,32 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/saveQuery", method = RequestMethod.PUT)
     public @ResponseBody boolean saveDataset(@RequestBody DashboardQueryDTO query) {
-        
-        return true;
+    	
+    	return dashboardService.saveQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(), query);
+         
     }
     
     @RequestMapping(value = "/dashboard/updateQuery", method = RequestMethod.PUT)
     public @ResponseBody boolean updateDataset(@RequestBody DashboardQueryDTO query) {
-        
-        return true;
+    	return dashboardService.updateQuery(query, query.getgDashboardConfigWebPk());
     }
     
-    @RequestMapping(value = "/dashboard/getQuery", method = RequestMethod.PUT)
-    public @ResponseBody boolean getDataset(@RequestBody DashboardQueryDTO query) {
-                
-        return true;
-    }
-    
+	@RequestMapping(value = "/dashboard/getQuery", method = RequestMethod.PUT)
+	public @ResponseBody DashboardResponseDTO getDataset(@RequestBody DashboardQueryDTO query) {
+		return dashboardService.getQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(),
+				query.getgDashboardConfigWebPk());
+	}
+
     @RequestMapping(value = "/dashboard/getChart", method = RequestMethod.PUT)
     public DashboardResponseDTO getChart(@RequestBody DashboardQueryDTO request) {
-        
-        return new DashboardResponseDTO(); 
+    	DashboardResponseDTO dashboardResponseDTO=dashboardService.getChart(request.getChartId());
+        return dashboardResponseDTO; 
     }
     
     @RequestMapping(value = "/dashboard/saveChart", method = RequestMethod.PUT)
-    public DashboardResponseDTO saveChart(@RequestBody DashboardQueryDTO request) {
-        
-        return new DashboardResponseDTO(); 
+    public boolean saveChart(@RequestBody DashboardQueryDTO request) {
+    	return dashboardService.saveChart(request);
+          
     }
     
     @RequestMapping(value = "/dashboard/getCharts", method = RequestMethod.PUT)
@@ -113,8 +113,8 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/disableChart", method = RequestMethod.PUT)
     public @ResponseBody boolean disableChart(@RequestBody DashboardQueryDTO request) {
-        
-        return true;
+    	return dashboardService.disableChart(request.getChartId());
+         
     }
     
     @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)

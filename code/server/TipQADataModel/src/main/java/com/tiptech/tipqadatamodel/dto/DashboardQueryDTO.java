@@ -41,11 +41,28 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     private boolean removeChartFromInternalDashboard;
     private boolean addChartToSupplierDashboard;
     private boolean removeChartFromSupplierDashboard;
-    
-    private String userType;
+    private long gDashboardConfigWebPk;
+	private String userType;
     private String queryType;
-    
-    public boolean isActive() {
+    String rStatus;
+    private Long gDashboardChartPK;
+    public Long getgDashboardChartPK() {
+		return gDashboardChartPK;
+	}
+
+	public void setgDashboardChartPK(Long gDashboardChartPK) {
+		this.gDashboardChartPK = gDashboardChartPK;
+	}
+
+	public String getrStatus() {
+		return rStatus;
+	}
+
+	public void setrStatus(String rStatus) {
+		this.rStatus = rStatus;
+	}
+
+	public boolean isActive() {
         return active;
     }
 
@@ -244,6 +261,14 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     public void setQueryType(String queryType) {
         this.queryType = queryType;
     }
+    public long getgDashboardConfigWebPk() {
+		return gDashboardConfigWebPk;
+	}
+
+	public void setgDashboardConfigWebPk(long gDashboardConfigWebPk) {
+		this.gDashboardConfigWebPk = gDashboardConfigWebPk;
+	}
+
 
     
     @Override
