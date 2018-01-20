@@ -865,19 +865,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.dataService.unlockAudit(params, cleanup);
     }
 
-    //ProcessCode Find Form
 
-    openFindFormForProcessCode(){
-        openProcessCodeFindForm(this);
-        angular.element("#processCodeQuery").modal("show");
-        console.log(this.processCodeListData);
-    }
-
-    processCodeFindFormGridClickOK(processCode){
-        
-
-        angular.element("#processCodeQuery").modal("toggle");
-    }
 
     //PartGroup Find Form
 
@@ -887,14 +875,15 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     partGroupFindFormGridClickOK(selectedRows){
-        angular.element("#partGroupQuery").modal("toggle");
+        angular.element("#partGroupQuery").modal("hide");
         //valid
         if(selectedRows){
-            let isPartGroupExist = false
+            self = this;
+            let isPartGroupExist = false;
             let duplicateGroup = ""
             parentLoop: for(let j=0;j<selectedRows.length;j++){
             childLoop:      for(let i=0;i<this.partGroupListData.length; i++){
-                        if(selectedRows[j].processCode == this.partGroupListData[i].processCode){
+                        if(selectedRows[j].partGroup == this.partGroupListData[i].partGroup){
                             isPartGroupExist = true
                             duplicateGroup = selectedRows[j].partGroup
                             break parentLoop;
@@ -903,7 +892,7 @@ class AuditIdentificationController extends AuditProcessController {
             }
 
             if(isPartGroupExist){
-                this.warningMessage = "A duplicate Part Grouop already exists in the database. Please re-enter."
+                this.warningMessage = "A duplicate Part Group already exists in the database. Please re-enter."
                 angular.element("#warningMess").modal("show");
 
             }
@@ -911,15 +900,136 @@ class AuditIdentificationController extends AuditProcessController {
                 //save grid data
                 for(let i=0;i<selectedRows.length;i++){
                     let element = {
-
+                        amsn: this.auditIdentificationData.amRecord.amsn,
+                        partGroup: selectedRows[i].partGroup,
+                        businessUnit: this.userData.businessUnit,
+                        whoModified: this.userData.loginId,
+                        dateModified: null,
+                        origBusinessUnit: selectedRows[i].businessUnit
                     }
                     this.partGroupListData.push(element)
                 }
+                let params = {
+                    amAuditToPartGrp: this.partGroupListData,
+                    amsn: this.auditIdentificationData.amRecord.amsn
+                }
+                this.auditIdentificationService.savePartGroupList(params).then(data =>{
+                    if(data.message){
+                        this.warningMessage = data.message
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.partGroupListData = data.amAuditToPartGrp;
+                    }
+                })
             }
         
 
         }
         
+    }
+
+    deletePartGroup(){
+        let dataGrid = getGridInstance(this.gridContainerForPartGroupList);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows){
+            let params = {
+                amAuditToPartGrp: selectedRows,
+                amsn: this.auditIdentificationData.amRecord.amsn
+            }
+            this.auditIdentificationService.deletePartGroupList(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.partGroupListData = data.amAuditToPartGrp
+                }
+            })
+        }
+    }
+
+    //ProcessCode Find Form
+
+    openFindFormForProcessCode(){
+        openProcessCodeFindForm(this);
+        angular.element("#processCodeQuery").modal("show");
+
+    }
+
+    processCodeFindFormGridClickOK(selectedRows){
+        angular.element("#processCodeQuery").modal("hide");
+        //valid
+        if(selectedRows){
+            self = this;
+            let isProcessCodeExist = false;
+            let duplicateGroup = ""
+            parentLoop: for(let j=0;j<selectedRows.length;j++){
+            childLoop:      for(let i=0;i<this.processCodeListData.length; i++){
+                        if(selectedRows[j].processCode == this.partGroupListData[i].processCode){
+                            isProcessCodeExist = true
+                            duplicateGroup = selectedRows[j].processCode
+                            break parentLoop;
+                        }
+                }    
+            }
+
+            if(isProcessCodeExist){
+                this.warningMessage = "A duplicate Process Code already exists in the database. Please re-enter."
+                angular.element("#warningMess").modal("show");
+
+            }
+            else{
+                //save grid data
+                for(let i=0;i<selectedRows.length;i++){
+                    let element = {
+                        amsn: this.auditIdentificationData.amRecord.amsn,
+                        processCode: selectedRows[i].processCode,
+                        businessUnit: this.userData.businessUnit,
+                        whoModified: this.userData.loginId,
+                        dateModified: null,
+                        origBusinessUnit: selectedRows[i].businessUnit
+                    }
+                    this.processCodeListData.push(element)
+                }
+                let params = {
+                    amAuditToProcessCode: this.processCodeListData,
+                    amsn: this.auditIdentificationData.amRecord.amsn
+                }
+                this.auditIdentificationService.saveProcessCodeList(params).then(data =>{
+                    if(data.message){
+                        this.warningMessage = data.message
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.processCodeListData = data.amAuditToProcessCode;
+                    }
+                })
+            }
+        
+
+        }
+        
+    }
+
+    deleteProcessCode(){
+        let dataGrid = getGridInstance(this.gridContainerForProcessCodeList);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows){
+            let params = {
+                amAuditToProcessCode: selectedRows,
+                amsn: this.auditIdentificationData.amRecord.amsn
+            }
+            this.auditIdentificationService.deleteProcessCodeList(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.processCodeListData = data.amAuditToProcessCode;
+                }
+            })
+        }
     }
 
     //Audit Objective/ memo Text

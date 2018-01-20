@@ -28,10 +28,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" ng-click="vm.openFindFormForPartGroup()">
+                                            <button class="btn btn-default" ng-click="vm.openFindFormForPartGroup()" ng-disabled="vm.isAmSchedulingDisabled"> 
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" ng-click="" ng-disabled="">
+                                            <button class="btn btn-default" ng-click="vm.deletePartGroup()" ng-disabled="vm.isAmSchedulingDisabled">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>
@@ -65,10 +65,10 @@
                             <div class="panel-body">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-4">
-                                            <button class="btn btn-default" ng-click="vm.openFindFormForProcessCode()">
+                                            <button class="btn btn-default" ng-click="vm.openFindFormForProcessCode()" ng-disabled="vm.isAmSchedulingDisabled">
                                                 <span class="glyphicon glyphicon-plus"></span>
                                             </button>
-                                            <button class="btn btn-default" ng-click="" ng-disabled="">
+                                            <button class="btn btn-default" ng-click="vm.deleteProcessCode()" ng-disabled="vm.isAmSchedulingDisabled">
                                                 <span class="glyphicon glyphicon-minus"></span>
                                             </button>
                                     </div>

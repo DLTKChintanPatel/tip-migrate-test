@@ -50,6 +50,7 @@ class PartGroupFindFormController{
     getPartGroupListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getPartGroupListGridColumns(this.vari[0]);
+        gridConfig['selection'] = { mode: "multiple" };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -95,7 +96,9 @@ class PartGroupFindFormController{
     }
 
     partGroupGridClickOK(){
-        parentScope.partGroupFindFormGridClickOK(this.partGroupRowData.partGroup);  
+        let dataGrid = getGridInstance(this.partGroupListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        parentScope.partGroupFindFormGridClickOK(selectedRows);  
     }
 
     partGroupGridClickCancel(){

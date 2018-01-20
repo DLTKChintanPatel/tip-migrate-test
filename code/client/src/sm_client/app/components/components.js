@@ -13,6 +13,8 @@ import './sourceInspection/sourceInspection'
 import './processMonthlyResults/processMonthlyResults'
 import './supplierMaster/supplierMaster'
 import './supplierManagement/supplierManagement'
+import './woList/dataManager/dataManager'
+import './woList/chartWizard/chartWizard'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -32,7 +34,8 @@ export default angular.module('app.components', [
     'app.suppliermaster',
     'app.suppliermanagement',
     'ui.bootstrap',
-
+    'dataManager',
+    'chartWizard',
      error.name
     ])
     .filter('startFrom', function () {

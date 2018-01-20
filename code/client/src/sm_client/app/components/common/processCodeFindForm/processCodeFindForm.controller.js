@@ -50,6 +50,7 @@ class ProcessCodeFindFormController{
     getProcessCodeListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getProcessCodeListGridColumns(this.vari[0]);
+        gridConfig['selection'] = { mode: "multiple" };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -120,7 +121,10 @@ class ProcessCodeFindFormController{
     }
 
     processCodeGridClickOK(){
-        parentScope.processCodeFindFormGridClickOK(this.processCodeRowData.processCode);  
+        let dataGrid = getGridInstance(this.processCodeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+
+        parentScope.processCodeFindFormGridClickOK(selectedRows);  
     }
 
     processCodeGridClickCancel(){
