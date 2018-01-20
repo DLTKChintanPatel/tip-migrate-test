@@ -8,7 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
+import com.tiptech.tipqadatamodel.domain.AmAuditToPgrp;
 import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
+import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmObjComments;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -244,6 +246,7 @@ public class AuditDAO {
         }
     }
     
+
     public void deleteAuditToPnData(AmAuditToPn amAuditToPn){
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -251,6 +254,70 @@ public class AuditDAO {
         
         try {
             session.delete(amAuditToPn);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveAuditToPartGroupData(AmAuditToPgrp amAuditToPgrp){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.save(amAuditToPgrp);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteAuditTopartGroupData(AmAuditToPgrp amAuditToPgrp){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(amAuditToPgrp);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void saveAuditToProcessCodeData(AmAuditToProc amAuditToProc){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.save(amAuditToProc);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteAuditToProcessCodeData(AmAuditToProc amAuditToProc){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        
+        try {
+            session.delete(amAuditToProc);
             tx.commit();
             session.close();
         } catch (Exception e) {

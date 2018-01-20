@@ -5,13 +5,20 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.beust.jcommander.internal.Lists;
+import com.tiptech.tipqadatamodel.dao.DashboardDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+import com.tiptech.tipqadatamodel.domain.GDashboardValue;
+import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.dto.ChartDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
@@ -58,7 +65,10 @@ public class DashboardService {
     GDashboardChartDAO gDashboardChartDAO;
         
     @Autowired
-    private UserInfo userInfo;
+    SchedulerService schedulerService;
+    
+    @Autowired
+    DashboardDAO dashboardDAO;
     
     public String createKpiBuilderConfig(){
         return FileUtils.readFileToString(context.getRealPath("") + File.separator + "kpiBuilder.json");
@@ -73,9 +83,12 @@ public class DashboardService {
     
     public void createOrUpdateQuery(DashboardQueryDTO request) {
         
+        
+        schedulerService.executeQuery(0);
     }
     
     public boolean createUserQuery(DashboardQueryDTO request) { 
+        
         
         return false;
     }
@@ -140,7 +153,34 @@ public class DashboardService {
     public boolean removeChartFromDashboard(String loginId, Long chartId, boolean removeFromSupplier, boolean removeFromInternal){
         return gDashboardChartDAO.removeChartFromDashboard(loginId, chartId, removeFromInternal, removeFromSupplier);
     }
+    
+    public List<ChartDTO> loadCharts(String userType, String loginId) {
 
+        List<GDashboardChart> charts;
+        if (userType.equals("ÏNTERNAL")) {
+            charts = gDashboardChartDAO.getCharts(loginId, false, true);
+        } else {
+            charts = gDashboardChartDAO.getCharts(loginId, true, false);
+        }
+        
+        return charts.stream()
+                .map(chart -> loadChart(chart.getQueryId()))
+                .map(value -> generateChartData(value))
+                .collect(Collectors.toList());
+
+    }
+
+    public GDashboardValueWeb loadChart(long itemId) {
+        //Read bean from database based on itemId and possibly chart id
+        
+        return new GDashboardValueWeb();
+    }
+
+    public ChartDTO generateChartData(GDashboardValueWeb chart) {
+    
+        return new ChartDTO();
+    }
+    
     private DashboardResponseDTO generateResponseDTO(GDashboardConfigWeb query) {
         DashboardResponseDTO response = new DashboardResponseDTO();
         response.setDescription(query.getDescription());
@@ -170,5 +210,13 @@ public class DashboardService {
         response.setgDashboardChartPK(chart.getgDashboardChartPK());
         
         return response;
+    }
+    
+    public List<DashboardFieldDTO> getFieldsForQueryType(String queryType) {
+        return dashboardDAO.getFieldsForQueryType(queryType);
+    }
+    
+    public List<String> getQueryTypes() {
+        return dashboardDAO.getQueryTypes();
     }
 }

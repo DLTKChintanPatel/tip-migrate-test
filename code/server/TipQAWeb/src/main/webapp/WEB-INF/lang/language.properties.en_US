@@ -152,6 +152,7 @@ TO_BE_AUDITED = To Be Audited
 DATE_APPROVED_FROM = Date Approved From
 DATE_APPROVED_TO = Date Approved To
 AUDITED_BY = Audited By
+SELECT_STANDARD_TEXT = Select standard text
 
 
 
@@ -479,8 +480,7 @@ SO_MANY_WORK_ORDER_WARNING = There are more than 1000 records. Please refine you
 AM_COMMODITY_TO_COMMON_CRITERIA = Commodity to Common Criteria
 AUDIT_ADMINISTRATION =  Audit Administration
 
-
-LOGIN_EXPIRED_RELOGIN= Your login session has expired.
+LOGIN_EXPIRED_RELOGIN = Your login session has expired.
 
 #SRCAT General screen
 ACTIVE = Active
@@ -493,8 +493,8 @@ SCALE_FACTOR = Scale Factor
 USER_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calendar months when processing Blended Ratings
 CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
 REVISION = Revision
-VERSION =  Version
-REVISION_BY =  Revision By
+VERSION = Version
+REVISION_BY = Revision By
 DATE_REVISED = Date Revised
 DEFAULT_CONTACT_LOGIN = Default Quality Contact Login
 DEFAULT_APPROVAL_GROUP = Default Quality Contact Approval Group
