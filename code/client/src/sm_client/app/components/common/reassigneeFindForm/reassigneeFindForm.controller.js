@@ -362,6 +362,7 @@ class ReassigneeFindFormController{
             loginId: this.newWhoResp,
             businessUnit: this.userData.businessUnit
         }
+        //TODO check for mixed case, which is instant fail without the need for a server call.
 
         this.dataService.validateAssignToData(params, true).then(data =>{
             if(data.data.message){
