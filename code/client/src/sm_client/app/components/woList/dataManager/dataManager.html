@@ -92,9 +92,28 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveUpdateDataSet();">{{ vm.vari[0].SAVE }}</button>
+                <button type="button" class="btn" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUpdateDataSet();">{{ vm.vari[0].SAVE }}</button>
             </div>
         </div>
     </div>
 </div>
+
+<div class="modal" id="DeleteDataSetModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ 'DELETE_DATASET_TITLE' || vm.vari[0].DELETE_DATASET_TITLE }}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="padding-sevenpx">
+                            {{ 'DELETE_DATASET_DESCRIPTION' || vm.vari[0].DELETE_DATASET_DESCRIPTION }}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateDataSet();">{{ 'DELETE' || vm.vari[0].DELETE}}</button>
+                    <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                </div>
+            </div>
+        </div>
+    </div>

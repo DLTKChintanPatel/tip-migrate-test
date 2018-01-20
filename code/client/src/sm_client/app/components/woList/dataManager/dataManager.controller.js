@@ -115,19 +115,45 @@ class DataManagerController extends ComponentController {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.dataManagerService.getDataManagerGridColumns(vari[0]);
         gridConfig['columnAutoWidth'] = true;
-        gridConfig['editing'] =  {
-            mode: 'row'
-        }
+        // gridConfig['editing'] =  {
+        //     mode: 'row'
+        // };
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,  
-            'editing.allowDeleting': false, 
+            'editing.allowDeleting': true, 
             'editing.allowAdding': false, 
-        }
-        
+        };
+        gridConfig['filterRow']= {
+            visible: true
+        };
+        gridConfig['toolbarOptions'] = {};
+        gridConfig['onCellClick'] = function (clickedCell) {
+            if (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit") {
+                return;
+            }
+            if (clickedCell.column.dataField === "actionDeactivate") {
+                self.loadAddDataSetModalWithRecordData(clickedCell.data);
+                angular.element('#AddDataSetModal').modal('show');
+            } else  if (clickedCell.column.dataField === "actionEdit") {
+                angular.element('#DeleteDataSetModal').modal('show');
+            }
+        };
+        gridConfig['headerFilter'] = {
+            visible: false
+        };
+        gridConfig["export"] = {
+            enabled: false
+        };
+        gridConfig["columnChooser"] = {
+            enabled: false
+        };
         // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
         // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
         return gridConfig;   
+    }
+
+    loadAddDataSetModalWithRecordData(data) {
     }
 
     loadDataManagerGrid() {
@@ -163,9 +189,26 @@ class DataManagerController extends ComponentController {
                     this.$state.go('error', { data: data.data.message });                    
                 }else{
                     this.dataManagerGridData = data.data;
-                    this.dataManagerGridData = dummyData;
+                    // this.dataManagerGridData = dummyData;
                 }
+                this.normalizeScheduleData(this.dataManagerGridData);
             });
+
+        // this.dataManagerGridData = dummyData;
+    }
+
+    normalizeScheduleData(dataManagerGridData) {
+        for (var i = 0; i < dataManagerGridData.length; i++) {
+            var record = dataManagerGridData[i];
+            var scheduleValue = "";
+            if (record.scheduleType) {
+                scheduleValue = record.scheduleType;
+            } else if (record.scheduleInterval && record.scheduleIntervalTime) {
+                scheduleValue = record.scheduleIntervalTime + " " + record.scheduleInterval;
+            }
+            record.scheduleValue = scheduleValue;
+        }
+        
     }
 
     addDataset() {
@@ -175,5 +218,7 @@ class DataManagerController extends ComponentController {
     saveUpdateDataSet() {
     }
     
+    deactivateDataSet() {
+    }
 }
 export default DataManagerController;

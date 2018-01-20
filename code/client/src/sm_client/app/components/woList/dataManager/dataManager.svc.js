@@ -11,6 +11,26 @@ class DataManagerService {
 
     getDataManagerGridColumns(lang){
         let columns = [
+            {
+                dataField: "actionEdit",
+                width: 70,
+                allowFiltering: false,
+                allowSorting: false,
+                cellTemplate: function (container, options) {
+                    $('<i class="fa fa-trash action-icon"></i>').appendTo(container);
+                },
+                caption: lang.EDIT || 'EDIT'
+            },
+            {
+                dataField: "actionDeactivate",
+                width: 70,
+                allowFiltering: false,
+                allowSorting: false,
+                cellTemplate: function (container, options) {
+                    $('<i class="fa fa-pencil action-icon"></i>').appendTo(container);
+                },
+                caption: lang.DELETE || 'DELETE'
+            },
            {            
                alignment: 'left',
                dataField: 'description',
@@ -18,12 +38,14 @@ class DataManagerService {
            },
            {            
                alignment: 'left',
-               dataField: 'scheduleType',
+               dataField: 'scheduleValue',
+               allowFiltering: false,
                caption: lang.UPDATE_FREQUENCY
            }, 
            {
                alignment: 'left',
                dataField: 'lastModified',
+               allowFiltering: false,
                caption: lang.DATE_CREATED
            }
        ];

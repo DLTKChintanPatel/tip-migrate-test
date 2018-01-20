@@ -3301,6 +3301,14 @@ a.remove-chart-control {
   content: "\f061";
 }
 
+.fa-trash:before {
+  content: "\f1f8";
+}
+
+.fa-pencil:before {
+  content: "\f040";
+}
+
 #AddDataSetModal {
   .modal-dialog {
     width: 60%;
@@ -3323,6 +3331,7 @@ a.remove-chart-control {
     .label-block {
       display: block !important;
       font-weight: normal !important;
+      font-size: 12px !important;
     }
 
     .custom-frequency-area {
@@ -3357,4 +3366,8 @@ a.remove-chart-control {
       margin-bottom: 15px !important
     }
   }
+}
+
+.action-icon {
+  font-size: 13px !important;
 }
