@@ -71,14 +71,15 @@ public class DashboardService {
     @Autowired
     GDashboardChartDAO gDashboardChartDAO;
         
-    @Autowired
+//    @Autowired
     SchedulerService schedulerService;
     
-    @Autowired
-    DashboardDAO dashboardDAO;
+//    @Autowired
+//    DashboardDAO dashboardDAO;
     
     @Autowired
     UtilDAO utilDao;
+    
     @Autowired
     private UserInfo userInfo;
     
@@ -197,7 +198,12 @@ public class DashboardService {
         DashboardResponseDTO response = new DashboardResponseDTO();
         response.setDescription(query.getDescription());
         response.setItemId(query.getItemId());
-        response.setgDashboardConfigWebPk(query.getgDashboardConfigWebPkNumber());
+        response.setgDashboardConfigWebPk(query.getgDashboardConfigWebPk());
+        response.setrStatus(query.getrStatus());
+        response.setLastModified(query.getDateModified());
+        response.setScheduleInterval(query.getScheduleInterval());
+        response.setScheduleIntervalTime(query.getScheduleIntervalTime());
+        response.setScheduleType(query.getScheduleType());
         try {
             response.setQuery(query.getQuery().getSubString(1, (int) query.getQuery().length()));
         } catch (Exception e) {
@@ -225,16 +231,16 @@ public class DashboardService {
     }
     
     public List<DashboardFieldDTO> getFieldsForQueryType(String queryType) {
-        return dashboardDAO.getFieldsForQueryType(queryType);
+        return gDashboardChartDAO.getFieldsForQueryType(queryType);
     }
     
     public List<String> getQueryTypes() {
-        return dashboardDAO.getQueryTypes();
+        return gDashboardChartDAO.getQueryTypes();
     }
 
 	public Map<String, List<FieldOperatorDTO>> getFieldOperators() {
 		//get Qoperation List
-		List<QOperation> qOperationList=dashboardDAO.getFieldOperators();
+		List<QOperation> qOperationList=gDashboardChartDAO.getFieldOperators();
 		Iterator<QOperation> itr=qOperationList.iterator();
 		FieldOperatorDTO fieldOperatorDTO=null;
 		QOperation qOperation=null;
@@ -268,7 +274,7 @@ public class DashboardService {
 		dashboardResponseDTO.setDescription(gDashBoardConfigWeb.getDescription());
 		dashboardResponseDTO.setQuery(gDashBoardConfigWeb.getQuery().toString());
 		dashboardResponseDTO.setrStatus(gDashBoardConfigWeb.getrStatus());
-		dashboardResponseDTO.setgDashboardConfigWebPk(gDashBoardConfigWeb.getgDashboardConfigWebPkNumber());
+		dashboardResponseDTO.setgDashboardConfigWebPk(gDashBoardConfigWeb.getgDashboardConfigWebPk());
 		return dashboardResponseDTO;
 		
 	}
@@ -282,7 +288,7 @@ public class DashboardService {
 		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
 		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
 		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
-		gDashboardConfigWeb.setgDashboardConfigWebPkNumber((int) query.getgDashboardConfigWebPk());
+		gDashboardConfigWeb.setgDashboardConfigWebPk((int) query.getgDashboardConfigWebPk());
 		gDashboardConfigWeb.setrStatus(query.getrStatus());
 		return gDashboardConfigWebDAO.saveQuery(gDashboardConfigWeb);
 
@@ -290,7 +296,7 @@ public class DashboardService {
 
 	public boolean updateQuery(DashboardQueryDTO query, long getgDashboardConfigWebPk) {
 		GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
-		gDashboardConfigWeb.setgDashboardConfigWebPkNumber((int)getgDashboardConfigWebPk);
+		gDashboardConfigWeb.setgDashboardConfigWebPk((int)getgDashboardConfigWebPk);
 		gDashboardConfigWeb.setItemId(query.getQueryId().intValue());
 		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
 		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());

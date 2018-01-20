@@ -17,19 +17,19 @@ public class GDashboardConfigWeb implements Serializable {
     
     int itemId;
     String description;
-    int alertHigh;
-    int alertLow;
-    int alarmHigh;
-    int alarmLow;
+    long alertHigh;
+    long alertLow;
+    long alarmHigh;
+    long alarmLow;
     String drillDownTable;
-    int gDashboardConfigWebPkNumber;
+    long gDashboardConfigWebPk;
     Clob query;
     String rStatus;
     String whoModified;
     Date dateModified;
     String scheduleType;
     String scheduleInterval;
-    int scheduleIntervalTime;
+    String scheduleIntervalTime;
     Date lastRunTime;
     Date nextStartTime; 
 
@@ -49,52 +49,52 @@ public class GDashboardConfigWeb implements Serializable {
         this.description = description;
     }
 
-    public int getAlertHigh() {
+    public long getAlertHigh() {
         return alertHigh;
     }
 
-    public void setAlertHigh(int alertHigh) {
+    public void setAlertHigh(long alertHigh) {
         this.alertHigh = alertHigh;
     }
 
-    public int getAlertLow() {
+    public long getAlertLow() {
         return alertLow;
     }
 
-    public void setAlertLow(int alertLow) {
+    public void setAlertLow(long alertLow) {
         this.alertLow = alertLow;
     }
 
-    public int getAlarmHigh() {
+    public long getAlarmHigh() {
         return alarmHigh;
     }
 
-    public void setAlarmHigh(int alarmHigh) {
+    public void setAlarmHigh(long alarmHigh) {
         this.alarmHigh = alarmHigh;
     }
 
-    public int getAlarmLow() {
+    public long getAlarmLow() {
         return alarmLow;
     }
 
-    public void setAlarmLow(int alarmLow) {
+    public void setAlarmLow(long alarmLow) {
         this.alarmLow = alarmLow;
     }
 
-    public String getDrillDownTable() {
+    public String getDrilldownTable() {
         return drillDownTable;
     }
 
-    public void setDrillDownTable(String drillDownTable) {
+    public void setDrilldownTable(String drillDownTable) {
         this.drillDownTable = drillDownTable;
     }
 
-    public int getgDashboardConfigWebPkNumber() {
-        return gDashboardConfigWebPkNumber;
+    public long getgDashboardConfigWebPk() {
+        return gDashboardConfigWebPk;
     }
 
-    public void setgDashboardConfigWebPkNumber(int gDashboardConfigWebPkNumber) {
-        this.gDashboardConfigWebPkNumber = gDashboardConfigWebPkNumber;
+    public void setgDashboardConfigWebPk(long gDashboardConfigWebPkNumber) {
+        this.gDashboardConfigWebPk = gDashboardConfigWebPkNumber;
     }
 
     public Clob getQuery() {
@@ -145,11 +145,11 @@ public class GDashboardConfigWeb implements Serializable {
         this.scheduleInterval = scheduleInterval;
     }
 
-    public int getScheduleIntervalTime() {
+    public String getScheduleIntervalTime() {
         return scheduleIntervalTime;
     }
 
-    public void setScheduleIntervalTime(int scheduleIntervalTime) {
+    public void setScheduleIntervalTime(String scheduleIntervalTime) {
         this.scheduleIntervalTime = scheduleIntervalTime;
     }
 

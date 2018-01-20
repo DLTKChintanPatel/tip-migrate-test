@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import java.io.Serializable;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -17,9 +18,13 @@ import java.util.Map;
 public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private String query;
     private int itemId;
-    private int gDashboardConfigWebPk;
+    private long gDashboardConfigWebPk;
     private String description;
-
+    private Date lastModified;
+    private String scheduleType;
+    private String scheduleInterval;
+    private String scheduleIntervalTime;
+    
     private Long chartId;
     private String chartName;
     private Long queryId;
@@ -30,6 +35,8 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private List<DashboardFieldDTO> fields;
     private Map<String, List<FieldOperatorDTO>> fieldOperators;
     private List<String> queryTypes;
+    
+    
     
     public String getQuery() {
         return query;
@@ -47,11 +54,11 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.itemId = itemId;
     }
 
-    public int getgDashboardConfigWebPk() {
+    public long getgDashboardConfigWebPk() {
         return gDashboardConfigWebPk;
     }
 
-    public void setgDashboardConfigWebPk(int gDashboardConfigWebPk) {
+    public void setgDashboardConfigWebPk(long gDashboardConfigWebPk) {
         this.gDashboardConfigWebPk = gDashboardConfigWebPk;
     }
 
@@ -133,6 +140,38 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
 
     public void setQueryTypes(List<String> queryTypes) {
         this.queryTypes = queryTypes;
+    }
+
+    public Date getLastModified() {
+        return lastModified;
+    }
+
+    public void setLastModified(Date lastModified) {
+        this.lastModified = lastModified;
+    }
+
+    public String getScheduleType() {
+        return scheduleType;
+    }
+
+    public void setScheduleType(String scheduleType) {
+        this.scheduleType = scheduleType;
+    }
+
+    public String getScheduleInterval() {
+        return scheduleInterval;
+    }
+
+    public void setScheduleInterval(String scheduleInterval) {
+        this.scheduleInterval = scheduleInterval;
+    }
+
+    public String getScheduleIntervalTime() {
+        return scheduleIntervalTime;
+    }
+
+    public void setScheduleIntervalTime(String scheduleIntervalTime) {
+        this.scheduleIntervalTime = scheduleIntervalTime;
     }
     
     

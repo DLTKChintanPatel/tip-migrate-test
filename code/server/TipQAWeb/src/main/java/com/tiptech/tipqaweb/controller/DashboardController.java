@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqaservices.service.DashboardService;
+import com.tiptech.tipqaservices.service.SchedulerService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import java.sql.SQLException;
 import java.util.List;
@@ -48,8 +49,11 @@ public class DashboardController {
     @Autowired
     private UserInfo userInfo;
     
+//    @Autowired
+    private SchedulerService schedulerService;
+    
     @RequestMapping(value = "/dashboard/getQueries", method = RequestMethod.PUT)
-    public @ResponseBody List<DashboardResponseDTO> getDatasets(@RequestBody DashboardQueryDTO request) {
+    public @ResponseBody List<DashboardResponseDTO> getDatasets() {
         List<DashboardResponseDTO> queries = Lists.newArrayList();
         try {
             queries = dashboardService.getQueries(userInfo.getLoginId(), userInfo.getBusinessUnit());
@@ -146,7 +150,8 @@ public class DashboardController {
         LOGGER.info(request.toString());
         // Get all available charts
         // Get values per chart
-        
+//        schedulerService.executeQuery(1);
+
         return Lists.newArrayList();
     }
     

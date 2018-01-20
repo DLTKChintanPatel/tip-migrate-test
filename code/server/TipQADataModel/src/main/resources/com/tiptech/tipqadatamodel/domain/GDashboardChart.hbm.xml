@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="com.tiptech.tipqadatamodel.domain.GDashboardUserWeb"
+		optimistic-lock="version" table="G_DASHBOARD_USER_WEB">
+		<comment>Dashboard user web table</comment>
+		<id name="gDashboardChartPK" type="java.lang.Long">
+			<column name="G_DASHBOARD_CHART_PK" precision="10" scale="0" />
+			<generator class="native">
+				<param name="sequence">G_DASHBOARD_CHAT_SEQ</param>
+			</generator>
+		</id>
+		<property name="chartId" type="java.lang.Long">
+			<column name="CHART_ID" not-null="true" precision="10" scale="0" />
+		</property>
+		<property name="chartName" type="string">
+			<column name="CHART_NAME" length="50" />
+		</property>
+		<property name="chart" type="clob">
+			<column name="CHART" />
+		</property>
+		<property name="queryId" type="java.lang.Long">
+			<column name="QUERY_ID" precision="10" scale="0" />
+		</property>
+		<property name="rStatus" type="string">
+			<column length="1" name="R_STATUS" not-null="true" />
+		</property>
+		<property name="whoModified" type="string">
+			<column length="8" name="WHO_MODIFIED" />
+		</property>
+		<property name="dateModified" type="timestamp">
+			<column name="DATE_MODIFIED" />
+		</property>
+		<property name="internatDashboard" type="boolean">
+			<column name="INTERNAL_DASHBOARD" precision="1" scale="0" />
+		</property>
+		<property name="supplierDashboard" type="boolean">
+			<column name="SUPPLIER_DASHBOARD" precision="1" scale="0" />
+		</property>
+	</class>
+</hibernate-mapping>

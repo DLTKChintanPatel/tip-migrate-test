@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb" optimistic-lock="version" table="G_DASHBOARD_CONFIG_WEB">
+    <comment>Dashboard Web Configuration </comment>
+    <id name="gDashboardConfigWebPk" type="long">
+      <column name="G_DASHBOARD_CONFIG_WEB_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">G_DASHBOARD_CONFIG_WEB_SEQ</param>
+      </generator>
+    </id>
+    <property name="itemId" type="int">
+      <column name="ITEM_ID" not-null="true" precision="10" scale="0" unique="true">
+        <comment>Item Identification Number. The system generated sequence number for each Item.</comment>
+      </column>
+    </property>
+    <property name="description" type="string">
+      <column length="50" name="DESCRIPTION">
+        <comment>Code Description : An explanation of the Code</comment>
+      </column>
+    </property>
+    <property name="alertHigh" type="java.lang.Long">
+      <column name="ALERT_HIGH" precision="10" scale="0">
+        <comment>Alert High. Value used to identify when a record needs to be alerted (out of norm)</comment>
+      </column>
+    </property>
+    <property name="alertLow" type="java.lang.Long">
+      <column name="ALERT_LOW" precision="10" scale="0">
+        <comment>Alert Low. Value used to identify when a record needs to be alerted (out of norm)</comment>
+      </column>
+    </property>
+    <property name="alarmHigh" type="java.lang.Long">
+      <column name="ALARM_HIGH" precision="10" scale="0">
+        <comment>Alarm High. Value used to identify when a record needs to be alarmed (out of norm).</comment>
+      </column>
+    </property>
+    <property name="alarmLow" type="java.lang.Long">
+      <column name="ALARM_LOW" precision="10" scale="0">
+        <comment>Alarm Low. Value used to identify when a record needs to be alarmed (out of norm).</comment>
+      </column>
+    </property>
+    <property name="rStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="drilldownTable" type="string">
+      <column length="64" name="DRILLDOWN_TABLE"/>
+    </property>
+    <property name="query" type="clob">
+      <column name="QUERY"/>
+    </property>
+        <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED"/>       
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED">
+        <comment>Modified Date</comment>
+      </column>
+    </property>
+     <property name="scheduleType" type="string">
+      <column length="10" name="SCHEDULE_TYPE"/>
+    </property>
+     <property name="scheduleInterval" type="string">
+      <column length="20" name="SCHEDULE_INTERVAL"/>
+    </property>
+     <property name="scheduleIntervalTime" type="string">
+      <column length="10" name="SCHEDULE_INTERVAL_TIME" />
+    </property>
+         <property name="lastRunTime" type="timestamp">
+      <column length="7" name="LAST_RUN_TIME" />
+    </property>
+      <property name="nextStartTime" type="timestamp">
+      <column length="7" name="NEXT_START_TIME" />
+    </property>
+    
+  </class>
+</hibernate-mapping>

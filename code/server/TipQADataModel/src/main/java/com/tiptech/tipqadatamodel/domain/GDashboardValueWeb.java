@@ -21,6 +21,7 @@ public class GDashboardValueWeb implements Serializable {
      private Clob drilldownValue;
      private Date snapshotDatetime;
      private Long value;
+     private String fieldName;
 
     public long getGDashboardValueWebPk() {
         return GDashboardValueWebPk;
@@ -61,6 +62,15 @@ public class GDashboardValueWeb implements Serializable {
     public void setValue(Long value) {
         this.value = value;
     }
+
+    public String getFieldName() {
+        return fieldName;
+    }
+
+    public void setFieldName(String fieldName) {
+        this.fieldName = fieldName;
+    }
          
+    
      
 }

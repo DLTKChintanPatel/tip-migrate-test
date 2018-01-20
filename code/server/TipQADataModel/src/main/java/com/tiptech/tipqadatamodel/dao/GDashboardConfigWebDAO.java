@@ -46,7 +46,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         userQuery.setAlarmLow(request.getLowAlarm());
         userQuery.setDateModified(new Date());
         userQuery.setDescription("");
-        userQuery.setDrillDownTable("");
+        userQuery.setDrilldownTable("");
         userQuery.setQuery(Hibernate.getLobCreator(session).createClob(request.getSqlQuery()));
         userQuery.setWhoModified(request.getLastModifiedBy());
         userQuery.setScheduleInterval(request.getFrequency());
@@ -118,20 +118,23 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         		
     }
     
-    public long executeQuery(String query) {
+    public List<Object[]> executeQuery(String query) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append(query);
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-        return (Long)sqlQuery.uniqueResult();
+        return sqlQuery.list();
     }
     
-    public void saveDashboardValue(long itemId, long value) {
+    public void saveDashboardValue(long itemId, String fieldName, List<Object[]> records) {
+        
         GDashboardValueWeb valueWeb = new GDashboardValueWeb();
         valueWeb.setItemId(itemId);
         valueWeb.setSnapshotDatetime(utilDAO.getDBCurrentDate());
-        valueWeb.setValue(value);
-        
+        valueWeb.setValue((long)records.size());
+        valueWeb.setDrilldownValue(Hibernate.getLobCreator(sessionFactory.getCurrentSession()).createClob(records.toString()));
+        valueWeb.setFieldName(fieldName);
+                
         saveOrUpdate(valueWeb);
         return;
     }
