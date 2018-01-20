@@ -143,28 +143,17 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 		Session session = sessionFactory.getCurrentSession();
 		Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
 				.add(Restrictions.eq("gDashboardConfigWebPkNumber", dashboardConfigWebPk));
-		return (GDashboardConfigWeb)cr.list().get(0);
+		return (GDashboardConfigWeb)cr.uniqueResult();
 
 	}
 
-	public boolean saveQuery(GDashboardConfigWeb gDashboardConfigWeb) {
-		Session session = sessionFactory.getCurrentSession();
-		boolean success=false;
-		Transaction tx = session.beginTransaction();
-		session.saveOrUpdate(gDashboardConfigWeb);
-		success=true;
-		tx.commit();
+        public void saveQuery(GDashboardConfigWeb gDashboardConfigWeb) {
+            saveOrUpdate(gDashboardConfigWeb);
+            return;
+        }
 
-		return success;
-	}
-
-	public boolean updateUserQuery(GDashboardConfigWeb gDashboardConfigWeb, long getgDashboardConfigWebPk) {
-		Session session = sessionFactory.getCurrentSession();
-		boolean success=false;
-		Transaction tx = session.beginTransaction();
-		session.saveOrUpdate(gDashboardConfigWeb);
-		success=true;
-		tx.commit();
-		return success;
+	public void updateUserQuery(GDashboardConfigWeb gDashboardConfigWeb, long getgDashboardConfigWebPk) {
+            saveOrUpdate(gDashboardConfigWeb);
+            return;
 	}
 }   
