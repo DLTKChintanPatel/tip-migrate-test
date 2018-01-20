@@ -3286,3 +3286,75 @@ a.remove-chart-control {
   .dropdown-menu > li > a{
     white-space: normal !important;
   }
+
+
+  /* Dashboard - Data Manager */
+.fa-plus:before {
+  content: "\f067";
+}
+
+.fa-arrow-left:before {
+  content: "\f060";
+}
+
+.fa-arrow-right:before {
+  content: "\f061";
+}
+
+#AddDataSetModal {
+  .modal-dialog {
+    width: 60%;
+    min-width: 800px !important;
+    max-width: 1000px !important;
+  }
+  form.datasetDetails {
+
+    height: 60px !important; 
+
+    .form-group {
+      padding: 0px 15px 0px 0px !important;
+      display: inline-block !important;
+
+      .inline-form-control {
+        display: inline !important;
+      }
+    }
+
+    .label-block {
+      display: block !important;
+      font-weight: normal !important;
+    }
+
+    .custom-frequency-area {
+      /* vertical-align: bottom !important; */
+      padding-right: 0px !important;
+      margin-top: 22px !important;
+
+      label.label-custom-frequency {
+        font-size: 12px !important;
+        font-weight: normal !important;
+      }
+
+      .label-custom-frequency {
+        font-size: 12px !important;
+      }
+
+      .number-field {
+        width: 55px !important;
+        margin-left: 10px !important;
+      }
+
+      .frequency-selection-select-box {
+        width: 100px !important;
+        margin-left: 10px !important;
+      }
+    }
+  }
+
+  .list-buttons {
+    button {
+      display: block;
+      margin-bottom: 15px !important
+    }
+  }
+}

@@ -9,7 +9,26 @@ class DataManagerService {
         this.dataservice = dataService;
     }
 
-    
+    getDataManagerGridColumns(lang){
+        let columns = [
+           {            
+               alignment: 'left',
+               dataField: 'description',
+               caption: lang.DATASET_NAME
+           },
+           {            
+               alignment: 'left',
+               dataField: 'scheduleType',
+               caption: lang.UPDATE_FREQUENCY
+           }, 
+           {
+               alignment: 'left',
+               dataField: 'lastModified',
+               caption: lang.DATE_CREATED
+           }
+       ];
+       return columns;
+   }
 
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

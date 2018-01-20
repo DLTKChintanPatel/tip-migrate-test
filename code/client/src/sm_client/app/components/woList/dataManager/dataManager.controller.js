@@ -66,6 +66,15 @@ class DataManagerController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 
+        if (this.vari){
+            this.dataManagerGridConfig = this.getDataManagerGridConfig(this.vari);
+        } else {
+            $scope.$on('LANGUAGE_READY',function(event,arg){
+                self.vari = self.dataService.returnLanguage();
+                self.dataManagerGridConfig = self.getDataManagerGridConfig(self.vari);
+            });       
+        }
+
         $scope.$on('tip:logout', (event) => {
             $log.info("woList tip:logout");
             this.removeOrAddListeners(false);
@@ -89,12 +98,82 @@ class DataManagerController extends ComponentController {
                 "dxDataGrid-noDataText": "No data"
             }
         });
+
+        this.dataManagerGridContainer = 'dataManagerGridContainer';
+        this.dataManagerGridData = [];
+        this.dataManagerConfigGenericName = this.enums.DATAMANAGER_GRID_GENERIC_NAME;
+
+        this.loadDataManagerGrid();
     }
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
     }       
 
+    getDataManagerGridConfig(vari){
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.dataManagerService.getDataManagerGridColumns(vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': false,  
+            'editing.allowDeleting': false, 
+            'editing.allowAdding': false, 
+        }
+        
+        // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
+        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        return gridConfig;   
+    }
 
+    loadDataManagerGrid() {
+        let dummyData = [{
+            description: 'ABCD',
+            scheduleType: 'weekly',
+            lastModified: '2018-01-20 08:05:19',
+            gDashboardConfigWebPk: 1,
+            rStatus: 'N',
+        }, {
+            description: 'PQRS',
+            scheduleType: 'monthly',
+            lastModified: '2017-09-15 04:55:37',
+            gDashboardConfigWebPk: 2,
+            rStatus: 'Y'
+        }, {
+            description: 'XYZ',
+            scheduleType: 'daily',
+            lastModified: '2018-01-11 18:02:19',
+            gDashboardConfigWebPk: 3,
+            rStatus: 'Y',
+        }, {
+            description: 'UVW',
+            scheduleType: 'annually',
+            lastModified: '2018-01-19 01:01:01',
+            gDashboardConfigWebPk: 4,
+            rStatus: 'N'
+        }];
+        this.dataManagerGridData = this.dataService.getQueries()
+            .then(data => {
+                $log.info('loadDataManagerGrid Received: ', data);
+                if (data.data && data.data.message) {
+                    this.$state.go('error', { data: data.data.message });                    
+                }else{
+                    this.dataManagerGridData = data.data;
+                    this.dataManagerGridData = dummyData;
+                }
+            });
+    }
+
+    addDataset() {
+        angular.element('#AddDataSetModal').modal('show');
+    }
+
+    saveUpdateDataSet() {
+    }
+    
 }
 export default DataManagerController;
