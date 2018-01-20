@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <hibernate-mapping>
-	<class name="com.tiptech.tipqadatamodel.domain.GDashboardUserWeb"
+	<class name="com.tiptech.tipqadatamodel.domain.GDashboardChart"
 		optimistic-lock="version" table="G_DASHBOARD_USER_WEB">
 		<comment>Dashboard user web table</comment>
 		<id name="gDashboardChartPK" type="java.lang.Long">

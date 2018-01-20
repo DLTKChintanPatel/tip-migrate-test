@@ -1,4 +1,4 @@
-package com.tiptech.tipqadatamodel.dao;
+package com.tiptech.tipqadatamodel.domain;
 
 public class GDashboardUserWeb {
 	private long gDashboardUserWebPK;

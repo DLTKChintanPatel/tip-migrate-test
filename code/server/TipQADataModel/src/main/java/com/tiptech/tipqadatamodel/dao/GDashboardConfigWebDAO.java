@@ -147,13 +147,12 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
 	}
 
-        public void saveQuery(GDashboardConfigWeb gDashboardConfigWeb) {
-            saveOrUpdate(gDashboardConfigWeb);
-            return;
+        public boolean saveQuery(GDashboardConfigWeb gDashboardConfigWeb) {
+            return saveOrUpdate(gDashboardConfigWeb);
+            
         }
 
-	public void updateUserQuery(GDashboardConfigWeb gDashboardConfigWeb, long getgDashboardConfigWebPk) {
-            saveOrUpdate(gDashboardConfigWeb);
-            return;
+	public boolean updateUserQuery(GDashboardConfigWeb gDashboardConfigWeb, long getgDashboardConfigWebPk) {
+            return saveOrUpdate(gDashboardConfigWeb);
 	}
 }   
