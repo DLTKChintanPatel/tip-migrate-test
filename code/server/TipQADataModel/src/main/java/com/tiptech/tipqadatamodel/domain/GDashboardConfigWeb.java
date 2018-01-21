@@ -15,7 +15,7 @@ import java.util.Date;
  */
 public class GDashboardConfigWeb implements Serializable {
     
-    int itemId;
+    long itemId;
     String description;
     long alertHigh;
     long alertLow;
@@ -33,11 +33,11 @@ public class GDashboardConfigWeb implements Serializable {
     Date lastRunTime;
     Date nextStartTime; 
 
-    public int getItemId() {
+    public long getItemId() {
         return itemId;
     }
 
-    public void setItemId(int itemId) {
+    public void setItemId(long itemId) {
         this.itemId = itemId;
     }
 
@@ -93,8 +93,8 @@ public class GDashboardConfigWeb implements Serializable {
         return gDashboardConfigWebPk;
     }
 
-    public void setgDashboardConfigWebPk(long gDashboardConfigWebPkNumber) {
-        this.gDashboardConfigWebPk = gDashboardConfigWebPkNumber;
+    public void setgDashboardConfigWebPk(long gDashboardConfigWebPk) {
+        this.gDashboardConfigWebPk = gDashboardConfigWebPk;
     }
 
     public Clob getQuery() {

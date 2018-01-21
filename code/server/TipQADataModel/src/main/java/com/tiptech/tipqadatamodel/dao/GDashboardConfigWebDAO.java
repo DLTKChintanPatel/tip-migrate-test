@@ -70,7 +70,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     }
     
     
-    public int deactivateDashboardWebQuery(long queryId) {
+    public long deactivateDashboardWebQuery(long queryId) {
         //TODO should work on item_id ideally
         
         Session session = sessionFactory.getCurrentSession();
@@ -142,7 +142,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 	public GDashboardConfigWeb getQuery(long dashboardConfigWebPk) {
 		Session session = sessionFactory.getCurrentSession();
 		Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
-				.add(Restrictions.eq("gDashboardConfigWebPkNumber", dashboardConfigWebPk));
+				.add(Restrictions.eq("gDashboardConfigWebPk", dashboardConfigWebPk));
 		return (GDashboardConfigWeb)cr.uniqueResult();
 
 	}

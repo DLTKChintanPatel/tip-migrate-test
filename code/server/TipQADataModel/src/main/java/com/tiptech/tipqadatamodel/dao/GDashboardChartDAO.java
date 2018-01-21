@@ -122,7 +122,7 @@ public class GDashboardChartDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(QTypeFields.class)
                 .setProjection(Projections.projectionList()
-                        .add(Projections.groupProperty("Q_TYPE")));
+                        .add(Projections.groupProperty("qType")));
         return cr.list();
     }
 
@@ -157,7 +157,6 @@ public class GDashboardChartDAO extends BaseDAO{
     public List<QOperation> getFieldOperators() {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(QOperation.class);
-        List<QOperation> qOperationList = cr.list();
-        return qOperationList;
+        return cr.list();
     }
 }

@@ -17,7 +17,7 @@ import java.util.Map;
  */
 public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private String query;
-    private int itemId;
+    private long itemId;
     private long gDashboardConfigWebPk;
     private String description;
     private Date lastModified;
@@ -34,7 +34,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     
     private List<DashboardFieldDTO> fields;
     private Map<String, List<FieldOperatorDTO>> fieldOperators;
-    private List<String> queryTypes;
+    private List<QueryTypeDTO> queryTypes;
     
     
     
@@ -46,11 +46,11 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.query = query;
     }
 
-    public int getItemId() {
+    public long getItemId() {
         return itemId;
     }
 
-    public void setItemId(int itemId) {
+    public void setItemId(long itemId) {
         this.itemId = itemId;
     }
 
@@ -134,11 +134,11 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.fieldOperators = fieldOperators;
     }
 
-    public List<String> getQueryTypes() {
+    public List<QueryTypeDTO> getQueryTypes() {
         return queryTypes;
     }
 
-    public void setQueryTypes(List<String> queryTypes) {
+    public void setQueryTypes(List<QueryTypeDTO> queryTypes) {
         this.queryTypes = queryTypes;
     }
 

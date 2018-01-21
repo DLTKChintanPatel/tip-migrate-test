@@ -113,9 +113,9 @@ public class DashboardService {
      * @param query
      */
     //TODO Need to determine the expected response in case of success/failure
-    public void deleteQuery(long queryId) {
-        int itemId = gDashboardConfigWebDAO.deactivateDashboardWebQuery(queryId);
-        gDashboardUserWebDAO.deleteRecordFromUserWeb(itemId);
+    public boolean deleteQuery(long queryId) {
+        long itemId = gDashboardConfigWebDAO.deactivateDashboardWebQuery(queryId);
+        return gDashboardUserWebDAO.deleteRecordFromUserWeb(itemId);
     }
 
     public List<DashboardResponseDTO> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
@@ -204,12 +204,14 @@ public class DashboardService {
         response.setScheduleInterval(query.getScheduleInterval());
         response.setScheduleIntervalTime(query.getScheduleIntervalTime());
         response.setScheduleType(query.getScheduleType());
-        try {
-            response.setQuery(query.getQuery().getSubString(1, (int) query.getQuery().length()));
-        } catch (Exception e) {
-            LOGGER.warn("Error generating response object", e);
-            //TODO need to identify response here.
-        }      
+        if (query.getQuery() != null) {
+            try {
+                response.setQuery(query.getQuery().getSubString(1, (int) query.getQuery().length()));
+            } catch (Exception e) {
+                LOGGER.warn("Error generating response object", e);
+                //TODO need to identify response here.
+            }      
+        }
         return response;
     }
     
@@ -217,11 +219,13 @@ public class DashboardService {
         DashboardResponseDTO response = new DashboardResponseDTO();
         response.setChartId(chart.getChartId());
         response.setChartName(chart.getChartName());
-        try {
-            response.setChart(chart.getChart().getSubString(1, (int)chart.getChart().length()));
-        } catch (SQLException e) {
-            LOGGER.warn("Error generating response object", e);
-            //TODO need to identify response here.
+        if (chart.getChart() != null) {
+            try {
+                response.setChart(chart.getChart().getSubString(1, (int)chart.getChart().length()));
+            } catch (SQLException e) {
+                LOGGER.warn("Error generating response object", e);
+                //TODO need to identify response here.
+            }
         }
         response.setQueryId(chart.getQueryId());
         response.setrStatus(chart.getrStatus());
@@ -240,8 +244,8 @@ public class DashboardService {
 
 	public Map<String, List<FieldOperatorDTO>> getFieldOperators() {
 		//get Qoperation List
-		List<QOperation> qOperationList=gDashboardChartDAO.getFieldOperators();
-		Iterator<QOperation> itr=qOperationList.iterator();
+		List<QOperation> qOperationList = gDashboardChartDAO.getFieldOperators();
+		Iterator<QOperation> itr = qOperationList.iterator();
 		FieldOperatorDTO fieldOperatorDTO=null;
 		QOperation qOperation=null;
 		//map of Operation Type and fieldOperators list DTO
@@ -282,13 +286,13 @@ public class DashboardService {
 	public boolean saveQuery(String loginId, String businessUnit, DashboardQueryDTO query) {
 		GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
 		gDashboardConfigWeb.setItemId(query.getQueryId().intValue());
-		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
-		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
-		gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
-		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
-		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
-		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
-		gDashboardConfigWeb.setgDashboardConfigWebPk((int) query.getgDashboardConfigWebPk());
+//		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
+//		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
+//		gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
+//		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
+//		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
+//		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
+//		gDashboardConfigWeb.setgDashboardConfigWebPk((int) query.getgDashboardConfigWebPk());
 		gDashboardConfigWeb.setrStatus(query.getrStatus());
 		return gDashboardConfigWebDAO.saveQuery(gDashboardConfigWeb);
 

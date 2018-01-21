@@ -7,11 +7,15 @@ package com.tiptech.tipqaweb.controller;
 
 import com.beust.jcommander.internal.Lists;
 import com.beust.jcommander.internal.Maps;
+import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
+import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
+import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqaservices.service.DashboardService;
 import com.tiptech.tipqaservices.service.SchedulerService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -52,6 +56,9 @@ public class DashboardController {
 //    @Autowired
     private SchedulerService schedulerService;
     
+    @Autowired
+    QueryDAO queryDAO;
+    
     @RequestMapping(value = "/dashboard/getQueries", method = RequestMethod.PUT)
     public @ResponseBody List<DashboardResponseDTO> getDatasets() {
         List<DashboardResponseDTO> queries = Lists.newArrayList();
@@ -66,13 +73,10 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/deleteQuery", method = RequestMethod.PUT)
     public @ResponseBody boolean deleteDataset(@RequestBody DashboardQueryDTO query) {
-        dashboardService.deleteQuery(query.getQueryId());
-        //TODO need to figure out response        
-        
-        return true;
+        return dashboardService.deleteQuery(query.getQueryId());
     }
     
-    @RequestMapping(value = "/dashboard/saveQuery", method = RequestMethod.PUT)
+    @RequestMapping(value = "/dashboard/saveQuery", method = {RequestMethod.PUT, RequestMethod.POST})
     public @ResponseBody boolean saveDataset(@RequestBody DashboardQueryDTO query) {
     	
     	return dashboardService.saveQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(), query);
@@ -158,22 +162,26 @@ public class DashboardController {
     @RequestMapping (value = "/dashboard/queryTypes", method = RequestMethod.PUT)
     public @ResponseBody DashboardResponseDTO getQueryTypes(@RequestBody DashboardQueryDTO request) {
         DashboardResponseDTO response = new DashboardResponseDTO();
-        response.setQueryTypes(dashboardService.getQueryTypes());
-        // response.setQueryTypes(Lists.newArrayList("NC", "AM", "IT"));
+        response.setQueryTypes(QueryProcess.getQueryTypes());
         return response;
     }
     
     @RequestMapping(value = "/dashboard/getFieldsForQueryType", method = RequestMethod.PUT )
-    public @ResponseBody DashboardResponseDTO getFieldsForQueryType(DashboardQueryDTO request){
+    public @ResponseBody List<QField> getFieldsForQueryType(@RequestBody DashboardQueryDTO request){
         LOGGER.info("Sending fields for query type " + request.getQueryType());
-        List<DashboardFieldDTO> fieldsForQueryType = dashboardService.getFieldsForQueryType(request.getQueryType());
-        DashboardResponseDTO response = new DashboardResponseDTO();
-        response.setFields(fieldsForQueryType);
-        return response;
+//        List<DashboardFieldDTO> fieldsForQueryType = dashboardService.getFieldsForQueryType(request.getQueryType());
+//        DashboardResponseDTO response = new DashboardResponseDTO();
+//        response.setFields(fieldsForQueryType);
+        try {
+            return queryDAO.getQueryFields(request.getQueryType());
+        }catch (Exception e) {
+            LOGGER.error("Error reading query fields for queryType " + request.getQueryType());
+        }
+        return Lists.newArrayList();
     }
     
     @RequestMapping(value = "/dashboard/getFieldOperators", method = RequestMethod.PUT)
-    public @ResponseBody DashboardResponseDTO getFieldsOperators(DashboardQueryDTO request) {
+    public @ResponseBody DashboardResponseDTO getFieldsOperators() {
         DashboardResponseDTO response = new DashboardResponseDTO();
         Map<String, List<FieldOperatorDTO>> fields= dashboardService.getFieldOperators();
         
