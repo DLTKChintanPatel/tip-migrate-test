@@ -2060,6 +2060,10 @@ class DataService {
         return this.doPut("dashboard/saveQuery", params);
     }
 
+    getAllFieldOperators(params) {
+        return this.doPut("dashboard/getFieldOperators", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

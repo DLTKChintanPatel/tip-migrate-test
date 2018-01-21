@@ -108,6 +108,7 @@ class DataManagerController extends ComponentController {
         this.loadDataSources();
         this.loadAllFrequencies();
         this.loadAllFrequenceIntervals();
+        this.loadAllFieldOperators();
     }
 
     setLanguage() {
@@ -182,19 +183,22 @@ class DataManagerController extends ComponentController {
 
     setUpDataForEditDataSet(data) {
         this.addDataSet.dataSetName = data.description;
-        this.addDataSet.dataSource = data.dataSource;
+        this.addDataSet.dataSource = data.queryType;
         this.addDataSet.updateFrequency = data.scheduleType;
         this.addDataSet.customFrequencyNumber = data.scheduleIntervalTime ? parseInt(data.scheduleIntervalTime) : 2;
         this.addDataSet.customFrequencyType = data.scheduleInterval;
+        var selectedColumns = data.columnList;
 
         // HARDCODED
-        this.addDataSet.dataSource = "NC";
+        // this.addDataSet.dataSource = "NC";
         this
             .fetchFieldsForQueryType(this.addDataSet.dataSource)
             .then(data => {
                 this.fieldsForQueryType = data.data;
                 this.addDataSet.remainingColumns = angular.copy(this.fieldsForQueryType);
                 this.addDataSet.selectedColumns = [];
+                this.addDataSet.columnsToSelect = selectedColumns;
+                this.addToSelectedColumns();
             });
     }
 
@@ -256,6 +260,15 @@ class DataManagerController extends ComponentController {
                 value: 'months'
             }
         ];
+    }
+
+    loadAllFieldOperators() {
+        this
+            .dataService
+            .getAllFieldOperators({})
+            .then(data => {
+                this.fieldOperators = data.data.fieldOperators;
+            });
     }
 
     fetchFieldsForQueryType(queryType) {

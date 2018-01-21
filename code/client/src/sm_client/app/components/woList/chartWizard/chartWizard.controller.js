@@ -226,7 +226,7 @@ class ChartWizardController extends ComponentController {
 
     addChartMethod() {
         this.initAddChart();
-        angular.element('#AddChartModal').modal('show');
+        angular.element('#AddChartWizardModal').modal('show');
     }
 
     initAddChart() {
