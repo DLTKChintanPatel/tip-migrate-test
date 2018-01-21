@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.beust.jcommander.internal.Lists;
 import com.beust.jcommander.internal.Maps;
+import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.DashboardDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
@@ -299,9 +300,9 @@ public class DashboardService {
                         String query = gDashBoardConfigWeb.getQuery().getSubString(1, (int)gDashBoardConfigWeb.getQuery().length());
                         LOGGER.info("Query found::" + query);
                         
-                        Map<String, Object> queryData = new ObjectMapper().readValue(query, HashMap.class);
+                        Map<String, Object> queryData = new ObjectMapper().configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true).readValue(query, HashMap.class);
                         dashboardResponseDTO.setQueryType(queryData.get("queryType").toString());
-                        dashboardResponseDTO.setColumnList((List<Long>)queryData.get("columnList"));
+                        dashboardResponseDTO.setColumnList((List<Integer>)queryData.get("columnList"));
 //                           System.out.println((List<Long>)queryData.get("columnList"));
                     } catch (Exception e) {
                         LOGGER.info("Error reading query", e);
@@ -313,9 +314,7 @@ public class DashboardService {
 	}
 
 	public boolean saveQuery(String loginId, String businessUnit, DashboardQueryDTO query) {
-		
-		return gDashboardConfigWebDAO.saveQuery(query);
-
+            return gDashboardConfigWebDAO.saveQuery(loginId, query);
 	}
 
 	public boolean updateQuery(DashboardQueryDTO query, long getgDashboardConfigWebPk) {

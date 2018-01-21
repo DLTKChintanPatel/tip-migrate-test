@@ -4,8 +4,7 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
-import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+ 
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
@@ -35,7 +34,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private List<DashboardFieldDTO> fields;
     private Map<String, List<FieldOperatorDTO>> fieldOperators;
     private List<QueryTypeDTO> queryTypes;
-    private List<Long> columnList;
+    private List<Integer> columnList;
     
     private String queryType;
     
@@ -183,11 +182,11 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.queryType = queryType;
     }    
 
-    public List<Long> getColumnList() {
+    public List<Integer> getColumnList() {
         return columnList;
     }
 
-    public void setColumnList(List<Long> columnList) {
+    public void setColumnList(List<Integer> columnList) {
         this.columnList = columnList;
     }
     

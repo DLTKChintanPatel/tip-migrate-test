@@ -1621,3 +1621,9 @@ EDIT = Edit
 YOU_ARE_NOT_AUTHORIZED_CA = You are not authorized to access Corrective Action at status 'NEW'.
 ERROR_SAVING_UI_LAYOUT = Error saving UI Layout. The layout was not saved. Error is: 
 
+##Data Sources
+NC = Non-Conformance
+AM = Audit Management
+CA = Corrective Action
+SI = Source Inspection
+SM = Supplier Master

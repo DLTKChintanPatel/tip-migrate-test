@@ -80,9 +80,7 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/saveQuery", method = {RequestMethod.PUT, RequestMethod.POST})
     public @ResponseBody boolean saveDataset(@RequestBody DashboardQueryDTO query) {
-    	
     	return dashboardService.saveQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(), query);
-         
     }
     
     @RequestMapping(value = "/dashboard/updateQuery", method = RequestMethod.PUT)
@@ -90,8 +88,8 @@ public class DashboardController {
     	return dashboardService.updateQuery(query, query.getgDashboardConfigWebPk());
     }
     
-	@RequestMapping(value = "/dashboard/getQuery", method = RequestMethod.PUT)
-	public @ResponseBody DashboardResponseDTO getDataset(@RequestBody DashboardQueryDTO query) {
+    @RequestMapping(value = "/dashboard/getQuery", method = RequestMethod.PUT)
+    public @ResponseBody DashboardResponseDTO getDataset(@RequestBody DashboardQueryDTO query) {
 		return dashboardService.getQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(),
 				query.getgDashboardConfigWebPk());
 	}

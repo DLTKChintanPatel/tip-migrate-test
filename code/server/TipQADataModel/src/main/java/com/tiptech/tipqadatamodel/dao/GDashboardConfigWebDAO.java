@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.beust.jcommander.internal.Lists;
 import com.beust.jcommander.internal.Maps;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
@@ -151,24 +152,15 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
 	}
 
-        public boolean saveQuery(DashboardQueryDTO query) {
+        public boolean saveQuery(String loginId, DashboardQueryDTO query) {
             GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
-            gDashboardConfigWeb.setItemId(ThreadLocalRandom.current().nextInt(1, Integer.MAX_VALUE));
-//		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
-//		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
-//		gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
-//		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
-//		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
-//		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
-//		gDashboardConfigWeb.setgDashboardConfigWebPk((int) query.getgDashboardConfigWebPk());
-            gDashboardConfigWeb.setgDashboardConfigWebPk(ThreadLocalRandom.current().nextInt(1, Integer.MAX_VALUE));
             gDashboardConfigWeb.setScheduleInterval(query.getScheduleInterval());
             gDashboardConfigWeb.setScheduleIntervalTime(String.valueOf(query.getScheduleIntervalTime()));
             gDashboardConfigWeb.setScheduleType(query.getScheduleType());
             gDashboardConfigWeb.setDescription(query.getDescription());
-//            gDashboardConfigWeb.setDateModified("21-01-18');
-            gDashboardConfigWeb.setrStatus(query.getrStatus());
-
+            gDashboardConfigWeb.setrStatus("Y");
+//            gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
+            gDashboardConfigWeb.setWhoModified(loginId);
             Map<String, String> queryMap = Maps.newHashMap();
             if (query.getConditions() != null) {
                 queryMap.put("conditions", query.getConditions().toString());
@@ -176,10 +168,22 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             queryMap.put("queryType", query.getQueryType());
             queryMap.put("columnList", query.getColumnList().toString());
 
-            gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
-                    .createClob(queryMap.toString()));
-            
-            return saveOrUpdate(gDashboardConfigWeb);
+            try {
+                gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+                        .createClob( new ObjectMapper().writeValueAsString(queryMap)));
+                
+                
+            } catch (Exception e) {
+                System.out.println("Error creating json for query clob");
+                e.printStackTrace();
+            }
+            try {
+                return saveOrUpdate(gDashboardConfigWeb);
+            } catch (Exception e) {
+                System.out.println("Error saving dataset....");
+                e.printStackTrace();
+            }
+            return false;
         }
 
 	public boolean updateUserQuery(GDashboardConfigWeb gDashboardConfigWeb, long getgDashboardConfigWebPk) {
