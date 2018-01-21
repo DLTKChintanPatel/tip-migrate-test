@@ -3309,7 +3309,7 @@ a.remove-chart-control {
   content: "\f040";
 }
 
-#AddDataSetModal {
+#AddDataSetModal, #AddChartWizardModal {
   .modal-dialog {
     width: 60%;
     min-width: 800px !important;
@@ -3326,7 +3326,7 @@ a.remove-chart-control {
     margin-top: 50px;
     padding-left: 40px;
   }
-  form.datasetDetails {
+  form.datasetDetails, form.chartDetails {
 
     height: 60px !important; 
 

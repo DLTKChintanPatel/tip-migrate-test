@@ -27,7 +27,11 @@ class DataManagerService {
                 allowFiltering: false,
                 allowSorting: false,
                 cellTemplate: function (container, options) {
-                    $('<i class="fa fa-trash action-icon"></i>').appendTo(container);
+                    if (options && options.data && options.data.rStatus === 'Y') {
+                        $('<i class="fa fa-trash action-icon"></i>').appendTo(container);
+                    } else {
+                        $('<div class="deactivated-dataset"></div>').appendTo(container);
+                    }
                 },
                 caption: lang.DELETE
             },

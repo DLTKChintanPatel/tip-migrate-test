@@ -175,7 +175,26 @@ class DataManagerController extends ComponentController {
                 "gDashboardConfigWebPk": this.lastClickedCell.data.gDashboardConfigWebPk
             })
             .then(data => {
+                this.setUpDataForEditDataSet(data.data);
                 angular.element('#AddDataSetModal').modal('show');
+            });
+    }
+
+    setUpDataForEditDataSet(data) {
+        this.addDataSet.dataSetName = data.description;
+        this.addDataSet.dataSource = data.dataSource;
+        this.addDataSet.updateFrequency = data.scheduleType;
+        this.addDataSet.customFrequencyNumber = data.scheduleIntervalTime ? parseInt(data.scheduleIntervalTime) : 2;
+        this.addDataSet.customFrequencyType = data.scheduleInterval;
+
+        // HARDCODED
+        this.addDataSet.dataSource = "NC";
+        this
+            .fetchFieldsForQueryType(this.addDataSet.dataSource)
+            .then(data => {
+                this.fieldsForQueryType = data.data;
+                this.addDataSet.remainingColumns = angular.copy(this.fieldsForQueryType);
+                this.addDataSet.selectedColumns = [];
             });
     }
 
@@ -189,16 +208,6 @@ class DataManagerController extends ComponentController {
                     this.$state.go('error', { data: data.data.message });                    
                 }else{
                     this.dataSourcesData = data.data && data.data.queryTypes ? data.data.queryTypes : [];
-                    // if (this.dataSourcesData.length) {
-                    //     this.addDataSet.dataSource = this.dataSourcesData[0];
-                    // }
-                    // this.dataSourcesData = [{
-                    //     qType: 'NC', 
-                    //     displayName: 'NONOCONFORMANCE'
-                    // }, {
-                    //     qType: 'AM', 
-                    //     displayName: 'RANDONVALUE'
-                    // }];
                 }
             });
     }
@@ -249,12 +258,22 @@ class DataManagerController extends ComponentController {
         ];
     }
 
-    onChangeOfDataSource() {
-        this
+    fetchFieldsForQueryType(queryType) {
+        return this
             .dataService
             .getFieldsForQueryType({
-                 queryType: this.addDataSet.dataSource
-            })
+                queryType: queryType
+            });
+    }
+
+    onChangeOfDataSource() {
+        this
+            .fetchFieldsForQueryType(this.addDataSet.dataSource)
+        // this
+        //     .dataService
+        //     .getFieldsForQueryType({
+        //          queryType: this.addDataSet.dataSource
+        //     })
             .then(data => {
                 $log.info('getFieldsForQueryType Received: ', data);
                 if (data.data && data.data.message) {
@@ -263,30 +282,6 @@ class DataManagerController extends ComponentController {
                     this.fieldsForQueryType = data.data;
                     this.addDataSet.remainingColumns = angular.copy(this.fieldsForQueryType);
                     this.addDataSet.selectedColumns = [];
-                    // this.fieldsForQueryType = [
-                    //     {
-                    //         "id":115,
-                    //         "displayKey":"NC_NUMBER",
-                    //         "groupingKey":"NC_INFO_GROUP",
-                    //         "qOpGroupName":"text",
-                    //         "dbField":"NONCONFORM.NCNUMBER"
-                    //     },
-                    //     {
-                    //         "id":116,
-                    //         "displayKey":"PART_NUMBER",
-                    //         "groupingKey":"NC_INFO_GROUP",
-                    //         "qOpGroupName":"text",
-                    //         "dbField":"NONCONFORM.NC_PN"
-                    //     },
-                    //     {
-                    //         "id":117,
-                    //         "displayKey":"END_USE_PART_MODEL_NUM",
-                    //         "groupingKey":"NC_INFO_GROUP",
-                    //         "qOpGroupName":"text",
-                    //         "dbField":"NONCONFORM.NC_MODEL_NUMBER"
-                    //     }
-                    // ];
-
                 }
             });
     }

@@ -89,12 +89,154 @@ class ChartWizardController extends ComponentController {
                 "dxDataGrid-noDataText": "No data"
             }
         });
+
+        if (this.vari){
+            this.chartWizardGridConfig = this.getChartWizardGridConfig(this.vari);
+        } else {
+            $scope.$on('LANGUAGE_READY',function(event,arg){
+                self.vari = self.dataService.returnLanguage();
+                self.chartWizardGridConfig = self.getChartWizardGridConfig(self.vari);
+            });       
+        }
+
+        this.chartWizardGridContainer = 'chartWizardGridContainer';
+        this.chartWizardGridData = [];
+        this.chartWizardConfigGenericName = this.enums.CHARTWIZARD_GRID_GENERIC_NAME;
+
+        this.addChart = {};
+        this.loadChartWizardGrid();
+        this.loadDataSources();
+        this.loadChartTypes();
     }
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
     }       
 
+    getChartWizardGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.ChartWizardService.getChartWizardGridColumns(self.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': false,  
+            'editing.allowDeleting': true, 
+            'editing.allowAdding': false, 
+        };
+        gridConfig['filterRow']= {
+            visible: true
+        };
+        gridConfig['toolbarOptions'] = {};
+        gridConfig['onCellClick'] = function (clickedCell) {
+            if (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit") {
+                return;
+            }
+            self.lastClickedCell = clickedCell;
+            if (clickedCell.column.dataField === "actionEdit") {
+                self.loadAddChartModalWithRecordData();
+            } else  if (clickedCell.column.dataField === "actionDeactivate") {
+                angular.element('#DeleteChartModal').modal('show');
+            }
+        };
+        gridConfig['headerFilter'] = {
+            visible: false
+        };
+        gridConfig["export"] = {
+            enabled: false
+        };
+        gridConfig["columnChooser"] = {
+            enabled: false
+        };
+        // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
+        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        return gridConfig;   
+    }
+
+    loadChartWizardGrid() {
+        let dummyData = [
+            {
+                description: 'ABCD',
+                scheduleType: 'weekly',
+                lastModified: '2018-01-20 08:05:19',
+                gDashboardConfigWebPk: 1,
+                rStatus: 'N',
+            }, {
+                description: 'PQRS',
+                scheduleType: 'monthly',
+                lastModified: '2017-09-15 04:55:37',
+                gDashboardConfigWebPk: 2,
+                rStatus: 'Y'
+            }, {
+                description: 'XYZ',
+                scheduleType: 'daily',
+                lastModified: '2018-01-11 18:02:19',
+                gDashboardConfigWebPk: 3,
+                rStatus: 'Y',
+            }, {
+                description: 'UVW',
+                scheduleType: 'annually',
+                lastModified: '2018-01-19 01:01:01',
+                gDashboardConfigWebPk: 4,
+                rStatus: 'N'
+            }
+        ];
+        this.chartWizardGridData = this.dataService.getCharts({})
+            .then(data => {
+                $log.info('loadChartWizardGrid Received: ', data);
+                if (data.data && data.data.message) {
+                    this.$state.go('error', { data: data.data.message });                    
+                }else{
+                    this.chartWizardGridData = data.data;
+                    // this.chartWizardGridData = dummyData;
+                }
+                // this.normalizeScheduleData(this.chartWizardGridData);
+            });
+
+        // this.chartWizardGridData = dummyData;
+    }
+
+    loadDataSources() {
+        this
+            .dataService
+            .getDataManagerDataSources()
+            .then(data => {
+                $log.info('loadDataSources Received: ', data);
+                if (data.data && data.data.message) {
+                    this.$state.go('error', { data: data.data.message });                    
+                }else{
+                    this.dataSourcesData = data.data && data.data.queryTypes ? data.data.queryTypes : [];
+                }
+            });
+    }
+
+    loadChartTypes() {
+        this.chartTypes = [
+            {
+                displayLabel: 'Bar',
+                value: 'bar'
+            },
+            {
+                displayLabel: 'Line',
+                value: 'line'
+            }
+        ];
+    }
+
+    addChart() {
+        this.initAddChart();
+        angular.element('#AddChartModal').modal('show');
+    }
+
+    initAddChart() {
+        this.addChart = {};
+        this.addChart.chartName = '';
+        this.addChart.chartType = 'bar';
+        this.addChart.dataSource = '';
+        this.addChart.xAxis = 'time';
+        this.addChart.yAxis = '';
+    }
 
 }
 export default ChartWizardController;
