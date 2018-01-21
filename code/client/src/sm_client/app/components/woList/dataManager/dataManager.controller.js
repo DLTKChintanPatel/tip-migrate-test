@@ -376,7 +376,7 @@ class DataManagerController extends ComponentController {
             }
             if (removeIndex !== -1) {
                 var el = this.addDataSet.selectedColumns.splice(removeIndex, 1);
-                this.addDataSet.remainingColumns.push(el);
+                this.addDataSet.remainingColumns.push(el[0]);
             }
         }
     }
