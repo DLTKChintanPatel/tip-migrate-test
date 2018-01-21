@@ -300,31 +300,6 @@ class DataManagerController extends ComponentController {
     }
 
     loadDataManagerGrid() {
-        let dummyData = [{
-            description: 'ABCD',
-            scheduleType: 'weekly',
-            lastModified: '2018-01-20 08:05:19',
-            gDashboardConfigWebPk: 1,
-            rStatus: 'N',
-        }, {
-            description: 'PQRS',
-            scheduleType: 'monthly',
-            lastModified: '2017-09-15 04:55:37',
-            gDashboardConfigWebPk: 2,
-            rStatus: 'Y'
-        }, {
-            description: 'XYZ',
-            scheduleType: 'daily',
-            lastModified: '2018-01-11 18:02:19',
-            gDashboardConfigWebPk: 3,
-            rStatus: 'Y',
-        }, {
-            description: 'UVW',
-            scheduleType: 'annually',
-            lastModified: '2018-01-19 01:01:01',
-            gDashboardConfigWebPk: 4,
-            rStatus: 'N'
-        }];
         this.dataManagerGridData = this.dataService.getQueries()
             .then(data => {
                 $log.info('loadDataManagerGrid Received: ', data);
@@ -373,10 +348,22 @@ class DataManagerController extends ComponentController {
             return rec.id;
         });
 
+        var methodToBeCalled = 'saveQuery';
+        if (this.lastClickedCell && this.lastClickedCell.data && this.lastClickedCell.data.gDashboardConfigWebPk) {
+            dataToBeSaved['gDashboardConfigWebPk'] =  this.lastClickedCell.data.gDashboardConfigWebPk;
+            methodToBeCalled = 'updateQuery';
+            // this
+            //     .dataService
+            //     .updateQuery(dataToBeSaved)
+            //     .then(data => {
+            //         this.loadDataManagerGrid();
+            //     });
+        }
+        
         this
-            .dataService
-            .saveQuery(dataToBeSaved)
+            .dataService[methodToBeCalled](dataToBeSaved)
             .then(data => {
+                this.loadDataManagerGrid();
             });
     }
     

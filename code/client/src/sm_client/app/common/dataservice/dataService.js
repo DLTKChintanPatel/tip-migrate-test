@@ -2060,6 +2060,10 @@ class DataService {
         return this.doPut("dashboard/saveQuery", params);
     }
 
+    updateQuery(params) {
+        return this.doPut("dashboard/updateQuery", params);
+    }
+
     getAllFieldOperators(params) {
         return this.doPut("dashboard/getFieldOperators", params);
     }
