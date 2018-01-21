@@ -8,6 +8,10 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.sql.Clob;
 import java.util.Date;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.SequenceGenerator;
 
 /**
  *

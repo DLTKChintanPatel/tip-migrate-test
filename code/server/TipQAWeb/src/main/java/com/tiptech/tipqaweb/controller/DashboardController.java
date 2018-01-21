@@ -53,7 +53,7 @@ public class DashboardController {
     @Autowired
     private UserInfo userInfo;
     
-//    @Autowired
+    @Autowired
     private SchedulerService schedulerService;
     
     @Autowired
@@ -63,8 +63,10 @@ public class DashboardController {
     public @ResponseBody List<DashboardResponseDTO> getDatasets() {
         List<DashboardResponseDTO> queries = Lists.newArrayList();
         try {
+            LOGGER.info("Fetching all queries");
+//            schedulerService.executeQuery(1);
             queries = dashboardService.getQueries(userInfo.getLoginId(), userInfo.getBusinessUnit());
-        } catch (SQLException ex) {
+        } catch (Exception ex) {
             LOGGER.error(ex.getMessage(), ex);            
             //TODO need response text and format
         }    

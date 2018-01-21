@@ -40,7 +40,7 @@ import org.springframework.stereotype.Service;
  *
  * @author prashant
  */
-@Service(value = "SchedulerService")
+@Service
 @Scope("singleton")
 public class SchedulerService {
     final static Logger LOGGER = LogManager.getLogger(SchedulerService.class);
@@ -57,30 +57,32 @@ public class SchedulerService {
     @Autowired
     private QueryDAO queryDAO;
     
-//    @Autowired
+    @Autowired
     SchedulerFactoryBean sfBean;
     
-//    @Autowired
+    @Autowired
     SimpleTriggerFactoryBean stFactoryBean;
       
+    
+    
     public void executeQuery(long itemId){
         LOGGER.info("Executing query with item id:: " + itemId);
         GDashboardConfigWeb request = gDashboardConfigWebDAO.getDashboardQuery(itemId);
         String queryClob = null;
         try {
-            queryClob = request.getQuery().getSubString(1, (int)request.getQuery().length());
-        } catch (SQLException e) {
-            //TODO Need to decide appropriate action in this case
+//            queryClob = request.getQuery().getSubString(1, (int)request.getQuery().length());
+        } catch (Exception e) {
+            //TODOs Need to decide appropriate action in this case
             LOGGER.error("Error reading query for scheduled execution.", e);
             return;
         }
         
         LOGGER.info("Query clob is " + queryClob);
         
-        StringReader sr = new StringReader(queryClob);
-        ObjectMapper objectMapper = new ObjectMapper();
-        try {
-            Query q = objectMapper.readValue(sr, Query.class);
+//        StringReader sr = new StringReader(queryClob);
+//        ObjectMapper objectMapper = new ObjectMapper();
+//        try {
+//            Query q = objectMapper.readValue(sr, Query.class);
     //        q.getColumns()
     //                .stream()
     //                .map(column -> queryDAO.getFieldById(column).getDbField())
@@ -88,18 +90,18 @@ public class SchedulerService {
     //                .map(query -> gDashboardConfigWebDAO.executeQuery(query))
     //                .map(record -> gDashboardConfigWebDAO.saveDashboardValue(itemId, column, record));
 
-            for (Long columnId : q.getColumns()) {
-                String column = queryDAO.getFieldById(columnId).getDbField();
-                String query = formatQuery(column);
-                List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
-                gDashboardConfigWebDAO.saveDashboardValue(itemId, column, response);
-            }
+//            for (Long columnId : q.getColumns()) {
+//                String column = queryDAO.getFieldById(columnId).getDbField();
+//                String query = formatQuery(column);
+//                List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
+//                gDashboardConfigWebDAO.saveDashboardValue(itemId, column, response);
+//            }
         
          
         
-        } catch (IOException e) {
-            
-        }
+//        } catch (IOException e) {
+//            
+//        }
         scheduleExecution(request);
     }
     
@@ -150,17 +152,17 @@ public class SchedulerService {
         Map<String, Object> dataMap = Maps.newHashMap();
         dataMap.put("itemId", request.getItemId());
         
-//        stFactoryBean.setRepeatCount(1);
-//        LOGGER.info("Scheduling job with item id at " + (new Date(Calendar.getInstance().getTimeInMillis() + delay * 1000)).getTime() + request.getItemId());
-//        stFactoryBean.setStartDelay(2000);
-//        stFactoryBean.setJobDataAsMap(dataMap);
+        stFactoryBean.setRepeatCount(1);
+        LOGGER.info("Scheduling job with item id at " + (new Date(Calendar.getInstance().getTimeInMillis() + delay * 1000)).getTime() + request.getItemId());
+        stFactoryBean.setStartDelay(2000);
+        stFactoryBean.setJobDataAsMap(dataMap);
 //        
-//        sfBean.setTriggers(stFactoryBean.getObject());
+        sfBean.setTriggers(stFactoryBean.getObject());
         
         request.setNextStartTime(new Date(Calendar.getInstance().getTimeInMillis() + (delay * 1000)));
-        
-//        scheduler.schedule(new QueryExecutor(), triggerBean.getObject());
-        
+        LOGGER.info("Starting scheduler");
+//        sfBean.schedule(new QueryExecutor(), triggerBean.getObject());
+        sfBean.start();
         gDashboardChartDAO.saveOrUpdate(request);
         return;
     }

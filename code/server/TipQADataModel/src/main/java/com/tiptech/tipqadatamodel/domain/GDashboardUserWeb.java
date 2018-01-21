@@ -1,6 +1,8 @@
 package com.tiptech.tipqadatamodel.domain;
 
-public class GDashboardUserWeb {
+import java.io.Serializable;
+
+public class GDashboardUserWeb implements Serializable {
 	private long gDashboardUserWebPK;
 	private String loginId;
 	private String buisnessUnit;

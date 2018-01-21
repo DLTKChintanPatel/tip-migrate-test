@@ -19,7 +19,7 @@
       <column name="ITEM_ID" not-null="true" precision="10" scale="0"/>
     </property>
     <property name="displayOrder" type="long">
-      <column  name="DISPLAY_ORDER" not-null="false"/>
+      <column  name="DISPLAY_ORDER" not-null="false" precision="10" scale="0"/>
     </property>
     <property name="emailOnAlertHigh" type="string">
       <column length="1" name="EMAIL_ON_ALERT_HIGH" not-null="true"/>

@@ -78,7 +78,7 @@ public class GDashboardChartDAO extends BaseDAO{
     public List<GDashboardChart> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDashboardChart.class);
-        cr.addOrder(Order.asc("rStatus"));
+//        cr.addOrder(Order.asc("rStatus"));
         
   /*      if (getInternalCharts) {
             cr.add(Restrictions.eq("INTERNAL_DASHBOARD", "1"));

@@ -20,7 +20,7 @@ import org.springframework.scheduling.quartz.SpringBeanJobFactory;
  *
  * @author prashant
  */
-//@Configuration
+@Configuration
 public class QuartzConfiguration {
     
     final static Logger LOGGER = LogManager.getLogger(QuartzConfiguration.class);
@@ -28,7 +28,7 @@ public class QuartzConfiguration {
     @Autowired
     private ApplicationContext appContext;
     
-//    @Bean
+    @Bean
     public JobDetailFactoryBean jobDetailFactoryBean() {
         JobDetailFactoryBean factory = new JobDetailFactoryBean();
         factory.setJobClass(QueryExecutor.class);
@@ -37,25 +37,26 @@ public class QuartzConfiguration {
         return factory;
     }
     
-//    @Bean
+    @Bean
     public SimpleTriggerFactoryBean simpleTriggerFactoryBean() {
-        SimpleTriggerFactoryBean stFactory = simpleTriggerFactoryBean();
+        SimpleTriggerFactoryBean stFactory =  new SimpleTriggerFactoryBean();
         stFactory.setJobDetail(jobDetailFactoryBean().getObject());
         stFactory.setGroup("SqmScheduler");
+        stFactory.setName("JobTrigger");
         stFactory.afterPropertiesSet();
         return stFactory;
     }
     
-//    @Bean
+    @Bean
     public SchedulerFactoryBean schedulerFactoryBean() {
         SchedulerFactoryBean scheduler = new SchedulerFactoryBean();
 //        scheduler.setTriggers(simpleTriggerFactoryBean().getObject());
-//        scheduler.setJobFactory(springBeanJobFactory());
-        LOGGER.info("Scheduler started..");
+        scheduler.setJobFactory(springBeanJobFactory());
+//        LOGGER.info("Scheduler started..");
         return scheduler;
     }
     
-//    @Bean
+    @Bean
     public SpringBeanJobFactory springBeanJobFactory() {
         AutowiringSpringBeanJobFactory jobFactory = new AutowiringSpringBeanJobFactory();
         jobFactory.setApplicationContext(appContext);

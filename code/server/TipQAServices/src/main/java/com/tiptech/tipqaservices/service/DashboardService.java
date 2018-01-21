@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.beust.jcommander.internal.Lists;
 import com.beust.jcommander.internal.Maps;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.DashboardDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
@@ -33,6 +34,7 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -42,6 +44,7 @@ import java.util.stream.Stream;
 import javax.servlet.ServletContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Hibernate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -95,9 +98,7 @@ public class DashboardService {
     }
     
     public void createOrUpdateQuery(DashboardQueryDTO request) {
-        
-        
-        schedulerService.executeQuery(0);
+        schedulerService.executeQuery(1);
     }
     
     public boolean createUserQuery(DashboardQueryDTO request) { 
@@ -115,12 +116,13 @@ public class DashboardService {
     //TODO Need to determine the expected response in case of success/failure
     public boolean deleteQuery(long queryId) {
         long itemId = gDashboardConfigWebDAO.deactivateDashboardWebQuery(queryId);
-        return gDashboardUserWebDAO.deleteRecordFromUserWeb(itemId);
+//        gDashboardUserWebDAO.deleteRecordFromUserWeb(itemId);
+        return itemId > 0;
     }
 
     public List<DashboardResponseDTO> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
         return gDashboardChartDAO.getCharts(loginId, getSupplierCharts, getInternalCharts)
-                .parallelStream()
+                .stream()
                 .map(chart -> generateResponseDTO(chart))
                 .collect(Collectors.toList());
     }
@@ -200,7 +202,13 @@ public class DashboardService {
         response.setItemId(query.getItemId());
         response.setgDashboardConfigWebPk(query.getgDashboardConfigWebPk());
         response.setrStatus(query.getrStatus());
+        
+        LOGGER.info("Received data format from database:" + query.getDateModified());
+        
         response.setLastModified(query.getDateModified());
+        
+        LOGGER.info("saved in rsponse :: " + response.getLastModified());
+        
         response.setScheduleInterval(query.getScheduleInterval());
         response.setScheduleIntervalTime(query.getScheduleIntervalTime());
         response.setScheduleType(query.getScheduleType());
@@ -212,6 +220,9 @@ public class DashboardService {
                 //TODO need to identify response here.
             }      
         }
+        
+        
+        
         return response;
     }
     
@@ -276,25 +287,34 @@ public class DashboardService {
 		DashboardResponseDTO dashboardResponseDTO=new DashboardResponseDTO();
 		dashboardResponseDTO.setItemId(gDashBoardConfigWeb.getItemId());
 		dashboardResponseDTO.setDescription(gDashBoardConfigWeb.getDescription());
-		dashboardResponseDTO.setQuery(gDashBoardConfigWeb.getQuery().toString());
+//		dashboardResponseDTO.setQuery(gDashBoardConfigWeb.getQuery().toString());
 		dashboardResponseDTO.setrStatus(gDashBoardConfigWeb.getrStatus());
 		dashboardResponseDTO.setgDashboardConfigWebPk(gDashBoardConfigWeb.getgDashboardConfigWebPk());
+                dashboardResponseDTO.setScheduleInterval(gDashBoardConfigWeb.getScheduleInterval());
+                dashboardResponseDTO.setScheduleIntervalTime(gDashBoardConfigWeb.getScheduleIntervalTime());
+                dashboardResponseDTO.setScheduleType(gDashBoardConfigWeb.getScheduleType());
+                
+                if (gDashBoardConfigWeb.getQuery() != null) {
+                    try {
+                        String query = gDashBoardConfigWeb.getQuery().getSubString(1, (int)gDashBoardConfigWeb.getQuery().length());
+                        LOGGER.info("Query found::" + query);
+                        
+                        Map<String, Object> queryData = new ObjectMapper().readValue(query, HashMap.class);
+                        dashboardResponseDTO.setQueryType(queryData.get("queryType").toString());
+                        dashboardResponseDTO.setColumnList((List<Long>)queryData.get("columnList"));
+//                           System.out.println((List<Long>)queryData.get("columnList"));
+                    } catch (Exception e) {
+                        LOGGER.info("Error reading query", e);
+                    }
+                }
+//                dashboardResponseDTO.setQueryType();
 		return dashboardResponseDTO;
 		
 	}
 
 	public boolean saveQuery(String loginId, String businessUnit, DashboardQueryDTO query) {
-		GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
-		gDashboardConfigWeb.setItemId(query.getQueryId().intValue());
-//		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
-//		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
-//		gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
-//		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
-//		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
-//		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
-//		gDashboardConfigWeb.setgDashboardConfigWebPk((int) query.getgDashboardConfigWebPk());
-		gDashboardConfigWeb.setrStatus(query.getrStatus());
-		return gDashboardConfigWebDAO.saveQuery(gDashboardConfigWeb);
+		
+		return gDashboardConfigWebDAO.saveQuery(query);
 
 	}
 
@@ -324,7 +344,7 @@ public class DashboardService {
 		dashboardResponseDTO.setChartId(dashboardChart.getChartId());
 		dashboardResponseDTO.setgDashboardChartPK(dashboardChart.getgDashboardChartPK());
 		dashboardResponseDTO.setrStatus(dashboardChart.getrStatus());
-		
+
 		
 		return dashboardResponseDTO;
 	}

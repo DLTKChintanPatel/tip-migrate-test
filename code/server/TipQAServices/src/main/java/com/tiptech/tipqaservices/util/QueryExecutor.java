@@ -14,6 +14,7 @@ import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.quartz.QuartzJobBean;
+import org.springframework.stereotype.Component;
 //import org.springframework.scheduling.quartz.QuartzJobBean;
 
 
@@ -21,6 +22,7 @@ import org.springframework.scheduling.quartz.QuartzJobBean;
  *
  * @author prashant
  */
+@Component
 @DisallowConcurrentExecution
 public class QueryExecutor extends QuartzJobBean{
     @Autowired

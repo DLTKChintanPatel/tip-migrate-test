@@ -10,7 +10,7 @@
           <param name="sequence">G_DASHBOARD_CONFIG_WEB_SEQ</param>
       </generator>
     </id>
-    <property name="itemId" type="int">
+    <property name="itemId" type="java.lang.Long">
       <column name="ITEM_ID" not-null="true" precision="10" scale="0" unique="true">
         <comment>Item Identification Number. The system generated sequence number for each Item.</comment>
       </column>

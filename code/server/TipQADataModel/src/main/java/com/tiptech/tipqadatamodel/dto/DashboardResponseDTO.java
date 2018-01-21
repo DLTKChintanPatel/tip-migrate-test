@@ -35,8 +35,9 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private List<DashboardFieldDTO> fields;
     private Map<String, List<FieldOperatorDTO>> fieldOperators;
     private List<QueryTypeDTO> queryTypes;
+    private List<Long> columnList;
     
-    
+    private String queryType;
     
     public String getQuery() {
         return query;
@@ -173,8 +174,21 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     public void setScheduleIntervalTime(String scheduleIntervalTime) {
         this.scheduleIntervalTime = scheduleIntervalTime;
     }
-    
-    
-    
+
+    public String getQueryType() {
+        return queryType;
+    }
+
+    public void setQueryType(String queryType) {
+        this.queryType = queryType;
+    }    
+
+    public List<Long> getColumnList() {
+        return columnList;
+    }
+
+    public void setColumnList(List<Long> columnList) {
+        this.columnList = columnList;
+    }
     
 }
