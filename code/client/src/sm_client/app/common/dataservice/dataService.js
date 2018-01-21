@@ -1341,6 +1341,10 @@ class DataService {
         return this.doPut('configuration/suppliercategory/get', params);
     }
 
+    getSrSetup(params){
+        return this.doPut('/configuration/suppliercategory/byName', params)
+    }
+
     checkForDupplicateCategory(params){
         return this.doPut('configuration/suppliercategory/getduplicatecategory', params);
     }

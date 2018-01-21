@@ -98,8 +98,8 @@ class SmAddressController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "dfltIntQualContactLoginId",
-                ngBlurEventName: "validateInternalContact"
+                bindValue: "defaultInternalContact1",
+                ngBlurEventName: "validateInternalContact1"
             },
             {
                 id: "entidDCageCode",
@@ -366,15 +366,16 @@ class SmAddressController extends SupplierMasterController {
                 bindValue: "contact2Email",
             }, 
             {
-                id: "internalApprovalGroup",
+                id: "internalContact2",
                 elementType: "input",
-                displayLabelID: "INTERNAL_APPROVAL_GRP",
+                displayLabelID: "INTERNAL_CONTACT2",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "dfltIntQualContactApprvlGroup",
+                bindValue: "defaultInternalContact2",
+                ngBlurEventName: "validateInternalContact2"
             },
                
         ];
@@ -625,14 +626,14 @@ class SmAddressController extends SupplierMasterController {
         this.smRecord.supplier = this.domain.currentSupplierNumber;
         this.smRecord.supplierName = this.domain.currentSupplier.supplierName;
 
-        let srConfigurationReRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+        // SrSetup for default contact info
+        let params = {
             srCategory: this.domain.smRecords.smResults.srCategory
             };
-        this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO)
+        this.dataService.getSrSetup(params)
                 .then(data => {
-                    this.smRecord.dfltIntQualContactLoginId = data.data.dfltIntQualContactLoginId; 
-                    this.smRecord.dfltIntQualContactApprvlGroup = data.data.dfltIntQualContactApprvlGroup;    
+                    this.smRecord.defaultInternalContact1 = data.srSetup.defaultInternalContact1; 
+                    this.smRecord.defaultInternalContact2 = data.srSetup.defaultInternalContact2;    
                 });      
     }
 
@@ -669,20 +670,45 @@ class SmAddressController extends SupplierMasterController {
                 this.loadUILayout();    
         });
     }
+
+    validateInternalContact1(){
+        this.validateInternalContact("defaultInternalContact1");
+    }
+
+    validateInternalContact2(){
+        this.validateInternalContact("defaultInternalContact2");
+    }
+
+    isSingleCase(value) {
+        if ( value == value.toUpperCase() ) {
+            return null;
+        } else if ( value == value.toLowerCase() ) {
+            return null;
+        } else {
+            return this.vari[0].INVALID_MIXED;
+        }
+    }
     
-    validateInternalContact(){
-        if(this.smRecord.dfltIntQualContactLoginId){
-            let params ={
-                loginId: this.smRecord.dfltIntQualContactLoginId,
-                businessUnit: this.userData.businessUnit,
-            }
-            this.smAddressService.validateInternalContact(params).then(data =>{
-                if(data.message && data.message.includes("Invalid")){
-                    this.warningMessage = this.vari[0].INVALID_INTERNAL_CONTACT
-                    angular.element('#warningMess').modal('show');
-                    this.smRecord.dfltIntQualContactLoginId = ""
+    validateInternalContact(id){
+        if( this.smRecord[id] ){
+            // Check for mixed case 
+            this.warningMessage = this.isSingleCase(this.smRecord[id]);
+            if ( this.warningMessage ) {
+                angular.element('#warningMess').modal('show');
+                this.smRecord[id] = "";
+            } else {
+                let params ={
+                    loginId: this.smRecord[id]
                 }
-            });
+                this.smAddressService.validateInternalContact(params).then(data =>{
+                    $log.info('validateInternalContact', data);
+                    if(data.message){
+                        this.warningMessage = this.vari[0][data.message];
+                        angular.element('#warningMess').modal('show');
+                        this.smRecord[id] = "";
+                    }
+                });
+            }
         }
     }
 }
