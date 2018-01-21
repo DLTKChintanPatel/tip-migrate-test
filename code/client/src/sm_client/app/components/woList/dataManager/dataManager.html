@@ -62,15 +62,21 @@
                 <div class="panel panel-default column-builder">
                     <div class="panel-heading"> {{ vm.vari[0].QUERY_BUILDER }} </div>
                     <div class="panel-body">
-                        <div class="row">
-                            
+                        <div class="row" ng-hide="vm.addDataSet.dataSource">
+                                {{ 'Please select a Data Source to configure this section' || vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
                         </div>
+                        <div class="row" ng-show="vm.addDataSet.dataSource">
+                                
+                            </div>
                     </div>
                 </div>
                 <div class="panel panel-default column-builder">
                     <div class="panel-heading"> {{ vm.vari[0].COLUMN_BUILDER }} </div>
                     <div class="panel-body">
-                        <div class="row">
+                        <div class="row" ng-hide="vm.addDataSet.dataSource">
+                                {{ 'Please select a Data Source to configure this section' || vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
+                        </div>
+                        <div class="row" ng-show="vm.addDataSet.dataSource">
                             <div class="col-md-5">
                                 <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsToSelect" ng-options="option.id as option.displayKey for option in vm.addDataSet.remainingColumns"></select>
                             </div>

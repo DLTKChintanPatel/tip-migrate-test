@@ -103,6 +103,7 @@ class DataManagerController extends ComponentController {
         this.dataManagerGridData = [];
         this.dataManagerConfigGenericName = this.enums.DATAMANAGER_GRID_GENERIC_NAME;
 
+        this.addDataSet = {};
         this.loadDataManagerGrid();
         this.loadDataSources();
         this.loadAllFrequencies();
@@ -137,7 +138,7 @@ class DataManagerController extends ComponentController {
             }
             self.lastClickedCell = clickedCell;
             if (clickedCell.column.dataField === "actionEdit") {
-                self.loadAddDataSetModalWithRecordData(clickedCell.data);
+                self.loadAddDataSetModalWithRecordData();
             } else  if (clickedCell.column.dataField === "actionDeactivate") {
                 angular.element('#DeleteDataSetModal').modal('show');
             }
@@ -161,12 +162,21 @@ class DataManagerController extends ComponentController {
         this.addDataSet.remainingColumns = [];
         this.addDataSet.selectedColumns = [];
         this.addDataSet.customFrequencyNumber = 2;
+        this.addDataSet.customFrequencyType = 'weeks';
         this.addDataSet.updateFrequency = "monthly";
+        // this.addDataSet.dataSource = this.dataSourcesData[0].qType;
     }
 
-    loadAddDataSetModalWithRecordData(data) {
+    loadAddDataSetModalWithRecordData() {
         this.initAddDataSet();
-        angular.element('#AddDataSetModal').modal('show');
+        this
+            .dataService
+            .getQueryDetails({
+                "gDashboardConfigWebPk": this.lastClickedCell.data.gDashboardConfigWebPk
+            })
+            .then(data => {
+                angular.element('#AddDataSetModal').modal('show');
+            });
     }
 
     loadDataSources() {
@@ -179,6 +189,9 @@ class DataManagerController extends ComponentController {
                     this.$state.go('error', { data: data.data.message });                    
                 }else{
                     this.dataSourcesData = data.data && data.data.queryTypes ? data.data.queryTypes : [];
+                    // if (this.dataSourcesData.length) {
+                    //     this.addDataSet.dataSource = this.dataSourcesData[0];
+                    // }
                     // this.dataSourcesData = [{
                     //     qType: 'NC', 
                     //     displayName: 'NONOCONFORMANCE'
@@ -339,6 +352,24 @@ class DataManagerController extends ComponentController {
     }
 
     saveUpdateDataSet() {
+        var dataToBeSaved = {
+            description: this.addDataSet.dataSetName,
+            queryType: this.addDataSet.dataSource,
+            scheduleType: this.addDataSet.updateFrequency
+        };
+        if (dataToBeSaved.scheduleType === 'custom') {
+            dataToBeSaved['scheduleInterval'] = this.addDataSet.customFrequencyType;
+            dataToBeSaved['scheduleIntervalTime'] = this.addDataSet.customFrequencyNumber;
+        }
+        dataToBeSaved.columnList = this.addDataSet.selectedColumns.map(function (rec) {
+            return rec.id;
+        });
+
+        this
+            .dataService
+            .saveQuery(dataToBeSaved)
+            .then(data => {
+            });
     }
     
     deactivateDataSet() {
