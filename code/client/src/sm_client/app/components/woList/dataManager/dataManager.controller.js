@@ -107,7 +107,6 @@ class DataManagerController extends ComponentController {
         this.loadDataSources();
         this.loadAllFrequencies();
         this.loadAllFrequenceIntervals();
-        this.loadAllFieldsForQueryType();
     }
 
     setLanguage() {
@@ -170,13 +169,13 @@ class DataManagerController extends ComponentController {
                     this.$state.go('error', { data: data.data.message });                    
                 }else{
                     this.dataSourcesData = data.data && data.data.queryTypes ? data.data.queryTypes : [];
-                    this.dataSourcesData = [{
-                        qType: 'NC', 
-                        displayName: 'NONOCONFORMANCE'
-                    }, {
-                        qType: 'AM', 
-                        displayName: 'RANDONVALUE'
-                    }];
+                    // this.dataSourcesData = [{
+                    //     qType: 'NC', 
+                    //     displayName: 'NONOCONFORMANCE'
+                    // }, {
+                    //     qType: 'AM', 
+                    //     displayName: 'RANDONVALUE'
+                    // }];
                 }
             });
     }
@@ -239,12 +238,34 @@ class DataManagerController extends ComponentController {
                     this.$state.go('error', { data: data.data.message });                    
                 } else{
                     this.fieldsForQueryType = data.data;
+                    this.addDataSet.remainingColumns = angular.copy(this.fieldsForQueryType);
+                    this.addDataSet.selectedColumns = [];
+                    // this.fieldsForQueryType = [
+                    //     {
+                    //         "id":115,
+                    //         "displayKey":"NC_NUMBER",
+                    //         "groupingKey":"NC_INFO_GROUP",
+                    //         "qOpGroupName":"text",
+                    //         "dbField":"NONCONFORM.NCNUMBER"
+                    //     },
+                    //     {
+                    //         "id":116,
+                    //         "displayKey":"PART_NUMBER",
+                    //         "groupingKey":"NC_INFO_GROUP",
+                    //         "qOpGroupName":"text",
+                    //         "dbField":"NONCONFORM.NC_PN"
+                    //     },
+                    //     {
+                    //         "id":117,
+                    //         "displayKey":"END_USE_PART_MODEL_NUM",
+                    //         "groupingKey":"NC_INFO_GROUP",
+                    //         "qOpGroupName":"text",
+                    //         "dbField":"NONCONFORM.NC_MODEL_NUMBER"
+                    //     }
+                    // ];
+
                 }
             });
-    }
-
-    loadAllFieldsForQueryType() {
-
     }
 
     loadDataManagerGrid() {
@@ -304,7 +325,10 @@ class DataManagerController extends ComponentController {
 
     addDataset() {
         this.addDataSet = {};
-        this.addDataSet.selectedColumns = angular.copy(this.fieldsForQueryType);
+        this.addDataSet.remainingColumns = [];
+        this.addDataSet.selectedColumns = [];
+        this.addDataSet.customFrequencyNumber = 2;
+        this.addDataSet.updateFrequency = "monthly";
         angular.element('#AddDataSetModal').modal('show');
     }
 
@@ -315,7 +339,46 @@ class DataManagerController extends ComponentController {
     }
 
     addToSelectedColumns() {
+        if (this.addDataSet.columnsToSelect.length === 0) {
+            return;
+        }
+        var removeIndex, valueSelected;
+        for (var i = 0; i  < this.addDataSet.columnsToSelect.length; i++) {
+            valueSelected = this.addDataSet.columnsToSelect[i];
+            removeIndex = -1;
+            for (var j = 0; j < this.addDataSet.remainingColumns.length; j++) {
+                if (this.addDataSet.remainingColumns[j].id === valueSelected) {
+                    removeIndex = j;
+                    break;
+                }
+            }
+            if (removeIndex !== -1) {
+                var el = this.addDataSet.remainingColumns.splice(removeIndex, 1);
+                this.addDataSet.selectedColumns.push(el[0]);
+            }
+        }
+    }
 
+    removeSelectedColumns() {
+        if (this.addDataSet.columnsSelected.length === 0) {
+            return;
+        }
+
+        var removeIndex, valueSelected;
+        for (var i = 0; i  < this.addDataSet.columnsSelected.length; i++) {
+            valueSelected = this.addDataSet.columnsSelected[i];
+            removeIndex = -1;
+            for (var j = 0; j < this.addDataSet.selectedColumns.length; j++) {
+                if (this.addDataSet.selectedColumns[j].id === valueSelected) {
+                    removeIndex = j;
+                    break;
+                }
+            }
+            if (removeIndex !== -1) {
+                var el = this.addDataSet.selectedColumns.splice(removeIndex, 1);
+                this.addDataSet.remainingColumns.push(el);
+            }
+        }
     }
 }
 export default DataManagerController;

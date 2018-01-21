@@ -3314,6 +3314,17 @@ a.remove-chart-control {
     width: 60%;
     min-width: 800px !important;
     max-width: 1000px !important;
+    margin-top: 50px !important;
+  }
+
+  .select-multiple-control {
+    height: 200px;
+    width: 100%;
+  }
+
+  .list-buttons {
+    margin-top: 50px;
+    padding-left: 40px;
   }
   form.datasetDetails {
 
@@ -3321,7 +3332,7 @@ a.remove-chart-control {
 
     .form-group {
       padding: 0px 15px 0px 0px !important;
-      display: inline-block !important;
+      /* display: inline-block !important; */
 
       .inline-form-control {
         display: inline !important;

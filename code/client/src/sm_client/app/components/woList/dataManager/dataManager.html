@@ -72,20 +72,20 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-5">
-                                <select multiple ng-model="vm.addDataSet.columnsToSelect" ng-options="option.value as option.displayLabel for option in vm.addDataSet.selectedColumns"></select>
+                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsToSelect" ng-options="option.id as option.displayKey for option in vm.addDataSet.remainingColumns"></select>
                             </div>
                             <div class="col-md-2">
                                 <div class="list-buttons">
                                     <button class="btn btn-md" type="button" ng-click="vm.addToSelectedColumns();">
                                         <i class="fa fa-arrow-right"></i>
                                     </button>
-                                    <button class="btn btn-md" type="button" ng-click="vm.removeSelectedColumns();;">
+                                    <button class="btn btn-md" type="button" ng-click="vm.removeSelectedColumns();">
                                         <i class="fa fa-arrow-left"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="col-md-5">
-                                <select multiple ng-model="vm.addDataSet.columnsSelected"></select>
+                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsSelected" ng-options="option.id as option.displayKey for option in vm.addDataSet.selectedColumns"></select>
                             </div>
                         </div>
                     </div>
