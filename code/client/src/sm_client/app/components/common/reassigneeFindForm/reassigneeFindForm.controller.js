@@ -357,26 +357,43 @@ class ReassigneeFindFormController{
         }
     }
 
+    isSingleCase(value) {
+        if ( value == value.toUpperCase() ) {
+            return null;
+        } else if ( value == value.toLowerCase() ) {
+            return null;
+        } else {
+            return this.vari[0].INVALID_MIXED;
+        }
+    }
+
     validateAssignee(){
         let params ={
             loginId: this.newWhoResp,
-            businessUnit: this.userData.businessUnit
         }
-        //TODO check for mixed case, which is instant fail without the need for a server call.
-
-        this.dataService.validateAssignToData(params, true).then(data =>{
-            if(data.data.message){
-                parentScope.warningMessage = data.data.message;
-                $("#newAssignee").css("border-color","red");
-                this.isNewAssigneeValid = false
-                this.errorShow = true
-            }
-            else{
-                $("#newAssignee").css("border-color","");
-                this.isNewAssigneeValid = true
-                this.errorShow = false
-            }
-        });
+        //check for mixed case, which is instant fail without the need for a server call.
+        let msg = this.isSingleCase(this.newWhoResp);
+        if ( msg ) {
+            parentScope.warningMessage = msg;
+            $("#newAssignee").css("border-color","red");
+            this.isNewAssigneeValid = false
+            this.errorShow = true
+        } else {
+            this.dataService.validateAssignToData(params, true).then(data =>{
+                
+                if(data.data.message){
+                    parentScope.warningMessage = data.data.message;
+                    $("#newAssignee").css("border-color","red");
+                    this.isNewAssigneeValid = false
+                    this.errorShow = true
+                }
+                else{
+                    $("#newAssignee").css("border-color","");
+                    this.isNewAssigneeValid = true
+                    this.errorShow = false
+                }
+            });
+        }
     }
 
     isNullOrEmpty(field){
