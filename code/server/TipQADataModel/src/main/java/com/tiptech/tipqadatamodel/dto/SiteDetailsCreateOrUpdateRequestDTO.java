@@ -63,9 +63,8 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
      private String entidEanUcc9;
      private String useForReports;
      private String codeUsedForUid;
-     private String dfltIntQualContactApprvlGroup;
-     private String dfltIntQualContactLoginId;
-     
+     private String defaultInternalContact1;
+     private String defaultInternalContact2;     
      
      private String isSmCreating;
      private String isSmUpdating;
@@ -508,21 +507,24 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
     public void setIsSmUpdating(String isSmUpdating) {
         this.isSmUpdating = isSmUpdating;
     }
-    
-    public String getDfltIntQualContactApprvlGroup() {
-        return this.dfltIntQualContactApprvlGroup;
+
+    public String getDefaultInternalContact1() {
+        return defaultInternalContact1;
+    }
+
+    public void setDefaultInternalContact1(String defaultInternalContact1) {
+        this.defaultInternalContact1 = defaultInternalContact1;
+    }
+
+    public String getDefaultInternalContact2() {
+        return defaultInternalContact2;
+    }
+
+    public void setDefaultInternalContact2(String defaultInternalContact2) {
+        this.defaultInternalContact2 = defaultInternalContact2;
     }
     
-    public void setDfltIntQualContactApprvlGroup(String dfltIntQualContactApprvlGroup) {
-        this.dfltIntQualContactApprvlGroup = dfltIntQualContactApprvlGroup;
-    }
-    public String getDfltIntQualContactLoginId() {
-        return this.dfltIntQualContactLoginId;
-    }
     
-    public void setDfltIntQualContactLoginId(String dfltIntQualContactLoginId) {
-        this.dfltIntQualContactLoginId = dfltIntQualContactLoginId;
-    }
 
     public String getRStatus() {
         return RStatus;

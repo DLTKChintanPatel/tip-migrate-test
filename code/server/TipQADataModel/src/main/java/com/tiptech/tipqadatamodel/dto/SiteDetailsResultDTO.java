@@ -61,8 +61,8 @@ public class SiteDetailsResultDTO {
      private String entidEanUcc9;
      private String useForReports;
      private String codeUsedForUid;
-     private String dfltIntQualContactApprvlGroup;
-     private String dfltIntQualContactLoginId;
+     private String defaultInternalContact1;
+     private String defaultInternalContact2;
      
      
     public SiteDetailsResultDTO() {
@@ -497,19 +497,20 @@ public class SiteDetailsResultDTO {
         this.codeUsedForUid = codeUsedForUid;
     }
 
-    public String getDfltIntQualContactApprvlGroup() {
-        return this.dfltIntQualContactApprvlGroup;
+    public String getDefaultInternalContact1() {
+        return defaultInternalContact1;
     }
-    
-    public void setDfltIntQualContactApprvlGroup(String dfltIntQualContactApprvlGroup) {
-        this.dfltIntQualContactApprvlGroup = dfltIntQualContactApprvlGroup;
+
+    public void setDefaultInternalContact1(String defaultInternalContact1) {
+        this.defaultInternalContact1 = defaultInternalContact1;
     }
-    public String getDfltIntQualContactLoginId() {
-        return this.dfltIntQualContactLoginId;
+
+    public String getDefaultInternalContact2() {
+        return defaultInternalContact2;
     }
-   
-    public void setDfltIntQualContactLoginId(String dfltIntQualContactLoginId) {
-        this.dfltIntQualContactLoginId = dfltIntQualContactLoginId;
+
+    public void setDefaultInternalContact2(String defaultInternalContact2) {
+        this.defaultInternalContact2 = defaultInternalContact2;
     }
     
 }

@@ -483,6 +483,9 @@ AUDIT_ADMINISTRATION =  Audit Administration
 LOGIN_EXPIRED_RELOGIN = Your login session has expired.
 
 #SRCAT General screen
+INVALID_LOGINID = Invalid Login id
+INVALID_APPR_GROUP = Invalid Approval Group
+INVALID_MIXED = Mixed case not allowed.
 ACTIVE = Active
 CALENDAR = Calendar
 SUPPLIER_MASTER = Supplier Master
@@ -1225,8 +1228,8 @@ STATE = State
 ZIP = Postal Code
 PHONE = Phone Number
 FAX = Fax Number
-INTERNAL_CONTACT = Internal Contact
-INTERNAL_APPROVAL_GRP = Internal Approval Group
+INTERNAL_CONTACT = Internal Approval Contact 1
+INTERNAL_CONTACT2 = Internal Approval Contact 2
 CONTACT1 = Purchasing Contact
 CONTACT1_PHONE = Purchasing Contact Phone
 CONTACT1_EMAIL = Purchasing Contact Email

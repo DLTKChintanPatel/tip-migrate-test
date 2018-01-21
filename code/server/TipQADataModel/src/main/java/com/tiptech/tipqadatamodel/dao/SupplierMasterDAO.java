@@ -352,8 +352,8 @@ public class SupplierMasterDAO {
             siteDetails.setEntidLdDoDaac((String)item[45]);
             siteDetails.setEntidUnDuns((String)item[47]);
             siteDetails.setGVendorSitesPk(((BigDecimal)item[59]).longValueExact());
-            siteDetails.setDfltIntQualContactApprvlGroup((String)item[60]);
-            siteDetails.setDfltIntQualContactLoginId((String)item[61]);
+            siteDetails.setDefaultInternalContact1((String)item[60]);
+            siteDetails.setDefaultInternalContact2((String)item[61]);
             siteDetails.setIacDCageCode((String)item[28]);
             siteDetails.setIacLdDoDaac((String)item[30]);
             siteDetails.setIacUnDuns((String)item[32]);
