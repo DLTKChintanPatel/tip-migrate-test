@@ -135,10 +135,10 @@ class DataManagerController extends ComponentController {
             if (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit") {
                 return;
             }
-            if (clickedCell.column.dataField === "actionDeactivate") {
+            self.lastClickedCell = clickedCell;
+            if (clickedCell.column.dataField === "actionEdit") {
                 self.loadAddDataSetModalWithRecordData(clickedCell.data);
-                angular.element('#AddDataSetModal').modal('show');
-            } else  if (clickedCell.column.dataField === "actionEdit") {
+            } else  if (clickedCell.column.dataField === "actionDeactivate") {
                 angular.element('#DeleteDataSetModal').modal('show');
             }
         };
@@ -156,7 +156,17 @@ class DataManagerController extends ComponentController {
         return gridConfig;   
     }
 
+    initAddDataSet() {
+        this.addDataSet = {};
+        this.addDataSet.remainingColumns = [];
+        this.addDataSet.selectedColumns = [];
+        this.addDataSet.customFrequencyNumber = 2;
+        this.addDataSet.updateFrequency = "monthly";
+    }
+
     loadAddDataSetModalWithRecordData(data) {
+        this.initAddDataSet();
+        angular.element('#AddDataSetModal').modal('show');
     }
 
     loadDataSources() {
@@ -324,11 +334,7 @@ class DataManagerController extends ComponentController {
     }
 
     addDataset() {
-        this.addDataSet = {};
-        this.addDataSet.remainingColumns = [];
-        this.addDataSet.selectedColumns = [];
-        this.addDataSet.customFrequencyNumber = 2;
-        this.addDataSet.updateFrequency = "monthly";
+        this.initAddDataSet();
         angular.element('#AddDataSetModal').modal('show');
     }
 
@@ -336,6 +342,20 @@ class DataManagerController extends ComponentController {
     }
     
     deactivateDataSet() {
+        this
+            .dataService
+            .deactivateDataSet({
+                queryId: this.lastClickedCell.data.itemId
+            })
+            .then(data => {
+                if (data.data && data.data.message) {
+                    this.$state.go('error', { data: data.data.message });                    
+                } else{
+                    this.loadDataManagerGrid();
+                }
+            }, err => {
+                this.loadDataManagerGrid();
+            });
     }
 
     addToSelectedColumns() {

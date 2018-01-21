@@ -13,21 +13,21 @@ class DataManagerService {
         let columns = [
             {
                 dataField: "actionEdit",
-                width: 70,
+                width: 35,
                 allowFiltering: false,
                 allowSorting: false,
                 cellTemplate: function (container, options) {
-                    $('<i class="fa fa-trash action-icon"></i>').appendTo(container);
+                    $('<i class="fa fa-pencil action-icon"></i>').appendTo(container);
                 },
                 caption: lang.EDIT
             },
             {
                 dataField: "actionDeactivate",
-                width: 70,
+                width: 50,
                 allowFiltering: false,
                 allowSorting: false,
                 cellTemplate: function (container, options) {
-                    $('<i class="fa fa-pencil action-icon"></i>').appendTo(container);
+                    $('<i class="fa fa-trash action-icon"></i>').appendTo(container);
                 },
                 caption: lang.DELETE
             },
