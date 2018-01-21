@@ -19,7 +19,7 @@ class DataManagerService {
                 cellTemplate: function (container, options) {
                     $('<i class="fa fa-trash action-icon"></i>').appendTo(container);
                 },
-                caption: lang.EDIT || 'EDIT'
+                caption: lang.EDIT
             },
             {
                 dataField: "actionDeactivate",
@@ -29,7 +29,7 @@ class DataManagerService {
                 cellTemplate: function (container, options) {
                     $('<i class="fa fa-pencil action-icon"></i>').appendTo(container);
                 },
-                caption: lang.DELETE || 'DELETE'
+                caption: lang.DELETE
             },
            {            
                alignment: 'left',

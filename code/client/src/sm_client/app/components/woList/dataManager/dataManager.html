@@ -1,8 +1,8 @@
 <div class="row">
-    <div class="col-md-6"> {{ 'DATA_MANAGER' || vm.vari[0].DATA_MANAGER }}</div>
+    <div class="col-md-6"> {{ vm.vari[0].DATA_MANAGER }}</div>
     <div class="col-md-6">
         <button class="btn btn-primary btn-md pull-right" type="button" ng-click="vm.addDataset()">
-            <i class="fa fa-plus"></i> &nbsp;&nbsp;{{ 'NEW_DATASET' || vm.vari[0].NEW_DATASET }}
+            <i class="fa fa-plus"></i> &nbsp;&nbsp;{{ vm.vari[0].NEW_DATASET }}
         </button>
     </div>
 </div>
@@ -21,7 +21,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ 'EDIT_DATASET' || vm.vari[0].EDIT_DATASET }}</h5>
+                <h5 class="modal-title">{{ vm.vari[0].EDIT_DATASET }}</h5>
             </div>
             <div class="modal-body">
                 <!-- {{ 'EDIT_DATASET' || vm.vari[0].EDIT_DATASET }} -->
@@ -41,26 +41,26 @@
                 </form> -->
                 <form class="datasetDetails">
                     <div class="form-group col-md-3">
-                        <label for="datasetName" class="label-block"> {{ 'DATASET_NAME' || vm.vari[0].DATASET_NAME }} </label>
-                        <input type="text" class="form-control">
+                        <label for="datasetName" class="label-block"> {{ vm.vari[0].DATASET_NAME }} </label>
+                        <input type="text" class="form-control" ng-model="vm.addDataSet.dataSetName">
                     </div>
                     <div class="form-group col-md-3">
-                        <label for="dataSource" class="label-block"> {{ 'DATA_SOURCE' || vm.vari[0].DATA_SOURCE }} </label>
-                        <select class="form-control"></select>
+                        <label for="dataSource" class="label-block"> {{ vm.vari[0].DATA_SOURCE }} </label>
+                        <select class="form-control" ng-model="vm.addDataSet.dataSource" ng-change="vm.onChangeOfDataSource();" ng-options="option.qType as option.displayName for option in vm.dataSourcesData"></select>
                     </div>
                     <div class="form-group col-md-3">
-                        <label for="updateFrequency" class="label-block"> {{ 'UPDATE_FREQUENCY' || vm.vari[0].UPDATE_FREQUENCY }} </label>
-                        <select class="form-control"></select>
+                        <label for="updateFrequency" class="label-block"> {{ vm.vari[0].UPDATE_FREQUENCY }} </label>
+                        <select class="form-control" ng-model="vm.addDataSet.updateFrequency" ng-options="option.value as option.displayLabel for option in vm.frequencyOptions"></select>
                     </div>
-                    <div class="form-group custom-frequency-area col-md-3">
-                        <label for="customFrequency" class="label-custom-frequency"> {{ 'EVERY' || vm.vari[0].EVERY }} </label>
-                        <input type="text" class="form-control number-field inline-form-control">
-                        <select class="form-control inline-form-control frequency-selection-select-box"></select>
+                    <div class="form-group custom-frequency-area col-md-3" ng-show="vm.addDataSet.updateFrequency === 'custom'">
+                        <label for="customFrequency" class="label-custom-frequency"> {{ vm.vari[0].EVERY }} </label>
+                        <input type="text" class="form-control number-field inline-form-control" ng-model="vm.addDataSet.customFrequencyNumber" value="2"/>
+                        <select class="form-control inline-form-control frequency-selection-select-box" ng-model="vm.addDataSet.customFrequencyType" ng-options="option.value as option.displayLabel for option in vm.frequencyIntervals"></select>
                     </div>
                 </form>
                 <br/>
                 <div class="panel panel-default column-builder">
-                    <div class="panel-heading"> {{ 'QUERY_BUILDER' || vm.vari[0].QUERY_BUILDER }} </div>
+                    <div class="panel-heading"> {{ vm.vari[0].QUERY_BUILDER }} </div>
                     <div class="panel-body">
                         <div class="row">
                             
@@ -68,24 +68,24 @@
                     </div>
                 </div>
                 <div class="panel panel-default column-builder">
-                    <div class="panel-heading"> {{ 'COLUMN_BUILDER' || vm.vari[0].COLUMN_BUILDER }} </div>
+                    <div class="panel-heading"> {{ vm.vari[0].COLUMN_BUILDER }} </div>
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-5">
-                                <select multiple></select>
+                                <select multiple ng-model="vm.addDataSet.columnsToSelect" ng-options="option.value as option.displayLabel for option in vm.addDataSet.selectedColumns"></select>
                             </div>
                             <div class="col-md-2">
                                 <div class="list-buttons">
-                                    <button class="btn btn-md" type="button" ng-click="alert('right');">
+                                    <button class="btn btn-md" type="button" ng-click="vm.addToSelectedColumns();">
                                         <i class="fa fa-arrow-right"></i>
                                     </button>
-                                    <button class="btn btn-md" type="button" ng-click="alert('left');">
+                                    <button class="btn btn-md" type="button" ng-click="vm.removeSelectedColumns();;">
                                         <i class="fa fa-arrow-left"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="col-md-5">
-                                <select multiple></select>
+                                <select multiple ng-model="vm.addDataSet.columnsSelected"></select>
                             </div>
                         </div>
                     </div>
@@ -103,15 +103,15 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">{{ 'DELETE_DATASET_TITLE' || vm.vari[0].DELETE_DATASET_TITLE }}</h5>
+                    <h5 class="modal-title">{{ vm.vari[0].DELETE_DATASET_TITLE }}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="padding-sevenpx">
-                            {{ 'DELETE_DATASET_DESCRIPTION' || vm.vari[0].DELETE_DATASET_DESCRIPTION }}
+                            {{ vm.vari[0].DELETE_DATASET_DESCRIPTION }}
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateDataSet();">{{ 'DELETE' || vm.vari[0].DELETE}}</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateDataSet();">{{ vm.vari[0].DELETE}}</button>
                     <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 </div>
             </div>

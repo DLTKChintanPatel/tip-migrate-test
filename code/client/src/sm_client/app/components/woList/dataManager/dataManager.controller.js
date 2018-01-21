@@ -104,6 +104,10 @@ class DataManagerController extends ComponentController {
         this.dataManagerConfigGenericName = this.enums.DATAMANAGER_GRID_GENERIC_NAME;
 
         this.loadDataManagerGrid();
+        this.loadDataSources();
+        this.loadAllFrequencies();
+        this.loadAllFrequenceIntervals();
+        this.loadAllFieldsForQueryType();
     }
 
     setLanguage() {
@@ -154,6 +158,93 @@ class DataManagerController extends ComponentController {
     }
 
     loadAddDataSetModalWithRecordData(data) {
+    }
+
+    loadDataSources() {
+        this
+            .dataService
+            .getDataManagerDataSources()
+            .then(data => {
+                $log.info('loadDataSources Received: ', data);
+                if (data.data && data.data.message) {
+                    this.$state.go('error', { data: data.data.message });                    
+                }else{
+                    this.dataSourcesData = data.data && data.data.queryTypes ? data.data.queryTypes : [];
+                    this.dataSourcesData = [{
+                        qType: 'NC', 
+                        displayName: 'NONOCONFORMANCE'
+                    }, {
+                        qType: 'AM', 
+                        displayName: 'RANDONVALUE'
+                    }];
+                }
+            });
+    }
+
+    loadAllFrequencies() {
+        this.frequencyOptions = [
+            {
+                displayLabel: 'Daily',
+                value: 'daily'
+            },
+            {
+                displayLabel: 'Hourly',
+                value: 'hourly'
+            },
+            {
+                displayLabel: 'Weekly',
+                value: 'weekly'
+            },
+            {
+                displayLabel: 'Monthly',
+                value: 'monthly'
+            },
+            {
+                displayLabel: 'Custom',
+                value: 'custom'
+            }
+        ];
+    }
+
+    loadAllFrequenceIntervals() {
+        this.frequencyIntervals = [
+            {
+                displayLabel: 'Days',
+                value: 'days'
+            },
+            {
+                displayLabel: 'Hours',
+                value: 'hours'
+            },
+            {
+                displayLabel: 'Weeks',
+                value: 'weeks'
+            },
+            {
+                displayLabel: 'Months',
+                value: 'months'
+            }
+        ];
+    }
+
+    onChangeOfDataSource() {
+        this
+            .dataService
+            .getFieldsForQueryType({
+                 queryType: this.addDataSet.dataSource
+            })
+            .then(data => {
+                $log.info('getFieldsForQueryType Received: ', data);
+                if (data.data && data.data.message) {
+                    this.$state.go('error', { data: data.data.message });                    
+                } else{
+                    this.fieldsForQueryType = data.data;
+                }
+            });
+    }
+
+    loadAllFieldsForQueryType() {
+
     }
 
     loadDataManagerGrid() {
@@ -212,6 +303,8 @@ class DataManagerController extends ComponentController {
     }
 
     addDataset() {
+        this.addDataSet = {};
+        this.addDataSet.selectedColumns = angular.copy(this.fieldsForQueryType);
         angular.element('#AddDataSetModal').modal('show');
     }
 
@@ -219,6 +312,10 @@ class DataManagerController extends ComponentController {
     }
     
     deactivateDataSet() {
+    }
+
+    addToSelectedColumns() {
+
     }
 }
 export default DataManagerController;

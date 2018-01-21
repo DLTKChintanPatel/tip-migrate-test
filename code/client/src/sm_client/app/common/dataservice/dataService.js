@@ -2036,6 +2036,14 @@ class DataService {
         return this.doPut("dashboard/getQueries", {});
     }
 
+    getDataManagerDataSources() {
+        return this.doPut("dashboard/queryTypes", {});
+    }
+
+    getFieldsForQueryType(params) {
+        return this.doPut("dashboard/getFieldsForQueryType", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
