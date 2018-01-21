@@ -351,6 +351,7 @@ class DataManagerController extends ComponentController {
         var methodToBeCalled = 'saveQuery';
         if (this.lastClickedCell && this.lastClickedCell.data && this.lastClickedCell.data.gDashboardConfigWebPk) {
             dataToBeSaved['gDashboardConfigWebPk'] =  this.lastClickedCell.data.gDashboardConfigWebPk;
+            dataToBeSaved['itemId'] =  this.lastClickedCell.data.itemId;
             methodToBeCalled = 'updateQuery';
             // this
             //     .dataService
@@ -359,7 +360,7 @@ class DataManagerController extends ComponentController {
             //         this.loadDataManagerGrid();
             //     });
         }
-        
+
         this
             .dataService[methodToBeCalled](dataToBeSaved)
             .then(data => {
