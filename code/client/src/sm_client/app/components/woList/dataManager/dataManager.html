@@ -63,7 +63,7 @@
                     <div class="panel-heading"> {{ vm.vari[0].QUERY_BUILDER }} </div>
                     <div class="panel-body">
                         <div class="row" ng-hide="vm.addDataSet.dataSource">
-                                {{ 'Please select a Data Source to configure this section' || vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
+                                {{ vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
                         </div>
                         <div class="row" ng-show="vm.addDataSet.dataSource">
                                 <div class="margin-left-twentypx">
@@ -77,17 +77,16 @@
                                 </div>
                                 <div style="clear: both;"></div>
                                 <div class="query-builder-buttons-bottom pull-right">
-                                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFilters()">{{vm.lang.CLEAR_FILTERS}}</button>
+                                    <button class="btn" type="button" name="button" ng-click="vm.clearFilters()">{{vm.lang.CLEAR_FILTERS}}</button>
                                 </div>
                             </div>
-                        </div>
                     </div>
                 </div>
                 <div class="panel panel-default column-builder">
                     <div class="panel-heading"> {{ vm.vari[0].COLUMN_BUILDER }} </div>
                     <div class="panel-body">
                         <div class="row" ng-hide="vm.addDataSet.dataSource">
-                                {{ 'Please select a Data Source to configure this section' || vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
+                                {{ vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
                         </div>
                         <div class="row" ng-show="vm.addDataSet.dataSource">
                             <div class="col-md-5">
