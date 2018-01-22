@@ -1661,6 +1661,7 @@ public class CorrectiveActionService {
         CAApprovalCommentsResponseDTO response = new CAApprovalCommentsResponseDTO();
         Correct caRecord = null;
         caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        BeanUtils.copyProperties(req.getCaRecord(),caRecord);
         caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
         correctiveActionDAO.updateCaRecord(caRecord);
         response.setCaRecord(caRecord);
