@@ -58,6 +58,19 @@ class CaApprovalsController extends CorrectiveActionController {
 
     this.setupAttachBars(this.commentsAttachSettings);
     this.setupAttachBars(this.updatecommentsAttachSettings);
+    $scope.$on('tip:logout', (event) => {
+        $log.info("caApprovals tip:logout");
+        this.removeOrAddListeners(false);
+        var doLogout = this.cleanup("tip:logout");
+        if ( angular.isUndefined(doLogout) ) {
+            doLogout = true;
+        }
+        if (doLogout) {
+            this.logout(true);
+        } else {
+            this.springlogout();
+        }
+    });
     this.activate();
 
 }
@@ -166,6 +179,7 @@ addRequirement(){
 }
 
 createCAApprovalGroup(newWhoResp){
+    this.incrementOrd();
     let params = {
 
             casn: this.caRecord.casn,
@@ -175,6 +189,7 @@ createCAApprovalGroup(newWhoResp){
             businessUnit: this.userData.businessUnit,   
             loginId: this.userData.loginId,
             groupId: newWhoResp,
+            asmntOrder: this.nextOrder,
             isInternalUser: this.isInternalUser
 
     }
@@ -193,6 +208,15 @@ createCAApprovalGroup(newWhoResp){
             }    
     });    
     
+}
+incrementOrd(){
+    let orders = [];
+    for(var i=0; i<this.caApprovalsGridData.length; i++){
+        orders.push(this.caApprovalsGridData[i].asmntOrder);
+    }
+    orders.sort();
+    let lastOrder = orders.slice(-1).pop();
+    this.nextOrder = lastOrder + 1;
 }
 
 createApproval(params){
@@ -261,7 +285,8 @@ yesMarkNotAppli(){
         groupId: this.selectedRowData.presp,
         caWhoResp: this.userData.loginId,
         na: "T",
-        caApprPk: this.selectedRowData.caApprPk
+        caApprPk: this.selectedRowData.caApprPk,
+        asmntOrder: this.selectedRowData.asmntOrder
         
     }
     this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
@@ -357,7 +382,8 @@ yesMarkAsApproved(){
                 groupId: this.selectedRowData.presp,
                 caWhoResp: this.userData.loginId,
                 na: "F",
-                caApprPk: this.selectedRowData.caApprPk
+                caApprPk: this.selectedRowData.caApprPk,
+                asmntOrder: this.selectedRowData.asmntOrder
                 
             }
             this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
@@ -388,6 +414,7 @@ loadCommentMemoText(){
 }
 
 addMemoText(){
+    this.updatecommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
     angular.element('#approvalCommentsModel').modal('show'); 
 }
 
@@ -450,6 +477,10 @@ processToWFL(){
                 super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);              
             }    
     }); 
+}
+
+saveCommentAttachments(attachmentGrp) {
+    this.commentsAttachSettings.attachmentGrp = attachmentGrp;
 }
     
 }

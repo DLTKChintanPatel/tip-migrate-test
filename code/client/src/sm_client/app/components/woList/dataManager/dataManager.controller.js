@@ -161,9 +161,10 @@ class DataManagerController extends ComponentController {
         };
         gridConfig['toolbarOptions'] = {};
         gridConfig['onCellClick'] = function (clickedCell) {
-            if (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit") {
+            if (typeof clickedCell.data === "undefined" || (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit")) {
                 return;
             }
+            
             self.lastClickedCell = clickedCell;
             if (clickedCell.column.dataField === "actionEdit") {
                 self.loadAddDataSetModalWithRecordData();
@@ -198,15 +199,56 @@ class DataManagerController extends ComponentController {
 
     loadAddDataSetModalWithRecordData() {
         this.initAddDataSet();
+        
         this
             .dataService
             .getQueryDetails({
                 "gDashboardConfigWebPk": this.lastClickedCell.data.gDashboardConfigWebPk
             })
             .then(data => {
-                this.setUpDataForEditDataSet(data.data);
-                angular.element('#AddDataSetModal').modal('show');
+                var recordDetails = data.data;
+                var self = this;
+                if (recordDetails && recordDetails.queryType) {
+                    var promise1 = this.fetchFieldsForQueryType(recordDetails.queryType).then(function (data) {
+                        self.fieldsForQueryType = data.data;
+                        self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
+                        self.addDataSet.selectedColumns = [];
+                        return data.data;
+                    });
+                    var promise2 = this.fetchOperatorsForQueryType(recordDetails.queryType).then(function(data) {
+                        self.fieldOperators = data.data && data.data.operations && data.data.operations.length ? data.data.operations : [];
+                        return data.data;
+                    });
+
+                    this.$q.all([ promise1, promise2 ]).then(data => {
+                        angular.element('#AddDataSetModal').modal('show');
+                        self.addDataSet.dataSetName = recordDetails.description;
+                        self.addDataSet.dataSource = recordDetails.queryType;
+                        self.addDataSet.updateFrequency = recordDetails.scheduleType;
+                        self.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
+                        self.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
+                        var selectedColumns = recordDetails.columnList || [  
+                            116,
+                            117,
+                            118
+                         ];
+                        self.queryConditions = recordDetails.conditions || [];
+                         self.normalizeQueryConditionsData();
+                        self.addDataSet.columnsToSelect = selectedColumns;
+                        self.addToSelectedColumns();
+                        self.loadExistingQuery();
+                    });
+                }
+                
             });
+    }
+
+    normalizeQueryConditionsData() {
+        if (this.queryConditions && this.queryConditions.length) {
+            this.queryConditions.forEach(function(item) {
+                item.columnValue = parseInt(item.columnValue);
+            });
+        }
     }
 
     setUpDataForEditDataSet(data) {
@@ -215,8 +257,9 @@ class DataManagerController extends ComponentController {
         this.addDataSet.updateFrequency = data.scheduleType;
         this.addDataSet.customFrequencyNumber = data.scheduleIntervalTime ? parseInt(data.scheduleIntervalTime) : 2;
         this.addDataSet.customFrequencyType = data.scheduleInterval;
-        var selectedColumns = data.columnList;
+        var selectedColumns = data.columnList || [];
         this.queryConditions = data.conditions || [];
+        this.normalizeQueryConditionsData();
         // DS ==>  'SM'
         // this.queryConditions = data.conditions || [
         //     {

@@ -62,6 +62,12 @@ class caApprovalsService {
                     this.defaultSetCellValue(rowData, newValue);
                 },
                 width: '10%'
+            },
+            {
+                alignment: 'center',
+                dataField: 'asmntOrder',
+                caption: lang.TASK_SEQUENCE,
+                sortOrder: 'asc'
             },     
 
        ];
