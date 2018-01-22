@@ -8,7 +8,7 @@ class NonconformanceController extends ComponentController {
         this.domain = nonconformancedomain;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
-		this.userData = this.dataService.getUser().getUserData()
+		this.userData = this.dataService.getUser().getUserData();
         if (!this.vari) {
             this.initLanguage($timeout);
         }

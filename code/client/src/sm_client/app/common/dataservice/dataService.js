@@ -115,14 +115,15 @@ class DataService {
         return this.doPut('getLanguagePreferance',loginIdObj);
     }
 
-
     setLanguage(lang){
         // alert("ds  "+lang);
         this.languageObject = lang;
     }
+
     returnLanguage(){
         return this.languageObject;    
     }
+
     getLanguage(language){
         return this.doPut('iframe/getLangProps',language);
     }
@@ -1340,6 +1341,10 @@ class DataService {
         return this.doPut('configuration/suppliercategory/get', params);
     }
 
+    getSrSetup(params){
+        return this.doPut('/configuration/suppliercategory/byName', params)
+    }
+
     checkForDupplicateCategory(params){
         return this.doPut('configuration/suppliercategory/getduplicatecategory', params);
     }
@@ -2029,6 +2034,78 @@ class DataService {
     
     deleteChart(params) {
         return this.doPost("dashboard/removeChartFromDashboard", params, true);
+    }
+
+    getQueries() {
+        return this.doPut("dashboard/getQueries", {});
+    }
+
+    getDataManagerDataSources() {
+        return this.doPut("dashboard/queryTypes", {});
+    }
+
+    getFieldsForQueryType(params) {
+        return this.doPut("dashboard/getFieldsForQueryType", params);
+    }
+
+    deactivateDataSet(params) {
+        return this.doPut("dashboard/deleteQuery", params);
+    }
+
+    getQueryDetails(params) {
+        return this.doPut("dashboard/getQuery", params);
+    }
+
+    saveQuery(params) {
+        return this.doPut("dashboard/saveQuery", params);
+    }
+
+    updateQuery(params) {
+        return this.doPut("dashboard/updateQuery", params);
+    }
+
+    getAllFieldOperators(params) {
+        return this.doPut("dashboard/getFieldOperators", params);
+    }
+
+    getOperatorsForQueryType(params) {
+        return this.doPut("query/getQuerySetup", params);
+    }
+
+    getChartsData(params) {
+        return this.doPut("dashboard/getCharts", params);
+    }
+
+    getChart(params) {
+        return this.doPut("dashboard/getChart", params);
+    }
+
+    disableChart(params) {
+        return this.doPut("dashboard/disableChart", params);
+    }
+
+    saveChart(params) {
+        return this.doPut("dashboard/saveChart", params);
+    }
+
+    addChartToDashboard(params) {
+        return this.doPut('dashboard/addChartToDashboard', params);
+    }
+
+    removeChartFromDashboard(params) {
+        return this.doPost("dashboard/removeChartFromDashboard", params);
+    }
+
+    assignChartToDashboard(params) {
+        return this.doPost("dashboard/assignChartToDashboard", params);
+    }
+
+    refreshChart(params) {
+        return this.doPost("dashboard/refreshChart", params);
+    }
+
+    loadChartData(params) {
+        return this.doPost("dashboard/loadChartData", params);
     }
 
     static factory($q, $http, restService) {

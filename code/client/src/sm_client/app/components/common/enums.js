@@ -57,6 +57,9 @@ class Enums {
         this.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME = 'supviewmonthbypart';
         this.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME = 'supviewmonthbycommodity';
 
+        /** Dashboard */
+        this.DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid';
+
         this.OperationEnum = {
             STARTS_WITH:1,
             CONTAINS:2,

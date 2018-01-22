@@ -108,12 +108,12 @@
                             <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryDateRevised" ng-change="vm.updateField()">
                         </div>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].DEFAULT_CONTACT_LOGIN}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DEFAULT_CONTACT_LOGIN}}</label>
-                            <input type="text" class="form-control" ng-readonly="false" ng-model="vm.srCategoryDefaultContactLogin" ng-change="vm.onDefaultContactLoginChange()">
+                            <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT}}</label>
+                            <input type="text" class="form-control" ng-readonly="false" ng-model="vm.defaultInternalContact1" ng-change="vm.onDefaultContact1Change()" ng-blur="vm.onDefaultContact1Blur()">
                         </div>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].DEFAULT_APPROVAL_GROUP}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DEFAULT_APPROVAL_GROUP}}</label>
-                            <input type="text" class="form-control" ng-readonly="false" ng-model="vm.srCategoryDefaultContactApprovalGroup" ng-change="vm.onDefaultContactLoginChange()">
+                            <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT2}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT2}}</label>
+                            <input type="text" class="form-control" ng-readonly="false" ng-model="vm.defaultInternalContact2" ng-change="vm.onDefaultContact2Change()" ng-blur="vm.onDefaultContact2Blur()">
                         </div>
                     </div>
                 </div>
