@@ -16,7 +16,8 @@ class DataManagerController extends ComponentController {
         this.$localStorage = $localStorage;
         this.dataService = dataService;
         REST.set(this, dataService);   
-        this.vari;
+        this.$q = $q;
+        // this.vari;
 
         super.activate();
         
@@ -68,6 +69,7 @@ class DataManagerController extends ComponentController {
 
         if (this.vari){
             this.dataManagerGridConfig = this.getDataManagerGridConfig(this.vari);
+            this.lang = this.vari[0];
         } else {
             $scope.$on('LANGUAGE_READY',function(event,arg){
                 self.vari = self.dataService.returnLanguage();
@@ -108,7 +110,7 @@ class DataManagerController extends ComponentController {
         this.loadDataSources();
         this.loadAllFrequencies();
         this.loadAllFrequenceIntervals();
-        this.loadAllFieldOperators();
+        // this.loadAllFieldOperators();
     }
 
     setLanguage() {
@@ -166,6 +168,7 @@ class DataManagerController extends ComponentController {
         this.addDataSet.customFrequencyType = 'weeks';
         this.addDataSet.updateFrequency = "monthly";
         // this.addDataSet.dataSource = this.dataSourcesData[0].qType;
+        this.queryView = [];
     }
 
     loadAddDataSetModalWithRecordData() {
@@ -188,9 +191,28 @@ class DataManagerController extends ComponentController {
         this.addDataSet.customFrequencyNumber = data.scheduleIntervalTime ? parseInt(data.scheduleIntervalTime) : 2;
         this.addDataSet.customFrequencyType = data.scheduleInterval;
         var selectedColumns = data.columnList;
-
-        // HARDCODED
-        // this.addDataSet.dataSource = "NC";
+        this.queryConditions = data.conditions || [];
+        // DS ==>  'SM'
+        // this.queryConditions = data.conditions || [
+        //     {
+        //         "columnValue": 6,
+        //         "operationValue": "4",
+        //         "criteriaValue": [
+        //         "End"
+        //         ]
+        //     },
+        //     {
+        //         "columnValue": 10,
+        //         "operationValue": "5"
+        //     },
+        //     {
+        //         "columnValue": 12,
+        //         "operationValue": "3",
+        //         "criteriaValue": [
+        //         "ed"
+        //         ]
+        //     }
+        // ];
         this
             .fetchFieldsForQueryType(this.addDataSet.dataSource)
             .then(data => {
@@ -199,6 +221,7 @@ class DataManagerController extends ComponentController {
                 this.addDataSet.selectedColumns = [];
                 this.addDataSet.columnsToSelect = selectedColumns;
                 this.addToSelectedColumns();
+                this.loadExistingQuery();
             });
     }
 
@@ -262,14 +285,14 @@ class DataManagerController extends ComponentController {
         ];
     }
 
-    loadAllFieldOperators() {
-        this
-            .dataService
-            .getAllFieldOperators({})
-            .then(data => {
-                this.fieldOperators = data.data.fieldOperators;
-            });
-    }
+    // loadAllFieldOperators() {
+    //     this
+    //         .dataService
+    //         .getAllFieldOperators({})
+    //         .then(data => {
+    //             this.fieldOperators = data.data.fieldOperators;
+    //         });
+    // }
 
     fetchFieldsForQueryType(queryType) {
         return this
@@ -279,24 +302,29 @@ class DataManagerController extends ComponentController {
             });
     }
 
-    onChangeOfDataSource() {
-        this
-            .fetchFieldsForQueryType(this.addDataSet.dataSource)
-        // this
-        //     .dataService
-        //     .getFieldsForQueryType({
-        //          queryType: this.addDataSet.dataSource
-        //     })
-            .then(data => {
-                $log.info('getFieldsForQueryType Received: ', data);
-                if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });                    
-                } else{
-                    this.fieldsForQueryType = data.data;
-                    this.addDataSet.remainingColumns = angular.copy(this.fieldsForQueryType);
-                    this.addDataSet.selectedColumns = [];
-                }
+    fetchOperatorsForQueryType(queryType) {
+        return this
+            .dataService
+            .getOperatorsForQueryType({
+                queryType: queryType
             });
+    }
+
+    onChangeOfDataSource() {
+        var self = this;
+        var promise1 = this.fetchFieldsForQueryType(this.addDataSet.dataSource).then(function (data) {
+            self.fieldsForQueryType = data.data;
+            self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
+            self.addDataSet.selectedColumns = [];
+            return data;
+        });
+        var promise2 = this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then(function(data) {
+            self.fieldOperators = data.data && data.data.operations && data.data.operations.length ? data.data.operations : [];
+            return data.data;
+        });
+        this.$q.all( [ promise1, promise2 ] ).then(function (result) {
+            self.initQueryBuilder();
+        });
     }
 
     loadDataManagerGrid() {
@@ -347,18 +375,13 @@ class DataManagerController extends ComponentController {
         dataToBeSaved.columnList = this.addDataSet.selectedColumns.map(function (rec) {
             return rec.id;
         });
+        dataToBeSaved.conditions = this.captureConditions();
 
         var methodToBeCalled = 'saveQuery';
         if (this.lastClickedCell && this.lastClickedCell.data && this.lastClickedCell.data.gDashboardConfigWebPk) {
             dataToBeSaved['gDashboardConfigWebPk'] =  this.lastClickedCell.data.gDashboardConfigWebPk;
             dataToBeSaved['queryId'] =  this.lastClickedCell.data.itemId;
             methodToBeCalled = 'updateQuery';
-            // this
-            //     .dataService
-            //     .updateQuery(dataToBeSaved)
-            //     .then(data => {
-            //         this.loadDataManagerGrid();
-            //     });
         }
 
         this
@@ -426,6 +449,552 @@ class DataManagerController extends ComponentController {
                 this.addDataSet.remainingColumns.push(el[0]);
             }
         }
+    }
+
+    initQueryBuilder() {
+        this.defaultQueryId = null;
+        this.colsrc = {};
+        this.columns = [];
+        this.colsrc.columns = this.columns;
+        this.ops = new Map(); // group name, then array of operations for that group
+        this.opsrc = {};
+        this.valsrc = {};
+        this.queryView = [];
+        this.bindCounter = 0;
+        this.counter = 1;
+
+        this.setupQueryBuilder();
+    }
+
+    addCondition() {
+        var self = this;
+        $log.info('addCondition:counter: ', this.counter);
+        this.bindCounter++;
+        let columnField = {
+            id: this.counter++,
+            elementType: "dropdownOper",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            dataSourceName: "colsrc",
+            dataSource: this.colsrc,
+            dropdownselection: "columns",
+            bindValue: "column" + this.bindCounter,
+            width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2',
+            ngChangeEventName: "onColumnChange"    
+        };
+        columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+        this.queryView.push(columnField);
+        
+        let operationField = {
+            id: this.counter++,
+            elementType: "dropdownOper",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            dataSourceName: "opsrc",
+            dataSource: this.opsrc,
+            dropdownselection: "",
+            bindValue: "operation" + this.bindCounter,
+            width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
+            ngChangeEventName: "onOperationChange"
+        };
+        operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+        this.queryView.push(operationField);
+        
+        let criteriaField = {
+            id: this.counter++,
+            elementType: "QBinput",
+            isVisible: true,
+            isReadOnly: false,
+            isRequired: false,
+            drawRedBorder: false,
+            dataSourceName: "valsrc",
+            dataSource: this.valsrc,
+            bindValue: "criteria" + this.bindCounter,
+            displayLabelID: "BLANK",
+            width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+            ngClickEventName: "deleteCondition"                
+        };
+        criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
+        this.queryView.push(criteriaField);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
+        $log.info('addCondition:counter: ', this.counter);
+    }
+
+    setupQueryBuilder() {
+        var fields = this.fieldsForQueryType;
+        // var operators = this.getAllFieldOperatorsNew();
+        var operators = this.fieldOperators;
+
+        for ( var item of fields ) {
+            var newc = { 
+                "id": item.id,
+                "name": this.lang[item.displayKey],
+                "group": this.lang[item.groupingKey],
+                "opGroup": item.qOpGroupName
+            };
+            this.columns.push(newc);
+        }
+        let newName;
+        for ( var item of operators ) {
+            var newo = {
+                "id": item.id,
+                "name": /^\d/.test(item.id) ? this.lang[item.displayKey] : item.displayKey,
+                "opGroup": item.qOpGroupName,
+                "valAllowed": item.valueAllowed,
+                "valType": item.valueType
+            };
+            if ( this.ops.get(item.qOpGroupName) ) {
+                this.ops.get(item.qOpGroupName).push(newo);
+            } else {
+                this.ops.set(item.qOpGroupName, [newo]);
+            }
+        }
+        let this_ = this;
+        this.ops.forEach(function(val, key, map){
+            let name = "op" + key;
+            this_.opsrc[name] = val;
+        });
+    }
+
+    loadExistingQuery() {
+        var newq = { 
+            "conditions": this.queryConditions
+        };
+        this.currentQuery = newq;
+        this.prepareUIFields();
+    }
+
+    prepareUIFields() {
+        
+        let column = {
+            // id: this.counter++,
+            elementType: "dropdownOper",
+            displayLabelID: "BLANK",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            datasourceName: "colsrc",
+            dropdownselection: "columns",
+            width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2',
+            // bindValue: "column" + this.bindCounter,
+            ngChangeEventName: "onColumnChange"
+        },
+        operation = {
+            // id: this.counter++,
+            elementType: "dropdownOper",
+            displayLabelID: "BLANK",
+            isRequired: true,
+            isVisible: true,
+            isReadOnly: false,
+            dataSourceName: "opsrc",
+            width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
+            //dropdownselection: "ops",
+            // bindValue: "operation" + this.bindCounter,
+            ngChangeEventName: "onOperationChange",
+        },
+        criteria = {
+            // id: this.counter++,
+            //elementType: "QBinput",
+            displayLabelID: "CRITERIA",
+            isVisible: true,
+            isReadOnly: false,
+            isRequired: false,
+            drawRedBorder: false,
+            width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+            // bindValue: "criteria" + this.bindCounter,
+            ngClickEventName: "deleteCondition"
+        };
+
+        this.queryView = [];
+        this.counter = 1;
+        this.bindCounter = 0;
+
+        var self = this;
+
+        if (this.currentQuery && this.currentQuery.conditions) {
+            this.currentQuery.conditions.forEach(function (item, index) {
+                self.bindCounter++;
+    
+                $log.info("columnValue: " + item.columnValue);
+                let columnField = angular.copy(column);
+                columnField.id = self.counter++;
+                columnField.bindValue = "column" + self.bindCounter;
+                columnField.defaultValue = item.columnValue;
+                columnField.dataSource = self.colsrc;
+                columnField.dataSource[columnField.bindValue] = columnField.defaultValue;
+                columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+
+                let field = self.getColumnById(item.columnValue);
+                let opGroup = "op" + field.opGroup;
+                $log.info("prepareUIFields opGroup: " + opGroup);
+    
+                let operationField = angular.copy(operation);
+                operationField.id = self.counter++;
+                operationField.dropdownselection = opGroup;
+                operationField.bindValue = "operation" + self.bindCounter;
+                operationField.defaultValue = String(item.operationValue);
+                operationField.dataSource = self.opsrc;
+                operationField.dataSource[operationField.bindValue] = operationField.defaultValue;
+                operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+
+                let op = self.getOpById(item.operationValue);
+                $log.info("prepareUIFields op: " + op);
+    
+                let criteriaField = angular.copy(criteria);
+                criteriaField.id = self.counter++;
+                criteriaField.bindValue = "criteria" + self.bindCounter;
+                criteriaField.dataSource = self.valsrc;
+                switch ( op.valType ) {
+                    case "date":
+                        criteriaField.elementType = "QBinputDate";
+                        break;
+                    case "number":
+                        criteriaField.elementType = "QBinputNumber";
+                        break;
+                    case "doubledate":
+                        criteriaField.elementType = "QBinputDoubledate";
+                        break;
+                    case "doublenumber":
+                        criteriaField.elementType = "QBinputDoublenumber";
+                        break;
+                    default:
+                        criteriaField.elementType = "QBinput";
+                        break;
+                }
+                switch ( op.valType ) {
+                    case "listtext":
+                        criteriaField.defaultValue = item.criteriaValue.join(',');
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                        break;
+                    case "doubledate":
+                    case "doublenumber":
+                        criteriaField.defaultValue2 = item.criteriaValue[1];
+                        criteriaField.bindValue2 = criteriaField.bindValue + "-2";
+                        criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
+                        // this rolls through to default to do the main fields
+                    default:
+                        criteriaField.defaultValue = item.criteriaValue && item.criteriaValue.length ? item.criteriaValue[0] : null;
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                        break;
+                }
+                criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
+                if ( op.valAllowed === "F" ) {
+                    criteriaField.isReadOnly = true;
+                }
+                
+                self.queryView.push(columnField);
+                self.queryView.push(operationField);
+                self.queryView.push(criteriaField);
+            });
+        }
+        //this.assignUILayoutDataSources(this.queryView);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
+    }
+
+    getColumnById(cid) {
+        return this.columns.find(function(o){return o.id == cid});
+    }
+
+    onColumnChange(bindValue,id) {
+        let menu = this.lookUpUIElementById[id];
+        let oid = menu.dataSource[menu.bindValue];
+        $log.info("onColumnChange.oid = " + oid);
+        let field = this.getColumnById(oid);
+        let ogName = field.opGroup;
+        $log.info("ogName: " + ogName);
+        this.lookUpUIElementById[id+1].dropdownselection = "op" + ogName;
+    }
+
+    onOperationChange(bindValue,id) {
+        let menu = this.lookUpUIElementById[id];
+        let oid = menu.dataSource[menu.bindValue];
+        $log.info("onOperationChange.oid = " + oid);
+        if ( oid ) {
+            let op = this.getOpById(oid);
+            var element = this.lookUpUIElementById[id+1];
+            if ( op.valAllowed == "F" ) {
+                element.isReadOnly = true;
+                element.bindValue = "";
+            } else {
+                element.isReadOnly = false;
+                switch ( op.valType ) {
+                    case "date":
+                        element.elementType = "QBinputDate";
+                        break;
+                    case "number":
+                        element.elementType = "QBinputNumber";
+                        break;
+                    case "doubledate":
+                        element.elementType = "QBinputDoubledate";
+                        break;
+                    case "doublenumber":
+                        element.elementType = "QBinputDoublenumber";
+                        break;
+                    default:
+                        element.elementType = "QBinput";
+                        break;
+                }
+            }
+            
+        }
+    }
+
+    captureConditions() {
+        $log.info("captureConditions");
+        let conditions = [];
+        let delim = "[" + this.dataService.getListDelimiters() + "]";
+        $log.info("delim: " + delim);
+        let sreg = new RegExp(delim)
+        $log.info("sreg: " + sreg);
+
+        let self = this;
+        
+        let tempCondition = {};
+        this.queryView.forEach(function (element, index) {
+            let key = null;
+            switch ( index%3 ) {
+                case 0:
+                    key = "columnValue";
+                    if (element.dataSource && element.dataSource[element.bindValue]) {
+                        tempCondition[key] = element.dataSource[element.bindValue];
+                    }
+                    break;
+                case 1:
+                    key = "operationValue";
+                    if (element.dataSource && element.dataSource[element.bindValue]) {
+                        tempCondition[key] = element.dataSource[element.bindValue];
+                    }
+                    break;
+                case 2:
+                    key = "criteriaValue";
+                    let op = self.getOpById(tempCondition.operationValue);
+                    if ( op.valAllowed == "T" ) {
+                        switch ( op.valType ) {
+                            case "listtext":
+                                var result = [];
+                                let str = element.dataSource[element.bindValue];
+                                $log.info("str: " + str);
+                                let temp = str.split(sreg);
+                                temp.forEach(function(s){
+                                    $log.info("s: " + s);
+                                    if ( s.trim() ) {
+                                        result.push(s.trim());
+                                    }
+                                });
+                                tempCondition[key] = result;
+                                break;
+                            case "doubledate":
+                                tempCondition[key] = [self.dateToFrmtDate(element.dataSource[element.bindValue])];
+                                tempCondition[key].push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
+                                break;
+                            case "doublenumber":
+                                tempCondition[key] = [(element.dataSource[element.bindValue])];
+                                tempCondition[key].push(element.dataSource[element.bindValue2]);
+                                break;
+                            case "date":
+                                let tdate = element.dataSource[element.bindValue];
+                                let tstr = self.dateToFrmtDate(tdate);
+                                tempCondition[key] = [tstr];
+                                break;
+                            default:
+                                tempCondition[key] = [(element.dataSource[element.bindValue])];
+                                break;
+                        }
+                    }
+                    
+                    conditions.push(tempCondition);
+                    tempCondition = {};
+                    break;
+                default:
+                    break;
+            }
+        });
+
+       $log.info("captureConditions: " + JSON.stringify(conditions) );
+       return  conditions;
+    }
+
+    deleteCondition(id) {
+        var index = -1;
+        var i;
+        for (i in this.queryView) {
+            if (this.queryView[i].id == id) {
+                index = i;
+                break;
+            }
+        }
+        
+        if (index !== -1) {
+            for (var j = index-2; j <= index; j++) {
+                if (this.queryView[j].dataSource && this.queryView[j].bindValue) {
+                    delete this.queryView[j].dataSource[this.queryView[j].bindValue];
+                }
+            }
+            this.queryView.splice(index-2, 3);
+        }
+    }
+
+    clearFilters() {
+        $log.info("clear");
+        try {
+            while(this.queryView.length) {
+                this.deleteCondition(this.queryView[2].id);
+            }
+        } catch (e) {
+            // do nothing. this catch block is added so that the app doesnt break.
+        }
+    }
+
+    getOpById(oid) {
+        var iter = this.ops.values();
+        var arr;
+        while ( arr = iter.next().value ) {
+            var op = arr.find(function(o){return o.id === oid;});
+            if ( op ) {
+                return op;
+            }
+        }
+    }
+
+    dateToFrmtDate(dateObj) {
+        let date = new Date(dateObj);
+        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+        return frmtDate;
+    }
+
+    getAllFieldOperatorsNew() {
+        return [
+            {
+              "id": "51",
+              "displayKey": "NUMERIC_EQUALS",
+              "qOpGroupName": "number",
+              "template": "col = snip",
+              "valueType": "number",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "52",
+              "displayKey": "NUMERIC_LESS_THAN",
+              "qOpGroupName": "number",
+              "template": "col < snip",
+              "valueType": "number",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "53",
+              "displayKey": "NUMERIC_GREATER_THAN",
+              "qOpGroupName": "number",
+              "template": "col > snip",
+              "valueType": "number",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "54",
+              "displayKey": "NUMERIC_LESS_OR_EQUAL",
+              "qOpGroupName": "number",
+              "template": "col <= snip",
+              "valueType": "number",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "55",
+              "displayKey": "NUMERIC_GREATER_OR_EQUAL",
+              "qOpGroupName": "number",
+              "template": "col >= snip",
+              "valueType": "number",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "56",
+              "displayKey": "NUMERIC_NOT_EQUAL",
+              "qOpGroupName": "number",
+              "template": "col <> snip",
+              "valueType": "number",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "1",
+              "displayKey": "TEXT_EQUALS",
+              "qOpGroupName": "text",
+              "template": "col = 'snip'",
+              "valueType": "text",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "2",
+              "displayKey": "TEXT_WHICH_STARTS_WITH",
+              "qOpGroupName": "text",
+              "template": "col like 'snip%'",
+              "valueType": "text",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "3",
+              "displayKey": "TEXT_WHICH_CONTAINS",
+              "qOpGroupName": "text",
+              "template": "col like '%snip%'",
+              "valueType": "text",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "4",
+              "displayKey": "TEXT_ENDS_WITH",
+              "qOpGroupName": "text",
+              "template": "col like '%snip'",
+              "valueType": "text",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "5",
+              "displayKey": "TEXT_WHICH_IS_BLANK",
+              "qOpGroupName": "text",
+              "template": "(col is null or col = '')",
+              "valueType": "text",
+              "valueAllowed": "F"
+            },
+            {
+              "id": "6",
+              "displayKey": "TEXT_WHICH_IS_NOT_BLANK",
+              "qOpGroupName": "text",
+              "template": "(col is not null or col != '')",
+              "valueType": "text",
+              "valueAllowed": "F"
+            },
+            {
+              "id": "7",
+              "displayKey": "TEXT_NOT_STARTS_WITH",
+              "qOpGroupName": "text",
+              "template": "col not like 'snip%'",
+              "valueType": "text",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "8",
+              "displayKey": "TEXT_NOT_CONTAIN",
+              "qOpGroupName": "text",
+              "template": "col not like '%snip%'",
+              "valueType": "text",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "9",
+              "displayKey": "TEXT_NOT_ENDS_WITH",
+              "qOpGroupName": "text",
+              "template": "col not like '%snip'",
+              "valueType": "text",
+              "valueAllowed": "T"
+            },
+            {
+              "id": "10",
+              "displayKey": "TEXT_CONTAINED_IN_LIST",
+              "qOpGroupName": "text",
+              "template": "col in (snip)",
+              "valueType": "listtext",
+              "valueAllowed": "T"
+            }
+          ];
     }
 }
 export default DataManagerController;

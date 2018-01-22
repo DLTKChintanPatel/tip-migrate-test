@@ -2068,6 +2068,26 @@ class DataService {
         return this.doPut("dashboard/getFieldOperators", params);
     }
 
+    getOperatorsForQueryType(params) {
+        return this.doPut("query/getQuerySetup", params);
+    }
+
+    getChartsData(params) {
+        return this.doPut("dashboard/getCharts", params);
+    }
+
+    getChart(params) {
+        return this.doPut("dashboard/getChart", params);
+    }
+
+    disableChart(params) {
+        return this.doPut("dashboard/disableChart", params);
+    }
+
+    saveChart(params) {
+        return this.doPut("dashboard/saveChart", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

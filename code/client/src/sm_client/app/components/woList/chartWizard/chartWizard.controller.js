@@ -238,5 +238,18 @@ class ChartWizardController extends ComponentController {
         this.addChart.yAxis = '';
     }
 
+    getChartsData() {
+        this.dataService.getChartsData({}).then(data => { });
+    }
+    getChart() {
+        this.dataService.getChart({ chartId: 1 }).then(data => { });
+    }
+    disableChart() {
+        this.dataService.disableChart({ chartId: 1 }).then(data => { });
+    }
+    saveChart() {
+        this.dataService.saveChart({ chartName: 'Dummy Chart', queryType: 'NC', chartType: 'bar' }).then(data => { });
+    }
+
 }
 export default ChartWizardController;
