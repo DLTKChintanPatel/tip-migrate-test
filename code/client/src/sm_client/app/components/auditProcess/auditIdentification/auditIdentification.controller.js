@@ -3,6 +3,7 @@ import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import {getToolBarConfig, initGridStateStoring, getGridInstance  } from '../../grid/grid.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller' 
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller' 
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller'
@@ -20,6 +21,8 @@ class AuditIdentificationController extends AuditProcessController {
         this.userData = this.dataService.getUser().getUserData();
         this.params = this.domain.getAuditIdentificationParams();
         this.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly)? true : false);
+        this.fromAssignedTo = false;
+        this.fromToBeAudited = true
         this.lookUp = {};
         this.openCommodityFindForm = openCommodityFindForm
         this.isAmSchedulingDisabled = true 
@@ -211,12 +214,35 @@ class AuditIdentificationController extends AuditProcessController {
                 }
             }
             let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
-            this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);          
             this.applyMenuItemAccess();
+            this.enableDisableFields();
             this.drawAsterisks();
         });
     }
+
+    updateViews(){
+        this.updateLocationList();
+        this.updateFactoryCodeList();
+        this.updateFracasIdentifierList();
+        this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);   
+    }
+
+    updateLocationList(){
+        this.auditIdentificationData.amRecord.locationCodeList = this.auditIdentificationData.locationCodesList
+    }
+
+    updateFactoryCodeList(){
+        this.auditIdentificationData.amRecord.factoryCodeList = this.auditIdentificationData.factoryCodesList
+    }
+
+    updateFracasIdentifierList(){
+        this.auditIdentificationData.amRecord.fracasIdentifierList = this.auditIdentificationData.fracasIdentifierList
+    }
+
+
+
     assingViewDataSources(criticalView, standardView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(standardView);
@@ -243,7 +269,7 @@ class AuditIdentificationController extends AuditProcessController {
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMess = "Error saving UI Layout. The layout was not saved. Error is: " + result.data.message;
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.data.message;
                 angular.element('#warningMess').modal('show');
             }
         });
@@ -375,6 +401,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "summary",
+                isRequired: false
             },
             {
                 id: 2,
@@ -418,7 +445,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 6,
-                elementType: "input",
+                elementType: "date",
                 displayLabelID: "DATE_AUDIT_DUE",
                 isVisible: true,
                 isReadOnly: false,
@@ -427,16 +454,17 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 7,
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "TO_BE_AUDITED",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "toBeAudited",
+                ngClickEventName: "openToBeAuditedFindForm"
             },
             {
                 id: 8,
-                elementType: "input",
+                elementType: "date",
                 displayLabelID: "DATE_COMPLETED",
                 isVisible: true,
                 isReadOnly: true,
@@ -445,31 +473,34 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 9,
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "ASSIGNED_TO",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "assignedTo",
+                ngClickEventName: "openAssignedToFindForm"
             }
         ];
         this.standardView = [
             {
                 id: 10,
-                elementType: "input",
+                elementType: "dropdown",
                 displayLabelID: "LOCATION_CODE",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                dropdownselection: "locationCodeList",
                 bindValue: "location",
             },   
             {
                 id: 11,
-                elementType: "input",
+                elementType: "dropdown",
                 displayLabelID: "FACTORY_CODE",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                dropdownselection: "factoryCodeList",
                 bindValue: "factoryCode",
             },   
             {
@@ -510,11 +541,12 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 16,
-                elementType: "input",
+                elementType: "dropdown",
                 displayLabelID: "FRACAS_IDENTIFIER",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
+                dropdownselection: "fracasIdentifierList",
                 bindValue: "fracasIdentifier",
             },  
             {
@@ -622,6 +654,7 @@ class AuditIdentificationController extends AuditProcessController {
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
     bindDataToScreen(data) {
         this.auditIdentificationData = data;
+        this.amTypeData = data.amType
         this.amRecord = data.amRecord;
         this.amsn = data.amRecord.amsn;
         this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
@@ -630,6 +663,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
         this.loadUILayout(data.amRecord.auditType)
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
+        this.updateViews();
     }
 
     setProcessCodeListGridAndData(vari) {
@@ -690,13 +724,206 @@ class AuditIdentificationController extends AuditProcessController {
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
-    drawAsterisks(){
-        
+    enableDisableFields(){
+        if(this.amTypeData){
+            if(this.amTypeData.locationValidate == "D"){
+                this.lookUpUIElementById["10"].isVisible = false;
+            } 
+            else{
+                this.lookUpUIElementById["10"].isVisible = true;
+            }           
+            if(this.amTypeData.supplierValidate == "D"){
+                this.lookUpUIElementById["4"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["4"].isVisible = true;
+            }
+            if(this.amTypeData.factoryValidate == "D"){
+                this.lookUpUIElementById["11"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["11"].isVisible = true;
+            }
+            if(this.amTypeData.programValidate == "D"){
+                this.lookUpUIElementById["12"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["12"].isVisible = true;
+            }
+            if(this.amTypeData.projectValidate == "D"){
+                this.lookUpUIElementById["15"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["15"].isVisible = true;
+            }
+            if(this.amTypeData.fracasValidate == "D"){
+                this.lookUpUIElementById["16"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["16"].isVisible = true;
+            }
+            if(this.amTypeData.customerValidate == "D"){
+                this.lookUpUIElementById["20"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["20"].isVisible = true;
+            }
+
+
+            if(!this.isAuditReadOnly){
+                this.lookUpUIElementById["5"].isReadOnly = false
+                if(this.amTypeData.lockSiteCode == "T"){
+                    this.lookUpUIElementById["5"].isReadOnly = true;
+                }
+                
+                this.lookUpUIElementById["11"].isReadOnly = false
+                if(this.amTypeData.lockFactoryFld == "T"){
+                    this.lookUpUIElementById["11"].isReadOnly = true;
+                }
+
+                this.lookUpUIElementById["15"].isReadOnly = false
+                if(this.amTypeData.lockProjectFld == "T"){
+                    this.lookUpUIElementById["15"].isReadOnly = true;
+                }
+
+                8
+                this.lookUpUIElementById["8"].isReadOnly = false
+                if(this.amTypeData.lockDateCompleted == "T"){
+                    this.lookUpUIElementById["8"].isReadOnly = true;
+                }
+            }
+
+
+        }
     }
 
-    clickSave() {
-        //phase 2 implementation. 
+    drawAsterisks(){
+        if(this.amTypeData){
+            if(this.amTypeData.locationValidate == "V"){
+                this.lookUpUIElementById["10"].isRequired = true;
+            }            
+            if(this.amTypeData.supplierValidate == "V"){
+                this.lookUpUIElementById["4"].isRequired = true;
+            }
+            if(this.amTypeData.factoryValidate == "V"){
+                this.lookUpUIElementById["11"].isRequired = true;
+            }
+            if(this.amTypeData.programValidate == "V"){
+                this.lookUpUIElementById["12"].isRequired = true;
+            }
+            if(this.amTypeData.projectValidate == "V"){
+                this.lookUpUIElementById["15"].isRequired = true;
+            }
+            if(this.amTypeData.fracasValidate == "V"){
+                this.lookUpUIElementById["16"].isRequired = true;
+            }
+            if(this.amTypeData.customerValidate == "V"){
+                this.lookUpUIElementById["20"].isRequired = true;
+            }
+            if(this.amTypeData.forceSummary == "T"){
+                this.lookUpUIElementById["1"].isRequired = true;
+            }
+
+            if(this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && this.lookUpUIElementById["4"].isRequired == true){
+                this.lookUpUIElementById["5"].isRequired = true;
+            }
+        }
     }
+
+    clickSaveIdentification() {
+        //phase 2 implementation. 
+        if(this.validateFields()){
+
+        }
+        else{
+
+        }
+    }
+
+    validateFields(){
+        let isValid = true;
+
+        if(this.lookUpUIElementById["10"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.location)){
+            this.lookUpUIElementById["10"].drawRedBorder = true;
+            isValid = false;
+        }
+        else{
+            this.lookUpUIElementById["10"].drawRedBorder = false;
+        }
+
+        if(this.lookUpUIElementById["4"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.supplier)){
+            this.lookUpUIElementById["4"].drawRedBorder = true;
+            isValid = false;
+        }
+        else{
+            this.lookUpUIElementById["4"].drawRedBorder = false;
+        }
+
+        if(this.lookUpUIElementById["11"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.factoryCode)){
+            this.lookUpUIElementById["11"].drawRedBorder = true;
+            isValid = false;
+        }
+        else{
+            this.lookUpUIElementById["11"].drawRedBorder = false;
+        }
+
+        if(this.lookUpUIElementById["12"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.programCode)){
+            this.lookUpUIElementById["12"].drawRedBorder = true;
+            isValid = false;
+        }
+        else{
+            this.lookUpUIElementById["12"].drawRedBorder = false;
+        }
+
+        if(this.lookUpUIElementById["15"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.project)){
+            this.lookUpUIElementById["15"].drawRedBorder = true;
+            isValid = false;
+        }
+        else{
+            this.lookUpUIElementById["15"].drawRedBorder = false;
+        }
+        
+
+        if(this.lookUpUIElementById["16"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.fracasIdentifier)){
+            this.lookUpUIElementById["16"].drawRedBorder = true;
+            isValid = false;
+        }
+        else{
+            this.lookUpUIElementById["16"].drawRedBorder = false;
+        }
+
+        if(this.lookUpUIElementById["20"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.customerNumber)){
+            this.lookUpUIElementById["20"].drawRedBorder = true;
+            isValid = false;
+        }
+        else{
+            this.lookUpUIElementById["20"].drawRedBorder = false;
+        }
+
+        if(this.lookUpUIElementById["1"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.summary)){
+            this.lookUpUIElementById["1"].drawRedBorder = true;
+            isValid = false;
+        }
+        else{
+            this.lookUpUIElementById["1"].drawRedBorder = false;
+        }
+
+        if(this.lookUpUIElementById["5"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.siteCode)){
+            this.lookUpUIElementById["5"].drawRedBorder = true;
+            isValid = false;
+        }
+        else{
+            this.lookUpUIElementById["5"].drawRedBorder = false;
+        }
+
+        if(!isValid){
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
+            angular.element('#warningMess').modal('show');
+        }
+
+        return isValid;
+    }
+
     clickHideWarning() {
         angular.element('#warningMess').modal('hide');
     }
@@ -1048,6 +1275,36 @@ class AuditIdentificationController extends AuditProcessController {
         else{
             this.auditIdentificationData.objCommentText = data;
         }
+    }
+
+    openAssignedToFindForm(){
+        if(!this.isAuditReadOnly){
+            this.fromAssignedTo = true
+            openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
+        }
+    }
+
+    openToBeAuditedFindForm(){
+        if(!this.isAuditReadOnly){
+            this.fromToBeAudited = true
+            openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
+        }
+    }
+
+    setValueFromAssigneeFindForm(newValue){
+        if(this.fromAssignedTo){
+            this.auditIdentificationData.amRecord.assignedTo = newValue
+        }
+        else if(this.fromToBeAudited){
+            this.auditIdentificationData.amRecord.toBeAudited = newValue
+        }
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
     }
 }
 

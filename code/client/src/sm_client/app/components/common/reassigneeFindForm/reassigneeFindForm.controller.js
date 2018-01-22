@@ -33,8 +33,8 @@ class ReassigneeFindFormController{
 
     findAssigneeModalClickCancel(){
         angular.element('#findAssigneeModel').modal('hide');
-        if(fromModuleScreen != "AM_QUERY"){
-            angular.element('#reassignModel').modal('show');
+        if(fromModuleScreen == "AM_IDENTIFICATION"){
+            angular.element('#reassignModel').modal('hide');
         }
         else{
             angular.element('#reassignModel').modal('show');
@@ -265,7 +265,7 @@ class ReassigneeFindFormController{
                 this.newWhoResp = this.assigneeRowData.loginId;
             }
 
-            if(fromModuleScreen == "AM_QUERY"){
+            if(fromModuleScreen == "AM_IDENTIFICATION"){
                 parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                 angular.element('#findAssigneeModel').modal('hide');
             }
