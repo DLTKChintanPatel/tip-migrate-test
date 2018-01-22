@@ -13,7 +13,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  * @author Dhaivat
  */
 public class NcProcessToNextStatusResponseDTO extends BaseDTO{
-        private Nonconform ncRecord;
+    private Nonconform ncRecord;
+    private Boolean isCreateApprovalGroup;
 
     public Nonconform getNcRecord() {
         return ncRecord;
@@ -22,5 +23,13 @@ public class NcProcessToNextStatusResponseDTO extends BaseDTO{
     public void setNcRecord(Nonconform ncRecord) {
         this.ncRecord = ncRecord;
     }
-        
+
+    public Boolean getIsCreateApprovalGroup() {
+        return isCreateApprovalGroup;
+    }
+
+    public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
+        this.isCreateApprovalGroup = isCreateApprovalGroup;
+    }
+      
 }

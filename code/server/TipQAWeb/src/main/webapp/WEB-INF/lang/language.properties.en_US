@@ -720,6 +720,7 @@ RESPONSIBLE_APPRO = Responsible for APPROVAL
 DATE_TIME_APPRO =  Date/Time Approved
 N_A = N/A
 CHANGE_APPR = Change Approval
+N_A_NOT_ALLOWED = N/A Not Allowed
 
 
 #caFollowUp.html
