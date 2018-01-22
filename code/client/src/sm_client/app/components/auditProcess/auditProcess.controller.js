@@ -32,6 +32,34 @@ class AuditProcessController extends ComponentController{
     navigateToIdentification(params) {
         this.$state.go('app.auditprocess.auditidentification', params);
     }
+
+    scheduleAudit(){
+        angular.element('#AmTypeSelect').modal('show');
+        console.log(this.domain.getAuditList());
+        console.log(this.domain.getAuditListState());
+    }
+
+    prevRecord(){
+
+    }
+
+    nextRecord(){
+
+    }
+
+    firstRecord(){
+        if(this.domain.getAuditList()){
+            this.domain.setSelectedListRow(this.domain.getAuditList()[0]);
+        }
+        else{
+            
+        }
+
+    }
+
+    lastRecord(){
+
+    }
 }
 
 export default AuditProcessController;
