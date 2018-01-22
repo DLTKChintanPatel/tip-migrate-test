@@ -1233,8 +1233,7 @@ public class CorrectiveActionService {
                         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
                         caAppr.setAsmntOrder(new Long(0));
                         correctiveActionDAO.saveCaAppr(caAppr);
-                    }
-                    if(approvalGroups.isEmpty()){
+                        
                         if("T".equals(caTypeObj.getAutoAssignAuthorWa())){
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
                         }else{
@@ -1326,7 +1325,7 @@ public class CorrectiveActionService {
         caAppr.setNA(req.getNA());
         caAppr.setCaApprPk(req.getCaApprPk());
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-        caAppr.setAsmntOrder(new Long(0));
+        caAppr.setAsmntOrder(req.getAsmntOrder());
         correctiveActionDAO.saveCaAppr(caAppr);
         
         response.setCaRecord(correctObj);
