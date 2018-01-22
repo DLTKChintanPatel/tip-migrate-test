@@ -383,6 +383,7 @@ class DataManagerController extends ComponentController {
     }
 
     addDataset() {
+        this.lastClickedCell = null;
         this.initAddDataSet();
         angular.element('#AddDataSetModal').modal('show');
     }
@@ -412,6 +413,7 @@ class DataManagerController extends ComponentController {
         this
             .dataService[methodToBeCalled](dataToBeSaved)
             .then(data => {
+                this.lastClickedCell = null;
                 this.loadDataManagerGrid();
             });
     }
