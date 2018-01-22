@@ -6,6 +6,8 @@ class AuditProcessDomain {
     constructor(){
         AP.set(this,{});
         this.clearAndInitiate()
+
+        this.currentAuditRecordIndex = 0;
     }
 
     dumpToLog(){

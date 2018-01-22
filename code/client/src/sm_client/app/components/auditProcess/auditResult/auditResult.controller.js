@@ -6,7 +6,7 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, gridDoubleClick} from '../../grid/grid.controller';
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
-        super('auditResult', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
+        super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
         this.generatingCaSelectListGridContainer = 'generatingCaSelectListGridContainer';
