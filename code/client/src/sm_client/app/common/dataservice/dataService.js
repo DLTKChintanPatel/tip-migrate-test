@@ -1472,7 +1472,7 @@ class DataService {
         return this.doPut('ca/reassigCorrectiveAction', params);
     }
 
-    updateApprovalMemoText(params){
+    updateApprovalComment(params){
         return this.doPut('ca/saveUpdateApprovalComments', params);
     }
 
