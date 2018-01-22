@@ -894,31 +894,7 @@ public class AuditDAO {
         List<GSkillsToEmp> result= (List) cr.list();
         return result;
     }
-    
-    public String getLoginIdOrApprovalGroupForAuditReassign(String supplier, List<String> businessUnits, String siteCode, String activateSupplierbySiteCode){
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT QE_LOGIN\n" +
-                    "    FROM G_VENDOR_SITES\n" +
-                    "   WHERE  (G_VENDOR_SITES.V_NUMBER = :supplier)\n" +
-                    "         AND (G_VENDOR_SITES.R_STATUS = 'A')\n" +
-                    "         AND (G_VENDOR_SITES.BUSINESS_UNIT IN (:businessUnits))\n");
-        if(activateSupplierbySiteCode.equals("T")){
-            sql.append(" AND G_VENDOR_SITES.SITE_CODE = :siteCode");
-        }
-                    
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("supplier", supplier);
-        query.setParameterList("businessUnits", businessUnits);
-        if(activateSupplierbySiteCode.equals("T")){
-            query.setParameter("siteCode", siteCode);
-        }
-        Object queryResponse = query.uniqueResult();
-        String sqeLoginId = new String();
-        sqeLoginId = (String)queryResponse;
-        return sqeLoginId;
-    }
-    
+        
     public long getAuditTypeCommonCriteriaMaxOrder( String auditTypeCode, String bu ) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT MAX(CRIT_CODE_ORDER) AS C\n");

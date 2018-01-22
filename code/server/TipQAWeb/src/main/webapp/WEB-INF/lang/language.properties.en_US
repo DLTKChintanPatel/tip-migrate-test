@@ -116,6 +116,8 @@ ITEM_TYPE = Item Type
 ENGINEERING = Engineering
 MANUFACTURING = Manufacturing
 PHANTOM = Phantom
+SAVE_BEFORE_REASSIGN = Please save your record before reassigning.
+RECORD_REASSIGNED = Record has been reassigned to 
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -153,9 +155,7 @@ DATE_APPROVED_FROM = Date Approved From
 DATE_APPROVED_TO = Date Approved To
 AUDITED_BY = Audited By
 SELECT_STANDARD_TEXT = Select standard text
-
-
-
+NO_DEFAULT_CONTACT = No Default Contact found.
 
 #SrCategorySetup
 #supplierCategory.html
