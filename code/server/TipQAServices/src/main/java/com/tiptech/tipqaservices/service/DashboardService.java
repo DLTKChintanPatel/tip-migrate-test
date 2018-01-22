@@ -318,19 +318,7 @@ public class DashboardService {
 	}
 
 	public boolean updateQuery(DashboardQueryDTO query, long getgDashboardConfigWebPk) {
-		GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
-		gDashboardConfigWeb.setgDashboardConfigWebPk((int)getgDashboardConfigWebPk);
-		gDashboardConfigWeb.setItemId(query.getQueryId().intValue());
-		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
-		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
-		gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
-		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
-		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
-		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
-		gDashboardConfigWeb.setrStatus(query.getrStatus());
-		
-		return gDashboardConfigWebDAO.updateUserQuery(gDashboardConfigWeb,getgDashboardConfigWebPk );
-		 
+            return gDashboardConfigWebDAO.updateUserQuery(query, userInfo.getLoginId(), getgDashboardConfigWebPk );
 	}
 
 	public boolean disableChart(Long chartId) {

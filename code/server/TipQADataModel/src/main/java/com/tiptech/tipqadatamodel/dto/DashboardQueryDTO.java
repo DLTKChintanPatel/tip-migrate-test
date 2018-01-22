@@ -38,7 +38,7 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     Long chartId;
     String chartName;
     Long queryId;
-    
+    Long itemId;
     private boolean addChartToInternalDashboard;
     private boolean removeChartFromInternalDashboard;
     private boolean addChartToSupplierDashboard;
@@ -327,6 +327,16 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     public void setConditions(List<String> conditions) {
         this.conditions = conditions;
     }
+
+    public Long getItemId() {
+        return itemId;
+    }
+
+    public void setItemId(Long itemId) {
+        this.itemId = itemId;
+    }
+    
+    
     
     @Override
     public String toString() {
