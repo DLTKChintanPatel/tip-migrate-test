@@ -80,7 +80,7 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/saveQuery", method = {RequestMethod.PUT, RequestMethod.POST})
     public @ResponseBody boolean saveDataset(@RequestBody DashboardQueryDTO query) {
-    	return dashboardService.saveQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(), query);
+        return dashboardService.saveQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(), query);
     }
     
     @RequestMapping(value = "/dashboard/updateQuery", method = RequestMethod.PUT)
@@ -150,11 +150,12 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/loadChartData", method = RequestMethod.PUT)
     public @ResponseBody List<DashboardResponseDTO> loadChartData(@RequestBody DashboardQueryDTO request) {
-        LOGGER.info(userInfo.toString());
-        LOGGER.info(request.toString());
+//        LOGGER.info(userInfo.toString());
+//        LOGGER.info(request.toString());
         // Get all available charts
         // Get values per chart
-//        schedulerService.executeQuery(1);
+//        schedulerService.executeQuery(35);
+
 
         return Lists.newArrayList();
     }
