@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
@@ -28,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
@@ -41,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
@@ -71,7 +74,11 @@ import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
@@ -88,6 +95,8 @@ import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
@@ -98,6 +107,7 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.net.UnknownHostException;
 import java.sql.SQLException;
@@ -176,7 +186,20 @@ public class AuditService {
     private SecurityDAO securityDAO;
     
     @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
+    
+    @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private LocationService locationServiceService;
+    
+    @Autowired
+    private FactoryService factoryService;
+    
+    @Autowired
+    private FracasIdentifierService fracasIdentifierService;
+    
     
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -199,6 +222,7 @@ public class AuditService {
         MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
         response.setObjCommentText(memoResponse.getText());
         AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), businessUnits);
+        response.setAmType(amTypeRecord);
         response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
         response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
         response.setProcCodeTabVisible("T".equals(amTypeRecord.getShowTabProcessCode()));
@@ -231,6 +255,25 @@ public class AuditService {
             procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
             response.setAmAuditToProcTabDTO(procCodeTabDataList);
         }
+        
+        LocationCodeRequestDTO locationCodeRequestDTO = new LocationCodeRequestDTO();
+        locationCodeRequestDTO.setAppliesToAm("T");
+        locationCodeRequestDTO.setBusinessUnit(req.getBusinessUnit());
+        LocationCodeResponseListDTO locationResponseDTO = locationServiceService.getLocationCodesBasedOnModule(locationCodeRequestDTO);
+        response.setLocationCodesList(locationResponseDTO.getLocationCodesStringList());
+        
+        FactoryCodeListRequestDTO fdactoryCodeRequestDTO = new FactoryCodeListRequestDTO();
+        fdactoryCodeRequestDTO.setAppliesToAm("T");
+        fdactoryCodeRequestDTO.setBusinessUnit(req.getBusinessUnit());
+        FactoryCodeListResponseDTO factoryResponseDTO = factoryService.getFactoryCodesBasedOnModule(fdactoryCodeRequestDTO);
+        response.setFactoryCodesList(factoryResponseDTO.getFactoryCodesStringList());
+        
+        BaseRequestDTO baseRequestDTO = new BaseRequestDTO();
+        baseRequestDTO.setrStatus("A");
+        baseRequestDTO.setBusinessUnit(req.getBusinessUnit());
+        FracasIdentifierListResponseDTO fracasResponseDTO = fracasIdentifierService.getActiveorDeactiveFracasIdentifiersList(baseRequestDTO);
+        response.setFracasIdentifierList(fracasResponseDTO.getFracasIdentifierStringList());
+        
         //Do not lock if audit is readonly
         if(req.isLockRecord()){
             RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getAmSn(), "AM", req.getLoginId(), req.getBusinessUnit());
@@ -241,6 +284,57 @@ public class AuditService {
         }
         
         return response;
+    }
+    
+    public CreateOrUpdateAuditRequestDTO createOrUpdateNc(CreateOrUpdateAuditRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
+        CreateOrUpdateAuditRequestDTO request = req;
+        if(!StringHelper.isNullorEmpty(request.getAmRecord().getAuditType())){
+            AmRecord amRecord = null;
+            long amRecordPk = 0;
+            if(request.isIsAuditUpdating()){
+                amRecord = auditDAO.getAmRecord(request.getAmRecord().getAmsn(), userInfo.getBusinessUnit());
+                if(amRecord == null){
+                    req.setMessage("AUDIT_NOT_FOUND");
+                    req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return req;
+                }else{
+                    amRecordPk = amRecord.getAmRecordPk();
+                    request.getAmRecord().setRevision((amRecord.getRevision()+1));
+                }
+            }else if(request.isIsAuditCreating()){
+                amRecord = new AmRecord(); 
+            }
+            if(StringHelper.isNullorEmpty(request.getMessage())){
+                BeanUtils.copyProperties(request.getAmRecord(), amRecord, PropertyHelper.getNullPropertyNames(request.getAmRecord()));
+//                this.initializeOrUpdateNc(req, ncRecord);
+                if(amRecordPk != 0){
+                    amRecord.setAmRecordPk(amRecordPk);
+                }
+                amRecord.setDateModified(dateUtils.getCurrentDBDate());
+                if(request.isIsAuditCreating()){
+                    auditDAO.updateAmRecord(amRecord, true);
+                }
+                else if(request.isIsAuditUpdating()){
+                    auditDAO.updateAmRecord(amRecord, false);
+                }
+                req.setAmRecord(amRecord);
+                AuditIdentificationRequestDTO identificationRequestDTO = new AuditIdentificationRequestDTO();
+                identificationRequestDTO.setAmSn(amRecord.getAmsn());
+                identificationRequestDTO.setAuditTypeCode(amRecord.getAuditType());
+                identificationRequestDTO.setAuditTypeRev(amRecord.getAuditTypeRev());
+                identificationRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                identificationRequestDTO.setLockRecord(true);
+                identificationRequestDTO.setLoginId(userInfo.getLoginId());
+                AuditIdentificationResponseDTO identificationData = new AuditIdentificationResponseDTO();
+                identificationData = getAuditIdentification(identificationRequestDTO);
+                request.setAuditIdentificationData(identificationData);
+            }
+        }else{
+            req.setMessage("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK");
+            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } 
+        
+        return req;
     }
     
     public MemoResponseDTO getMemoText(MemoRequestDTO memoRequestDTO) {
@@ -657,7 +751,9 @@ public class AuditService {
         AmRecordAndDescriptionDTO amRecord = setDataIntoAuditIdentificationDTO(amRecordObj);
         AmType amTypeRecord  = auditDAO.getAmType(request.getAuditTypeCode(), request.getAuditTypeRev(), businessUnits);
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
-
+        Long amsn = amRecord.getAmsn();
+        List<Correct> caRecordsList = correctiveActionDAO.getListOfGeneratedLinkedCAsBasedOnModule("AM", amsn, userInfo.getBusinessUnit());
+        
         List<GSkillsToEmp> gSkillsToEmp = userDao.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit());
         List<GSkillsToEmpDTO> empSkillList = new ArrayList<>();
         for(GSkillsToEmp skill: gSkillsToEmp){
@@ -673,6 +769,7 @@ public class AuditService {
         response.setAuditRecord(amRecord);
         response.setCaPwadmin(caPwAdmin);
         response.setAmType(amTypeRecord);
+        response.setCaRecordsList(caRecordsList);
         
         AmTypeDTO amTypeDto = new AmTypeDTO();
         amTypeDto.setRequestPassFail(amTypeRecord.getReqPassFail());
@@ -711,7 +808,7 @@ public class AuditService {
         amRecord.setDateModified(currentDBDate);
         
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
-        isSuccess = auditDAO.updateAmRecord(amRecord);
+        isSuccess = auditDAO.updateAmRecord(amRecord, false);
         
         if(isSuccess){
             transactionManagementService = transactionManagementService.getInstance();

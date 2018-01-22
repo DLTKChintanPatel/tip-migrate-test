@@ -51,8 +51,19 @@ public class LocationService {
             module = "AM";
         }
         List<GLocationCodes> locations = locationDAO.getLocationCodesBasedOnModule(req.getBusinessUnit(), module);
-        response.setLocationCodesList(locations);
+        List<String> locationListOfStrings = getListOfLocdationCodesInString(locations);
+        response.setLocationCodesStringList(locationListOfStrings);
         return response;
+    }
+    
+    private List<String> getListOfLocdationCodesInString(List<GLocationCodes> locations){
+        List<String> locationCodesList = new ArrayList<>();
+        if(locations != null && !locations.isEmpty()){
+            for(GLocationCodes location: locations){
+                locationCodesList.add(location.getLocateCode());
+            }
+        }
+        return locationCodesList;
     }
  
 }

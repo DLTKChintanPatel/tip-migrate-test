@@ -15,6 +15,7 @@ import java.util.List;
  */
 public class FactoryCodeListResponseDTO extends BaseDTO{
     private List<GFactoryCode> gFactoryCodesList;
+    private List<String> factoryCodesStringList;
 
     public List<GFactoryCode> getgFactoryCodesList() {
         return gFactoryCodesList;
@@ -22,6 +23,14 @@ public class FactoryCodeListResponseDTO extends BaseDTO{
 
     public void setgFactoryCodesList(List<GFactoryCode> gFactoryCodesList) {
         this.gFactoryCodesList = gFactoryCodesList;
+    }
+
+    public List<String> getFactoryCodesStringList() {
+        return factoryCodesStringList;
+    }
+
+    public void setFactoryCodesStringList(List<String> factoryCodesStringList) {
+        this.factoryCodesStringList = factoryCodesStringList;
     }
     
     
