@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
  
+import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
@@ -34,7 +35,8 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private List<DashboardFieldDTO> fields;
     private Map<String, List<FieldOperatorDTO>> fieldOperators;
     private List<QueryTypeDTO> queryTypes;
-    private List<Integer> columnList;
+    private List<Long> columnList;
+    private List<QueryCriteria> conditions;
     
     private String queryType;
     
@@ -182,12 +184,21 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.queryType = queryType;
     }    
 
-    public List<Integer> getColumnList() {
+    public List<Long> getColumnList() {
         return columnList;
     }
 
-    public void setColumnList(List<Integer> columnList) {
+    public void setColumnList(List<Long> columnList) {
         this.columnList = columnList;
     }
+
+    public List<QueryCriteria> getConditions() {
+        return conditions;
+    }
+
+    public void setConditions(List<QueryCriteria> conditions) {
+        this.conditions = conditions;
+    }
+    
     
 }

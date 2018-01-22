@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.beust.jcommander.internal.Maps;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ser.std.MapSerializer;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
@@ -14,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.Query;
 import static com.tiptech.tipqaservices.service.DashboardService.LOGGER;
 import com.tiptech.tipqaservices.util.QueryExecutor;
@@ -63,14 +65,15 @@ public class SchedulerService {
     @Autowired
     SimpleTriggerFactoryBean stFactoryBean;
       
-    
+    @Autowired
+    QueryService queryService;
     
     public void executeQuery(long itemId){
         LOGGER.info("Executing query with item id:: " + itemId);
         GDashboardConfigWeb request = gDashboardConfigWebDAO.getDashboardQuery(itemId);
         String queryClob = null;
         try {
-//            queryClob = request.getQuery().getSubString(1, (int)request.getQuery().length());
+            queryClob = request.getQuery().getSubString(1, (int)request.getQuery().length());
         } catch (Exception e) {
             //TODOs Need to decide appropriate action in this case
             LOGGER.error("Error reading query for scheduled execution.", e);
@@ -79,37 +82,62 @@ public class SchedulerService {
         
         LOGGER.info("Query clob is " + queryClob);
         
-//        StringReader sr = new StringReader(queryClob);
-//        ObjectMapper objectMapper = new ObjectMapper();
-//        try {
-//            Query q = objectMapper.readValue(sr, Query.class);
-    //        q.getColumns()
-    //                .stream()
-    //                .map(column -> queryDAO.getFieldById(column).getDbField())
-    //                .map(field -> formatQuery(field))
-    //                .map(query -> gDashboardConfigWebDAO.executeQuery(query))
-    //                .map(record -> gDashboardConfigWebDAO.saveDashboardValue(itemId, column, record));
+        StringReader sr = new StringReader(queryClob);
+        ObjectMapper objectMapper = new ObjectMapper();
+        try {
+            Query q = objectMapper.readValue(sr, Query.class);
+            q.setColumns(q.getColumnList());
+//            q.getColumns()
+//                    .stream()
+//                    .map(column -> queryDAO.getFieldById(column).getDbField())
+//                    .map(field -> formatQuery(field))
+//                    .map(query -> gDashboardConfigWebDAO.executeQuery(query))
+//                    .map(record -> gDashboardConfigWebDAO.saveDashboardValue(itemId, column, record));
 
-//            for (Long columnId : q.getColumns()) {
-//                String column = queryDAO.getFieldById(columnId).getDbField();
-//                String query = formatQuery(column);
+            for (Long columnId : q.getColumns()) {
+                String column = queryDAO.getFieldById(columnId).getDbField();
+                try {    
+                    String query = formatQuery(q, column);
+                    LOGGER.info("Query formed :: \n" + query);
+                } catch (Exception e) {
+                    LOGGER.info("Exception parsing conditions json");
+                }
+                
 //                List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
 //                gDashboardConfigWebDAO.saveDashboardValue(itemId, column, response);
-//            }
+            }
         
          
         
-//        } catch (IOException e) {
-//            
-//        }
+        } catch (IOException e) {
+            
+        }
+        
+
+
         scheduleExecution(request);
     }
     
-    private String formatQuery(String column) {
-        String query = null;
+    private String formatQuery(Query q, String column) throws JsonProcessingException {
+        StringBuilder query = new StringBuilder(2048);
+        String tableName = column.split("[.]")[0];
         
+        QueryOptionsDTO queryOptions = queryService.processQuery(q.getQueryType(), new ObjectMapper().writeValueAsString(q));
         
-        return query;
+        query.append("SELECT DISTINCT( " + column + "), (SELECT COUNT(*) FROM " + tableName);
+        for ( String join : queryOptions.getJoins() ) {
+            query.append(join);
+            query.append("\n");
+        }
+        
+        query.append("WHERE ");
+        
+        for ( String crit : queryOptions.getCriteria() ) {
+            query.append(crit);
+            query.append("\n");
+        }
+        
+        return query.toString();
     }
     
     private void scheduleExecution(GDashboardConfigWeb request) {
