@@ -6,15 +6,22 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.beust.jcommander.internal.Lists;
+import com.beust.jcommander.internal.Maps;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 import org.hibernate.Criteria;
 import org.hibernate.Hibernate;
+import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -43,7 +50,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         userQuery.setAlarmLow(request.getLowAlarm());
         userQuery.setDateModified(new Date());
         userQuery.setDescription("");
-        userQuery.setDrillDownTable("");
+        userQuery.setDrilldownTable("");
         userQuery.setQuery(Hibernate.getLobCreator(session).createClob(request.getSqlQuery()));
         userQuery.setWhoModified(request.getLastModifiedBy());
         userQuery.setScheduleInterval(request.getFrequency());
@@ -67,12 +74,12 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     }
     
     
-    public int deactivateDashboardWebQuery(String query) {
+    public long deactivateDashboardWebQuery(long queryId) {
         //TODO should work on item_id ideally
         
         Session session = sessionFactory.getCurrentSession();
-        GDashboardConfigWeb gDashboardConfigWeb = getDashboardQuery(query);
-        gDashboardConfigWeb.setrStatus("l");
+        GDashboardConfigWeb gDashboardConfigWeb = getDashboardQuery(queryId);
+        gDashboardConfigWeb.setrStatus("N");
 
         session.update(gDashboardConfigWeb);
         
@@ -110,25 +117,106 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 //                    " WHERE G_DASHBOARD_USER_WEB.LOGINID = ':loginId'\n" +
 //                    " AND G_DASHBOARD_USER_WEB.BUSINESS_UNIT = :businessUnit \n" +
 //                    " ORDER BY DISPLAY_ORDER");
-            
+        
+        //addOrder(Order.asc("rStatus"))
         return sessionFactory.getCurrentSession().createCriteria(GDashboardConfigWeb.class).list();
+        		
     }
     
-    public long executeQuery(String query) {
+    public List<Object[]> executeQuery(String query) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append(query);
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-        return (Long)sqlQuery.uniqueResult();
+        return sqlQuery.list();
     }
     
-    public void saveDashboardValue(long itemId, long value) {
+    public void saveDashboardValue(long itemId, String fieldName, List<Object[]> records) {
+        
         GDashboardValueWeb valueWeb = new GDashboardValueWeb();
         valueWeb.setItemId(itemId);
         valueWeb.setSnapshotDatetime(utilDAO.getDBCurrentDate());
-        valueWeb.setValue(value);
-        
+        valueWeb.setValue((long)records.size());
+        valueWeb.setDrilldownValue(Hibernate.getLobCreator(sessionFactory.getCurrentSession()).createClob(records.toString()));
+        valueWeb.setFieldName(fieldName);
+                
         saveOrUpdate(valueWeb);
         return;
     }
+
+	public GDashboardConfigWeb getQuery(long dashboardConfigWebPk) {
+		Session session = sessionFactory.getCurrentSession();
+		Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
+				.add(Restrictions.eq("gDashboardConfigWebPk", dashboardConfigWebPk));
+		return (GDashboardConfigWeb)cr.uniqueResult();
+
+	}
+
+        public boolean saveQuery(String loginId, DashboardQueryDTO query) {
+            GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
+            gDashboardConfigWeb.setScheduleInterval(query.getScheduleInterval());
+            gDashboardConfigWeb.setScheduleIntervalTime(String.valueOf(query.getScheduleIntervalTime()));
+            gDashboardConfigWeb.setScheduleType(query.getScheduleType());
+            gDashboardConfigWeb.setDescription(query.getDescription());
+            gDashboardConfigWeb.setrStatus("Y");
+//            gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
+            gDashboardConfigWeb.setWhoModified(loginId);
+            Map<String, Object> queryMap = Maps.newHashMap();
+            if (query.getConditions() != null) {
+                queryMap.put("conditions", query.getConditions().toString());
+            }
+            queryMap.put("queryType", query.getQueryType());
+            queryMap.put("columnList", query.getColumnList());
+
+            try {
+                gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+                        .createClob( new ObjectMapper().writeValueAsString(queryMap)));
+                
+                
+            } catch (Exception e) {
+                System.out.println("Error creating json for query clob");
+                e.printStackTrace();
+            }
+            try {
+                return saveOrUpdate(gDashboardConfigWeb);
+            } catch (Exception e) {
+                System.out.println("Error saving dataset....");
+                e.printStackTrace();
+            }
+            return false;
+        }
+
+	public boolean updateUserQuery(DashboardQueryDTO query, String loginId, long getgDashboardConfigWebPk) {
+            GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
+            gDashboardConfigWeb.setgDashboardConfigWebPk(getgDashboardConfigWebPk);
+            gDashboardConfigWeb.setItemId(query.getQueryId());
+//		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
+//		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
+//		gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
+//		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
+//		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
+//		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
+            gDashboardConfigWeb.setrStatus("Y");
+            gDashboardConfigWeb.setScheduleInterval(query.getScheduleInterval());
+            gDashboardConfigWeb.setScheduleIntervalTime(String.valueOf(query.getScheduleIntervalTime()));
+            gDashboardConfigWeb.setScheduleType(query.getScheduleType());
+            gDashboardConfigWeb.setDescription(query.getDescription());
+            gDashboardConfigWeb.setWhoModified(loginId);
+            Map<String, Object> queryMap = Maps.newHashMap();
+            if (query.getConditions() != null) {
+                queryMap.put("conditions", query.getConditions().toString());
+            }
+            queryMap.put("queryType", query.getQueryType());
+            queryMap.put("columnList", query.getColumnList());
+
+            try {
+                gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+                        .createClob(new ObjectMapper().writeValueAsString(queryMap)));
+            } catch (Exception e) {
+                System.out.println("Error creating json for query clob");
+                e.printStackTrace();
+            }
+            
+            return saveOrUpdate(gDashboardConfigWeb);
+	}
 }   

@@ -4,9 +4,9 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
-import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+ 
 import java.io.Serializable;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -16,10 +16,14 @@ import java.util.Map;
  */
 public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private String query;
-    private int itemId;
-    private int gDashboardConfigWebPk;
+    private long itemId;
+    private long gDashboardConfigWebPk;
     private String description;
-
+    private Date lastModified;
+    private String scheduleType;
+    private String scheduleInterval;
+    private String scheduleIntervalTime;
+    
     private Long chartId;
     private String chartName;
     private Long queryId;
@@ -29,7 +33,10 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     
     private List<DashboardFieldDTO> fields;
     private Map<String, List<FieldOperatorDTO>> fieldOperators;
-    private List<String> queryTypes;
+    private List<QueryTypeDTO> queryTypes;
+    private List<Integer> columnList;
+    
+    private String queryType;
     
     public String getQuery() {
         return query;
@@ -39,19 +46,19 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.query = query;
     }
 
-    public int getItemId() {
+    public long getItemId() {
         return itemId;
     }
 
-    public void setItemId(int itemId) {
+    public void setItemId(long itemId) {
         this.itemId = itemId;
     }
 
-    public int getgDashboardConfigWebPk() {
+    public long getgDashboardConfigWebPk() {
         return gDashboardConfigWebPk;
     }
 
-    public void setgDashboardConfigWebPk(int gDashboardConfigWebPk) {
+    public void setgDashboardConfigWebPk(long gDashboardConfigWebPk) {
         this.gDashboardConfigWebPk = gDashboardConfigWebPk;
     }
 
@@ -127,15 +134,60 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.fieldOperators = fieldOperators;
     }
 
-    public List<String> getQueryTypes() {
+    public List<QueryTypeDTO> getQueryTypes() {
         return queryTypes;
     }
 
-    public void setQueryTypes(List<String> queryTypes) {
+    public void setQueryTypes(List<QueryTypeDTO> queryTypes) {
         this.queryTypes = queryTypes;
     }
-    
-    
-    
+
+    public Date getLastModified() {
+        return lastModified;
+    }
+
+    public void setLastModified(Date lastModified) {
+        this.lastModified = lastModified;
+    }
+
+    public String getScheduleType() {
+        return scheduleType;
+    }
+
+    public void setScheduleType(String scheduleType) {
+        this.scheduleType = scheduleType;
+    }
+
+    public String getScheduleInterval() {
+        return scheduleInterval;
+    }
+
+    public void setScheduleInterval(String scheduleInterval) {
+        this.scheduleInterval = scheduleInterval;
+    }
+
+    public String getScheduleIntervalTime() {
+        return scheduleIntervalTime;
+    }
+
+    public void setScheduleIntervalTime(String scheduleIntervalTime) {
+        this.scheduleIntervalTime = scheduleIntervalTime;
+    }
+
+    public String getQueryType() {
+        return queryType;
+    }
+
+    public void setQueryType(String queryType) {
+        this.queryType = queryType;
+    }    
+
+    public List<Integer> getColumnList() {
+        return columnList;
+    }
+
+    public void setColumnList(List<Integer> columnList) {
+        this.columnList = columnList;
+    }
     
 }

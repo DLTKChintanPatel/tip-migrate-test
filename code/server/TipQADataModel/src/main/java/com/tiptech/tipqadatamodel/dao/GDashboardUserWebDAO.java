@@ -18,15 +18,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GDashboardUserWebDAO extends BaseDAO {
     
-    public boolean deleteRecordFromUserWeb(int itemId) {
+    public boolean deleteRecordFromUserWeb(long itemId) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("DELETE FROM G_DASHBOARD_USER_WEB ");
         sql.append("WHERE ITEM_ID = :itemId ");
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("itemId", itemId);
-        int result = query.executeUpdate();
-        return result > 0;
+        return query.executeUpdate() > 0;
     }
     
 }

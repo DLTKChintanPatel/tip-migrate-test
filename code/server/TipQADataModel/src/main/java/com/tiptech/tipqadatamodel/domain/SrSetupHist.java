@@ -145,6 +145,8 @@ public class SrSetupHist  implements java.io.Serializable {
      private Long poDelivPieces;
      private Long poDelivLots;
      private Long srSetupPk;
+     private String defaultInternalContact1;
+     private String defaultInternalContact2;
 
     public SrSetupHist() {
     }
@@ -180,7 +182,7 @@ public class SrSetupHist  implements java.io.Serializable {
         this.lowRatingDisableSkipLot = lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = lowRatingResetQualLots;
     }
-    public SrSetupHist(long srSetupHistPk, String useNcCcaCode, String useNcScales, String dateForDelivery, BigDecimal FBussCode, BigDecimal FLaborType, BigDecimal FQualityRate, BigDecimal FDeliveryRate, BigDecimal FPriceRate, BigDecimal FOtherRate, BigDecimal RBussCode, BigDecimal RLaborType, BigDecimal RQualityRate, BigDecimal RDeliveryRate, BigDecimal RPriceRate, BigDecimal ROtherRate, BigDecimal RRiDel, BigDecimal RRiQual, BigDecimal RNcRec, BigDecimal RNcProd, BigDecimal RCa, BigDecimal QBussCode, BigDecimal QLaborType, BigDecimal QQualityRate, BigDecimal QDeliveryRate, BigDecimal QPriceRate, BigDecimal QOtherRate, BigDecimal QRiDel, BigDecimal QRiQual, BigDecimal QNcRec, BigDecimal QNcProd, BigDecimal QCa, BigDecimal caPoints, BigDecimal caLatePoints, String caAllowNegative, BigDecimal caLateFlwPnts, Long riWeightLots, Long riWeightPieces, Long ncpWeightLots, Long ncpWeightPieces, Long ncrWeightLots, Long ncrWeightPieces, String ncDetailsOnLett, Long valueForNoActiv, Long valueForNoRecpt, String menucopyright, Long earlyShipDays, Long lateShipDays, String rtngTypeOnLett, String suplStatForCalc, String riDeliveryDate, String winOrScaleDel, Date revisionDate, String revisedBy, BigDecimal certCreditAmount, Long certCreditPercnt, String bidcalcUseRate, Long riDelivPieces, Long riDelivLots, Long gblDlvrPrfmTrgt, Long gblQltyPrfmTrgt, String pnValidate, String qualUsesDateRec, String caStatusRate, String useWorkDays, String srCertFromSmPn, String useCaCcaCode, Long valueForNoMonth, String recalcCaDateReq, String businessUnit, String ncAllowNegative, String calcActiveOrCal, String alwNcpcsGtNcqty, long valueForDormant, String nullDateOntime, Long dormantInactiveMonths, String capabilityValidate, Long commentsMtsn, long attachmentGrp, String srCategory, String srCategoryDesc, String RStatus, long srCategoryRev, String carryoverForNoActiv, String carryoverForNoRecpt, String ratingAlertUser, String alertUseRate, BigDecimal alertRatingPercnt, String vendorTypeValidate, String commodityValidate, String excludeReceiversWithBuyer, String useInSkipLot, Long skipLotRequiredRating, String skipLotUseRating, Long skipFrequency, Long qualLotsReq, Long overrideDays, String lowRatingDisableSkipLot, String lowRatingResetQualLots, String partStatusEffectiveFrom, String partStatusEffectiveTo, Long srSetupPk) {
+    public SrSetupHist(long srSetupHistPk, String useNcCcaCode, String useNcScales, String dateForDelivery, BigDecimal FBussCode, BigDecimal FLaborType, BigDecimal FQualityRate, BigDecimal FDeliveryRate, BigDecimal FPriceRate, BigDecimal FOtherRate, BigDecimal RBussCode, BigDecimal RLaborType, BigDecimal RQualityRate, BigDecimal RDeliveryRate, BigDecimal RPriceRate, BigDecimal ROtherRate, BigDecimal RRiDel, BigDecimal RRiQual, BigDecimal RNcRec, BigDecimal RNcProd, BigDecimal RCa, BigDecimal QBussCode, BigDecimal QLaborType, BigDecimal QQualityRate, BigDecimal QDeliveryRate, BigDecimal QPriceRate, BigDecimal QOtherRate, BigDecimal QRiDel, BigDecimal QRiQual, BigDecimal QNcRec, BigDecimal QNcProd, BigDecimal QCa, BigDecimal caPoints, BigDecimal caLatePoints, String caAllowNegative, BigDecimal caLateFlwPnts, Long riWeightLots, Long riWeightPieces, Long ncpWeightLots, Long ncpWeightPieces, Long ncrWeightLots, Long ncrWeightPieces, String ncDetailsOnLett, Long valueForNoActiv, Long valueForNoRecpt, String menucopyright, Long earlyShipDays, Long lateShipDays, String rtngTypeOnLett, String suplStatForCalc, String riDeliveryDate, String winOrScaleDel, Date revisionDate, String revisedBy, BigDecimal certCreditAmount, Long certCreditPercnt, String bidcalcUseRate, Long riDelivPieces, Long riDelivLots, Long gblDlvrPrfmTrgt, Long gblQltyPrfmTrgt, String pnValidate, String qualUsesDateRec, String caStatusRate, String useWorkDays, String srCertFromSmPn, String useCaCcaCode, Long valueForNoMonth, String recalcCaDateReq, String businessUnit, String ncAllowNegative, String calcActiveOrCal, String alwNcpcsGtNcqty, long valueForDormant, String nullDateOntime, Long dormantInactiveMonths, String capabilityValidate, Long commentsMtsn, long attachmentGrp, String srCategory, String srCategoryDesc, String RStatus, long srCategoryRev, String carryoverForNoActiv, String carryoverForNoRecpt, String ratingAlertUser, String alertUseRate, BigDecimal alertRatingPercnt, String vendorTypeValidate, String commodityValidate, String excludeReceiversWithBuyer, String useInSkipLot, Long skipLotRequiredRating, String skipLotUseRating, Long skipFrequency, Long qualLotsReq, Long overrideDays, String lowRatingDisableSkipLot, String lowRatingResetQualLots, String partStatusEffectiveFrom, String partStatusEffectiveTo, Long srSetupPk, String defaultInternalContact1, String defaultInternalContact2) {
        this.srSetupHistPk = srSetupHistPk;
        this.useNcCcaCode = useNcCcaCode;
        this.useNcScales = useNcScales;
@@ -283,6 +285,8 @@ public class SrSetupHist  implements java.io.Serializable {
        this.partStatusEffectiveFrom = partStatusEffectiveFrom;
        this.partStatusEffectiveTo = partStatusEffectiveTo;
        this.srSetupPk = srSetupPk;
+       this.defaultInternalContact1 = defaultInternalContact1;
+       this.defaultInternalContact2 = defaultInternalContact2;
     }
    
     public long getSrSetupHistPk() {
@@ -1207,6 +1211,23 @@ public class SrSetupHist  implements java.io.Serializable {
     public void setPoDelivLots(Long poDelivLots) {
         this.poDelivLots = poDelivLots;
     }
+
+    public String getDefaultInternalContact1() {
+        return defaultInternalContact1;
+    }
+
+    public void setDefaultInternalContact1(String defaultInternalContact1) {
+        this.defaultInternalContact1 = defaultInternalContact1;
+    }
+
+    public String getDefaultInternalContact2() {
+        return defaultInternalContact2;
+    }
+
+    public void setDefaultInternalContact2(String defaultInternalContact2) {
+        this.defaultInternalContact2 = defaultInternalContact2;
+    }
+    
 }
 
 

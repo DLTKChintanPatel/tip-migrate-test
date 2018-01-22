@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
+import com.tiptech.tipqadatamodel.dto.QueryTypeDTO;
+import com.tiptech.tipqadatamodel.util.QueryProcess;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

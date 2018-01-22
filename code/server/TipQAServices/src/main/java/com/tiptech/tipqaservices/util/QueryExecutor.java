@@ -13,6 +13,8 @@ import org.quartz.Job;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.quartz.QuartzJobBean;
+import org.springframework.stereotype.Component;
 //import org.springframework.scheduling.quartz.QuartzJobBean;
 
 
@@ -20,12 +22,13 @@ import org.springframework.beans.factory.annotation.Autowired;
  *
  * @author prashant
  */
+@Component
 @DisallowConcurrentExecution
-public class QueryExecutor {
+public class QueryExecutor extends QuartzJobBean{
     @Autowired
     SchedulerService schedulerService;
            
-    
+    @Override
     protected void executeInternal(JobExecutionContext context) throws JobExecutionException {        
         Map<String, Object> data = context.getJobDetail().getJobDataMap();        
         schedulerService.executeQuery((Long)data.get("itemId"));

@@ -381,24 +381,7 @@ public class SupplierMasterService {
         
         return temp;
     }    
-    
-    
-    public SrConfigurationResponseDTO getSrConfigurationDetails(SrConfigurationRequestDTO req){
-        
-        SrConfigurationResponseDTO temp = new SrConfigurationResponseDTO();
-        SrConfiguration config = srConfigurationDAO.getSrConfigurationDetails(req.getSrCategory(), req.getBusinessUnit());
-        temp.setDfltIntQualContactApprvlGroup(config.getDfltIntQualContactApprvlGroup());
-        temp.setDfltIntQualContactLoginId(config.getDfltIntQualContactLoginId());
-        temp.setSrCategory(config.getSrCategory());
-        temp.setBusinessUnit(config.getBusinessUnit());
-        temp.setSrCategoryRev(config.getSrCategoryRev());
-        
-        return temp;
-    }    
-    
-    
-    
-   
+       
     private void initializeOrUpdateSM(SmCreateOrUpdateRequestDTO req, GVendor smRecord){
         
             if("T".equalsIgnoreCase(req.getIsSmCreating())){

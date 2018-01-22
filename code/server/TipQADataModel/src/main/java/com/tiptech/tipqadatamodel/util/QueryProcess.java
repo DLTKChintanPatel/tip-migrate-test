@@ -5,8 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import com.beust.jcommander.internal.Maps;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryTypeDTO;
 import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -15,6 +17,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Level;
 
@@ -27,6 +30,9 @@ public final class QueryProcess {
     private static final Map<String,String> columnInfo;
     private static final Map<String,String> opInfo;
     private static final Map<String,String> joinInfo;
+    private static final Map<String,String> queryTypes;
+    
+    
     static {
         Map<String,String> tempInfo = new HashMap();
         tempInfo.put("1", "G_VENDOR.V_NAME");
@@ -83,6 +89,14 @@ public final class QueryProcess {
         tempInfo.put("SR_PART_NUMBER_STATUS", "");
         tempInfo.put("G_VENDOR_SITES", "INNER JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) AND (G_VENDOR_SITES.R_STATUS = 'A')");
         joinInfo = Collections.unmodifiableMap(tempInfo);
+        
+        tempInfo = Maps.newHashMap();
+        tempInfo.put("NC", "Nonconformance");
+        tempInfo.put("AM", "Audit Management");
+        tempInfo.put("CA", "Corrective Action");
+        tempInfo.put("SI", "Source Inspection");
+        tempInfo.put("SM", "Supplier Master");
+        queryTypes = Collections.unmodifiableMap(tempInfo);
     }
     
     public static QueryOptionsDTO buildOptions(String options) {
@@ -167,5 +181,12 @@ public final class QueryProcess {
         }
         
         return sql.toString();
+    }
+    
+    public static List<QueryTypeDTO> getQueryTypes() {
+        return queryTypes.entrySet()
+                .stream()
+                .map(entry -> new QueryTypeDTO(entry.getKey(), entry.getValue()))
+                .collect(Collectors.toList());
     }
 }
