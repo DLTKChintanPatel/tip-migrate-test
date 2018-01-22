@@ -115,7 +115,32 @@ class DataManagerController extends ComponentController {
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
-    }       
+    }
+
+    isAddDataSetModalSubmitBtnDisabled() {
+        // return !!this.addDataSet.title && !!this.addChart.chartType ? false : true;
+        var isDisabled = !!this.addDataSet.dataSetName &&
+                !!this.addDataSet.dataSource &&
+                !!this.addDataSet.updateFrequency &&
+                (this.addDataSet.selectedColumns && this.addDataSet.selectedColumns.length) ? false: true;
+
+        if (!isDisabled && this.addDataSet.updateFrequency === 'custom') {
+            isDisabled = !!this.addDataSet.customFrequencyType && 
+                !!this.addDataSet.customFrequencyNumber ? false : true;
+            try {
+                var n = parseInt(this.addDataSet.customFrequencyNumber);
+                if (n > 0) {
+                    isDisabled = false;
+                } else {
+                    isDisabled = true;
+                }
+            } catch (e) {
+                isDisabled = true;
+            }
+        }
+
+        return isDisabled;
+    }
 
     getDataManagerGridConfig(vari){
         let self = this;

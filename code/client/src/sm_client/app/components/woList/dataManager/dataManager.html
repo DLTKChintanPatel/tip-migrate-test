@@ -111,7 +111,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUpdateDataSet();">{{ vm.vari[0].SAVE }}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUpdateDataSet();" ng-class="{ 'disable-cursor': vm.isAddDataSetModalSubmitBtnDisabled() }"  ng-disabled="vm.isAddDataSetModalSubmitBtnDisabled();">{{ vm.vari[0].SAVE }}</button>
             </div>
         </div>
     </div>

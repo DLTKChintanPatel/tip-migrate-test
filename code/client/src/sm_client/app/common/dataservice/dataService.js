@@ -2088,6 +2088,26 @@ class DataService {
         return this.doPut("dashboard/saveChart", params);
     }
 
+    addChartToDashboard(params) {
+        return this.doPut('dashboard/addChartToDashboard', params);
+    }
+
+    removeChartFromDashboard(params) {
+        return this.doPost("dashboard/removeChartFromDashboard", params);
+    }
+
+    assignChartToDashboard(params) {
+        return this.doPost("dashboard/assignChartToDashboard", params);
+    }
+
+    refreshChart(params) {
+        return this.doPost("dashboard/refreshChart", params);
+    }
+
+    loadChartData(params) {
+        return this.doPost("dashboard/loadChartData", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

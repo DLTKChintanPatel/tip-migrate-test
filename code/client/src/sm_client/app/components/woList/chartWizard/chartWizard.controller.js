@@ -250,6 +250,39 @@ class ChartWizardController extends ComponentController {
     saveChart() {
         this.dataService.saveChart({ chartName: 'Dummy Chart', queryType: 'NC', chartType: 'bar' }).then(data => { });
     }
+    
+    addChartToDashboard() {
+        this.dataService.addChartToDashboard({
+            chartId: 1,
+            userType: 'INTERNAL'
+        }).then(data => { });
+    }
+
+    removeChartFromDashboard() {
+        this.dataService.removeChartFromDashboard({
+            chartId: 1,
+            userType: 'INTERNAL'
+        }).then(data => { });
+    }
+
+    assignChartToDashboard() {
+        this.dataService.assignChartToDashboard({
+            chartId: 1,
+            userType: 'INTERNAL'
+        }).then(data => { });
+    }
+
+    refreshChart() {
+        this.dataService.refreshChart({
+            chartId: 1
+        }).then(data => { });
+    }
+
+    loadChartData() {
+        this.dataService.loadChartData({
+            userType: 'INTERNAL'
+        }).then(data => { });
+    }
 
 }
 export default ChartWizardController;
