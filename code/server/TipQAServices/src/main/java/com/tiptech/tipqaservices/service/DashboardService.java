@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
+import com.tiptech.tipqadatamodel.util.Query;
 
 import java.io.File;
 import java.sql.SQLException;
@@ -300,10 +301,12 @@ public class DashboardService {
                         String query = gDashBoardConfigWeb.getQuery().getSubString(1, (int)gDashBoardConfigWeb.getQuery().length());
                         LOGGER.info("Query found::" + query);
                         
-                        Map<String, Object> queryData = new ObjectMapper().configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true).readValue(query, HashMap.class);
-                        dashboardResponseDTO.setQueryType(queryData.get("queryType").toString());
-                        dashboardResponseDTO.setColumnList((List<Integer>)queryData.get("columnList"));
-//                           System.out.println((List<Long>)queryData.get("columnList"));
+                        Query queryObj = new ObjectMapper().readValue(query, Query.class);
+                        
+                        dashboardResponseDTO.setColumnList(queryObj.getColumnList());
+                        dashboardResponseDTO.setQueryType(queryObj.getQueryType());
+                        dashboardResponseDTO.setConditions(queryObj.getConditions());
+                        
                     } catch (Exception e) {
                         LOGGER.info("Error reading query", e);
                     }

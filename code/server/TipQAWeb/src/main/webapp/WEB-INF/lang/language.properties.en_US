@@ -116,6 +116,8 @@ ITEM_TYPE = Item Type
 ENGINEERING = Engineering
 MANUFACTURING = Manufacturing
 PHANTOM = Phantom
+SAVE_BEFORE_REASSIGN = Please save your record before reassigning.
+RECORD_REASSIGNED = Record has been reassigned to 
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -153,9 +155,7 @@ DATE_APPROVED_FROM = Date Approved From
 DATE_APPROVED_TO = Date Approved To
 AUDITED_BY = Audited By
 SELECT_STANDARD_TEXT = Select standard text
-
-
-
+NO_DEFAULT_CONTACT = No Default Contact found.
 
 #SrCategorySetup
 #supplierCategory.html
@@ -1617,6 +1617,7 @@ DELETE_DATASET_TITLE = Delete Dataset
 DELETE_DATASET_DESCRIPTION = Are you sure you want to delete the Dataset?
 DELETE = Delete
 EDIT = Edit
+SELECT_DATASOURCE_TO_CONFIGURE_SECTION = Please select a Data Source to configure this section
 
 ##Warning Error Text
 # CA

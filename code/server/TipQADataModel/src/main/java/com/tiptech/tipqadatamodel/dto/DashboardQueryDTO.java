@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -55,7 +56,7 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     int scheduleIntervalTime;
     List<Integer> columnList;
     String description;
-    List<String> conditions;    
+    List<Map<String, Object>> conditions;    
         
     public Long getgDashboardChartPK() {
 		return gDashboardChartPK;
@@ -320,11 +321,11 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
         this.description = description;
     }
 
-    public List<String> getConditions() {
+    public List<Map<String, Object>> getConditions() {
         return conditions;
     }
 
-    public void setConditions(List<String> conditions) {
+    public void setConditions(List<Map<String, Object>> conditions) {
         this.conditions = conditions;
     }
 
@@ -335,7 +336,6 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     public void setItemId(Long itemId) {
         this.itemId = itemId;
     }
-    
     
     
     @Override

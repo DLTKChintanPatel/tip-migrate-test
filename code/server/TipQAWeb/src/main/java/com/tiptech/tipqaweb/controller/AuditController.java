@@ -48,6 +48,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
@@ -216,12 +217,12 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/reassign", method = RequestMethod.PUT)
-    public @ResponseBody AuditSaveResponseDTO getAuditMemoText(@RequestBody ReassignAuditRequestDTO req, HttpServletRequest httpReq){
-        AuditSaveResponseDTO response = null;
+    public @ResponseBody ReassignAuditResponseDTO reassignAudit(@RequestBody ReassignAuditRequestDTO req, HttpServletRequest httpReq){
+        ReassignAuditResponseDTO response = null;
         try {
             response = auditService.reassignAudit(req, httpReq.getRemoteHost());
         } catch (Exception e) {
-            response = new AuditSaveResponseDTO();
+            response = new ReassignAuditResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

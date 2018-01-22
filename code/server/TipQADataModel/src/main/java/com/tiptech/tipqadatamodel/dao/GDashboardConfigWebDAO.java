@@ -15,6 +15,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Hibernate;
 import org.hibernate.Query;
@@ -37,6 +39,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     
     @Autowired
     UtilDAO utilDAO;
+    
+    final static Logger LOGGER = LogManager.getLogger(GDashboardConfigWebDAO.class);
     
     @Deprecated
     public void createUserQuery(DashboardQueryDTO request) {
@@ -163,7 +167,11 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             gDashboardConfigWeb.setWhoModified(loginId);
             Map<String, Object> queryMap = Maps.newHashMap();
             if (query.getConditions() != null) {
-                queryMap.put("conditions", query.getConditions().toString());
+                try {
+                    queryMap.put("conditions", query.getConditions());
+                } catch (Exception e) {
+                    LOGGER.info("Error writeing 'conditions' as clob/string ", e);
+                }
             }
             queryMap.put("queryType", query.getQueryType());
             queryMap.put("columnList", query.getColumnList());
@@ -171,17 +179,14 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             try {
                 gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
                         .createClob( new ObjectMapper().writeValueAsString(queryMap)));
-                
-                
             } catch (Exception e) {
-                System.out.println("Error creating json for query clob");
-                e.printStackTrace();
+                LOGGER.error("Error creating json for query clob", e);
             }
             try {
                 return saveOrUpdate(gDashboardConfigWeb);
             } catch (Exception e) {
-                System.out.println("Error saving dataset....");
-                e.printStackTrace();
+                LOGGER.error("Error saving dataset", e);
+                
             }
             return false;
         }
@@ -204,7 +209,11 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             gDashboardConfigWeb.setWhoModified(loginId);
             Map<String, Object> queryMap = Maps.newHashMap();
             if (query.getConditions() != null) {
-                queryMap.put("conditions", query.getConditions().toString());
+                try {
+                    queryMap.put("conditions", query.getConditions());
+                } catch (Exception e) {
+                    LOGGER.error("Error writeing 'conditions' as clob/string ", e);
+                }
             }
             queryMap.put("queryType", query.getQueryType());
             queryMap.put("columnList", query.getColumnList());
@@ -213,8 +222,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
                 gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
                         .createClob(new ObjectMapper().writeValueAsString(queryMap)));
             } catch (Exception e) {
-                System.out.println("Error creating json for query clob");
-                e.printStackTrace();
+                LOGGER.error("Error creating json for query clob", e);
+                
             }
             
             return saveOrUpdate(gDashboardConfigWeb);

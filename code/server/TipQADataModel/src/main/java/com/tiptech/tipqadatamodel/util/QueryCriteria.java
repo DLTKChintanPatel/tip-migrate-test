@@ -5,12 +5,14 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.util.List;
 
 /**
  *
  * @author pkk
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class QueryCriteria {
     private String columnValue;
     private String operationValue;

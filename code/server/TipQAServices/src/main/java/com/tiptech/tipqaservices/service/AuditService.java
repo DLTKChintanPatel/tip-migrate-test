@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
@@ -35,7 +36,6 @@ import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
-import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
@@ -49,12 +49,12 @@ import com.tiptech.tipqaservices.dto.AmAuditToProcTabDTO;
 import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
-import com.tiptech.tipqaservices.dto.AuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -88,9 +88,9 @@ import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
-import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
@@ -105,7 +105,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -164,6 +163,9 @@ public class AuditService {
     private DateUtils dateUtils;
     
     @Autowired
+    private EmailService emailService;
+    
+    @Autowired
     private ExportLicenseService exportLicenseSvc;
     
     @Autowired
@@ -177,6 +179,9 @@ public class AuditService {
     
     @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private SupplierMasterDAO supplierMasterDAO;
     
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -721,30 +726,58 @@ public class AuditService {
         return response;
     }
     
-    public AuditSaveResponseDTO reassignAudit(ReassignAuditRequestDTO request, String remoteHost) throws Exception{
-        AuditSaveResponseDTO response = new AuditSaveResponseDTO();
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
-        businessUnits.add(gBusinessUnit.getParentBu());
-        
+    public ReassignAuditResponseDTO reassignAudit(ReassignAuditRequestDTO req, String remoteHost) throws Exception{
+        ReassignAuditResponseDTO response = new ReassignAuditResponseDTO();
+        Boolean foundAssignTo = false;
         Boolean isSuccess = false;
-        String sqeLoginId = null;
-        //ToDo: Commenting below line until we complete pending legacy issue to add SQE login id associated to supplier
-        //sqeLoginId = auditDAO.getLoginIdOrApprovalGroupForAuditReassign(request.getSupplier(), businessUnits, request.getSiteCode(), request.getActivateSupplierBySiteCode());
         
-        if(sqeLoginId != null){
-            isSuccess = true;
+        AmRecord amRecord = auditDAO.getAmRecord(req.getAmsn(), userInfo.getBusinessUnit());
+        if ( req.getAssignTo() != null && req.getAssignTo().length() > 0 ) {
+            amRecord.setAssignedTo(req.getAssignTo());
+            foundAssignTo = true;
+        } else {
+            String supplier = amRecord.getSupplier();
+            String siteCode = amRecord.getSiteCode();
+            if ( siteCode == null ) {
+                siteCode = "N/A";
+            }
+            SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(userInfo.getBusinessUnit(), supplier, siteCode);
+            if ( temp != null && temp.getDefaultInternalContact1() != null && temp.getDefaultInternalContact1().length() > 0 ) {
+                amRecord.setAssignedTo(temp.getDefaultInternalContact1());
+                foundAssignTo = true;
+            } else if ( temp != null && temp.getDefaultInternalContact2() != null && temp.getDefaultInternalContact2().length() > 0 ) {
+                amRecord.setAssignedTo(temp.getDefaultInternalContact2());
+                foundAssignTo = true;
+            } else {
+                response.setMessage("NO_DEFAULT_CONTACT");
+            }
         }
+        
+        if ( foundAssignTo ) {
+            amRecord.setRevision(amRecord.getRevision() + 1);        
+            amRecord.setWhoModified(userInfo.getLoginId());
+            Date currentDBDate = dateUtils.getCurrentDBDate();
+            amRecord.setDateModified(currentDBDate);
+            isSuccess = auditDAO.updateAmRecord(amRecord);
+        }
+        
         if(isSuccess){
+            // send Email
+            emailService.createEmailRecord(Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(), 
+                                  userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
+                                  null, amRecord.getAmsn(), 0, null,  null,
+                                  null, null,  false,
+                                  false,"", "", "");
+            
             transactionManagementService = transactionManagementService.getInstance();
             Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
+        
+        
         }
         
-        //Setting up response to True by hardcoding until legacy issue completes
-        isSuccess = true;
         //
         response.setIsSuccess(isSuccess);
+        response.setAmRecord(amRecord);
         return response;
     }     
 

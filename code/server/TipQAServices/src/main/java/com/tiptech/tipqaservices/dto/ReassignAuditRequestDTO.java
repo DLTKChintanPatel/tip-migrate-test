@@ -11,28 +11,9 @@ package com.tiptech.tipqaservices.dto;
  */
 public class ReassignAuditRequestDTO {
     
-    private String supplier;
-    private String businessUnit;
     private long amsn;
-    private String siteCode;
-    private boolean activateSupplierBySiteCode;
+    private String assignTo;
     
-    public String getSupplier() {
-        return supplier;
-    }
-
-    public void setSupplier(String supplier) {
-        this.supplier = supplier;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
     public long getAmsn() {
         return amsn;
     }
@@ -41,19 +22,11 @@ public class ReassignAuditRequestDTO {
         this.amsn = amsn;
     }
 
-    public String getSiteCode() {
-        return siteCode;
+    public String getAssignTo() {
+        return assignTo;
     }
 
-    public void setSiteCode(String siteCode) {
-        this.siteCode = siteCode;
-    }
-
-    public boolean getActivateSupplierBySiteCode() {
-        return activateSupplierBySiteCode;
-    }
-
-    public void setActivateSupplierBySiteCode(boolean activateSupplierBySiteCode) {
-        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
+    public void setAssignTo(String assignTo) {
+        this.assignTo = assignTo;
     }
 }
