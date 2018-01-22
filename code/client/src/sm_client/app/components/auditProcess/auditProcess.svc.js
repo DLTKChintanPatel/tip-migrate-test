@@ -6,7 +6,7 @@ import lodash from 'lodash';
 class AuditProcessService {
 
     constructor(dataService) {
-        this.dataservice = dataService;
+        this.dataService = dataService;
     }
 
     lockAudit(request) {
@@ -16,6 +16,45 @@ class AuditProcessService {
     unlockAudit(request) {
         return this.dataService.unlockAudit(request).then(result => result.data);
     }
+
+    getAuditSchedulingTypeSelect(userData){
+            let request = {
+                "loginID": userData.loginId,
+                "businessUnit": userData.businessUnit
+            }
+        return this.dataService.getAuditSchedulingTypeSelect(request).then(result => result.data);
+    }
+
+    getAmTypeListGridColumns(lang){
+        let columns = [
+           {            
+               alignment: 'center',
+               dataField: 'auditTypeCode',
+               caption: lang.TYPE_CODE
+           }, 
+           {
+               alignment: 'center',
+               dataField: 'typeRev',
+               caption: lang.REVISION
+           },
+           {
+               alignment: 'center',
+               dataField: 'typeOrder',
+               caption: lang.DISPLAY_ORDER
+           },
+           {
+                alignment: 'center',
+                dataField: 'typeDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            } ,
+       ];
+       return columns;
+   }
 
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -6,7 +6,7 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 
 class AuditSchedulingQueryController extends AuditProcessController {
     constructor(auditSchedulingQueryService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('auditSchedulingQuery', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('auditSchedulingQuery', dataService, auditprocessdomain, auditSchedulingQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.name = 'auditSchedulingQuery';
         this.stateParams = $stateParams;
         this.location =  $location;

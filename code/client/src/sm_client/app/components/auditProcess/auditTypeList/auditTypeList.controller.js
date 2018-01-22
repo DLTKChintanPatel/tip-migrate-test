@@ -6,7 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.control
 
 class AuditTypeListController extends AuditProcessController {
     constructor(auditTypeListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
-        super('auditTypeList', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
+        super('auditTypeList', dataService, auditprocessdomain, auditTypeListService, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = 'gridContainer';
         this.gridInstance = null;

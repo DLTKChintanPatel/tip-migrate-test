@@ -11,7 +11,7 @@ import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFind
 
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
-        super('auditIdentification', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
+        super('auditIdentification', dataService, auditprocessdomain,auditIdentificationService, $state, $stateParams, $q, $scope, $timeout);
         this.name = 'auditIdentification';
         this.auditParams = $stateParams.auditDTO;
         console.log('toStateData', this.auditParams);
@@ -630,6 +630,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
         this.loadUILayout(data.amRecord.auditType)
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
+        console.log(data);
     }
 
     setProcessCodeListGridAndData(vari) {
