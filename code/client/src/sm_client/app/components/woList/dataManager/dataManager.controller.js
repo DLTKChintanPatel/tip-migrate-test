@@ -161,9 +161,10 @@ class DataManagerController extends ComponentController {
         };
         gridConfig['toolbarOptions'] = {};
         gridConfig['onCellClick'] = function (clickedCell) {
-            if (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit") {
+            if (typeof clickedCell.data === "undefined" || (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit")) {
                 return;
             }
+            
             self.lastClickedCell = clickedCell;
             if (clickedCell.column.dataField === "actionEdit") {
                 self.loadAddDataSetModalWithRecordData();
