@@ -29,11 +29,7 @@ public class SrCategoryResponseDTO extends BaseDTO{
     private List<GDispositionCodeResponseDTO> dispositionCodes;
     private List<SrSetupHist> supplierCategoryHist;
 
-    //Supplier Master Address Tab
-    private String dfltIntQualContactApprvlGroup;
-    private String dfltIntQualContactLoginId;
-     
-    public SrSetup getSupplierCategory() {
+   public SrSetup getSupplierCategory() {
         return supplierCategory;
     }
 
@@ -105,18 +101,4 @@ public class SrCategoryResponseDTO extends BaseDTO{
         this.srQicCodes = srQicCodes;
     }
     
-    public String getDfltIntQualContactApprvlGroup() {
-        return this.dfltIntQualContactApprvlGroup;
-    }
-    
-    public void setDfltIntQualContactApprvlGroup(String dfltIntQualContactApprvlGroup) {
-        this.dfltIntQualContactApprvlGroup = dfltIntQualContactApprvlGroup;
-    }
-    public String getDfltIntQualContactLoginId() {
-        return this.dfltIntQualContactLoginId;
-    }
-    
-    public void setDfltIntQualContactLoginId(String dfltIntQualContactLoginId) {
-        this.dfltIntQualContactLoginId = dfltIntQualContactLoginId;
-    }
 }

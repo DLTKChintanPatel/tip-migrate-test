@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.SqlQuery;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -37,15 +38,42 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     Long chartId;
     String chartName;
     Long queryId;
+    Long itemId;
     private boolean addChartToInternalDashboard;
     private boolean removeChartFromInternalDashboard;
     private boolean addChartToSupplierDashboard;
     private boolean removeChartFromSupplierDashboard;
     
+    private long gDashboardConfigWebPk;
     private String userType;
     private String queryType;
+    String rStatus;
+    private Long gDashboardChartPK;
     
-    public boolean isActive() {
+    String scheduleType;
+    String scheduleInterval;
+    int scheduleIntervalTime;
+    List<Integer> columnList;
+    String description;
+    List<String> conditions;    
+        
+    public Long getgDashboardChartPK() {
+		return gDashboardChartPK;
+	}
+
+	public void setgDashboardChartPK(Long gDashboardChartPK) {
+		this.gDashboardChartPK = gDashboardChartPK;
+	}
+
+	public String getrStatus() {
+		return rStatus;
+	}
+
+	public void setrStatus(String rStatus) {
+		this.rStatus = rStatus;
+	}
+
+	public boolean isActive() {
         return active;
     }
 
@@ -244,7 +272,71 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     public void setQueryType(String queryType) {
         this.queryType = queryType;
     }
+    public long getgDashboardConfigWebPk() {
+		return gDashboardConfigWebPk;
+	}
 
+    public void setgDashboardConfigWebPk(long gDashboardConfigWebPk) {
+        this.gDashboardConfigWebPk = gDashboardConfigWebPk;
+    }
+
+    public String getScheduleType() {
+        return scheduleType;
+    }
+
+    public void setScheduleType(String scheduleType) {
+        this.scheduleType = scheduleType;
+    }
+
+    public String getScheduleInterval() {
+        return scheduleInterval;
+    }
+
+    public void setScheduleInterval(String scheduleInterval) {
+        this.scheduleInterval = scheduleInterval;
+    }
+
+    public int getScheduleIntervalTime() {
+        return scheduleIntervalTime;
+    }
+
+    public void setScheduleIntervalTime(int scheduleIntervalTime) {
+        this.scheduleIntervalTime = scheduleIntervalTime;
+    }
+
+    public List<Integer> getColumnList() {
+        return columnList;
+    }
+
+    public void setColumnList(List<Integer> columnList) {
+        this.columnList = columnList;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public List<String> getConditions() {
+        return conditions;
+    }
+
+    public void setConditions(List<String> conditions) {
+        this.conditions = conditions;
+    }
+
+    public Long getItemId() {
+        return itemId;
+    }
+
+    public void setItemId(Long itemId) {
+        this.itemId = itemId;
+    }
+    
+    
     
     @Override
     public String toString() {

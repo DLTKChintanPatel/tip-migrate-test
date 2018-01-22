@@ -8,6 +8,10 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.sql.Clob;
 import java.util.Date;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.SequenceGenerator;
 
 /**
  *
@@ -15,29 +19,29 @@ import java.util.Date;
  */
 public class GDashboardConfigWeb implements Serializable {
     
-    int itemId;
+    long itemId;
     String description;
-    int alertHigh;
-    int alertLow;
-    int alarmHigh;
-    int alarmLow;
+    long alertHigh;
+    long alertLow;
+    long alarmHigh;
+    long alarmLow;
     String drillDownTable;
-    int gDashboardConfigWebPkNumber;
+    long gDashboardConfigWebPk;
     Clob query;
     String rStatus;
     String whoModified;
     Date dateModified;
     String scheduleType;
     String scheduleInterval;
-    Date scheduleIntervalTime;
+    String scheduleIntervalTime;
     Date lastRunTime;
     Date nextStartTime; 
 
-    public int getItemId() {
+    public long getItemId() {
         return itemId;
     }
 
-    public void setItemId(int itemId) {
+    public void setItemId(long itemId) {
         this.itemId = itemId;
     }
 
@@ -49,52 +53,52 @@ public class GDashboardConfigWeb implements Serializable {
         this.description = description;
     }
 
-    public int getAlertHigh() {
+    public long getAlertHigh() {
         return alertHigh;
     }
 
-    public void setAlertHigh(int alertHigh) {
+    public void setAlertHigh(long alertHigh) {
         this.alertHigh = alertHigh;
     }
 
-    public int getAlertLow() {
+    public long getAlertLow() {
         return alertLow;
     }
 
-    public void setAlertLow(int alertLow) {
+    public void setAlertLow(long alertLow) {
         this.alertLow = alertLow;
     }
 
-    public int getAlarmHigh() {
+    public long getAlarmHigh() {
         return alarmHigh;
     }
 
-    public void setAlarmHigh(int alarmHigh) {
+    public void setAlarmHigh(long alarmHigh) {
         this.alarmHigh = alarmHigh;
     }
 
-    public int getAlarmLow() {
+    public long getAlarmLow() {
         return alarmLow;
     }
 
-    public void setAlarmLow(int alarmLow) {
+    public void setAlarmLow(long alarmLow) {
         this.alarmLow = alarmLow;
     }
 
-    public String getDrillDownTable() {
+    public String getDrilldownTable() {
         return drillDownTable;
     }
 
-    public void setDrillDownTable(String drillDownTable) {
+    public void setDrilldownTable(String drillDownTable) {
         this.drillDownTable = drillDownTable;
     }
 
-    public int getgDashboardConfigWebPkNumber() {
-        return gDashboardConfigWebPkNumber;
+    public long getgDashboardConfigWebPk() {
+        return gDashboardConfigWebPk;
     }
 
-    public void setgDashboardConfigWebPkNumber(int gDashboardConfigWebPkNumber) {
-        this.gDashboardConfigWebPkNumber = gDashboardConfigWebPkNumber;
+    public void setgDashboardConfigWebPk(long gDashboardConfigWebPk) {
+        this.gDashboardConfigWebPk = gDashboardConfigWebPk;
     }
 
     public Clob getQuery() {
@@ -145,11 +149,11 @@ public class GDashboardConfigWeb implements Serializable {
         this.scheduleInterval = scheduleInterval;
     }
 
-    public Date getScheduleIntervalTime() {
+    public String getScheduleIntervalTime() {
         return scheduleIntervalTime;
     }
 
-    public void setScheduleIntervalTime(Date scheduleIntervalTime) {
+    public void setScheduleIntervalTime(String scheduleIntervalTime) {
         this.scheduleIntervalTime = scheduleIntervalTime;
     }
 

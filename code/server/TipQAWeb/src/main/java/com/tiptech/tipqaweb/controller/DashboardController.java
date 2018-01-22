@@ -7,12 +7,17 @@ package com.tiptech.tipqaweb.controller;
 
 import com.beust.jcommander.internal.Lists;
 import com.beust.jcommander.internal.Maps;
+import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
+import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
+import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqaservices.service.DashboardService;
+import com.tiptech.tipqaservices.service.SchedulerService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import java.sql.SQLException;
 import java.util.List;
@@ -48,12 +53,20 @@ public class DashboardController {
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    private SchedulerService schedulerService;
+    
+    @Autowired
+    QueryDAO queryDAO;
+    
     @RequestMapping(value = "/dashboard/getQueries", method = RequestMethod.PUT)
-    public @ResponseBody List<DashboardResponseDTO> getQueries(@RequestBody DashboardQueryDTO request) {
+    public @ResponseBody List<DashboardResponseDTO> getDatasets() {
         List<DashboardResponseDTO> queries = Lists.newArrayList();
         try {
+            LOGGER.info("Fetching all queries");
+//            schedulerService.executeQuery(1);
             queries = dashboardService.getQueries(userInfo.getLoginId(), userInfo.getBusinessUnit());
-        } catch (SQLException ex) {
+        } catch (Exception ex) {
             LOGGER.error(ex.getMessage(), ex);            
             //TODO need response text and format
         }    
@@ -61,16 +74,36 @@ public class DashboardController {
     }
     
     @RequestMapping(value = "/dashboard/deleteQuery", method = RequestMethod.PUT)
-    public @ResponseBody boolean deleteQuery(@RequestBody DashboardQueryDTO query, HttpServletRequest request) {
-        dashboardService.deleteQuery(query.getSqlQuery());        
-        //TODO need to figure out response        
-        
-        return true;
+    public @ResponseBody boolean deleteDataset(@RequestBody DashboardQueryDTO query) {
+        return dashboardService.deleteQuery(query.getQueryId());
     }
     
-    @RequestMapping(value = "/dashboard/getKpiBuilderConfig", method = RequestMethod.PUT)
-    public String getKpiBuilderConfig(HttpServletRequest request) {
-        return dashboardService.createKpiBuilderConfig();
+    @RequestMapping(value = "/dashboard/saveQuery", method = {RequestMethod.PUT, RequestMethod.POST})
+    public @ResponseBody boolean saveDataset(@RequestBody DashboardQueryDTO query) {
+    	return dashboardService.saveQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(), query);
+    }
+    
+    @RequestMapping(value = "/dashboard/updateQuery", method = RequestMethod.PUT)
+    public @ResponseBody boolean updateDataset(@RequestBody DashboardQueryDTO query) {
+    	return dashboardService.updateQuery(query, query.getgDashboardConfigWebPk());
+    }
+    
+    @RequestMapping(value = "/dashboard/getQuery", method = RequestMethod.PUT)
+    public @ResponseBody DashboardResponseDTO getDataset(@RequestBody DashboardQueryDTO query) {
+		return dashboardService.getQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(),
+				query.getgDashboardConfigWebPk());
+	}
+
+    @RequestMapping(value = "/dashboard/getChart", method = RequestMethod.PUT)
+    public DashboardResponseDTO getChart(@RequestBody DashboardQueryDTO request) {
+    	DashboardResponseDTO dashboardResponseDTO=dashboardService.getChart(request.getChartId());
+        return dashboardResponseDTO; 
+    }
+    
+    @RequestMapping(value = "/dashboard/saveChart", method = RequestMethod.PUT)
+    public boolean saveChart(@RequestBody DashboardQueryDTO request) {
+    	return dashboardService.saveChart(request);
+          
     }
     
     @RequestMapping(value = "/dashboard/getCharts", method = RequestMethod.PUT)
@@ -84,6 +117,12 @@ public class DashboardController {
     @RequestMapping(value = "/dashboard/addChartToDashboard", method = RequestMethod.PUT)
     public @ResponseBody boolean addChartToDashboard(@RequestBody DashboardQueryDTO request) {
         return dashboardService.addChartToDashboard(userInfo.getLoginId(), request);
+    }
+    
+    @RequestMapping(value = "/dashboard/disableChart", method = RequestMethod.PUT)
+    public @ResponseBody boolean disableChart(@RequestBody DashboardQueryDTO request) {
+    	return dashboardService.disableChart(request.getChartId());
+         
     }
     
     @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)
@@ -115,44 +154,38 @@ public class DashboardController {
         LOGGER.info(request.toString());
         // Get all available charts
         // Get values per chart
-        
+//        schedulerService.executeQuery(1);
+
         return Lists.newArrayList();
     }
     
     @RequestMapping (value = "/dashboard/queryTypes", method = RequestMethod.PUT)
     public @ResponseBody DashboardResponseDTO getQueryTypes(@RequestBody DashboardQueryDTO request) {
         DashboardResponseDTO response = new DashboardResponseDTO();
-        response.setQueryTypes(Lists.newArrayList("NC", "AM", "IT"));
+        response.setQueryTypes(QueryProcess.getQueryTypes());
         return response;
     }
     
     @RequestMapping(value = "/dashboard/getFieldsForQueryType", method = RequestMethod.PUT )
-    public @ResponseBody DashboardResponseDTO getFieldsForQueryType(DashboardQueryDTO request){
+    public @ResponseBody List<QField> getFieldsForQueryType(@RequestBody DashboardQueryDTO request){
         LOGGER.info("Sending fields for query type " + request.getQueryType());
-        DashboardResponseDTO response = new DashboardResponseDTO();
-        
-        DashboardFieldDTO f1 = new DashboardFieldDTO();
-        f1.setId(1);
-        f1.setDisplayName("AUDIT_TYPE");
-        f1.setDbField("AM_RECORD.AUDIT_TYPE");
-        f1.setOpType("text");
-        
-        DashboardFieldDTO f2 = new DashboardFieldDTO();
-        f2.setId(2);
-        f1.setDisplayName("SCHEDULED_DATE");
-        f1.setDbField("AM_RECORD.SCHEDULED_DATE");
-        f1.setOpType("date");
-        
-        response.setFields(Lists.newArrayList(f1, f2));
-        
-        return response;
+//        List<DashboardFieldDTO> fieldsForQueryType = dashboardService.getFieldsForQueryType(request.getQueryType());
+//        DashboardResponseDTO response = new DashboardResponseDTO();
+//        response.setFields(fieldsForQueryType);
+        try {
+            return queryDAO.getQueryFields(request.getQueryType());
+        }catch (Exception e) {
+            LOGGER.error("Error reading query fields for queryType " + request.getQueryType());
+        }
+        return Lists.newArrayList();
     }
     
     @RequestMapping(value = "/dashboard/getFieldOperators", method = RequestMethod.PUT)
-    public @ResponseBody DashboardResponseDTO getFieldsOperators(DashboardQueryDTO request) {
+    public @ResponseBody DashboardResponseDTO getFieldsOperators() {
         DashboardResponseDTO response = new DashboardResponseDTO();
+        Map<String, List<FieldOperatorDTO>> fields= dashboardService.getFieldOperators();
         
-        FieldOperatorDTO f1 = new FieldOperatorDTO();
+/*        FieldOperatorDTO f1 = new FieldOperatorDTO();
         f1.setDisplayKey("TEXT_EQUALS");
         f1.setOpType("text");
         f1.setTemplate("col = 'snip'");
@@ -175,7 +208,7 @@ public class DashboardController {
         
         Map<String, List<FieldOperatorDTO>> fields = Maps.newHashMap();
         fields.put("text", Lists.newArrayList(f1, f2));
-        fields.put("date", Lists.newArrayList(f3));
+        fields.put("date", Lists.newArrayList(f3));*/
         
         response.setFieldOperators(fields);
         

@@ -326,21 +326,6 @@ public class SupplierMasterController {
         return response;
     }
     
-    @RequestMapping(value = "/sm/getSrConfigurationDetails", method = RequestMethod.PUT)
-    public @ResponseBody SrConfigurationResponseDTO getSrConfigurationDetails(@RequestBody SrConfigurationRequestDTO req){
-        SrConfigurationResponseDTO response = null;
-        try {
-            response = supplierMasterService.getSrConfigurationDetails(req);
-        } catch (Exception e) {
-            response = new SrConfigurationResponseDTO();
-            System.out.println(req.toString());
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
-        }
-        return response;
-    }
-       
-
     @RequestMapping(value = "/sm/getReportSetupRecord", method = RequestMethod.PUT)
     public @ResponseBody VendorReportSetupResponseDTO getReportSetupRecord(@RequestBody VendorReportSetupRequestDTO req){
         VendorReportSetupResponseDTO response = null;

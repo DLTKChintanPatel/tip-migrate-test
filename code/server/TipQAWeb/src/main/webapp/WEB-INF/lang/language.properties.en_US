@@ -480,10 +480,12 @@ SO_MANY_WORK_ORDER_WARNING = There are more than 1000 records. Please refine you
 AM_COMMODITY_TO_COMMON_CRITERIA = Commodity to Common Criteria
 AUDIT_ADMINISTRATION =  Audit Administration
 
-
-LOGIN_EXPIRED_RELOGIN= Your login session has expired.
+LOGIN_EXPIRED_RELOGIN = Your login session has expired.
 
 #SRCAT General screen
+INVALID_LOGINID = Invalid Login id
+INVALID_APPR_GROUP = Invalid Approval Group
+INVALID_MIXED = Mixed case not allowed.
 ACTIVE = Active
 CALENDAR = Calendar
 SUPPLIER_MASTER = Supplier Master
@@ -494,8 +496,8 @@ SCALE_FACTOR = Scale Factor
 USER_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calendar months when processing Blended Ratings
 CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
 REVISION = Revision
-VERSION =  Version
-REVISION_BY =  Revision By
+VERSION = Version
+REVISION_BY = Revision By
 DATE_REVISED = Date Revised
 DEFAULT_CONTACT_LOGIN = Default Quality Contact Login
 DEFAULT_APPROVAL_GROUP = Default Quality Contact Approval Group
@@ -1227,8 +1229,8 @@ STATE = State
 ZIP = Postal Code
 PHONE = Phone Number
 FAX = Fax Number
-INTERNAL_CONTACT = Internal Contact
-INTERNAL_APPROVAL_GRP = Internal Approval Group
+INTERNAL_CONTACT = Internal Approval Contact 1
+INTERNAL_CONTACT2 = Internal Approval Contact 2
 CONTACT1 = Purchasing Contact
 CONTACT1_PHONE = Purchasing Contact Phone
 CONTACT1_EMAIL = Purchasing Contact Email
@@ -1397,6 +1399,7 @@ SAVE_QUERY_MODAL_DESC = Name this query and save it for quick access from the to
 DELETE_QUERY_MODAL_TITLE = Delete Query
 DELETE_QUERY_MODAL_DESC = Are you sure you want to delete the selected query?
 MARK_AS_DEFAULT = Mark as default
+DEFAULT_QUERY = Default Query
 PART_NUMBER_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_PART_NUMBER_STATUS, G_VENDOR, G_VENDOR_SITES WHERE pnsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_PART_NUMBER_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_PART_NUMBER_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
 COMMODITY_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_COMMODITY_STATUS, G_VENDOR, G_VENDOR_SITES WHERE ccsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
 PROCESS_CODE_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_P_CODES, G_VENDOR, G_VENDOR_SITES WHERE pcsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_P_CODES.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
@@ -1601,8 +1604,28 @@ INFORMATION = Information
 DUPLICATE_CHART_ON_DASHBOARD = Chart already added to dashboard
 QIC_CODE = QIC Code
 QIC_WEIGHT = QIC Weight
+DATA_MANAGER = Data Manager
+NEW_DATASET = New Dataset
+EDIT_DATASET = Edit Dataset
+DATASET_NAME = Dataset Name
+DATA_SOURCE = Data Source
+UPDATE_FREQUENCY = Update Frequency
+EVERY = Every
+QUERY_BUILDER = Query Builder
+COLUMN_BUILDER = Column Builder
+DELETE_DATASET_TITLE = Delete Dataset
+DELETE_DATASET_DESCRIPTION = Are you sure you want to delete the Dataset?
+DELETE = Delete
+EDIT = Edit
 
 ##Warning Error Text
 # CA
 YOU_ARE_NOT_AUTHORIZED_CA = You are not authorized to access Corrective Action at status 'NEW'.
 ERROR_SAVING_UI_LAYOUT = Error saving UI Layout. The layout was not saved. Error is: 
+
+##Data Sources
+NC = Non-Conformance
+AM = Audit Management
+CA = Corrective Action
+SI = Source Inspection
+SM = Supplier Master

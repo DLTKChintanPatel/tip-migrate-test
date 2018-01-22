@@ -11,14 +11,12 @@ import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
-import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.SrQICCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
-import com.tiptech.tipqadatamodel.domain.SrConfiguration;
 import com.tiptech.tipqadatamodel.domain.SrDelScale;
 import com.tiptech.tipqadatamodel.domain.SrNcScale;
 import com.tiptech.tipqadatamodel.domain.SrPoScale;
@@ -83,7 +81,7 @@ public class SupplierCategoryService {
     private QicRanksDAO qicRanksDao;
     
     @Autowired
-    private SrConfigurationDAO srConfigurationDAO;
+    UserInfo userInfo;
     
     public SrCategoryListResponseDTO getSupplierCategories(SrCategoryListRequestDTO request){
         SrCategoryListResponseDTO response = new SrCategoryListResponseDTO();
@@ -100,7 +98,7 @@ public class SupplierCategoryService {
     
     public SrCategoryResponseDTO getCategoryByName(SrCategoryRequestDTO request){
         SrCategoryResponseDTO response = new SrCategoryResponseDTO();
-        SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
+        SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), userInfo.getBusinessUnit());
         response.setSupplierCategory(srSetup);
         return response;
     }
@@ -137,7 +135,6 @@ public class SupplierCategoryService {
             dispositionCodes.add(dispositionCodeRes);
         }
         
-        SrConfiguration srConfig = srConfigurationDAO.getSrConfiguration(srSetup.getSrCategory(), srSetup.getBusinessUnit(), srSetup.getSrCategoryRev());
         long commentMtsn = (long)srSetup.getCommentsMtsn();
         MemoResponseDTO memoResponse = getMemoText(commentMtsn, request.getBusinessUnit()); 
         response.setSrCategoryComment(memoResponse.getText()); 
@@ -150,8 +147,6 @@ public class SupplierCategoryService {
         response.setDispositionCodes(dispositionCodes);
         response.setSupplierCategoryHist(srCategoryHist);
         
-        response.setDfltIntQualContactApprvlGroup(srConfig.getDfltIntQualContactApprvlGroup());
-        response.setDfltIntQualContactLoginId(srConfig.getDfltIntQualContactLoginId());
         return response;
     }
     
@@ -243,7 +238,7 @@ public class SupplierCategoryService {
         if((request.isIsCategoryUpdating() || request.isIsCategoryCreating()) && srCategory != null){
             srCategory.setRStatus("A");
             srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
-            srCategory.setRevisedBy(request.getLoginId());
+            srCategory.setRevisedBy(userInfo.getLoginId());
             srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
             isSuccess = this.saveSrCategory(srCategory, request);
             if(isSuccess && (response.getMessage() == null || (response.getMessage() != null && !response.getMessage().equals("INVALID_SKIP_LOT_PARAMS")))){

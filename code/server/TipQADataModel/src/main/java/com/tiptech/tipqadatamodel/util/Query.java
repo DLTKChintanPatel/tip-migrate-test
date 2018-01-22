@@ -13,6 +13,8 @@ import java.util.List;
  */
 public class Query {
     private List<QueryCriteria> conditions;
+
+    private List<Long> columns;
     
     public Query() {}
     
@@ -27,5 +29,14 @@ public class Query {
     public void setConditions(List<QueryCriteria> conditions) {
         this.conditions = conditions;
     }
+
+    public List<Long> getColumns() {
+        return columns;
+    }
+
+    public void setColumns(List<Long> columns) {
+        this.columns = columns;
+    }
+    
     
 }
