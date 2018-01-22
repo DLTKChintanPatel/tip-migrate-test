@@ -783,7 +783,7 @@ class ncDispositionController extends NonconformanceController {
             this.$state.go('app.nonconformance.ncclosure');
         }
         else if(this.ncRecord.ncStatus == 'WA'){
-            this.$state.go('app.nonconformance.ncdisposition', {}, {reload: true});
+            this.$state.go('app.nonconformance.ncApprovals');
         }
     }
 

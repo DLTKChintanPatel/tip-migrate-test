@@ -46,7 +46,22 @@ class ncApprovalsService {
                     this.defaultSetCellValue(rowData, newValue);
                 },
                 width: '10%'
-            },     
+            },
+            {            
+                alignment: 'center',
+                dataField: 'na',
+                caption: lang.N_A_NOT_ALLOWED,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.na == 'T')? true: false;
+                    return cellvalue;
+                },
+                setCellValue: function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+                width: '10%'
+            },      
 
        ];
        return columns;
