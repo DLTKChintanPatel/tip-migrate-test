@@ -12,6 +12,15 @@ class DataManagerService {
     getDataManagerGridColumns(lang){
         let columns = [
             {
+                dataField: "rStatus",
+                width: 35,
+                allowFiltering: false,
+                allowSorting: true,
+                caption: lang.STATUS,
+                visible: false,
+                sortOrder: 'desc'
+            },
+            {
                 dataField: "actionEdit",
                 width: 35,
                 allowFiltering: false,
@@ -38,7 +47,9 @@ class DataManagerService {
            {            
                alignment: 'left',
                dataField: 'description',
-               caption: lang.DATASET_NAME
+               caption: lang.DATASET_NAME,
+               allowSorting: true,
+               sortOrder: 'asc'
            },
            {            
                alignment: 'left',
