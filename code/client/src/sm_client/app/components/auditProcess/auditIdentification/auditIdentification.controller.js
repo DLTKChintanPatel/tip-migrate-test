@@ -8,6 +8,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller'
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
@@ -1049,6 +1050,64 @@ class AuditIdentificationController extends AuditProcessController {
             this.auditIdentificationData.objCommentText = data;
         }
     }
+
+    reassignAmPrompt(){
+        if ( !this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0 ) {
+            if( !this.userData.restrictSupplier ) {
+                angular.element('#reassignModel').modal('show');
+                openReassignModal(this.amRecord.auditType, this, "AM");
+            } else {
+                this.reassignAm(null);
+            }
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_CA_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    reassignAm(toWho) {
+        if(!this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0) {
+            let params = {
+                amsn: this.amRecord.amsn,
+                assignTo: toWho
+            }
+            this.dataService.reassignAm(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.updateRecordFieldAfterReassign(data.data.amRecord);
+                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.amRecord.assignedTo;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN
+            angular.element('#warningMess').modal('show');
+        }
+        
+    }
+
+    updateRecordFieldAfterReassign(amRecord){
+        this.amRecord.whoModified = amRecord.whoModified
+        this.amRecord.dateModified = amRecord.dateModified
+        this.amRecord.revision = amRecord.revision
+        this.amRecord.assignedTo = amRecord.assignedTo
+    }
+
+    isNullOrEmpty(field){
+        if(!field){
+            if(field == 0){
+                return false;
+            }
+            return true;
+        }
+        return false
+    }
+
 }
 
 export default AuditIdentificationController;
