@@ -3118,6 +3118,20 @@ attachmentbar .noMargin {
 
 }
 
+.query-builder-action-controls select.current-query {
+    width: 300px;
+    display: inline-block;
+    margin-left: 4px; }
+
+.fa-save:before,
+.fa-floppy-o:before {
+  content: "\f0c7";
+}
+
+.fa-trash-o:before {
+  content: "\f014";
+}
+
 .fa-plus-circle:before{
   content:"\f055"
 }
