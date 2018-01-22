@@ -790,6 +790,8 @@ class QueryBuilderController extends ComponentController {
     validateQueryBuilderRequiredFields() {
         $log.info("validateQueryBuilderRequiredFields");
         let isValid = true;
+        let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
+        $log.info("validate dateRegExp: " + dateRegExp);
         try {   
             
             var columnname;
@@ -799,6 +801,7 @@ class QueryBuilderController extends ComponentController {
             let criteriaValue;
             let indexModulo3;
             $log.info("queryConditions.length: " + queryConditions.length);
+            validate:
             for (let i = 0; i < queryConditions.length; i++) {
 
                 columnValue = queryConditions[i].columnValue;
@@ -810,20 +813,90 @@ class QueryBuilderController extends ComponentController {
 
                 if ( !columnValue ) {
                     isValid = false;
-                    break;
+                    break validate;
                 }
                 if ( !operationValue ) {
                     isValid = false;
-                    break
+                    break validate;
                 }
                 let operation = this.getOpById(operationValue);
-                if ( operation.valAllowed && !criteriaValue && !criteriaValue.length == 0 ) {
-                    isValid = false;
-                    break;
+                if ( operation.valAllowed == "T" ) {
+                    if ( !criteriaValue || criteriaValue.length == 0 ) {
+                        isValid = false;
+                        break validate;
+                    }
+                    switch ( operation.valType ) {
+                        case "doublenumber":
+                            if ( !criteriaValue[0] || !criteriaValue[1] ) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if ( !(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1])) ) {
+                                isValid = false;
+                                break validate;
+                            }
+                            break;
+                        case "doubledate":
+                            if ( !criteriaValue[0] || !criteriaValue[1] ) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) &&
+                                    (typeof criteriaValue[1] === 'string' || criteriaValue[1] instanceof String) ) {
+                                if ( !dateRegExp.test(criteriaValue[0]) || !dateRegExp.test(criteriaValue[1]) ) {
+                                    isValid = false;
+                                    break validate;
+                                }
+                            } else {
+                                isValid = false;
+                                break validate;
+                            }
+                            break;
+                        case "number":
+                            if ( !criteriaValue[0] ) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                                isValid = false;
+                                break validate;
+                            }
+                            break;
+                        case "date":
+                            if ( !criteriaValue[0] ) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) ) {
+                                if ( !dateRegExp.test(criteriaValue[0]) ) {
+                                    isValid = false;
+                                    break validate;
+                                }
+                            } else {
+                                isValid = false;
+                                break validate;
+                            }
+                            break;
+                        default:
+                            // covers "text" and "listtext"
+                            if ( !criteriaValue[0] ) {
+                                isValid = false;
+                                break validate;
+                            }
+                            for ( var i = 0; i < criteriaValue.length; i++ ) {
+                                if ( !(typeof criteriaValue[i] === 'string' || criteriaValue[i] instanceof String) ) {
+                                    isValid = false;
+                                    break validate;
+                                }
+                            }
+                            break;
+                    }                    
                 }
-
-                
-            } //for
+            } //for each condition
 
         }   catch (e) {
             $log.info("catch block");
@@ -847,7 +920,15 @@ class QueryBuilderController extends ComponentController {
 
     dateToFrmtDate(dateObj) {
         let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+        var str = "" + (date.getMonth() + 1);
+        var pad = "00";
+        var month = pad.substring(0, pad.length - str.length) + str;
+        str = "" + date.getDate();
+        var day = pad.substring(0, pad.length - str.length) + str;
+        pad = "0000";
+        str = "" + date.getFullYear();
+        var year = pad.substring(0, pad.length - str.length) + str;
+        let frmtDate = (month + '/' + day + '/' +  year);
         return frmtDate;
     }
 

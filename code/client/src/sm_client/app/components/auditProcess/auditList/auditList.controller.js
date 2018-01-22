@@ -28,15 +28,21 @@ class AuditListController extends AuditProcessController {
                 self.activate(self);;
             });
         }
+        this.internalUser = (this.userData.restrictSupplier==null? true:false);
 
         this.queryArg = {
             queryType: 'AM', 
             accessName: '', 
             useDefault: false, 
             loadFunction: this.loadAuditList, 
-            autoLoad: true,
+            autoLoad: (this.internalUser ? false : true),
             ctx: this
         };
+
+        if(this.domain.auditResults && this.domain.auditResults.length > 0){
+            this.auditListGridData = this.domain.auditResults
+            this.queryArg.autoLoad = false;
+        }
         
         $scope.$on('tip:logout', (event) => {
             $log.info("auditList tip:logout");
@@ -155,43 +161,20 @@ class AuditListController extends AuditProcessController {
 
     }
 
-    loadAuditList() {
-        if(this.userData.restrictSupplier){
-            this.auditListService.getAuditListData()
+    loadAuditList(params) {
+        this.dataService.queryAuditList(params)
             .then(data => {
                 $log.info('loadAuditList Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                if (data.data.message) {
+                    this.$state.go('error', { data: data.data.message });
                 }
-                this.auditListGridData = data.auditResponseDTO;
+                this.auditListGridData = data.data.auditResponseDTO;
                 if (this.auditListGridData) {
                     this.domain.setAuditList(this.auditListGridData);
                 }
                 $log.info('RESULTS: ', this.auditListGridData);
             });
-        }
-        else{
-            if(this.domain.auditResults && this.domain.auditResults.length > 0){
-                this.auditListGridData = this.domain.auditResults
-            }
-        }
-    
     }
-
-    // loadAuditList(params) {
-    //     this.dataService.queryAuditList(params)
-    //         .then(data => {
-    //             $log.info('loadAuditList Received: ', data);
-    //             if (data.data.message) {
-    //                 this.$state.go('error', { data: data.data.message });
-    //             }
-    //             this.auditListGridData = data.data.auditResponseDTO;
-    //             if (this.auditListGridData) {
-    //                 this.domain.setAuditList(this.auditListGridData);
-    //             }
-    //             $log.info('RESULTS: ', this.auditListGridData);
-    //         });
-    // }
 
 }
 

@@ -1,4 +1,137 @@
-<div class="col-md-6">
-    Hello World!!!!
+<div class="row">
+    <div class="col-md-6"> {{ vm.vari[0].DATA_MANAGER }}</div>
+    <div class="col-md-6">
+        <button class="btn btn-primary btn-md pull-right" type="button" ng-click="vm.addDataset()">
+            <i class="fa fa-plus"></i> &nbsp;&nbsp;{{ vm.vari[0].NEW_DATASET }}
+        </button>
+    </div>
+</div>
+<br/>
+<tipgrid 
+    gridcontainer= "vm.dataManagerGridContainer" 
+    gridconfig= "vm.dataManagerGridConfig" 
+    results= "vm.dataManagerGridData" 
+    stategenericname= "vm.dataManagerConfigGenericName"
+    lang= "vm.vari[0]"
+    securitygroups= "vm.securityGroups"
+    pagescope= "vm">
+</tipgrid>
+
+<div class="modal" id="AddDataSetModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ vm.vari[0].EDIT_DATASET }}</h5>
+            </div>
+            <div class="modal-body">
+                <!-- {{ 'EDIT_DATASET' || vm.vari[0].EDIT_DATASET }} -->
+                <!-- <form class="form-horizontal offset-top">
+                    <div class="form-group">
+                        <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vm.vari[0].TITLE }}</label>
+                        <div class="col-sm-9">
+                            <input ng-model="vm.addChart.title" type="text" class="form-control" id="addChartModalChartTitle" placeholder="title">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="addChartModalChartType" class="col-sm-3 control-label">{{ vm.vari[0].ADD_CHART_TYPE }}</label>
+                        <div class="col-sm-9">
+                            <select ng-model="vm.addChart.chartType" class="form-control chart-type-select" ng-options="type.value as type.label disable when type.value !== vm.addChart.chartType for type in vm.addChartTypes | orderBy: 'label'"></select>
+                        </div>
+                    </div>
+                </form> -->
+                <form class="datasetDetails">
+                    <div class="form-group col-md-3">
+                        <label for="datasetName" class="label-block"> {{ vm.vari[0].DATASET_NAME }} </label>
+                        <input type="text" class="form-control" ng-model="vm.addDataSet.dataSetName">
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label for="dataSource" class="label-block"> {{ vm.vari[0].DATA_SOURCE }} </label>
+                        <select class="form-control" ng-model="vm.addDataSet.dataSource" ng-change="vm.onChangeOfDataSource();" ng-options="option.qType as option.displayName for option in vm.dataSourcesData"></select>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label for="updateFrequency" class="label-block"> {{ vm.vari[0].UPDATE_FREQUENCY }} </label>
+                        <select class="form-control" ng-model="vm.addDataSet.updateFrequency" ng-options="option.value as option.displayLabel for option in vm.frequencyOptions"></select>
+                    </div>
+                    <div class="form-group custom-frequency-area col-md-3" ng-show="vm.addDataSet.updateFrequency === 'custom'">
+                        <label for="customFrequency" class="label-custom-frequency"> {{ vm.vari[0].EVERY }} </label>
+                        <input type="text" class="form-control number-field inline-form-control" ng-model="vm.addDataSet.customFrequencyNumber" value="2"/>
+                        <select class="form-control inline-form-control frequency-selection-select-box" ng-model="vm.addDataSet.customFrequencyType" ng-options="option.value as option.displayLabel for option in vm.frequencyIntervals"></select>
+                    </div>
+                </form>
+                <br/>
+                <div class="panel panel-default column-builder">
+                    <div class="panel-heading"> {{ vm.vari[0].QUERY_BUILDER }} </div>
+                    <div class="panel-body">
+                        <div class="row" ng-hide="vm.addDataSet.dataSource">
+                                {{ vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
+                        </div>
+                        <div class="row" ng-show="vm.addDataSet.dataSource">
+                                <div class="margin-left-twentypx">
+                                    <b>{{vm.lang.NEW_QUERY}}</b>
+                                    <button style="margin-left: 5px;" class="btn btn-default" ng-click="vm.addCondition()">
+                                        <span class="glyphicon glyphicon-plus"></span>
+                                    </button>
+                                </div>
+                                <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.queryView">
+                                    <tipqaui element="element" lang="vm.lang"></tipqaui>
+                                </div>
+                                <div style="clear: both;"></div>
+                                <div class="query-builder-buttons-bottom pull-right">
+                                    <button class="btn" type="button" name="button" ng-click="vm.clearFilters()">{{vm.lang.CLEAR_FILTERS}}</button>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+                <div class="panel panel-default column-builder">
+                    <div class="panel-heading"> {{ vm.vari[0].COLUMN_BUILDER }} </div>
+                    <div class="panel-body">
+                        <div class="row" ng-hide="vm.addDataSet.dataSource">
+                                {{ vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
+                        </div>
+                        <div class="row" ng-show="vm.addDataSet.dataSource">
+                            <div class="col-md-5">
+                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsToSelect" ng-options="option.id as option.displayKey for option in vm.addDataSet.remainingColumns"></select>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="list-buttons">
+                                    <button class="btn btn-md" type="button" ng-click="vm.addToSelectedColumns();">
+                                        <i class="fa fa-arrow-right"></i>
+                                    </button>
+                                    <button class="btn btn-md" type="button" ng-click="vm.removeSelectedColumns();">
+                                        <i class="fa fa-arrow-left"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsSelected" ng-options="option.id as option.displayKey for option in vm.addDataSet.selectedColumns"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUpdateDataSet();" ng-class="{ 'disable-cursor': vm.isAddDataSetModalSubmitBtnDisabled() }"  ng-disabled="vm.isAddDataSetModalSubmitBtnDisabled();">{{ vm.vari[0].SAVE }}</button>
+            </div>
+        </div>
+    </div>
 </div>
 
+<div class="modal" id="DeleteDataSetModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ vm.vari[0].DELETE_DATASET_TITLE }}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="padding-sevenpx">
+                            {{ vm.vari[0].DELETE_DATASET_DESCRIPTION }}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateDataSet();">{{ vm.vari[0].DELETE}}</button>
+                    <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                </div>
+            </div>
+        </div>
+    </div>

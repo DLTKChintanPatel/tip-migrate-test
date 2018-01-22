@@ -12,7 +12,7 @@ class AppController extends ComponentController {
     constructor($scope,$state,userService,dataService,$stateParams,$q,domain,$timeout, $element, $rootScope) {
 
         $('#dropdownAnchor').dropdown();
-        super('', dataService, $state, $q, $scope)
+        super('app', dataService, $state, $q, $scope)
         REST.set(this, dataService);
         this.dataService = dataService;
         //alert(dataService.returnLanguage());
@@ -74,6 +74,13 @@ class AppController extends ComponentController {
             if(typeof(this.dataService.getUser()) == 'object'){
                 //variable exists, do what you want
                 this.userData = this.dataService.getUser().getUserData();
+
+                this.vari = this.dataService.returnLanguage();
+
+                if (!this.vari) {
+                    this.initLanguage($timeout);
+                }
+
                 // TODO - replace dummyDashboardQueries with userData.listOfDashboardQueries
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 $scope.$apply();
@@ -769,8 +776,6 @@ class AppController extends ComponentController {
     
         console.log("NEW BU",this.newBU); 
     }
-
-    
 
     activate(){
         $log.info("Activate");
