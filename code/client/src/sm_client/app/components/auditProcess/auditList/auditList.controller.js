@@ -65,6 +65,10 @@ class AuditListController extends AuditProcessController {
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
 
+        $scope.$on('AM_RECORD_CHANGED', function(event,arg){
+            self.changeSelectedRow();
+         });
+
     }
     navigateBasedOnStatus(rowData) {
         console.log("rowdata", rowData)
@@ -109,6 +113,7 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['height'] = 500
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
+            self.domain.currentAuditRecordIndex = self.domain.auditResults.indexOf(e.data);
             this.navigateBasedOnStatus(e.data, this.fromState);
         }
         /*this.gridConfig['onInitialized'] = (e) =>{
@@ -174,6 +179,11 @@ class AuditListController extends AuditProcessController {
                 }
                 $log.info('RESULTS: ', this.auditListGridData);
             });
+    }
+
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.domain.selectedListRow, false);
     }
 
 }

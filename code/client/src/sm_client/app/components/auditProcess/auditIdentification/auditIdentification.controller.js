@@ -60,6 +60,12 @@ class AuditIdentificationController extends AuditProcessController {
                 this.springlogout();
             }
         });
+
+        $scope.$on('AM_RECORD_CHANGED', function(event,arg){
+            self.params = self.domain.getSelectedListRow();
+            self.auditParams = self.domain.getSelectedListRow();
+            self.activate(self);
+         });
     }
 
     activate(self) {
@@ -619,6 +625,30 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                 });
         }
+        if(!auditParams.amsn && auditParams.auditType){
+            let auditType = this.domain.getAmType();
+            let data = {
+                amAuditToCommCodeTabDTO: null,
+                amAuditToPartNumTabDTO: null,
+                amAuditToPgrpTabDTO: null,
+                amAuditToProcTabDTO:null,
+                amRecord: {
+                    auditType: auditType.auditTypeCode,
+                    auditTypeRev: auditType.auditTypeRev,
+                    auditStatus: "W",
+                    businessUnit: this.userData.businessUnit,
+                    supplier: this.userData.restrictSupplier,
+                    siteCode: this.userData.restrictedSupplierSite
+                },
+                objCommentText:"",
+                commCodeTabVisible: auditType.showTabCommCode,
+                partGroupTabVisible:auditType.showTabPartGroup,
+                partNumTabVisible:auditType.showTabPartNumber,
+                procCodeTabVisible:auditType.showTabProcessCode
+            }
+
+            this.bindDataToScreen(data);
+        }
     }
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
     bindDataToScreen(data) {
@@ -631,7 +661,6 @@ class AuditIdentificationController extends AuditProcessController {
         this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
         this.loadUILayout(data.amRecord.auditType)
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
-        console.log(data);
     }
 
     setProcessCodeListGridAndData(vari) {

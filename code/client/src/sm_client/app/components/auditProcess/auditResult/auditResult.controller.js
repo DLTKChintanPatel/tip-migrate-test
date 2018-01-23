@@ -129,6 +129,10 @@ class AuditResultController extends AuditProcessController {
                 this.springlogout();
             }
         });
+
+        $scope.$on('AM_RECORD_CHANGED', function(event,arg){
+            self.loadCriteria(self.domain.getSelectedListRow());
+         });
     }
 
     setAttachmentBars() {

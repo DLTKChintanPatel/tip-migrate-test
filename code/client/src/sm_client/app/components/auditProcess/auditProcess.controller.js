@@ -42,23 +42,15 @@ class AuditProcessController extends ComponentController{
             thisScope.businessUnit = rowData.businessUnit;
             thisScope.assignedTo = rowData.assignedTo;
             thisScope.dateAuditDue = rowData.scheduledDate;
-            this.domain.setSelectedListRow(rowData);
         }
-    }
-
-    clearHeaderInfo(thisScope){
-        thisScope.sequenceNumber = "";
-        thisScope.auditType = "";
-        thisScope.auditStatus = "";
-        thisScope.businessUnit = "";
-        thisScope.assignedTo = "";
-        thisScope.dateAuditDue = "";
     }
 
     navigateToIdentification(params) {
         this.$state.go('app.auditprocess.auditidentification', params);
     }
 
+
+    //Schedule Audit
     scheduleAudit(){
         this.amTypeListGridConfig = this.getAmTypeListGridConfigs();
         this.auditProcessService.getAuditSchedulingTypeSelect(this.userData)
@@ -119,63 +111,80 @@ class AuditProcessController extends ComponentController{
         let dataGrid = getGridInstance(this.amTypeListGridContainer);
         let selectedRow = dataGrid.getSelectedRowsData();
 
-        // let newAuditParams = {
-        //     amsn: null,
-        //     assignedTo: null,
-        //     assignedToName: null,
-        //     auditApproved: null,
-        //     auditPerformedBy: null,
-        //     auditStatus: null,
-        //     auditType: null,
-        //     auditTypeRev: null,
-        //     auditperformedByName: null,
-        //     businessUnit: "ORA",
-        //     contract: null,
-        //     customerName: null,
-        //     customerNumber: null,
-        //     dateApproved: null,
-        //     dateCompleted: null,
-        //     dateStarted: null,
-        //     factoryCode: null,
-        //     inspBy: null,
-        //     inspByName: null,
-        //     isAuditViewOnly: false,
-        //     location: null,
-        //     passFail: null,
-        //     priorityRating: null,
-        //     programCode: null,
-        //     project: null,
-        //     revision: null,
-        //     scheduleComments: null,
-        //     scheduledDate: null,
-        //     siteCode: null,
-        //     summary: null,
-        //     supplier: null,
-        //     supplierName: null,
-        //     toBeAudited: null,
-        //     toBeAuditedName: null,
-        //     whoApproved: null
-        // }
+        let newAuditParams = {
+            amsn: null,
+            assignedTo: null,
+            assignedToName: null,
+            auditApproved: null,
+            auditPerformedBy: null,
+            auditStatus: null,
+            auditType: selectedRow[0].auditTypeCode,
+            auditTypeRev: selectedRow[0].typeRev,
+            auditperformedByName: null,
+            businessUnit: this.userData.businessUnit,
+            contract: null,
+            customerName: null,
+            customerNumber: null,
+            dateApproved: null,
+            dateCompleted: null,
+            dateStarted: null,
+            factoryCode: null,
+            inspBy: null,
+            inspByName: null,
+            isAuditViewOnly: false,
+            location: null,
+            passFail: null,
+            priorityRating: null,
+            programCode: null,
+            project: null,
+            revision: null,
+            scheduleComments: null,
+            scheduledDate: null,
+            siteCode: null,
+            summary: null,
+            supplier: null,
+            supplierName: null,
+            toBeAudited: null,
+            toBeAuditedName: null,
+            whoApproved: null
+        };
 
+        this.domain.setAuditResultsParams("");
         this.domain.setAmType(selectedRow[0]);
-        this.clearHeaderInfo(this.Scope);
-        //this.domain.setSelectedListRow(newAudit);
-        this.domain.setAuditIdentificationParams("");
-        this.$state.go('app.auditprocess.auditidentification');
+        this.domain.setSelectedListRow(null);
+        
+        let header = {
+            sequenceNumber: "",
+            auditType: selectedRow[0].auditTypeCode,
+            auditStatus: "W",
+            businessUnit: this.userData.businessUnit,
+            assignedTo: "",
+            dateAuditDue: ""
+        }
+
+        this.setHeaderInfo(header, this.Scope);
+        
+
+
+        this.domain.setAuditIdentificationParams(newAuditParams);
+        this.$state.go('app.auditprocess.auditidentification', newAuditParams);
 
     }
 
+    //navigation
     prevRecord(){
         if(this.domain.auditResults && this.domain.auditResults.length > 1 && this.domain.currentAuditRecordIndex > 0){
             this.domain.currentAuditRecordIndex--;
-            this.setHeaderInfo(this.domain.auditResults[this.domain.currentAuditRecordIndex],this.Scope);
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');
         }
     }
 
     nextRecord(){
         if(this.domain.auditResults && this.domain.auditResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.auditResults.length-1){
             this.domain.currentAuditRecordIndex++;
-            this.setHeaderInfo(this.domain.auditResults[this.domain.currentAuditRecordIndex],this.Scope);
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');
         }
 
     }
@@ -183,7 +192,8 @@ class AuditProcessController extends ComponentController{
     firstRecord(){
         if(this.domain.auditResults && this.domain.auditResults.length > 1){
             this.domain.currentAuditRecordIndex = 0;
-            this.setHeaderInfo(this.domain.auditResults[this.domain.currentAuditRecordIndex],this.Scope);
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');;
         }
 
     }
@@ -191,9 +201,20 @@ class AuditProcessController extends ComponentController{
     lastRecord(){
         if(this.domain.auditResults && this.domain.auditResults.length > 1){
             this.domain.currentAuditRecordIndex = this.domain.auditResults.length-1;
-            this.setHeaderInfo(this.domain.auditResults[this.domain.currentAuditRecordIndex],this.Scope);
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');
         }
     }
+ 
+
+    setRecord(record){
+        this.setHeaderInfo(record,this.Scope);
+        this.domain.setSelectedListRow(record);
+        this.domain.setAmType([]);
+        this.domain.setAuditIdentificationParams("");
+        this.domain.setAuditResultsParams("");
+    }
+
 }
 
 export default AuditProcessController;
