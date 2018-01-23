@@ -28,7 +28,9 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private Long chartId;
     private String chartName;
     private Long queryId;
-    private String chart;
+    private String xAxisField;
+    private String yAxisField;
+    
     private String rStatus;
     private Long gDashboardChartPK;
     
@@ -96,14 +98,22 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.queryId = queryId;
     }
 
-    public String getChart() {
-        return chart;
+    public String getxAxisField() {
+        return xAxisField;
     }
 
-    public void setChart(String chart) {
-        this.chart = chart;
+    public void setxAxisField(String xAxisField) {
+        this.xAxisField = xAxisField;
     }
 
+    public String getyAxisField() {
+        return yAxisField;
+    }
+
+    public void setyAxisField(String yAxisField) {
+        this.yAxisField = yAxisField;
+    }
+    
     public String getrStatus() {
         return rStatus;
     }

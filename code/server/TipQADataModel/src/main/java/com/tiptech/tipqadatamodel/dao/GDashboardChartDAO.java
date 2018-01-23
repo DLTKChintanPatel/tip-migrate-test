@@ -82,7 +82,7 @@ public class GDashboardChartDAO extends BaseDAO {
         cr.add(
                 Restrictions.and(
                         Restrictions.eq("rStatus", "Y"),
-                        Restrictions.eq("internalDashboard", "Y")));
+                        Restrictions.eq("supplierDashboard", "Y")));
         return cr.list();
     }
 

@@ -117,7 +117,7 @@ public class DashboardController {
     }
     
     @RequestMapping(value = "/dashboard/getCharts", method = RequestMethod.PUT)
-    public List<GDashboardChart> getCharts(@RequestBody DashboardQueryDTO request) {
+    public List<DashboardResponseDTO> getCharts(@RequestBody DashboardQueryDTO request) {
 
         return dashboardService.getCharts(
                 userInfo.getLoginId(),

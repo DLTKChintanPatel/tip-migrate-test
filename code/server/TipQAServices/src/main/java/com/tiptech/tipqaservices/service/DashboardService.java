@@ -109,18 +109,15 @@ public class DashboardService {
         return itemId > 0;
     }
 
-    public List<GDashboardChart> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
+    public List<DashboardResponseDTO> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
+        List<GDashboardChart> charts = Lists.newArrayList();
         if (getSupplierCharts) {
-            return gDashboardChartDAO.getSupplierCharts(loginId);
+            charts = gDashboardChartDAO.getSupplierCharts(loginId);
         } else if (getInternalCharts) {
-            return gDashboardChartDAO.getInternalCharts(loginId);
+            charts = gDashboardChartDAO.getInternalCharts(loginId);
         }
         
-        return Lists.newArrayList();
-//        return gDashboardChartDAO.getCharts(loginId, getSupplierCharts , getInternalCharts)
-//                .stream()
-//                .map(chart -> generateResponseDTO(chart))
-//                .collect(Collectors.toList());
+        return charts.stream().map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
     }
     
     public void assignChartToDashboard(String loginId, DashboardQueryDTO request) {
@@ -207,7 +204,7 @@ public class DashboardService {
         List<Map<String, Object>> response = Lists.newArrayList();
         for (GDashboardValueWeb value : values) {
             Map<String, Object> dataPoint = new HashMap<>();
-            dataPoint.put(value.getFieldName(), value.getValue());
+            dataPoint.put("xAxisField", value.getValue());
             dataPoint.put("Time", value.getSnapshotDatetime().toString());
             response.add(dataPoint);
         }
@@ -219,9 +216,15 @@ public class DashboardService {
     }
     
     public List<Map<String, Object>> loadChartData(long chartId) {
-        GDashboardChart chart = gDashboardChartDAO.getChart(chartId);
-        List<GDashboardValueWeb> values = loadChartValues(chart.getQueryId(), chart.getChart());
-        return formatChartData(values);
+        try {
+            GDashboardChart chart = gDashboardChartDAO.getChart(chartId);
+            List<GDashboardValueWeb> values = loadChartValues(chart.getQueryId(), chart.getChart());
+            return formatChartData(values);
+        } catch (Exception e) {
+            LOGGER.error(e);
+        }
+        
+        return Lists.newArrayList();
     }
     
     public List<ChartDTO> getDashboardPreferences (String userType) {
@@ -229,14 +232,22 @@ public class DashboardService {
         if ("INTERNAL".equals(userType) || "WEB_ADMIN".equals(userType)) {
             ChartDTO chartInfo = new ChartDTO();
             chartInfo.setUserType("INTERNAL");
-            chartInfo.setPrefDetails(gDashboardChartDAO.getInternalCharts(userType));
+            chartInfo.setPrefDetails(
+                    gDashboardChartDAO.getInternalCharts(userType)
+                            .stream()
+                            .map(chart -> generateResponseDTO(chart))
+                            .collect(Collectors.toList()));
             response.add(chartInfo);
         } 
         
         if ("SUPPLIER".equals(userType) || "WEB_ADMIN".equals(userType)) {
             ChartDTO chartInfo = new ChartDTO();
             chartInfo.setUserType("SUPPLIER");
-            chartInfo.setPrefDetails(gDashboardChartDAO.getInternalCharts(userType));
+            chartInfo.setPrefDetails(
+                    gDashboardChartDAO.getInternalCharts(userType)
+                            .stream()
+                            .map(chart -> generateResponseDTO(chart))
+                            .collect(Collectors.toList()));
             response.add(chartInfo);
         }
         
@@ -301,7 +312,7 @@ public class DashboardService {
         response.setChartName(chart.getChartName());
         if (chart.getChart() != null) {
             try {
-                response.setChart(chart.getChart().getSubString(1, (int)chart.getChart().length()));
+                response.setxAxisField(chart.getChart().getSubString(1, (int)chart.getChart().length()));
             } catch (SQLException e) {
                 LOGGER.warn("Error generating response object", e);
                 //TODO need to identify response here.
@@ -310,7 +321,6 @@ public class DashboardService {
         response.setQueryId(chart.getQueryId());
         response.setrStatus(chart.getrStatus());
         response.setgDashboardChartPK(chart.getgDashboardChartPK());
-        
         return response;
     }
     
