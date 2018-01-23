@@ -5,50 +5,41 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import java.io.Serializable;
-import java.sql.Clob;
-import java.util.Date;
+
+import java.util.List;
+import java.util.Map;
 
 /**
  *
  * @author prashant
  */
 public class ChartDTO extends BaseDTO implements Serializable {
+    private String userType;
+    private List<DashboardResponseDTO> prefDetails;
+
+    private String chartId;
     private String chartName;
     private String xAxisLabel;
     private String yAxisLabel;
-    private String jsonData;
-
-    public String getChartName() {
-        return chartName;
+    private String xAxisField;
+    private String yAxisField;
+    
+    public String getUserType() {
+        return userType;
     }
 
-    public void setChartName(String chartName) {
-        this.chartName = chartName;
+    public void setUserType(String userType) {
+        this.userType = userType;
     }
 
-    public String getxAxisLabel() {
-        return xAxisLabel;
+    public List<DashboardResponseDTO> getPrefDetails() {
+        return prefDetails;
     }
 
-    public void setxAxisLabel(String xAxisLabel) {
-        this.xAxisLabel = xAxisLabel;
-    }
-
-    public String getyAxisLabel() {
-        return yAxisLabel;
-    }
-
-    public void setyAxisLabel(String yAxisLabel) {
-        this.yAxisLabel = yAxisLabel;
-    }
-
-    public String getJsonData() {
-        return jsonData;
-    }
-
-    public void setJsonData(String jsonData) {
-        this.jsonData = jsonData;
+    public void setPrefDetails(List<DashboardResponseDTO> prefDetails) {
+        this.prefDetails = prefDetails;
     }
     
     

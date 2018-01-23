@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.QField;
+import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
@@ -59,6 +60,10 @@ public class DashboardController {
     @Autowired
     QueryDAO queryDAO;
     
+    /*
+        QUERY/DATA MANAGER END-POINTS
+    */
+    
     @RequestMapping(value = "/dashboard/getQueries", method = RequestMethod.PUT)
     public @ResponseBody List<DashboardResponseDTO> getDatasets() {
         List<DashboardResponseDTO> queries = Lists.newArrayList();
@@ -73,6 +78,13 @@ public class DashboardController {
         return queries;
     }
     
+    @RequestMapping(value = "/dashboard/getQuery", method = RequestMethod.PUT)
+    public @ResponseBody
+    DashboardResponseDTO getDataset(@RequestBody DashboardQueryDTO query) {
+        return dashboardService.getQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(),
+                query.getgDashboardConfigWebPk());
+    }
+    
     @RequestMapping(value = "/dashboard/deleteQuery", method = RequestMethod.PUT)
     public @ResponseBody boolean deleteDataset(@RequestBody DashboardQueryDTO query) {
         return dashboardService.deleteQuery(query.getQueryId());
@@ -80,7 +92,7 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/saveQuery", method = {RequestMethod.PUT, RequestMethod.POST})
     public @ResponseBody boolean saveDataset(@RequestBody DashboardQueryDTO query) {
-        return dashboardService.saveQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(), query);
+        return dashboardService.saveQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit(), query);
     }
     
     @RequestMapping(value = "/dashboard/updateQuery", method = RequestMethod.PUT)
@@ -88,12 +100,10 @@ public class DashboardController {
     	return dashboardService.updateQuery(query, query.getgDashboardConfigWebPk());
     }
     
-    @RequestMapping(value = "/dashboard/getQuery", method = RequestMethod.PUT)
-    public @ResponseBody DashboardResponseDTO getDataset(@RequestBody DashboardQueryDTO query) {
-		return dashboardService.getQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(),
-				query.getgDashboardConfigWebPk());
-	}
-
+    /*
+        CHART END-POINTS
+    */
+    
     @RequestMapping(value = "/dashboard/getChart", method = RequestMethod.PUT)
     public DashboardResponseDTO getChart(@RequestBody DashboardQueryDTO request) {
     	DashboardResponseDTO dashboardResponseDTO=dashboardService.getChart(request.getChartId());
@@ -108,21 +118,22 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/getCharts", method = RequestMethod.PUT)
     public List<DashboardResponseDTO> getCharts(@RequestBody DashboardQueryDTO request) {
+
         return dashboardService.getCharts(
                 userInfo.getLoginId(),
-                userInfo.getRestrictSupplier() != null,
-                userInfo.getRestrictSupplier() == null);        
-    }
-    
-    @RequestMapping(value = "/dashboard/addChartToDashboard", method = RequestMethod.PUT)
-    public @ResponseBody boolean addChartToDashboard(@RequestBody DashboardQueryDTO request) {
-        return dashboardService.addChartToDashboard(userInfo.getLoginId(), request);
+                "SUPPLIER".equals(request.getUserType()),
+                "INTERNAL".equals(request.getUserType()));
     }
     
     @RequestMapping(value = "/dashboard/disableChart", method = RequestMethod.PUT)
     public @ResponseBody boolean disableChart(@RequestBody DashboardQueryDTO request) {
     	return dashboardService.disableChart(request.getChartId());
          
+    }
+    
+    @RequestMapping(value = "/dashboard/addChartToDashboard", method = RequestMethod.PUT)
+    public @ResponseBody boolean addChartToDashboard(@RequestBody DashboardQueryDTO request) {
+        return dashboardService.addChartToDashboard(userInfo.getLoginId(), request);
     }
     
     @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)
@@ -141,24 +152,28 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/assignChartToDashboard", method = RequestMethod.PUT)
     public @ResponseBody String assignChartToChart(@RequestBody DashboardQueryDTO request) {
-        LOGGER.info(userInfo.toString());
-
         dashboardService.assignChartToDashboard(userInfo.getLoginId(), request);
         //TODO need to figure out response format
         return null;
     }
     
+    /*
+        CHART DATA END-POINTS
+    */
+    
     @RequestMapping(value = "/dashboard/loadChartData", method = RequestMethod.PUT)
-    public @ResponseBody List<DashboardResponseDTO> loadChartData(@RequestBody DashboardQueryDTO request) {
-//        LOGGER.info(userInfo.toString());
-//        LOGGER.info(request.toString());
-        // Get all available charts
-        // Get values per chart
-//        schedulerService.executeQuery(35);
-
-
-        return Lists.newArrayList();
+    public @ResponseBody List<Map<String, Object>> loadChartData(@RequestBody DashboardQueryDTO request) {
+        return dashboardService.loadChartData(request.getChartId());
     }
+    
+    @RequestMapping(value = "/dashboard/getDashboardPreferences", method = RequestMethod.PUT)
+    public @ResponseBody List<ChartDTO> getDashboardPreferences(@RequestBody DashboardQueryDTO request) {
+        return dashboardService.getDashboardPreferences(request.getUserType());
+    }
+    
+    /*
+        FIELDS / OPERATORS END-POINTS
+    */
     
     @RequestMapping (value = "/dashboard/queryTypes", method = RequestMethod.PUT)
     public @ResponseBody DashboardResponseDTO getQueryTypes(@RequestBody DashboardQueryDTO request) {

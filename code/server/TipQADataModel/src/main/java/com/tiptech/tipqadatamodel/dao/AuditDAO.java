@@ -422,7 +422,7 @@ public class AuditDAO {
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
         
-        List<AuditListResultDTO> response = new ArrayList<>();
+        List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
         if ( suppliers == null || suppliers.isEmpty() ) {
             return response;
         }
