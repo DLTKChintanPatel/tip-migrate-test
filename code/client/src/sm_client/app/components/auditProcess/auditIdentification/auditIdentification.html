@@ -1,6 +1,6 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="auditIdentificationParentId" class="white-bk">
-        <tipadminuidrawer ng-class="{'ng-hide': vm.userData.restrictSupplier && !vm.userData.menuAccessMap.AMfrmAmType472 }" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="vm.userData.isWebAdmin"  sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
@@ -166,11 +166,11 @@
             </div>
         </div>
         <div class="fixed-footer-button">
-           <!--<div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickSave()">Save</button>
-            </div>           -->
-            <div class="div-display-inline" style="margin-left:15px">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.userData.restrictSupplier" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
+           <div class="div-display-inline" ng-hide="vm.isAuditReadOnly"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickSaveIdentification()">Save</button>
+            </div>          
+            <div class="div-display-inline" style="margin-left:15px" ng-hide="vm.userData.restrictSupplier" >
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div>
     </div>

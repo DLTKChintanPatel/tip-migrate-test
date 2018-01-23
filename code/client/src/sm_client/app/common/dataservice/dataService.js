@@ -1104,6 +1104,10 @@ class DataService {
         return this.doPut('audit/getAuditIdentification', params);
     }
 
+    createOrUpdateAudit(params){
+        return this.doPut('audit/createOrUpdateAuditRecord', params);
+    }
+
     getAuditCriteria(params){
         return this.doPut('audit/getAuditResult', params);
     }

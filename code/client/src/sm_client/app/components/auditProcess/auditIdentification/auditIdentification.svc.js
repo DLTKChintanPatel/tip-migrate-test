@@ -7,6 +7,10 @@ class AuditIdentificationService
       this.dataService = dataService;
   }
 
+    createOrUpdateAudit(request){
+        return this.dataService.createOrUpdateAudit(request).then(result => result.data);
+    }
+
     getAuditIdentificationData(request) {
         return this.dataService.getAuditIdentificationData(request).then(result => result.data);
     }

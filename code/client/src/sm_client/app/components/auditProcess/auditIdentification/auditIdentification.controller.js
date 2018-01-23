@@ -413,8 +413,9 @@ class AuditIdentificationController extends AuditProcessController {
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData",
                 bindValue: "objCommentText",
+                ngChangeEventName: "updatedObjComment",
                 attachmentSettingsName: "standardAuditObjectiveAttachSettings",
-                attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments"
+                attachmentSaveEventName: "saveObjectiveAttachments"
             },
             {
                 id: 3,
@@ -464,7 +465,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 8,
-                elementType: "date",
+                elementType: "input",
                 displayLabelID: "DATE_COMPLETED",
                 isVisible: true,
                 isReadOnly: true,
@@ -653,6 +654,13 @@ class AuditIdentificationController extends AuditProcessController {
     }
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
     bindDataToScreen(data) {
+        this.assignDataToElements(data);
+        this.loadUILayout(data.amRecord.auditType)
+        this.updateViews();
+    }
+
+    assignDataToElements(data){
+        data.amRecord.scheduledDate = this.frmtDateToDate(data.amRecord.scheduledDate)
         this.auditIdentificationData = data;
         this.amTypeData = data.amType
         this.amRecord = data.amRecord;
@@ -661,9 +669,9 @@ class AuditIdentificationController extends AuditProcessController {
         this.partGroupListData = this.auditIdentificationData.amAuditToPgrpTabDTO;
         this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
         this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
-        this.loadUILayout(data.amRecord.auditType)
         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
-        this.updateViews();
+        this.auditIdentificationData.amRecord.isTextRevised = "F";
+        this.auditIdentificationData.amRecord.isObjCommentModified = "F";
     }
 
     setProcessCodeListGridAndData(vari) {
@@ -833,10 +841,35 @@ class AuditIdentificationController extends AuditProcessController {
     clickSaveIdentification() {
         //phase 2 implementation. 
         if(this.validateFields()){
+            let isAuditCreating = true;
+            if(this.auditIdentificationData.amRecord.amRecordPk && this.auditIdentificationData.amRecord.amRecordPk != 0){
+                isAuditCreating = false
+            }
+            this.auditIdentificationData.amRecord.objCommentText = this.auditIdentificationData.objCommentText
+            if(this.auditIdentificationData.amRecord.scheduledDate){
+                this.auditIdentificationData.amRecord.scheduledDate = this.dateToFrmtDate(this.auditIdentificationData.amRecord.scheduledDate)
+            }
+            let params = {
+                amRecord: this.auditIdentificationData.amRecord,
+                isAuditUpdating: !isAuditCreating,
+                isAuditCreating: isAuditCreating
+            }
 
+            this.auditIdentificationService.createOrUpdateAudit(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.auditIdentificationData = data.auditIdentificationData
+                    this.assignDataToElements(data.auditIdentificationData);
+                    this.updateViews();
+                }
+            })
         }
         else{
-
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
+            angular.element('#warningMess').modal('show');
         }
     }
 
@@ -914,11 +947,6 @@ class AuditIdentificationController extends AuditProcessController {
         }
         else{
             this.lookUpUIElementById["5"].drawRedBorder = false;
-        }
-
-        if(!isValid){
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
-            angular.element('#warningMess').modal('show');
         }
 
         return isValid;
@@ -1305,6 +1333,14 @@ class AuditIdentificationController extends AuditProcessController {
             return true
         }
         return false
+    }
+
+    updatedObjComment(){
+        this.auditIdentificationData.amRecord.isTextRevised = "T";
+    }
+
+    saveObjectiveAttachments(attachmentGrp){
+        this.auditIdentificationData.amRecord.attachmentGrp2 = attachmentGrp
     }
 }
 
