@@ -81,8 +81,8 @@ activate() {
     this.caApprovalsData = this.domain.getDomainData(); 
     if(this.caApprovalsData.caResults){
         this.loadCAApprovalsGrid();    
+        this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;    
     }
-    this.setupAttachBars(this.commentsAttachSettings);
     this.addApprovalGrp = false;
     if(this.caRecord){
         this.allowAccess();
@@ -419,15 +419,20 @@ addMemoText(){
 }
 
 saveComments(){
+    let coRecordParams = angular.copy(this.caRecord);
+    coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate(coRecordParams.caDateReq) : null;
+    coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate(coRecordParams.dateResponseReceived) : null;
+    coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate(coRecordParams.caExtension) : null;
     let descriptionMemoReqDto = {
         casn: this.caRecord.casn,
         approvalDescription: this.caIdentificationData.descriptionText,
         approvalMtsn: this.caRecord.approvalMtsn,
-        businessUnit: this.userData.businessUnit
+        businessUnit: this.userData.businessUnit,
+        caRecord: coRecordParams
     };
-    this.caApprovalsService.updateApprovalMemoText(descriptionMemoReqDto)
+    this.caApprovalsService.updateApprovalComment(descriptionMemoReqDto)
     .then(data => {
-        this.caIdentificationData.caResults = data.caRecord;
+        this.domain.setCaRecord(data.caRecord);
         angular.element('#approvalCommentsModel').modal('hide');
     });
     
@@ -481,6 +486,7 @@ processToWFL(){
 
 saveCommentAttachments(attachmentGrp) {
     this.commentsAttachSettings.attachmentGrp = attachmentGrp;
+    this.caRecord.attachGrpAppr = attachmentGrp;
 }
     
 }

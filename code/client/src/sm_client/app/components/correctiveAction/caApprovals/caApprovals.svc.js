@@ -22,8 +22,8 @@ class caApprovalsService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    updateApprovalMemoText(request) {
-        return this.dataService.updateApprovalMemoText(request).then(result => result.data);
+    updateApprovalComment(request) {
+        return this.dataService.updateApprovalComment(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang){

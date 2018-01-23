@@ -293,11 +293,15 @@ class ReassigneeFindFormController{
     }
 
     reassign(){
-        if(fromModule == "NC"){
-            this.reassignNc();
-        }
-        else if(fromModule == "CA"){
-            this.reassignCa();
+        switch( fromModule ) {
+            case "NC":
+                this.reassignNc();
+                break;
+            case "CA":
+                this.reassignCa();
+                break;
+            case "AM":
+                this.reassignAm();
         }
     }
 
@@ -357,6 +361,10 @@ class ReassigneeFindFormController{
         }
     }
 
+    reassignAm() {
+        parentScope.reassignAm(this.newWhoResp);
+    }
+
     isSingleCase(value) {
         if ( value == value.toUpperCase() ) {
             return null;
@@ -409,13 +417,23 @@ export function openReassignModal(parentType, pageScope, fromModule){
     openTab(event, 'findAssigneeQuery')
     parentScope = pageScope;
     fromModuleScreen = fromModule
-    if(fromModule == "NC" && pageScope.ncType.reasCmntPrmpt != 'T'){
-        $('#commentSection').hide();
+    switch ( fromModule ) {
+        case "NC":
+            if ( pageScope.ncType.reasCmntPrmpt != 'T' ) {
+                $('#commentSection').hide();
+            }
+            break;
+        case "CA":
+            if ( pageScope.caType.reasCmntPrmpt != 'T' ) {
+                $('#commentSection').hide();
+            }
+            break;
+        case "AM":
+            $('#commentSection').hide();
+            break;
+        default:
+            break;
     }
-    else if(fromModule == "CA" && pageScope.caType.reasCmntPrmpt != 'T'){
-        $('#commentSection').hide();
-    } //add condition for CA Comment parameter
-    
 }
 
 export function openPersonApprovalGroupModal(pageScope, fromModule){
