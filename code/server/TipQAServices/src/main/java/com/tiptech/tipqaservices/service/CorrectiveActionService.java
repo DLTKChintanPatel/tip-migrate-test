@@ -85,6 +85,8 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
@@ -1665,6 +1667,15 @@ public class CorrectiveActionService {
         caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
         correctiveActionDAO.updateCaRecord(caRecord);
         response.setCaRecord(caRecord);
+        return response;
+    }
+    
+    public CASortApprovalResponseDTO sortApprovals (CASortApprovalRequestDTO req) throws Exception {
+        CASortApprovalResponseDTO response = new CASortApprovalResponseDTO();
+        List<CaAppr> amApprovalsList = req.getCaApprList();
+        for(CaAppr caApprRecord : amApprovalsList){
+        correctiveActionDAO.saveCaAppr(caApprRecord);
+        }
         return response;
     }
     
