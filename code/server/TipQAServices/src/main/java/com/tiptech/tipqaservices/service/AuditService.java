@@ -860,7 +860,7 @@ public class AuditService {
             amRecord.setWhoModified(userInfo.getLoginId());
             Date currentDBDate = dateUtils.getCurrentDBDate();
             amRecord.setDateModified(currentDBDate);
-            isSuccess = auditDAO.updateAmRecord(amRecord);
+            isSuccess = auditDAO.updateAmRecord(amRecord, false);
         }
         
         if(isSuccess){
