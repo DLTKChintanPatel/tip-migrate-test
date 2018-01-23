@@ -17,7 +17,6 @@ class WoListController extends ComponentController {
         REST.set(this, dataService);   
         this.vari;
 
-        //var zoomDataSource = [{"Date":"04/23/2013","Open":808.11,"High":818,"Low":808,"Close":813.45,"Volume":1829151,"Name":"Google"},{"Date":"04/22/2013","Open":801,"High":815.5,"Low":800.36,"Close":807.9,"Volume":2299900,"Name":"Google"},{"Date":"04/21/2013","Open":800.6,"High":803.96,"Low":775,"Close":800.11,"Volume":2883407,"Name":"Google"},{"Date":"04/18/2013","Open":769.16,"High":803.44,"Low":766.26,"Close":799.87,"Volume":5804316,"Name":"Google"},{"Date":"04/17/2013","Open":785.35,"High":785.8,"Low":761.26,"Close":765.91,"Volume":3328777,"Name":"Google"},{"Date":"04/16/2013","Open":786.75,"High":790.84,"Low":778.1,"Close":782.56,"Volume":2037355,"Name":"Google"},{"Date":"04/15/2013","Open":786.59,"High":796,"Low":783.92,"Close":793.37,"Volume":1742374,"Name":"Google"},{"Date":"04/14/2013","Open":785.95,"High":797,"Low":777.02,"Close":781.93,"Volume":2454767,"Name":"Google"},{"Date":"04/11/2013","Open":791.99,"High":792.1,"Low":782.93,"Close":790.05,"Volume":1636829,"Name":"Google"},{"Date":"04/10/2013","Open":792.88,"High":793.1,"Low":784.06,"Close":790.39,"Volume":2028766,"Name":"Google"},{"Date":"04/09/2013","Open":782.92,"High":792.35,"Low":776,"Close":790.18,"Volume":1978862,"Name":"Google"},{"Date":"04/08/2013","Open":775.5,"High":783.75,"Low":773.11,"Close":777.65,"Volume":2157928,"Name":"Google"},{"Date":"04/07/2013","Open":778.75,"High":779.55,"Low":768.4,"Close":774.85,"Volume":2832718,"Name":"Google"},{"Date":"04/04/2013","Open":786.06,"High":786.99,"Low":776.4,"Close":783.05,"Volume":3433994,"Name":"Google"},{"Date":"04/03/2013","Open":804.25,"High":805.75,"Low":791.3,"Close":795.07,"Volume":2448102,"Name":"Google"},{"Date":"04/02/2013","Open":813.46,"High":814.2,"Low":800.67,"Close":806.2,"Volume":1738753,"Name":"Google"},{"Date":"04/01/2013","Open":804.54,"High":814.83,"Low":804,"Close":813.04,"Volume":2041713,"Name":"Google"},{"Date":"03/31/2013","Open":795.01,"High":802.25,"Low":793.25,"Close":801.19,"Volume":1807580,"Name":"Google"},{"Date":"03/27/2013","Open":803.99,"High":805.37,"Low":793.3,"Close":794.19,"Volume":2287712,"Name":"Google"},{"Date":"03/26/2013","Open":806.68,"High":807,"Low":801.33,"Close":802.66,"Volume":2163295,"Name":"Google"},{"Date":"03/25/2013","Open":813.5,"High":814,"Low":807.79,"Close":812.42,"Volume":1191912,"Name":"Google"},{"Date":"03/24/2013","Open":812.41,"High":819.23,"Low":806.82,"Close":809.64,"Volume":1712684,"Name":"Google"},{"Date":"03/21/2013","Open":814.74,"High":815.24,"Low":809.64,"Close":810.31,"Volume":1491678,"Name":"Google"},{"Date":"03/20/2013","Open":811.29,"High":816.92,"Low":809.85,"Close":811.26,"Volume":1477590,"Name":"Google"},{"Date":"03/19/2013","Open":816.83,"High":817.51,"Low":811.44,"Close":814.71,"Volume":1464122,"Name":"Google"},{"Date":"03/18/2013","Open":811.24,"High":819.25,"Low":806.45,"Close":811.32,"Volume":2098176,"Name":"Google"},{"Date":"03/17/2013","Open":805,"High":812.76,"Low":801.47,"Close":807.79,"Volume":1838552,"Name":"Google"},{"Date":"03/14/2013","Open":818.5,"High":820.3,"Low":813.34,"Close":814.3,"Volume":3099791,"Name":"Google"},{"Date":"03/13/2013","Open":826.99,"High":826.99,"Low":817.39,"Close":821.54,"Volume":1651111,"Name":"Google"},{"Date":"03/12/2013","Open":827.9,"High":830.69,"Low":822.31,"Close":825.31,"Volume":1641413,"Name":"Google"},{"Date":"03/11/2013","Open":830.71,"High":831.89,"Low":823.67,"Close":827.61,"Volume":2008979,"Name":"Google"},{"Date":"03/10/2013","Open":831.69,"High":839.7,"Low":831.5,"Close":834.82,"Volume":1595678,"Name":"Google"},{"Date":"03/07/2013","Open":834.5,"High":834.92,"Low":825.05,"Close":831.52,"Volume":2912283,"Name":"Google"},{"Date":"03/06/2013","Open":834.06,"High":836.62,"Low":829.58,"Close":832.6,"Volume":2054238,"Name":"Google"},{"Date":"03/05/2013","Open":841.02,"High":844,"Low":828.81,"Close":831.38,"Volume":2873998,"Name":"Google"},{"Date":"03/04/2013","Open":828.93,"High":840.15,"Low":828.9,"Close":838.6,"Volume":4045034,"Name":"Google"},{"Date":"03/03/2013","Open":805.3,"High":822.84,"Low":805,"Close":821.5,"Volume":2776185,"Name":"Google"},{"Date":"02/28/2013","Open":797.8,"High":807.14,"Low":796.15,"Close":806.19,"Volume":2175425,"Name":"Google"},{"Date":"02/27/2013","Open":801.1,"High":806.99,"Low":801.03,"Close":801.2,"Volume":2265874,"Name":"Google"},{"Date":"02/26/2013","Open":794.8,"High":804.75,"Low":791.11,"Close":799.78,"Volume":2028515,"Name":"Google"},{"Date":"02/25/2013","Open":795,"High":795.95,"Low":784.4,"Close":790.13,"Volume":2205059,"Name":"Google"},{"Date":"02/24/2013","Open":802.3,"High":808.41,"Low":790.49,"Close":790.77,"Volume":2307008,"Name":"Google"},{"Date":"02/21/2013","Open":799.26,"High":801.25,"Low":793.8,"Close":799.71,"Volume":2054050,"Name":"Google"},{"Date":"02/20/2013","Open":798,"High":805.45,"Low":791.22,"Close":795.53,"Volume":3511036,"Name":"Google"},{"Date":"02/19/2013","Open":805.3,"High":808.97,"Low":791.79,"Close":792.46,"Volume":2765029,"Name":"Google"},{"Date":"02/18/2013","Open":795.99,"High":807,"Low":795.28,"Close":806.85,"Volume":2932924,"Name":"Google"},{"Date":"02/14/2013","Open":787.4,"High":793.26,"Low":787.07,"Close":792.89,"Volume":2729917,"Name":"Google"},{"Date":"02/13/2013","Open":779.73,"High":788.74,"Low":777.77,"Close":787.82,"Volume":1735219,"Name":"Google"},{"Date":"02/12/2013","Open":780.13,"High":785.35,"Low":779.97,"Close":782.86,"Volume":1198170,"Name":"Google"},{"Date":"02/11/2013","Open":781.75,"High":787.9,"Low":779.37,"Close":780.7,"Volume":1858945,"Name":"Google"},{"Date":"02/10/2013","Open":778.4,"High":783,"Low":773.75,"Close":782.42,"Volume":2167656,"Name":"Google"},{"Date":"02/07/2013","Open":780.13,"High":786.67,"Low":779.56,"Close":785.37,"Volume":3024853,"Name":"Google"},{"Date":"02/06/2013","Open":769.7,"High":778.81,"Low":765.5,"Close":773.95,"Volume":2840506,"Name":"Google"},{"Date":"02/05/2013","Open":759.07,"High":772.96,"Low":758.5,"Close":770.17,"Volume":2079687,"Name":"Google"},{"Date":"02/04/2013","Open":761.13,"High":771.11,"Low":759.46,"Close":765.74,"Volume":1870716,"Name":"Google"},{"Date":"02/03/2013","Open":767.69,"High":770.47,"Low":758.27,"Close":759.02,"Volume":3041242,"Name":"Google"},{"Date":"01/31/2013","Open":758.2,"High":776.6,"Low":758.1,"Close":775.6,"Volume":3746165,"Name":"Google"},{"Date":"01/30/2013","Open":750.51,"High":757.62,"Low":750.25,"Close":755.69,"Volume":1634556,"Name":"Google"},{"Date":"01/29/2013","Open":753.74,"High":760.95,"Low":752.91,"Close":753.83,"Volume":1732972,"Name":"Google"},{"Date":"01/28/2013","Open":746.75,"High":756.95,"Low":746.54,"Close":753.68,"Volume":1747734,"Name":"Google"},{"Date":"01/27/2013","Open":751.76,"High":755.6,"Low":747.89,"Close":750.73,"Volume":1627833,"Name":"Google"},{"Date":"01/24/2013","Open":750.77,"High":758.48,"Low":750.25,"Close":753.67,"Volume":2225811,"Name":"Google"},{"Date":"01/23/2013","Open":741.24,"High":756.83,"Low":740.51,"Close":753.83,"Volume":3383596,"Name":"Google"},{"Date":"01/22/2013","Open":735.99,"High":749,"Low":735.79,"Close":741.5,"Volume":5911865,"Name":"Google"},{"Date":"01/21/2013","Open":704.66,"High":705.34,"Low":695.52,"Close":702.87,"Volume":3792336,"Name":"Google"},{"Date":"01/17/2013","Open":710.36,"High":712.77,"Low":701.33,"Close":704.51,"Volume":3226898,"Name":"Google"},{"Date":"01/16/2013","Open":717.71,"High":719.64,"Low":711.02,"Close":711.32,"Volume":2212357,"Name":"Google"},{"Date":"01/15/2013","Open":722.4,"High":724.34,"Low":713.67,"Close":715.19,"Volume":2024991,"Name":"Google"},{"Date":"01/14/2013","Open":719.33,"High":735,"Low":712.1,"Close":724.93,"Volume":3927990,"Name":"Google"},{"Date":"01/13/2013","Open":737,"High":742.2,"Low":722.35,"Close":723.25,"Volume":2864106,"Name":"Google"},{"Date":"01/10/2013","Open":742,"High":742.43,"Low":736.3,"Close":739.99,"Volume":1285125,"Name":"Google"},{"Date":"01/09/2013","Open":742.83,"High":745,"Low":733.5,"Close":741.48,"Volume":1835780,"Name":"Google"},{"Date":"01/08/2013","Open":732.27,"High":738.35,"Low":728.6,"Close":738.12,"Volume":2025751,"Name":"Google"},{"Date":"01/07/2013","Open":735.54,"High":736.3,"Low":724.43,"Close":733.3,"Volume":1676740,"Name":"Google"},{"Date":"01/06/2013","Open":735.45,"High":739.38,"Low":730.58,"Close":734.75,"Volume":1655967,"Name":"Google"},{"Date":"01/03/2013","Open":729.34,"High":741.47,"Low":727.68,"Close":737.97,"Volume":2763552,"Name":"Google"},{"Date":"01/02/2013","Open":724.93,"High":731.93,"Low":720.72,"Close":723.67,"Volume":2318140,"Name":"Google"},{"Date":"01/01/2013","Open":719.42,"High":727,"Low":716.55,"Close":723.25,"Volume":2542268,"Name":"Google"},{"Date":"12/30/2012","Open":700,"High":710.57,"Low":696,"Close":707.38,"Volume":1997733,"Name":"Google"},{"Date":"12/27/2012","Open":701.69,"High":706.91,"Low":700.01,"Close":700.01,"Volume":1403926,"Name":"Google"},{"Date":"12/26/2012","Open":707.14,"High":708.84,"Low":698.61,"Close":706.29,"Volume":1647392,"Name":"Google"},{"Date":"12/25/2012","Open":708.07,"High":712.88,"Low":702.41,"Close":708.87,"Volume":1182572,"Name":"Google"},{"Date":"12/23/2012","Open":714.51,"High":715.18,"Low":707.47,"Close":709.5,"Volume":841931,"Name":"Google"},{"Date":"12/20/2012","Open":713.97,"High":718.82,"Low":710.52,"Close":715.63,"Volume":3527849,"Name":"Google"},{"Date":"12/19/2012","Open":723.26,"High":724.65,"Low":716.97,"Close":722.36,"Volume":1657153,"Name":"Google"},{"Date":"12/18/2012","Open":720.71,"High":723,"Low":716.68,"Close":720.11,"Volume":1919799,"Name":"Google"},{"Date":"12/17/2012","Open":716.6,"High":729.1,"Low":715.05,"Close":721.07,"Volume":3005138,"Name":"Google"},{"Date":"12/16/2012","Open":705.5,"High":738.28,"Low":704.02,"Close":720.78,"Volume":3036763,"Name":"Google"},{"Date":"12/13/2012","Open":699.17,"High":707.82,"Low":698.43,"Close":701.96,"Volume":2130595,"Name":"Google"},{"Date":"12/12/2012","Open":715.92,"High":716.48,"Low":699.55,"Close":702.7,"Volume":3446306,"Name":"Google"},{"Date":"12/11/2012","Open":699.23,"High":703.51,"Low":693.48,"Close":697.56,"Volume":2426299,"Name":"Google"}];
         super.activate();
         $("#woList").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
@@ -96,25 +95,7 @@ class WoListController extends ComponentController {
             }
         });
         this.addChart = {};
-        this.addChartTypes = [
-            {
-                label: 'Pie Chart',
-                value: 'pie'
-            },
-            {
-                label: 'Bar Chart',
-                value: 'bar'
-            },
-            {
-                label: 'Candle Chart',
-                value: 'candle'
-            },
-            {
-                label: 'Bubble Chart',
-                value: 'bubble'
-            }
-        ];
-
+        
         this.userTypes = [
             {
                 label: 'Supplier',
@@ -127,13 +108,24 @@ class WoListController extends ComponentController {
         ];
 
         this.currentUserType = 'INTERNAL';
+        this.scope = $scope;
         
+        this.allChartsData = {};
+        this.getAllCharts();
         this.fetchDashboardPreferences();
-        this.loadChartsData(this.currentUserType);
+        // this.loadChartsData(this.currentUserType);
+        // this.getAllChartsForUserType(this.currentUserType);
+    }
 
-        this.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
-
-        $scope.$on('DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL', this.openAddChartModal.bind(this));
+    getAllCharts() {
+        this
+            .woListService
+            .getAllCharts({
+                userType: this.currentUserType
+            })
+            .then(data => {
+                this.allChartsAvailable = data;
+            });
     }
 
     onChangeOfUserType() {
@@ -145,48 +137,67 @@ class WoListController extends ComponentController {
     }
 
     openAddChartModal(event, query) {
-        if (this.isChartAlreadyAddedToDashboard(query)) {
-            angular.element('#DuplicateChartModal').modal('show');
-            return;
-        }
-        this.addChart = {
-            title: query.title,
-            description: query.description,
-            id: query.id,
-            chartType: query.recommendedChartType
-        };
-        angular.element('#AddChartModal').modal('show');
+        this.newChartId = null;
+        angular.element('#AddChartToDashboardModal').modal('show');
     }
 
-    isChartAlreadyAddedToDashboard(query) {
+    isChartAlreadyAddedToDashboard(selectedChart) {
         var isItemPresent = this.dashboardLayout.filter(item => {
-            return item.queryId === query.id
+            return item.chartId === selectedChart.chartId
         });
         return isItemPresent && isItemPresent.length ? true : false;
     }
 
-    addNewChart() {
-        this.dashboardLayout.push({
-            queryId: this.addChart.id,
-            // order: this.dashboardLayout.length + 1,
-            title: this.addChart.title,
-            chartType: this.addChart.chartType
+    addNewChartToDashboard() {
+        var self = this;
+        var selectedChart = this.allChartsAvailable.filter(function (item) {
+            return item.chartId === self.newChartId;
         });
-        this.saveNewLayoutPreference();
-        this.queryDataForChart();
+        if (!selectedChart.length) {
+            return;
+        }
+        selectedChart = selectedChart[0];
+        if(self.isChartAlreadyAddedToDashboard(selectedChart)) {
+            angular.element('#DuplicateChartModal').modal('show');
+           return; 
+        }
+        var chartDetails = {
+            chartId: selectedChart.chartId,
+            chartName: selectedChart.chartName
+        };
+        this.dashboardLayout.push(chartDetails);
+        this.assignChartToDashboard();
+        this.getDataForDashboardChart(chartDetails)
         // This timeout is added so that with the change in Angular model - this.dashboardLayout, 
         // the view needs to update, which happens after the current function execution finishes. 
         // hence, we need a timeout, so that the new chart is added to the view and only then we can scroll to it. 
         setTimeout(this.scrollToChart.bind(this), 10);
     }
 
+    assignChartToDashboard() {
+        if (!this.isUserAllowedToUpdateDashboardPrefs()) {
+            return;
+        }
+        var params = {
+            chartId: this.newChartId,
+            userType: this.getCurrentView()
+        };
+        this
+            .woListService
+            .assignChartToDashboard(params)
+            .then(data => {
+                $log.info('assignChartToDashboard saved successfully');
+            });
+    }
+
+    /*
     saveNewLayoutPreference() {
         if (!this.isUserAllowedToUpdateDashboardPrefs()) {
             return;
         }
         var dashboardLayout = this.dashboardLayout.map(item => {
             return {
-                chartType: item.chartType,
+                chartId: item.chartType,
                 queryId: item.queryId,
                 title: item.title
             };
@@ -203,12 +214,10 @@ class WoListController extends ComponentController {
                 $log.info('Dashboard pref saved successfully');
             });
     }
+    */
 
     isUserAllowedToUpdateDashboardPrefs() {
         return this.userData.isWebAdmin ? true : false;
-    }
-
-    queryDataForChart() {
     }
 
     scrollToChart() {
@@ -221,6 +230,11 @@ class WoListController extends ComponentController {
 
     isAddChartModalSubmitBtnDisabled() {
         return !!this.addChart.title && !!this.addChart.chartType ? false : true;
+    }
+
+    isAddChartToDashboardModalSubmitBtnDisabled() {
+        return false;
+        // return !!this.addChart.title && !!this.addChart.chartType ? false : true;
     }
 
     normalizeSQMDashboardQueries(sqmdashboardQueries) {
@@ -263,10 +277,11 @@ class WoListController extends ComponentController {
             this.allAvailableDashboardLayouts = dashboardPrefs.map(thizPref => {
                 var pref = {};
                 pref.userType = thizPref.userType;
-                pref.prefDetails = JSON.parse(thizPref.prefDetails);
+                pref.prefDetails = thizPref.prefDetails;
                 return pref;
             });
         } catch (e) {
+            console.log(e);
             // do nothing. catching JSON parse error.
         }
 
@@ -291,27 +306,34 @@ class WoListController extends ComponentController {
         var self = this;
         // /sqm/getQueryDataForDashboardQuery
         this.dashboardLayout.forEach(item => {
-            if (item.queryId === "TON") {
-                self.getDataForDashboardQuery(item);
-            }
+            // if (item.queryId === "TON") {
+                self.getDataForDashboardChart(item);
+            // }
         });
     }
 
-    getDataForDashboardQuery(queryDetails) {
+    getDataForDashboardChart(chartDetails) {
         var params = {
-            queryId: queryDetails.queryId
+            chartId: chartDetails.chartId
         };
         // This method can be used later on to fetch data for chart loaded up in the dashboard.
         // But for the demo during the conference, we are going to work with hard coded data.
-        return;
+        // return;
         this
             .woListService
-            .getDataForDashboardQuery(params)
-            .then(this.refreshChart.bind(this, queryDetails));
+            .getDataForDashboardChart(params)
+            .then(this.refreshChart.bind(this, chartDetails));
     }
 
-    refreshChart(queryDetails, data) {
-        
+    refreshChart(chartDetails, data) {
+        var self = this;
+        setTimeout((function (data, chartDetails) {
+            return function () {
+                self.scope.$apply(function () {
+                    self.allChartsData['chart' + chartDetails.chartId] = data;
+                });
+            }
+        })(data, chartDetails), 10);
     }
 
     openRemoveChartModal(index) {
@@ -323,10 +345,15 @@ class WoListController extends ComponentController {
         if (!this.canRemoveChart()) {
             return;
         }
-        this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
-        this.woListService.deleteChart(this.currChartToBeRemoved);
+        var chartToBeRemoved = this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
+        this.woListService.removeChartFromDashboard({
+            chartId: chartToBeRemoved.chartId,
+            userType: this.currentUserType
+        }).then(data => {
+            
+        });
         this.currChartToBeRemoved = null;
-        this.saveNewLayoutPreference();
+        // this.saveNewLayoutPreference();
     }
 
     canRemoveChart() {
@@ -334,39 +361,14 @@ class WoListController extends ComponentController {
     }
 
     getBarChartOptions(chartDetails) {
-        var barDataSource = [
-            {
-                state: "ACME",
-                year2017: 529,
-                year2016: 477,
-                year2015: 424
-            }, {
-                state: "JOES METALS",
-                year2017: 227,
-                year2016: 196,
-                year2015: 179
-            }, {
-                state: "CASTAWAY",
-                year2017: 372,
-                year2016: 336,
-                year2015: 309
-            }, {
-                state: "BR IND.",
-                year2017: 418,
-                year2016: 375,
-                year2015: 349
-            }, {
-                state: "WISCO INC.",
-                year2017: 212,
-                year2016: 182,
-                year2015: 160
-            }
-        ];
-
         var barChartOptions = {
-            dataSource: barDataSource,
+            dataSource: this.allChartsData['chart' + chartDetails.chartId],
+            bindingOptions: {
+                dataSource: 'vm.allChartsData.chart' + chartDetails.chartId
+            },
             commonSeriesSettings: {
-                argumentField: "state",
+                // argumentField: "time",
+                // valueField: "amount",
                 type: "bar",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
@@ -378,12 +380,12 @@ class WoListController extends ComponentController {
                     }
                 }
             },
-            series: [
-                { valueField: "year2017", name: "2017" },
-                { valueField: "year2016", name: "2016" },
-                { valueField: "year2015", name: "2015" }
-            ],
-            title: chartDetails.title || "DELIVERY PERFORMACE CASTINGS",
+            series: {
+                argumentField: "Time",
+                valueField: "xAxisField",
+                name: "Legend Here"
+            },
+            title: chartDetails.chartName || "CHART",
             palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],
             legend: {
                 verticalAlignment: "bottom",
@@ -400,9 +402,8 @@ class WoListController extends ComponentController {
         return barChartOptions;
     }
     
-    getCandleChartOptions(chartDetails) {
+    /* getCandleChartOptions(chartDetails) {
         
-        //var zoomDataSource = [{"Date":"04/23/2013","Open":808.11,"High":818,"Low":808,"Close":813.45,"Volume":1829151,"Name":"Google"},{"Date":"04/22/2013","Open":801,"High":815.5,"Low":800.36,"Close":807.9,"Volume":2299900,"Name":"Google"},{"Date":"04/21/2013","Open":800.6,"High":803.96,"Low":775,"Close":800.11,"Volume":2883407,"Name":"Google"},{"Date":"04/18/2013","Open":769.16,"High":803.44,"Low":766.26,"Close":799.87,"Volume":5804316,"Name":"Google"},{"Date":"04/17/2013","Open":785.35,"High":785.8,"Low":761.26,"Close":765.91,"Volume":3328777,"Name":"Google"},{"Date":"04/16/2013","Open":786.75,"High":790.84,"Low":778.1,"Close":782.56,"Volume":2037355,"Name":"Google"},{"Date":"04/15/2013","Open":786.59,"High":796,"Low":783.92,"Close":793.37,"Volume":1742374,"Name":"Google"},{"Date":"04/14/2013","Open":785.95,"High":797,"Low":777.02,"Close":781.93,"Volume":2454767,"Name":"Google"},{"Date":"04/11/2013","Open":791.99,"High":792.1,"Low":782.93,"Close":790.05,"Volume":1636829,"Name":"Google"},{"Date":"04/10/2013","Open":792.88,"High":793.1,"Low":784.06,"Close":790.39,"Volume":2028766,"Name":"Google"},{"Date":"04/09/2013","Open":782.92,"High":792.35,"Low":776,"Close":790.18,"Volume":1978862,"Name":"Google"},{"Date":"04/08/2013","Open":775.5,"High":783.75,"Low":773.11,"Close":777.65,"Volume":2157928,"Name":"Google"},{"Date":"04/07/2013","Open":778.75,"High":779.55,"Low":768.4,"Close":774.85,"Volume":2832718,"Name":"Google"},{"Date":"04/04/2013","Open":786.06,"High":786.99,"Low":776.4,"Close":783.05,"Volume":3433994,"Name":"Google"},{"Date":"04/03/2013","Open":804.25,"High":805.75,"Low":791.3,"Close":795.07,"Volume":2448102,"Name":"Google"},{"Date":"04/02/2013","Open":813.46,"High":814.2,"Low":800.67,"Close":806.2,"Volume":1738753,"Name":"Google"},{"Date":"04/01/2013","Open":804.54,"High":814.83,"Low":804,"Close":813.04,"Volume":2041713,"Name":"Google"},{"Date":"03/31/2013","Open":795.01,"High":802.25,"Low":793.25,"Close":801.19,"Volume":1807580,"Name":"Google"},{"Date":"03/27/2013","Open":803.99,"High":805.37,"Low":793.3,"Close":794.19,"Volume":2287712,"Name":"Google"},{"Date":"03/26/2013","Open":806.68,"High":807,"Low":801.33,"Close":802.66,"Volume":2163295,"Name":"Google"},{"Date":"03/25/2013","Open":813.5,"High":814,"Low":807.79,"Close":812.42,"Volume":1191912,"Name":"Google"},{"Date":"03/24/2013","Open":812.41,"High":819.23,"Low":806.82,"Close":809.64,"Volume":1712684,"Name":"Google"},{"Date":"03/21/2013","Open":814.74,"High":815.24,"Low":809.64,"Close":810.31,"Volume":1491678,"Name":"Google"},{"Date":"03/20/2013","Open":811.29,"High":816.92,"Low":809.85,"Close":811.26,"Volume":1477590,"Name":"Google"},{"Date":"03/19/2013","Open":816.83,"High":817.51,"Low":811.44,"Close":814.71,"Volume":1464122,"Name":"Google"},{"Date":"03/18/2013","Open":811.24,"High":819.25,"Low":806.45,"Close":811.32,"Volume":2098176,"Name":"Google"},{"Date":"03/17/2013","Open":805,"High":812.76,"Low":801.47,"Close":807.79,"Volume":1838552,"Name":"Google"},{"Date":"03/14/2013","Open":818.5,"High":820.3,"Low":813.34,"Close":814.3,"Volume":3099791,"Name":"Google"},{"Date":"03/13/2013","Open":826.99,"High":826.99,"Low":817.39,"Close":821.54,"Volume":1651111,"Name":"Google"},{"Date":"03/12/2013","Open":827.9,"High":830.69,"Low":822.31,"Close":825.31,"Volume":1641413,"Name":"Google"},{"Date":"03/11/2013","Open":830.71,"High":831.89,"Low":823.67,"Close":827.61,"Volume":2008979,"Name":"Google"},{"Date":"03/10/2013","Open":831.69,"High":839.7,"Low":831.5,"Close":834.82,"Volume":1595678,"Name":"Google"},{"Date":"03/07/2013","Open":834.5,"High":834.92,"Low":825.05,"Close":831.52,"Volume":2912283,"Name":"Google"},{"Date":"03/06/2013","Open":834.06,"High":836.62,"Low":829.58,"Close":832.6,"Volume":2054238,"Name":"Google"},{"Date":"03/05/2013","Open":841.02,"High":844,"Low":828.81,"Close":831.38,"Volume":2873998,"Name":"Google"},{"Date":"03/04/2013","Open":828.93,"High":840.15,"Low":828.9,"Close":838.6,"Volume":4045034,"Name":"Google"},{"Date":"03/03/2013","Open":805.3,"High":822.84,"Low":805,"Close":821.5,"Volume":2776185,"Name":"Google"},{"Date":"02/28/2013","Open":797.8,"High":807.14,"Low":796.15,"Close":806.19,"Volume":2175425,"Name":"Google"},{"Date":"02/27/2013","Open":801.1,"High":806.99,"Low":801.03,"Close":801.2,"Volume":2265874,"Name":"Google"},{"Date":"02/26/2013","Open":794.8,"High":804.75,"Low":791.11,"Close":799.78,"Volume":2028515,"Name":"Google"},{"Date":"02/25/2013","Open":795,"High":795.95,"Low":784.4,"Close":790.13,"Volume":2205059,"Name":"Google"},{"Date":"02/24/2013","Open":802.3,"High":808.41,"Low":790.49,"Close":790.77,"Volume":2307008,"Name":"Google"},{"Date":"02/21/2013","Open":799.26,"High":801.25,"Low":793.8,"Close":799.71,"Volume":2054050,"Name":"Google"},{"Date":"02/20/2013","Open":798,"High":805.45,"Low":791.22,"Close":795.53,"Volume":3511036,"Name":"Google"},{"Date":"02/19/2013","Open":805.3,"High":808.97,"Low":791.79,"Close":792.46,"Volume":2765029,"Name":"Google"},{"Date":"02/18/2013","Open":795.99,"High":807,"Low":795.28,"Close":806.85,"Volume":2932924,"Name":"Google"},{"Date":"02/14/2013","Open":787.4,"High":793.26,"Low":787.07,"Close":792.89,"Volume":2729917,"Name":"Google"},{"Date":"02/13/2013","Open":779.73,"High":788.74,"Low":777.77,"Close":787.82,"Volume":1735219,"Name":"Google"},{"Date":"02/12/2013","Open":780.13,"High":785.35,"Low":779.97,"Close":782.86,"Volume":1198170,"Name":"Google"},{"Date":"02/11/2013","Open":781.75,"High":787.9,"Low":779.37,"Close":780.7,"Volume":1858945,"Name":"Google"},{"Date":"02/10/2013","Open":778.4,"High":783,"Low":773.75,"Close":782.42,"Volume":2167656,"Name":"Google"},{"Date":"02/07/2013","Open":780.13,"High":786.67,"Low":779.56,"Close":785.37,"Volume":3024853,"Name":"Google"},{"Date":"02/06/2013","Open":769.7,"High":778.81,"Low":765.5,"Close":773.95,"Volume":2840506,"Name":"Google"},{"Date":"02/05/2013","Open":759.07,"High":772.96,"Low":758.5,"Close":770.17,"Volume":2079687,"Name":"Google"},{"Date":"02/04/2013","Open":761.13,"High":771.11,"Low":759.46,"Close":765.74,"Volume":1870716,"Name":"Google"},{"Date":"02/03/2013","Open":767.69,"High":770.47,"Low":758.27,"Close":759.02,"Volume":3041242,"Name":"Google"},{"Date":"01/31/2013","Open":758.2,"High":776.6,"Low":758.1,"Close":775.6,"Volume":3746165,"Name":"Google"},{"Date":"01/30/2013","Open":750.51,"High":757.62,"Low":750.25,"Close":755.69,"Volume":1634556,"Name":"Google"},{"Date":"01/29/2013","Open":753.74,"High":760.95,"Low":752.91,"Close":753.83,"Volume":1732972,"Name":"Google"},{"Date":"01/28/2013","Open":746.75,"High":756.95,"Low":746.54,"Close":753.68,"Volume":1747734,"Name":"Google"},{"Date":"01/27/2013","Open":751.76,"High":755.6,"Low":747.89,"Close":750.73,"Volume":1627833,"Name":"Google"},{"Date":"01/24/2013","Open":750.77,"High":758.48,"Low":750.25,"Close":753.67,"Volume":2225811,"Name":"Google"},{"Date":"01/23/2013","Open":741.24,"High":756.83,"Low":740.51,"Close":753.83,"Volume":3383596,"Name":"Google"},{"Date":"01/22/2013","Open":735.99,"High":749,"Low":735.79,"Close":741.5,"Volume":5911865,"Name":"Google"},{"Date":"01/21/2013","Open":704.66,"High":705.34,"Low":695.52,"Close":702.87,"Volume":3792336,"Name":"Google"},{"Date":"01/17/2013","Open":710.36,"High":712.77,"Low":701.33,"Close":704.51,"Volume":3226898,"Name":"Google"},{"Date":"01/16/2013","Open":717.71,"High":719.64,"Low":711.02,"Close":711.32,"Volume":2212357,"Name":"Google"},{"Date":"01/15/2013","Open":722.4,"High":724.34,"Low":713.67,"Close":715.19,"Volume":2024991,"Name":"Google"},{"Date":"01/14/2013","Open":719.33,"High":735,"Low":712.1,"Close":724.93,"Volume":3927990,"Name":"Google"},{"Date":"01/13/2013","Open":737,"High":742.2,"Low":722.35,"Close":723.25,"Volume":2864106,"Name":"Google"},{"Date":"01/10/2013","Open":742,"High":742.43,"Low":736.3,"Close":739.99,"Volume":1285125,"Name":"Google"},{"Date":"01/09/2013","Open":742.83,"High":745,"Low":733.5,"Close":741.48,"Volume":1835780,"Name":"Google"},{"Date":"01/08/2013","Open":732.27,"High":738.35,"Low":728.6,"Close":738.12,"Volume":2025751,"Name":"Google"},{"Date":"01/07/2013","Open":735.54,"High":736.3,"Low":724.43,"Close":733.3,"Volume":1676740,"Name":"Google"},{"Date":"01/06/2013","Open":735.45,"High":739.38,"Low":730.58,"Close":734.75,"Volume":1655967,"Name":"Google"},{"Date":"01/03/2013","Open":729.34,"High":741.47,"Low":727.68,"Close":737.97,"Volume":2763552,"Name":"Google"},{"Date":"01/02/2013","Open":724.93,"High":731.93,"Low":720.72,"Close":723.67,"Volume":2318140,"Name":"Google"},{"Date":"01/01/2013","Open":719.42,"High":727,"Low":716.55,"Close":723.25,"Volume":2542268,"Name":"Google"},{"Date":"12/30/2012","Open":700,"High":710.57,"Low":696,"Close":707.38,"Volume":1997733,"Name":"Google"},{"Date":"12/27/2012","Open":701.69,"High":706.91,"Low":700.01,"Close":700.01,"Volume":1403926,"Name":"Google"},{"Date":"12/26/2012","Open":707.14,"High":708.84,"Low":698.61,"Close":706.29,"Volume":1647392,"Name":"Google"},{"Date":"12/25/2012","Open":708.07,"High":712.88,"Low":702.41,"Close":708.87,"Volume":1182572,"Name":"Google"},{"Date":"12/23/2012","Open":714.51,"High":715.18,"Low":707.47,"Close":709.5,"Volume":841931,"Name":"Google"},{"Date":"12/20/2012","Open":713.97,"High":718.82,"Low":710.52,"Close":715.63,"Volume":3527849,"Name":"Google"},{"Date":"12/19/2012","Open":723.26,"High":724.65,"Low":716.97,"Close":722.36,"Volume":1657153,"Name":"Google"},{"Date":"12/18/2012","Open":720.71,"High":723,"Low":716.68,"Close":720.11,"Volume":1919799,"Name":"Google"},{"Date":"12/17/2012","Open":716.6,"High":729.1,"Low":715.05,"Close":721.07,"Volume":3005138,"Name":"Google"},{"Date":"12/16/2012","Open":705.5,"High":738.28,"Low":704.02,"Close":720.78,"Volume":3036763,"Name":"Google"},{"Date":"12/13/2012","Open":699.17,"High":707.82,"Low":698.43,"Close":701.96,"Volume":2130595,"Name":"Google"},{"Date":"12/12/2012","Open":715.92,"High":716.48,"Low":699.55,"Close":702.7,"Volume":3446306,"Name":"Google"},{"Date":"12/11/2012","Open":699.23,"High":703.51,"Low":693.48,"Close":697.56,"Volume":2426299,"Name":"Google"}];
         var zoomDataSource = [{"Close":66.5,"Open":64,"High":69,"Low":64,"Volume":1829151,"Name":"Google","Date":"04/23/2013"},{"Close":63.5,"Open":60.5,"High":67.5,"Low":60,"Volume":2299900,"Name":"Google","Date":"04/22/2013"},{"Close":60,"Open":60,"High":61.5,"Low":47.5,"Volume":2883407,"Name":"Google","Date":"04/21/2013"},{"Close":59.5,"Open":44.5,"High":61.5,"Low":43,"Volume":5804316,"Name":"Google","Date":"04/18/2013"},{"Close":42.5,"Open":52.5,"High":52.5,"Low":40.5,"Volume":3328777,"Name":"Google","Date":"04/17/2013"},{"Close":51,"Open":53,"High":55,"Low":49,"Volume":2037355,"Name":"Google","Date":"04/16/2013"},{"Close":56.5,"Open":53,"High":58,"Low":51.5,"Volume":1742374,"Name":"Google","Date":"04/15/2013"},{"Close":50.5,"Open":52.5,"High":58.5,"Low":48.5,"Volume":2454767,"Name":"Google","Date":"04/14/2013"},{"Close":55,"Open":55.5,"High":56,"Low":51,"Volume":1636829,"Name":"Google","Date":"04/11/2013"},{"Close":55,"Open":56,"High":56.5,"Low":52,"Volume":2028766,"Name":"Google","Date":"04/10/2013"},{"Close":55,"Open":51,"High":56,"Low":48,"Volume":1978862,"Name":"Google","Date":"04/09/2013"},{"Close":48.5,"Open":47.5,"High":51.5,"Low":46.5,"Volume":2157928,"Name":"Google","Date":"04/08/2013"},{"Close":47,"Open":49,"High":49.5,"Low":44,"Volume":2832718,"Name":"Google","Date":"04/07/2013"},{"Close":51.5,"Open":53,"High":53,"Low":48,"Volume":3433994,"Name":"Google","Date":"04/04/2013"},{"Close":57.5,"Open":62,"High":62.5,"Low":55.5,"Volume":2448102,"Name":"Google","Date":"04/03/2013"},{"Close":63,"Open":66.5,"High":67,"Low":60,"Volume":1738753,"Name":"Google","Date":"04/02/2013"},{"Close":66.5,"Open":62,"High":67,"Low":62,"Volume":2041713,"Name":"Google","Date":"04/01/2013"},{"Close":60.5,"Open":57.5,"High":61,"Low":56.5,"Volume":1807580,"Name":"Google","Date":"03/31/2013"},{"Close":57,"Open":61.5,"High":62.5,"Low":56.5,"Volume":2287712,"Name":"Google","Date":"03/27/2013"},{"Close":61,"Open":63,"High":63.5,"Low":60.5,"Volume":2163295,"Name":"Google","Date":"03/26/2013"},{"Close":66,"Open":66.5,"High":67,"Low":63.5,"Volume":1191912,"Name":"Google","Date":"03/25/2013"},{"Close":64.5,"Open":66,"High":69.5,"Low":63,"Volume":1712684,"Name":"Google","Date":"03/24/2013"},{"Close":65,"Open":67,"High":67.5,"Low":64.5,"Volume":1491678,"Name":"Google","Date":"03/21/2013"},{"Close":65.5,"Open":65.5,"High":68,"Low":64.5,"Volume":1477590,"Name":"Google","Date":"03/20/2013"},{"Close":67,"Open":68,"High":68.5,"Low":65.5,"Volume":1464122,"Name":"Google","Date":"03/19/2013"},{"Close":65.5,"Open":65.5,"High":69.5,"Low":63,"Volume":2098176,"Name":"Google","Date":"03/18/2013"},{"Close":63.5,"Open":62.5,"High":66,"Low":60.5,"Volume":1838552,"Name":"Google","Date":"03/17/2013"},{"Close":67,"Open":69,"High":70,"Low":66.5,"Volume":3099791,"Name":"Google","Date":"03/14/2013"},{"Close":70.5,"Open":73,"High":73,"Low":68.5,"Volume":1651111,"Name":"Google","Date":"03/13/2013"},{"Close":72.5,"Open":73.5,"High":75,"Low":71,"Volume":1641413,"Name":"Google","Date":"03/12/2013"},{"Close":73.5,"Open":75,"High":75.5,"Low":71.5,"Volume":2008979,"Name":"Google","Date":"03/11/2013"},{"Close":77,"Open":75.5,"High":79.5,"Low":75.5,"Volume":1595678,"Name":"Google","Date":"03/10/2013"},{"Close":75.5,"Open":77,"High":77,"Low":72.5,"Volume":2912283,"Name":"Google","Date":"03/07/2013"},{"Close":76,"Open":77,"High":78,"Low":74.5,"Volume":2054238,"Name":"Google","Date":"03/06/2013"},{"Close":75.5,"Open":80.5,"High":82,"Low":74,"Volume":2873998,"Name":"Google","Date":"03/05/2013"},{"Close":79,"Open":74,"High":80,"Low":74,"Volume":4045034,"Name":"Google","Date":"03/04/2013"},{"Close":70.5,"Open":62.5,"High":71,"Low":62.5,"Volume":2776185,"Name":"Google","Date":"03/03/2013"},{"Close":63,"Open":58.5,"High":63.5,"Low":58,"Volume":2175425,"Name":"Google","Date":"02/28/2013"},{"Close":60.5,"Open":60.5,"High":63,"Low":60.5,"Volume":2265874,"Name":"Google","Date":"02/27/2013"},{"Close":59.5,"Open":57,"High":62,"Low":55.5,"Volume":2028515,"Name":"Google","Date":"02/26/2013"},{"Close":55,"Open":57.5,"High":57.5,"Low":52,"Volume":2205059,"Name":"Google","Date":"02/25/2013"},{"Close":55,"Open":61,"High":64,"Low":55,"Volume":2307008,"Name":"Google","Date":"02/24/2013"},{"Close":59.5,"Open":59.5,"High":60.5,"Low":56.5,"Volume":2054050,"Name":"Google","Date":"02/21/2013"},{"Close":57.5,"Open":59,"High":62.5,"Low":55.5,"Volume":3511036,"Name":"Google","Date":"02/20/2013"},{"Close":56,"Open":62.5,"High":64,"Low":55.5,"Volume":2765029,"Name":"Google","Date":"02/19/2013"},{"Close":63,"Open":57.5,"High":63.5,"Low":57.5,"Volume":2932924,"Name":"Google","Date":"02/18/2013"},{"Close":56,"Open":53.5,"High":56.5,"Low":53.5,"Volume":2729917,"Name":"Google","Date":"02/14/2013"},{"Close":53.5,"Open":49.5,"High":54,"Low":48.5,"Volume":1735219,"Name":"Google","Date":"02/13/2013"},{"Close":51,"Open":50,"High":52.5,"Low":49.5,"Volume":1198170,"Name":"Google","Date":"02/12/2013"},{"Close":50,"Open":50.5,"High":53.5,"Low":49.5,"Volume":1858945,"Name":"Google","Date":"02/11/2013"},{"Close":51,"Open":49,"High":51.5,"Low":46.5,"Volume":2167656,"Name":"Google","Date":"02/10/2013"},{"Close":52.5,"Open":50,"High":53,"Low":49.5,"Volume":3024853,"Name":"Google","Date":"02/07/2013"},{"Close":46.5,"Open":44.5,"High":49,"Low":42.5,"Volume":2840506,"Name":"Google","Date":"02/06/2013"},{"Close":45,"Open":39.5,"High":46,"Low":39,"Volume":2079687,"Name":"Google","Date":"02/05/2013"},{"Close":42.5,"Open":40.5,"High":45.5,"Low":39.5,"Volume":1870716,"Name":"Google","Date":"02/04/2013"},{"Close":39.5,"Open":43.5,"High":45,"Low":39,"Volume":3041242,"Name":"Google","Date":"02/03/2013"},{"Close":47.5,"Open":39,"High":48,"Low":39,"Volume":3746165,"Name":"Google","Date":"01/31/2013"},{"Close":37.5,"Open":35,"High":38.5,"Low":35,"Volume":1634556,"Name":"Google","Date":"01/30/2013"},{"Close":36.5,"Open":36.5,"High":40,"Low":36,"Volume":1732972,"Name":"Google","Date":"01/29/2013"},{"Close":36.5,"Open":33,"High":38,"Low":33,"Volume":1747734,"Name":"Google","Date":"01/28/2013"},{"Close":35,"Open":35.5,"High":37.5,"Low":33.5,"Volume":1627833,"Name":"Google","Date":"01/27/2013"},{"Close":36.5,"Open":35,"High":39,"Low":35,"Volume":2225811,"Name":"Google","Date":"01/24/2013"},{"Close":36.5,"Open":30.5,"High":38,"Low":30,"Volume":3383596,"Name":"Google","Date":"01/23/2013"},{"Close":30.5,"Open":27.5,"High":34.5,"Low":27.5,"Volume":5911865,"Name":"Google","Date":"01/22/2013"},{"Close":11,"Open":12,"High":12.5,"Low":7.5,"Volume":3792336,"Name":"Google","Date":"01/21/2013"},{"Close":12,"Open":15,"High":16,"Low":10.5,"Volume":3226898,"Name":"Google","Date":"01/17/2013"},{"Close":15.5,"Open":18.5,"High":19.5,"Low":15.5,"Volume":2212357,"Name":"Google","Date":"01/16/2013"},{"Close":17.5,"Open":21,"High":22,"Low":16.5,"Volume":2024991,"Name":"Google","Date":"01/15/2013"},{"Close":22,"Open":19.5,"High":27.5,"Low":16,"Volume":3927990,"Name":"Google","Date":"01/14/2013"},{"Close":21.5,"Open":28.5,"High":31,"Low":21,"Volume":2864106,"Name":"Google","Date":"01/13/2013"},{"Close":29.5,"Open":31,"High":31,"Low":28,"Volume":1285125,"Name":"Google","Date":"01/10/2013"},{"Close":30.5,"Open":31,"High":32.5,"Low":26.5,"Volume":1835780,"Name":"Google","Date":"01/09/2013"},{"Close":29,"Open":26,"High":29,"Low":24,"Volume":2025751,"Name":"Google","Date":"01/08/2013"},{"Close":26.5,"Open":27.5,"High":28,"Low":22,"Volume":1676740,"Name":"Google","Date":"01/07/2013"},{"Close":27,"Open":27.5,"High":29.5,"Low":25,"Volume":1655967,"Name":"Google","Date":"01/06/2013"},{"Close":28.5,"Open":24.5,"High":30.5,"Low":23.5,"Volume":2763552,"Name":"Google","Date":"01/03/2013"},{"Close":21.5,"Open":22,"High":25.5,"Low":20,"Volume":2318140,"Name":"Google","Date":"01/02/2013"},{"Close":21.5,"Open":19.5,"High":23.5,"Low":18,"Volume":2542268,"Name":"Google","Date":"01/01/2013"},{"Close":13.5,"Open":10,"High":15,"Low":8,"Volume":1997733,"Name":"Google","Date":"12/30/2012"},{"Close":10,"Open":10.5,"High":13,"Low":10,"Volume":1403926,"Name":"Google","Date":"12/27/2012"},{"Close":13,"Open":13.5,"High":14,"Low":9,"Volume":1647392,"Name":"Google","Date":"12/26/2012"},{"Close":14,"Open":14,"High":16,"Low":11,"Volume":1182572,"Name":"Google","Date":"12/25/2012"},{"Close":14.5,"Open":17,"High":17.5,"Low":13.5,"Volume":841931,"Name":"Google","Date":"12/23/2012"},{"Close":17.5,"Open":16.5,"High":19,"Low":15,"Volume":3527849,"Name":"Google","Date":"12/20/2012"},{"Close":21,"Open":21.5,"High":22,"Low":18,"Volume":1657153,"Name":"Google","Date":"12/19/2012"},{"Close":20,"Open":20,"High":21.5,"Low":18,"Volume":1919799,"Name":"Google","Date":"12/18/2012"},{"Close":20.5,"Open":18,"High":24.5,"Low":17.5,"Volume":3005138,"Name":"Google","Date":"12/17/2012"},{"Close":20,"Open":12.5,"High":29,"Low":12,"Volume":3036763,"Name":"Google","Date":"12/16/2012"},{"Close":10.5,"Open":9.5,"High":13.5,"Low":9,"Volume":2130595,"Name":"Google","Date":"12/13/2012"},{"Close":11,"Open":17.5,"High":18,"Low":9.5,"Volume":3446306,"Name":"Google","Date":"12/12/2012"},{"Close":8.5,"Open":9.5,"High":11.5,"Low":6.5,"Volume":2426299,"Name":"Google","Date":"12/11/2012"}];
         this.candleChartRangeOptions = {
             size: {
@@ -471,9 +472,9 @@ class WoListController extends ComponentController {
         };
 
         return zoomChartOptions;
-    }
+    } */
 
-    getBubbleChartOptions(chartDetails) {
+    /* getBubbleChartOptions(chartDetails) {
         var bubbleDataSource = [
             {
                 total1: 9.5,
@@ -645,9 +646,9 @@ class WoListController extends ComponentController {
         };
 
         return bubbleChartOptions;
-    }
+    } */
 
-    getPieChartOptions(chartDetails) {
+    /* getPieChartOptions(chartDetails) {
         var chartDataSource = [
             {
                 country: "BROKEN",
@@ -713,43 +714,30 @@ class WoListController extends ComponentController {
                 argumentField: "country",
                 valueField: "medals",
                 label: {
-                    visible: true/* ,
-                    customizeText: function(arg) {
-                        //$log.info(arg);
-                        return arg.argumentField + " ( " + arg.valueField + ")";
-                    } */
+                    visible: true
                 }
             }]
         };
 
         return chartOptions;
-    }
+    } */
 
-    getCandleChartRangeOptions() {
+    /* getCandleChartRangeOptions() {
         
-    }
+    } */
 
-    // checkPasswordExp(lastPasswordChangeDate, frcPasswordChg, $element){
-    //     var oneDay = 24*60*60*1000; // hours*minutes*seconds*milliseconds
-    //     var today = new Date();
-    //     var pwdChangeDate = new Date(lastPasswordChangeDate);
-    //     console.log("today: ",today);
-    //     console.log("pwdChangeDate: ",pwdChangeDate);
-    //     var diffDays = Math.round(Math.abs((today.getTime() - pwdChangeDate.getTime())/(oneDay)));
-    //     console.log("diffDays: ",diffDays);
-    //     console.log("frcPasswordChg: ",frcPasswordChg);
-    //     if(frcPasswordChg > 0 && diffDays > frcPasswordChg){
-    //         $element.trigger('FORCE_PASSWORD_CHANGE', {});
-    //     }
-    // }
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
-    }       
-
-    loadChartsData(userType) {
-        let chartData = this.woListService.loadCharts({"userType": userType});
-        
     }
+
+    /* getAllChartsForUserType(userType) {
+        this
+            .woListService
+            .getAllChartsForUserType({ "userType" :  userType })
+            .then(data => {
+                this.allCharts = data.data;
+            });
+    } */
 
 }
 export default WoListController;

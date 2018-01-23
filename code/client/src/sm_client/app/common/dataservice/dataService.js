@@ -916,7 +916,8 @@ class DataService {
     }
 
     getDashboardPreferences(params) {
-        return this.doPut('sqm/getSQMDashboardPreferences', params);
+        return this.doPut('dashboard/getDashboardPreferences', params);
+        // return this.doPut('sqm/getSQMDashboardPreferences', params);
     }
 
     getDataForDashboardQuery(params) {
@@ -2097,19 +2098,43 @@ class DataService {
     }
 
     removeChartFromDashboard(params) {
-        return this.doPost("dashboard/removeChartFromDashboard", params);
+        return this.doPut("dashboard/removeChartFromDashboard", params);
     }
 
     assignChartToDashboard(params) {
-        return this.doPost("dashboard/assignChartToDashboard", params);
+        return this.doPut("dashboard/assignChartToDashboard", params);
     }
 
     refreshChart(params) {
-        return this.doPost("dashboard/refreshChart", params);
+        return this.doPut("dashboard/refreshChart", params);
     }
 
     loadChartData(params) {
-        return this.doPost("dashboard/loadChartData", params);
+        return this.doPut("dashboard/loadChartData", params);
+    }
+
+    getDataForDashboardQuery(params) {
+        return this.doPut('dashboard/refreshChartData', params);
+    }
+
+    getAllChartsForUserType(params) {
+        return this.doPut("dashboard/getCharts", params);
+    }
+
+    removeChartFromDashboard(params) {
+        return this.doPut("dashboard/removeChartFromDashboard", params);
+    }
+
+    getAllCharts(params) {
+        return this.doPut("dashboard/getCharts", params);
+    }
+
+    getDashboardPreferencesForUserType(params) {
+        return this.doPut("dashboard/getCharts", params);
+    }
+
+    getDataForDashboardChart(params) {
+        return this.doPut("dashboard/loadChartData", params);
     }
 
     static factory($q, $http, restService) {

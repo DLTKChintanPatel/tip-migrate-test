@@ -3163,12 +3163,14 @@ rotate-45deg {
 a.remove-chart-control {
   float: right;
   position: relative;
-  right: 2px;
   top: 5px;
-  icon {
+  background-color: red;
+  color: white;
+  padding: 0px 5px 0px 5px;
+  /* icon {
     color: grey;
     font-size: 20px;
-  }
+  } */
 }
 
 #SaveQueryModal {
@@ -3321,6 +3323,19 @@ a.remove-chart-control {
 
 .fa-pencil:before {
   content: "\f040";
+}
+
+.fa-refresh:before {
+  content: "\f021";
+}
+
+a.refresh-chart-control {
+  float: left;
+  position: relative;
+  top: 5px;
+  background-color: red;
+  color: white;
+  padding: 0px 5px 0px 5px;
 }
 
 #AddDataSetModal, #AddChartWizardModal {
