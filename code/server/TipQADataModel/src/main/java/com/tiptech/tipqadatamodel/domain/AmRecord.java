@@ -84,7 +84,7 @@ public class AmRecord  implements java.io.Serializable {
     private String customerName;
     private String assignToFullName;
     private String toBeAuditedFullName;
-
+    private String objCommentText;
     public AmRecord() {
     }
 
@@ -546,7 +546,15 @@ public class AmRecord  implements java.io.Serializable {
         this.toBeAuditedFullName = toBeAuditedFullName;
     }
 
+    public String getObjCommentText() {
+        return objCommentText;
+    }
 
+    public void setObjCommentText(String objCommentText) {
+        this.objCommentText = objCommentText;
+    }
+
+    
 
 
 }

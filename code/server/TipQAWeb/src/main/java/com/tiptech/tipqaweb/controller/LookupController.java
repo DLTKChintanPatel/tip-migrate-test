@@ -6,6 +6,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
@@ -13,11 +14,20 @@ import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CustomerListResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
+import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
+import com.tiptech.tipqaservices.service.FactoryService;
+import com.tiptech.tipqaservices.service.FracasIdentifierService;
+import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
+import static com.tiptech.tipqaweb.controller.CommonServerCallsController.logger;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -40,6 +50,15 @@ public class LookupController {
 
     @Autowired
     private LookupService lookupService;
+    
+    @Autowired
+    private FactoryService factoryService;
+    
+    @Autowired
+    private LocationService locationCodeService;
+    
+    @Autowired
+    private FracasIdentifierService fracasIdentifierService;
 
     @RequestMapping(value = "/find/partNumberList", method = RequestMethod.PUT)
     public @ResponseBody FindPartNumberResponseDTO findPartNumbers(@RequestBody FindPartNumberRequestDTO req) throws Exception{
@@ -106,6 +125,48 @@ public class LookupController {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CustomerListResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getLocationCodesBasedOnModule", method = RequestMethod.PUT)
+    public LocationCodeResponseListDTO getLocationCodesListBasedOnModule(@RequestBody LocationCodeRequestDTO req) {
+        LocationCodeResponseListDTO response = null;
+        try {
+             response = locationCodeService.getLocationCodesBasedOnModule(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new LocationCodeResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getFactoryCodesBasedOnModule", method = RequestMethod.PUT)
+    public FactoryCodeListResponseDTO getFactoryCodesListBasedOnModule(@RequestBody FactoryCodeListRequestDTO req) {
+        FactoryCodeListResponseDTO response = null;
+        try {
+             response = factoryService.getFactoryCodesBasedOnModule(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FactoryCodeListResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getActiveorDeactiveFracasIdentifierList", method = RequestMethod.PUT)
+    public FracasIdentifierListResponseDTO getActiveorDeactiveFracasIdentifiers(@RequestBody BaseRequestDTO req) {
+        FracasIdentifierListResponseDTO response = null;
+        try {
+             response = fracasIdentifierService.getActiveorDeactiveFracasIdentifiersList(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FracasIdentifierListResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
