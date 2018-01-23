@@ -34,16 +34,16 @@ public class GDashboardUserWebDAO extends BaseDAO {
         return query.executeUpdate() > 0;
     }
 
-	public List<GDashboardValueWeb> getGdashboardValueWeb(long itemId, String xAxis) {
-		Session session = sessionFactory.getCurrentSession();
-		Criteria cr = session.createCriteria(GDashboardValueWeb.class);
-		if(xAxis!=null){
-			cr.add(Restrictions.and(Restrictions.eq("itemId", itemId), Restrictions.eq("fieldName", xAxis)));
-		}else{
-			cr.add(Restrictions.and(Restrictions.eq("itemId", itemId)));
-		}
-		
-		return cr.list();
-	}
+    public List<GDashboardValueWeb> getgDashboardValueWeb(long itemId, String fieldName) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDashboardValueWeb.class);
+        if (fieldName != null) {
+            cr.add(Restrictions.and(Restrictions.eq("itemId", itemId), Restrictions.eq("fieldName", fieldName)));
+        } else {
+            cr.add(Restrictions.and(Restrictions.eq("itemId", itemId)));
+        }
+
+        return cr.list();
+    }
 
 }

@@ -1618,6 +1618,7 @@ DELETE_DATASET_DESCRIPTION = Are you sure you want to delete the Dataset?
 DELETE = Delete
 EDIT = Edit
 SELECT_DATASOURCE_TO_CONFIGURE_SECTION = Please select a Data Source to configure this section
+DATE_MODIFIED = DATE MODIFIED
 
 ##Warning Error Text
 # CA

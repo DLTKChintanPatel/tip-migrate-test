@@ -5,9 +5,13 @@
  */
 package com.tiptech.tipqaservices.util;
 
+import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqaservices.service.DashboardService;
 import com.tiptech.tipqaservices.service.SchedulerService;
+import java.awt.BorderLayout;
 import java.util.Map;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.quartz.DisallowConcurrentExecution;
 import org.quartz.Job;
 import org.quartz.JobExecutionContext;
@@ -25,12 +29,17 @@ import org.springframework.stereotype.Component;
 @Component
 @DisallowConcurrentExecution
 public class QueryExecutor extends QuartzJobBean{
+    
+    final static Logger LOGGER = LogManager.getLogger(QueryExecutor.class);
+    
     @Autowired
     SchedulerService schedulerService;
            
     @Override
-    protected void executeInternal(JobExecutionContext context) throws JobExecutionException {        
+    protected void executeInternal(JobExecutionContext context) throws JobExecutionException {
+        LOGGER.info("Job has run finally.. " + context);
+        LOGGER.info(context.getJobDetail().getJobDataMap());
         Map<String, Object> data = context.getJobDetail().getJobDataMap();        
-        schedulerService.executeQuery((Long)data.get("itemId"));
+        schedulerService.executeQuery((Long)data.get("itemId"), data.get("BU").toString(), data.get("MBU").toString());
     }    
 }

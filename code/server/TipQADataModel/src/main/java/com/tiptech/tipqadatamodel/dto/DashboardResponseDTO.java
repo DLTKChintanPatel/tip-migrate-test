@@ -20,7 +20,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private long itemId;
     private long gDashboardConfigWebPk;
     private String description;
-    private Date lastModified;
+    private String lastModified;
     private String scheduleType;
     private String scheduleInterval;
     private String scheduleIntervalTime;
@@ -144,11 +144,11 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.queryTypes = queryTypes;
     }
 
-    public Date getLastModified() {
+    public String getLastModified() {
         return lastModified;
     }
 
-    public void setLastModified(Date lastModified) {
+    public void setLastModified(String lastModified) {
         this.lastModified = lastModified;
     }
 
