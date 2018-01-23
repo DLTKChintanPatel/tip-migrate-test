@@ -16,9 +16,11 @@ import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFin
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import PartGroupFindForm from '../../common/partGroupFindForm/partGroupFindForm';
 import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
+import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 
 let auditIdentification = angular.module('auditIdentification', [
-	'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent','commodityfindform','partnumberfindform','processcodefindform','partgroupfindform','memotextfindform'
+    'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent','commodityfindform',
+    'partnumberfindform','processcodefindform','partgroupfindform','memotextfindform','reassigneefindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

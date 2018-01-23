@@ -430,6 +430,28 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caModelNumber",
+            },
+            {
+                id: "modLinkFrom",
+                elementType: "input",
+                displayLabelID: "MOD_LINK_FROM",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "caRecord",
+                bindValue: "modLinkFrom",
+            },
+            {
+                id: "modLinkSn",
+                elementType: "number",
+                displayLabelID: "MOD_LINK_SN",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "caRecord",
+                bindValue: "modLinkSn",
             }
         ];
     }
@@ -718,7 +740,7 @@ class CaIdentificationController extends CorrectiveActionController {
             if(this.lookUpUIElementById["siteCode"] && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'){
                 this.lookUpUIElementById["siteCode"].isRequired =  true;
             }
-
+        
         
     }
 
@@ -806,6 +828,13 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         if (this.lookUpUIElementById["siteCode"]) {
             this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
+        }
+        if(this.caRecord.modLinkFrom == "AM"){
+            this.lookUpUIElementById["caSupplier"].isReadOnly = true
+            this.lookUpUIElementById["siteCode"].isReadOnly = true
+            this.lookUpUIElementById["caPo"].isReadOnly = this.lookUpUIElementById["caPo"].isVisible == true? true: false;
+            this.lookUpUIElementById["caLn"].isReadOnly = this.lookUpUIElementById["caLn"].isVisible == true? true: false;
+            this.lookUpUIElementById["releaseNum"].isReadOnly = this.lookUpUIElementById["releaseNum"].isVisible == true? true: false;
         }
     }
 

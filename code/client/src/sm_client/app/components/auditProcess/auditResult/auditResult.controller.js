@@ -17,6 +17,7 @@ class AuditResultController extends AuditProcessController {
         this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
         this.auditCriteriaGridData = [];
+        this.auditToCaListGridData =[]
         this.params = this.domain.getAuditIdentificationParams();
         var self = this;
         this.state = $state
@@ -129,6 +130,10 @@ class AuditResultController extends AuditProcessController {
                 this.springlogout();
             }
         });
+
+        $scope.$on('AM_RECORD_CHANGED', function(event,arg){
+            self.loadCriteria(self.domain.getSelectedListRow());
+         });
     }
 
     setAttachmentBars() {
@@ -269,6 +274,16 @@ class AuditResultController extends AuditProcessController {
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditResultGenericName);
         this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditResultGenericName, this.gridConfigList, this.vari[0]);
 
+    }
+
+    setAuditToCaListGrid() {
+        this.auditToCaListGridContainer = this.enums.AUDIT_TO_CA_LIST_GRID_CONTAINER;
+        this.auditToCaListGeneraicName = this.enums.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME;
+        this.gridConfigForAuditToCaList = new GridController().getGridDefaultConfig();
+        this.gridConfigForAuditToCaList['columns'] = this.auditResultService.getAuditToCaListGridColumns(this.vari[0]);
+        this.gridConfigForAuditToCaList['stateStoring'] = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);                                                    
+        this.gridConfigForAuditToCaList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.gridConfigForAuditToCaList, this.vari[0]);
+        this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList
     }
 
     changeRow(rowData, gridInstance){
@@ -666,6 +681,7 @@ class AuditResultController extends AuditProcessController {
                     this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
                     this.setAttachmentBars();
                     this.setGridConfigForCriteriaGrid()
+                    this.setAuditToCaListGrid()
                 });
         }
     }
@@ -1161,22 +1177,26 @@ class AuditResultController extends AuditProcessController {
 
     //CA Generation
     checkForCaRequired(){
-        var isCaRequired = false;
-        var displayGenerateCa = false;
-        for(let i=0;i<this.auditCriteriaGridData.length;i++){
-            if(this.auditCriteriaGridData[i].amResult.caRequired == "T"){
-                if(this.auditCriteriaGridData[i].amResult.caNumber == null){
-                    isCaRequired = true;
-                    break
+        let isCaRequired = false;
+        let displayGenerateCa = false;
+        if(this.auditCriteriaGridData){
+            for(let i=0;i<this.auditCriteriaGridData.length;i++){
+                if(this.auditCriteriaGridData[i].amResult.caRequired == "T"){
+                    if(this.auditCriteriaGridData[i].amResult.caNumber == null){
+                        isCaRequired = true;
+                        break
+                    }
                 }
             }
-        }
-        if(this.isRecordViewOnly == false && isCaRequired == true){
-            displayGenerateCa = true;
-        }
-        else{
-            displayGenerateCa = false;
-        }
+            if(this.isRecordViewOnly == false && isCaRequired == true){
+                if(this.auditCriteriaAndDetails.caPwadmin.allowDocumentCreation == "T" && this.auditCriteriaAndDetails.auditRecord.auditStatus == "S"){
+                    displayGenerateCa = true;
+                }
+            }
+            else{
+                displayGenerateCa = false;
+            }
+        }        
 
         return displayGenerateCa;
     }
@@ -1259,6 +1279,9 @@ class AuditResultController extends AuditProcessController {
                         this.caTypeListGridData = data.caTypes;
                         angular.element('#CaTypeSelect').modal('show');
                     }
+                    for (let i = 0; i < selectedCriterias.length; i++) {
+                        this.getCriteriaSectionMemoText(selectedCriterias[i])
+                      }
                 });
         }
 
@@ -1329,7 +1352,7 @@ class AuditResultController extends AuditProcessController {
                 modLinkFrom: "AM",
                 modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
                 businessUnit: this.userData.businessUnit,
-                caSummary: this.auditCriteriaAndDetails.auditRecord.summary,  //Look into passing audit summary
+                caSummary: '',  
                 caPn: '',
                 caPo: '',
                 caLn: 0,
@@ -1407,11 +1430,11 @@ class AuditResultController extends AuditProcessController {
         for(let i=0;i<selectedCriterias.length;i++){
             let descriptionText ="";
             if(this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T'){
-                if(selectedCriterias[i].instructionText){
-                    descriptionText = "Instructions: <br/>" + selectedCriterias[i].instructionText
+                if(selectedCriterias[i].instructionText && selectedCriterias[i].instructionText.trim() != ""){
+                    descriptionText = "Instructions: " + '\n' + selectedCriterias[i].instructionText
                 }
-                if(selectedCriterias[i].resultText){
-                    descriptionText = descriptionText + "<br/> Result: <br/>" + selectedCriterias[i].resultText
+                if(selectedCriterias[i].resultText && selectedCriterias[i].resultText.trim() != ""){
+                    descriptionText = descriptionText + '\n' + "Result: " + '\n' + selectedCriterias[i].resultText
                 }
             }
             let caLineObject ={
@@ -1425,7 +1448,7 @@ class AuditResultController extends AuditProcessController {
                 "caCategory": '',
                 "businessUnit": this.userData.businessUnit,
                 "revision": 1,
-                "isTextRevised": 'F',
+                "isTextRevised": 'T',
                 "processCode": '',
                 "caLetterOrd": 0,
                 "isPopupRevised": 'F',

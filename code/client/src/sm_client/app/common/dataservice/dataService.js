@@ -1106,6 +1106,10 @@ class DataService {
         return this.doPut('audit/getAuditIdentification', params);
     }
 
+    createOrUpdateAudit(params){
+        return this.doPut('audit/createOrUpdateAuditRecord', params);
+    }
+
     getAuditCriteria(params){
         return this.doPut('audit/getAuditResult', params);
     }
@@ -1185,6 +1189,18 @@ class DataService {
 
     findMemoTextListAM(params){
         return this.doPut('audit/amObjectiveComments', params);
+    }
+
+    getLocationCodeList(params){
+        return this.doPut('find/getLocationCodesBasedOnModule', params);
+    }
+
+    getFactoryCodeList(params){
+        return this.doPut('find/getFactoryCodesBasedOnModule', params);
+    }
+
+    getFracasIdentifierList(params){
+        return this.doPut('find/getActiveorDeactiveFracasIdentifierList', params);
     }
 
     // setAmData(result){
@@ -1475,6 +1491,10 @@ class DataService {
 
     updateApprovalComment(params){
         return this.doPut('ca/saveUpdateApprovalComments', params);
+    }
+
+    sortApprovals(params){
+        return this.doPut('ca/sortCaApprovals', params);
     }
 
     //Nonconformance
@@ -2125,9 +2145,13 @@ class DataService {
         return this.doPut("dashboard/getCharts", params);
     }
 
-    /* getDashboardPreferencesForUserType(params) {
+    getDashboardPreferencesForUserType(params) {
+        return this.doPut("dashboard/getCharts", params);
+    }
+
+    getDataForDashboardChart(params) {
         return this.doPut("dashboard/loadChartData", params);
-    } */
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

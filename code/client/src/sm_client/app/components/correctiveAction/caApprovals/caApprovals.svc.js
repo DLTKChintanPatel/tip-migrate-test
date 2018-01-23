@@ -26,6 +26,10 @@ class caApprovalsService {
         return this.dataService.updateApprovalComment(request).then(result => result.data);
     }
 
+    sortApprovals(request){
+        return this.dataService.sortApprovals(request).then(result => result.data);
+    }
+
     getApprovalsGridColumns(lang){
         let columns = [
            {            
