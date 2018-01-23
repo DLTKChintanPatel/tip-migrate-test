@@ -45,14 +45,14 @@ public class GDashboardChartDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(2048);
         sql.append("UPDATE G_DASHBOARD_CHART  ");
         if (removeFromInternal) {
-            sql.append("SET INTERNAL_DASHBOARD = '0' ");
+            sql.append("SET INTERNAL_DASHBOARD = 'N' ");
         }  
         
         if (removeFromSupplier) {
-            sql.append("SET SUPPLIER_DASHBOARD = '0' ");
+            sql.append("SET SUPPLIER_DASHBOARD = 'N' ");
         }
         
-        sql.append(" AND R_STATUS = '0' ");
+        sql.append(" AND R_STATUS = 'N' ");
         sql.append("WHERE CHART_ID = :chartId AND WHO_MODIFIED = :loginId");
         SQLQuery query = session.createSQLQuery(sql.toString());
         
@@ -75,20 +75,24 @@ public class GDashboardChartDAO extends BaseDAO{
         return cr.list();
     }
     
-    public List<GDashboardChart> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDashboardChart.class);
-//        cr.addOrder(Order.asc("rStatus"));
-        
-  /*      if (getInternalCharts) {
-            cr.add(Restrictions.eq("INTERNAL_DASHBOARD", "1"));
-            cr.add(Restrictions.eq("WHO_MODIFIED", loginId));
-        } else if (getSupplierCharts) {
-            cr.add(Restrictions.eq("SUPPLIER_DASHBOARD", "1"));
-        }
-        
-        cr.add(Restrictions.eq("R_STATUS", "1"));*/
-        return cr.list();
+    public List<GDashboardChart> getCharts(String loginId, String getSupplierCharts, String getInternalCharts) {
+		Session session = sessionFactory.getCurrentSession();
+		Criteria cr = session.createCriteria(GDashboardChart.class);
+		/*cr.add(Restrictions.disjunction()).add(Restrictions.eq("whoModified", loginId))
+				.add(Restrictions.eq("internatDashboard", getInternalCharts));*/
+		// cr.addOrder(Order.asc("rStatus"));
+		cr.add(Restrictions.or(Restrictions.eq("whoModified", loginId),
+				Restrictions.eq("internalDashboard", getInternalCharts)));
+		
+		/*
+		 * if (getInternalCharts) { cr.add(Restrictions.eq("INTERNAL_DASHBOARD",
+		 * "1")); cr.add(Restrictions.eq("WHO_MODIFIED", loginId)); } else if
+		 * (getSupplierCharts) { cr.add(Restrictions.eq("SUPPLIER_DASHBOARD",
+		 * "1")); }
+		 * 
+		 * cr.add(Restrictions.eq("R_STATUS", "1"));
+		 */
+		return cr.list();
     }
     
 	public boolean disableChart(Long chartId) {

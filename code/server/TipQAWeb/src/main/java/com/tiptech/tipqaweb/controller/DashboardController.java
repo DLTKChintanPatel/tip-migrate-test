@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.QField;
+import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
@@ -108,10 +109,23 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/getCharts", method = RequestMethod.PUT)
     public List<DashboardResponseDTO> getCharts(@RequestBody DashboardQueryDTO request) {
+    	String getSupplierCharts;
+    	String getInternalCharts;
+    	if(userInfo.getRestrictSupplier()!=null){
+    		getSupplierCharts="Y";
+    		getInternalCharts="N";
+    	}else{
+    		getSupplierCharts="N";
+    		getInternalCharts="Y";
+    	}
+    
+/*    	
         return dashboardService.getCharts(
                 userInfo.getLoginId(),
                 userInfo.getRestrictSupplier() != null,
-                userInfo.getRestrictSupplier() == null);        
+                userInfo.getRestrictSupplier() == null);     */   
+    			 return dashboardService.getCharts(
+    		                userInfo.getLoginId(),getSupplierCharts,getInternalCharts);
     }
     
     @RequestMapping(value = "/dashboard/addChartToDashboard", method = RequestMethod.PUT)
@@ -149,15 +163,11 @@ public class DashboardController {
     }
     
     @RequestMapping(value = "/dashboard/loadChartData", method = RequestMethod.PUT)
-    public @ResponseBody List<DashboardResponseDTO> loadChartData(@RequestBody DashboardQueryDTO request) {
-//        LOGGER.info(userInfo.toString());
-//        LOGGER.info(request.toString());
-        // Get all available charts
-        // Get values per chart
-//        schedulerService.executeQuery(35);
-
-
-        return Lists.newArrayList();
+    public @ResponseBody List<ChartDTO> loadChartData(@RequestBody DashboardQueryDTO request) {
+        LOGGER.info(userInfo.toString());
+        LOGGER.info(request.toString());
+        List<ChartDTO> list= dashboardService.loadCharts(request.getUserType(), userInfo.getLoginId());
+       return  list;
     }
     
     @RequestMapping (value = "/dashboard/queryTypes", method = RequestMethod.PUT)
