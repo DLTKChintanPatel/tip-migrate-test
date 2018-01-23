@@ -2125,9 +2125,13 @@ class DataService {
         return this.doPut("dashboard/getCharts", params);
     }
 
-    /* getDashboardPreferencesForUserType(params) {
+    getDashboardPreferencesForUserType(params) {
+        return this.doPut("dashboard/getCharts", params);
+    }
+
+    getDataForDashboardChart(params) {
         return this.doPut("dashboard/loadChartData", params);
-    } */
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
