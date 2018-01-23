@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ser.std.MapSerializer;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
+import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
@@ -37,6 +38,7 @@ import org.springframework.scheduling.quartz.SchedulerFactoryBean;
 import org.springframework.scheduling.quartz.SimpleTriggerFactoryBean;
 //import org.springframework.scheduling.quartz.SimpleTriggerFactoryBean;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 /**
  *
@@ -68,7 +70,10 @@ public class SchedulerService {
     @Autowired
     QueryService queryService;
     
-    public void executeQuery(long itemId){
+    @Autowired
+    GDashboardUserWebDAO gDashboardUserWebDAO;
+    
+    public boolean executeQuery(long itemId, String BU, String MBU){
         LOGGER.info("Executing query with item id:: " + itemId);
         GDashboardConfigWeb request = gDashboardConfigWebDAO.getDashboardQuery(itemId);
         String queryClob = null;
@@ -77,7 +82,7 @@ public class SchedulerService {
         } catch (Exception e) {
             //TODOs Need to decide appropriate action in this case
             LOGGER.error("Error reading query for scheduled execution.", e);
-            return;
+            return false;
         }
         
         LOGGER.info("Query clob is " + queryClob);
@@ -97,40 +102,54 @@ public class SchedulerService {
             for (Long columnId : q.getColumns()) {
                 String column = queryDAO.getFieldById(columnId).getDbField();
                 try {    
-                    String query = formatQuery(q, column);
+                    String query = formatQuery(q, column, BU, MBU);
                     LOGGER.info("Query formed :: \n" + query);
+                    List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
+                    gDashboardConfigWebDAO.saveDashboardValue(itemId, column, response);
                 } catch (Exception e) {
-                    LOGGER.info("Exception parsing conditions json");
+                    LOGGER.warn("Exception parsing and executing query", e);                    
                 }
-                
-//                List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
-//                gDashboardConfigWebDAO.saveDashboardValue(itemId, column, response);
             }
-        
-         
-        
         } catch (IOException e) {
-            
+            LOGGER.warn("Exception parsing and executing query", e);
         }
-        
-
-
-        scheduleExecution(request);
+        return scheduleExecution(request, BU, MBU);
     }
     
-    private String formatQuery(Query q, String column) throws JsonProcessingException {
+    private String formatQuery(Query q, String dbColumn, String BU, String MBU) throws JsonProcessingException {
         StringBuilder query = new StringBuilder(2048);
-        String tableName = column.split("[.]")[0];
+        String tableName = dbColumn.split("[.]")[0];
+        String column = dbColumn.split("[.]")[1];
         
         QueryOptionsDTO queryOptions = queryService.processQuery(q.getQueryType(), new ObjectMapper().writeValueAsString(q));
         
-        query.append("SELECT DISTINCT( " + column + "), (SELECT COUNT(*) FROM " + tableName);
+        query.append("SELECT DISTINCT( ")
+             .append("qb.").append(column)
+             .append("), (SELECT COUNT(*) FROM ")
+             .append(tableName)
+             .append(" ");
+        
         for ( String join : queryOptions.getJoins() ) {
             query.append(join);
             query.append("\n");
         }
         
-        query.append("WHERE ");
+        query.append(" WHERE BUSINESS_UNIT = qb.BUSINESS_UNIT ")
+             .append(" AND qb.").append(column).append("=").append(column);        
+        for ( String crit : queryOptions.getCriteria() ) {
+            query.append(crit);
+            query.append("\n");
+        }
+        
+        query.append(" ) as total FROM ")
+             .append(tableName)
+             .append(" qb WHERE ");
+        
+        if (StringUtils.isEmpty(MBU)) {
+            query.append("BUSINESS_UNIT = ").append(BU);
+        } else {
+            query.append("BUSINESS_UNIT IN ( ").append(BU).append(", ").append(MBU).append(" )");
+        }
         
         for ( String crit : queryOptions.getCriteria() ) {
             query.append(crit);
@@ -140,7 +159,7 @@ public class SchedulerService {
         return query.toString();
     }
     
-    private void scheduleExecution(GDashboardConfigWeb request) {
+    private boolean scheduleExecution(GDashboardConfigWeb request, String BU, String MBU) {
         long delay = 0;
 
         switch(request.getScheduleType()){
@@ -172,26 +191,28 @@ public class SchedulerService {
                         delay = Integer.parseInt(request.getScheduleIntervalTime()) * 30 * 24 * 60 * 60;
                         break;
                     default:
-                        return;
+                        return false;
                 }                
                 break;
         }
 
         Map<String, Object> dataMap = Maps.newHashMap();
         dataMap.put("itemId", request.getItemId());
+        dataMap.put("BU", BU);
+        dataMap.put("MBU", MBU);
         
         stFactoryBean.setRepeatCount(1);
-        LOGGER.info("Scheduling job with item id at " + (new Date(Calendar.getInstance().getTimeInMillis() + delay * 1000)).getTime() + request.getItemId());
-        stFactoryBean.setStartDelay(2000);
+        LOGGER.info("Scheduling job with item id at " + (new Date(Calendar.getInstance().getTimeInMillis() + delay)).getTime() + request.getItemId());
+        stFactoryBean.setStartDelay(10000);
         stFactoryBean.setJobDataAsMap(dataMap);
-//        
+        
         sfBean.setTriggers(stFactoryBean.getObject());
         
         request.setNextStartTime(new Date(Calendar.getInstance().getTimeInMillis() + (delay * 1000)));
         LOGGER.info("Starting scheduler");
 //        sfBean.schedule(new QueryExecutor(), triggerBean.getObject());
         sfBean.start();
-        gDashboardChartDAO.saveOrUpdate(request);
-        return;
+        
+        return gDashboardConfigWebDAO.saveOrUpdate(request);
     }
 }

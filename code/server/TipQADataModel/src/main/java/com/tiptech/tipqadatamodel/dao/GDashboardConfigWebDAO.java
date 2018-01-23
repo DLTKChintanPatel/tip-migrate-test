@@ -37,10 +37,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GDashboardConfigWebDAO extends BaseDAO {
     
+    final static Logger LOGGER = LogManager.getLogger(GDashboardConfigWebDAO.class);
+    
     @Autowired
     UtilDAO utilDAO;
-    
-    final static Logger LOGGER = LogManager.getLogger(GDashboardConfigWebDAO.class);
     
     @Deprecated
     public void createUserQuery(DashboardQueryDTO request) {
@@ -156,14 +156,14 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
 	}
 
-        public boolean saveQuery(String loginId, DashboardQueryDTO query) {
+        public Long saveQuery(String loginId, DashboardQueryDTO query) {
             GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
             gDashboardConfigWeb.setScheduleInterval(query.getScheduleInterval());
             gDashboardConfigWeb.setScheduleIntervalTime(String.valueOf(query.getScheduleIntervalTime()));
             gDashboardConfigWeb.setScheduleType(query.getScheduleType());
             gDashboardConfigWeb.setDescription(query.getDescription());
             gDashboardConfigWeb.setrStatus("Y");
-//            gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
+            gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
             gDashboardConfigWeb.setWhoModified(loginId);
             Map<String, Object> queryMap = Maps.newHashMap();
             if (query.getConditions() != null) {
@@ -183,12 +183,12 @@ public class GDashboardConfigWebDAO extends BaseDAO {
                 LOGGER.error("Error creating json for query clob", e);
             }
             try {
-                return saveOrUpdate(gDashboardConfigWeb);
+                return (Long)sessionFactory.getCurrentSession().save(gDashboardConfigWeb);
             } catch (Exception e) {
                 LOGGER.error("Error saving dataset", e);
                 
             }
-            return false;
+            return null;
         }
 
 	public boolean updateUserQuery(DashboardQueryDTO query, String loginId, long getgDashboardConfigWebPk) {
