@@ -381,8 +381,8 @@ class SupplierCategoryController extends ComponentController {
         this.srCategoryRevision = this.srCategorySpecificData.supplierCategory.srCategoryRev;
         this.srCategoryRevisionBy = this.srCategorySpecificData.supplierCategory.revisedBy;
         this.srCategoryDateRevised = this.srCategorySpecificData.supplierCategory.revisionDate;
-        this.srCategoryDefaultContactLogin = this.srCategorySpecificData.supplierCategory.defaultLogin;
-        this.srCategoryDefaultContactApprovalGroup = this.srCategorySpecificData.supplierCategory.defaultApprovalGroup;
+        this.defaultInternalContact1 = this.srCategorySpecificData.supplierCategory.defaultInternalContact1;
+        this.defaultInternalContact2 = this.srCategorySpecificData.supplierCategory.defaultInternalContact2;
         this.certCreditAmount = this.srCategorySpecificData.supplierCategory.certCreditAmount;
         this.certCreditPercnt = this.srCategorySpecificData.supplierCategory.certCreditPercnt;
         this.bidcalcUseRate = this.srCategorySpecificData.supplierCategory.bidcalcUseRate;
@@ -396,9 +396,7 @@ class SupplierCategoryController extends ComponentController {
         this.overrideDays = this.srCategorySpecificData.supplierCategory.overrideDays;
         this.lowRatingDisableSkipLot = this.srCategorySpecificData.supplierCategory.lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = this.srCategorySpecificData.supplierCategory.lowRatingResetQualLots;
-        this.srCategoryDefaultContactLogin = this.srCategorySpecificData.dfltIntQualContactLoginId;
-        this.srCategoryDefaultContactApprovalGroup = this.srCategorySpecificData.dfltIntQualContactApprvlGroup;
-
+        
         //History 
         this.historyGridData = this.srCategorySpecificData.supplierCategoryHist;
 
@@ -936,8 +934,8 @@ class SupplierCategoryController extends ComponentController {
             qriQual: this.qriQual,
             rca: this.rca,
             rriQual: this.rriQual,
-            dfltIntQualContactApprvlGroup: this.srCategoryDefaultContactLogin,
-            dfltIntQualContactLoginId: this.srCategoryDefaultContactApprovalGroup
+            defaultInternalContact1: this.defaultInternalContact1,
+            defaultInternalContact2: this.defaultInternalContact12
         }
 
         let isValidSrCategory = this.validateSrcategorySetup();
@@ -1111,14 +1109,58 @@ class SupplierCategoryController extends ComponentController {
         this.poDelivPieces = 100;
         this.qualitativeTotal(this.qicWeightsData);
     }
-    onDefaultContactLoginChange() {
+
+    onDefaultContact1Change() {
         this.isSrCategroyUpdated = true;
-        this.isSrCategoryDefaultLoginUpdated = true;
+        //this.isSrCategoryDefaultLoginUpdated = true;
     }
-    onApprovalGroupChange() {
+
+    onDefaultContact1Blur() {
+        this.validateInternalContact("defaultInternalContact1");
+    }
+
+    onDefaultContact2Change() {
         this.isSrCategroyUpdated = true;
-        this.isSrCategoryDefaultApprovalGroupUpdated = true;
+        //this.isSrCategoryDefaultApprovalGroupUpdated = true;
     }
+
+    onDefaultContact2Blur() {
+        this.validateInternalContact("defaultInternalContact2");
+    }
+
+    isSingleCase(value) {
+        if ( value == value.toUpperCase() ) {
+            return null;
+        } else if ( value == value.toLowerCase() ) {
+            return null;
+        } else {
+            return this.vari[0].INVALID_MIXED;
+        }
+    }
+    
+    validateInternalContact(id){
+        if( this[id] ){
+            // Check for mixed case 
+            this.warningMessage = this.isSingleCase(this[id]);
+            if ( this.warningMessage ) {
+                this[id] = "";
+                angular.element('#warningMess').modal('show');
+            } else {
+                let params ={
+                    loginId: this[id]
+                }
+                this.dataService.validateAssignToData(params).then(data =>{
+                    $log.info('validateInternalContact', data);
+                    if(data.data.message){
+                        this[id] = "";
+                        this.warningMessage = this.vari[0][data.data.message];
+                        angular.element('#warningMess').modal('show');
+                    }
+                });
+            }
+        }
+    }
+
     updateField(toValue) {
         this.isSrCategroyUpdated = true;
     }

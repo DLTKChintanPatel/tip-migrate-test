@@ -6,7 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStat
 
 class AuditListController extends AuditProcessController {
     constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
-        super('auditList', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
+        super('auditList', dataService, auditprocessdomain,auditListService, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_LIST_GRID_CONTAINER;
         this.auditListGenericName = this.enums.AUDIT_LIST_GRID_GENERIC_NAME;
@@ -28,15 +28,21 @@ class AuditListController extends AuditProcessController {
                 self.activate(self);;
             });
         }
+        this.internalUser = (this.userData.restrictSupplier==null? true:false);
 
         this.queryArg = {
             queryType: 'AM', 
             accessName: '', 
             useDefault: false, 
             loadFunction: this.loadAuditList, 
-            autoLoad: true,
+            autoLoad: (this.internalUser ? false : true),
             ctx: this
         };
+
+        if(this.domain.auditResults && this.domain.auditResults.length > 0){
+            this.auditListGridData = this.domain.auditResults
+            this.queryArg.autoLoad = false;
+        }
         
         $scope.$on('tip:logout', (event) => {
             $log.info("auditList tip:logout");
@@ -58,6 +64,10 @@ class AuditListController extends AuditProcessController {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
+
+        $scope.$on('AM_RECORD_CHANGED', function(event,arg){
+            self.changeSelectedRow();
+         });
 
     }
     navigateBasedOnStatus(rowData) {
@@ -103,6 +113,7 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['height'] = 500
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
+            self.domain.currentAuditRecordIndex = self.domain.auditResults.indexOf(e.data);
             this.navigateBasedOnStatus(e.data, this.fromState);
         }
         /*this.gridConfig['onInitialized'] = (e) =>{
@@ -155,29 +166,6 @@ class AuditListController extends AuditProcessController {
 
     }
 
-    // loadAuditList() {
-    //     if(this.userData.restrictSupplier){
-    //         this.auditListService.getAuditListData()
-    //         .then(data => {
-    //             $log.info('loadAuditList Received: ', data);
-    //             if (data.message) {
-    //                 this.$state.go('error', { data: data.message });
-    //             }
-    //             this.auditListGridData = data.auditResponseDTO;
-    //             if (this.auditListGridData) {
-    //                 this.domain.setAuditList(this.auditListGridData);
-    //             }
-    //             $log.info('RESULTS: ', this.auditListGridData);
-    //         });
-    //     }
-    //     else{
-    //         if(this.domain.auditResults && this.domain.auditResults.length > 0){
-    //             this.auditListGridData = this.domain.auditResults
-    //         }
-    //     }
-    
-    // }
-
     loadAuditList(params) {
         this.dataService.queryAuditList(params)
             .then(data => {
@@ -191,6 +179,11 @@ class AuditListController extends AuditProcessController {
                 }
                 $log.info('RESULTS: ', this.auditListGridData);
             });
+    }
+
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.domain.selectedListRow, false);
     }
 
 }

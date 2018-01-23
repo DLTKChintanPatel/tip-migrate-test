@@ -82,10 +82,13 @@
     
         <!-- <div ng-repeat="item in vm.dashboardLayout" ng-class="{ 'row': $index%2===0 }"> -->
             <div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout">
+                    <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
+                        <icon class="fa fa-refresh"></icon>   
+                    </a>
                 <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.dashboardLayout.length > 1 && vm.userData.isWebAdmin">
                     <icon class="fa fa-times"></icon>   
                 </a>
-                <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.queryId">
+                <!-- <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.queryId">
                     <div ng-switch-when="DPC" id="bar" dx-chart="vm.getBarChartOptions(item);"></div>
                     <div ng-switch-when="NCBD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>    
                     <div ng-switch-when="RIQ" id="zoomedChart" dx-chart="vm.getCandleChartOptions(item);"></div>
@@ -93,6 +96,9 @@
                     <div ng-switch-when="BR" id="bubbleChart" dx-chart="vm.getBubbleChartOptions(item);"></div>
                     <div ng-switch-when="DPCD" id="bar" dx-chart="vm.getBarChartOptions(item);"></div>
                     <div ng-switch-when="NCBDD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>    
+                </div> -->
+                <div class="widget widget-chart white-bg padding-0 red-border-top">
+                    <div id="bar" dx-chart="vm.getBarChartOptions(item);"></div>
                 </div>
             </div>
         <!-- </div> -->
@@ -144,7 +150,7 @@
         </div>
     
 </div> -->
-<div class="modal" id="AddChartModal" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- <div class="modal" id="AddChartModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -173,7 +179,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 <div class="modal" id="DeleteChartFromDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -193,19 +199,53 @@
     </div>
 </div>
 <div class="modal" id="DuplicateChartModal" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">{{ vm.vari[0].INFORMATION }}</h5>
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ vm.vari[0].INFORMATION }}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="padding-sevenpx">
+                        {{ vm.vari[0].DUPLICATE_CHART_ON_DASHBOARD }}
                 </div>
-                <div class="modal-body">
-                    <div class="padding-sevenpx">
-                            {{ vm.vari[0].DUPLICATE_CHART_ON_DASHBOARD }}
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{ vm.vari[0].OK}}</button>
-                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{ vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
+</div>
+<div class="modal" id="AddChartToDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ 'Add a Chart' || vm.vari[0].ADD_A_CHART_TITLE }}</h5>
+            </div>
+            <div class="modal-body">
+                <select 
+                    ng-model="vm.newChartId" 
+                    class="form-control chart-type-select" 
+                    ng-options="chart.chartId as chart.chartName for chart in vm.allChartsAvailable | orderBy: 'chartName' "></select>
+                <!-- <form class="form-horizontal offset-top">
+                    <div class="form-group">
+                        <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vm.vari[0].TITLE }}</label>
+                        <div class="col-sm-9">
+                            <input ng-model="vm.addChart.title" type="text" class="form-control" id="addChartModalChartTitle" placeholder="title">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="addChartModalChartType" class="col-sm-3 control-label">{{ vm.vari[0].ADD_CHART_TYPE }}</label>
+                        <div class="col-sm-9">
+                            <select ng-model="vm.addChart.chartType" class="form-control chart-type-select" ng-options="type.value as type.label disable when type.value !== vm.addChart.chartType for type in vm.addChartTypes | orderBy: 'label'"></select>
+                        </div>
+                    </div>
+                </form> -->
+            </div>
+            <div class="modal-footer">
+                    <!-- <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addNewChart();" ng-class="{ 'disable-cursor': vm.isAddChartModalSubmitBtnDisabled() }" ng-disabled="vm.isAddChartModalSubmitBtnDisabled();">{{ vm.vari[0].ADD_CHART_BTN_TEXT }}</button> -->
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addNewChartToDashboard();" ng-class="{ 'disable-cursor': vm.isAddChartToDashboardModalSubmitBtnDisabled() }" ng-disabled="vm.isAddChartToDashboardModalSubmitBtnDisabled();">{{ vm.vari[0].SAVE }}</button>
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
+            </div>
+        </div>
+    </div>
+</div>

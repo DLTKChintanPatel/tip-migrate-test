@@ -58,6 +58,19 @@ class CaApprovalsController extends CorrectiveActionController {
 
     this.setupAttachBars(this.commentsAttachSettings);
     this.setupAttachBars(this.updatecommentsAttachSettings);
+    $scope.$on('tip:logout', (event) => {
+        $log.info("caApprovals tip:logout");
+        this.removeOrAddListeners(false);
+        var doLogout = this.cleanup("tip:logout");
+        if ( angular.isUndefined(doLogout) ) {
+            doLogout = true;
+        }
+        if (doLogout) {
+            this.logout(true);
+        } else {
+            this.springlogout();
+        }
+    });
     this.activate();
 
 }
@@ -68,8 +81,8 @@ activate() {
     this.caApprovalsData = this.domain.getDomainData(); 
     if(this.caApprovalsData.caResults){
         this.loadCAApprovalsGrid();    
+        this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;    
     }
-    this.setupAttachBars(this.commentsAttachSettings);
     this.addApprovalGrp = false;
     if(this.caRecord){
         this.allowAccess();
@@ -83,7 +96,7 @@ allowAccess(){
             this.viewOnly = false;
         }
     }
-    if(this.caRecord.caStatus != "WA"){
+    if((this.caRecord.caStatus != "WA") || (this.caIdentificationData.recordAlreadyLocked)){
         this.viewOnly = true;
     }
  
@@ -121,7 +134,7 @@ getApprovalsGridConfig(vari){
             	this.selectedRowData = this.caRowData;
             }
         }
-        if(this.caPwadmin.alwApprGroupAdd === "T"){
+        if((this.caPwadmin.alwApprGroupAdd === "T") || (!this.caIdentificationData.recordAlreadyLocked)){
             this.initDragging(e.element, this); 
         }
         if(this.caApprovalsGridData){
@@ -166,6 +179,7 @@ addRequirement(){
 }
 
 createCAApprovalGroup(newWhoResp){
+    this.incrementOrd();
     let params = {
 
             casn: this.caRecord.casn,
@@ -175,6 +189,7 @@ createCAApprovalGroup(newWhoResp){
             businessUnit: this.userData.businessUnit,   
             loginId: this.userData.loginId,
             groupId: newWhoResp,
+            asmntOrder: this.nextOrder,
             isInternalUser: this.isInternalUser
 
     }
@@ -193,6 +208,15 @@ createCAApprovalGroup(newWhoResp){
             }    
     });    
     
+}
+incrementOrd(){
+    let orders = [];
+    for(var i=0; i<this.caApprovalsGridData.length; i++){
+        orders.push(this.caApprovalsGridData[i].asmntOrder);
+    }
+    orders.sort();
+    let lastOrder = orders.slice(-1).pop();
+    this.nextOrder = lastOrder + 1;
 }
 
 createApproval(params){
@@ -237,6 +261,7 @@ initDragging($gridElement, self) {
             self.caApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
             self.caApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
             $gridElement.dxDataGrid("instance").refresh();
+            self.sortApprovals();
         }
     });
 }
@@ -261,7 +286,8 @@ yesMarkNotAppli(){
         groupId: this.selectedRowData.presp,
         caWhoResp: this.userData.loginId,
         na: "T",
-        caApprPk: this.selectedRowData.caApprPk
+        caApprPk: this.selectedRowData.caApprPk,
+        asmntOrder: this.selectedRowData.asmntOrder
         
     }
     this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
@@ -357,7 +383,8 @@ yesMarkAsApproved(){
                 groupId: this.selectedRowData.presp,
                 caWhoResp: this.userData.loginId,
                 na: "F",
-                caApprPk: this.selectedRowData.caApprPk
+                caApprPk: this.selectedRowData.caApprPk,
+                asmntOrder: this.selectedRowData.asmntOrder
                 
             }
             this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
@@ -388,19 +415,25 @@ loadCommentMemoText(){
 }
 
 addMemoText(){
+    this.updatecommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
     angular.element('#approvalCommentsModel').modal('show'); 
 }
 
 saveComments(){
+    let coRecordParams = angular.copy(this.caRecord);
+    coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate(coRecordParams.caDateReq) : null;
+    coRecordParams.dateResponseReceived = coRecordParams.dateResponseReceived ? this.dateToFrmtDate(coRecordParams.dateResponseReceived) : null;
+    coRecordParams.caExtension = coRecordParams.caExtension ? this.dateToFrmtDate(coRecordParams.caExtension) : null;
     let descriptionMemoReqDto = {
         casn: this.caRecord.casn,
         approvalDescription: this.caIdentificationData.descriptionText,
         approvalMtsn: this.caRecord.approvalMtsn,
-        businessUnit: this.userData.businessUnit
+        businessUnit: this.userData.businessUnit,
+        caRecord: coRecordParams
     };
-    this.caApprovalsService.updateApprovalMemoText(descriptionMemoReqDto)
+    this.caApprovalsService.updateApprovalComment(descriptionMemoReqDto)
     .then(data => {
-        this.caIdentificationData.caResults = data.caRecord;
+        this.domain.setCaRecord(data.caRecord);
         angular.element('#approvalCommentsModel').modal('hide');
     });
     
@@ -450,6 +483,24 @@ processToWFL(){
                 super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);              
             }    
     }); 
+}
+
+saveCommentAttachments(attachmentGrp) {
+    this.commentsAttachSettings.attachmentGrp = attachmentGrp;
+    this.caRecord.attachGrpAppr = attachmentGrp;
+}
+
+sortApprovals(){
+    let sortApprovalsReqDto = {
+        casn: this.caRecord.casn,
+        businessUnit: this.userData.businessUnit,
+        caApprList: this.caApprovalsGridData
+    };
+    this.caApprovalsService.sortApprovals(sortApprovalsReqDto)
+    .then(data => {
+        this.loadCAApprovalsGrid();
+    });
+
 }
     
 }

@@ -1,12 +1,18 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import GridController from '../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../grid/grid.controller';
+
 
 class AuditProcessController extends ComponentController{
-    constructor(name, dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout){
+    constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout){
         super(name, dataService, $state, $q, $scope);
-        this.domain = auditprocessdomain;        
-        this.dataService = dataService;   
+        this.domain = auditprocessdomain; 
+        this.auditProcessService = auditprocessservice; 
+        this.amTypeListGridContainer = 'amTypeListGridContainer';     
+        this.dataService = dataService; 
+        this.Scope = $scope.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         if (!this.vari){
@@ -18,20 +24,197 @@ class AuditProcessController extends ComponentController{
             self.vari = self.dataService.returnLanguage();
         });
         $log.info("this.vari", this.vari);
+
+        this.isAmSchedulingDisabled = true 
+        if(this.userData.menuAccessMap.AMfrmAmAuditMaint384){
+            if(this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E"){
+                this.isAmSchedulingDisabled = false
+            }
+        }
+
     }
 
     setHeaderInfo(rowData, thisScope){
-        thisScope.sequenceNumber = rowData.amsn;
-        thisScope.auditType = rowData.auditType;
-        thisScope.auditStatus = rowData.auditStatus;
-        thisScope.businessUnit = rowData.businessUnit;
-        thisScope.assignedTo = rowData.assignedTo;
-        thisScope.dateAuditDue = rowData.scheduledDate;
+        if(rowData){
+            thisScope.sequenceNumber = rowData.amsn;
+            thisScope.auditType = rowData.auditType;
+            thisScope.auditStatus = rowData.auditStatus;
+            thisScope.businessUnit = rowData.businessUnit;
+            thisScope.assignedTo = rowData.assignedTo;
+            thisScope.dateAuditDue = rowData.scheduledDate;
+        }
     }
 
     navigateToIdentification(params) {
         this.$state.go('app.auditprocess.auditidentification', params);
     }
+
+
+    //Schedule Audit
+    scheduleAudit(){
+        this.amTypeListGridConfig = this.getAmTypeListGridConfigs();
+        this.auditProcessService.getAuditSchedulingTypeSelect(this.userData)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                    this.amTypeListGridData = data;
+                    angular.element('#AmTypeSelect').modal('show');
+                }
+
+            });
+    }
+
+    getAmTypeListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.auditProcessService.getAmTypeListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['editing'] = {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.amTypeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+        }
+        gridConfig['onRowClick'] = (e) => {
+            if ( gridDoubleClick(e) ) {
+                this.amTypeSelectOkClick();
+            }
+        }
+        gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.amTypeSelectOkClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#AmTypeSelect').modal('hide');
+                    break;
+            }
+        }
+        return gridConfig;
+    }
+
+    amTypeSelectOkClick(){
+
+        let dataGrid = getGridInstance(this.amTypeListGridContainer);
+        let selectedRow = dataGrid.getSelectedRowsData();
+
+        let newAuditParams = {
+            amsn: null,
+            assignedTo: null,
+            assignedToName: null,
+            auditApproved: null,
+            auditPerformedBy: null,
+            auditStatus: null,
+            auditType: selectedRow[0].auditTypeCode,
+            auditTypeRev: selectedRow[0].typeRev,
+            auditperformedByName: null,
+            businessUnit: this.userData.businessUnit,
+            contract: null,
+            customerName: null,
+            customerNumber: null,
+            dateApproved: null,
+            dateCompleted: null,
+            dateStarted: null,
+            factoryCode: null,
+            inspBy: null,
+            inspByName: null,
+            isAuditViewOnly: false,
+            location: null,
+            passFail: null,
+            priorityRating: null,
+            programCode: null,
+            project: null,
+            revision: null,
+            scheduleComments: null,
+            scheduledDate: null,
+            siteCode: null,
+            summary: null,
+            supplier: null,
+            supplierName: null,
+            toBeAudited: null,
+            toBeAuditedName: null,
+            whoApproved: null
+        };
+
+        this.domain.setAuditResultsParams("");
+        this.domain.setAmType(selectedRow[0]);
+        this.domain.setSelectedListRow(null);
+        
+        let header = {
+            sequenceNumber: "",
+            auditType: selectedRow[0].auditTypeCode,
+            auditStatus: "W",
+            businessUnit: this.userData.businessUnit,
+            assignedTo: "",
+            dateAuditDue: ""
+        }
+
+        this.setHeaderInfo(header, this.Scope);
+        
+
+
+        this.domain.setAuditIdentificationParams(newAuditParams);
+        this.$state.go('app.auditprocess.auditidentification', newAuditParams);
+
+    }
+
+    //navigation
+    prevRecord(){
+        if(this.domain.auditResults && this.domain.auditResults.length > 1 && this.domain.currentAuditRecordIndex > 0){
+            this.domain.currentAuditRecordIndex--;
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');
+        }
+    }
+
+    nextRecord(){
+        if(this.domain.auditResults && this.domain.auditResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.auditResults.length-1){
+            this.domain.currentAuditRecordIndex++;
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');
+        }
+
+    }
+
+    firstRecord(){
+        if(this.domain.auditResults && this.domain.auditResults.length > 1){
+            this.domain.currentAuditRecordIndex = 0;
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');;
+        }
+
+    }
+
+    lastRecord(){
+        if(this.domain.auditResults && this.domain.auditResults.length > 1){
+            this.domain.currentAuditRecordIndex = this.domain.auditResults.length-1;
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');
+        }
+    }
+ 
+
+    setRecord(record){
+        this.setHeaderInfo(record,this.Scope);
+        this.domain.setSelectedListRow(record);
+        this.domain.setAmType([]);
+        this.domain.setAuditIdentificationParams("");
+        this.domain.setAuditResultsParams("");
+    }
+
 
     /** Convert date object into mm/dd/yyyy format */
     dateToFrmtDate(dateObj) {

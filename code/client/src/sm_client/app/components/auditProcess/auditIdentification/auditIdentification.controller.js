@@ -9,10 +9,11 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller'
 import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
-        super('auditIdentification', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
+        super('auditIdentification', dataService, auditprocessdomain,auditIdentificationService, $state, $stateParams, $q, $scope, $timeout);
         this.name = 'auditIdentification';
         this.auditParams = $stateParams.auditDTO;
         console.log('toStateData', this.auditParams);
@@ -62,6 +63,12 @@ class AuditIdentificationController extends AuditProcessController {
                 this.springlogout();
             }
         });
+
+        $scope.$on('AM_RECORD_CHANGED', function(event,arg){
+            self.params = self.domain.getSelectedListRow();
+            self.auditParams = self.domain.getSelectedListRow();
+            self.activate(self);
+         });
     }
 
     activate(self) {
@@ -650,6 +657,30 @@ class AuditIdentificationController extends AuditProcessController {
                         this.bindDataToScreen(data);
                     }
                 });
+        }
+        if(!auditParams.amsn && auditParams.auditType){
+            let auditType = this.domain.getAmType();
+            let data = {
+                amAuditToCommCodeTabDTO: null,
+                amAuditToPartNumTabDTO: null,
+                amAuditToPgrpTabDTO: null,
+                amAuditToProcTabDTO:null,
+                amRecord: {
+                    auditType: auditType.auditTypeCode,
+                    auditTypeRev: auditType.auditTypeRev,
+                    auditStatus: "W",
+                    businessUnit: this.userData.businessUnit,
+                    supplier: this.userData.restrictSupplier,
+                    siteCode: this.userData.restrictedSupplierSite
+                },
+                objCommentText:"",
+                commCodeTabVisible: auditType.showTabCommCode,
+                partGroupTabVisible:auditType.showTabPartGroup,
+                partNumTabVisible:auditType.showTabPartNumber,
+                procCodeTabVisible:auditType.showTabProcessCode
+            }
+
+            this.bindDataToScreen(data);
         }
     }
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
@@ -1342,6 +1373,64 @@ class AuditIdentificationController extends AuditProcessController {
     saveObjectiveAttachments(attachmentGrp){
         this.auditIdentificationData.amRecord.attachmentGrp2 = attachmentGrp
     }
+
+    reassignAmPrompt(){
+        if ( !this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0 ) {
+            if( !this.userData.restrictSupplier ) {
+                angular.element('#reassignModel').modal('show');
+                openReassignModal(this.amRecord.auditType, this, "AM");
+            } else {
+                this.reassignAm(null);
+            }
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_CA_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    reassignAm(toWho) {
+        if(!this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0) {
+            let params = {
+                amsn: this.amRecord.amsn,
+                assignTo: toWho
+            }
+            this.dataService.reassignAm(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.updateRecordFieldAfterReassign(data.data.amRecord);
+                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.amRecord.assignedTo;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN
+            angular.element('#warningMess').modal('show');
+        }
+        
+    }
+
+    updateRecordFieldAfterReassign(amRecord){
+        this.amRecord.whoModified = amRecord.whoModified
+        this.amRecord.dateModified = amRecord.dateModified
+        this.amRecord.revision = amRecord.revision
+        this.amRecord.assignedTo = amRecord.assignedTo
+    }
+
+    isNullOrEmpty(field){
+        if(!field){
+            if(field == 0){
+                return false;
+            }
+            return true;
+        }
+        return false
+    }
+
 }
 
 export default AuditIdentificationController;

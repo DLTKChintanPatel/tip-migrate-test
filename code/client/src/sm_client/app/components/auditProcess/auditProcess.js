@@ -3,11 +3,11 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import auditProcessComponent from './auditProcess.component';
+import auditProcessService from './auditProcess.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-// import auditProcessService from './auditProcess.svc';
 import auditList from './auditList/auditList';
 import auditTypeList from './auditTypeList/auditTypeList';
 import auditIdentification from './auditIdentification/auditIdentification';
@@ -41,6 +41,6 @@ let auditProcess = angular.module('app.auditprocess', [
             });
     })
 .directive('auditprocess', auditProcessComponent)
-// .factory('auditProcessService', auditProcessService.factory)
-.factory('auditprocessdomain', auditProcessDomain.factory);
+.factory('auditprocessdomain', auditProcessDomain.factory)
+.factory('auditprocessservice', auditProcessService.factory);
 export default auditProcess;

@@ -22,8 +22,12 @@ class caApprovalsService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    updateApprovalMemoText(request) {
-        return this.dataService.updateApprovalMemoText(request).then(result => result.data);
+    updateApprovalComment(request) {
+        return this.dataService.updateApprovalComment(request).then(result => result.data);
+    }
+
+    sortApprovals(request){
+        return this.dataService.sortApprovals(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang){
@@ -62,6 +66,12 @@ class caApprovalsService {
                     this.defaultSetCellValue(rowData, newValue);
                 },
                 width: '10%'
+            },
+            {
+                alignment: 'center',
+                dataField: 'asmntOrder',
+                caption: lang.TASK_SEQUENCE,
+                sortOrder: 'asc'
             },     
 
        ];

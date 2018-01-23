@@ -40,6 +40,33 @@ class WoListService {
         return this.dataservice.removeChart(params);
     }
 
+    getDataForDashboardChart(params) {
+        
+        return this.dataservice.getDataForDashboardChart(params).then(result => result.data);
+    }
+
+    getAllChartsForUserType(params) {
+        
+        return this.dataservice.getAllChartsForUserType(params);
+    }
+
+    getDashboardPreferencesForUserType(params) {
+        
+        return this.dataservice.getDashboardPreferencesForUserType(params).then(result => result.data);
+    }
+
+    assignChartToDashboard(params) {
+        return this.dataservice.assignChartToDashboard(params).then(result => result.data);
+    }
+
+    removeChartFromDashboard(params) {
+        return this.dataservice.removeChartFromDashboard(params).then(result => result.data);
+    }
+
+    getAllCharts(params) {
+        return this.dataservice.getAllCharts(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new WoListService(dataService);
