@@ -102,15 +102,16 @@ class SmAddressController extends SupplierMasterController {
                 ngBlurEventName: "validateInternalContact1"
             },
             {
-                id: "entidDCageCode",
+                id: "internalContact2",
                 elementType: "input",
-                displayLabelID: "IAC_D_CAGE_CODE",
+                displayLabelID: "INTERNAL_CONTACT2",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "entidDCageCode",
+                bindValue: "defaultInternalContact2",
+                ngBlurEventName: "validateInternalContact2"
             },
             {
                 id: "hostSiteId",
@@ -201,15 +202,15 @@ class SmAddressController extends SupplierMasterController {
                 bindValue: "contact1",
             },
             {
-                id: "city",
+                id: "entidDCageCode",
                 elementType: "input",
-                displayLabelID: "CITY",
+                displayLabelID: "IAC_D_CAGE_CODE",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "city",
+                bindValue: "entidDCageCode",
             },
             {
                 id: "add3",
@@ -234,15 +235,15 @@ class SmAddressController extends SupplierMasterController {
                 bindValue: "contact1Phone",
             },
             {
-                id: "state",
+                id: "city",
                 elementType: "input",
-                displayLabelID: "STATE",
+                displayLabelID: "CITY",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "state",
+                bindValue: "city",
             },
             {
                 id: "add4",
@@ -267,15 +268,15 @@ class SmAddressController extends SupplierMasterController {
                 bindValue: "contact1Email",
             },   
             {
-                id: "county",
+                id: "state",
                 elementType: "input",
-                displayLabelID: "COUNTY",
+                displayLabelID: "STATE",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "county",
+                bindValue: "state",
             },
             {
                 id: "add5",
@@ -300,15 +301,15 @@ class SmAddressController extends SupplierMasterController {
                 bindValue: "contact2",
             },
             {
-                id: "zip",
+                id: "county",
                 elementType: "input",
-                displayLabelID: "ZIP",
+                displayLabelID: "COUNTY",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "zip",
+                bindValue: "county",
             },
             {
                 id: "add6",
@@ -333,15 +334,15 @@ class SmAddressController extends SupplierMasterController {
                 bindValue: "contact2Phone",
             }, 
             {
-                id: "province",
+                id: "zip",
                 elementType: "input",
-                displayLabelID: "PROVINCE",
+                displayLabelID: "ZIP",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "province",
+                bindValue: "zip",
             },
             {
                 id: "www",
@@ -366,17 +367,18 @@ class SmAddressController extends SupplierMasterController {
                 bindValue: "contact2Email",
             }, 
             {
-                id: "internalContact2",
+                id: "province",
                 elementType: "input",
-                displayLabelID: "INTERNAL_CONTACT2",
+                displayLabelID: "PROVINCE",
                 isVisible: true,
                 isReadOnly: false,
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "defaultInternalContact2",
-                ngBlurEventName: "validateInternalContact2"
+                bindValue: "province",
             },
+            
+            
                
         ];
     }
