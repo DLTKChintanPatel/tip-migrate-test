@@ -113,8 +113,10 @@ public class DashboardService {
         List<GDashboardChart> charts = Lists.newArrayList();
         if (getSupplierCharts) {
             charts = gDashboardChartDAO.getSupplierCharts(loginId);
-        } else if (getInternalCharts) {
+            } else if (getInternalCharts) {
             charts = gDashboardChartDAO.getInternalCharts(loginId);
+        } else {
+            charts = gDashboardChartDAO.getCharts(false);
         }
         
         return charts.stream().map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
@@ -122,16 +124,17 @@ public class DashboardService {
     
     public void assignChartToDashboard(String loginId, DashboardQueryDTO request) {
         
-        GDashboardChart chart = new GDashboardChart();
-        
-        chart.setChartId(request.getChartId());
-        if (request.isAddChartToInternalDashboard()) {
+        GDashboardChart chart = gDashboardChartDAO.getChart(request.getChartId());
+        chart.setgDashboardChartPK(null);
+        LOGGER.info(request.getUserType());
+        if (request.getUserType().equalsIgnoreCase("INTERNAL")) {
             chart.setInternalDashboard("Y");
-        } else {
+        } 
+        else {
             chart.setInternalDashboard("N");
         }
         
-        if (request.isAddChartToSupplierDashboard()) {
+        if (request.getUserType().equals("SUPPLIER")) {
             chart.setSupplierDashboard("Y");
         } else {
             chart.setSupplierDashboard("N");
@@ -139,7 +142,7 @@ public class DashboardService {
         
         chart.setDateModified(new Timestamp(Calendar.getInstance().getTimeInMillis()));
         chart.setWhoModified(loginId);
-        chart.setrStatus("1");
+        chart.setrStatus("Y");
        
         gDashboardChartDAO.assignChart(chart);
     }
@@ -244,7 +247,7 @@ public class DashboardService {
             ChartDTO chartInfo = new ChartDTO();
             chartInfo.setUserType("SUPPLIER");
             chartInfo.setPrefDetails(
-                    gDashboardChartDAO.getInternalCharts(userType)
+                    gDashboardChartDAO.getSupplierCharts(userType)
                             .stream()
                             .map(chart -> generateResponseDTO(chart))
                             .collect(Collectors.toList()));
@@ -263,7 +266,7 @@ public class DashboardService {
             if (chart != null) {
                 String clob = chart.getSubString(1, (int) chart.length());
                 try {
-                    Map<String, String> chartClob = new ObjectMapper().readValue(clob, HashMap.class);
+                    Map<String, String> chartClob = new ObjectMapper().configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true).readValue(clob, HashMap.class);
                     xAxis = chartClob.get("xAxisField");
                 } catch (Exception e) {
                     LOGGER.error("Error parsing Chart clob", e);
@@ -284,13 +287,7 @@ public class DashboardService {
         response.setItemId(query.getItemId());
         response.setgDashboardConfigWebPk(query.getgDashboardConfigWebPk());
         response.setrStatus(query.getrStatus());
-        
-        LOGGER.info("Received data format from database:" + query.getDateModified());
-        
         response.setLastModified(query.getDateModified().toString());
-        
-        LOGGER.info("saved in rsponse :: " + response.getLastModified());
-        
         response.setScheduleInterval(query.getScheduleInterval());
         response.setScheduleIntervalTime(query.getScheduleIntervalTime());
         response.setScheduleType(query.getScheduleType());
@@ -387,12 +384,13 @@ public class DashboardService {
         return dashboardResponseDTO;
     }
 
-	   public boolean saveQuery(String loginId, String businessUnit, String masterBusinessUnit, DashboardQueryDTO query) {
+    public boolean saveQuery(String loginId, String businessUnit, String masterBusinessUnit, DashboardQueryDTO query) {
         Long gDashboardConfigWebPK = gDashboardConfigWebDAO.saveQuery(loginId, query);
         if (gDashboardConfigWebPK < 1) {
             return false;
         }
-        return schedulerService.executeQuery(gDashboardConfigWebPK, businessUnit, masterBusinessUnit);
+        //TODO Bad patch to reduce count of PK by 1. We are getting 1 increased PK Value.
+        return schedulerService.executeQuery(gDashboardConfigWebPK + 1, businessUnit, masterBusinessUnit);
     }
 
     public boolean updateQuery(DashboardQueryDTO query, long getgDashboardConfigWebPk) {
@@ -422,5 +420,9 @@ public class DashboardService {
         dashboardChart.setDateModified(new Timestamp(utilDao.getDBCurrentDate().getTime()));
         dashboardChart.setWhoModified(userInfo.getLoginId());
         return gDashboardChartDAO.saveChart(dashboardChart);
+    }
+    
+    public void getDrillDownData(Long gDashboardConfigWebPK){
+        
     }
 }

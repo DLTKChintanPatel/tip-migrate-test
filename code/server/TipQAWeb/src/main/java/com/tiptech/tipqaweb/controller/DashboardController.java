@@ -68,8 +68,6 @@ public class DashboardController {
     public @ResponseBody List<DashboardResponseDTO> getDatasets() {
         List<DashboardResponseDTO> queries = Lists.newArrayList();
         try {
-            LOGGER.info("Fetching all queries");
-//            schedulerService.executeQuery(1);
             queries = dashboardService.getQueries(userInfo.getLoginId(), userInfo.getBusinessUnit());
         } catch (Exception ex) {
             LOGGER.error(ex.getMessage(), ex);            
@@ -229,5 +227,10 @@ public class DashboardController {
         response.setFieldOperators(fields);
         
         return response;
+    }
+    
+    @RequestMapping(value = "/dashboard/drillDown", method = RequestMethod.PUT)
+    public void drillDownChart(@RequestBody DashboardQueryDTO request) {
+        dashboardService.getDrillDownData(request.getgDashboardConfigWebPk());
     }
 }

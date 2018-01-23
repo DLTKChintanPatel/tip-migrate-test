@@ -99,6 +99,14 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         return  (GDashboardConfigWeb) cr.uniqueResult();
     }
     
+    public GDashboardConfigWeb getDashboardWebQuery(long gDashboardConfigWebPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
+        cr.add(Restrictions.eq("gDashboardConfigWebPk", gDashboardConfigWebPk));
+        return  (GDashboardConfigWeb) cr.uniqueResult();
+    }
+    
     public GDashboardConfigWeb getDashboardQuery(long itemId) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -136,7 +144,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     }
     
     public void saveDashboardValue(long itemId, String fieldName, List<Object[]> records) {
-        
+        Session session = sessionFactory.getCurrentSession();
         GDashboardValueWeb valueWeb = new GDashboardValueWeb();
         valueWeb.setItemId(itemId);
         valueWeb.setSnapshotDatetime(utilDAO.getDBCurrentDate());
@@ -144,7 +152,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         valueWeb.setDrilldownValue(Hibernate.getLobCreator(sessionFactory.getCurrentSession()).createClob(records.toString()));
         valueWeb.setFieldName(fieldName);
                 
-        saveOrUpdate(valueWeb);
+        session.save(valueWeb);
         return;
     }
 

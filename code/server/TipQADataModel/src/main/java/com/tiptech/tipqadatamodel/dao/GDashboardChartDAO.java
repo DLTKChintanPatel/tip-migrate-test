@@ -36,7 +36,7 @@ public class GDashboardChartDAO extends BaseDAO {
 
     public void assignChart(GDashboardChart chart) {
         Session session = sessionFactory.getCurrentSession();
-        session.save(chart);
+        session.saveOrUpdate(chart);
         return;
     }
 
@@ -86,6 +86,15 @@ public class GDashboardChartDAO extends BaseDAO {
         return cr.list();
     }
 
+    public List<GDashboardChart> getCharts(boolean activeOnly){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDashboardChart.class);
+        if (activeOnly) {
+            cr.add(Restrictions.eq("rStatus", "Y"));
+        }        
+        return  cr.list();
+    }
+    
 //    public List<GDashboardChart> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
 //        if (getSupplierCharts) {
 //            return getSupplierCharts(loginId);
@@ -108,7 +117,8 @@ public class GDashboardChartDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDashboardChart.class);
         cr.add(Restrictions.eq("chartId", chartId));
-        return (GDashboardChart) cr.uniqueResult();
+        
+        return (cr.list() == null) ? (new GDashboardChart()) : (GDashboardChart) cr.list().get(0);
     }
 
     public boolean saveChart(GDashboardChart dashboardChart) {
