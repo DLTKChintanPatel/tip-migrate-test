@@ -95,25 +95,7 @@ class WoListController extends ComponentController {
             }
         });
         this.addChart = {};
-        this.addChartTypes = [
-            {
-                label: 'Pie Chart',
-                value: 'pie'
-            },
-            {
-                label: 'Bar Chart',
-                value: 'bar'
-            },
-            {
-                label: 'Candle Chart',
-                value: 'candle'
-            },
-            {
-                label: 'Bubble Chart',
-                value: 'bubble'
-            }
-        ];
-
+        
         this.userTypes = [
             {
                 label: 'Supplier',
@@ -295,10 +277,11 @@ class WoListController extends ComponentController {
             this.allAvailableDashboardLayouts = dashboardPrefs.map(thizPref => {
                 var pref = {};
                 pref.userType = thizPref.userType;
-                pref.prefDetails = JSON.parse(thizPref.prefDetails);
+                pref.prefDetails = thizPref.prefDetails;
                 return pref;
             });
         } catch (e) {
+            console.log(e);
             // do nothing. catching JSON parse error.
         }
 
@@ -398,9 +381,9 @@ class WoListController extends ComponentController {
                 }
             },
             series: {
-                argumentField: "time",
-                valueField: "amount",
-                name: "Some KPI"
+                argumentField: "Time",
+                valueField: "xAxisField",
+                name: "Legend Here"
             },
             title: chartDetails.chartName || "CHART",
             palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],

@@ -61,7 +61,7 @@ class DataManagerService {
                alignment: 'left',
                dataField: 'lastModified',
                allowFiltering: false,
-               caption: lang.DATE_CREATED
+               caption: lang.DATE_MODIFIED
            }
        ];
        return columns;

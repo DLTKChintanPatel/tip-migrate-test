@@ -1477,6 +1477,10 @@ class DataService {
         return this.doPut('ca/saveUpdateApprovalComments', params);
     }
 
+    sortApprovals(params){
+        return this.doPut('ca/sortCaApprovals', params);
+    }
+
     //Nonconformance
     getNcList(params){
         return this.doPut('nc/list',params);
@@ -2125,9 +2129,13 @@ class DataService {
         return this.doPut("dashboard/getCharts", params);
     }
 
-    /* getDashboardPreferencesForUserType(params) {
+    getDashboardPreferencesForUserType(params) {
+        return this.doPut("dashboard/getCharts", params);
+    }
+
+    getDataForDashboardChart(params) {
         return this.doPut("dashboard/loadChartData", params);
-    } */
+    }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

@@ -96,7 +96,7 @@ allowAccess(){
             this.viewOnly = false;
         }
     }
-    if(this.caRecord.caStatus != "WA"){
+    if((this.caRecord.caStatus != "WA") || (this.caIdentificationData.recordAlreadyLocked)){
         this.viewOnly = true;
     }
  
@@ -134,7 +134,7 @@ getApprovalsGridConfig(vari){
             	this.selectedRowData = this.caRowData;
             }
         }
-        if(this.caPwadmin.alwApprGroupAdd === "T"){
+        if((this.caPwadmin.alwApprGroupAdd === "T") || (!this.caIdentificationData.recordAlreadyLocked)){
             this.initDragging(e.element, this); 
         }
         if(this.caApprovalsGridData){
@@ -261,6 +261,7 @@ initDragging($gridElement, self) {
             self.caApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
             self.caApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
             $gridElement.dxDataGrid("instance").refresh();
+            self.sortApprovals();
         }
     });
 }
@@ -487,6 +488,19 @@ processToWFL(){
 saveCommentAttachments(attachmentGrp) {
     this.commentsAttachSettings.attachmentGrp = attachmentGrp;
     this.caRecord.attachGrpAppr = attachmentGrp;
+}
+
+sortApprovals(){
+    let sortApprovalsReqDto = {
+        casn: this.caRecord.casn,
+        businessUnit: this.userData.businessUnit,
+        caApprList: this.caApprovalsGridData
+    };
+    this.caApprovalsService.sortApprovals(sortApprovalsReqDto)
+    .then(data => {
+        this.loadCAApprovalsGrid();
+    });
+
 }
     
 }
