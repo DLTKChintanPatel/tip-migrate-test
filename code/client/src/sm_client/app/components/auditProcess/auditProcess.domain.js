@@ -26,6 +26,7 @@ class AuditProcessDomain {
         this.auditIdentificationTabParams = "";
         this.auditResultsTabParams = "";
         this.selectedListRow = null;
+        this.amType = [];
     }
 
     getSelectedListRow(){
@@ -69,6 +70,14 @@ class AuditProcessDomain {
 
     getAuditResultsParams(){
         return AP.get(this);
+    }
+
+    setAmType(type){
+        this.amType = type;
+    }
+
+    getAmType(){
+        return this.amType;
     }
 
     static factory () {
