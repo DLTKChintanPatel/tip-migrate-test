@@ -293,7 +293,7 @@ class ReassigneeFindFormController{
     }
 
     reassign(){
-        switch( fromModule ) {
+        switch( fromModuleScreen ) {
             case "NC":
                 this.reassignNc();
                 break;
@@ -302,6 +302,7 @@ class ReassigneeFindFormController{
                 break;
             case "AM":
                 this.reassignAm();
+                break;
         }
     }
 

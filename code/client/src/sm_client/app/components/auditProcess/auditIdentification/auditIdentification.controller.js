@@ -1073,14 +1073,16 @@ class AuditIdentificationController extends AuditProcessController {
                 amsn: this.amRecord.amsn,
                 assignTo: toWho
             }
-            this.dataService.reassignAm(params).then(data =>{
+            this.dataService.reassignAudit(params).then(data =>{
+                $log.info("reassignAm: " + data);
+                $log.info("message: " + data.data.message);
                 if(data.data.message){
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.vari[0][data.data.message];
                     angular.element('#warningMess').modal('show');
                 }
                 else{
-                    this.updateRecordFieldAfterReassign(data.data.amRecord);
-                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.amRecord.assignedTo;
+                    this.updateRecordFieldAfterReassign(data.data);
+                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
                     angular.element('#warningMess').modal('show');
                 }
             });
@@ -1092,11 +1094,12 @@ class AuditIdentificationController extends AuditProcessController {
         
     }
 
-    updateRecordFieldAfterReassign(amRecord){
-        this.amRecord.whoModified = amRecord.whoModified
-        this.amRecord.dateModified = amRecord.dateModified
-        this.amRecord.revision = amRecord.revision
-        this.amRecord.assignedTo = amRecord.assignedTo
+    updateRecordFieldAfterReassign(rec){
+        this.amRecord.whoModified = rec.whoModified;
+        this.amRecord.dateModified = rec.dateModified;
+        this.amRecord.revision = rec.revision;
+        this.amRecord.assignedTo = rec.assignedTo;
+        this.amRecord.assignedToName = rec.assignedToName;
     }
 
     isNullOrEmpty(field){
