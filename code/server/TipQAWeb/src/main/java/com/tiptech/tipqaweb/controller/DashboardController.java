@@ -117,7 +117,7 @@ public class DashboardController {
     }
     
     @RequestMapping(value = "/dashboard/getCharts", method = RequestMethod.PUT)
-    public List<GDashboardChart> getCharts(@RequestBody DashboardQueryDTO request) {
+    public List<DashboardResponseDTO> getCharts(@RequestBody DashboardQueryDTO request) {
 
         return dashboardService.getCharts(
                 userInfo.getLoginId(),
@@ -162,7 +162,7 @@ public class DashboardController {
     */
     
     @RequestMapping(value = "/dashboard/loadChartData", method = RequestMethod.PUT)
-    public @ResponseBody List<Map<String, Long>> loadChartData(@RequestBody DashboardQueryDTO request) {
+    public @ResponseBody List<Map<String, Object>> loadChartData(@RequestBody DashboardQueryDTO request) {
         return dashboardService.loadChartData(request.getChartId());
     }
     

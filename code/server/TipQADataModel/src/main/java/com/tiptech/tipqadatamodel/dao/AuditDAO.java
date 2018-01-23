@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
@@ -64,7 +65,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "AuditDAO")
 @Transactional
-public class AuditDAO {
+public class AuditDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(AuditDAO.class);
     @Autowired
@@ -422,7 +423,7 @@ public class AuditDAO {
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
         
-        List<AuditListResultDTO> response = new ArrayList<>();
+        List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
         if ( suppliers == null || suppliers.isEmpty() ) {
             return response;
         }
@@ -768,8 +769,13 @@ public class AuditDAO {
         return isSuccess;
     }
     
-    public Boolean updateAmRecord(AmRecord amRecord) throws Exception{
+    public Boolean updateAmRecord(AmRecord amRecord, boolean isRecordNew) throws Exception{
         Transaction tx = null;
+        ZNextId zNextIdNonconform = null;
+        if(amRecord.getAmsn()== 0 && isRecordNew){
+            zNextIdNonconform = getNext("AM_RECORD", amRecord.getBusinessUnit(), "AMSN");
+            amRecord.setAmsn(zNextIdNonconform.getNextId());
+        }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
@@ -777,7 +783,13 @@ public class AuditDAO {
             tx.setTimeout(1000); 
             AmRecordHist amRecordHist = new AmRecordHist();
             BeanUtils.copyProperties(amRecordHist, amRecord);
-            session.saveOrUpdate(amRecord); 
+            if(isRecordNew){
+                session.save(amRecord); 
+            }
+            else{
+                session.update(amRecord); 
+            }
+
             session.save(amRecordHist);
             tx.commit(); 
             session.close(); 

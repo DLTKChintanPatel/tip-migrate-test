@@ -97,6 +97,8 @@ public class AmRecordAndDescriptionDTO {
     private String LocateCodeDesc;
     private String FactoryDesc;
     private String Add1;
+    // Non Db fields
+    private String standardObjectiveText;
 
     public long getAmRecordPk() {
         return amRecordPk;
@@ -641,6 +643,14 @@ public class AmRecordAndDescriptionDTO {
 
     public void setAuditPerformedByName(String auditPerformedByName) {
         this.auditPerformedByName = auditPerformedByName;
+    }
+
+    public String getStandardObjectiveText() {
+        return standardObjectiveText;
+    }
+
+    public void setStandardObjectiveText(String standardObjectiveText) {
+        this.standardObjectiveText = standardObjectiveText;
     }
     
     

@@ -15,6 +15,7 @@ import java.util.List;
  */
 public class FracasIdentifierListResponseDTO extends BaseDTO{
     private List<GFracasIdentifier> gFracasIdentifierList;
+    private List<String> fracasIdentifierStringList;
 
     public List<GFracasIdentifier> getgFracasIdentifierList() {
         return gFracasIdentifierList;
@@ -22,6 +23,14 @@ public class FracasIdentifierListResponseDTO extends BaseDTO{
 
     public void setgFracasIdentifierList(List<GFracasIdentifier> gFracasIdentifierList) {
         this.gFracasIdentifierList = gFracasIdentifierList;
+    }
+
+    public List<String> getFracasIdentifierStringList() {
+        return fracasIdentifierStringList;
+    }
+
+    public void setFracasIdentifierStringList(List<String> fracasIdentifierStringList) {
+        this.fracasIdentifierStringList = fracasIdentifierStringList;
     }
     
     
