@@ -1106,6 +1106,10 @@ class DataService {
         return this.doPut('audit/getAuditIdentification', params);
     }
 
+    createOrUpdateAudit(params){
+        return this.doPut('audit/createOrUpdateAuditRecord', params);
+    }
+
     getAuditCriteria(params){
         return this.doPut('audit/getAuditResult', params);
     }
@@ -1185,6 +1189,18 @@ class DataService {
 
     findMemoTextListAM(params){
         return this.doPut('audit/amObjectiveComments', params);
+    }
+
+    getLocationCodeList(params){
+        return this.doPut('find/getLocationCodesBasedOnModule', params);
+    }
+
+    getFactoryCodeList(params){
+        return this.doPut('find/getFactoryCodesBasedOnModule', params);
+    }
+
+    getFracasIdentifierList(params){
+        return this.doPut('find/getActiveorDeactiveFracasIdentifierList', params);
     }
 
     // setAmData(result){
