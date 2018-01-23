@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
@@ -182,6 +183,9 @@ public class AuditService {
     
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
+    
+    @Autowired
+    private UtilDAO utilDAO;
     
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -540,7 +544,11 @@ public class AuditService {
             amRecordAndDesc.setAdd1((String) temp[62]);
             amRecordAndDesc.setContract((String) temp[63]);
             amRecordAndDesc.setPriorityRating((String) temp[64]);
-            amRecordAndDesc.setAssignedToName((String) temp[65]);
+            if ( ((String) temp[65]).equals(" ") ) {
+                amRecordAndDesc.setAssignedToName(utilDAO.loginOrGroup((String)temp[24], (String)temp[31]));
+            } else {
+                amRecordAndDesc.setAssignedToName((String) temp[65]);
+            }
             amRecordAndDesc.setCompletedByName((String) temp[66]);
             amRecordAndDesc.setAuditPerformedByName((String) temp[67]);
         } else {
@@ -753,15 +761,21 @@ public class AuditService {
             }
         }
         
+        String fullName = null;
         if ( foundAssignTo ) {
+            // update audit record
             amRecord.setRevision(amRecord.getRevision() + 1);        
             amRecord.setWhoModified(userInfo.getLoginId());
             Date currentDBDate = dateUtils.getCurrentDBDate();
             amRecord.setDateModified(currentDBDate);
             isSuccess = auditDAO.updateAmRecord(amRecord);
+
+            
         }
         
         if(isSuccess){
+            //get assigned_to name
+            fullName = utilDAO.loginOrGroup(amRecord.getAssignedTo(), amRecord.getBusinessUnit());
             // send Email
             emailService.createEmailRecord(Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(), 
                                   userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
@@ -772,12 +786,16 @@ public class AuditService {
             transactionManagementService = transactionManagementService.getInstance();
             Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
         
-        
+            response.setWhoModified(amRecord.getWhoModified());
+            response.setDateModified(amRecord.getDateModified());
+            response.setRevision(amRecord.getRevision());
+            response.setAssignedTo(amRecord.getAssignedTo());
+            response.setAssignedToName(fullName);
         }
         
         //
         response.setIsSuccess(isSuccess);
-        response.setAmRecord(amRecord);
+        
         return response;
     }     
 
