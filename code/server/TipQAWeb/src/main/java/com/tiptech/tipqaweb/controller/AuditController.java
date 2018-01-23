@@ -27,6 +27,7 @@ import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditTypesRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAmPartGroupToCommonCritListRequestDTO;
@@ -716,7 +717,19 @@ public class AuditController {
         return response;
     }
     
-    
+    @RequestMapping(value = "/audit/createOrUpdateAuditRecord", method = RequestMethod.PUT)
+    public @ResponseBody CreateOrUpdateAuditRequestDTO createOrUpdateAudit(@RequestBody CreateOrUpdateAuditRequestDTO request) {
+        CreateOrUpdateAuditRequestDTO response = null;
+        try {
+            response = auditService.createOrUpdateAudit(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CreateOrUpdateAuditRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
     
 
 }

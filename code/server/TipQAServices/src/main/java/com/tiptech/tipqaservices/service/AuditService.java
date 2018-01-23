@@ -286,7 +286,7 @@ public class AuditService {
         return response;
     }
     
-    public CreateOrUpdateAuditRequestDTO createOrUpdateNc(CreateOrUpdateAuditRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
+    public CreateOrUpdateAuditRequestDTO createOrUpdateAudit(CreateOrUpdateAuditRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         CreateOrUpdateAuditRequestDTO request = req;
         if(!StringHelper.isNullorEmpty(request.getAmRecord().getAuditType())){
             AmRecord amRecord = null;
@@ -311,6 +311,9 @@ public class AuditService {
                     amRecord.setAmRecordPk(amRecordPk);
                 }
                 amRecord.setDateModified(dateUtils.getCurrentDBDate());
+                if(amRecord.getIsTextRevised().equalsIgnoreCase("T")){
+                    amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
+                }
                 if(request.isIsAuditCreating()){
                     auditDAO.updateAmRecord(amRecord, true);
                 }
@@ -615,6 +618,7 @@ public class AuditService {
             amRecordAndDesc.setAuditApproved((String) temp[47]);
             amRecordAndDesc.setWhoApproved((String) temp[48]);
             amRecordAndDesc.setDateApproved((Date) temp[49]);
+            amRecordAndDesc.setAmRecordPk(((BigDecimal) temp[50]).longValueExact());
             amRecordAndDesc.setVName((String) temp[51]);
             amRecordAndDesc.setVOverall((BigDecimal) temp[52]);
             amRecordAndDesc.setVOverall3((BigDecimal) temp[53]);
