@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -42,7 +44,7 @@ import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
-import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -323,7 +325,7 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "/ca/reassigCorrectiveAction", method = RequestMethod.PUT)
-    public @ResponseBody ReassignCaResponseDTO reassignCaRecord(@RequestBody RassignCaRequestDTO request){
+    public @ResponseBody ReassignCaResponseDTO reassignCaRecord(@RequestBody ReassignCaRequestDTO request){
         ReassignCaResponseDTO response = null;
         try {
             response = correctiveActionService.reassignCaRecord(request);
@@ -357,6 +359,20 @@ public class CorrectiveActionController {
             response = correctiveActionService.saveUpdateApprovalComments(req);
         } catch (Exception e) {
             response = new CAApprovalCommentsResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/sortCaApprovals", method = RequestMethod.PUT)
+    public @ResponseBody CASortApprovalResponseDTO sortApprovals(@RequestBody CASortApprovalRequestDTO req){
+        CASortApprovalResponseDTO response = null;
+        try {
+            response = correctiveActionService.sortApprovals(req);
+        } catch (Exception e) {
+            response = new CASortApprovalResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

@@ -4,9 +4,10 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
-import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+ 
+import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import java.io.Serializable;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -16,20 +17,30 @@ import java.util.Map;
  */
 public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private String query;
-    private int itemId;
-    private int gDashboardConfigWebPk;
+    private long itemId;
+    private long gDashboardConfigWebPk;
     private String description;
-
+    private String lastModified;
+    private String scheduleType;
+    private String scheduleInterval;
+    private String scheduleIntervalTime;
+    
     private Long chartId;
     private String chartName;
     private Long queryId;
-    private String chart;
+    private String xAxisField;
+    private String yAxisField;
+    
     private String rStatus;
     private Long gDashboardChartPK;
     
     private List<DashboardFieldDTO> fields;
     private Map<String, List<FieldOperatorDTO>> fieldOperators;
-    private List<String> queryTypes;
+    private List<QueryTypeDTO> queryTypes;
+    private List<Long> columnList;
+    private List<QueryCriteria> conditions;
+    
+    private String queryType;
     
     public String getQuery() {
         return query;
@@ -39,19 +50,19 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.query = query;
     }
 
-    public int getItemId() {
+    public long getItemId() {
         return itemId;
     }
 
-    public void setItemId(int itemId) {
+    public void setItemId(long itemId) {
         this.itemId = itemId;
     }
 
-    public int getgDashboardConfigWebPk() {
+    public long getgDashboardConfigWebPk() {
         return gDashboardConfigWebPk;
     }
 
-    public void setgDashboardConfigWebPk(int gDashboardConfigWebPk) {
+    public void setgDashboardConfigWebPk(long gDashboardConfigWebPk) {
         this.gDashboardConfigWebPk = gDashboardConfigWebPk;
     }
 
@@ -87,14 +98,22 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.queryId = queryId;
     }
 
-    public String getChart() {
-        return chart;
+    public String getxAxisField() {
+        return xAxisField;
     }
 
-    public void setChart(String chart) {
-        this.chart = chart;
+    public void setxAxisField(String xAxisField) {
+        this.xAxisField = xAxisField;
     }
 
+    public String getyAxisField() {
+        return yAxisField;
+    }
+
+    public void setyAxisField(String yAxisField) {
+        this.yAxisField = yAxisField;
+    }
+    
     public String getrStatus() {
         return rStatus;
     }
@@ -127,15 +146,69 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.fieldOperators = fieldOperators;
     }
 
-    public List<String> getQueryTypes() {
+    public List<QueryTypeDTO> getQueryTypes() {
         return queryTypes;
     }
 
-    public void setQueryTypes(List<String> queryTypes) {
+    public void setQueryTypes(List<QueryTypeDTO> queryTypes) {
         this.queryTypes = queryTypes;
     }
-    
-    
+
+    public String getLastModified() {
+        return lastModified;
+    }
+
+    public void setLastModified(String lastModified) {
+        this.lastModified = lastModified;
+    }
+
+    public String getScheduleType() {
+        return scheduleType;
+    }
+
+    public void setScheduleType(String scheduleType) {
+        this.scheduleType = scheduleType;
+    }
+
+    public String getScheduleInterval() {
+        return scheduleInterval;
+    }
+
+    public void setScheduleInterval(String scheduleInterval) {
+        this.scheduleInterval = scheduleInterval;
+    }
+
+    public String getScheduleIntervalTime() {
+        return scheduleIntervalTime;
+    }
+
+    public void setScheduleIntervalTime(String scheduleIntervalTime) {
+        this.scheduleIntervalTime = scheduleIntervalTime;
+    }
+
+    public String getQueryType() {
+        return queryType;
+    }
+
+    public void setQueryType(String queryType) {
+        this.queryType = queryType;
+    }    
+
+    public List<Long> getColumnList() {
+        return columnList;
+    }
+
+    public void setColumnList(List<Long> columnList) {
+        this.columnList = columnList;
+    }
+
+    public List<QueryCriteria> getConditions() {
+        return conditions;
+    }
+
+    public void setConditions(List<QueryCriteria> conditions) {
+        this.conditions = conditions;
+    }
     
     
 }

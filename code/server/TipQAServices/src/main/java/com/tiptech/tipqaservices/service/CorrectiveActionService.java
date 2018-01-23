@@ -85,6 +85,8 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
@@ -95,7 +97,7 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
-import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
@@ -1233,8 +1235,7 @@ public class CorrectiveActionService {
                         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
                         caAppr.setAsmntOrder(new Long(0));
                         correctiveActionDAO.saveCaAppr(caAppr);
-                    }
-                    if(approvalGroups.isEmpty()){
+                        
                         if("T".equals(caTypeObj.getAutoAssignAuthorWa())){
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
                         }else{
@@ -1326,7 +1327,7 @@ public class CorrectiveActionService {
         caAppr.setNA(req.getNA());
         caAppr.setCaApprPk(req.getCaApprPk());
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-        caAppr.setAsmntOrder(new Long(0));
+        caAppr.setAsmntOrder(req.getAsmntOrder());
         correctiveActionDAO.saveCaAppr(caAppr);
         
         response.setCaRecord(correctObj);
@@ -1378,7 +1379,7 @@ public class CorrectiveActionService {
         return response;
     }
     
-    public ReassignCaResponseDTO reassignCaRecord(RassignCaRequestDTO req) throws Exception{
+    public ReassignCaResponseDTO reassignCaRecord(ReassignCaRequestDTO req) throws Exception{
         ReassignCaResponseDTO response = new ReassignCaResponseDTO();
         Correct caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -1662,9 +1663,19 @@ public class CorrectiveActionService {
         CAApprovalCommentsResponseDTO response = new CAApprovalCommentsResponseDTO();
         Correct caRecord = null;
         caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        BeanUtils.copyProperties(req.getCaRecord(),caRecord);
         caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
         correctiveActionDAO.updateCaRecord(caRecord);
         response.setCaRecord(caRecord);
+        return response;
+    }
+    
+    public CASortApprovalResponseDTO sortApprovals (CASortApprovalRequestDTO req) throws Exception {
+        CASortApprovalResponseDTO response = new CASortApprovalResponseDTO();
+        List<CaAppr> amApprovalsList = req.getCaApprList();
+        for(CaAppr caApprRecord : amApprovalsList){
+        correctiveActionDAO.saveCaAppr(caApprRecord);
+        }
         return response;
     }
     

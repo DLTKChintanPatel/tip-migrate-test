@@ -9,7 +9,7 @@ package com.tiptech.tipqaservices.dto;
  *
  * @author Dhaivat
  */
-public class RassignCaRequestDTO {
+public class ReassignCaRequestDTO {
     private String businessUnit;
     private String supplierNumber;
     private Long casn;

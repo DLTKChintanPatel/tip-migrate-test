@@ -239,11 +239,11 @@
     <property name="codeUsedForUid" type="string">
       <column length="1" name="CODE_USED_FOR_UID" not-null="true"/>
     </property>
-   <property name="dfltIntQualContactApprvlGroup" type="string">
-      <column length="10" name="DFLT_INT_QLTY_CNTCT_APPR_GRP"/>
+    <property name="defaultInternalContact1" type="string">
+      <column length="8" name="DEFAULT_INTERNAL_CONTACT1"/>
     </property>
-   <property name="dfltIntQualContactLoginId" type="string">
-      <column length="8" name="DFLT_INT_QLTY_CNTCT_LOGINID"/>
+    <property name="defaultInternalContact2" type="string">
+      <column length="8" name="DEFAULT_INTERNAL_CONTACT2"/>
     </property>
   </class>
 </hibernate-mapping>

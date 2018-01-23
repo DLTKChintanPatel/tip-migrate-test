@@ -25,8 +25,8 @@ public class GDashboardChart implements Serializable{
     private String rStatus;
     private String whoModified;
     private Timestamp dateModified;
-    private boolean internatDashboard;
-    private boolean supplierDashboard;
+    private String internalDashboard;
+    private String supplierDashboard;
 
     public Long getChartId() {
         return chartId;
@@ -84,19 +84,19 @@ public class GDashboardChart implements Serializable{
         this.dateModified = dateModified;
     }
 
-    public boolean isInternatDashboard() {
-        return internatDashboard;
+    public String isInternalDashboard() {
+        return internalDashboard;
     }
 
-    public void setInternatDashboard(boolean internatDashboard) {
-        this.internatDashboard = internatDashboard;
+    public void setInternalDashboard(String internalDashboard) {
+        this.internalDashboard = internalDashboard;
     }
 
-    public boolean isSupplierDashboard() {
+    public String isSupplierDashboard() {
         return supplierDashboard;
     }
 
-    public void setSupplierDashboard(boolean supplierDashboard) {
+    public void setSupplierDashboard(String supplierDashboard) {
         this.supplierDashboard = supplierDashboard;
     }
 
@@ -111,7 +111,7 @@ public class GDashboardChart implements Serializable{
     
     @Override
     public String toString() {
-        return "GDashboardChart{" + "chartId=" + chartId + ", chartName=" + chartName + ", chart=" + chart + ", queryId=" + queryId + ", rStatus=" + rStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", internatDashboard=" + internatDashboard + ", supplierDashboard=" + supplierDashboard + '}';
+        return "GDashboardChart{" + "chartId=" + chartId + ", chartName=" + chartName + ", chart=" + chart + ", queryId=" + queryId + ", rStatus=" + rStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", internalDashboard=" + internalDashboard + ", supplierDashboard=" + supplierDashboard + '}';
     }
     
 }

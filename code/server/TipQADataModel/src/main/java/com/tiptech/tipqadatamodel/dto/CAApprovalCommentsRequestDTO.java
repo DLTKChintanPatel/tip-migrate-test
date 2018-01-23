@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.Correct;
+
 /**
  *
  * @author Anand
@@ -10,6 +12,7 @@ public class CAApprovalCommentsRequestDTO {
     private String businessUnit;
     private String approvalDescription;
     private Long approvalMtsn;
+    private Correct caRecord;
 
     public long getCasn() {
         return casn;
@@ -42,6 +45,13 @@ public class CAApprovalCommentsRequestDTO {
     public void setApprovalMtsn(Long approvalMtsn) {
         this.approvalMtsn = approvalMtsn;
     }
-    
+
+    public Correct getCaRecord() {
+        return caRecord;
+    }
+
+    public void setCaRecord(Correct caRecord) {
+        this.caRecord = caRecord;
+    }
     
 }
