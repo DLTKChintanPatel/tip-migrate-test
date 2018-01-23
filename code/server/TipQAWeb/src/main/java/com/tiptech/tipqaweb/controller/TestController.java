@@ -1,4 +1,4 @@
-package com.tiptech.tipqaservices.controller;
+package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CommodityDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingResponseDTO;

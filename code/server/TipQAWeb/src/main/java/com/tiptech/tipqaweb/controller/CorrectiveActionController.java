@@ -42,7 +42,7 @@ import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
-import com.tiptech.tipqaservices.dto.RassignCaRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -323,7 +323,7 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "/ca/reassigCorrectiveAction", method = RequestMethod.PUT)
-    public @ResponseBody ReassignCaResponseDTO reassignCaRecord(@RequestBody RassignCaRequestDTO request){
+    public @ResponseBody ReassignCaResponseDTO reassignCaRecord(@RequestBody ReassignCaRequestDTO request){
         ReassignCaResponseDTO response = null;
         try {
             response = correctiveActionService.reassignCaRecord(request);

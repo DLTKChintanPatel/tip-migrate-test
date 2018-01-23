@@ -162,7 +162,7 @@ public class EmailService {
             }
         }
         
-        if ("NC".equalsIgnoreCase(module)) {
+        if ("NC".equalsIgnoreCase(module) ) {
             if(emailFor.equals("TASK_PLAN")){
                 messageText = generateNcTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentDBDate(), taskPlan, taskPlanDesc);
             }
@@ -171,12 +171,14 @@ public class EmailService {
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, mtsn);
             }
             
-        }else if("CA".equalsIgnoreCase(module)){
+        } else if ("CA".equalsIgnoreCase(module)){
             messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, dateResponseDue,
                                    dateExtended, dateActionDue);
-        }else if("RI".equalsIgnoreCase(module)){
+        } else if ( "RI".equalsIgnoreCase(module) ) {
            messageText = generateSiEmailText(documentNumber, memoText, whoResp, whoRespFormattedName, whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue); 
+        } else if ( "AM".equalsIgnoreCase(module) ) {
+           messageText = generateAmEmailText(documentNumber, whoResp, whoRespFormattedName, whoRespEmail, loginId, whoByFormattedName, whoByEmail);
         }
         
         
@@ -350,6 +352,30 @@ public class EmailService {
         " by " + loginId + " ( " + whoByFormattedName + whoByEmail + " ) " + " on " +  dateUtils.getCurrentDBDate().toString() + " with Date Response Due on" + dateResponseDue;
         
         return emailText;
+        
+    }
+    
+    private String generateAmEmailText(String documentNumber, String whoResp, String whoRespFormattedName,String whoRespEmail,String loginId,String whoByFormattedName,
+            String whoByEmail) throws Exception{
+        StringBuilder emailText = new StringBuilder(1024);
+        emailText.append("Audit ");
+        emailText.append(documentNumber);
+        emailText.append(" has been assigned to ");
+        emailText.append(whoResp);
+        emailText.append(" ( "); 
+        emailText.append(whoRespFormattedName);
+        emailText.append(" ) ");
+        emailText.append(whoRespEmail);
+        emailText.append(" by ");
+        emailText.append(loginId);
+        emailText.append(" ( ");
+        emailText.append(whoByFormattedName);
+        emailText.append(whoByEmail); 
+        emailText.append(" ) ");
+        emailText.append(" on ");
+        emailText.append(dateUtils.getCurrentDBDate().toString());
+        
+        return emailText.toString();
         
     }
 }

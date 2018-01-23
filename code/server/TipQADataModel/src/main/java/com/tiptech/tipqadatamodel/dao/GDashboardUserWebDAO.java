@@ -5,10 +5,16 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import java.util.List;
+
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 
 /**
  *
@@ -27,5 +33,17 @@ public class GDashboardUserWebDAO extends BaseDAO {
         query.setParameter("itemId", itemId);
         return query.executeUpdate() > 0;
     }
-    
+
+	public List<GDashboardValueWeb> getGdashboardValueWeb(long itemId, String xAxis) {
+		Session session = sessionFactory.getCurrentSession();
+		Criteria cr = session.createCriteria(GDashboardValueWeb.class);
+		if(xAxis!=null){
+			cr.add(Restrictions.and(Restrictions.eq("itemId", itemId), Restrictions.eq("fieldName", xAxis)));
+		}else{
+			cr.add(Restrictions.and(Restrictions.eq("itemId", itemId)));
+		}
+		
+		return cr.list();
+	}
+
 }
