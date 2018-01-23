@@ -218,7 +218,7 @@ public class DashboardService {
         
     }
     
-    public List<Map<String, Long>> loadChartData(long chartId) {
+    public List<Map<String, Object>> loadChartData(long chartId) {
         GDashboardChart chart = gDashboardChartDAO.getChart(chartId);
         List<GDashboardValueWeb> values = loadChartValues(chart.getQueryId(), chart.getChart());
         return formatChartData(values);
