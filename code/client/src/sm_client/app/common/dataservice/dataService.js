@@ -1476,6 +1476,10 @@ class DataService {
         return this.doPut('ca/saveUpdateApprovalComments', params);
     }
 
+    sortApprovals(params){
+        return this.doPut('ca/sortCaApprovals', params);
+    }
+
     //Nonconformance
     getNcList(params){
         return this.doPut('nc/list',params);

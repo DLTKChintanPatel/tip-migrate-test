@@ -46,13 +46,17 @@ class ReassigneeFindFormController{
     queryToFindAssignee(){
         openTab(event, 'findAssigneeQueryResult')
         this.assigneeRowData ={}
+        let apprGroup;
+        if(this.assigneeFindForm.apprGrp){
+            apprGroup = this.assigneeFindForm.apprGrp.toUpperCase()
+        }
         let params = {
             isSearchByPerson: this.searchBy == 'personOrApprGroup'? true: false,
             isSearchByCommCode: this.searchBy == 'commCode'? true: false,
             isSearchByEndUsePartModelNumber: this.searchBy == 'endUsePartOrModelNum'?  true: false,
             departmentNumber:this.assigneeFindForm.departmentNumber,
             loginId: this.assigneeFindForm.loginId,
-            apprGrp: this.assigneeFindForm.apprGrp,
+            apprGrp: apprGroup,
             description: this.assigneeFindForm.description,
             firstName: this.assigneeFindForm.firstName,
             lastName: this.assigneeFindForm.lastName,
