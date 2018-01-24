@@ -312,15 +312,17 @@ public class AuditService {
             }
             if(StringHelper.isNullorEmpty(request.getMessage())){
                 BeanUtils.copyProperties(request.getAmRecord(), amRecord, PropertyHelper.getNullPropertyNames(request.getAmRecord()));
-//                this.initializeOrUpdateNc(req, ncRecord);
+                
                 if(amRecordPk != 0){
                     amRecord.setAmRecordPk(amRecordPk);
                 }
                 amRecord.setDateModified(dateUtils.getCurrentDBDate());
+                amRecord.setWhoModified(userInfo.getLoginId());
                 if(amRecord.getIsTextRevised().equalsIgnoreCase("T")){
                     amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
                 }
                 if(request.isIsAuditCreating()){
+                    this.initializeAuditRecord(req, amRecord);
                     auditDAO.updateAmRecord(amRecord, true);
                 }
                 else if(request.isIsAuditUpdating()){
@@ -344,6 +346,18 @@ public class AuditService {
         } 
         
         return req;
+    }
+    
+    private void initializeAuditRecord(CreateOrUpdateAuditRequestDTO request, AmRecord amRecord){
+        if(request.isIsAuditCreating()){
+            amRecord.setAssigneeNotified("F");
+            amRecord.setAttachmentGrp(0);
+            amRecord.setAuditedNotified("F");
+            amRecord.setAuditApproved("F");
+            amRecord.setRStatus("A");
+        }
+        
+
     }
     
     public MemoResponseDTO getMemoText(MemoRequestDTO memoRequestDTO) {
