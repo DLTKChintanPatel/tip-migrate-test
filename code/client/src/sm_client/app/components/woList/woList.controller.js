@@ -342,9 +342,9 @@ class WoListController extends ComponentController {
     }
 
     removeChartFromDashboard() {
-        if (!this.canRemoveChart()) {
-            return;
-        }
+        // if (!this.canRemoveChart()) {
+        //     return;
+        // }
         var chartToBeRemoved = this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
         this.woListService.removeChartFromDashboard({
             chartId: chartToBeRemoved.chartId,
