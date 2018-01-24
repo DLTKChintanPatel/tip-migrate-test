@@ -81,7 +81,6 @@ class AppController extends ComponentController {
                     this.initLanguage($timeout);
                 }
 
-                // TODO - replace dummyDashboardQueries with userData.listOfDashboardQueries
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 $scope.$apply();
             }

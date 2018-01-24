@@ -342,9 +342,7 @@ class WoListController extends ComponentController {
     }
 
     removeChartFromDashboard() {
-        if (!this.canRemoveChart()) {
-            return;
-        }
+        
         var chartToBeRemoved = this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
         this.woListService.removeChartFromDashboard({
             chartId: chartToBeRemoved.chartId,
@@ -354,10 +352,6 @@ class WoListController extends ComponentController {
         });
         this.currChartToBeRemoved = null;
         // this.saveNewLayoutPreference();
-    }
-
-    canRemoveChart() {
-        return this.dashboardLayout.length > 1 ? true : false;
     }
 
     getBarChartOptions(chartDetails) {
