@@ -1621,6 +1621,17 @@ DELETE = Delete
 EDIT = Edit
 SELECT_DATASOURCE_TO_CONFIGURE_SECTION = Please select a Data Source to configure this section
 DATE_MODIFIED = DATE MODIFIED
+CHART_WIZARD = Chart Wizard
+NEW_CHART = New Chart
+EDIT_CHART = Edit Chart
+CHART_NAME = Chart Name
+CHART_TYPE = Chart Type
+DATASET = Dataset
+X_AXIS = X Axis
+Y_AXIS = Y Axis
+DELETE_CHART_TITLE = Delete Chart
+DELETE_CHART_DESCRIPTION = Are you sure you want to delete the Chart?
+DATASET_NAME = Dataset Name
 
 ##Warning Error Text
 # CA

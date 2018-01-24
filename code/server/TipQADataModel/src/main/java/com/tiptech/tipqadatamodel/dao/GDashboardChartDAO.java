@@ -6,15 +6,21 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.beust.jcommander.internal.Lists;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.Hibernate;
 import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -23,6 +29,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.transform.Transformers;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,6 +41,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GDashboardChartDAO extends BaseDAO {
 
+    final static Logger LOGGER = LogManager.getLogger(GDashboardChartDAO.class);
+    
+    @Autowired
+    UtilDAO utilDAO;
+    
+    
     public void assignChart(GDashboardChart chart) {
         Session session = sessionFactory.getCurrentSession();
         session.saveOrUpdate(chart);
@@ -104,7 +117,7 @@ public class GDashboardChartDAO extends BaseDAO {
 
     public boolean disableChart(Long chartId) {
         Session session = sessionFactory.getCurrentSession();
-        Query query = session.createQuery("Update G_DASHBOARD_CHART set R_STATUS=:R_STATUS where CHART_ID=:CHART_ID");
+        Query query = session.createQuery("UPDATE G_DASHBOARD_CHART SET R_STATUS=:R_STATUS where G_DASHBOARD_CHART_PK=:CHART_ID");
         query.setParameter("R_STATUS", "N");
         query.setParameter("CHART_ID", chartId);
         return query.executeUpdate() > 0;
@@ -113,19 +126,37 @@ public class GDashboardChartDAO extends BaseDAO {
     public GDashboardChart getChart(Long chartId) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDashboardChart.class);
-        cr.add(Restrictions.eq("chartId", chartId));
+        cr.add(Restrictions.eq("gDashboardChartPK", chartId));
         
-        return (cr.list() == null) ? (new GDashboardChart()) : (GDashboardChart) cr.list().get(0);
+        return (GDashboardChart)cr.uniqueResult();
     }
 
-    public boolean saveChart(GDashboardChart dashboardChart) {
+    public boolean saveChart(DashboardQueryDTO request, String loginId) {
         Session session = sessionFactory.getCurrentSession();
-        boolean isSaved = false;
-        Transaction tx = session.beginTransaction();
-        session.persist(dashboardChart);
-        isSaved = true;
-        tx.commit();
-        return isSaved;
+        GDashboardChart dashboardChart;
+        if (request.getChartId() == null) {
+            dashboardChart = new GDashboardChart();
+        } else {
+            dashboardChart = getChart(request.getChartId());
+        }
+        
+        dashboardChart.setrStatus("Y");
+        dashboardChart.setChartName(request.getChartName());
+        dashboardChart.setDateModified(utilDAO.getDBCurrentDate());
+        dashboardChart.setWhoModified(loginId);
+        dashboardChart.setQueryId(request.getQueryId());
+        
+        HashMap<String, Object> dataMap = new HashMap();
+        dataMap.put("chartType", request.getChartType());
+        dataMap.put("yAxisField", request.getyAxisColumn());
+        try {
+            dashboardChart.setChart(
+                    Hibernate.getLobCreator(session)
+                            .createClob(new ObjectMapper().writeValueAsString(dataMap)));
+        } catch (Exception e) {
+            LOGGER.error("Eror creating chart clob", e);        
+        }
+        return saveOrUpdate(dashboardChart);
     }
 
     public List<String> getQueryTypes() {
