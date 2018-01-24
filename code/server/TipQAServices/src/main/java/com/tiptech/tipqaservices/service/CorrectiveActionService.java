@@ -1313,7 +1313,8 @@ public class CorrectiveActionService {
     
     public CaProcessResponseDTO createNewCAApproval(CaProcessRequestDTO req) throws Exception{
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
-        CaProcessResponseDTO response = new CaProcessResponseDTO();        
+        CaProcessResponseDTO response = new CaProcessResponseDTO(); 
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaAppr caAppr = new CaAppr();
         caAppr.setCasn(req.getCasn());
         caAppr.setPresp(req.getGroupId());
