@@ -19,6 +19,7 @@ public class LocationCodeResponseListDTO extends BaseDTO {
     
     private List<LocationCodeResponseDTO> locationCodes;
     private List<GLocationCodes> locationCodesList;
+    private List<String> locationCodesStringList;
     
     public List<LocationCodeResponseDTO> getLocationCodes() {
         return locationCodes;
@@ -34,6 +35,14 @@ public class LocationCodeResponseListDTO extends BaseDTO {
 
     public void setLocationCodesList(List<GLocationCodes> locationCodesList) {
         this.locationCodesList = locationCodesList;
+    }
+
+    public List<String> getLocationCodesStringList() {
+        return locationCodesStringList;
+    }
+
+    public void setLocationCodesStringList(List<String> locationCodesStringList) {
+        this.locationCodesStringList = locationCodesStringList;
     }
     
     

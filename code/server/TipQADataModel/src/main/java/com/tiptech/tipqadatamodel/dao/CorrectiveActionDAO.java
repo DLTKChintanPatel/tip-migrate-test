@@ -263,6 +263,16 @@ public class CorrectiveActionDAO extends BaseDAO {
        Correct caRecords = (Correct) ca.uniqueResult();
        return caRecords;
     }
+    
+    public List<Correct> getListOfGeneratedLinkedCAsBasedOnModule(String modLinkFrom, Long modLinkSn, String businessUnit){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria ca = session.createCriteria(Correct.class);
+       ca.add(Restrictions.eq("businessUnit", businessUnit));
+       ca.add(Restrictions.eq("modLinkFrom", modLinkFrom));
+       ca.add(Restrictions.eq("modLinkSn", modLinkSn));
+       List<Correct> caRecordsList = ca.list();
+       return caRecordsList;
+    }
 
     public Boolean updateCaRecord(Correct caRecord) throws Exception{
         Transaction tx = null;

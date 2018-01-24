@@ -25,7 +25,7 @@ public class CaCreateOrUpdateRequestDTO {
     
     private long typeRev;
     private String modLinkFrom;
-    private String modLinkSn;
+    private Long modLinkSn;
     private long casn;
     private String businessUnit;
     private String caSummary;
@@ -115,14 +115,14 @@ public class CaCreateOrUpdateRequestDTO {
         this.modLinkFrom = modLinkFrom;
     }
 
-    public String getModLinkSn() {
+    public Long getModLinkSn() {
         return modLinkSn;
     }
 
-    public void setModLinkSn(String modLinkSn) {
+    public void setModLinkSn(Long modLinkSn) {
         this.modLinkSn = modLinkSn;
     }
-    
+
     public long getTypeRev() {
         return typeRev;
     }

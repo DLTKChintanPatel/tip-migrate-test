@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -35,7 +36,18 @@ public class FactoryService {
             module = "AM";
         }
         List<GFactoryCode> factoryCodes = factoryDAO.getFactoryCodesBasedOnModule(req.getBusinessUnit(), module);
-        response.setgFactoryCodesList(factoryCodes);
+        List<String> factoryCodeListOfStrings = getListOfFactoryCodesInString(factoryCodes);
+        response.setFactoryCodesStringList(factoryCodeListOfStrings);
         return response;
+    }
+    
+    private List<String> getListOfFactoryCodesInString(List<GFactoryCode> factoryCodes){
+        List<String> factoryCodesString = new ArrayList<>();
+        if(factoryCodes != null && !factoryCodes.isEmpty()){
+            for(GFactoryCode factoryCode: factoryCodes){
+                factoryCodesString.add(factoryCode.getFactoryCode());
+            }
+        }
+        return factoryCodesString;
     }
 }
