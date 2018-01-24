@@ -294,7 +294,7 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "ca/validateApprovedGrp", method = RequestMethod.PUT)
+    @RequestMapping(value = "/ca/validateApprovedGrp", method = RequestMethod.PUT)
     public @ResponseBody ValidateApprovedGrpResponseDTO validateApprovedGrp(@RequestBody ValidateApprovedGrpRequestDTO req){
         ValidateApprovedGrpResponseDTO response = null;
         try {
@@ -308,7 +308,7 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "ca/createOrUpdateApproval", method = RequestMethod.PUT)
+    @RequestMapping(value = "/ca/createOrUpdateApproval", method = RequestMethod.PUT)
     public @ResponseBody CaProcessResponseDTO createNewCAApproval(@RequestBody CaProcessRequestDTO req){
         CaProcessResponseDTO response = null;
         try {
