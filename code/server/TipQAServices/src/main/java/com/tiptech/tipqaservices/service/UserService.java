@@ -61,7 +61,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
-import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -648,8 +649,9 @@ public class UserService {
     }
 
     private String getHash(String user, String password) {
-        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
+        PasswordEncoder passwordEncoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+        String encodeInput = ("{sha256}"+ user + password);
+        final String hashedPassword = passwordEncoder.encode(encodeInput).toUpperCase();
         return hashedPassword;
     }    
     
