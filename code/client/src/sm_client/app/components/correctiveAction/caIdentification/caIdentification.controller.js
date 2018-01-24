@@ -894,12 +894,12 @@ class CaIdentificationController extends CorrectiveActionController {
 
     openCaSupplierFindForm(){
         angular.element('#supplierQuery').modal('show');
-        openSupplierFindForm(this, "caRecord", "caSupplier");
+        openSupplierFindForm(this);
     }
 
-    supplierFindFormGridClickOK(supplierNumber){
+    supplierFindFormGridClickOK(supplierRowData){
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
-        this.caRecord.caSupplier = supplierNumber
+        this.caRecord.caSupplier = supplierRowData.supplierNumber
     }
 
     reassignCaPrompt(){

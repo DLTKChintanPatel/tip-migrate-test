@@ -27,6 +27,9 @@ class AuditProcessDomain {
         this.auditResultsTabParams = "";
         this.selectedListRow = null;
         this.amType = [];
+        this.locationCodes = []
+        this.fracasIdentifierList = []
+        this.factoryCodes =[]
     }
 
     getSelectedListRow(){

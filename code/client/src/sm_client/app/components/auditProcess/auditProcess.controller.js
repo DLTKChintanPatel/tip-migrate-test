@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring,gridDoubleClick } from '../grid/grid.controller';
 
 
 class AuditProcessController extends ComponentController{
@@ -31,6 +31,7 @@ class AuditProcessController extends ComponentController{
                 this.isAmSchedulingDisabled = false
             }
         }
+        this.loadAndPopulateCodesInDomain();
 
     }
 
@@ -57,7 +58,8 @@ class AuditProcessController extends ComponentController{
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.warningMessage = data.message
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.amTypeListGridData = data;
                     angular.element('#AmTypeSelect').modal('show');
@@ -137,7 +139,7 @@ class AuditProcessController extends ComponentController{
             priorityRating: null,
             programCode: null,
             project: null,
-            revision: null,
+            revision: 0,
             scheduleComments: null,
             scheduledDate: null,
             siteCode: null,
@@ -146,7 +148,7 @@ class AuditProcessController extends ComponentController{
             supplierName: null,
             toBeAudited: null,
             toBeAuditedName: null,
-            whoApproved: null
+
         };
 
         this.domain.setAuditResultsParams("");
@@ -215,6 +217,62 @@ class AuditProcessController extends ComponentController{
         this.domain.setAuditResultsParams("");
     }
 
+    loadAndPopulateCodesInDomain(){
+        this.loadLocationCodes();
+        this.loadFactoryCodes();
+        this.loadFracasIdentifier();
+    }
+
+
+
+    loadLocationCodes(){
+        let params ={
+            appliesToAm: "T",
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getLocationCodeList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.domain.locationCodes = data.data.locationCodesStringList
+            }
+        })
+
+    }
+
+    loadFactoryCodes(){
+        let params ={
+            appliesToAm: "T",
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getFactoryCodeList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.domain.factoryCodes = data.data.factoryCodesStringList
+            }
+        })
+    }
+
+    loadFracasIdentifier(){
+        let params ={
+            rStatus: "A",
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getFracasIdentifierList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.domain.fracasIdentifierList = data.data.fracasIdentifierStringList
+            }
+        })
+    }
 
     /** Convert date object into mm/dd/yyyy format */
     dateToFrmtDate(dateObj) {

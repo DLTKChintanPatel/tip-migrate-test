@@ -1460,13 +1460,13 @@ class NcIdentificationController extends NonconformanceController {
     openNcSupplierFindForm(){
         if(this.isNcViewOnly != true){
             angular.element('#supplierQuery').modal('show');
-            openSupplierFindForm(this, "ncRecord.ncSupplier");
+            openSupplierFindForm(this);
         }
     }
 
-    supplierFindFormGridClickOK(supplierNumber){
+    supplierFindFormGridClickOK(supplierRowData){
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
-        this.ncRecord.ncSupplier = supplierNumber
+        this.ncRecord.ncSupplier = supplierRowData.supplierNumber
     }
 
     // clearFields(){
