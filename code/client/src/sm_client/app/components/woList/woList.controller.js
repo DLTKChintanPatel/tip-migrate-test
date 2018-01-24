@@ -356,10 +356,6 @@ class WoListController extends ComponentController {
         // this.saveNewLayoutPreference();
     }
 
-    canRemoveChart() {
-        return this.dashboardLayout.length > 1 ? true : false;
-    }
-
     getBarChartOptions(chartDetails) {
         var barChartOptions = {
             dataSource: this.allChartsData['chart' + chartDetails.chartId],

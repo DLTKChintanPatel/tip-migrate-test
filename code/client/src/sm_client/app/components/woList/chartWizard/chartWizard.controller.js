@@ -221,32 +221,6 @@ class ChartWizardController extends ComponentController {
     }
 
     loadChartWizardGrid() {
-        let dummyData = [
-            {
-                chartId: 1,
-                chartName: 'My Chart',
-                rStatus: 'Y',
-                queryName: 'My Dataset',
-                chartType: 'bar',
-                lastModified: '2018-01-21 00:05:05'
-            },
-            {
-                chartId: 2,
-                chartName: 'My Chart 2',
-                rStatus: 'N',
-                queryName: 'My Dataset 2',
-                chartType: 'bar',
-                lastModified: '2018-01-15 00:05:05'
-            },
-            {
-                chartId: 3,
-                chartName: 'My Chart 3',
-                rStatus: 'Y',
-                queryName: 'My Dataset 3',
-                chartType: 'bar',
-                lastModified: '2018-01-11 00:05:05'
-            },
-        ];
         this.chartWizardGridData = this.dataService.getCharts({})
             .then(data => {
                 $log.info('loadChartWizardGrid Received: ', data);
@@ -254,8 +228,6 @@ class ChartWizardController extends ComponentController {
                     this.$state.go('error', { data: data.data.message });                    
                 }else{
                     this.chartWizardGridData = data.data;
-                    // comment the below code once integrated with server side
-                    this.chartWizardGridData = dummyData;
                 }
             });
     }
