@@ -681,6 +681,8 @@ WORK_SUPERVISOR = Work Supervisor
 PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
 CA_MODEL_NUMBER = End Use Part/Model Number
 MOISTURE_SENSITIVITY = Moisture Sensitivity
+MOD_LINK_FROM = Module Code
+MOD_LINK_SN = Linked Sequesnce Number
 
 #caDiscrepancy.html
 WARN_D2_PROBLEM_DEFINED = The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action.
@@ -1229,8 +1231,8 @@ STATE = State
 ZIP = Postal Code
 PHONE = Phone Number
 FAX = Fax Number
-INTERNAL_CONTACT = Internal Approval Contact 1
-INTERNAL_CONTACT2 = Internal Approval Contact 2
+INTERNAL_CONTACT = Primary Internal Contact
+INTERNAL_CONTACT2 = Secondary Internal Contact
 CONTACT1 = Purchasing Contact
 CONTACT1_PHONE = Purchasing Contact Phone
 CONTACT1_EMAIL = Purchasing Contact Email

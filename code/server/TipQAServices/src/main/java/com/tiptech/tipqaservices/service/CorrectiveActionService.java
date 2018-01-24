@@ -1329,9 +1329,21 @@ public class CorrectiveActionService {
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
         caAppr.setAsmntOrder(req.getAsmntOrder());
         correctiveActionDAO.saveCaAppr(caAppr);
-        
+        assignToNextApproval(req, correctObj, businessUnitList);
         response.setCaRecord(correctObj);
         return response;
+    }
+
+    private void assignToNextApproval(CaProcessRequestDTO request, Correct correctObj, List<String> businessUnitList) throws Exception {
+        
+    List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
+    CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
+        for(CaAppr apprList : approvalGroups){
+            if(apprList.getDatetimeAppr() == null){
+                reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp());
+                break;
+            }
+        }
     }
     
     public ValidateApprovedGrpResponseDTO validateApprovedGrp(ValidateApprovedGrpRequestDTO req) throws Exception{ 
@@ -1672,8 +1684,8 @@ public class CorrectiveActionService {
     
     public CASortApprovalResponseDTO sortApprovals (CASortApprovalRequestDTO req) throws Exception {
         CASortApprovalResponseDTO response = new CASortApprovalResponseDTO();
-        List<CaAppr> amApprovalsList = req.getCaApprList();
-        for(CaAppr caApprRecord : amApprovalsList){
+        List<CaAppr> caApprovalsList = req.getCaApprList();
+        for(CaAppr caApprRecord : caApprovalsList){
         correctiveActionDAO.saveCaAppr(caApprRecord);
         }
         return response;

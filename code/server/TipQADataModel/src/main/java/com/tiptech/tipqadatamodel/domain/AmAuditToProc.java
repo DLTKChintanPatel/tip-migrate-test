@@ -23,7 +23,7 @@ public class AmAuditToProc  implements java.io.Serializable {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String origBusinessUnit;
-     private String Description;
+     private String description;
 
     public AmAuditToProc() {
     }
@@ -97,12 +97,14 @@ public class AmAuditToProc  implements java.io.Serializable {
     }
 
     public String getDescription() {
-        return Description;
+        return description;
     }
 
-    public void setDescription(String Description) {
-        this.Description = Description;
+    public void setDescription(String description) {
+        this.description = description;
     }
+
+
 
 
 }
