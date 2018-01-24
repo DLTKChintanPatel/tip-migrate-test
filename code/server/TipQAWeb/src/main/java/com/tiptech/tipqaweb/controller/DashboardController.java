@@ -135,18 +135,15 @@ public class DashboardController {
     }
     
     @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)
-    public @ResponseBody String removeChartFromDashboard(@RequestBody DashboardQueryDTO request) {
-        
-        LOGGER.info(request);
-        
-        dashboardService.removeChartFromDashboard(
-                userInfo.getLoginId(),
-                request.getChartId(), 
-                request.isRemoveChartFromSupplierDashboard(), 
-                request.isRemoveChartFromInternalDashboard());
-        //TODO need to figure out response format
-        return "Success";
-    }
+	public @ResponseBody boolean removeChartFromDashboard(@RequestBody DashboardQueryDTO request) {
+
+		LOGGER.info(request);
+
+		return dashboardService.removeChartFromDashboard(userInfo.getLoginId(), request.getChartId(),
+				!"INTERNAL".equalsIgnoreCase(request.getUserType()),
+				"INTERNAL".equalsIgnoreCase(request.getUserType()));
+
+	}
     
     @RequestMapping(value = "/dashboard/assignChartToDashboard", method = RequestMethod.PUT)
     public @ResponseBody String assignChartToChart(@RequestBody DashboardQueryDTO request) {

@@ -43,19 +43,16 @@ public class GDashboardChartDAO extends BaseDAO {
     public boolean removeChartFromDashboard(String loginId, Long chartId, boolean removeFromInternal, boolean removeFromSupplier) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("UPDATE G_DASHBOARD_CHART  ");
+        sql.append("update GDashboardChart gc set ");
         if (removeFromInternal) {
-            sql.append("SET INTERNAL_DASHBOARD = 'N' ");
+            sql.append("gc.internalDashboard='N' ");
         }
-
         if (removeFromSupplier) {
-            sql.append("SET SUPPLIER_DASHBOARD = 'N' ");
+            sql.append("gc.supplierDashboard = 'N' ");
         }
-
-        sql.append(" AND R_STATUS = 'N' ");
-        sql.append("WHERE CHART_ID = :chartId AND WHO_MODIFIED = :loginId");
-        SQLQuery query = session.createSQLQuery(sql.toString());
-
+        sql.append(", gc.rStatus = 'N' ");
+        sql.append("where gc.chartId = :chartId AND gc.whoModified = :loginId");
+        Query query = session.createQuery(sql.toString());
         query.setParameter("chartId", chartId);
         query.setParameter("loginId", loginId);
 
