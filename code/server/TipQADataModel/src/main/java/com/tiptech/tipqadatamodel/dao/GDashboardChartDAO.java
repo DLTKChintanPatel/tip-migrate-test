@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
+import com.tiptech.tipqadatamodel.domain.UserChart;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import java.util.ArrayList;
@@ -105,16 +106,6 @@ public class GDashboardChartDAO extends BaseDAO {
         return  cr.list();
     }
     
-//    public List<GDashboardChart> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
-//        if (getSupplierCharts) {
-//            return getSupplierCharts(loginId);
-//        } else if (getInternalCharts) {
-//            return getInternalCharts(loginId);
-//        }
-//
-//        return Lists.newArrayList();
-//    }
-
     public boolean disableChart(Long chartId) {
         Session session = sessionFactory.getCurrentSession();
         Query query = session.createQuery("UPDATE G_DASHBOARD_CHART SET R_STATUS=:R_STATUS where G_DASHBOARD_CHART_PK=:CHART_ID");
@@ -199,5 +190,10 @@ public class GDashboardChartDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(QOperation.class);
         return cr.list();
+    }
+    
+    public Long addChartMapping(UserChart userChart) {
+        Session session = sessionFactory.getCurrentSession();
+        return (Long) session.save(userChart);
     }
 }

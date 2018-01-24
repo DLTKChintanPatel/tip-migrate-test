@@ -16,21 +16,21 @@ import java.util.Date;
 public class GDashboardValueWeb implements Serializable {
 
 
-     private long GDashboardValueWebPk;
+     private long gDashboardValueWebPk;
      private long itemId;
      private Clob drilldownValue;
      private Date snapshotDatetime;
      private Long value;
      private String fieldName;
 
-    public long getGDashboardValueWebPk() {
-        return GDashboardValueWebPk;
+    public long getgDashboardValueWebPk() {
+        return gDashboardValueWebPk;
     }
 
-    public void setGDashboardValueWebPk(long GDashboardValueWebPk) {
-        this.GDashboardValueWebPk = GDashboardValueWebPk;
+    public void setgDashboardValueWebPk(long gDashboardValueWebPk) {
+        this.gDashboardValueWebPk = gDashboardValueWebPk;
     }
-
+    
     public long getItemId() {
         return itemId;
     }
