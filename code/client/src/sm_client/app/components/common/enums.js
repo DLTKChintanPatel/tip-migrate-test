@@ -61,6 +61,7 @@ class Enums {
 
         /** Dashboard */
         this.DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid';
+        this.CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid';
 
         this.OperationEnum = {
             STARTS_WITH:1,

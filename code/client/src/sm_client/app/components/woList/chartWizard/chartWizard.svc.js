@@ -12,6 +12,15 @@ class ChartWizardService {
     getChartWizardGridColumns(lang){
         let columns = [
             {
+                dataField: "rStatus",
+                width: 35,
+                allowFiltering: false,
+                allowSorting: true,
+                caption: lang.STATUS,
+                visible: false,
+                sortOrder: 'desc'
+            },
+            {
                 dataField: "actionEdit",
                 width: 35,
                 allowFiltering: false,
@@ -35,28 +44,32 @@ class ChartWizardService {
                 },
                 caption: lang.DELETE
             },
+            {            
+                alignment: 'left',
+                dataField: 'chartName',
+                caption: lang.CHART_NAME,
+                allowSorting: true,
+                sortOrder: 'asc'
+            },
            {            
-               alignment: 'left',
-               dataField: 'description',
-               caption: lang.CHART_NAME
-           },
-           {            
-               alignment: 'left',
-               dataField: 'scheduleValue',
-               allowFiltering: true,
-               caption: lang.DATASET_NAME
-           }, 
+            alignment: 'left',
+            dataField: 'queryName',
+            caption: lang.DATASET_NAME,
+            allowSorting: true
+            },
            {
                alignment: 'left',
-               dataField: 'lastModified',
+               dataField: 'chartType',
                allowFiltering: false,
+               allowSorting: false,
                caption: lang.CHART_TYPE
            }, 
            {
                alignment: 'left',
                dataField: 'lastModified',
                allowFiltering: false,
-               caption: lang.DATE_CREATED
+               allowSorting: false,
+               caption: lang.DATE_MODIFIED
            }
        ];
        return columns;

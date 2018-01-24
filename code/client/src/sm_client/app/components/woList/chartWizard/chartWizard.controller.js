@@ -92,6 +92,7 @@ class ChartWizardController extends ComponentController {
 
         if (this.vari){
             this.chartWizardGridConfig = this.getChartWizardGridConfig(this.vari);
+            this.lang = this.vari[0];
         } else {
             $scope.$on('LANGUAGE_READY',function(event,arg){
                 self.vari = self.dataService.returnLanguage();
@@ -105,8 +106,10 @@ class ChartWizardController extends ComponentController {
 
         this.addChart = {};
         this.loadChartWizardGrid();
-        this.loadDataSources();
+        // this.loadDataSources();
+        this.loadQueries();
         this.loadChartTypes();
+        this.loadXAxisDropdownValues();
     }
 
     setLanguage() {
@@ -130,9 +133,10 @@ class ChartWizardController extends ComponentController {
         };
         gridConfig['toolbarOptions'] = {};
         gridConfig['onCellClick'] = function (clickedCell) {
-            if (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit") {
+            if (typeof clickedCell.data === "undefined" || (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit")) {
                 return;
             }
+            
             self.lastClickedCell = clickedCell;
             if (clickedCell.column.dataField === "actionEdit") {
                 self.loadAddChartModalWithRecordData();
@@ -154,33 +158,94 @@ class ChartWizardController extends ComponentController {
         return gridConfig;   
     }
 
+    deactivateChart() {
+        this
+            .dataService
+            .deactivateChart({
+                chartId: this.lastClickedCell.data.chartId
+            })
+            .then(data => {
+                if (data.data && data.data.message) {
+                    this.$state.go('error', { data: data.data.message });                    
+                } else{
+                    this.loadChartWizardGrid();
+                }
+            }, err => {
+                this.loadChartWizardGrid();
+            });
+    }
+
+    loadAddChartModalWithRecordData() {
+        this.initAddChart();
+        this
+            .dataService
+            .getChart({
+                "chartId": this.lastClickedCell.data.chartId
+            })
+            .then(data => {
+                var chartDetails = data.data;
+                var self = this;
+                // itemId is the queryId
+                if (chartDetails && chartDetails.itemId) {
+                    var selectedQuery = this.queries.filter(function (query) {
+                        return query.itemId === chartDetails.itemId;
+                    })[0];
+
+                    self.addChart.chartName = chartDetails.chartName;
+                    self.addChart.chartType = chartDetails.chartType;
+                    self.addChart.queryId = chartDetails.itemId;
+                    // self.addChart.dataSource = chartDetails.queryType;
+                    self.addChart.xAxis = "time";
+                    self.addChart.yAxis = chartDetails.yAxisField;
+
+                    this
+                        .dataService
+                        .getQueryDetails({
+                            "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
+                        })
+                        .then(data => {
+                            var queryDetails = data.data;
+                            this
+                                .fetchFieldsForQueryType(queryDetails.queryType)
+                                .then(function (data) {
+                                    self.fieldsForQueryType = data.data;
+                                    self.fieldsForYAxisDropDown = self.fieldsForQueryType.filter(function (item) {
+                                        return queryDetails.columnList.indexOf(item.id) !== -1;
+                                    });
+                                    angular.element('#AddChartWizardModal').modal('show');
+
+                                });
+                        });
+                }
+            });
+    }
+
     loadChartWizardGrid() {
         let dummyData = [
             {
-                description: 'ABCD',
-                scheduleType: 'weekly',
-                lastModified: '2018-01-20 08:05:19',
-                gDashboardConfigWebPk: 1,
-                rStatus: 'N',
-            }, {
-                description: 'PQRS',
-                scheduleType: 'monthly',
-                lastModified: '2017-09-15 04:55:37',
-                gDashboardConfigWebPk: 2,
-                rStatus: 'Y'
-            }, {
-                description: 'XYZ',
-                scheduleType: 'daily',
-                lastModified: '2018-01-11 18:02:19',
-                gDashboardConfigWebPk: 3,
+                chartId: 1,
+                chartName: 'My Chart',
                 rStatus: 'Y',
-            }, {
-                description: 'UVW',
-                scheduleType: 'annually',
-                lastModified: '2018-01-19 01:01:01',
-                gDashboardConfigWebPk: 4,
-                rStatus: 'N'
-            }
+                queryName: 'My Dataset',
+                chartType: 'bar',
+                lastModified: '2018-01-21 00:05:05'
+            },
+            {
+                chartId: 2,
+                chartName: 'My Chart 2',
+                rStatus: 'N',
+                queryName: 'My Dataset 2',
+                chartType: 'bar',
+                lastModified: '2018-01-15 00:05:05'
+            },
+            {
+                chartId: 3,
+                chartName: 'My Chart 3',
+                rStatus: 'Y',
+                queryName: 'My Dataset 3',
+                chartType: 'bar',
+                lastModified: '2018-01-11 00:05:05'
+            },
         ];
         this.chartWizardGridData = this.dataService.getCharts({})
             .then(data => {
@@ -189,15 +254,13 @@ class ChartWizardController extends ComponentController {
                     this.$state.go('error', { data: data.data.message });                    
                 }else{
                     this.chartWizardGridData = data.data;
-                    // this.chartWizardGridData = dummyData;
+                    // comment the below code once integrated with server side
+                    this.chartWizardGridData = dummyData;
                 }
-                // this.normalizeScheduleData(this.chartWizardGridData);
             });
-
-        // this.chartWizardGridData = dummyData;
     }
 
-    loadDataSources() {
+    /* loadDataSources() {
         this
             .dataService
             .getDataManagerDataSources()
@@ -209,6 +272,39 @@ class ChartWizardController extends ComponentController {
                     this.dataSourcesData = data.data && data.data.queryTypes ? data.data.queryTypes : [];
                 }
             });
+    } */
+
+    loadQueries() {
+        this
+            .dataService
+            .getQueries()
+            .then(data => {
+                this.queries = data.data;
+                // description, itemId, gDashboardConfigWebPk
+            });
+    }
+
+    onChangeOfDataset(selQuery) {
+        var self = this;
+        var selectedQuery = this.queries.filter(function (rec) {
+            return rec.itemId === self.addChart.queryId
+        })[0];
+        this
+            .dataService
+            .getQueryDetails({
+                "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
+            })
+            .then(data => {
+                var queryDetails = data.data;
+                this
+                    .fetchFieldsForQueryType(queryDetails.queryType)
+                    .then(function (data) {
+                        self.fieldsForQueryType = data.data;
+                        self.fieldsForYAxisDropDown = self.fieldsForQueryType.filter(function (item) {
+                            return queryDetails.columnList.indexOf(item.id) !== -1;
+                        });
+                    });
+            });
     }
 
     loadChartTypes() {
@@ -216,17 +312,59 @@ class ChartWizardController extends ComponentController {
             {
                 displayLabel: 'Bar',
                 value: 'bar'
-            },
+            }/* ,
             {
                 displayLabel: 'Line',
                 value: 'line'
+            } */
+        ];
+    }
+
+    loadXAxisDropdownValues() {
+        this.xAxisData = [
+            {
+                value: 'time',
+                displayLabel: 'Time'
             }
         ];
+    }
+
+    fetchFieldsForQueryType(queryType) {
+        return this
+            .dataService
+            .getFieldsForQueryType({
+                queryType: queryType
+            });
     }
 
     addChartMethod() {
         this.initAddChart();
         angular.element('#AddChartWizardModal').modal('show');
+    }
+
+    saveUpdateChart() {
+        var dataToBeSaved = {
+            chartName: this.addChart.chartName,
+            chartType: this.addChart.chartType,
+            queryId: this.addChart.queryId,
+            yAxisColumn: this.addChart.yAxis,
+        };
+
+        var methodToBeCalled = 'saveChart';
+        if (this.lastClickedCell && this.lastClickedCell.data && this.lastClickedCell.data.chartId) {
+            dataToBeSaved['chartId'] =  this.lastClickedCell.data.chartId;
+            methodToBeCalled = 'updateChart';
+        }
+
+        this
+            .dataService[methodToBeCalled](dataToBeSaved)
+            .then(data => {
+                this.lastClickedCell = null;
+                this.loadChartWizardGrid();
+            }/* , err => {
+                this.lastClickedCell = null;
+                this.loadChartWizardGrid();
+            } */);
     }
 
     initAddChart() {
@@ -237,7 +375,7 @@ class ChartWizardController extends ComponentController {
         this.addChart.xAxis = 'time';
         this.addChart.yAxis = '';
     }
-
+    /*
     getChartsData() {
         this.dataService.getChartsData({}).then(data => { });
     }
@@ -283,6 +421,6 @@ class ChartWizardController extends ComponentController {
             userType: 'INTERNAL'
         }).then(data => { });
     }
-
+    */
 }
 export default ChartWizardController;

@@ -17,78 +17,88 @@
         pagescope= "vm">
     </tipgrid>
     
-    <div class="modal" id="AddChartWizardModal" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">{{ 'EDIT_CHART' || vm.vari[0].EDIT_CHART }}</h5>
-                </div>
-                <div class="modal-body">
-                    <!-- {{ 'EDIT_DATASET' || vm.vari[0].EDIT_DATASET }} -->
-                    <!-- <form class="form-horizontal offset-top">
-                        <div class="form-group">
-                            <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vm.vari[0].TITLE }}</label>
-                            <div class="col-sm-9">
-                                <input ng-model="vm.addChart.title" type="text" class="form-control" id="addChartModalChartTitle" placeholder="title">
-                            </div>
+<div class="modal" id="AddChartWizardModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ 'EDIT_CHART' || vm.vari[0].EDIT_CHART }}</h5>
+            </div>
+            <div class="modal-body">
+                <!-- {{ 'EDIT_DATASET' || vm.vari[0].EDIT_DATASET }} -->
+                <!-- <form class="form-horizontal offset-top">
+                    <div class="form-group">
+                        <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vm.vari[0].TITLE }}</label>
+                        <div class="col-sm-9">
+                            <input ng-model="vm.addChart.title" type="text" class="form-control" id="addChartModalChartTitle" placeholder="title">
                         </div>
-                        <div class="form-group">
-                            <label for="addChartModalChartType" class="col-sm-3 control-label">{{ vm.vari[0].ADD_CHART_TYPE }}</label>
-                            <div class="col-sm-9">
-                                <select ng-model="vm.addChart.chartType" class="form-control chart-type-select" ng-options="type.value as type.label disable when type.value !== vm.addChart.chartType for type in vm.addChartTypes | orderBy: 'label'"></select>
-                            </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="addChartModalChartType" class="col-sm-3 control-label">{{ vm.vari[0].ADD_CHART_TYPE }}</label>
+                        <div class="col-sm-9">
+                            <select ng-model="vm.addChart.chartType" class="form-control chart-type-select" ng-options="type.value as type.label disable when type.value !== vm.addChart.chartType for type in vm.addChartTypes | orderBy: 'label'"></select>
                         </div>
-                    </form> -->
-                    <form class="chartDetails">
-                        <div class="form-group col-md-4">
-                            <label for="datasetName" class="label-block"> {{ 'CHART_NAME' || vm.vari[0].CHART_NAME }} </label>
-                            <input type="text" class="form-control" ng-model="vm.addChart.chartName">
+                    </div>
+                </form> -->
+                <form class="chartDetails">
+                    <div class="form-group col-md-4">
+                        <label for="datasetName" class="label-block"> {{ 'CHART_NAME' || vm.vari[0].CHART_NAME }} </label>
+                        <input type="text" class="form-control" ng-model="vm.addChart.chartName">
+                    </div>
+                    <div class="form-group col-md-4">
+                            <label for="dataSource" class="label-block"> {{ 'CHART_TYPE' || vm.vari[0].CHART_TYPE }} </label>
+                            <select class="form-control" ng-model="vm.addChart.chartType" ng-options="option.value as option.displayLabel for option in vm.chartTypes"></select>
                         </div>
-                        <div class="form-group col-md-4">
-                                <label for="dataSource" class="label-block"> {{ 'CHART_TYPE' || vm.vari[0].CHART_TYPE }} </label>
-                                <select class="form-control" ng-model="vm.addChart.chartType" ng-options="option.value as option.displayName for option in vm.chartTypes"></select>
-                            </div>
-                        <div class="form-group col-md-4">
-                            <label for="dataSource" class="label-block"> {{ 'DATA_SOURCE' || vm.vari[0].DATA_SOURCE }} </label>
-                            <select class="form-control" ng-model="vm.addChart.dataSource" ng-change="vm.onChangeOfDataSource();" ng-options="option.qType as option.displayName for option in vm.dataSourcesData"></select>
-                        </div>
-                        <!-- <div class="form-group custom-frequency-area col-md-3" ng-show="vm.addChart.updateFrequency === 'custom'">
-                            <label for="customFrequency" class="label-custom-frequency"> {{ vm.vari[0].EVERY }} </label>
-                            <input type="text" class="form-control number-field inline-form-control" ng-model="vm.addChart.customFrequencyNumber" value="2"/>
-                            <select class="form-control inline-form-control frequency-selection-select-box" ng-model="vm.addChart.customFrequencyType" ng-options="option.value as option.displayLabel for option in vm.frequencyIntervals"></select>
-                        </div> -->
-                    </form>
-                    <br/>
-                    
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUpdateDataSet();">{{ vm.vari[0].SAVE }}</button>
-                </div>
+                    <div class="form-group col-md-4">
+                        <label for="dataSource" class="label-block"> {{ 'DATASET' || vm.vari[0].DATASET }} </label>
+                        <select class="form-control" ng-model="vm.addChart.queryId" ng-change="vm.onChangeOfDataset(option);" ng-options="option.itemId as option.description for option in vm.queries"></select>
+                    </div>
+                </form>
+                <hr/>
+                <form class="chartDetails">
+                    <div class="form-group col-md-4">
+                        <label for="xAxis" class="label-block"> {{ 'X_AXIS' || vm.vari[0].X_AXIS }} </label>
+                        <select class="form-control" ng-disabled="true" ng-model="vm.addChart.xAxis" ng-options="option.value as option.displayLabel for option in vm.xAxisData"></select>
+                    </div>
+                    <div class="form-group col-md-offset-8"></div>
+                </form>
+                <hr/>
+                <form class="chartDetails">
+                    <div class="form-group col-md-4 ">
+                        <label for="yAxis" class="label-block"> {{ 'Y_AXIS' || vm.vari[0].Y_AXIS }} </label>
+                        <select class="form-control" ng-model="vm.addChart.yAxis" ng-options="option.id as option.displayKey for option in vm.fieldsForYAxisDropDown"></select>
+                    </div>
+                    <div class="form-group col-md-offset-8"></div>
+                </form>
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUpdateChart();">{{ vm.vari[0].SAVE }}</button>
             </div>
         </div>
     </div>
+</div>
     
-    <div class="modal" id="DeleteChartModal" tabindex="-1" role="dialog" data-backdrop="static">
-            <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">{{ vm.vari[0].DELETE_CHART_TITLE }}</h5>
-                    </div>
-                    <div class="modal-body">
-                        <div class="padding-sevenpx">
-                                {{ vm.vari[0].DELETE_CHART_DESCRIPTION }}
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateDataSet();">{{ vm.vari[0].DELETE}}</button>
-                        <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                    </div>
+<div class="modal" id="DeleteChartModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ 'DELETE_CHART_TITLE' || vm.vari[0].DELETE_CHART_TITLE }}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="padding-sevenpx">
+                        {{ 'DELETE_CHART_DESCRIPTION' || vm.vari[0].DELETE_CHART_DESCRIPTION }}
                 </div>
             </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateChart();">{{ vm.vari[0].DELETE}}</button>
+                <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
         </div>
+    </div>
+</div>
 
-<button type="button" class="btn" ng-click="vm.getChartsData();">GET CHARTS DATA</button>
+<!-- <button type="button" class="btn" ng-click="vm.getChartsData();">GET CHARTS DATA</button>
 <button type="button" class="btn" ng-click="vm.getChart();">GET THIS CHART DATA</button>
 <button type="button" class="btn" ng-click="vm.disableChart();">DISABLE CHART</button>
 <button type="button" class="btn" ng-click="vm.saveChart();">SAVE CHART</button>
@@ -98,4 +108,4 @@
 <button type="button" class="btn" ng-click="vm.removeChartFromDashboard();">removeChartFromDashboard</button>
 <button type="button" class="btn" ng-click="vm.assignChartToDashboard();">assignChartToDashboard</button>
 <button type="button" class="btn" ng-click="vm.refreshChart();">refreshChart</button>
-<button type="button" class="btn" ng-click="vm.loadChartData();">loadChartdata</button>
+<button type="button" class="btn" ng-click="vm.loadChartData();">loadChartdata</button> -->

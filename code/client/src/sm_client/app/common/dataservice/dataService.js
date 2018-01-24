@@ -2098,15 +2098,60 @@ class DataService {
     }
 
     getChart(params) {
+        let dummyData = [
+            {
+                chartId: 1,
+                chartName: 'My Chart',
+                chartType: 'bar',
+                yAxisField: 122,
+                itemId: 67
+            },
+            {
+                chartId: 2,
+                chartName: 'My Chart 2',
+                rStatus: 'N',
+                queryName: 'My Dataset',
+                chartType: 'bar',
+                lastModified: '2018-01-15 00:05:05',
+                queryType: 'SI',
+                yAxisField: 3,
+                itemId: 68
+            },
+            {
+                chartId: 3,
+                chartName: 'My Chart 3',
+                rStatus: 'Y',
+                queryName: 'My Dataset',
+                chartType: 'bar',
+                lastModified: '2018-01-11 00:05:05',
+                queryType: 'SM',
+                yAxisField: 3,
+                itemId: 68
+            },
+        ];
+        var data = dummyData.filter(function (rec) {
+            return rec.chartId === params.chartId;
+        })[0];
+        return {
+            then: function(cb) {
+                cb({
+                    data: data
+                });
+            }
+        }
         return this.doPut("dashboard/getChart", params);
     }
 
-    disableChart(params) {
+    deactivateChart(params) {
         return this.doPut("dashboard/disableChart", params);
     }
 
     saveChart(params) {
         return this.doPut("dashboard/saveChart", params);
+    }
+
+    updateChart(params) {
+        return this.doPut("dashboard/updateChart", params);
     }
 
     addChartToDashboard(params) {
