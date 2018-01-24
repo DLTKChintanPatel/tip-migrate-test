@@ -73,9 +73,9 @@ public class SchedulerService {
     @Autowired
     GDashboardUserWebDAO gDashboardUserWebDAO;
     
-    public boolean executeQuery(long itemId, String BU, String MBU){
-        LOGGER.info("Executing query with item id:: " + itemId);
-        GDashboardConfigWeb request = gDashboardConfigWebDAO.getDashboardQuery(itemId);
+    public boolean executeQuery(long getDashboardWebQuery, String BU, String MBU){
+        LOGGER.info("Executing query with item id:: " + getDashboardWebQuery);
+        GDashboardConfigWeb request = gDashboardConfigWebDAO.getDashboardWebQuery(getDashboardWebQuery);
         String queryClob = null;
         try {
             queryClob = request.getQuery().getSubString(1, (int)request.getQuery().length());
@@ -105,7 +105,7 @@ public class SchedulerService {
                     String query = formatQuery(q, column, BU, MBU);
                     LOGGER.info("Query formed :: \n" + query);
                     List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
-                    gDashboardConfigWebDAO.saveDashboardValue(itemId, column, response);
+                    gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), column, response);
                 } catch (Exception e) {
                     LOGGER.warn("Exception parsing and executing query", e);                    
                 }
@@ -137,7 +137,7 @@ public class SchedulerService {
         query.append(" WHERE BUSINESS_UNIT = qb.BUSINESS_UNIT ")
              .append(" AND qb.").append(column).append("=").append(column);        
         for ( String crit : queryOptions.getCriteria() ) {
-            query.append(crit);
+            query.append(crit.replace(tableName, "qb"));
             query.append("\n");
         }
         
@@ -146,13 +146,13 @@ public class SchedulerService {
              .append(" qb WHERE ");
         
         if (StringUtils.isEmpty(MBU)) {
-            query.append("BUSINESS_UNIT = ").append(BU);
+            query.append("BUSINESS_UNIT = '").append(BU).append("'");
         } else {
-            query.append("BUSINESS_UNIT IN ( ").append(BU).append(", ").append(MBU).append(" )");
+            query.append("BUSINESS_UNIT IN ( '").append(BU).append("', '").append(MBU).append("' )");
         }
         
         for ( String crit : queryOptions.getCriteria() ) {
-            query.append(crit);
+            query.append(crit.replace(tableName, "qb"));
             query.append("\n");
         }
         
@@ -203,7 +203,7 @@ public class SchedulerService {
         
         stFactoryBean.setRepeatCount(1);
         LOGGER.info("Scheduling job with item id at " + (new Date(Calendar.getInstance().getTimeInMillis() + delay)).getTime() + request.getItemId());
-        stFactoryBean.setStartDelay(10000);
+        stFactoryBean.setStartDelay(delay);
         stFactoryBean.setJobDataAsMap(dataMap);
         
         sfBean.setTriggers(stFactoryBean.getObject());

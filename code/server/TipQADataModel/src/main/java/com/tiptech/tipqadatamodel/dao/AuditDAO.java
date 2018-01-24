@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
@@ -64,7 +65,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "AuditDAO")
 @Transactional
-public class AuditDAO {
+public class AuditDAO extends BaseDAO{
     
     final static Logger logger = LogManager.getLogger(AuditDAO.class);
     @Autowired
@@ -423,9 +424,6 @@ public class AuditDAO {
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
         
         List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
-        if ( suppliers == null || suppliers.isEmpty() ) {
-            return response;
-        }
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
@@ -462,7 +460,9 @@ public class AuditDAO {
         }
         sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C')\n");
         sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");
+        if ((suppliers != null) && !suppliers.isEmpty()){
+          sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");    
+        }
         sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
         sql.append("AND (AUDIT_TYPE IN (:auditTypes))\n");
         for ( String crit : qOptions.getCriteria() ) {
@@ -474,7 +474,9 @@ public class AuditDAO {
         System.out.println(sql.toString());
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        query.setParameterList("supplier", suppliers);
+        if ((suppliers != null) && !suppliers.isEmpty()){
+          query.setParameterList("supplier", suppliers);
+        }
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("auditTypes", auditTypes);
         Map<String, List> vars = qOptions.getLists();
@@ -768,8 +770,13 @@ public class AuditDAO {
         return isSuccess;
     }
     
-    public Boolean updateAmRecord(AmRecord amRecord) throws Exception{
+    public Boolean updateAmRecord(AmRecord amRecord, boolean isRecordNew) throws Exception{
         Transaction tx = null;
+        ZNextId zNextIdNonconform = null;
+        if(amRecord.getAmsn()== 0 && isRecordNew){
+            zNextIdNonconform = getNext("AM_RECORD", amRecord.getBusinessUnit(), "AMSN");
+            amRecord.setAmsn(zNextIdNonconform.getNextId());
+        }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
@@ -777,7 +784,13 @@ public class AuditDAO {
             tx.setTimeout(1000); 
             AmRecordHist amRecordHist = new AmRecordHist();
             BeanUtils.copyProperties(amRecordHist, amRecord);
-            session.saveOrUpdate(amRecord); 
+            if(isRecordNew){
+                session.save(amRecord); 
+            }
+            else{
+                session.update(amRecord); 
+            }
+
             session.save(amRecordHist);
             tx.commit(); 
             session.close(); 
@@ -1406,5 +1419,21 @@ public class AuditDAO {
             
 
         return response;
+    }
+    
+    public void deleteScheduledAudit(long amsn, String businessUnit){
+         StringBuilder sql = new StringBuilder(512);
+         sql.append("UPDATE AM_RECORD\n");
+         sql.append("SET R_STATUS = 'I' \n");
+         sql.append("WHERE AMSN = :amsn \n");
+         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+         
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+            
+         query.setParameter("amsn", amsn);
+         query.setParameter("businessUnit", businessUnit);
+         query.executeUpdate();
+         
     }
 }

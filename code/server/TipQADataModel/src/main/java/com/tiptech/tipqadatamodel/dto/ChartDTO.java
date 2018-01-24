@@ -17,8 +17,15 @@ import java.util.Map;
  */
 public class ChartDTO extends BaseDTO implements Serializable {
     private String userType;
-    private List<GDashboardChart> prefDetails;
+    private List<DashboardResponseDTO> prefDetails;
 
+    private String chartId;
+    private String chartName;
+    private String xAxisLabel;
+    private String yAxisLabel;
+    private String xAxisField;
+    private String yAxisField;
+    
     public String getUserType() {
         return userType;
     }
@@ -27,12 +34,13 @@ public class ChartDTO extends BaseDTO implements Serializable {
         this.userType = userType;
     }
 
-    public List<GDashboardChart> getPrefDetails() {
+    public List<DashboardResponseDTO> getPrefDetails() {
         return prefDetails;
     }
 
-    public void setPrefDetails(List<GDashboardChart> prefDetails) {
+    public void setPrefDetails(List<DashboardResponseDTO> prefDetails) {
         this.prefDetails = prefDetails;
     }
+    
     
 }

@@ -11,12 +11,14 @@ import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
@@ -27,6 +29,7 @@ import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditTypesRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAmPartGroupToCommonCritListRequestDTO;
@@ -717,7 +720,33 @@ public class AuditController {
         return response;
     }
     
-    
+    @RequestMapping(value = "/audit/createOrUpdateAuditRecord", method = RequestMethod.PUT)
+    public @ResponseBody CreateOrUpdateAuditRequestDTO createOrUpdateAudit(@RequestBody CreateOrUpdateAuditRequestDTO request) {
+        CreateOrUpdateAuditRequestDTO response = null;
+        try {
+            response = auditService.createOrUpdateAudit(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CreateOrUpdateAuditRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+
+    @RequestMapping(value = "/audit/deleteScheduledAudit", method = RequestMethod.PUT)
+    public @ResponseBody AuditListResponseDTO deleteScheduledAudit(@RequestBody AmDeleteScheduledAuditRequestDTO request) {
+        AuditListResponseDTO response = null;
+        try {
+            response = auditService.deleteScheduledAudit(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AuditListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
     
 
 }

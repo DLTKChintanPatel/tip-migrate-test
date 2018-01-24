@@ -1,13 +1,17 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -68,5 +72,38 @@ public class UtilDAO extends BaseDAO {
             return currentDate;
 
         }
+    }
+    
+    public String loginOrGroup(String name, String bu) {
+        if ( name == null ) {
+            return "";
+        }
+        StringBuilder fName = new StringBuilder(256);
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr;
+        if ( name.toUpperCase().equals(name) ) {
+            // group name
+            cr = session.createCriteria(GApprGroups.class);
+            cr.add(Restrictions.eq("approvalGroup", name));
+            cr.add(Restrictions.eq("businessUnit", bu));
+            GApprGroups gApprGroups = (GApprGroups)cr.uniqueResult();
+            if ( gApprGroups != null ) {
+                fName.append(gApprGroups.getGroupName());
+            }
+        } else if ( name.toLowerCase().equals(name) ) {
+            // login name
+            cr = session.createCriteria(AcIds.class);
+            cr.add(Restrictions.eq("loginid", name));
+            AcIds acIds = (AcIds)cr.uniqueResult();
+            fName.append(acIds.getFirstname());
+            if ( fName.length() > 0 ) {
+                fName.append(" ");
+            }
+            fName.append(acIds.getLastname());
+        }
+        if ( fName.length() < 1 ) {
+            fName.append(name);
+        }
+        return fName.toString();
     }
 }

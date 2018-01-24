@@ -28,7 +28,10 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private Long chartId;
     private String chartName;
     private Long queryId;
-    private String chart;
+    private int xAxisField;
+    private int yAxisField;
+    private String chartType;
+    private String queryName;
     private String rStatus;
     private Long gDashboardChartPK;
     
@@ -96,14 +99,22 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.queryId = queryId;
     }
 
-    public String getChart() {
-        return chart;
+    public int getxAxisField() {
+        return xAxisField;
     }
 
-    public void setChart(String chart) {
-        this.chart = chart;
+    public void setxAxisField(int xAxisField) {
+        this.xAxisField = xAxisField;
     }
 
+    public int getyAxisField() {
+        return yAxisField;
+    }
+
+    public void setyAxisField(int yAxisField) {
+        this.yAxisField = yAxisField;
+    }
+    
     public String getrStatus() {
         return rStatus;
     }
@@ -199,6 +210,21 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     public void setConditions(List<QueryCriteria> conditions) {
         this.conditions = conditions;
     }
-    
+
+    public String getChartType() {
+        return chartType;
+    }
+
+    public void setChartType(String chartType) {
+        this.chartType = chartType;
+    }
+
+    public String getQueryName() {
+        return queryName;
+    }
+
+    public void setQueryName(String queryName) {
+        this.queryName = queryName;
+    }
     
 }

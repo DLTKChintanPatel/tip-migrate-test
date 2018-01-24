@@ -46,45 +46,5 @@ public class CommonServerCallsController {
     public CommonServerCallsController() {
     }
     
-    @RequestMapping(value = "/getLocationCodesBasedOnModule", method = RequestMethod.PUT)
-    public LocationCodeResponseListDTO getLocationCodesListBasedOnModule(@RequestBody LocationCodeRequestDTO req) {
-        LocationCodeResponseListDTO response = null;
-        try {
-             response = locationCodeService.getLocationCodesBasedOnModule(req);
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new LocationCodeResponseListDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/getFactoryCodesBasedOnModule", method = RequestMethod.PUT)
-    public FactoryCodeListResponseDTO getFactoryCodesListBasedOnModule(@RequestBody FactoryCodeListRequestDTO req) {
-        FactoryCodeListResponseDTO response = null;
-        try {
-             response = factoryService.getFactoryCodesBasedOnModule(req);
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new FactoryCodeListResponseDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/getActiveorDeactiveFracasIdentifierList", method = RequestMethod.PUT)
-    public FracasIdentifierListResponseDTO getActiveorDeactiveFracasIdentifiers(@RequestBody BaseRequestDTO req) {
-        FracasIdentifierListResponseDTO response = null;
-        try {
-             response = fracasIdentifierService.getActiveorDeactiveFracasIdentifiersList(req);
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new FracasIdentifierListResponseDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
+
 }

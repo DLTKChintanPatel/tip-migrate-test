@@ -85,6 +85,8 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
@@ -1325,9 +1327,21 @@ public class CorrectiveActionService {
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
         caAppr.setAsmntOrder(req.getAsmntOrder());
         correctiveActionDAO.saveCaAppr(caAppr);
-        
+        assignToNextApproval(req, correctObj, businessUnitList);
         response.setCaRecord(correctObj);
         return response;
+    }
+
+    private void assignToNextApproval(CaProcessRequestDTO request, Correct correctObj, List<String> businessUnitList) throws Exception {
+        
+    List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
+    CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
+        for(CaAppr apprList : approvalGroups){
+            if(apprList.getDatetimeAppr() == null){
+                reassignCa(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp());
+                break;
+            }
+        }
     }
     
     public ValidateApprovedGrpResponseDTO validateApprovedGrp(ValidateApprovedGrpRequestDTO req) throws Exception{ 
@@ -1642,9 +1656,19 @@ public class CorrectiveActionService {
         CAApprovalCommentsResponseDTO response = new CAApprovalCommentsResponseDTO();
         Correct caRecord = null;
         caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        BeanUtils.copyProperties(req.getCaRecord(),caRecord);
         caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
         correctiveActionDAO.updateCaRecord(caRecord);
         response.setCaRecord(caRecord);
+        return response;
+    }
+    
+    public CASortApprovalResponseDTO sortApprovals (CASortApprovalRequestDTO req) throws Exception {
+        CASortApprovalResponseDTO response = new CASortApprovalResponseDTO();
+        List<CaAppr> caApprovalsList = req.getCaApprList();
+        for(CaAppr caApprRecord : caApprovalsList){
+        correctiveActionDAO.saveCaAppr(caApprRecord);
+        }
         return response;
     }
     

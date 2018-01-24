@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -24,6 +25,10 @@ public class AuditIdentificationResponseDTO extends BaseDTO{
      private List< AmAuditToCommCodeTabDTO > amAuditToCommCodeTabDTO;
      private List< AmAuditToProcTabDTO > amAuditToProcTabDTO;
      private List< AmAuditToPartNumTabDTO> amAuditToPartNumTabDTO;
+     private AmType amType;
+     private List<String> locationCodesList;
+     private List<String> factoryCodesList;
+     private List<String> fracasIdentifierList;
 
     public AmRecordAndDescriptionDTO getAmRecord() {
         return amRecord;
@@ -103,6 +108,38 @@ public class AuditIdentificationResponseDTO extends BaseDTO{
 
     public void setAmAuditToPartNumTabDTO(List<AmAuditToPartNumTabDTO> amAuditToPartNumTabDTO) {
         this.amAuditToPartNumTabDTO = amAuditToPartNumTabDTO;
+    }
+
+    public AmType getAmType() {
+        return amType;
+    }
+
+    public void setAmType(AmType amType) {
+        this.amType = amType;
+    }
+
+    public List<String> getLocationCodesList() {
+        return locationCodesList;
+    }
+
+    public void setLocationCodesList(List<String> locationCodesList) {
+        this.locationCodesList = locationCodesList;
+    }
+
+    public List<String> getFactoryCodesList() {
+        return factoryCodesList;
+    }
+
+    public void setFactoryCodesList(List<String> factoryCodesList) {
+        this.factoryCodesList = factoryCodesList;
+    }
+
+    public List<String> getFracasIdentifierList() {
+        return fracasIdentifierList;
+    }
+
+    public void setFracasIdentifierList(List<String> fracasIdentifierList) {
+        this.fracasIdentifierList = fracasIdentifierList;
     }
 
     

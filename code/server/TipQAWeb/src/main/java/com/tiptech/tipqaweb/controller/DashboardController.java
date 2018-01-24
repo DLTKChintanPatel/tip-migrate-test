@@ -68,8 +68,6 @@ public class DashboardController {
     public @ResponseBody List<DashboardResponseDTO> getDatasets() {
         List<DashboardResponseDTO> queries = Lists.newArrayList();
         try {
-            LOGGER.info("Fetching all queries");
-//            schedulerService.executeQuery(1);
             queries = dashboardService.getQueries(userInfo.getLoginId(), userInfo.getBusinessUnit());
         } catch (Exception ex) {
             LOGGER.error(ex.getMessage(), ex);            
@@ -105,19 +103,22 @@ public class DashboardController {
     */
     
     @RequestMapping(value = "/dashboard/getChart", method = RequestMethod.PUT)
-    public DashboardResponseDTO getChart(@RequestBody DashboardQueryDTO request) {
-    	DashboardResponseDTO dashboardResponseDTO=dashboardService.getChart(request.getChartId());
-        return dashboardResponseDTO; 
+    public @ResponseBody DashboardResponseDTO getChart(@RequestBody DashboardQueryDTO request) {
+    	return dashboardService.getChart(request.getChartId()); 
+    }
+                              
+    @RequestMapping(value = "/dashboard/saveChart", method = RequestMethod.PUT)
+    public @ResponseBody boolean saveChart(@RequestBody DashboardQueryDTO request) {
+    	return dashboardService.saveChart(request);
     }
     
-    @RequestMapping(value = "/dashboard/saveChart", method = RequestMethod.PUT)
-    public boolean saveChart(@RequestBody DashboardQueryDTO request) {
+    @RequestMapping(value = "/dashboard/updateChart", method = RequestMethod.PUT)
+    public boolean updateChart(@RequestBody DashboardQueryDTO request) {
     	return dashboardService.saveChart(request);
-          
     }
     
     @RequestMapping(value = "/dashboard/getCharts", method = RequestMethod.PUT)
-    public List<GDashboardChart> getCharts(@RequestBody DashboardQueryDTO request) {
+    public List<DashboardResponseDTO> getCharts(@RequestBody DashboardQueryDTO request) {
 
         return dashboardService.getCharts(
                 userInfo.getLoginId(),
@@ -137,18 +138,12 @@ public class DashboardController {
     }
     
     @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)
-    public @ResponseBody String removeChartFromDashboard(@RequestBody DashboardQueryDTO request) {
-        
-        LOGGER.info(request);
-        
-        dashboardService.removeChartFromDashboard(
-                userInfo.getLoginId(),
-                request.getChartId(), 
-                request.isRemoveChartFromSupplierDashboard(), 
-                request.isRemoveChartFromInternalDashboard());
-        //TODO need to figure out response format
-        return "Success";
-    }
+	public @ResponseBody boolean removeChartFromDashboard(@RequestBody DashboardQueryDTO request) {
+		return dashboardService.removeChartFromDashboard(userInfo.getLoginId(), request.getChartId(),
+				!"INTERNAL".equalsIgnoreCase(request.getUserType()),
+				"INTERNAL".equalsIgnoreCase(request.getUserType()));
+
+	}
     
     @RequestMapping(value = "/dashboard/assignChartToDashboard", method = RequestMethod.PUT)
     public @ResponseBody String assignChartToChart(@RequestBody DashboardQueryDTO request) {
@@ -169,6 +164,11 @@ public class DashboardController {
     @RequestMapping(value = "/dashboard/getDashboardPreferences", method = RequestMethod.PUT)
     public @ResponseBody List<ChartDTO> getDashboardPreferences(@RequestBody DashboardQueryDTO request) {
         return dashboardService.getDashboardPreferences(request.getUserType());
+    }
+    
+    @RequestMapping(value = "/dashboard/drillDown", method = RequestMethod.PUT)
+    public void drillDownChart(@RequestBody DashboardQueryDTO request) {
+        dashboardService.getDrillDownData(request.getgDashboardConfigWebPk());
     }
     
     /*
@@ -230,4 +230,6 @@ public class DashboardController {
         
         return response;
     }
+    
+    
 }
