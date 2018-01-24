@@ -2153,6 +2153,14 @@ class DataService {
         return this.doPut("dashboard/loadChartData", params);
     }
 
+    unlockSourceInspection(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('Si/unlockLogout', params);
+        } else {
+            return this.doPut('Si/unlock', params);
+        }
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

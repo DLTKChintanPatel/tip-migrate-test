@@ -15297,12 +15297,12 @@ $__System.register('6b', ['20', '69', 'a', '1b', '1c', '1d', '1e', '1f', '6a'], 
 (function() {
 var define = $__System.amdDefine;
 define("6c", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"auditIdentificationParentId\" class=\"white-bk\">\r\n        <tipadminuidrawer ng-class=\"{'ng-hide': vm.userData.restrictSupplier && !vm.userData.menuAccessMap.AMfrmAmType472 }\" sortable-obptions=\"vm.sortableOptionsAdminDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.standardView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>     \r\n        <div class=\"panel-group margin-from-upperlower-divs\" id=\"accordion\">\r\n            <div class=\"row margin-betn-panels\" ng-show=\"vm.auditIdentificationData.partGroupTabVisible\">\r\n                <div class=\"col-sm-12 \">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panel1\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseOne\" class=\"collapsed\">{{vm.vari[0].PART_GROUP_LIST}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseOne\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row margin-btn-rows\">\r\n                                    <div class=\"col-sm-4\">\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.openFindFormForPartGroup()\" ng-disabled=\"vm.isAmSchedulingDisabled\"> \r\n                                                <span class=\"glyphicon glyphicon-plus\"></span>\r\n                                            </button>\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.deletePartGroup()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-minus\"></span>\r\n                                            </button>\r\n                                    </div>\r\n                                </div>\r\n                                <tipgrid \r\n                                    gridcontainer=\"vm.gridContainerForPartGroupList\" \r\n                                    gridconfig=\"vm.gridConfigForPartGroupList\" \r\n                                    results=\"vm.partGroupListData\"\r\n                                    stategenericname= \"vm.partGroupListGenericName\"\r\n                                    selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainerForPartGroupList]\" \r\n                                    lang= \"vm.vari[0]\"\r\n                                    securitygroups= \"vm.securityGroups\"\r\n                                    savestate= \"vm.saveGridConfigOkClick\"\r\n                                    deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                    pagescope= \"vm\">\r\n                                </tipgrid>     \r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row margin-betn-panels\" ng-show=\"vm.auditIdentificationData.procCodeTabVisible\">\r\n                <div class=\"col-md-12 \">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panel2\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseTwo\" class=\"collapsed\">{{vm.vari[0].PROCESS_CODE_LIST}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseTwo\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row margin-btn-rows\">\r\n                                    <div class=\"col-sm-4\">\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.openFindFormForProcessCode()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-plus\"></span>\r\n                                            </button>\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.deleteProcessCode()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-minus\"></span>\r\n                                            </button>\r\n                                    </div>\r\n                                </div>\r\n                                <tipgrid \r\n                                    gridcontainer=\"vm.gridContainerForProcessCodeList\" \r\n                                    gridconfig=\"vm.gridConfigForProcessCodeList\" \r\n                                    results=\"vm.processCodeListData\"\r\n                                    stategenericname= \"vm.processCodeListGenericName\"\r\n                                    selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainerForProcessCodeList]\" \r\n                                    lang= \"vm.vari[0]\"\r\n                                    securitygroups= \"vm.securityGroups\"\r\n                                    savestate= \"vm.saveGridConfigOkClick\"\r\n                                    deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                    pagescope= \"vm\">\r\n                                </tipgrid>     \r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row margin-betn-panels\" ng-show=\"vm.auditIdentificationData.commCodeTabVisible\">\r\n                <div class=\"col-md-12 \">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panel3\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseThree\" class=\"collapsed\">{{vm.vari[0].COMMODITY_CODE_LIST}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseThree\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row margin-btn-rows\">\r\n                                    <div class=\"col-sm-4\">\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.insertCommodityCode()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-plus\"></span>\r\n                                            </button>\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.deleteCommodityCode()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-minus\"></span>\r\n                                            </button>\r\n                                    </div>\r\n                                </div>\r\n                                <tipgrid \r\n                                    gridcontainer=\"vm.gridContainerForCommodityCodeList\" \r\n                                    gridconfig=\"vm.gridConfigForCommodityCodeList\" \r\n                                    results=\"vm.commodityCodeListData\"\r\n                                    stategenericname= \"vm.commodityCodeListGenericName\"\r\n                                    selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainerForCommodityCodeList]\" \r\n                                    lang= \"vm.vari[0]\"\r\n                                    securitygroups= \"vm.securityGroups\"\r\n                                    savestate= \"vm.saveGridConfigOkClick\"\r\n                                    deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                    pagescope= \"vm\">\r\n                                </tipgrid>      \r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row margin-betn-panels\" ng-show=\"vm.auditIdentificationData.partNumTabVisible\">\r\n                <div class=\"col-md-12 \">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panel4\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseFour\" class=\"collapsed\">{{vm.vari[0].PART_NUMBER_LIST}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseFour\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row margin-btn-rows\">\r\n                                    <div class=\"col-sm-4\">\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.insertPartNumber()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-plus\"></span>\r\n                                            </button>\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.deletePartNumber()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-minus\"></span>\r\n                                            </button>\r\n                                    </div>\r\n                                </div>\r\n                                <tipgrid \r\n                                    gridcontainer=\"vm.gridContainerForPartNumberList\" \r\n                                    gridconfig=\"vm.gridConfigForPartNumberList\" \r\n                                    results=\"vm.partNumberListData\"\r\n                                    stategenericname= \"vm.partNumberListGenericName\"\r\n                                    selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainerForPartNumberList]\" \r\n                                    lang= \"vm.vari[0]\"\r\n                                    securitygroups= \"vm.securityGroups\"\r\n                                    savestate= \"vm.saveGridConfigOkClick\"\r\n                                    deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                    pagescope= \"vm\">\r\n                                </tipgrid>          \r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\">\r\n           <!--<div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.clickSave()\">Save</button>\r\n            </div>           -->\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignAmPrompt()\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\" style=\"margin-left:15px\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-hide=\"vm.userData.restrictSupplier\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideWarning()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Commodity Find Form -->\r\n<tipcommodityfindform lang='vm.vari[0]' pagescope='vm' ></tipcommodityfindform>\r\n\r\n<!-- Commodity Find Form -->\r\n<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>\r\n\r\n<!-- MemoText Find Form -->\r\n<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>\r\n\r\n<!-- ProcessCode Find Form -->\r\n<tipprocesscodefindform lang='vm.vari[0]' pagescope='vm'></tipprocesscodefindform>\r\n\r\n<!-- PartGroup Find Form -->\r\n<tippartgroupfindform lang='vm.vari[0]' pagescope='vm'></tippartgroupfindform>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"auditIdentificationParentId\" class=\"white-bk\">\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\"  sortable-obptions=\"vm.sortableOptionsAdminDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.standardView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>     \r\n        <div class=\"panel-group margin-from-upperlower-divs\" id=\"accordion\">\r\n            <div class=\"row margin-betn-panels\" ng-show=\"vm.auditIdentificationData.partGroupTabVisible\">\r\n                <div class=\"col-sm-12 \">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panel1\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseOne\" class=\"collapsed\">{{vm.vari[0].PART_GROUP_LIST}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseOne\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row margin-btn-rows\">\r\n                                    <div class=\"col-sm-4\">\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.openFindFormForPartGroup()\" ng-disabled=\"vm.isAmSchedulingDisabled\"> \r\n                                                <span class=\"glyphicon glyphicon-plus\"></span>\r\n                                            </button>\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.deletePartGroup()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-minus\"></span>\r\n                                            </button>\r\n                                    </div>\r\n                                </div>\r\n                                <tipgrid \r\n                                    gridcontainer=\"vm.gridContainerForPartGroupList\" \r\n                                    gridconfig=\"vm.gridConfigForPartGroupList\" \r\n                                    results=\"vm.partGroupListData\"\r\n                                    stategenericname= \"vm.partGroupListGenericName\"\r\n                                    selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainerForPartGroupList]\" \r\n                                    lang= \"vm.vari[0]\"\r\n                                    securitygroups= \"vm.securityGroups\"\r\n                                    savestate= \"vm.saveGridConfigOkClick\"\r\n                                    deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                    pagescope= \"vm\">\r\n                                </tipgrid>     \r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row margin-betn-panels\" ng-show=\"vm.auditIdentificationData.procCodeTabVisible\">\r\n                <div class=\"col-md-12 \">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panel2\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseTwo\" class=\"collapsed\">{{vm.vari[0].PROCESS_CODE_LIST}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseTwo\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row margin-btn-rows\">\r\n                                    <div class=\"col-sm-4\">\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.openFindFormForProcessCode()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-plus\"></span>\r\n                                            </button>\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.deleteProcessCode()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-minus\"></span>\r\n                                            </button>\r\n                                    </div>\r\n                                </div>\r\n                                <tipgrid \r\n                                    gridcontainer=\"vm.gridContainerForProcessCodeList\" \r\n                                    gridconfig=\"vm.gridConfigForProcessCodeList\" \r\n                                    results=\"vm.processCodeListData\"\r\n                                    stategenericname= \"vm.processCodeListGenericName\"\r\n                                    selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainerForProcessCodeList]\" \r\n                                    lang= \"vm.vari[0]\"\r\n                                    securitygroups= \"vm.securityGroups\"\r\n                                    savestate= \"vm.saveGridConfigOkClick\"\r\n                                    deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                    pagescope= \"vm\">\r\n                                </tipgrid>     \r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row margin-betn-panels\" ng-show=\"vm.auditIdentificationData.commCodeTabVisible\">\r\n                <div class=\"col-md-12 \">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panel3\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseThree\" class=\"collapsed\">{{vm.vari[0].COMMODITY_CODE_LIST}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseThree\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row margin-btn-rows\">\r\n                                    <div class=\"col-sm-4\">\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.insertCommodityCode()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-plus\"></span>\r\n                                            </button>\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.deleteCommodityCode()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-minus\"></span>\r\n                                            </button>\r\n                                    </div>\r\n                                </div>\r\n                                <tipgrid \r\n                                    gridcontainer=\"vm.gridContainerForCommodityCodeList\" \r\n                                    gridconfig=\"vm.gridConfigForCommodityCodeList\" \r\n                                    results=\"vm.commodityCodeListData\"\r\n                                    stategenericname= \"vm.commodityCodeListGenericName\"\r\n                                    selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainerForCommodityCodeList]\" \r\n                                    lang= \"vm.vari[0]\"\r\n                                    securitygroups= \"vm.securityGroups\"\r\n                                    savestate= \"vm.saveGridConfigOkClick\"\r\n                                    deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                    pagescope= \"vm\">\r\n                                </tipgrid>      \r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row margin-betn-panels\" ng-show=\"vm.auditIdentificationData.partNumTabVisible\">\r\n                <div class=\"col-md-12 \">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panel4\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseFour\" class=\"collapsed\">{{vm.vari[0].PART_NUMBER_LIST}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseFour\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row margin-btn-rows\">\r\n                                    <div class=\"col-sm-4\">\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.insertPartNumber()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-plus\"></span>\r\n                                            </button>\r\n                                            <button class=\"btn btn-default\" ng-click=\"vm.deletePartNumber()\" ng-disabled=\"vm.isAmSchedulingDisabled\">\r\n                                                <span class=\"glyphicon glyphicon-minus\"></span>\r\n                                            </button>\r\n                                    </div>\r\n                                </div>\r\n                                <tipgrid \r\n                                    gridcontainer=\"vm.gridContainerForPartNumberList\" \r\n                                    gridconfig=\"vm.gridConfigForPartNumberList\" \r\n                                    results=\"vm.partNumberListData\"\r\n                                    stategenericname= \"vm.partNumberListGenericName\"\r\n                                    selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainerForPartNumberList]\" \r\n                                    lang= \"vm.vari[0]\"\r\n                                    securitygroups= \"vm.securityGroups\"\r\n                                    savestate= \"vm.saveGridConfigOkClick\"\r\n                                    deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                    pagescope= \"vm\">\r\n                                </tipgrid>          \r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\">\r\n           <div class=\"div-display-inline\" ng-hide=\"vm.isAuditReadOnly\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.clickSaveIdentification()\">Save</button>\r\n            </div>          \r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignAmPrompt()\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\" style=\"margin-left:15px\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-hide=\"vm.userData.restrictSupplier\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideWarning()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- MemoText Find Form -->\r\n<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>\r\n\r\n<!-- Commodity Find Form -->\r\n<tipcommodityfindform lang='vm.vari[0]' pagescope='vm' ></tipcommodityfindform>\r\n\r\n<!-- Commodity Find Form -->\r\n<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>\r\n\r\n<!-- ProcessCode Find Form -->\r\n<tipprocesscodefindform lang='vm.vari[0]' pagescope='vm'></tipprocesscodefindform>\r\n\r\n<!-- PartGroup Find Form -->\r\n<tippartgroupfindform lang='vm.vari[0]' pagescope='vm'></tippartgroupfindform>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>";
 });
 
 })();
 $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72', '5f', '6e', '6f'], function (_export) {
-    var $log, _createClass, _classCallCheck, _get, _inherits, GridController, getToolBarConfig, initGridStateStoring, getGridInstance, openReassignModal, openProcessCodeFindForm, openPartGroupFindForm, openMemoTextFindForm, AuditProcessController, openCommodityFindForm, openPartNumberFindForm, AuditIdentificationController;
+    var $log, _createClass, _classCallCheck, _get, _inherits, GridController, getToolBarConfig, initGridStateStoring, getGridInstance, openPersonApprovalGroupModal, openReassignModal, openProcessCodeFindForm, openPartGroupFindForm, openMemoTextFindForm, AuditProcessController, openCommodityFindForm, openPartNumberFindForm, AuditIdentificationController;
 
     return {
         setters: [function (_5) {
@@ -15320,14 +15320,15 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
             getToolBarConfig = _6.getToolBarConfig;
             initGridStateStoring = _6.initGridStateStoring;
             getGridInstance = _6.getGridInstance;
-        }, function (_10) {
-            openReassignModal = _10.openReassignModal;
         }, function (_7) {
-            openProcessCodeFindForm = _7.openProcessCodeFindForm;
+            openPersonApprovalGroupModal = _7.openPersonApprovalGroupModal;
+            openReassignModal = _7.openReassignModal;
         }, function (_8) {
-            openPartGroupFindForm = _8.openPartGroupFindForm;
+            openProcessCodeFindForm = _8.openProcessCodeFindForm;
         }, function (_9) {
-            openMemoTextFindForm = _9.openMemoTextFindForm;
+            openPartGroupFindForm = _9.openPartGroupFindForm;
+        }, function (_10) {
+            openMemoTextFindForm = _10.openMemoTextFindForm;
         }, function (_f) {
             AuditProcessController = _f['default'];
         }, function (_e) {
@@ -15355,6 +15356,8 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                     this.userData = this.dataService.getUser().getUserData();
                     this.params = this.domain.getAuditIdentificationParams();
                     this.isAuditReadOnly = this.params && this.params.isAuditViewOnly ? true : false;
+                    this.fromAssignedTo = false;
+                    this.fromToBeAudited = true;
                     this.lookUp = {};
                     this.openCommodityFindForm = openCommodityFindForm;
                     this.isAmSchedulingDisabled = true;
@@ -15565,11 +15568,35 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                                 }
                             }
                             var combinedArrayOfAllSection = [_this3.criticalView, _this3.standardView, _this3.adminDrawerView];
-                            _this3.lookUp = _get(Object.getPrototypeOf(AuditIdentificationController.prototype), 'createAndLoadLookUpMap', _this3).call(_this3, combinedArrayOfAllSection);
+                            _this3.lookUpUIElementById = _get(Object.getPrototypeOf(AuditIdentificationController.prototype), 'createAndLoadLookUpMap', _this3).call(_this3, combinedArrayOfAllSection);
                             _this3.assingViewDataSources(_this3.criticalView, _this3.standardView, _this3.adminDrawerView);
                             _this3.applyMenuItemAccess();
+                            _this3.enableDisableFields();
                             _this3.drawAsterisks();
                         });
+                    }
+                }, {
+                    key: 'updateViews',
+                    value: function updateViews() {
+                        this.updateLocationList();
+                        this.updateFactoryCodeList();
+                        this.updateFracasIdentifierList();
+                        this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
+                    }
+                }, {
+                    key: 'updateLocationList',
+                    value: function updateLocationList() {
+                        this.auditIdentificationData.amRecord.locationCodeList = this.auditIdentificationData.locationCodesList;
+                    }
+                }, {
+                    key: 'updateFactoryCodeList',
+                    value: function updateFactoryCodeList() {
+                        this.auditIdentificationData.amRecord.factoryCodeList = this.auditIdentificationData.factoryCodesList;
+                    }
+                }, {
+                    key: 'updateFracasIdentifierList',
+                    value: function updateFracasIdentifierList() {
+                        this.auditIdentificationData.amRecord.fracasIdentifierList = this.auditIdentificationData.fracasIdentifierList;
                     }
                 }, {
                     key: 'assingViewDataSources',
@@ -15603,7 +15630,7 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                         $log.info("UI Layout save obj:", params);
                         _get(Object.getPrototypeOf(AuditIdentificationController.prototype), 'saveUILayout', this).call(this, params).then(function (result) {
                             if (result.message) {
-                                _this4.warningMess = "Error saving UI Layout. The layout was not saved. Error is: " + result.data.message;
+                                _this4.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.data.message;
                                 angular.element('#warningMess').modal('show');
                             }
                         });
@@ -15722,7 +15749,8 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                             isVisible: true,
                             isReadOnly: false,
                             dataSourceName: "auditIdentificationData.amRecord",
-                            bindValue: "summary"
+                            bindValue: "summary",
+                            isRequired: false
                         }, {
                             id: 2,
                             elementType: "attachmentbarWithTextareaAndButton",
@@ -15733,8 +15761,9 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                             isReadOnly: false,
                             dataSourceName: "auditIdentificationData",
                             bindValue: "objCommentText",
+                            ngChangeEventName: "updatedObjComment",
                             attachmentSettingsName: "standardAuditObjectiveAttachSettings",
-                            attachmentSaveEventName: "" //no saving at this time but the method would be: "saveResultAttachments"
+                            attachmentSaveEventName: "saveObjectiveAttachments"
                         }, {
                             id: 3,
                             elementType: "input",
@@ -15761,7 +15790,7 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                             bindValue: "siteCode"
                         }, {
                             id: 6,
-                            elementType: "input",
+                            elementType: "date",
                             displayLabelID: "DATE_AUDIT_DUE",
                             isVisible: true,
                             isReadOnly: false,
@@ -15769,12 +15798,13 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                             bindValue: "scheduledDate"
                         }, {
                             id: 7,
-                            elementType: "input",
+                            elementType: "searchableinput",
                             displayLabelID: "TO_BE_AUDITED",
                             isVisible: true,
                             isReadOnly: false,
                             dataSourceName: "auditIdentificationData.amRecord",
-                            bindValue: "toBeAudited"
+                            bindValue: "toBeAudited",
+                            ngClickEventName: "openToBeAuditedFindForm"
                         }, {
                             id: 8,
                             elementType: "input",
@@ -15785,28 +15815,31 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                             bindValue: "dateCompleted"
                         }, {
                             id: 9,
-                            elementType: "input",
+                            elementType: "searchableinput",
                             displayLabelID: "ASSIGNED_TO",
                             isVisible: true,
                             isReadOnly: false,
                             dataSourceName: "auditIdentificationData.amRecord",
-                            bindValue: "assignedTo"
+                            bindValue: "assignedTo",
+                            ngClickEventName: "openAssignedToFindForm"
                         }];
                         this.standardView = [{
                             id: 10,
-                            elementType: "input",
+                            elementType: "dropdown",
                             displayLabelID: "LOCATION_CODE",
                             isVisible: true,
                             isReadOnly: false,
                             dataSourceName: "auditIdentificationData.amRecord",
+                            dropdownselection: "locationCodeList",
                             bindValue: "location"
                         }, {
                             id: 11,
-                            elementType: "input",
+                            elementType: "dropdown",
                             displayLabelID: "FACTORY_CODE",
                             isVisible: true,
                             isReadOnly: false,
                             dataSourceName: "auditIdentificationData.amRecord",
+                            dropdownselection: "factoryCodeList",
                             bindValue: "factoryCode"
                         }, {
                             id: 12,
@@ -15842,11 +15875,12 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                             bindValue: "project"
                         }, {
                             id: 16,
-                            elementType: "input",
+                            elementType: "dropdown",
                             displayLabelID: "FRACAS_IDENTIFIER",
                             isVisible: true,
                             isReadOnly: false,
                             dataSourceName: "auditIdentificationData.amRecord",
+                            dropdownselection: "fracasIdentifierList",
                             bindValue: "fracasIdentifier"
                         }, {
                             id: 17,
@@ -15974,15 +16008,25 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                 }, {
                     key: 'bindDataToScreen',
                     value: function bindDataToScreen(data) {
+                        this.assignDataToElements(data);
+                        this.loadUILayout(data.amRecord.auditType);
+                        this.updateViews();
+                    }
+                }, {
+                    key: 'assignDataToElements',
+                    value: function assignDataToElements(data) {
+                        data.amRecord.scheduledDate = this.frmtDateToDate(data.amRecord.scheduledDate);
                         this.auditIdentificationData = data;
+                        this.amTypeData = data.amType;
                         this.amRecord = data.amRecord;
                         this.amsn = data.amRecord.amsn;
                         this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
                         this.partGroupListData = this.auditIdentificationData.amAuditToPgrpTabDTO;
                         this.commodityCodeListData = this.auditIdentificationData.amAuditToCommCodeTabDTO;
                         this.partNumberListData = this.auditIdentificationData.amAuditToPartNumTabDTO;
-                        this.loadUILayout(data.amRecord.auditType);
                         this.standardAuditObjectiveAttachSettings.attachmentGrp = this.auditIdentificationData.amRecord.attachmentGrp2;
+                        this.auditIdentificationData.amRecord.isTextRevised = "F";
+                        this.auditIdentificationData.amRecord.isObjCommentModified = "F";
                     }
                 }, {
                     key: 'setProcessCodeListGridAndData',
@@ -16065,12 +16109,208 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                         _get(Object.getPrototypeOf(AuditIdentificationController.prototype), 'setScreenViewOnly', this).call(this, combinedArrayOfAllSection);
                     }
                 }, {
-                    key: 'drawAsterisks',
-                    value: function drawAsterisks() {}
+                    key: 'enableDisableFields',
+                    value: function enableDisableFields() {
+                        if (this.amTypeData) {
+                            if (this.amTypeData.locationValidate == "D") {
+                                this.lookUpUIElementById["10"].isVisible = false;
+                            } else {
+                                this.lookUpUIElementById["10"].isVisible = true;
+                            }
+                            if (this.amTypeData.supplierValidate == "D") {
+                                this.lookUpUIElementById["4"].isVisible = false;
+                            } else {
+                                this.lookUpUIElementById["4"].isVisible = true;
+                            }
+                            if (this.amTypeData.factoryValidate == "D") {
+                                this.lookUpUIElementById["11"].isVisible = false;
+                            } else {
+                                this.lookUpUIElementById["11"].isVisible = true;
+                            }
+                            if (this.amTypeData.programValidate == "D") {
+                                this.lookUpUIElementById["12"].isVisible = false;
+                            } else {
+                                this.lookUpUIElementById["12"].isVisible = true;
+                            }
+                            if (this.amTypeData.projectValidate == "D") {
+                                this.lookUpUIElementById["15"].isVisible = false;
+                            } else {
+                                this.lookUpUIElementById["15"].isVisible = true;
+                            }
+                            if (this.amTypeData.fracasValidate == "D") {
+                                this.lookUpUIElementById["16"].isVisible = false;
+                            } else {
+                                this.lookUpUIElementById["16"].isVisible = true;
+                            }
+                            if (this.amTypeData.customerValidate == "D") {
+                                this.lookUpUIElementById["20"].isVisible = false;
+                            } else {
+                                this.lookUpUIElementById["20"].isVisible = true;
+                            }
+
+                            if (!this.isAuditReadOnly) {
+                                this.lookUpUIElementById["5"].isReadOnly = false;
+                                if (this.amTypeData.lockSiteCode == "T") {
+                                    this.lookUpUIElementById["5"].isReadOnly = true;
+                                }
+
+                                this.lookUpUIElementById["11"].isReadOnly = false;
+                                if (this.amTypeData.lockFactoryFld == "T") {
+                                    this.lookUpUIElementById["11"].isReadOnly = true;
+                                }
+
+                                this.lookUpUIElementById["15"].isReadOnly = false;
+                                if (this.amTypeData.lockProjectFld == "T") {
+                                    this.lookUpUIElementById["15"].isReadOnly = true;
+                                }
+
+                                8;
+                                this.lookUpUIElementById["8"].isReadOnly = false;
+                                if (this.amTypeData.lockDateCompleted == "T") {
+                                    this.lookUpUIElementById["8"].isReadOnly = true;
+                                }
+                            }
+                        }
+                    }
                 }, {
-                    key: 'clickSave',
-                    value: function clickSave() {
+                    key: 'drawAsterisks',
+                    value: function drawAsterisks() {
+                        if (this.amTypeData) {
+                            if (this.amTypeData.locationValidate == "V") {
+                                this.lookUpUIElementById["10"].isRequired = true;
+                            }
+                            if (this.amTypeData.supplierValidate == "V") {
+                                this.lookUpUIElementById["4"].isRequired = true;
+                            }
+                            if (this.amTypeData.factoryValidate == "V") {
+                                this.lookUpUIElementById["11"].isRequired = true;
+                            }
+                            if (this.amTypeData.programValidate == "V") {
+                                this.lookUpUIElementById["12"].isRequired = true;
+                            }
+                            if (this.amTypeData.projectValidate == "V") {
+                                this.lookUpUIElementById["15"].isRequired = true;
+                            }
+                            if (this.amTypeData.fracasValidate == "V") {
+                                this.lookUpUIElementById["16"].isRequired = true;
+                            }
+                            if (this.amTypeData.customerValidate == "V") {
+                                this.lookUpUIElementById["20"].isRequired = true;
+                            }
+                            if (this.amTypeData.forceSummary == "T") {
+                                this.lookUpUIElementById["1"].isRequired = true;
+                            }
+
+                            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && this.lookUpUIElementById["4"].isRequired == true) {
+                                this.lookUpUIElementById["5"].isRequired = true;
+                            }
+                        }
+                    }
+                }, {
+                    key: 'clickSaveIdentification',
+                    value: function clickSaveIdentification() {
+                        var _this10 = this;
+
                         //phase 2 implementation.
+                        if (this.validateFields()) {
+                            var isAuditCreating = true;
+                            if (this.auditIdentificationData.amRecord.amRecordPk && this.auditIdentificationData.amRecord.amRecordPk != 0) {
+                                isAuditCreating = false;
+                            }
+                            this.auditIdentificationData.amRecord.objCommentText = this.auditIdentificationData.objCommentText;
+                            if (this.auditIdentificationData.amRecord.scheduledDate) {
+                                this.auditIdentificationData.amRecord.scheduledDate = this.dateToFrmtDate(this.auditIdentificationData.amRecord.scheduledDate);
+                            }
+                            var params = {
+                                amRecord: this.auditIdentificationData.amRecord,
+                                isAuditUpdating: !isAuditCreating,
+                                isAuditCreating: isAuditCreating
+                            };
+
+                            this.auditIdentificationService.createOrUpdateAudit(params).then(function (data) {
+                                if (data.message) {
+                                    _this10.warningMessage = data.message;
+                                    angular.element('#warningMess').modal('show');
+                                } else {
+                                    _this10.auditIdentificationData = data.auditIdentificationData;
+                                    _this10.assignDataToElements(data.auditIdentificationData);
+                                    _this10.updateViews();
+                                }
+                            });
+                        } else {
+                            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
+                            angular.element('#warningMess').modal('show');
+                        }
+                    }
+                }, {
+                    key: 'validateFields',
+                    value: function validateFields() {
+                        var isValid = true;
+
+                        if (this.lookUpUIElementById["10"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.location)) {
+                            this.lookUpUIElementById["10"].drawRedBorder = true;
+                            isValid = false;
+                        } else {
+                            this.lookUpUIElementById["10"].drawRedBorder = false;
+                        }
+
+                        if (this.lookUpUIElementById["4"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.supplier)) {
+                            this.lookUpUIElementById["4"].drawRedBorder = true;
+                            isValid = false;
+                        } else {
+                            this.lookUpUIElementById["4"].drawRedBorder = false;
+                        }
+
+                        if (this.lookUpUIElementById["11"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.factoryCode)) {
+                            this.lookUpUIElementById["11"].drawRedBorder = true;
+                            isValid = false;
+                        } else {
+                            this.lookUpUIElementById["11"].drawRedBorder = false;
+                        }
+
+                        if (this.lookUpUIElementById["12"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.programCode)) {
+                            this.lookUpUIElementById["12"].drawRedBorder = true;
+                            isValid = false;
+                        } else {
+                            this.lookUpUIElementById["12"].drawRedBorder = false;
+                        }
+
+                        if (this.lookUpUIElementById["15"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.project)) {
+                            this.lookUpUIElementById["15"].drawRedBorder = true;
+                            isValid = false;
+                        } else {
+                            this.lookUpUIElementById["15"].drawRedBorder = false;
+                        }
+
+                        if (this.lookUpUIElementById["16"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.fracasIdentifier)) {
+                            this.lookUpUIElementById["16"].drawRedBorder = true;
+                            isValid = false;
+                        } else {
+                            this.lookUpUIElementById["16"].drawRedBorder = false;
+                        }
+
+                        if (this.lookUpUIElementById["20"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.customerNumber)) {
+                            this.lookUpUIElementById["20"].drawRedBorder = true;
+                            isValid = false;
+                        } else {
+                            this.lookUpUIElementById["20"].drawRedBorder = false;
+                        }
+
+                        if (this.lookUpUIElementById["1"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.summary)) {
+                            this.lookUpUIElementById["1"].drawRedBorder = true;
+                            isValid = false;
+                        } else {
+                            this.lookUpUIElementById["1"].drawRedBorder = false;
+                        }
+
+                        if (this.lookUpUIElementById["5"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.siteCode)) {
+                            this.lookUpUIElementById["5"].drawRedBorder = true;
+                            isValid = false;
+                        } else {
+                            this.lookUpUIElementById["5"].drawRedBorder = false;
+                        }
+
+                        return isValid;
                     }
                 }, {
                     key: 'clickHideWarning',
@@ -16088,7 +16328,7 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                 }, {
                     key: 'commodityFindFormGridClickOK',
                     value: function commodityFindFormGridClickOK(selectedRows) {
-                        var _this10 = this;
+                        var _this11 = this;
 
                         angular.element('#commodityQuery').modal('hide');
                         //valid
@@ -16127,10 +16367,10 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                                 };
                                 this.auditIdentificationService.saveAmAuditToCommodity(params).then(function (data) {
                                     if (data.message) {
-                                        _this10.warningMessage = data.message;
+                                        _this11.warningMessage = data.message;
                                         angular.element('#warningMess').modal('show');
                                     } else {
-                                        _this10.commodityCodeListData = data.amAuditToCommList;
+                                        _this11.commodityCodeListData = data.amAuditToCommList;
                                     }
                                 });
                             }
@@ -16139,7 +16379,7 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                 }, {
                     key: 'deleteCommodityCode',
                     value: function deleteCommodityCode() {
-                        var _this11 = this;
+                        var _this12 = this;
 
                         var dataGrid = getGridInstance(this.gridContainerForCommodityCodeList);
                         var selectedRows = dataGrid.getSelectedRowsData();
@@ -16150,10 +16390,10 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                             };
                             this.auditIdentificationService.deleteAmAuditToCommodity(params).then(function (data) {
                                 if (data.message) {
-                                    _this11.warningMessage = data.message;
+                                    _this12.warningMessage = data.message;
                                     angular.element('#warningMess').modal('show');
                                 } else {
-                                    _this11.commodityCodeListData = data.amAuditToCommList;
+                                    _this12.commodityCodeListData = data.amAuditToCommList;
                                 }
                             });
                         }
@@ -16170,7 +16410,7 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                 }, {
                     key: 'partNumberFindFormGridClickOK',
                     value: function partNumberFindFormGridClickOK(selectedRows) {
-                        var _this12 = this;
+                        var _this13 = this;
 
                         angular.element('#partNumberQuery').modal('hide');
                         //valid
@@ -16210,10 +16450,10 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                                 };
                                 this.auditIdentificationService.saveAmAuditToPartNumber(params).then(function (data) {
                                     if (data.message) {
-                                        _this12.warningMessage = data.message;
+                                        _this13.warningMessage = data.message;
                                         angular.element('#warningMess').modal('show');
                                     } else {
-                                        _this12.partNumberListData = data.amAuditToPnList;
+                                        _this13.partNumberListData = data.amAuditToPnList;
                                     }
                                 });
                             }
@@ -16222,7 +16462,7 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                 }, {
                     key: 'deletePartNumber',
                     value: function deletePartNumber() {
-                        var _this13 = this;
+                        var _this14 = this;
 
                         var dataGrid = getGridInstance(this.gridContainerForPartNumberList);
                         var selectedRows = dataGrid.getSelectedRowsData();
@@ -16233,10 +16473,10 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                             };
                             this.auditIdentificationService.deleteAmAuditToPartNumber(params).then(function (data) {
                                 if (data.message) {
-                                    _this13.warningMessage = data.message;
+                                    _this14.warningMessage = data.message;
                                     angular.element('#warningMess').modal('show');
                                 } else {
-                                    _this13.partNumberListData = data.amAuditToPnList;
+                                    _this14.partNumberListData = data.amAuditToPnList;
                                 }
                             });
                         }
@@ -16264,7 +16504,7 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                 }, {
                     key: 'partGroupFindFormGridClickOK',
                     value: function partGroupFindFormGridClickOK(selectedRows) {
-                        var _this14 = this;
+                        var _this15 = this;
 
                         angular.element("#partGroupQuery").modal("hide");
                         //valid
@@ -16304,10 +16544,10 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                                 };
                                 this.auditIdentificationService.savePartGroupList(params).then(function (data) {
                                     if (data.message) {
-                                        _this14.warningMessage = data.message;
+                                        _this15.warningMessage = data.message;
                                         angular.element('#warningMess').modal('show');
                                     } else {
-                                        _this14.partGroupListData = data.amAuditToPartGrp;
+                                        _this15.partGroupListData = data.amAuditToPartGrp;
                                     }
                                 });
                             }
@@ -16316,7 +16556,7 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                 }, {
                     key: 'deletePartGroup',
                     value: function deletePartGroup() {
-                        var _this15 = this;
+                        var _this16 = this;
 
                         var dataGrid = getGridInstance(this.gridContainerForPartGroupList);
                         var selectedRows = dataGrid.getSelectedRowsData();
@@ -16327,10 +16567,10 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                             };
                             this.auditIdentificationService.deletePartGroupList(params).then(function (data) {
                                 if (data.message) {
-                                    _this15.warningMessage = data.message;
+                                    _this16.warningMessage = data.message;
                                     angular.element('#warningMess').modal('show');
                                 } else {
-                                    _this15.partGroupListData = data.amAuditToPartGrp;
+                                    _this16.partGroupListData = data.amAuditToPartGrp;
                                 }
                             });
                         }
@@ -16347,7 +16587,7 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                 }, {
                     key: 'processCodeFindFormGridClickOK',
                     value: function processCodeFindFormGridClickOK(selectedRows) {
-                        var _this16 = this;
+                        var _this17 = this;
 
                         angular.element("#processCodeQuery").modal("hide");
                         //valid
@@ -16387,10 +16627,10 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                                 };
                                 this.auditIdentificationService.saveProcessCodeList(params).then(function (data) {
                                     if (data.message) {
-                                        _this16.warningMessage = data.message;
+                                        _this17.warningMessage = data.message;
                                         angular.element('#warningMess').modal('show');
                                     } else {
-                                        _this16.processCodeListData = data.amAuditToProcessCode;
+                                        _this17.processCodeListData = data.amAuditToProcessCode;
                                     }
                                 });
                             }
@@ -16399,7 +16639,7 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                 }, {
                     key: 'deleteProcessCode',
                     value: function deleteProcessCode() {
-                        var _this17 = this;
+                        var _this18 = this;
 
                         var dataGrid = getGridInstance(this.gridContainerForProcessCodeList);
                         var selectedRows = dataGrid.getSelectedRowsData();
@@ -16410,10 +16650,10 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                             };
                             this.auditIdentificationService.deleteProcessCodeList(params).then(function (data) {
                                 if (data.message) {
-                                    _this17.warningMessage = data.message;
+                                    _this18.warningMessage = data.message;
                                     angular.element('#warningMess').modal('show');
                                 } else {
-                                    _this17.processCodeListData = data.amAuditToProcessCode;
+                                    _this18.processCodeListData = data.amAuditToProcessCode;
                                 }
                             });
                         }
@@ -16438,6 +16678,49 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                         }
                     }
                 }, {
+                    key: 'openAssignedToFindForm',
+                    value: function openAssignedToFindForm() {
+                        if (!this.isAuditReadOnly) {
+                            this.fromAssignedTo = true;
+                            openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
+                        }
+                    }
+                }, {
+                    key: 'openToBeAuditedFindForm',
+                    value: function openToBeAuditedFindForm() {
+                        if (!this.isAuditReadOnly) {
+                            this.fromToBeAudited = true;
+                            openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
+                        }
+                    }
+                }, {
+                    key: 'setValueFromAssigneeFindForm',
+                    value: function setValueFromAssigneeFindForm(newValue) {
+                        if (this.fromAssignedTo) {
+                            this.auditIdentificationData.amRecord.assignedTo = newValue;
+                        } else if (this.fromToBeAudited) {
+                            this.auditIdentificationData.amRecord.toBeAudited = newValue;
+                        }
+                    }
+                }, {
+                    key: 'isNullOrEmpty',
+                    value: function isNullOrEmpty(field) {
+                        if (field == '' || field == null || field == 0) {
+                            return true;
+                        }
+                        return false;
+                    }
+                }, {
+                    key: 'updatedObjComment',
+                    value: function updatedObjComment() {
+                        this.auditIdentificationData.amRecord.isTextRevised = "T";
+                    }
+                }, {
+                    key: 'saveObjectiveAttachments',
+                    value: function saveObjectiveAttachments(attachmentGrp) {
+                        this.auditIdentificationData.amRecord.attachmentGrp2 = attachmentGrp;
+                    }
+                }, {
                     key: 'reassignAmPrompt',
                     value: function reassignAmPrompt() {
                         if (!this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0) {
@@ -16455,20 +16738,22 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                 }, {
                     key: 'reassignAm',
                     value: function reassignAm(toWho) {
-                        var _this18 = this;
+                        var _this19 = this;
 
                         if (!this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0) {
                             var params = {
                                 amsn: this.amRecord.amsn,
                                 assignTo: toWho
                             };
-                            this.dataService.reassignAm(params).then(function (data) {
+                            this.dataService.reassignAudit(params).then(function (data) {
+                                $log.info("reassignAm: " + data);
+                                $log.info("message: " + data.data.message);
                                 if (data.data.message) {
-                                    _this18.warningMessage = data.data.message;
+                                    _this19.warningMessage = _this19.vari[0][data.data.message];
                                     angular.element('#warningMess').modal('show');
                                 } else {
-                                    _this18.updateRecordFieldAfterReassign(data.data.amRecord);
-                                    _this18.warningMessage = _this18.vari[0].RECORD_REASSIGNED + " " + data.data.amRecord.assignedTo;
+                                    _this19.updateRecordFieldAfterReassign(data.data);
+                                    _this19.warningMessage = _this19.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
                                     angular.element('#warningMess').modal('show');
                                 }
                             });
@@ -16479,11 +16764,12 @@ $__System.register('6d', ['3', '4', '5', '12', '13', '17', '23', '70', '71', '72
                     }
                 }, {
                     key: 'updateRecordFieldAfterReassign',
-                    value: function updateRecordFieldAfterReassign(amRecord) {
-                        this.amRecord.whoModified = amRecord.whoModified;
-                        this.amRecord.dateModified = amRecord.dateModified;
-                        this.amRecord.revision = amRecord.revision;
-                        this.amRecord.assignedTo = amRecord.assignedTo;
+                    value: function updateRecordFieldAfterReassign(rec) {
+                        this.amRecord.whoModified = rec.whoModified;
+                        this.amRecord.dateModified = rec.dateModified;
+                        this.amRecord.revision = rec.revision;
+                        this.amRecord.assignedTo = rec.assignedTo;
+                        this.amRecord.assignedToName = rec.assignedToName;
                     }
                 }, {
                     key: 'isNullOrEmpty',
@@ -16555,6 +16841,13 @@ $__System.register('74', ['3', '4', '5'], function (_export) {
                 }
 
                 _createClass(AuditIdentificationService, [{
+                    key: 'createOrUpdateAudit',
+                    value: function createOrUpdateAudit(request) {
+                        return this.dataService.createOrUpdateAudit(request).then(function (result) {
+                            return result.data;
+                        });
+                    }
+                }, {
                     key: 'getAuditIdentificationData',
                     value: function getAuditIdentificationData(request) {
                         return this.dataService.getAuditIdentificationData(request).then(function (result) {
@@ -16614,6 +16907,27 @@ $__System.register('74', ['3', '4', '5'], function (_export) {
                     key: 'deleteProcessCodeList',
                     value: function deleteProcessCodeList(request) {
                         return this.dataService.deleteProcessCodeList(request).then(function (result) {
+                            return result.data;
+                        });
+                    }
+                }, {
+                    key: 'getLocationCodeList',
+                    value: function getLocationCodeList(request) {
+                        return this.dataService.getLocationCodeList(request).then(function (result) {
+                            return result.data;
+                        });
+                    }
+                }, {
+                    key: 'getFactoryCodeList',
+                    value: function getFactoryCodeList(request) {
+                        return this.dataService.getFactoryCodeList(request).then(function (result) {
+                            return result.data;
+                        });
+                    }
+                }, {
+                    key: 'getFracasIdentifierList',
+                    value: function getFracasIdentifierList(request) {
+                        return this.dataService.getFracasIdentifierList(request).then(function (result) {
                             return result.data;
                         });
                     }
@@ -18002,9 +18316,9 @@ $__System.register('83', ['20', '82', 'a', '1b', '1c', '1d', '1e', '1f'], functi
     };
 });
 
-$__System.register('84', ['20', '28', '29', '73', '74', '77', '80', '83', 'a', '1b', '1c', '1d', '1e', '1f', '2a', '7a', '7d'], function (_export) {
+$__System.register('84', ['20', '28', '29', '73', '74', '77', '80', '83', 'a', '1b', '1c', '1d', '1e', '1f', '2a', '7a', '7d', '2b'], function (_export) {
     'use strict';
-    var TipAdminUIDrawer, auditIdentificationComponent, auditIdentificationService, CommodityFindForm, PartGroupFindForm, MemoTextFindForm, angular, jQuery, Globalize, dx, Grid, TipqaUi, ProcessCodeFindForm, PartNumberFindForm, auditIdentification;
+    var TipAdminUIDrawer, auditIdentificationComponent, auditIdentificationService, CommodityFindForm, PartGroupFindForm, MemoTextFindForm, angular, jQuery, Globalize, dx, Grid, TipqaUi, ProcessCodeFindForm, PartNumberFindForm, ReassigneeFindForm, auditIdentification;
     return {
         setters: [function (_4) {}, function (_) {}, function (_5) {
             TipAdminUIDrawer = _5['default'];
@@ -18034,9 +18348,11 @@ $__System.register('84', ['20', '28', '29', '73', '74', '77', '80', '83', 'a', '
             ProcessCodeFindForm = _a3['default'];
         }, function (_d2) {
             PartNumberFindForm = _d2['default'];
+        }, function (_b2) {
+            ReassigneeFindForm = _b2['default'];
         }],
         execute: function () {
-            auditIdentification = angular.module('auditIdentification', ['ui.router', 'ui.bootstrap', 'grid', 'adminuidrawer', 'tipqauicomponent', 'commodityfindform', 'partnumberfindform', 'processcodefindform', 'partgroupfindform', 'memotextfindform']).config(function ($stateProvider, $urlRouterProvider) {
+            auditIdentification = angular.module('auditIdentification', ['ui.router', 'ui.bootstrap', 'grid', 'adminuidrawer', 'tipqauicomponent', 'commodityfindform', 'partnumberfindform', 'processcodefindform', 'partgroupfindform', 'memotextfindform', 'reassigneefindform']).config(function ($stateProvider, $urlRouterProvider) {
                 $urlRouterProvider.otherwise('/');
 
                 $stateProvider.state('app.auditprocess.auditidentification', {
@@ -18056,7 +18372,7 @@ $__System.register('84', ['20', '28', '29', '73', '74', '77', '80', '83', 'a', '
 (function() {
 var define = $__System.amdDefine;
 define("85", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n        \r\n        <div  class=\"white-bk\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <tipgrid \r\n                        gridcontainer=\"vm.gridContainer\" \r\n                        gridconfig=\"vm.gridConfig\" \r\n                        results=\"vm.auditCriteriaGridData\" \r\n                        gridcanedit=\"vm.gridCanEdit\"\r\n                        stategenericname= \"vm.auditResultGenericName\"\r\n                        selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainer]\" \r\n                        lang= \"vm.vari[0]\"\r\n                        securitygroups= \"vm.securityGroups\"\r\n                        savestate= \"vm.saveGridConfigOkClick\"\r\n                        deletestate= \"vm.onGridConfigDeleteClick\"\r\n                        pagescope= \"vm\">\r\n                    </tipgrid>\r\n                </div>\r\n            </div>\r\n            <tipadminuidrawer ng-class=\"{'ng-hide': vm.userData.restrictSupplier && !vm.userData.menuAccessMap.AMfrmAmType472 }\" sortable-obptions=\"vm.sortableObptions\" elements-array=\"vm.adminDrawerElements\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n            <div class=\"\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-md-12\">\r\n                        <p>{{vm.vari[0].CRITERIA}}</p>\r\n                        <hr>\r\n                    </div>  \r\n                </div>     \r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"tipitem\" ui-sortable=\"vm.sortableObptions2\" ng-model=\"vm.criteriaSectionElements\" style=\"padding: 10px; border: 2px solid #ebebe0; \">\r\n                            <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criteriaSectionElements\">\r\n                                <!--Directive for sourtable goes here-->\r\n                                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                            </div>\r\n                            <div style=\"clear: both;\"></div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-md-12\">\r\n                        <p>{{vm.vari[0].RESULTS}}</p>\r\n                        <hr>\r\n                    </div>  \r\n                </div>     \r\n                <div class=\"row\">\r\n                    <div class=\"col-md-6 col-sm-6\">\r\n                        <div class=\"tipitem\" ui-sortable=\"vm.sortableObptions3\" ng-model=\"vm.resultSectionElements\" style=\"padding: 10px; border: 2px solid #ebebe0; \">\r\n                            <div class=\"form-group col-xs-12 col-sm-6\" ng-repeat=\"element in vm.resultSectionElements\">\r\n                                <!--Directive for sourtable goes here-->\r\n                                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                            </div>\r\n                            <div style=\"clear: both;\"></div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-md-6 col-sm-6 \" >\r\n                        <!--Directive for sourtable goes here-->\r\n                        <div class=\"panel-group\" id=\"accordion\">\r\n                            <div class=\"row\" >\r\n                                <div class=\"col-sm-12 \">\r\n                                    <div class=\"panel panel-default panel-border\" id=\"panel1\">\r\n                                        <div class=\"panel-heading\">\r\n                                            <h4 class=\"panel-title\">\r\n                                                <a data-toggle=\"collapse\" data-target=\"#collapseOne\" class=\"collapsed\"><b>{{vm.vari[0].AUDIT_SCORE_TOTALS}}</b></a>\r\n                                            </h4>\r\n                                        </div>\r\n                                        <div id=\"collapseOne\" class=\"panel-collapse collapse\">\r\n                                            <div class=\"panel-body\">\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\" >\r\n                                                        <div class=\"col-md-12 col-sm-12\" >\r\n                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_SCORE}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalPossible\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\" >\r\n                                                        <div class=\"col-md-12 col-sm-12\" >\r\n                                                            <label>{{vm.vari[0].TOTAL_SCORE}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalScore\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_AVERAGE_SCORE}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalPosWeighted\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].TOTAL_WEIGHTED_SCORE}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalWeighted\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].PERCENT_QUANTITY_PASSED}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.qtyPassedPercent\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].PERCENT_OF_MAX_WEIGHTED_SCORE}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.pcntMaxWeighted\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].TOTAL_PASSED}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalPassed\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].TOTAL_FAILED}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalFailed\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                            </div>\r\n                                        </div>\r\n                                    </div>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"fixed-footer-button\">\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-hide=\"vm.isAuditReadOnly\" ng-click=\"vm.saveAudit()\">{{vm.vari[0].SAVE}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-hide=\"!vm.checkForCaRequired()\" ng-click=\"vm.generateCA()\">{{vm.vari[0].GENERATE_CA}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\" style=\"margin-left:15px\">\r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-hide=\"vm.userData.restrictSupplier\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\" style=\"margin-left:15px\">\r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignAudit()\">{{vm.vari[0].REASSIGN_AUDIT}}</button>\r\n                </div>\r\n                <!-- <div class=\"div-display-inline\" style=\"margin-left:15px\">\r\n                    <a>\r\n                    <button id=\"offlineButton\" ng-click=\"vm.offlineAudit()\" class=\"btn btn-primary btn-md\"  type=\"submit\" name=\"button\">\r\n                        <i class=\"fa fa-dashboard\"></i>\r\n                    </button>\r\n                    </a>\r\n                </div> -->\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK}}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal\" id=\"OKCancelWarn\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.clickNo()\">{{vm.vari[0].NO}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.clickYes()\">{{vm.vari[0].YES}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- AM Generate CA -->\r\n<div class=\"modal\" id=\"generateCaSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_CRITERIA_FOR_GENERATING_CA}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid \r\n                                gridcontainer=\"vm.generatingCaSelectListGridContainer\" \r\n                                gridconfig=\"vm.generatingCaSelectListGridConfig\" \r\n                                results=\"vm.generatingCaSelectListGridData\"\r\n                                gridcanedit= \"vm.generatingCaSelectgridCanEdit\",\r\n                                stategenericname= \"vm.generatingCaSelectListConfigGenericName\",\r\n                                selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.generatingCaSelectListGridContainer]\" \r\n                                lang= \"vm.vari[0]\",\r\n                                securitygroups= \"vm.securityGroups\"\r\n                                savestate= \"vm.saveGridConfigOkClick\"\r\n                                deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                pagescope= \"vm\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.generatingCaSelectOKClick()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- CA Type Select -->\r\n<div class=\"modal\" id=\"CaTypeSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_CA_TYPE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid \r\n                                gridcontainer=\"vm.caTypeListGridContainer\" \r\n                                gridconfig=\"vm.caTypeListGridConfig\" \r\n                                results=\"vm.caTypeListGridData\"\r\n                                gridcanedit= \"vm.caListgridCanEdit\",\r\n                                stategenericname= \"vm.caTypeListConfigGenericName\",\r\n                                selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.caTypeListGridContainer]\" \r\n                                lang= \"vm.vari[0]\",\r\n                                securitygroups= \"vm.securityGroups\"\r\n                                savestate= \"vm.saveGridConfigOkClick\"\r\n                                deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                pagescope= \"vm\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.caTypeSelectOKClick()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n        \r\n        <div  class=\"white-bk\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <tipgrid \r\n                        gridcontainer=\"vm.gridContainer\" \r\n                        gridconfig=\"vm.gridConfig\" \r\n                        results=\"vm.auditCriteriaGridData\" \r\n                        gridcanedit=\"vm.gridCanEdit\"\r\n                        stategenericname= \"vm.auditResultGenericName\"\r\n                        selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainer]\" \r\n                        lang= \"vm.vari[0]\"\r\n                        securitygroups= \"vm.securityGroups\"\r\n                        savestate= \"vm.saveGridConfigOkClick\"\r\n                        deletestate= \"vm.onGridConfigDeleteClick\"\r\n                        pagescope= \"vm\">\r\n                    </tipgrid>\r\n                </div>\r\n            </div>\r\n            <tipadminuidrawer ng-class=\"{'ng-hide': vm.userData.restrictSupplier && !vm.userData.menuAccessMap.AMfrmAmType472 }\" sortable-obptions=\"vm.sortableObptions\" elements-array=\"vm.adminDrawerElements\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n            <div class=\"\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-md-12\">\r\n                        <p>{{vm.vari[0].CRITERIA}}</p>\r\n                        <hr>\r\n                    </div>  \r\n                </div>     \r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"tipitem\" ui-sortable=\"vm.sortableObptions2\" ng-model=\"vm.criteriaSectionElements\" style=\"padding: 10px; border: 2px solid #ebebe0; \">\r\n                            <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criteriaSectionElements\">\r\n                                <!--Directive for sourtable goes here-->\r\n                                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                            </div>\r\n                            <div style=\"clear: both;\"></div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-md-12\">\r\n                        <p>{{vm.vari[0].RESULTS}}</p>\r\n                        <hr>\r\n                    </div>  \r\n                </div>     \r\n                <div class=\"row\">\r\n                    <div class=\"col-md-6 col-sm-6\">\r\n                        <div class=\"tipitem\" ui-sortable=\"vm.sortableObptions3\" ng-model=\"vm.resultSectionElements\" style=\"padding: 10px; border: 2px solid #ebebe0; \">\r\n                            <div class=\"form-group col-xs-12 col-sm-6\" ng-repeat=\"element in vm.resultSectionElements\">\r\n                                <!--Directive for sourtable goes here-->\r\n                                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                            </div>\r\n                            <div style=\"clear: both;\"></div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-md-6 col-sm-6 \" >\r\n                        <!--Directive for sourtable goes here-->\r\n                        <div class=\"panel-group\" id=\"accordion\">\r\n                            <div class=\"row\" >\r\n                                <div class=\"col-sm-12 \">\r\n                                    <div class=\"panel panel-default panel-border\" id=\"panel1\">\r\n                                        <div class=\"panel-heading\">\r\n                                            <h4 class=\"panel-title\">\r\n                                                <a data-toggle=\"collapse\" data-target=\"#collapseOne\" class=\"collapsed\"><b>{{vm.vari[0].AUDIT_SCORE_TOTALS}}</b></a>\r\n                                            </h4>\r\n                                        </div>\r\n                                        <div id=\"collapseOne\" class=\"panel-collapse collapse\">\r\n                                            <div class=\"panel-body\">\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\" >\r\n                                                        <div class=\"col-md-12 col-sm-12\" >\r\n                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_SCORE}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalPossible\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\" >\r\n                                                        <div class=\"col-md-12 col-sm-12\" >\r\n                                                            <label>{{vm.vari[0].TOTAL_SCORE}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalScore\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_AVERAGE_SCORE}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalPosWeighted\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].TOTAL_WEIGHTED_SCORE}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalWeighted\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].PERCENT_QUANTITY_PASSED}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.qtyPassedPercent\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].PERCENT_OF_MAX_WEIGHTED_SCORE}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.pcntMaxWeighted\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].TOTAL_PASSED}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalPassed\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                                    <div class=\"row audit-result-accordian-internal-margin\">\r\n                                                        <div class=\"col-md-12 col-sm-12\" style=\"\">\r\n                                                            <label>{{vm.vari[0].TOTAL_FAILED}}</label>\r\n                                                            <input type=\"text\" ng-model=\"vm.uiDataSource.totalFailed\" ng-readonly=\"true\" class=\"form-control\"/>\r\n                                                        </div>\r\n                                                    </div>\r\n                                            </div>\r\n                                        </div>\r\n                                    </div>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\" style=\"margin-bottom: 72px\">\r\n                    <div class=\"col-sm-12\">\r\n                        <tipgrid \r\n                            gridcontainer=\"vm.auditToCaListGridContainer\" \r\n                            gridconfig=\"vm.gridConfigForAuditToCaList\" \r\n                            results=\"vm.auditToCaListGridData\" \r\n                            gridcanedit=\"vm.gridCanEdit\"\r\n                            stategenericname= \"vm.auditToCaListGeneraicName\"\r\n                            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.auditToCaListGridContainer]\" \r\n                            lang= \"vm.vari[0]\"\r\n                            securitygroups= \"vm.securityGroups\"\r\n                            savestate= \"vm.saveGridConfigOkClick\"\r\n                            deletestate= \"vm.onGridConfigDeleteClick\"\r\n                            pagescope= \"vm\">\r\n                        </tipgrid>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"fixed-footer-button\">\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-hide=\"vm.isAuditReadOnly\" ng-click=\"vm.saveAudit()\">{{vm.vari[0].SAVE}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\" style=\"margin-left:15px\" ng-hide=\"!vm.checkForCaRequired()\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\"  ng-click=\"vm.generateCA()\">{{vm.vari[0].GENERATE_CA}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\" style=\"margin-left:15px\" ng-hide=\"vm.userData.restrictSupplier\">\r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\"  ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\" style=\"margin-left:15px\">\r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignAudit()\">{{vm.vari[0].REASSIGN_AUDIT}}</button>\r\n                </div>\r\n                <!-- <div class=\"div-display-inline\" style=\"margin-left:15px\">\r\n                    <a>\r\n                    <button id=\"offlineButton\" ng-click=\"vm.offlineAudit()\" class=\"btn btn-primary btn-md\"  type=\"submit\" name=\"button\">\r\n                        <i class=\"fa fa-dashboard\"></i>\r\n                    </button>\r\n                    </a>\r\n                </div> -->\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n\r\n<!-- Modal -->\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK}}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal\" id=\"OKCancelWarn\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.clickNo()\">{{vm.vari[0].NO}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.clickYes()\">{{vm.vari[0].YES}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- AM Generate CA -->\r\n<div class=\"modal\" id=\"generateCaSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_CRITERIA_FOR_GENERATING_CA}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid \r\n                                gridcontainer=\"vm.generatingCaSelectListGridContainer\" \r\n                                gridconfig=\"vm.generatingCaSelectListGridConfig\" \r\n                                results=\"vm.generatingCaSelectListGridData\"\r\n                                gridcanedit= \"vm.generatingCaSelectgridCanEdit\",\r\n                                stategenericname= \"vm.generatingCaSelectListConfigGenericName\",\r\n                                selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.generatingCaSelectListGridContainer]\" \r\n                                lang= \"vm.vari[0]\",\r\n                                securitygroups= \"vm.securityGroups\"\r\n                                savestate= \"vm.saveGridConfigOkClick\"\r\n                                deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                pagescope= \"vm\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.generatingCaSelectOKClick()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- CA Type Select -->\r\n<div class=\"modal\" id=\"CaTypeSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_CA_TYPE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid \r\n                                gridcontainer=\"vm.caTypeListGridContainer\" \r\n                                gridconfig=\"vm.caTypeListGridConfig\" \r\n                                results=\"vm.caTypeListGridData\"\r\n                                gridcanedit= \"vm.caListgridCanEdit\",\r\n                                stategenericname= \"vm.caTypeListConfigGenericName\",\r\n                                selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.caTypeListGridContainer]\" \r\n                                lang= \"vm.vari[0]\",\r\n                                securitygroups= \"vm.securityGroups\"\r\n                                savestate= \"vm.saveGridConfigOkClick\"\r\n                                deletestate= \"vm.onGridConfigDeleteClick\"\r\n                                pagescope= \"vm\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.caTypeSelectOKClick()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
@@ -18109,6 +18425,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                     this.userData = this.dataService.getUser().getUserData();
                     this.auditResultService = auditResultService;
                     this.auditCriteriaGridData = [];
+                    this.auditToCaListGridData = [];
                     this.params = this.domain.getAuditIdentificationParams();
                     var self = this;
                     this.state = $state;
@@ -18379,6 +18696,21 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         };
                     }
                 }, {
+                    key: 'setAuditToCaListGrid',
+                    value: function setAuditToCaListGrid() {
+                        var _this4 = this;
+
+                        this.auditToCaListGridContainer = this.enums.AUDIT_TO_CA_LIST_GRID_CONTAINER;
+                        this.auditToCaListGeneraicName = this.enums.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME;
+                        this.gridConfigForAuditToCaList = new GridController().getGridDefaultConfig();
+                        this.gridConfigForAuditToCaList['columns'] = this.auditResultService.getAuditToCaListGridColumns(this.vari[0]);
+                        this.gridConfigForAuditToCaList['stateStoring'] = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);
+                        this.gridConfigForAuditToCaList['onToolbarPreparing'] = function (e) {
+                            return getToolBarConfig(e, _this4, _this4.auditToCaListGridContainer, _this4.auditToCaListGeneraicName, _this4.gridConfigForAuditToCaList, _this4.vari[0]);
+                        };
+                        this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList;
+                    }
+                }, {
                     key: 'changeRow',
                     value: function changeRow(rowData, gridInstance) {
                         this.selRowKey = rowData;
@@ -18543,18 +18875,18 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'doSave',
                     value: function doSave(rowDataToSave, key, hideLoadPanel) {
-                        var _this4 = this;
+                        var _this5 = this;
 
                         this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel).then(function (data) {
                             if (data.message) {
-                                _this4.warningMessage = data.message;
+                                _this5.warningMessage = data.message;
                                 angular.element('#warningMess').modal('show');
                             } else {
                                 if (data.isSuccess) {
                                     angular.merge(key.amResult, data.amResult);
                                     key.amResult.isTextRevised = 'F';
-                                    _this4.resultText = _this4.uiDataSource.resultText;
-                                    _this4.uiDataSource.attachmentUpdated = false;
+                                    _this5.resultText = _this5.uiDataSource.resultText;
+                                    _this5.uiDataSource.attachmentUpdated = false;
                                 }
                             }
                         });
@@ -18562,7 +18894,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'loadUILayout',
                     value: function loadUILayout(auditType) {
-                        var _this5 = this;
+                        var _this6 = this;
 
                         var params = {
                             loginId: this.userData.loginId,
@@ -18576,35 +18908,35 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                                 if (uiLayoutObj) {
                                     $log.info("Loading custom layout from server");
                                     if (uiLayoutObj.criticalView) {
-                                        _this5.criteriaSectionElements = uiLayoutObj.criticalView;
+                                        _this6.criteriaSectionElements = uiLayoutObj.criticalView;
                                     }
                                     if (uiLayoutObj.standardView) {
-                                        _this5.resultSectionElements = uiLayoutObj.standardView;
+                                        _this6.resultSectionElements = uiLayoutObj.standardView;
                                     }
                                     if (uiLayoutObj.adminDrawerView) {
-                                        _this5.adminDrawerElements = uiLayoutObj.adminDrawerView;
+                                        _this6.adminDrawerElements = uiLayoutObj.adminDrawerView;
                                     }
                                 } else {
-                                    _this5.defaultUiFields();
+                                    _this6.defaultUiFields();
                                 }
                             } else {
-                                _this5.defaultUiFields();
+                                _this6.defaultUiFields();
                                 $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
                                 if (result && result.message) {
                                     $log.warn("Error from server on uiLoad: ", result.message);
                                 }
                             }
-                            _this5.assingViewDataSources(_this5.criteriaSectionElements, _this5.resultSectionElements, _this5.adminDrawerElements);
-                            var combinedArrayOfAllSection = [_this5.criteriaSectionElements, _this5.resultSectionElements, _this5.adminDrawerElements];
-                            _this5.lookUpUIElementById = _get(Object.getPrototypeOf(AuditResultController.prototype), 'createAndLoadLookUpMap', _this5).call(_this5, combinedArrayOfAllSection);
-                            _this5.applyMenuItemAccess();
-                            if (_this5.isRecordViewOnly) {
-                                _this5.lookUpUIElementById[5].isReadOnly = true;
-                                _this5.auditorsRemarksAttachSettings.isViewOnly = true;
+                            _this6.assingViewDataSources(_this6.criteriaSectionElements, _this6.resultSectionElements, _this6.adminDrawerElements);
+                            var combinedArrayOfAllSection = [_this6.criteriaSectionElements, _this6.resultSectionElements, _this6.adminDrawerElements];
+                            _this6.lookUpUIElementById = _get(Object.getPrototypeOf(AuditResultController.prototype), 'createAndLoadLookUpMap', _this6).call(_this6, combinedArrayOfAllSection);
+                            _this6.applyMenuItemAccess();
+                            if (_this6.isRecordViewOnly) {
+                                _this6.lookUpUIElementById[5].isReadOnly = true;
+                                _this6.auditorsRemarksAttachSettings.isViewOnly = true;
                             }
-                            if (_this5.internalUser) {
-                                _this5.lookUpUIElementById[2].isReadOnly = false;
-                                _this5.resultAttachSettings.isViewOnly = false;
+                            if (_this6.internalUser) {
+                                _this6.lookUpUIElementById[2].isReadOnly = false;
+                                _this6.resultAttachSettings.isViewOnly = false;
                             }
                         });
                     }
@@ -18633,7 +18965,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'saveAudit',
                     value: function saveAudit(cleanup) {
-                        var _this6 = this;
+                        var _this7 = this;
 
                         //Save grid row
                         var selectedRows = gridGetSelectedRowKeys(this.gridContainer);
@@ -18674,7 +19006,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                             } else {
                                 this.auditResultService.saveAuditRecord(params).then(function (data) {
                                     if (data.message) {
-                                        _this6.warningMessage = data.message;
+                                        _this7.warningMessage = data.message;
                                         angular.element('#warningMess').modal('show');
                                     }
                                 });
@@ -18694,7 +19026,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'saveUILayout',
                     value: function saveUILayout(auditType) {
-                        var _this7 = this;
+                        var _this8 = this;
 
                         //remove dataSource so the object is not saved in the json string in the database.
                         var criticalView = this.getViewWithoutDataSources(this.criteriaSectionElements);
@@ -18713,7 +19045,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         $log.info("UI Layout save obj:", params);
                         _get(Object.getPrototypeOf(AuditResultController.prototype), 'saveUILayout', this).call(this, params).then(function (result) {
                             if (result.message) {
-                                _this7.warningMessage = _this7.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                                _this8.warningMessage = _this8.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
                                 angular.element('#warningMess').modal('show');
                             }
                         });
@@ -18746,7 +19078,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'reassignAudit',
                     value: function reassignAudit() {
-                        var _this8 = this;
+                        var _this9 = this;
 
                         var params = {
                             supplier: this.userData.loginId,
@@ -18759,10 +19091,10 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         this.auditResultService.reassignAudit(params).then(function (data) {
                             $log.info(' this.auditResultService.reassignAudit data: ', data);
                             if (data.message) {
-                                _this8.warningMessage = _this8.vari[0].ERROR_SAVING_UI_LAYOUT + data.message;
+                                _this9.warningMessage = _this9.vari[0].ERROR_SAVING_UI_LAYOUT + data.message;
                                 angular.element('#warningMess').modal('show');
                             } else {
-                                _this8.warningMessage = _this8.vari[0].AUDIT_HAS_BEEN_REASSIGNED_BACK_TO + " " + "SQE" + ".";
+                                _this9.warningMessage = _this9.vari[0].AUDIT_HAS_BEEN_REASSIGNED_BACK_TO + " " + "SQE" + ".";
                                 angular.element('#warningMess').modal('show');
                             }
                         });
@@ -18770,7 +19102,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'loadCriteria',
                     value: function loadCriteria(params) {
-                        var _this9 = this;
+                        var _this10 = this;
 
                         var request = {
                             amSn: params.amsn,
@@ -18784,21 +19116,22 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                             this.auditResultService.getCriteria(request).then(function (data) {
                                 $log.info('Received: ', data);
                                 if (data.message && data.messageType == 'ERROR') {
-                                    _this9.$state.go('error', { data: data.message });
+                                    _this10.$state.go('error', { data: data.message });
                                 } else if (data.message && data.messageType == 'INFO') {
-                                    _this9.warningMessage = data.message;
+                                    _this10.warningMessage = data.message;
                                     angular.element('#warningMess').modal('show');
 
                                     /*Make read only screen when record is locked*/
-                                    _this9.isRecordViewOnly = true;
-                                    _this9.gridCanEdit = false;
+                                    _this10.isRecordViewOnly = true;
+                                    _this10.gridCanEdit = false;
                                 }
-                                _this9.auditCriteriaAndDetails = data;
-                                _this9.auditCriteriaGridData = _this9.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
-                                _this9.loadUILayout(data.auditRecord.auditType);
-                                _this9.updateResultSection(_this9.auditCriteriaAndDetails.auditRecord);
-                                _this9.setAttachmentBars();
-                                _this9.setGridConfigForCriteriaGrid();
+                                _this10.auditCriteriaAndDetails = data;
+                                _this10.auditCriteriaGridData = _this10.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
+                                _this10.loadUILayout(data.auditRecord.auditType);
+                                _this10.updateResultSection(_this10.auditCriteriaAndDetails.auditRecord);
+                                _this10.setAttachmentBars();
+                                _this10.setGridConfigForCriteriaGrid();
+                                _this10.setAuditToCaListGrid();
                             });
                         }
                     }
@@ -18816,7 +19149,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'updateResultSection',
                     value: function updateResultSection(auditRecord) {
-                        var _this10 = this;
+                        var _this11 = this;
 
                         $log.info('auditRecord: ', auditRecord);
                         var auditorRemarksMemoReqDto = {
@@ -18825,8 +19158,8 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         };
                         if (auditorRemarksMemoReqDto.mtsn != null && auditorRemarksMemoReqDto.mtsn != 0) {
                             this.auditResultService.getMemoText(auditorRemarksMemoReqDto).then(function (data) {
-                                _this10.uiDataSource.auditorsRemarks = data.text;
-                                _this10.auditorsRemarksText = data.text;
+                                _this11.uiDataSource.auditorsRemarks = data.text;
+                                _this11.auditorsRemarksText = data.text;
                             });
                         } else {
                             this.uiDataSource.auditorsRemarks = '';
@@ -18852,7 +19185,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'getCriteriaSectionMemoText',
                     value: function getCriteriaSectionMemoText(rowData) {
-                        var _this11 = this;
+                        var _this12 = this;
 
                         var instMemoReqDto = {
                             mtsn: rowData.instMtsn,
@@ -18860,7 +19193,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         };
                         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
                             this.auditResultService.getMemoText(instMemoReqDto).then(function (data) {
-                                _this11.uiDataSource.instructionText = data.text;
+                                _this12.uiDataSource.instructionText = data.text;
                                 rowData.instructionText = data.text;
                             });
                         } else {
@@ -18873,9 +19206,9 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         };
                         if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
                             this.auditResultService.getMemoText(resultMemoReqDto).then(function (data) {
-                                _this11.uiDataSource.resultText = data.text;
+                                _this12.uiDataSource.resultText = data.text;
                                 rowData.resultText = data.text;
-                                _this11.resultText = data.text;
+                                _this12.resultText = data.text;
                             });
                         } else {
                             this.uiDataSource.resultText = '';
@@ -18978,7 +19311,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'loadCriteriaIndexeddb',
                     value: function loadCriteriaIndexeddb(params) {
-                        var _this12 = this;
+                        var _this13 = this;
 
                         var request = {
                             amSn: params.amSn,
@@ -18992,38 +19325,38 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                             this.auditResultService.getCriteria(request).then(function (data) {
                                 $log.info('Criteria Received: ', data);
                                 if (data.message && data.messageType == 'ERROR') {
-                                    _this12.$state.go('error', { data: data.message });
+                                    _this13.$state.go('error', { data: data.message });
                                 } else if (data.message && data.messageType == 'INFO') {
-                                    _this12.warningMessage = data.message;
+                                    _this13.warningMessage = data.message;
                                     angular.element('#warningMess').modal('show');
 
                                     /*Make read only screen when record is locked*/
-                                    _this12.isRecordViewOnly = true;
-                                    _this12.gridCanEdit = false;
+                                    _this13.isRecordViewOnly = true;
+                                    _this13.gridCanEdit = false;
                                 }
-                                _this12.auditCriteriaAndDetails = data;
-                                _this12.storeCriteriaIndexeddb(_this12.auditCriteriaAndDetails);
-                                _this12.getAuditRemarksIndexeddb(_this12.auditCriteriaAndDetails.auditRecord.businessUnit, _this12.auditCriteriaAndDetails.auditRecord.inspMtsn);
+                                _this13.auditCriteriaAndDetails = data;
+                                _this13.storeCriteriaIndexeddb(_this13.auditCriteriaAndDetails);
+                                _this13.getAuditRemarksIndexeddb(_this13.auditCriteriaAndDetails.auditRecord.businessUnit, _this13.auditCriteriaAndDetails.auditRecord.inspMtsn);
                             });
                         }
                     }
                 }, {
                     key: 'getAuditRemarksIndexeddb',
                     value: function getAuditRemarksIndexeddb(businessUnit, inspMtsn) {
-                        var _this13 = this;
+                        var _this14 = this;
 
                         var auditorRemarksMemoReqDto = {
                             mtsn: inspMtsn,
                             businessUnit: businessUnit
                         };
                         this.auditResultService.getMemoText(auditorRemarksMemoReqDto).then(function (data) {
-                            _this13.storeAuditRemarksIndexedb(_this13.params, data.text);
+                            _this14.storeAuditRemarksIndexedb(_this14.params, data.text);
                         });
                     }
                 }, {
                     key: 'getCriteriaSectionMemoTextIndexeddb',
                     value: function getCriteriaSectionMemoTextIndexeddb(criteriaCode, criteria, i) {
-                        var _this14 = this;
+                        var _this15 = this;
 
                         var resultText = null;
 
@@ -19041,7 +19374,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                             this.auditResultService.getMemoText(resultMemoReqDto).then(function (data) {
                                 CriteriaMemo.resultText = data.text;
                                 resultText = data.text;
-                                _this14.getResultInstructions(criteriaCode, CriteriaMemo, criteria, i, resultText);
+                                _this15.getResultInstructions(criteriaCode, CriteriaMemo, criteria, i, resultText);
                             });
                         } else {
                             CriteriaMemo.resultText = '';
@@ -19052,7 +19385,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'getResultInstructions',
                     value: function getResultInstructions(criteriaCode, CriteriaMemo, criteria, i, resultText) {
-                        var _this15 = this;
+                        var _this16 = this;
 
                         var instructionText = null;
                         var instMemoReqDto = {
@@ -19063,7 +19396,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                             this.auditResultService.getMemoText(instMemoReqDto).then(function (data) {
                                 CriteriaMemo.instructionText = data.text;
                                 instructionText = data.text;
-                                _this15.storeMemoTextIndexeddb(_this15.params, CriteriaMemo, criteria, i, resultText, instructionText);
+                                _this16.storeMemoTextIndexeddb(_this16.params, CriteriaMemo, criteria, i, resultText, instructionText);
                             });
                         } else {
 
@@ -19075,7 +19408,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'loadAuditIdentificationDataIndexeddb',
                     value: function loadAuditIdentificationDataIndexeddb(auditParams) {
-                        var _this16 = this;
+                        var _this17 = this;
 
                         var userData = this.dataService.getUser().getUserData();
                         var request = {
@@ -19090,16 +19423,16 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                             this.auditResultService.getAuditIdentificationData(request).then(function (data) {
                                 $log.info('Ident Received: ', data);
                                 if (data.message && data.messageType == 'ERROR') {
-                                    _this16.$state.go('error', { data: data.message });
+                                    _this17.$state.go('error', { data: data.message });
                                 } else if (data.message && data.messageType == 'INFO') {
-                                    _this16.warningMessage = data.message;
+                                    _this17.warningMessage = data.message;
                                     angular.element('#warningMess').modal('show');
 
                                     /*Make read only screen when record is locked*/
-                                    _this16.isRecordViewOnly = true;
-                                    _this16.storeIdentificationIndexeddb(data, userData);
+                                    _this17.isRecordViewOnly = true;
+                                    _this17.storeIdentificationIndexeddb(data, userData);
                                 } else {
-                                    _this16.storeIdentificationIndexeddb(data, userData);
+                                    _this17.storeIdentificationIndexeddb(data, userData);
                                 }
                             });
                         }
@@ -19281,18 +19614,22 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                     value: function checkForCaRequired() {
                         var isCaRequired = false;
                         var displayGenerateCa = false;
-                        for (var i = 0; i < this.auditCriteriaGridData.length; i++) {
-                            if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
-                                if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
-                                    isCaRequired = true;
-                                    break;
+                        if (this.auditCriteriaGridData) {
+                            for (var i = 0; i < this.auditCriteriaGridData.length; i++) {
+                                if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
+                                    if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
+                                        isCaRequired = true;
+                                        break;
+                                    }
                                 }
                             }
-                        }
-                        if (this.isRecordViewOnly == false && isCaRequired == true) {
-                            displayGenerateCa = true;
-                        } else {
-                            displayGenerateCa = false;
+                            if (this.isRecordViewOnly == false && isCaRequired == true) {
+                                if (this.auditCriteriaAndDetails.caPwadmin.allowDocumentCreation == "T" && this.auditCriteriaAndDetails.auditRecord.auditStatus == "S") {
+                                    displayGenerateCa = true;
+                                }
+                            } else {
+                                displayGenerateCa = false;
+                            }
                         }
 
                         return displayGenerateCa;
@@ -19317,7 +19654,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'getGeneratingCaSelectListGrid',
                     value: function getGeneratingCaSelectListGrid() {
-                        var _this17 = this;
+                        var _this18 = this;
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['selection'] = { mode: "multiple" };
@@ -19327,7 +19664,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         };
                         gridConfig['onContentReady'] = function (e) {
                             $log.info('onContentReady', e);
-                            var dataGrid = getGridInstance(_this17.generatingCaSelectListGridContainer);
+                            var dataGrid = getGridInstance(_this18.generatingCaSelectListGridContainer);
                             var keys = dataGrid.getSelectedRowKeys();
                             if (keys.length == 0) {
                                 e.component.selectRowsByIndexes(0);
@@ -19338,7 +19675,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         };
                         gridConfig['onRowClick'] = function (e) {
                             if (gridDoubleClick(e)) {
-                                _this17.generatingCaSelectOKClick();
+                                _this18.generatingCaSelectOKClick();
                             }
                         };
                         gridConfig['onKeyDown'] = function (e) {
@@ -19346,7 +19683,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                             switch (e.jQueryEvent.key) {
                                 case "Enter":
                                     e.handled = true;
-                                    _this17.generatingCaSelectOKClick();
+                                    _this18.generatingCaSelectOKClick();
                                     break;
                                 case "Escape":
                                     e.handled = true;
@@ -19360,7 +19697,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'generatingCaSelectOKClick',
                     value: function generatingCaSelectOKClick() {
-                        var _this18 = this;
+                        var _this19 = this;
 
                         var dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
                         var selectedCriterias = dataGrid.getSelectedRowsData();
@@ -19375,11 +19712,14 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
 
                             this.auditResultService.getCaTypesListForCaGeneration(request).then(function (data) {
                                 if (data.message) {
-                                    _this18.warningMessage = data.message;
+                                    _this19.warningMessage = data.message;
                                     angular.element('#warningMess').modal('show');
                                 } else {
-                                    _this18.caTypeListGridData = data.caTypes;
+                                    _this19.caTypeListGridData = data.caTypes;
                                     angular.element('#CaTypeSelect').modal('show');
+                                }
+                                for (var i = 0; i < selectedCriterias.length; i++) {
+                                    _this19.getCriteriaSectionMemoText(selectedCriterias[i]);
                                 }
                             });
                         }
@@ -19387,7 +19727,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'getCaTypeListGrid',
                     value: function getCaTypeListGrid() {
-                        var _this19 = this;
+                        var _this20 = this;
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.auditResultService.getCaTypeListGridColumns(this.vari[0]);
@@ -19396,7 +19736,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         };
                         gridConfig['onContentReady'] = function (e) {
                             $log.info('onContentReady', e);
-                            var dataGrid = getGridInstance(_this19.caTypeListGridContainer);
+                            var dataGrid = getGridInstance(_this20.caTypeListGridContainer);
                             var keys = dataGrid.getSelectedRowKeys();
                             if (keys.length == 0) {
                                 e.component.selectRowsByIndexes(0);
@@ -19411,7 +19751,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         };
                         gridConfig['onRowClick'] = function (e) {
                             if (gridDoubleClick(e)) {
-                                _this19.caTypeSelectOKClick();
+                                _this20.caTypeSelectOKClick();
                             }
                         };
                         gridConfig['onKeyDown'] = function (e) {
@@ -19419,7 +19759,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                             switch (e.jQueryEvent.key) {
                                 case "Enter":
                                     e.handled = true;
-                                    _this19.caTypeSelectOKClick();
+                                    _this20.caTypeSelectOKClick();
                                     break;
                                 case "Escape":
                                     e.handled = true;
@@ -19429,7 +19769,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         };
                         gridConfig['stateStoring'] = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);
                         gridConfig['onToolbarPreparing'] = function (e) {
-                            return getToolBarConfig(e, _this19, _this19.caTypeListGridContainer, _this19.caTypeListConfigGenericName, _this19.gridConfigList, _this19.vari[0]);
+                            return getToolBarConfig(e, _this20, _this20.caTypeListGridContainer, _this20.caTypeListConfigGenericName, _this20.gridConfigList, _this20.vari[0]);
                         };
 
                         return gridConfig;
@@ -19442,7 +19782,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                 }, {
                     key: 'generateLinkedCA',
                     value: function generateLinkedCA() {
-                        var _this20 = this;
+                        var _this21 = this;
 
                         var dataGridCaType = getGridInstance(this.caTypeListGridContainer);
                         var selectedRowCaType = dataGridCaType.getSelectedRowsData();
@@ -19457,7 +19797,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                                 modLinkFrom: "AM",
                                 modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
                                 businessUnit: this.userData.businessUnit,
-                                caSummary: this.auditCriteriaAndDetails.auditRecord.summary, //Look into passing audit summary
+                                caSummary: '',
                                 caPn: '',
                                 caPo: '',
                                 caLn: 0,
@@ -19498,14 +19838,14 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
 
                             this.auditResultService.createLinkedCA(params).then(function (data) {
                                 if (data.message) {
-                                    _this20.warningMessage = data.message;
+                                    _this21.warningMessage = data.message;
                                     angular.element('#warningMess').modal('show');
                                 } else {
                                     var stateParams = {
                                         caParams: data,
-                                        amIdentificationParams: _this20.params
+                                        amIdentificationParams: _this21.params
                                     };
-                                    _this20.$state.go('app.correctiveaction.caidentification', stateParams);
+                                    _this21.$state.go('app.correctiveaction.caidentification', stateParams);
                                 }
                             });
                         }
@@ -19536,11 +19876,11 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                         for (var i = 0; i < selectedCriterias.length; i++) {
                             var descriptionText = "";
                             if (this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T') {
-                                if (selectedCriterias[i].instructionText) {
-                                    descriptionText = "Instructions: <br/>" + selectedCriterias[i].instructionText;
+                                if (selectedCriterias[i].instructionText && selectedCriterias[i].instructionText.trim() != "") {
+                                    descriptionText = "Instructions: " + '\n' + selectedCriterias[i].instructionText;
                                 }
-                                if (selectedCriterias[i].resultText) {
-                                    descriptionText = descriptionText + "<br/> Result: <br/>" + selectedCriterias[i].resultText;
+                                if (selectedCriterias[i].resultText && selectedCriterias[i].resultText.trim() != "") {
+                                    descriptionText = descriptionText + '\n' + "Result: " + '\n' + selectedCriterias[i].resultText;
                                 }
                             }
                             var caLineObject = {
@@ -19554,7 +19894,7 @@ $__System.register('86', ['3', '4', '5', '12', '13', '17', '87', '5f'], function
                                 "caCategory": '',
                                 "businessUnit": this.userData.businessUnit,
                                 "revision": 1,
-                                "isTextRevised": 'F',
+                                "isTextRevised": 'T',
                                 "processCode": '',
                                 "caLetterOrd": 0,
                                 "isPopupRevised": 'F',
@@ -19954,6 +20294,20 @@ $__System.register('89', ['3', '4', '5'], function (_export) {
                         };
 
                         return layout;
+                    }
+                }, {
+                    key: 'getAuditToCaListGridColumns',
+                    value: function getAuditToCaListGridColumns(lang) {
+                        var columns = [{
+                            alignment: 'center',
+                            dataField: 'canumber',
+                            caption: lang.CA_NUMBER
+                        }, {
+                            alignment: 'center',
+                            dataField: 'caStatus',
+                            caption: lang.CA_STATUS
+                        }];
+                        return columns;
                     }
                 }], [{
                     key: 'factory',
@@ -20762,6 +21116,27 @@ $__System.register('5f', ['3', '4', '5', '12', '13', '17', '4d'], function (_exp
                         this.domain.setAmType([]);
                         this.domain.setAuditIdentificationParams("");
                         this.domain.setAuditResultsParams("");
+                    }
+
+                    /** Convert date object into mm/dd/yyyy format */
+                }, {
+                    key: 'dateToFrmtDate',
+                    value: function dateToFrmtDate(dateObj) {
+                        if (dateObj) {
+                            var date = new Date(dateObj);
+                            var frmtDate = date.getMonth() + 1 + '/' + date.getDate() + '/' + date.getFullYear();
+                            return frmtDate;
+                        } else {
+                            return null;
+                        }
+                    }
+
+                    /** Convert string date into javascript object */
+                }, {
+                    key: 'frmtDateToDate',
+                    value: function frmtDateToDate(strDate) {
+                        var date = new Date(strDate);
+                        return date;
                     }
                 }]);
 
@@ -30846,6 +31221,26 @@ $__System.register('fe', ['3', '4', '5', '12', '13', '17', '23', '24', 'f6'], fu
                             drawRedBorder: false,
                             dataSourceName: "caRecord",
                             bindValue: "caModelNumber"
+                        }, {
+                            id: "modLinkFrom",
+                            elementType: "input",
+                            displayLabelID: "MOD_LINK_FROM",
+                            isVisible: true,
+                            isReadOnly: true,
+                            isRequired: false,
+                            drawRedBorder: false,
+                            dataSourceName: "caRecord",
+                            bindValue: "modLinkFrom"
+                        }, {
+                            id: "modLinkSn",
+                            elementType: "number",
+                            displayLabelID: "MOD_LINK_SN",
+                            isVisible: true,
+                            isReadOnly: true,
+                            isRequired: false,
+                            drawRedBorder: false,
+                            dataSourceName: "caRecord",
+                            bindValue: "modLinkSn"
                         }];
                     }
                 }, {
@@ -31249,6 +31644,13 @@ $__System.register('fe', ['3', '4', '5', '12', '13', '17', '23', '24', 'f6'], fu
                         }
                         if (this.lookUpUIElementById["siteCode"]) {
                             this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
+                        }
+                        if (this.caRecord.modLinkFrom == "AM") {
+                            this.lookUpUIElementById["caSupplier"].isReadOnly = true;
+                            this.lookUpUIElementById["siteCode"].isReadOnly = true;
+                            this.lookUpUIElementById["caPo"].isReadOnly = this.lookUpUIElementById["caPo"].isVisible == true ? true : false;
+                            this.lookUpUIElementById["caLn"].isReadOnly = this.lookUpUIElementById["caLn"].isVisible == true ? true : false;
+                            this.lookUpUIElementById["releaseNum"].isReadOnly = this.lookUpUIElementById["releaseNum"].isVisible == true ? true : false;
                         }
                     }
 
@@ -37105,8 +37507,8 @@ $__System.register('23', ['3', '4', '5', '17'], function (_export) {
                     key: 'findAssigneeModalClickCancel',
                     value: function findAssigneeModalClickCancel() {
                         angular.element('#findAssigneeModel').modal('hide');
-                        if (fromModuleScreen != "AM_QUERY") {
-                            angular.element('#reassignModel').modal('show');
+                        if (fromModuleScreen == "AM_IDENTIFICATION") {
+                            angular.element('#reassignModel').modal('hide');
                         } else {
                             angular.element('#reassignModel').modal('show');
                         }
@@ -37323,7 +37725,7 @@ $__System.register('23', ['3', '4', '5', '17'], function (_export) {
                                 this.newWhoResp = this.assigneeRowData.loginId;
                             }
 
-                            if (fromModuleScreen == "AM_QUERY") {
+                            if (fromModuleScreen == "AM_IDENTIFICATION") {
                                 parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                                 angular.element('#findAssigneeModel').modal('hide');
                             } else if (parentScope.isCreateApprovalGroup) {
@@ -37349,7 +37751,7 @@ $__System.register('23', ['3', '4', '5', '17'], function (_export) {
                 }, {
                     key: 'reassign',
                     value: function reassign() {
-                        switch (fromModule) {
+                        switch (fromModuleScreen) {
                             case "NC":
                                 this.reassignNc();
                                 break;
@@ -37358,6 +37760,7 @@ $__System.register('23', ['3', '4', '5', '17'], function (_export) {
                                 break;
                             case "AM":
                                 this.reassignAm();
+                                break;
                         }
                     }
                 }, {
@@ -54827,15 +55230,16 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '183'], function (_e
                             bindValue: "defaultInternalContact1",
                             ngBlurEventName: "validateInternalContact1"
                         }, {
-                            id: "entidDCageCode",
+                            id: "internalContact2",
                             elementType: "input",
-                            displayLabelID: "IAC_D_CAGE_CODE",
+                            displayLabelID: "INTERNAL_CONTACT2",
                             isVisible: true,
                             isReadOnly: false,
                             isRequired: false,
                             drawRedBorder: false,
                             dataSourceName: "smRecord",
-                            bindValue: "entidDCageCode"
+                            bindValue: "defaultInternalContact2",
+                            ngBlurEventName: "validateInternalContact2"
                         }, {
                             id: "hostSiteId",
                             elementType: "input",
@@ -54917,15 +55321,15 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '183'], function (_e
                             dataSourceName: "smRecord",
                             bindValue: "contact1"
                         }, {
-                            id: "city",
+                            id: "entidDCageCode",
                             elementType: "input",
-                            displayLabelID: "CITY",
+                            displayLabelID: "IAC_D_CAGE_CODE",
                             isVisible: true,
                             isReadOnly: false,
                             isRequired: false,
                             drawRedBorder: false,
                             dataSourceName: "smRecord",
-                            bindValue: "city"
+                            bindValue: "entidDCageCode"
                         }, {
                             id: "add3",
                             elementType: "input",
@@ -54947,15 +55351,15 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '183'], function (_e
                             dataSourceName: "smRecord",
                             bindValue: "contact1Phone"
                         }, {
-                            id: "state",
+                            id: "city",
                             elementType: "input",
-                            displayLabelID: "STATE",
+                            displayLabelID: "CITY",
                             isVisible: true,
                             isReadOnly: false,
                             isRequired: false,
                             drawRedBorder: false,
                             dataSourceName: "smRecord",
-                            bindValue: "state"
+                            bindValue: "city"
                         }, {
                             id: "add4",
                             elementType: "input",
@@ -54977,15 +55381,15 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '183'], function (_e
                             dataSourceName: "smRecord",
                             bindValue: "contact1Email"
                         }, {
-                            id: "county",
+                            id: "state",
                             elementType: "input",
-                            displayLabelID: "COUNTY",
+                            displayLabelID: "STATE",
                             isVisible: true,
                             isReadOnly: false,
                             isRequired: false,
                             drawRedBorder: false,
                             dataSourceName: "smRecord",
-                            bindValue: "county"
+                            bindValue: "state"
                         }, {
                             id: "add5",
                             elementType: "input",
@@ -55007,15 +55411,15 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '183'], function (_e
                             dataSourceName: "smRecord",
                             bindValue: "contact2"
                         }, {
-                            id: "zip",
+                            id: "county",
                             elementType: "input",
-                            displayLabelID: "ZIP",
+                            displayLabelID: "COUNTY",
                             isVisible: true,
                             isReadOnly: false,
                             isRequired: false,
                             drawRedBorder: false,
                             dataSourceName: "smRecord",
-                            bindValue: "zip"
+                            bindValue: "county"
                         }, {
                             id: "add6",
                             elementType: "input",
@@ -55037,15 +55441,15 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '183'], function (_e
                             dataSourceName: "smRecord",
                             bindValue: "contact2Phone"
                         }, {
-                            id: "province",
+                            id: "zip",
                             elementType: "input",
-                            displayLabelID: "PROVINCE",
+                            displayLabelID: "ZIP",
                             isVisible: true,
                             isReadOnly: false,
                             isRequired: false,
                             drawRedBorder: false,
                             dataSourceName: "smRecord",
-                            bindValue: "province"
+                            bindValue: "zip"
                         }, {
                             id: "www",
                             elementType: "input",
@@ -55067,16 +55471,15 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '183'], function (_e
                             dataSourceName: "smRecord",
                             bindValue: "contact2Email"
                         }, {
-                            id: "internalContact2",
+                            id: "province",
                             elementType: "input",
-                            displayLabelID: "INTERNAL_CONTACT2",
+                            displayLabelID: "PROVINCE",
                             isVisible: true,
                             isReadOnly: false,
                             isRequired: false,
                             drawRedBorder: false,
                             dataSourceName: "smRecord",
-                            bindValue: "defaultInternalContact2",
-                            ngBlurEventName: "validateInternalContact2"
+                            bindValue: "province"
                         }];
                     }
                 }, {
@@ -61666,8 +62069,8 @@ $__System.register('1c4', ['3', '4', '5', '12', '13', '17', '183'], function (_e
                             srCategory: 'DEFAULT'
                         };
                         this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO).then(function (data) {
-                            _this4.smRecord.dfltIntQualContactLoginId = data.data.dfltIntQualContactLoginId;
-                            _this4.smRecord.dfltIntQualContactApprvlGroup = data.data.dfltIntQualContactApprvlGroup;
+                            _this4.smRecord.defaultInternalContact1 = data.data.defaultInternalContact1;
+                            _this4.smRecord.defaultInternalContact2 = data.data.defaultInternalContact2;
                         });
                         this.setHeaderInfo(this.smRecord);
                     }
@@ -63897,8 +64300,8 @@ $__System.register('1d8', ['3', '4', '5', '12', '13', '17', '183'], function (_e
                             srCategory: 'DEFAULT'
                         };
                         this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO).then(function (data) {
-                            _this6.smRecord.dfltIntQualContactLoginId = data.data.dfltIntQualContactLoginId;
-                            _this6.smRecord.letterGroup = data.data.dfltIntQualContactApprvlGroup;
+                            _this6.smRecord.defaultInternalContact1 = data.data.defaultInternalContact1;
+                            _this6.smRecord.defaultInternalContact2 = data.data.defaultInternalContact2;
                             _this6.setHeaderInfo(_this6.smRecord);
                         });
 
@@ -90095,6 +90498,11 @@ $__System.register('e', ['3', '4', '5', '6', '284', '285', '286'], function (_ex
                         return this.doPut('audit/getAuditIdentification', params);
                     }
                 }, {
+                    key: 'createOrUpdateAudit',
+                    value: function createOrUpdateAudit(params) {
+                        return this.doPut('audit/createOrUpdateAuditRecord', params);
+                    }
+                }, {
                     key: 'getAuditCriteria',
                     value: function getAuditCriteria(params) {
                         return this.doPut('audit/getAuditResult', params);
@@ -90193,6 +90601,21 @@ $__System.register('e', ['3', '4', '5', '6', '284', '285', '286'], function (_ex
                     key: 'findMemoTextListAM',
                     value: function findMemoTextListAM(params) {
                         return this.doPut('audit/amObjectiveComments', params);
+                    }
+                }, {
+                    key: 'getLocationCodeList',
+                    value: function getLocationCodeList(params) {
+                        return this.doPut('find/getLocationCodesBasedOnModule', params);
+                    }
+                }, {
+                    key: 'getFactoryCodeList',
+                    value: function getFactoryCodeList(params) {
+                        return this.doPut('find/getFactoryCodesBasedOnModule', params);
+                    }
+                }, {
+                    key: 'getFracasIdentifierList',
+                    value: function getFracasIdentifierList(params) {
+                        return this.doPut('find/getActiveorDeactiveFracasIdentifierList', params);
                     }
 
                     // setAmData(result){
@@ -100288,6 +100711,8 @@ $__System.register('2a0', ['3', '5'], function (_export) {
                                 this.AUDIT_PART_GROUP_GRID_GENERIC_NAME = 'auditpartgrouplist';
                                 this.AUDIT_PART_NUMBER_GRID_CONTAINER = 'gridContainer4';
                                 this.AUDIT_PART_NUMBER_GRID_GENERIC_NAME = 'auditpartnumberlist';
+                                this.AUDIT_TO_CA_LIST_GRID_CONTAINER = 'auditToCaListGridContainer';
+                                this.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME = 'auditToCaList';
 
                                 /**Supplier Master */
                                 this.SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer';

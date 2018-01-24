@@ -415,8 +415,8 @@ emptySiteInfo(){
                 };
             this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO)
                     .then(data => {
-                        this.smRecord.dfltIntQualContactLoginId = data.data.dfltIntQualContactLoginId; 
-                        this.smRecord.dfltIntQualContactApprvlGroup = data.data.dfltIntQualContactApprvlGroup;    
+                        this.smRecord.defaultInternalContact1 = data.data.defaultInternalContact1; 
+                        this.smRecord.defaultInternalContact2 = data.data.defaultInternalContact2;    
                     });      
             this.setHeaderInfo(this.smRecord);    
         }
