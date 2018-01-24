@@ -65,6 +65,7 @@ import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
@@ -1504,6 +1505,14 @@ public class AuditService {
         List<AmAuditToProc> amAuditToProcListFromDb = loadAmAuditToProcessCode(objectList);
         response.setAmAuditToProcessCode(amAuditToProcListFromDb);
  
+        return response;
+    }
+    
+    public AuditListResponseDTO deleteScheduledAudit(AmDeleteScheduledAuditRequestDTO request){
+        
+        auditDAO.deleteScheduledAudit(request.getAmsn(), request.getBusinessUnit());
+
+        AuditListResponseDTO response = getAuditList();
         return response;
     }
 

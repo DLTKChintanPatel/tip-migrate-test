@@ -156,6 +156,8 @@ DATE_APPROVED_TO = Date Approved To
 AUDITED_BY = Audited By
 SELECT_STANDARD_TEXT = Select standard text
 NO_DEFAULT_CONTACT = No Default Contact found.
+FIND_PART_GROUP = Find part group 
+FIND_PROCESS_CODE = Find process code
 
 #SrCategorySetup
 #supplierCategory.html

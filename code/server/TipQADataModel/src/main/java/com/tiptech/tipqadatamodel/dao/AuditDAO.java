@@ -1407,4 +1407,20 @@ public class AuditDAO {
 
         return response;
     }
+    
+    public void deleteScheduledAudit(long amsn, String businessUnit){
+         StringBuilder sql = new StringBuilder(512);
+         sql.append("UPDATE AM_RECORD\n");
+         sql.append("SET R_STATUS = 'I' \n");
+         sql.append("WHERE AMSN = :amsn \n");
+         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+         
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+            
+         query.setParameter("amsn", amsn);
+         query.setParameter("businessUnit", businessUnit);
+         query.executeUpdate();
+         
+    }
 }
