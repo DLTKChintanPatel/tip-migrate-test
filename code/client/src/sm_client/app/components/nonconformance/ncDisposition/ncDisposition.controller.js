@@ -3,6 +3,7 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '../../grid/grid.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class ncDispositionController extends NonconformanceController {
     constructor(ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -20,6 +21,8 @@ class ncDispositionController extends NonconformanceController {
         this.traceGridContainer = 'traceGridContainer';
         this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
+        this.isCreateApprovalGroup = false;
+        this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.parentScope = $scope.$parent.$parent.vm;
         this.serialAssignGridData = [];
         this.scope = {};
@@ -61,6 +64,7 @@ class ncDispositionController extends NonconformanceController {
         this.initAttachmentBars();
         this.initUISortingOptions();
         this.loadNCDispositionData();
+        this.addApprovalGrp = false;
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -744,7 +748,12 @@ class ncDispositionController extends NonconformanceController {
         let params = {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId
+            loginId: this.userData.loginId,
+            ncType: this.ncType.type,
+            enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+            locateCode: this.ncRecord.ncLocation, 
+            isCreateApprovalGroup: false,
+            isInternalUser: this.internalUser
         }
         this.ncDispositionService.processToNextNcStatus(params)
             .then(data =>{
@@ -753,6 +762,10 @@ class ncDispositionController extends NonconformanceController {
                     angular.element('#warningMess').modal('show');
                 }
                 else{
+                    if(data.isCreateApprovalGroup){
+                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                        openPersonApprovalGroupModal(this,"NC");
+                    }else{
                     let reqParams = {
                             ncnumber:data.ncRecord.ncnumber,
                             loginId:this.userData.loginId,
@@ -774,8 +787,44 @@ class ncDispositionController extends NonconformanceController {
                                     this.changeState();
                                 }
                             })
+                    }
                 }
             });
+    }
+    
+    createNCApprovalGroup(newWhoResp){
+        let params = {
+    
+                ncsn: this.ncRecord.ncsn,
+                ncType: this.ncType.type,
+                enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
+                locateCode: this.caRecord.caLocation,
+                businessUnit: this.userData.businessUnit,   
+                loginId: this.userData.loginId,
+                groupId: newWhoResp,
+                isInternalUser: this.isInternalUser
+    
+        }
+        this.createApproval(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    angular.element('#findAssigneeModel').modal('hide'); 
+                    this.ncIdentificationData.ncResults = data.ncRecord;
+                    super.setHeaderInfo(this.ncIdentificationData.ncResults, this.parentScope);
+                    this.$state.go('app.correctiveaction.ncapprovals', {}, {reload: 'app.correctiveaction.ncapprovals'});
+                }    
+        });    
+    }
+    
+    createApproval(params){
+        return this.dataService.createNcApproval(params).then(result => result.data);
     }
     
     changeState(){
