@@ -9,6 +9,7 @@ class CorrectiveActionDomain {
          this.caRecords = {};
          this.caPwadmin = {};
          this.isStateFromCaUIConfig = false;
+         this.memoMap = new Map();
     }
 
     clear() {
@@ -16,6 +17,7 @@ class CorrectiveActionDomain {
         this.setCAList({});
         this.setDomainData({});
         this.isStateFromCaUIConfig = false;
+        this.clearMemoText();
     }
 
     dumpToLog(){
@@ -24,7 +26,7 @@ class CorrectiveActionDomain {
 
     setCaPwadmin(caPwadmin) {
         this.caPwadmin = caPwadmin;
-    } 
+    }
 
     getCaPwadmin(){
         return this.caPwadmin;
@@ -32,7 +34,7 @@ class CorrectiveActionDomain {
 
     setCAList(caList) {
         this.caResults = caList;
-    } 
+    }
 
     getCAList(){
         return this.caResults;
@@ -68,6 +70,22 @@ class CorrectiveActionDomain {
 
     getCaRecord(){
         return this.caRecords.caResults;
+    }
+
+    getMemoText(keyString){
+        if (this.memoMap.has(keyString)) {
+            return this.memoMap.get(keyString)
+        } else {
+            return null
+        }
+    }
+
+    setMemoText(keyString, keyValue){
+        this.memoMap.set(keyString, keyValue)
+    }
+
+    clearMemoText() {
+        this.memoMap.clear();
     }
 
     static factory () {

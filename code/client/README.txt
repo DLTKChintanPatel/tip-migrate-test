@@ -1,9 +1,11 @@
-Suppler Management
+﻿Suppler Management
+  Update 25-Jan-18 by rjw
+    - Corrected User/Pass in context.xml
 
-Last update 4.6.17 by jpc. 
+  Update 4.6.17 by jpc. 
+
 
 Web Install steps:
-
 ===============================================================================
 If you have an iFrame or SFS/Handheld environment and want to build add Supplier Management, then use these steps.   
 
@@ -43,8 +45,8 @@ Install Tomcat 8
 										  type="javax.sql.DataSource"
 										  driverClassName="oracle.jdbc.driver.OracleDriver"
 										  url="jdbc:oracle:thin:@ora12c:1521:ORA12C"
-										  username="test_77"
-										  password="test_77"
+										  username="test_710"
+										  password="test_710"
 										  maxTotal="50"
 										  maxIdle="10"
 										  maxWaitMillis="-1"/>
