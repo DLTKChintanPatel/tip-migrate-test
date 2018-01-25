@@ -4,6 +4,7 @@
   <session-factory>
     <!--<property name="hibernate.show_sql">true</property> -->
     <property name="hibernate.dialect_resolvers">com.tiptech.tipqadatamodel.util.TipCustomDialectResolver</property>
+    <property name="hibernate.id.new_generator_mappings">false</property>
     <!--<property name="hibernate.default_schema"></property> -->
     <!-- enable second level cache and query cache -->
     <!--
