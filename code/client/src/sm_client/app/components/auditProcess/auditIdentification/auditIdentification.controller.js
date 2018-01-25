@@ -69,6 +69,12 @@ class AuditIdentificationController extends AuditProcessController {
             self.auditParams = self.domain.getSelectedListRow();
             self.activate(self);
          });
+
+        $scope.$on('AM_RELOAD', function(event,arg){
+            self.params = self.domain.getSelectedListRow();
+            self.auditParams = self.domain.getSelectedListRow();
+            self.activate(self);
+        });
     }
 
     activate(self) {

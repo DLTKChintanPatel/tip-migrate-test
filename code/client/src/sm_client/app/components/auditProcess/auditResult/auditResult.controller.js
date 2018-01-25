@@ -134,6 +134,10 @@ class AuditResultController extends AuditProcessController {
         $scope.$on('AM_RECORD_CHANGED', function(event,arg){
             self.loadCriteria(self.domain.getSelectedListRow());
          });
+
+        $scope.$on('AM_RELOAD', function(event,arg){
+            self.loadCriteria(self.domain.getSelectedListRow());
+        });
     }
 
     setAttachmentBars() {

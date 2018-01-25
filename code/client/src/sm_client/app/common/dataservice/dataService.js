@@ -1154,6 +1154,18 @@ class DataService {
         return this.doPut('ca/getCATypesToGenerateCAFromAM', params);
     }
 
+    getAMPwadmin(){
+        return this.doPut('audit/getAmPwadmin');
+    }
+
+    deleteAudit(params){
+        return this.doPut('audit/deleteScheduledAudit', params)
+    }
+
+    reactivateAudit(params){
+        return this.doPut('audit/reactivateScheduledAudit', params);
+    }
+
     // Audit Scheduling Server Calls
     auditSchedulingQuery(params){
         return this.doPut('audit/amSchedulingGetList', params);        
