@@ -3480,3 +3480,10 @@ div[dx-chart] {
 .page-content.gray {
   overflow-y: hidden;
 }
+
+#DrillDownModal {
+  div[dx-chart] {
+    width: 350px;
+    height: 300px;
+  }
+}

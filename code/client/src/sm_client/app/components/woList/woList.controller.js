@@ -370,6 +370,9 @@ class WoListController extends ComponentController {
     }
 
     getBarChartOptions(chartDetails) {
+        if (!chartDetails) {
+            return;
+        }
         var barChartOptions = {
             dataSource: this.allChartsData['chart' + chartDetails.chartId],
             bindingOptions: {
@@ -424,8 +427,9 @@ class WoListController extends ComponentController {
                 var self = this.vm;
                 self.drilldownTable = {};
                 // var point = e.target;
-                var data = self.allChartsData['chart' + e.model.item.chartId][0];
+                self.lastClickedChart = e.model.item;
 
+                var data = self.allChartsData['chart' + e.model.item.chartId][0];
                 self
                     .woListService
                     .getDrillDownData({
@@ -438,6 +442,10 @@ class WoListController extends ComponentController {
                         self.sortDrillDownTable(self.drilldownTable.headerFieldNames[0]);
 
                         angular.element('#DrillDownModal').modal('show');
+                        var chart = $("#drillDownMiniChart").dxChart("instance");
+                        chart.option(self.getBarChartOptions(self.lastClickedChart));
+                        var renderOptions = { force: true };
+                        chart.render(renderOptions);
                     });
             }
         };

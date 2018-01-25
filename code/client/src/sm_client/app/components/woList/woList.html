@@ -264,7 +264,7 @@
                 <h5 class="modal-title">{{ vm.vari[0].REMOVE_CHART_TITLE }}</h5>
             </div> -->
             <div class="modal-body">
-                <!-- <div id="bar" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(vm.dashboardLayout[0]);"></div> -->
+                <div id="drillDownMiniChart" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(vm.lastClickedChart);"></div>
                 <table id="drilldownTable">
                     <tr>
                         <th 
