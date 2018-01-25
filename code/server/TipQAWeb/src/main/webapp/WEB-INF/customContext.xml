@@ -312,6 +312,7 @@
         
     <!-- Rest authentication entry point configuration -->
     <security:http use-expressions="true" entry-point-ref="restServicesEntryPoint" authentication-manager-ref="authenticationManagerForRest">
+        <security:csrf disabled="true"/>
         <security:intercept-url pattern="/sqm/home.html" access="permitAll"/>
         <security:intercept-url pattern="/sqm/login.html" access="permitAll"/>
         <security:intercept-url pattern="/sqm/login1.html" access="permitAll"/>
