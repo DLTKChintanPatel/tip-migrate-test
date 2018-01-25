@@ -5,7 +5,6 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var fromModuleScreen = "";
 
-
 class ReassigneeFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'assigneeFindForm';
@@ -24,6 +23,15 @@ class ReassigneeFindFormController{
         this.searchBy = 'personOrApprGroup';
         this.isNewAssigneeValid = false
         this.errorShow = false
+    }
+
+    loadContacts() {
+        this.defaultContacts = parentScope.defaultContacts;
+        if (!this.newWhoResp && this.defaultContacts && this.defaultContacts.length > 0 ) {
+            this.newWhoResp = this.defaultContacts[0].id;
+            this.isNewAssigneeValid = true;
+        }
+        return true;
     }
 
     clearFieldsForAssigneeFindForm(){
@@ -280,7 +288,7 @@ class ReassigneeFindFormController{
                 //else if fromModuleScreen == "NC"
             }else if(parentScope.addApprovalGrp){
                     parentScope.createCAApprovalGroup(this.newWhoResp);
-            }else{
+            } else {
                 // this.clearFieldsForAssigneeFindForm();
                 if(this.newWhoResp){
                     this.isNewAssigneeValid = true;
@@ -418,11 +426,15 @@ class ReassigneeFindFormController{
 
 }
 
-export function openReassignModal(parentType, pageScope, fromModule){
-    openTab(event, 'findAssigneeQuery')
+export function openReassignModal(parentType, pageScope, fromModule) {
     parentScope = pageScope;
     fromModuleScreen = fromModule
-    switch ( fromModule ) {
+    if ( pageScope.userData.restrictSupplier ) {
+        defaultContacts = pageScope.defaultContacts;
+        selectContact = defaultContacts[0].id;
+    } 
+    openTab(event, 'findAssigneeQuery')
+    switch ( fromModuleScreen ) {
         case "NC":
             if ( pageScope.ncType.reasCmntPrmpt != 'T' ) {
                 $('#commentSection').hide();
