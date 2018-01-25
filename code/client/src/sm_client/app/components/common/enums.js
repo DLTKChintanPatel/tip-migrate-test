@@ -16,6 +16,8 @@ class Enums {
         this.AUDIT_PART_GROUP_GRID_GENERIC_NAME = 'auditpartgrouplist';
         this.AUDIT_PART_NUMBER_GRID_CONTAINER = 'gridContainer4';
         this.AUDIT_PART_NUMBER_GRID_GENERIC_NAME = 'auditpartnumberlist';
+        this.AUDIT_TO_CA_LIST_GRID_CONTAINER = 'auditToCaListGridContainer';
+        this.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME = 'auditToCaList';
 
         /**Supplier Master */
         this.SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer'
@@ -59,6 +61,7 @@ class Enums {
 
         /** Dashboard */
         this.DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid';
+        this.CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid';
 
         this.OperationEnum = {
             STARTS_WITH:1,

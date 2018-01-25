@@ -5,7 +5,6 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var fromModuleScreen = "";
 
-
 class ReassigneeFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'assigneeFindForm';
@@ -26,6 +25,15 @@ class ReassigneeFindFormController{
         this.errorShow = false
     }
 
+    loadContacts() {
+        this.defaultContacts = parentScope.defaultContacts;
+        if (!this.newWhoResp && this.defaultContacts && this.defaultContacts.length > 0 ) {
+            this.newWhoResp = this.defaultContacts[0].id;
+            this.isNewAssigneeValid = true;
+        }
+        return true;
+    }
+
     clearFieldsForAssigneeFindForm(){
         this.assigneeFindForm = {}
         this.assigneeRowData ={}
@@ -33,8 +41,8 @@ class ReassigneeFindFormController{
 
     findAssigneeModalClickCancel(){
         angular.element('#findAssigneeModel').modal('hide');
-        if(fromModuleScreen != "AM_QUERY"){
-            angular.element('#reassignModel').modal('show');
+        if(fromModuleScreen == "AM_IDENTIFICATION"){
+            angular.element('#reassignModel').modal('hide');
         }
         else{
             angular.element('#reassignModel').modal('show');
@@ -269,7 +277,7 @@ class ReassigneeFindFormController{
                 this.newWhoResp = this.assigneeRowData.loginId;
             }
 
-            if(fromModuleScreen == "AM_QUERY"){
+            if(fromModuleScreen == "AM_IDENTIFICATION"){
                 parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                 angular.element('#findAssigneeModel').modal('hide');
             }
@@ -282,7 +290,7 @@ class ReassigneeFindFormController{
                 }
             }else if(parentScope.addApprovalGrp){
                     parentScope.createCAApprovalGroup(this.newWhoResp);
-            }else{
+            } else {
                 // this.clearFieldsForAssigneeFindForm();
                 if(this.newWhoResp){
                     this.isNewAssigneeValid = true;
@@ -299,7 +307,7 @@ class ReassigneeFindFormController{
     }
 
     reassign(){
-        switch( fromModule ) {
+        switch( fromModuleScreen ) {
             case "NC":
                 this.reassignNc();
                 break;
@@ -308,6 +316,7 @@ class ReassigneeFindFormController{
                 break;
             case "AM":
                 this.reassignAm();
+                break;
         }
     }
 
@@ -419,11 +428,15 @@ class ReassigneeFindFormController{
 
 }
 
-export function openReassignModal(parentType, pageScope, fromModule){
-    openTab(event, 'findAssigneeQuery')
+export function openReassignModal(parentType, pageScope, fromModule) {
     parentScope = pageScope;
     fromModuleScreen = fromModule
-    switch ( fromModule ) {
+    if ( pageScope.userData.restrictSupplier ) {
+        defaultContacts = pageScope.defaultContacts;
+        selectContact = defaultContacts[0].id;
+    } 
+    openTab(event, 'findAssigneeQuery')
+    switch ( fromModuleScreen ) {
         case "NC":
             if ( pageScope.ncType.reasCmntPrmpt != 'T' ) {
                 $('#commentSection').hide();

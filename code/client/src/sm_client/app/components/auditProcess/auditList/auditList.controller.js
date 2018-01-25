@@ -19,7 +19,6 @@ class AuditListController extends AuditProcessController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.parent = AuditProcessController;
         this.auditListGridData = []
-
         if (this.vari) {
             this.activate(self);
         } else {
@@ -65,6 +64,13 @@ class AuditListController extends AuditProcessController {
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
 
+        $scope.$on('AM_RECORD_CHANGED', function(event,arg){
+            self.changeSelectedRow();
+         });
+         $scope.$on('AM_RELOAD', function(event,arg){
+            self.reloadGridData();
+         });
+
     }
     navigateBasedOnStatus(rowData) {
         console.log("rowdata", rowData)
@@ -109,6 +115,7 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['height'] = 500
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
+            self.domain.currentAuditRecordIndex = self.domain.auditResults.indexOf(e.data);
             this.navigateBasedOnStatus(e.data, this.fromState);
         }
         /*this.gridConfig['onInitialized'] = (e) =>{
@@ -132,6 +139,7 @@ class AuditListController extends AuditProcessController {
                 if (e.component.getSelectedRowsData(0)[0]) {
                     self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
                     self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
+                    self.domain.setSelectedListRow(e.component.getSelectedRowsData(0)[0]);
                 }
             } else if (lastSelectedRow){
                 e.component.selectRowsByIndexes(e.component.getRowIndexByKey(lastSelectedRow));
@@ -171,9 +179,20 @@ class AuditListController extends AuditProcessController {
                 this.auditListGridData = data.data.auditResponseDTO;
                 if (this.auditListGridData) {
                     this.domain.setAuditList(this.auditListGridData);
+                    this.domain.setQuery(params);
                 }
                 $log.info('RESULTS: ', this.auditListGridData);
             });
+    }
+
+    reloadGridData(){
+        this.auditListGridData = this.domain.getAuditList();
+        this.changeSelectedRow();
+    }
+
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.domain.selectedListRow, false);
     }
 
 }

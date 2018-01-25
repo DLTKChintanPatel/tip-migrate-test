@@ -403,12 +403,11 @@ class DataManagerController extends ComponentController {
                     this.$state.go('error', { data: data.data.message });                    
                 }else{
                     this.dataManagerGridData = data.data;
-                    // this.dataManagerGridData = dummyData;
-                }
+                    }
                 this.normalizeScheduleData(this.dataManagerGridData);
             });
 
-        // this.dataManagerGridData = dummyData;
+        
     }
 
     normalizeScheduleData(dataManagerGridData) {

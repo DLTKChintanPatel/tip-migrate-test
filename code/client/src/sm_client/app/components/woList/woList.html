@@ -78,14 +78,22 @@
     </div>
 </div>
 
+<div class="form-horizontal" style="width: 600px;" ng-show="!vm.userData.isWebAdmin && !vm.userData.isSupplier">
+    <div class="form-group">
+        <div class="col-sm-2">
+            <button class="btn btn-primary ng-binding" ng-click="vm.openAddChartModal();">Add Chart</button>
+        </div>
+    </div>
+</div>
+
 <!-- <div class="container"> -->
     
         <!-- <div ng-repeat="item in vm.dashboardLayout" ng-class="{ 'row': $index%2===0 }"> -->
             <div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout">
-                    <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
-                        <icon class="fa fa-refresh"></icon>   
-                    </a>
-                <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.dashboardLayout.length > 1 && vm.userData.isWebAdmin">
+                <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
+                    <icon class="fa fa-refresh"></icon>   
+                </a>
+                <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin || this.userData.restrictSupplier == null">
                     <icon class="fa fa-times"></icon>   
                 </a>
                 <!-- <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.queryId">
@@ -98,7 +106,7 @@
                     <div ng-switch-when="NCBDD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>    
                 </div> -->
                 <div class="widget widget-chart white-bg padding-0 red-border-top">
-                    <div id="bar" dx-chart="vm.getBarChartOptions(item);"></div>
+                    <div id="bar" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(item);"></div>
                 </div>
             </div>
         <!-- </div> -->
@@ -245,6 +253,43 @@
                     <!-- <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addNewChart();" ng-class="{ 'disable-cursor': vm.isAddChartModalSubmitBtnDisabled() }" ng-disabled="vm.isAddChartModalSubmitBtnDisabled();">{{ vm.vari[0].ADD_CHART_BTN_TEXT }}</button> -->
                     <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addNewChartToDashboard();" ng-class="{ 'disable-cursor': vm.isAddChartToDashboardModalSubmitBtnDisabled() }" ng-disabled="vm.isAddChartToDashboardModalSubmitBtnDisabled();">{{ vm.vari[0].SAVE }}</button>
                     <button type="button" class="btn-sm" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="DrillDownModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <!-- <div class="modal-header">
+                <h5 class="modal-title">{{ vm.vari[0].REMOVE_CHART_TITLE }}</h5>
+            </div> -->
+            <div class="modal-body">
+                <div id="drillDownMiniChart" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(vm.lastClickedChart);"></div>
+                <table id="drilldownTable">
+                    <tr>
+                        <th 
+                            ng-repeat="header in vm.drilldownTable.headerDisplayKeys"
+                            ng-click="vm.sortDrillDownTable($index);"> 
+                            {{ header }}&nbsp;&nbsp;
+                            <i 
+                            class="make-invisible"
+                            ng-class="{ 
+                                'fa fa-sort-asc': vm.drilldownTable.currentSortOrder === 'asc', 
+                                'fa fa-sort-desc': vm.drilldownTable.currentSortOrder === 'desc', 
+                                'make-visible': vm.drilldownTable.currentSortColumn === vm.drilldownTable.headerFieldNames[$index] }">
+                            </i>
+                        </th>
+                    </tr>
+                    
+                    <tr ng-repeat = "record in vm.drilldownTable.tableRecords">
+                       <td ng-repeat="(key, value) in record">
+                           {{ value }}
+                        </td>
+                    </tr>
+                 </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

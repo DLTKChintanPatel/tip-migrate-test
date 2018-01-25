@@ -32,7 +32,9 @@ class AuditProcessController extends ComponentController{
             }
         }
 
+        this.setPwadmin(self)
     }
+
 
     setHeaderInfo(rowData, thisScope){
         if(rowData){
@@ -42,23 +44,107 @@ class AuditProcessController extends ComponentController{
             thisScope.businessUnit = rowData.businessUnit;
             thisScope.assignedTo = rowData.assignedTo;
             thisScope.dateAuditDue = rowData.scheduledDate;
-            this.domain.setSelectedListRow(rowData);
         }
-    }
-
-    clearHeaderInfo(thisScope){
-        thisScope.sequenceNumber = "";
-        thisScope.auditType = "";
-        thisScope.auditStatus = "";
-        thisScope.businessUnit = "";
-        thisScope.assignedTo = "";
-        thisScope.dateAuditDue = "";
     }
 
     navigateToIdentification(params) {
         this.$state.go('app.auditprocess.auditidentification', params);
     }
 
+    setPwadmin(self){
+        this.dataService.getAMPwadmin()
+        .then(data => {
+            $log.info('get AMPWADMMIN: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });
+            } else {
+                this.domain.setAmPwadmin(data.data);                
+            }
+
+        });
+    }
+
+    
+    canDeleteAudit(){
+        let disableDelete = true;
+        let params = this.domain.getAmPwadmin();
+        let selectedRow = this.domain.getSelectedListRow();
+        if(!this.isAmSchedulingDisabled){
+            if(params.alwDelStatWa == "T" && selectedRow.auditStatus == "W"){
+                disableDelete = false;
+            }
+            if(params.alwDelStatAll == "T"){
+                disableDelete = false;
+            }
+        }
+        return disableDelete;
+    }
+
+    deleteAudit(){
+        let selectedRow = this.domain.getSelectedListRow();
+        let query = this.domain.getQuery();
+
+        let params = {
+            amsn: selectedRow.amsn,
+            businessUnit: selectedRow.businessUnit,
+            queryType: query.queryType,
+            conditions: query.conditions
+        }
+
+        this.auditProcessService.deleteAudit(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                   this.reloadList(data);
+                }
+
+            });
+    }
+
+    reactivateAudit(){
+        let selectedRow = this.domain.getSelectedListRow();
+        let query = this.domain.getQuery();
+
+        let params = {
+            amsn: selectedRow.amsn,
+            businessUnit: selectedRow.businessUnit,
+            queryType: query.queryType,
+            conditions: query.conditions,
+            rStatus: query.rStatus
+        }
+
+        this.auditProcessService.reactivateAudit(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                   this.reloadList(data);
+                }
+
+            });
+    }
+
+    reloadList(data){
+        this.domain.clearAndInitiate();
+        this.domain.setAuditList(data.auditResponseDTO);
+        if(data.auditResponseDTO.length > 0 && data.auditResponseDTO.length-1 > this.domain.currentAuditRecordIndex-1){
+            this.domain.currentAuditRecordIndex--;
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+        }else if(data.length == 1){
+            this.domain.currentAuditRecordIndex == 0;
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+        }else{
+            this.domain.currentAuditRecordIndex = 0;
+        }
+
+        this.scope.$broadcast('AM_RELOAD');
+    }
+
+
+    //Schedule Audit
     scheduleAudit(){
         this.amTypeListGridConfig = this.getAmTypeListGridConfigs();
         this.auditProcessService.getAuditSchedulingTypeSelect(this.userData)
@@ -72,6 +158,7 @@ class AuditProcessController extends ComponentController{
                 }
 
             });
+
     }
 
     getAmTypeListGridConfigs() {
@@ -119,63 +206,80 @@ class AuditProcessController extends ComponentController{
         let dataGrid = getGridInstance(this.amTypeListGridContainer);
         let selectedRow = dataGrid.getSelectedRowsData();
 
-        // let newAuditParams = {
-        //     amsn: null,
-        //     assignedTo: null,
-        //     assignedToName: null,
-        //     auditApproved: null,
-        //     auditPerformedBy: null,
-        //     auditStatus: null,
-        //     auditType: null,
-        //     auditTypeRev: null,
-        //     auditperformedByName: null,
-        //     businessUnit: "ORA",
-        //     contract: null,
-        //     customerName: null,
-        //     customerNumber: null,
-        //     dateApproved: null,
-        //     dateCompleted: null,
-        //     dateStarted: null,
-        //     factoryCode: null,
-        //     inspBy: null,
-        //     inspByName: null,
-        //     isAuditViewOnly: false,
-        //     location: null,
-        //     passFail: null,
-        //     priorityRating: null,
-        //     programCode: null,
-        //     project: null,
-        //     revision: null,
-        //     scheduleComments: null,
-        //     scheduledDate: null,
-        //     siteCode: null,
-        //     summary: null,
-        //     supplier: null,
-        //     supplierName: null,
-        //     toBeAudited: null,
-        //     toBeAuditedName: null,
-        //     whoApproved: null
-        // }
+        let newAuditParams = {
+            amsn: null,
+            assignedTo: null,
+            assignedToName: null,
+            auditApproved: null,
+            auditPerformedBy: null,
+            auditStatus: null,
+            auditType: selectedRow[0].auditTypeCode,
+            auditTypeRev: selectedRow[0].typeRev,
+            auditperformedByName: null,
+            businessUnit: this.userData.businessUnit,
+            contract: null,
+            customerName: null,
+            customerNumber: null,
+            dateApproved: null,
+            dateCompleted: null,
+            dateStarted: null,
+            factoryCode: null,
+            inspBy: null,
+            inspByName: null,
+            isAuditViewOnly: false,
+            location: null,
+            passFail: null,
+            priorityRating: null,
+            programCode: null,
+            project: null,
+            revision: null,
+            scheduleComments: null,
+            scheduledDate: null,
+            siteCode: null,
+            summary: null,
+            supplier: null,
+            supplierName: null,
+            toBeAudited: null,
+            toBeAuditedName: null,
+            whoApproved: null
+        };
 
+        this.domain.setAuditResultsParams("");
         this.domain.setAmType(selectedRow[0]);
-        this.clearHeaderInfo(this.Scope);
-        //this.domain.setSelectedListRow(newAudit);
-        this.domain.setAuditIdentificationParams("");
-        this.$state.go('app.auditprocess.auditidentification');
+        this.domain.setSelectedListRow(null);
+        
+        let header = {
+            sequenceNumber: "",
+            auditType: selectedRow[0].auditTypeCode,
+            auditStatus: "W",
+            businessUnit: this.userData.businessUnit,
+            assignedTo: "",
+            dateAuditDue: ""
+        }
+
+        this.setHeaderInfo(header, this.Scope);
+        
+
+
+        this.domain.setAuditIdentificationParams(newAuditParams);
+        this.$state.go('app.auditprocess.auditidentification', newAuditParams);
 
     }
 
+    //navigation
     prevRecord(){
         if(this.domain.auditResults && this.domain.auditResults.length > 1 && this.domain.currentAuditRecordIndex > 0){
             this.domain.currentAuditRecordIndex--;
-            this.setHeaderInfo(this.domain.auditResults[this.domain.currentAuditRecordIndex],this.Scope);
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');
         }
     }
 
     nextRecord(){
         if(this.domain.auditResults && this.domain.auditResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.auditResults.length-1){
             this.domain.currentAuditRecordIndex++;
-            this.setHeaderInfo(this.domain.auditResults[this.domain.currentAuditRecordIndex],this.Scope);
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');
         }
 
     }
@@ -183,7 +287,8 @@ class AuditProcessController extends ComponentController{
     firstRecord(){
         if(this.domain.auditResults && this.domain.auditResults.length > 1){
             this.domain.currentAuditRecordIndex = 0;
-            this.setHeaderInfo(this.domain.auditResults[this.domain.currentAuditRecordIndex],this.Scope);
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');;
         }
 
     }
@@ -191,8 +296,36 @@ class AuditProcessController extends ComponentController{
     lastRecord(){
         if(this.domain.auditResults && this.domain.auditResults.length > 1){
             this.domain.currentAuditRecordIndex = this.domain.auditResults.length-1;
-            this.setHeaderInfo(this.domain.auditResults[this.domain.currentAuditRecordIndex],this.Scope);
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.scope.$broadcast('AM_RECORD_CHANGED');
         }
+    }
+ 
+
+    setRecord(record){
+        this.setHeaderInfo(record,this.Scope);
+        this.domain.setSelectedListRow(record);
+        this.domain.setAmType([]);
+        this.domain.setAuditIdentificationParams("");
+        this.domain.setAuditResultsParams("");
+    }
+
+
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        if(dateObj){
+            let date = new Date(dateObj);
+            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
+            return frmtDate;
+        }else{
+            return null;
+        }
+    }
+
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate) {
+        let date = new Date(strDate);
+        return date;
     }
 }
 

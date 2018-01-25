@@ -1106,6 +1106,10 @@ class DataService {
         return this.doPut('audit/getAuditIdentification', params);
     }
 
+    createOrUpdateAudit(params){
+        return this.doPut('audit/createOrUpdateAuditRecord', params);
+    }
+
     getAuditCriteria(params){
         return this.doPut('audit/getAuditResult', params);
     }
@@ -1150,6 +1154,18 @@ class DataService {
         return this.doPut('ca/getCATypesToGenerateCAFromAM', params);
     }
 
+    getAMPwadmin(){
+        return this.doPut('audit/getAmPwadmin');
+    }
+
+    deleteAudit(params){
+        return this.doPut('audit/deleteScheduledAudit', params)
+    }
+
+    reactivateAudit(params){
+        return this.doPut('audit/reactivateScheduledAudit', params);
+    }
+
     // Audit Scheduling Server Calls
     auditSchedulingQuery(params){
         return this.doPut('audit/amSchedulingGetList', params);        
@@ -1185,6 +1201,18 @@ class DataService {
 
     findMemoTextListAM(params){
         return this.doPut('audit/amObjectiveComments', params);
+    }
+
+    getLocationCodeList(params){
+        return this.doPut('find/getLocationCodesBasedOnModule', params);
+    }
+
+    getFactoryCodeList(params){
+        return this.doPut('find/getFactoryCodesBasedOnModule', params);
+    }
+
+    getFracasIdentifierList(params){
+        return this.doPut('find/getActiveorDeactiveFracasIdentifierList', params);
     }
 
     // setAmData(result){
@@ -1704,6 +1732,10 @@ class DataService {
         return this.doPut('sm/getSupplierSites', request);
     }
 
+    getSupplierDefaultContacts(params) {
+        return this.doPut('/sm/getDefaultInternalContacts', params);
+    }
+
     getCurrentRating(request){
         return this.doPut('SupplierPerformance/getCurrentRatings', request);
     }
@@ -2089,12 +2121,16 @@ class DataService {
         return this.doPut("dashboard/getChart", params);
     }
 
-    disableChart(params) {
+    deactivateChart(params) {
         return this.doPut("dashboard/disableChart", params);
     }
 
     saveChart(params) {
         return this.doPut("dashboard/saveChart", params);
+    }
+
+    updateChart(params) {
+        return this.doPut("dashboard/updateChart", params);
     }
 
     addChartToDashboard(params) {
@@ -2107,6 +2143,11 @@ class DataService {
 
     assignChartToDashboard(params) {
         return this.doPut("dashboard/assignChartToDashboard", params);
+    }
+
+    
+    addChartToDashboard(params) {
+        return this.doPut("dashboard/addChartToDashboard", params);
     }
 
     refreshChart(params) {
@@ -2130,7 +2171,7 @@ class DataService {
     }
 
     getAllCharts(params) {
-        return this.doPut("dashboard/getCharts", params);
+        return this.doPut("dashboard/listAllCharts", params);
     }
 
     getDashboardPreferencesForUserType(params) {
@@ -2139,6 +2180,18 @@ class DataService {
 
     getDataForDashboardChart(params) {
         return this.doPut("dashboard/loadChartData", params);
+    }
+
+    unlockSourceInspection(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('Si/unlockLogout', params);
+        } else {
+            return this.doPut('Si/unlock', params);
+        }
+    }
+
+    getDrillDownData(params) {
+        return this.doPut("dashboard/drillDown", params);
     }
 
     static factory($q, $http, restService) {

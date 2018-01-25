@@ -406,7 +406,45 @@ class SourceIdentificationController extends SourceInspectionController {
         }
     }
 
+    cleanup(eventType) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (super.getGoingToState() != "app.sourceinspection.sourceresults") {
+                    this.unlockInspection();
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockInspection(true);
+                doLogout = false;
+                break;
 
+        }
+        return doLogout;
+    }
+
+    unlockInspection(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "whoModified": this.userData.loginId,
+            "risn": this.siIdentificationData.risn
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockSourceInspection(params, cleanup);
+    }
 }
 
 export default SourceIdentificationController;

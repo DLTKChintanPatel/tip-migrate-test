@@ -294,6 +294,22 @@ getCaTypeListGridColumns(lang){
       return layout;
   }
 
+  getAuditToCaListGridColumns(lang){
+    let columns = [
+        {            
+            alignment: 'center',
+            dataField: 'canumber',
+            caption: lang.CA_NUMBER
+        }, 
+        {
+            alignment: 'center',
+            dataField: 'caStatus',
+            caption: lang.CA_STATUS
+        }
+    ];
+    return columns;
+  }
+
   static factory (dataService) {
     return new AuditResultService(dataService);
   }

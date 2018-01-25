@@ -16,6 +16,10 @@
                                 <input type="checkbox" class="mark-as-default-checkbox" ng-model="vm.isDefault" id="defaultQueryInQueryBuilder" disabled/>
                                 <label for="defaultQueryInQueryBuilder" class="mark-as-default-label"> {{ vm.lang.DEFAULT_QUERY }} </label>
                             </span>
+                            <div ng-hide="!vm.showActive" class="pull-right" >
+                                Active
+                                <input type="checkbox" class="form-check-input" ng-model="vm.isStatusActive" ng-init="vm.isStatusActive='A'" ng-true-value="'A'" ng-false-value="'I'">
+                            </div>
                         </div>
                     </h4>
                     
