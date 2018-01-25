@@ -50,7 +50,7 @@ public class GDashboardChartDAO extends BaseDAO {
     
     public void assignChart(GDashboardChart chart) {
         Session session = sessionFactory.getCurrentSession();
-        session.saveOrUpdate(chart);
+        session.update(chart);
         return;
     }
 
@@ -80,13 +80,24 @@ public class GDashboardChartDAO extends BaseDAO {
 
     public List<GDashboardChart> getInternalCharts(String loginId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDashboardChart.class);
+        
+        if (loginId == null) {
+            Criteria cr = session.createCriteria(GDashboardChart.class);
 
-        cr.add(
-                Restrictions.and(
-                        Restrictions.eq("rStatus", "Y"),
-                        Restrictions.eq("internalDashboard", "Y")));
-        return cr.list();
+            cr.add(
+                    Restrictions.and(
+                            Restrictions.eq("rStatus", "Y"),
+                            Restrictions.eq("internalDashboard", "Y")));
+            return cr.list();
+        
+        } else {
+            String sql = "select gc from GDashboardChart gc Join UserChart uc on  gc.gDashboardChartPK= uc.chartId "
+                    + "where gc.internalDashboard='Y' or uc.loginId=:loginId";
+            Query query = session.createQuery(sql);
+            query.setParameter("loginId", loginId);
+            return query.list();
+        }
+
     }
 
     public List<GDashboardChart> getSupplierCharts() {
@@ -150,7 +161,7 @@ public class GDashboardChartDAO extends BaseDAO {
         } catch (Exception e) {
             LOGGER.error("Eror creating chart clob", e);        
         }
-        return saveOrUpdate(dashboardChart);
+        return (Long)session.save(dashboardChart) > 0;
     }
 
     public List<String> getQueryTypes() {
