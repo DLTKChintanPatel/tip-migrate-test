@@ -78,6 +78,14 @@
     </div>
 </div>
 
+<div class="form-horizontal" style="width: 600px;" ng-show="!vm.userData.isWebAdmin && !vm.userData.isSupplier">
+    <div class="form-group">
+        <div class="col-sm-2">
+            <button class="btn btn-primary ng-binding" ng-click="vm.openAddChartModal();">Add Chart</button>
+        </div>
+    </div>
+</div>
+
 <!-- <div class="container"> -->
     
         <!-- <div ng-repeat="item in vm.dashboardLayout" ng-class="{ 'row': $index%2===0 }"> -->

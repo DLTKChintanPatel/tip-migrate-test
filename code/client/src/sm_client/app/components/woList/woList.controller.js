@@ -182,12 +182,25 @@ class WoListController extends ComponentController {
             chartId: this.newChartId,
             userType: this.getCurrentView()
         };
-        this
+
+        if (this.userData.isWebAdmin) {
+            this
             .woListService
             .assignChartToDashboard(params)
             .then(data => {
                 $log.info('assignChartToDashboard saved successfully');
             });
+        } else {
+            this
+            .woListService
+            .addChartToDashboard(params)
+            .then(data => {
+                $log.info('addChartToDashboard saved successfully');
+            });
+
+        }
+
+        
     }
 
     /*
@@ -217,7 +230,7 @@ class WoListController extends ComponentController {
     */
 
     isUserAllowedToUpdateDashboardPrefs() {
-        return this.userData.isWebAdmin ? true : false;
+        return this.userData.isWebAdmin || this.userData.restrictSupplier  === null ? true : false;
     }
 
     scrollToChart() {

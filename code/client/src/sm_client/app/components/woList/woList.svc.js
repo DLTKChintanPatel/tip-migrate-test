@@ -85,6 +85,10 @@ class WoListService {
         return this.dataservice.assignChartToDashboard(params).then(result => result.data);
     }
 
+    addChartToDashboard(params) {
+        return this.dataservice.addChartToDashboard(params).then(result => result.data);
+    }
+
     removeChartFromDashboard(params) {
         return this.dataservice.removeChartFromDashboard(params).then(result => result.data);
     }
