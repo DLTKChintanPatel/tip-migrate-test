@@ -131,6 +131,11 @@ public class DashboardController {
         return dashboardService.listAllcharts();
     }
     
+    @RequestMapping(value = "/dashboard/getDashboardPreferences", method = RequestMethod.PUT)
+    public @ResponseBody List<ChartDTO> getDashboardPreferences(@RequestBody DashboardQueryDTO request) {
+        return dashboardService.getDashboardPreferences(request.getUserType());
+    }
+    
     @RequestMapping(value = "/dashboard/disableChart", method = RequestMethod.PUT)
     public @ResponseBody boolean disableChart(@RequestBody DashboardQueryDTO request) {
     	return dashboardService.disableChart(request.getChartId());
@@ -144,10 +149,7 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)
 	public @ResponseBody boolean removeChartFromDashboard(@RequestBody DashboardQueryDTO request) {
-		return dashboardService.removeChartFromDashboard(userInfo.getLoginId(), request.getChartId(),
-				!"INTERNAL".equalsIgnoreCase(request.getUserType()),
-				"INTERNAL".equalsIgnoreCase(request.getUserType()));
-
+            return dashboardService.removeChartFromDashboard(userInfo.getLoginId(), request);
 	}
     
     @RequestMapping(value = "/dashboard/assignChartToDashboard", method = RequestMethod.PUT)
@@ -164,11 +166,6 @@ public class DashboardController {
     @RequestMapping(value = "/dashboard/loadChartData", method = RequestMethod.PUT)
     public @ResponseBody List<Map<String, Object>> loadChartData(@RequestBody DashboardQueryDTO request) {
         return dashboardService.loadChartData(request.getChartId());
-    }
-    
-    @RequestMapping(value = "/dashboard/getDashboardPreferences", method = RequestMethod.PUT)
-    public @ResponseBody List<ChartDTO> getDashboardPreferences(@RequestBody DashboardQueryDTO request) {
-        return dashboardService.getDashboardPreferences(request.getUserType());
     }
     
     @RequestMapping(value = "/dashboard/drillDown", method = RequestMethod.PUT)

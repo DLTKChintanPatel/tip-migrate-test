@@ -120,17 +120,40 @@ public class DashboardService {
     }
     
     public List<DashboardResponseDTO> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
-        List<GDashboardChart> charts = Lists.newArrayList();
-        if (getSupplierCharts) {
-            charts = gDashboardChartDAO.getSupplierCharts(loginId);
-            } else if (getInternalCharts) {
-            charts = gDashboardChartDAO.getInternalCharts(loginId);
-        } else {
-            charts = gDashboardChartDAO.getCharts(false);
+        return gDashboardChartDAO.getCharts(false)
+                .stream()
+                .map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
+    }
+    
+    public List<ChartDTO> getDashboardPreferences (String userType) {
+        List<ChartDTO> response = Lists.newArrayList();
+        ChartDTO chartInfo = new ChartDTO();
+        
+        if ("INTERNAL".equals(userType) || "WEB_ADMIN".equals(userType)) {
+            chartInfo.setUserType("INTERNAL");
+            
+            chartInfo.setPrefDetails(
+                    gDashboardChartDAO.getInternalCharts("INTERNAL".equals(userType) ? userInfo.getLoginId() : null)
+                            .stream()
+                            .map(chart -> generateResponseDTO(chart))
+                            .collect(Collectors.toList()));
+            response.add(chartInfo);
+        } 
+        
+        if ("SUPPLIER".equals(userType) || "WEB_ADMIN".equals(userType)) {
+            
+            chartInfo.setUserType("SUPPLIER");
+            chartInfo.setPrefDetails(
+                    gDashboardChartDAO.getSupplierCharts()
+                            .stream()
+                            .map(chart -> generateResponseDTO(chart))
+                            .collect(Collectors.toList()));
+            response.add(chartInfo);
         }
         
-        return charts.stream().map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
+        return response;
     }
+    
     
     public void assignChartToDashboard(String loginId, DashboardQueryDTO request) {
         
@@ -167,47 +190,25 @@ public class DashboardService {
         return result > 0;
     }
     
-    public boolean removeChartFromDashboard(String loginId, Long chartId, boolean removeFromSupplier, boolean removeFromInternal){
-        return gDashboardChartDAO.removeChartFromDashboard(loginId, chartId, removeFromInternal, removeFromSupplier);
+    public boolean removeChartFromDashboard(String loginId, DashboardQueryDTO request){
+        if ("INTERNAL".equalsIgnoreCase(request.getUserType())) {
+            return gDashboardChartDAO.removeChartFromDashboard(
+                    userInfo.getLoginId(), 
+                    request.getChartId(), 
+                    false, 
+                    true);
+            
+        } else if ("SUPPLIER".equalsIgnoreCase(request.getUserType())) {
+            return gDashboardChartDAO.removeChartFromDashboard(
+                    userInfo.getLoginId(), 
+                    request.getChartId(), 
+                    true, 
+                    false);
+        } else {
+            return gDashboardChartDAO.removeFromUserChart(userInfo.getLoginId(), request.getChartId());
+        }
+        
     }
-    
-//    public List<ChartDTO> loadCharts(String userType, String loginId) {
-//
-//        List<GDashboardChart> charts;
-//        if (userType.equals("INTERNAL")) {
-//            charts = gDashboardChartDAO.getCharts(loginId, "N", "Y");
-//        } else {
-//            charts = gDashboardChartDAO.getCharts(loginId, "Y", "N");
-//        }
-//        
-////        charts.stream()
-////                .map(chart -> loadChartData(chart.getQueryId(),chart.getChart()))
-////                .map(value -> generateChartData(value))
-////                .collect(Collectors.toList());
-//        
-//        List<ChartDTO> chartDTOlist = new ArrayList<>();
-//        ChartDTO chartDTO = null;
-//        for (GDashboardChart chart : charts) {
-//            List<GDashboardValueWeb> dashboardValueWeb = loadChartData(chart.getQueryId(), chart.getChart());
-//            chartDTO = new ChartDTO();
-//            chartDTO.setChartName(chart.getChartName());
-//            Map<Date, Long> chartMap = new HashMap<>();
-//            for (GDashboardValueWeb gDashboardValueWeb : dashboardValueWeb) {
-//                chartMap.put(gDashboardValueWeb.getSnapshotDatetime(), gDashboardValueWeb.getValue());
-//            }
-//            chartDTO.setData(chartMap);
-//            chartDTO.setChart(chart.getChart());
-//            chartDTO.setDateModified(chart.getDateModified());
-//            chartDTO.setQueryId(chart.getQueryId());
-//            chartDTO.setChartId(chart.getChartId());
-//            chartDTO.setrStatus(chart.getrStatus());
-//            chartDTO.setInternalDashboard(chart.isInternalDashboard());
-//            chartDTO.setSupplierDashboard(chart.isSupplierDashboard());
-//            chartDTOlist.add(chartDTO);
-//        }
-//
-//        return chartDTOlist;
-//    }
 
     public List<Map<String, Object>> formatChartData(List<GDashboardValueWeb> values) {
         List<Map<String, Object>> response = Lists.newArrayList();
@@ -237,34 +238,6 @@ public class DashboardService {
         return Lists.newArrayList();
     }
     
-    public List<ChartDTO> getDashboardPreferences (String userType) {
-        List<ChartDTO> response = Lists.newArrayList();
-        if ("INTERNAL".equals(userType) || "WEB_ADMIN".equals(userType)) {
-            ChartDTO chartInfo = new ChartDTO();
-            chartInfo.setUserType("INTERNAL");
-            chartInfo.setPrefDetails(
-                    gDashboardChartDAO.getInternalCharts(userType)
-                            .stream()
-                            .map(chart -> generateResponseDTO(chart))
-                            .collect(Collectors.toList()));
-            response.add(chartInfo);
-        } 
-        
-        if ("SUPPLIER".equals(userType) || "WEB_ADMIN".equals(userType)) {
-            ChartDTO chartInfo = new ChartDTO();
-            chartInfo.setUserType("SUPPLIER");
-            chartInfo.setPrefDetails(
-                    gDashboardChartDAO.getSupplierCharts(userType)
-                            .stream()
-                            .map(chart -> generateResponseDTO(chart))
-                            .collect(Collectors.toList()));
-            response.add(chartInfo);
-        }
-        
-        return response;
-    }
-    
-    
     public List<GDashboardValueWeb> loadChartValues(long itemId, Clob chart) {
         // Read bean from database based on itemId and possibly chart id
         List<GDashboardValueWeb> gDashboardValueWebList = null;
@@ -282,7 +255,6 @@ public class DashboardService {
         }
         gDashboardValueWebList = gDashboardUserWebDAO.getgDashboardValueWeb(itemId, yAxisField);
 
-        
         return gDashboardValueWebList;
     }
 
@@ -428,17 +400,20 @@ public class DashboardService {
         try {
             String clob = record.getDrilldownValue().getSubString(1, (int)record.getDrilldownValue().length());
             LOGGER.info("Clob : " + clob);
-            Map<String, Object> data = new ObjectMapper().readValue(clob, HashMap.class);
+            List<List<Object>> data = new ObjectMapper().readValue(clob, ArrayList.class);
             LOGGER.info(data);
             
+            String fieldName = record.getFieldName().split("[.]")[1];
+            
             List<Map<String, Object>> entries = Lists.newArrayList();
-            for(Map.Entry<String, Object> entry : data.entrySet()) {
+            for(List<Object> entry : data) {
                 Map<String, Object> dataMap = Maps.newHashMap();
-                dataMap.put(record.getFieldName(), entry.getKey());
-                dataMap.put("Count", entry.getValue());
+                dataMap.put(fieldName, entry.get(0));
+                dataMap.put("Count", entry.get(1));
                 
                 entries.add(dataMap);
             }
+
             response.setData(entries);
             
 //            response.setData(data.entrySet()

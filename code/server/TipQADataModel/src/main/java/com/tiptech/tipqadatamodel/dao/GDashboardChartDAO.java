@@ -54,22 +54,27 @@ public class GDashboardChartDAO extends BaseDAO {
         return;
     }
 
-    public boolean removeChartFromDashboard(String loginId, Long chartId, boolean removeFromInternal, boolean removeFromSupplier) {
+    public boolean removeChartFromDashboard(String loginId, Long chartId, boolean removeForSupplier, boolean removeForInternal) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("update GDashboardChart gc set ");
-        if (removeFromInternal) {
-            sql.append("gc.internalDashboard='N' ");
-        }
-        if (removeFromSupplier) {
+        sql.append("UPDATE GDashboardChart gc SET ");
+        if (removeForSupplier) {
             sql.append("gc.supplierDashboard = 'N' ");
         }
-        sql.append(", gc.rStatus = 'N' ");
-        sql.append("where gc.chartId = :chartId AND gc.whoModified = :loginId");
+        
+        if (removeForInternal) {
+            if (removeForSupplier) {
+                sql.append(" , ");
+            }
+            sql.append(" gc.internalDashboard = 'N' ");
+        }
+        
+        sql.append(", dateModified = :dateModified");
+        sql.append(" WHERE chartId = :chartId AND whoModified = :loginId");
         Query query = session.createQuery(sql.toString());
         query.setParameter("chartId", chartId);
         query.setParameter("loginId", loginId);
-
+        query.setParameter("dateModified",utilDAO.getDBCurrentDate());
         return query.executeUpdate() > 0;
     }
 
@@ -80,13 +85,11 @@ public class GDashboardChartDAO extends BaseDAO {
         cr.add(
                 Restrictions.and(
                         Restrictions.eq("rStatus", "Y"),
-                        Restrictions.or(
-                                Restrictions.eq("whoModified", loginId),
-                                Restrictions.eq("internalDashboard", "Y"))));
+                        Restrictions.eq("internalDashboard", "Y")));
         return cr.list();
     }
 
-    public List<GDashboardChart> getSupplierCharts(String loginId) {
+    public List<GDashboardChart> getSupplierCharts() {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDashboardChart.class);
 
@@ -193,7 +196,14 @@ public class GDashboardChartDAO extends BaseDAO {
     }
     
     public Long addChartMapping(UserChart userChart) {
+        return (Long)sessionFactory.getCurrentSession().save(userChart);
+    }
+    
+    public boolean removeFromUserChart(String loginId, Long chartId) {
         Session session = sessionFactory.getCurrentSession();
-        return (Long) session.save(userChart);
+        Query query = session.createQuery("DELETE FROM UserChart uc WHERE uc.loginId=:loginId AND chartId=:chartId");
+        query.setParameter("loginId", loginId);
+        query.setParameter("chartId", chartId);
+        return query.executeUpdate() > 0;
     }
 }
