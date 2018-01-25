@@ -1,8 +1,8 @@
 <div class="row">
-        <div class="col-md-6"> {{ 'CHART_WIZARD' || vm.vari[0].CHART_WIZARD }}</div>
+        <div class="col-md-6"> {{ vm.vari[0].CHART_WIZARD }}</div>
         <div class="col-md-6">
             <button class="btn btn-primary btn-md pull-right" type="button" ng-click="vm.addChartMethod()">
-                <i class="fa fa-plus"></i> &nbsp;&nbsp;{{ 'NEW_CHART' || vm.vari[0].NEW_CHART }}
+                <i class="fa fa-plus"></i> &nbsp;&nbsp;{{ vm.vari[0].NEW_CHART }}
             </button>
         </div>
     </div>
@@ -21,7 +21,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ 'EDIT_CHART' || vm.vari[0].EDIT_CHART }}</h5>
+                <h5 class="modal-title">{{ vm.vari[0].EDIT_CHART }}</h5>
             </div>
             <div class="modal-body">
                 <!-- {{ 'EDIT_DATASET' || vm.vari[0].EDIT_DATASET }} -->
@@ -41,22 +41,22 @@
                 </form> -->
                 <form class="chartDetails">
                     <div class="form-group col-md-4">
-                        <label for="datasetName" class="label-block"> {{ 'CHART_NAME' || vm.vari[0].CHART_NAME }} </label>
+                        <label for="datasetName" class="label-block"> {{ vm.vari[0].CHART_NAME }} </label>
                         <input type="text" class="form-control" ng-model="vm.addChart.chartName">
                     </div>
                     <div class="form-group col-md-4">
-                            <label for="dataSource" class="label-block"> {{ 'CHART_TYPE' || vm.vari[0].CHART_TYPE }} </label>
+                            <label for="dataSource" class="label-block"> {{ vm.vari[0].CHART_TYPE }} </label>
                             <select class="form-control" ng-model="vm.addChart.chartType" ng-options="option.value as option.displayLabel for option in vm.chartTypes"></select>
                         </div>
                     <div class="form-group col-md-4">
-                        <label for="dataSource" class="label-block"> {{ 'DATASET' || vm.vari[0].DATASET }} </label>
+                        <label for="dataSource" class="label-block"> {{ vm.vari[0].DATASET }} </label>
                         <select class="form-control" ng-model="vm.addChart.queryId" ng-change="vm.onChangeOfDataset(option);" ng-options="option.itemId as option.description for option in vm.queries"></select>
                     </div>
                 </form>
                 <hr/>
                 <form class="chartDetails">
                     <div class="form-group col-md-4">
-                        <label for="xAxis" class="label-block"> {{ 'X_AXIS' || vm.vari[0].X_AXIS }} </label>
+                        <label for="xAxis" class="label-block"> {{ vm.vari[0].X_AXIS }} </label>
                         <select class="form-control" ng-disabled="true" ng-model="vm.addChart.xAxis" ng-options="option.value as option.displayLabel for option in vm.xAxisData"></select>
                     </div>
                     <div class="form-group col-md-offset-8"></div>
@@ -64,7 +64,7 @@
                 <hr/>
                 <form class="chartDetails">
                     <div class="form-group col-md-4 ">
-                        <label for="yAxis" class="label-block"> {{ 'Y_AXIS' || vm.vari[0].Y_AXIS }} </label>
+                        <label for="yAxis" class="label-block"> {{ vm.vari[0].Y_AXIS }} </label>
                         <select class="form-control" ng-model="vm.addChart.yAxis" ng-options="option.id as option.displayKey for option in vm.fieldsForYAxisDropDown"></select>
                     </div>
                     <div class="form-group col-md-offset-8"></div>
@@ -83,11 +83,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ 'DELETE_CHART_TITLE' || vm.vari[0].DELETE_CHART_TITLE }}</h5>
+                <h5 class="modal-title">{{ vm.vari[0].DELETE_CHART_TITLE }}</h5>
             </div>
             <div class="modal-body">
                 <div class="padding-sevenpx">
-                        {{ 'DELETE_CHART_DESCRIPTION' || vm.vari[0].DELETE_CHART_DESCRIPTION }}
+                        {{ vm.vari[0].DELETE_CHART_DESCRIPTION }}
                 </div>
             </div>
             <div class="modal-footer">

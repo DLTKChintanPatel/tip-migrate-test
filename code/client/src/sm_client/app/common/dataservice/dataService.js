@@ -2129,6 +2129,11 @@ class DataService {
         return this.doPut("dashboard/assignChartToDashboard", params);
     }
 
+    
+    addChartToDashboard(params) {
+        return this.doPut("dashboard/addChartToDashboard", params);
+    }
+
     refreshChart(params) {
         return this.doPut("dashboard/refreshChart", params);
     }
@@ -2150,7 +2155,7 @@ class DataService {
     }
 
     getAllCharts(params) {
-        return this.doPut("dashboard/getCharts", params);
+        return this.doPut("dashboard/listAllCharts", params);
     }
 
     getDashboardPreferencesForUserType(params) {
@@ -2167,6 +2172,10 @@ class DataService {
         } else {
             return this.doPut('Si/unlock', params);
         }
+    }
+
+    getDrillDownData(params) {
+        return this.doPut("dashboard/drillDown", params);
     }
 
     static factory($q, $http, restService) {
