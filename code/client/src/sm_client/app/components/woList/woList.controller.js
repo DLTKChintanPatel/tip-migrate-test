@@ -355,16 +355,27 @@ class WoListController extends ComponentController {
     }
 
     removeChartFromDashboard() {
-        // if (!this.canRemoveChart()) {
-        //     return;
-        // }
+        if (!this.isUserAllowedToUpdateDashboardPrefs()) {
+            return;
+        }
         var chartToBeRemoved = this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
-        this.woListService.removeChartFromDashboard({
-            chartId: chartToBeRemoved[0].chartId,
-            userType: this.currentUserType
-        }).then(data => {
-            
-        });
+        
+        if (this.userData.isWebAdmin) {
+            this.woListService.removeChartFromDashboard({
+                chartId: chartToBeRemoved[0].chartId,
+                userType: this.currentUserType
+            }).then(data => {
+                
+            });
+        } else {
+            this.woListService.removeChartFromDashboard({
+                chartId: chartToBeRemoved[0].chartId
+            }).then(data => {
+                
+            });
+        }
+        
+        
         this.currChartToBeRemoved = null;
         // this.saveNewLayoutPreference();
     }
