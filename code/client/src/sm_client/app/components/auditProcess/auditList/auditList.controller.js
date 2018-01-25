@@ -176,10 +176,15 @@ class AuditListController extends AuditProcessController {
                 if (data.data.message) {
                     this.$state.go('error', { data: data.data.message });
                 }
+                this.domain.clearAndInitiate();
+                this.domain.setQuery(params);
                 this.auditListGridData = data.data.auditResponseDTO;
                 if (this.auditListGridData) {
                     this.domain.setAuditList(this.auditListGridData);
-                    this.domain.setQuery(params);
+                    if(this.auditListGridData.length > 1){
+                        this.setRecord(this.auditListGridData[0]);
+                    }
+                    else{this.clearHeaderInfo(this.parentScope);}
                 }
                 $log.info('RESULTS: ', this.auditListGridData);
             });
