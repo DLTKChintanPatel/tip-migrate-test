@@ -15,6 +15,9 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private Boolean isCreateApprovalGroup;
     private String locateCode;
     private Boolean enableApprovalByLocateCode;
+    private String groupId;
+    private String NA;
+    private Long asmntOrder;
 
     public String getNextState() {
         return nextState;
@@ -32,4 +35,52 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
         this.currentState = currentState;
     }
 
-}}
+    public Boolean getIsCreateApprovalGroup() {
+        return isCreateApprovalGroup;
+    }
+
+    public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
+        this.isCreateApprovalGroup = isCreateApprovalGroup;
+    }
+
+    public String getLocateCode() {
+        return locateCode;
+    }
+
+    public void setLocateCode(String locateCode) {
+        this.locateCode = locateCode;
+    }
+
+    public Boolean getEnableApprovalByLocateCode() {
+        return enableApprovalByLocateCode;
+    }
+
+    public void setEnableApprovalByLocateCode(Boolean enableApprovalByLocateCode) {
+        this.enableApprovalByLocateCode = enableApprovalByLocateCode;
+    }
+
+    public String getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
+    }
+
+    public String getNA() {
+        return NA;
+    }
+
+    public void setNA(String NA) {
+        this.NA = NA;
+    }
+
+    public Long getAsmntOrder() {
+        return asmntOrder;
+    }
+
+    public void setAsmntOrder(Long asmntOrder) {
+        this.asmntOrder = asmntOrder;
+    }
+
+}

@@ -2523,7 +2523,7 @@ public class NonconformanceService {
         }
         List<NcApprovals> approvalGroups = null;
         if(!isNull(dispositionList) && !dispositionList.isEmpty()){
-            approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList, aNonconformance.getNcType(), dispositionList, req.getLocateCode(),req.getEnableApprovalByLocateCode());
+            approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList, aNonconformance.getNcType(), dispositionList, req.getLocateCode(), req.getEnableApprovalByLocateCode());
         }
         
         if(ncTypeHistObj.getBypassStatusWa().equals("F") && (isNull(approvalGroups)|| approvalGroups.isEmpty())){
