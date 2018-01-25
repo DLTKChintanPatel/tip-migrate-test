@@ -284,11 +284,11 @@ class ChartWizardController extends ComponentController {
             {
                 displayLabel: 'Bar',
                 value: 'bar'
-            }/* ,
+            },
             {
                 displayLabel: 'Line',
                 value: 'line'
-            } */
+            }
         ];
     }
 

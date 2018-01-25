@@ -378,7 +378,7 @@ class WoListController extends ComponentController {
             commonSeriesSettings: {
                 argumentField: "Time",
                 valueField: "xAxisField",
-                type: "bar",
+                type: chartDetails.chartType || "bar",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
                 label: {
@@ -394,18 +394,18 @@ class WoListController extends ComponentController {
             //     valueField: "xAxisField",
             //     name: "Legend Here"
             // },
-            seriesTemplate: {
-                nameField: "Time"
-            },
+            // seriesTemplate: {
+            //     nameField: "Time"
+            // },
             valueAxis: {
                 title: {
-                    text: chartDetails.yAxisLabel
+                    text: chartDetails.yAxisLabel || ''
                 }/* ,
                 position: "left" */
             },
             argumentAxis: {
                 title: {
-                    text: chartDetails.xAxisLabel
+                    text: chartDetails.xAxisLabel || ''
                 }
             },
             title: chartDetails.chartName || "CHART",
@@ -441,6 +441,17 @@ class WoListController extends ComponentController {
                     });
             }
         };
+
+        if (chartDetails.chartType === 'line') {
+            barChartOptions.series = { 
+                argumentField: "Time", 
+                valueField: "xAxisField" 
+            };
+        } else {
+            barChartOptions.seriesTemplate = {
+                nameField: "Time"
+            };
+        }
 
         return barChartOptions;
     }
