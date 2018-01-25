@@ -433,7 +433,7 @@ class WoListController extends ComponentController {
                     })
                     .then(data => {
                         self.drilldownTable.headerFieldNames = data.headers;
-                        self.drilldownTable.headerDisplayLabels = data.displayLabels;
+                        self.drilldownTable.headerDisplayKeys = data.displayKeys;
                         self.drilldownTable.tableRecords = data.data;
                         self.sortDrillDownTable(self.drilldownTable.headerFieldNames[0]);
 

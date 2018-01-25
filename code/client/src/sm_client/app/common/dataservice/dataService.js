@@ -2171,7 +2171,7 @@ class DataService {
     }
 
     getDrillDownData(params) {
-        return this.doPut("dashboard/drilldown", params);
+        return this.doPut("dashboard/drillDown", params);
     }
 
     static factory($q, $http, restService) {

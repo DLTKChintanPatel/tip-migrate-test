@@ -90,9 +90,9 @@
     
         <!-- <div ng-repeat="item in vm.dashboardLayout" ng-class="{ 'row': $index%2===0 }"> -->
             <div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout">
-                    <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
-                        <icon class="fa fa-refresh"></icon>   
-                    </a>
+                <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
+                    <icon class="fa fa-refresh"></icon>   
+                </a>
                 <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin">
                     <icon class="fa fa-times"></icon>   
                 </a>
@@ -264,10 +264,11 @@
                 <h5 class="modal-title">{{ vm.vari[0].REMOVE_CHART_TITLE }}</h5>
             </div> -->
             <div class="modal-body">
+                <!-- <div id="bar" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(vm.dashboardLayout[0]);"></div> -->
                 <table id="drilldownTable">
                     <tr>
                         <th 
-                            ng-repeat="header in vm.drilldownTable.headerDisplayLabels"
+                            ng-repeat="header in vm.drilldownTable.headerDisplayKeys"
                             ng-click="vm.sortDrillDownTable($index);"> 
                             {{ header }}&nbsp;&nbsp;
                             <i 

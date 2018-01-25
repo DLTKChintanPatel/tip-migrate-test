@@ -118,7 +118,7 @@ class WoListService {
         //         }
         //     ],
         //     headers: [ 'column1', 'column2' ],
-        //     displayLabels: [ 'Column One', 'Column Two' ]
+        //     displayKeys: [ 'Column One', 'Column Two' ]
         // };
         // // return dummyData;
         // return {
