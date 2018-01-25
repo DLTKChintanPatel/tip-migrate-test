@@ -1716,6 +1716,10 @@ class DataService {
         return this.doPut('sm/getSupplierSites', request);
     }
 
+    getSupplierDefaultContacts(params) {
+        return this.doPut('/sm/getDefaultInternalContacts', params);
+    }
+
     getCurrentRating(request){
         return this.doPut('SupplierPerformance/getCurrentRatings', request);
     }
