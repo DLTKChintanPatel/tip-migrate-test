@@ -52,62 +52,62 @@ public class LicenseService {
         boolean isLogout = licenseRequestDTO.getIsLogout();
 
         Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
+//        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
                
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
-        if (!StringHelper.isNullorEmpty(resp)) {  //Error
-            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            licenseResponseDTO.setMessage(resp);
-            return licenseResponseDTO;
-        }
+//        resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
+//        if (!StringHelper.isNullorEmpty(resp)) {  //Error
+//            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//            licenseResponseDTO.setMessage(resp);
+//            return licenseResponseDTO;
+//        }
 
-        if(!this.checkModuleLicense(moduleId, licenseInfo)){
-            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            resp = String.format("You don't have license to use TIPQA "+moduleId);
-            licenseResponseDTO.setMessage(resp);
-            return licenseResponseDTO;
-        }
+//        if(!this.checkModuleLicense(moduleId, licenseInfo)){
+//            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//            resp = String.format("You don't have license to use TIPQA "+moduleId);
+//            licenseResponseDTO.setMessage(resp);
+//            return licenseResponseDTO;
+//        }
                   
         //1. The application shall warn user when license has reached the expiration date.
-        if (licenseInfo.isExpired()) {  //Warning and continue
-            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
-            resp = String.format("Warning: License is expired, Expiration date: %1s", licenseInfo.qaLicense.expiration);
-            licenseResponseDTO.setMessage(resp);
-            //let it continue with warning
-        }
+//        if (licenseInfo.isExpired()) {  //Warning and continue
+//            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
+//            resp = String.format("Warning: License is expired, Expiration date: %1s", licenseInfo.qaLicense.expiration);
+//            licenseResponseDTO.setMessage(resp);
+//            //let it continue with warning
+//        }
 
         //UserAlreadyLoggedIn
-        licenseInfo.setUserAlreadyLoggedIn(licenseDAO.getUserAlreadyLoggedIn(loginId, client, moduleId));
+//        licenseInfo.setUserAlreadyLoggedIn(licenseDAO.getUserAlreadyLoggedIn(loginId, client, moduleId));
 
         //6. User Count Exceeded
-        licenseInfo.setUserCount(licenseDAO.getUserCount(moduleId));
-        if (licenseInfo.isUserCountExceeded()) {  //Error
-            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            resp = String.format("User Count Exceeded");
-            licenseResponseDTO.setMessage(resp);
-            return licenseResponseDTO;
-        }
+//        licenseInfo.setUserCount(licenseDAO.getUserCount(moduleId));
+//        if (licenseInfo.isUserCountExceeded()) {  //Error
+//            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//            resp = String.format("User Count Exceeded");
+//            licenseResponseDTO.setMessage(resp);
+//            return licenseResponseDTO;
+//        }
 
         //Get Computer Count for a LoginId
-        licenseInfo.setComputerCount(licenseDAO.getComputerCount(loginId, moduleId));
+//        licenseInfo.setComputerCount(licenseDAO.getComputerCount(loginId, moduleId));
 
         //Get overgae count
-        licenseInfo.setOverageCount(licenseDAO.getOverageCount((int)Math.round(licenseInfo.qaLicense.modSeats * 1.2)));  //20% buffer
+//        licenseInfo.setOverageCount(licenseDAO.getOverageCount((int)Math.round(licenseInfo.qaLicense.modSeats * 1.2)));  //20% buffer
         
         //6.  The application shall display a warning message for every user that exceeds license count, adding a 3 second delay per user over the license count, up to a 10% buffer
         //7.  The application shall add a 1 min delay to the warning message per user exceeding the 10% buffer 
         //8.  The application shall block all users over the licensed user count from entering the system if licensed user count has been exceeded by 20% 3 times in a month (measured in days)
-        if (licenseInfo.isOverageCountExceeded()) {  //Warning with delay count and continue
-            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
-            resp = String.format("Overage Count Exceeded");
-            licenseResponseDTO.setMessage(resp);
-            licenseResponseDTO.setOverageDelayInSeconds(licenseInfo.getOverageDelayInSeconds());
-            //let it continue with warning and delay
-        }
+//        if (licenseInfo.isOverageCountExceeded()) {  //Warning with delay count and continue
+//            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
+//            resp = String.format("Overage Count Exceeded");
+//            licenseResponseDTO.setMessage(resp);
+//            licenseResponseDTO.setOverageDelayInSeconds(licenseInfo.getOverageDelayInSeconds());
+//            //let it continue with warning and delay
+//        }
 
         //Sync up the G_AUDIT: Insert or Update on login, Delete on logout
         if (!licenseDAO.syncAudit(client, moduleId, loginId, businessUnit, isLogout)) {
@@ -128,18 +128,18 @@ public class LicenseService {
         String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
         boolean isLogout = licenseRequestDTO.getIsLogout();
         Boolean isVersionAbove77 = this.isVersionAbove77(qaVersion);     
-        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
+//        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
         
         //Before removing GAudit, verify License Validity by checking for matching Version and CompanyId. 
         // Also verify Modbit for pre-7.8 version since there is no encryption
-        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, isVersionAbove77);
-        if (!StringHelper.isNullorEmpty(resp)) {  //Error
-            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            licenseResponseDTO.setMessage(resp);
-            return licenseResponseDTO;
-        }
+//        resp = licenseInfo.verifyLicenseValidity(qaVersion, false, isVersionAbove77);
+//        if (!StringHelper.isNullorEmpty(resp)) {  //Error
+//            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//            licenseResponseDTO.setMessage(resp);
+//            return licenseResponseDTO;
+//        }
         
         //Sync up the G_AUDIT: Delete on logout
         if (!licenseDAO.syncAudit(client, moduleId, loginId, businessUnit, isLogout)) {
