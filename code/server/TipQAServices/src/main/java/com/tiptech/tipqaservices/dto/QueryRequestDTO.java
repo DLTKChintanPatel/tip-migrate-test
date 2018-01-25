@@ -12,6 +12,7 @@ package com.tiptech.tipqaservices.dto;
 public class QueryRequestDTO {
     private String queryType;
     private String conditions;
+    private String rStatus;
     
     public QueryRequestDTO() {
     }
@@ -36,5 +37,12 @@ public class QueryRequestDTO {
     public void setConditions(String conditions) {
         this.conditions = conditions;
     }
-    
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
 }

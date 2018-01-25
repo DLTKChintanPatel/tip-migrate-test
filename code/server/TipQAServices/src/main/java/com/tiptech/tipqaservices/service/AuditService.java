@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
+import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
@@ -72,6 +73,7 @@ import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
@@ -376,7 +378,7 @@ public class AuditService {
          
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions, req.getrStatus());
         List<AuditListResultDTO> resultList = new ArrayList<>();
         
         for(AuditListResultDTO audit: tempList){
@@ -418,7 +420,7 @@ public class AuditService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions, null);
         List<AuditListResultDTO> resultList = new ArrayList<>();
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
@@ -643,7 +645,7 @@ public class AuditService {
             amRecordAndDesc.setAdd1((String) temp[62]);
             amRecordAndDesc.setContract((String) temp[63]);
             amRecordAndDesc.setPriorityRating((String) temp[64]);
-            if ( ((String) temp[65]).equals(" ") ) {
+            if(!StringHelper.isNullorEmpty(((String)temp[65]))){
                 amRecordAndDesc.setAssignedToName(utilDAO.loginOrGroup((String)temp[24], (String)temp[31]));
             } else {
                 amRecordAndDesc.setAssignedToName((String) temp[65]);
@@ -1628,11 +1630,27 @@ public class AuditService {
     }
     
     public AuditListResponseDTO deleteScheduledAudit(AmDeleteScheduledAuditRequestDTO request){
-        
         auditDAO.deleteScheduledAudit(request.getAmsn(), request.getBusinessUnit());
-
-        AuditListResponseDTO response = getAuditList();
+        QueryRequestDTO query = new QueryRequestDTO();
+        query.setConditions(request.getConditions());
+        query.setQueryType(request.getQueryType());
+        AuditListResponseDTO response = queryAuditList(query);
         return response;
+    }
+    
+    public AuditListResponseDTO reactivateScheduledAudit(AmReactivateScheduledAuditRequestDTO request){
+        auditDAO.reactivateScheduledAudit(request.getAmsn(), request.getBusinessUnit());
+        QueryRequestDTO query = new QueryRequestDTO();
+        query.setConditions(request.getConditions());
+        query.setQueryType(request.getQueryType());
+        query.setrStatus(request.getrStatus());
+        AuditListResponseDTO response = queryAuditList(query);
+        return response;
+    }
+    
+    public AmPwadmin getAmPwadmin() throws Exception{
+        AmPwadmin amPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), AmPwadmin.class);
+        return amPwAdmin;
     }
 
 }

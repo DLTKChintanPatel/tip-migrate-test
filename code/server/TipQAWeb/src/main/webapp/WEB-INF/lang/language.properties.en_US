@@ -158,6 +158,7 @@ SELECT_STANDARD_TEXT = Select standard text
 NO_DEFAULT_CONTACT = No Default Contact found.
 FIND_PART_GROUP = Find part group 
 FIND_PROCESS_CODE = Find process code
+REACTIVATE = Reactivate
 
 #SrCategorySetup
 #supplierCategory.html

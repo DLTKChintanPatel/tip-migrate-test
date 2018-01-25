@@ -14,6 +14,26 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class AmDeleteScheduledAuditRequestDTO extends BaseDTO{
     private long amsn;
     private String businessUnit;
+    private String queryType;
+    private String conditions;
+
+    public String getQueryType() {
+        return queryType;
+    }
+
+    public void setQueryType(String queryType) {
+        this.queryType = queryType;
+    }
+
+    public String getConditions() {
+        return conditions;
+    }
+
+    public void setConditions(String conditions) {
+        this.conditions = conditions;
+    }
+    
+    
 
     public long getAmsn() {
         return amsn;
