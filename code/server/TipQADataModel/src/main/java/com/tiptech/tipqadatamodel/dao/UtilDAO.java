@@ -75,6 +75,9 @@ public class UtilDAO extends BaseDAO {
     }
     
     public String loginOrGroup(String name, String bu) {
+        if ( name == null ) {
+            return "";
+        }
         StringBuilder fName = new StringBuilder(256);
         Session session = sessionFactory.getCurrentSession();
         Criteria cr;
@@ -84,7 +87,9 @@ public class UtilDAO extends BaseDAO {
             cr.add(Restrictions.eq("approvalGroup", name));
             cr.add(Restrictions.eq("businessUnit", bu));
             GApprGroups gApprGroups = (GApprGroups)cr.uniqueResult();
-            fName.append(gApprGroups.getGroupName());
+            if ( gApprGroups != null ) {
+                fName.append(gApprGroups.getGroupName());
+            }
         } else if ( name.toLowerCase().equals(name) ) {
             // login name
             cr = session.createCriteria(AcIds.class);

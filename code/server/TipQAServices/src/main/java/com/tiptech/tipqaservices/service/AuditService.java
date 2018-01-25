@@ -645,7 +645,7 @@ public class AuditService {
             amRecordAndDesc.setAdd1((String) temp[62]);
             amRecordAndDesc.setContract((String) temp[63]);
             amRecordAndDesc.setPriorityRating((String) temp[64]);
-            if(!StringHelper.isNullorEmpty(((String)temp[65]))){
+            if ( ((String) temp[65]) == null || ((String) temp[65]).equals(" ") ) {
                 amRecordAndDesc.setAssignedToName(utilDAO.loginOrGroup((String)temp[24], (String)temp[31]));
             } else {
                 amRecordAndDesc.setAssignedToName((String) temp[65]);
