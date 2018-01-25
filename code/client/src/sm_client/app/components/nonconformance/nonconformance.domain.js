@@ -14,6 +14,7 @@ class NonconformanceDomain {
         this.isNcSerialized = false;
         this.highestLetter = '';
         this.isStateFromNcUIConfig = false;
+        this.memoMap = new Map();
     }
 
     dumpToLog(){
@@ -35,11 +36,12 @@ class NonconformanceDomain {
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
         this.highestLetter ='';
+        this.clearMemoText();
     }
 
     setNcList(ncList) {
         this.ncResults = ncList;
-    } 
+    }
 
     getNcList(){
         return this.ncResults;
@@ -109,12 +111,26 @@ class NonconformanceDomain {
         return this.highestLetter
     }
 
+    getMemoText(keyString){
+      if (this.memoMap.has(keyString)) {
+          return this.memoMap.get(keyString)
+      } else {
+          return null
+      }
+    }
 
+    setMemoText(keyString, keyValue){
+        this.memoMap.set(keyString, keyValue)
+    }
+
+    clearMemoText() {
+        this.memoMap.clear();
+    }
 
 
     // setAuditListState(state) {
     //     this.auditListGridState = state;
-    // } 
+    // }
 
     // getAuditListState(){
     //     return this.auditListGridState;
@@ -122,7 +138,7 @@ class NonconformanceDomain {
 
     // setAuditIdentificationParams(params) {
     //     this.auditIdentificationTabParams = params;
-    // } 
+    // }
 
     // getAuditIdentificationParams(){
     //     return this.auditIdentificationTabParams;
@@ -130,7 +146,7 @@ class NonconformanceDomain {
 
     // setAuditResultsParams(params) {
     //     AP.set(this, params);
-    // } 
+    // }
 
     // getAuditResultsParams(){
     //     return AP.get(this);
