@@ -156,6 +156,9 @@ DATE_APPROVED_TO = Date Approved To
 AUDITED_BY = Audited By
 SELECT_STANDARD_TEXT = Select standard text
 NO_DEFAULT_CONTACT = No Default Contact found.
+FIND_PART_GROUP = Find part group 
+FIND_PROCESS_CODE = Find process code
+REACTIVATE = Reactivate
 
 #SrCategorySetup
 #supplierCategory.html
@@ -1231,8 +1234,8 @@ STATE = State
 ZIP = Postal Code
 PHONE = Phone Number
 FAX = Fax Number
-INTERNAL_CONTACT = Internal Approval Contact 1
-INTERNAL_CONTACT2 = Internal Approval Contact 2
+INTERNAL_CONTACT = Primary Internal Contact
+INTERNAL_CONTACT2 = Secondary Internal Contact
 CONTACT1 = Purchasing Contact
 CONTACT1_PHONE = Purchasing Contact Phone
 CONTACT1_EMAIL = Purchasing Contact Email
@@ -1428,14 +1431,13 @@ SHOW_PRINTER_OPTIONS = Show Printer Options
 TEXT_WHICH_STARTS_WITH = Which starts with
 TEXT_NOT_STARTS_WITH = Which does not start with
 TEXT_WHICH_CONTAINS = Which contains
-TEXT_WHICH_IS_NOT_BLANK = Which is not blank
-TEXT_WHICH_IS_BLANK = Which is blank
+WHICH_IS_NOT_BLANK = Which is not blank
+WHICH_IS_BLANK = Which is blank
 TEXT_NOT_CONTAIN = Does not contain
 TEXT_ENDS_WITH = Ends with
 TEXT_NOT_ENDS_WITH = Does not end with
-TEXT_EQUALS = Equals
+EQUALS = Equals
 TEXT_CONTAINED_IN_LIST = Contained in List
-NUMERIC_EQUALS = Equals
 NUMERIC_LESS_THAN = Is less than
 NUMERIC_GREATER_THAN = Is greater than
 NUMERIC_LESS_OR_EQUAL = Is less than or equal to
@@ -1621,6 +1623,17 @@ DELETE = Delete
 EDIT = Edit
 SELECT_DATASOURCE_TO_CONFIGURE_SECTION = Please select a Data Source to configure this section
 DATE_MODIFIED = DATE MODIFIED
+CHART_WIZARD = Chart Wizard
+NEW_CHART = New Chart
+EDIT_CHART = Edit Chart
+CHART_NAME = Chart Name
+CHART_TYPE = Chart Type
+DATASET = Dataset
+X_AXIS = X Axis
+Y_AXIS = Y Axis
+DELETE_CHART_TITLE = Delete Chart
+DELETE_CHART_DESCRIPTION = Are you sure you want to delete the Chart?
+DATASET_NAME = Dataset Name
 
 ##Warning Error Text
 # CA

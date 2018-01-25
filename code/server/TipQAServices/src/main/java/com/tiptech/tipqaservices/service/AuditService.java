@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
 import com.tiptech.tipqadatamodel.domain.AmAuditToCrit;
@@ -26,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
+import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
@@ -68,8 +70,10 @@ import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
@@ -207,6 +211,9 @@ public class AuditService {
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
     
+    @Autowired
+    private UtilDAO utilDAO;
+    
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
         AuditIdentificationResponseDTO  response = new AuditIdentificationResponseDTO();
@@ -228,7 +235,6 @@ public class AuditService {
         MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
         response.setObjCommentText(memoResponse.getText());
         AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), businessUnits);
-        response.setAmType(amTypeRecord);
         response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
         response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
         response.setProcCodeTabVisible("T".equals(amTypeRecord.getShowTabProcessCode()));
@@ -372,7 +378,7 @@ public class AuditService {
          
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions, req.getrStatus());
         List<AuditListResultDTO> resultList = new ArrayList<>();
         
         for(AuditListResultDTO audit: tempList){
@@ -414,7 +420,7 @@ public class AuditService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), auditTypesToView, qOptions, null);
         List<AuditListResultDTO> resultList = new ArrayList<>();
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
@@ -639,7 +645,11 @@ public class AuditService {
             amRecordAndDesc.setAdd1((String) temp[62]);
             amRecordAndDesc.setContract((String) temp[63]);
             amRecordAndDesc.setPriorityRating((String) temp[64]);
+            if ( ((String) temp[65]) == null || ((String) temp[65]).equals(" ") ) {
+                amRecordAndDesc.setAssignedToName(utilDAO.loginOrGroup((String)temp[24], (String)temp[31]));
+            } else {
             amRecordAndDesc.setAssignedToName((String) temp[65]);
+            }
             amRecordAndDesc.setCompletedByName((String) temp[66]);
             amRecordAndDesc.setAuditPerformedByName((String) temp[67]);
         } else {
@@ -855,15 +865,18 @@ public class AuditService {
             }
         }
         
+        String fullName = null;
         if ( foundAssignTo ) {
+            // update audit record
             amRecord.setRevision(amRecord.getRevision() + 1);        
             amRecord.setWhoModified(userInfo.getLoginId());
             Date currentDBDate = dateUtils.getCurrentDBDate();
             amRecord.setDateModified(currentDBDate);
-            //isSuccess = auditDAO.updateAmRecord(amRecord);
-        }
+            isSuccess = auditDAO.updateAmRecord(amRecord, false);        }
         
         if(isSuccess){
+            //get assigned_to name
+            fullName = utilDAO.loginOrGroup(amRecord.getAssignedTo(), amRecord.getBusinessUnit());
             // send Email
             emailService.createEmailRecord(Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(), 
                                   userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
@@ -874,12 +887,16 @@ public class AuditService {
             transactionManagementService = transactionManagementService.getInstance();
             Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
         
-        
+            response.setWhoModified(amRecord.getWhoModified());
+            response.setDateModified(amRecord.getDateModified());
+            response.setRevision(amRecord.getRevision());
+            response.setAssignedTo(amRecord.getAssignedTo());
+            response.setAssignedToName(fullName);
         }
         
         //
         response.setIsSuccess(isSuccess);
-        response.setAmRecord(amRecord);
+         
         return response;
     }     
 
@@ -1607,6 +1624,30 @@ public class AuditService {
         response.setAmAuditToProcessCode(amAuditToProcListFromDb);
  
         return response;
+    }
+    
+    public AuditListResponseDTO deleteScheduledAudit(AmDeleteScheduledAuditRequestDTO request){
+        auditDAO.deleteScheduledAudit(request.getAmsn(), request.getBusinessUnit());
+        QueryRequestDTO query = new QueryRequestDTO();
+        query.setConditions(request.getConditions());
+        query.setQueryType(request.getQueryType());
+        AuditListResponseDTO response = queryAuditList(query);
+        return response;
+    }
+    
+    public AuditListResponseDTO reactivateScheduledAudit(AmReactivateScheduledAuditRequestDTO request){
+        auditDAO.reactivateScheduledAudit(request.getAmsn(), request.getBusinessUnit());
+        QueryRequestDTO query = new QueryRequestDTO();
+        query.setConditions(request.getConditions());
+        query.setQueryType(request.getQueryType());
+        query.setrStatus(request.getrStatus());
+        AuditListResponseDTO response = queryAuditList(query);
+        return response;
+    }
+    
+    public AmPwadmin getAmPwadmin() throws Exception{
+        AmPwadmin amPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), AmPwadmin.class);
+        return amPwAdmin;
     }
 
 }

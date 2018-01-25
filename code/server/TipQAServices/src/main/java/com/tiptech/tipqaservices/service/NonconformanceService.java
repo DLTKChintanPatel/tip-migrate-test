@@ -3427,10 +3427,31 @@ public class NonconformanceService {
         return response;
     }
     
-    public NcApprovalsListResponseDTO getCAApprovalsList(NcApprovalsListRequestDTO request) throws Exception{
+    public NcApprovalsListResponseDTO getNcApprovalsList(NcApprovalsListRequestDTO request) throws Exception{
         NcApprovalsListResponseDTO response = new NcApprovalsListResponseDTO();
         List<NcAppr> approvalGroups = nonconformanceDAO.getNcApprovals(request.getNcsn(), request.getBusinessUnit());
         response.setApprovalsResponseDTO(approvalGroups);
+        return response;
+    }
+    
+    public NcProcessToNextStatusResponseDTO createNewNcApproval(NcProcessToNextStatusRequestDTO req) throws Exception{
+        Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+        NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();        
+        NcAppr ncAppr = new NcAppr();   
+        ncAppr.setNcsn(req.getNcsn());
+        ncAppr.setPresp(req.getGroupId());
+        ncAppr.setRevision(nonconform.getNcRev());
+        if(req.getNA() != null){
+            ncAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+        }
+//        ncAppr.setApprovedby(req.getCaWhoResp());
+//        ncAppr.setNA(req.getNA());
+//        ncAppr.setCaApprPk(req.getCaApprPk());
+        ncAppr.setBusinessUnit(nonconform.getBusinessUnit());
+        ncAppr.setAsmntOrder(req.getAsmntOrder());
+        nonconformanceDAO.saveNcAppr(ncAppr);
+        response.setNcRecord(nonconform);
+        response.setIsCreateApprovalGroup(Boolean.TRUE);
         return response;
     }
 }            

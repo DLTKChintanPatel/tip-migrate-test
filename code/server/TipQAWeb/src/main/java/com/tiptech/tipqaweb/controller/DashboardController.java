@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
@@ -68,8 +69,6 @@ public class DashboardController {
     public @ResponseBody List<DashboardResponseDTO> getDatasets() {
         List<DashboardResponseDTO> queries = Lists.newArrayList();
         try {
-            LOGGER.info("Fetching all queries");
-//            schedulerService.executeQuery(1);
             queries = dashboardService.getQueries(userInfo.getLoginId(), userInfo.getBusinessUnit());
         } catch (Exception ex) {
             LOGGER.error(ex.getMessage(), ex);            
@@ -105,24 +104,36 @@ public class DashboardController {
     */
     
     @RequestMapping(value = "/dashboard/getChart", method = RequestMethod.PUT)
-    public DashboardResponseDTO getChart(@RequestBody DashboardQueryDTO request) {
-    	DashboardResponseDTO dashboardResponseDTO=dashboardService.getChart(request.getChartId());
-        return dashboardResponseDTO; 
+    public @ResponseBody DashboardResponseDTO getChart(@RequestBody DashboardQueryDTO request) {
+    	return dashboardService.getChart(request.getChartId()); 
+    }
+                              
+    @RequestMapping(value = "/dashboard/saveChart", method = RequestMethod.PUT)
+    public @ResponseBody boolean saveChart(@RequestBody DashboardQueryDTO request) {
+    	return dashboardService.saveChart(request);
     }
     
-    @RequestMapping(value = "/dashboard/saveChart", method = RequestMethod.PUT)
-    public boolean saveChart(@RequestBody DashboardQueryDTO request) {
+    @RequestMapping(value = "/dashboard/updateChart", method = RequestMethod.PUT)
+    public boolean updateChart(@RequestBody DashboardQueryDTO request) {
     	return dashboardService.saveChart(request);
-          
     }
     
     @RequestMapping(value = "/dashboard/getCharts", method = RequestMethod.PUT)
     public List<DashboardResponseDTO> getCharts(@RequestBody DashboardQueryDTO request) {
-
         return dashboardService.getCharts(
                 userInfo.getLoginId(),
                 "SUPPLIER".equals(request.getUserType()),
                 "INTERNAL".equals(request.getUserType()));
+    }
+    
+    @RequestMapping(value = "/dashboard/listAllCharts", method = RequestMethod.PUT)
+    public List<DashboardResponseDTO> listAllCharts(@RequestBody DashboardQueryDTO request) {
+        return dashboardService.listAllcharts();
+    }
+    
+    @RequestMapping(value = "/dashboard/getDashboardPreferences", method = RequestMethod.PUT)
+    public @ResponseBody List<ChartDTO> getDashboardPreferences(@RequestBody DashboardQueryDTO request) {
+        return dashboardService.getDashboardPreferences(request.getUserType());
     }
     
     @RequestMapping(value = "/dashboard/disableChart", method = RequestMethod.PUT)
@@ -137,18 +148,9 @@ public class DashboardController {
     }
     
     @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)
-    public @ResponseBody String removeChartFromDashboard(@RequestBody DashboardQueryDTO request) {
-        
-        LOGGER.info(request);
-        
-        dashboardService.removeChartFromDashboard(
-                userInfo.getLoginId(),
-                request.getChartId(), 
-                request.isRemoveChartFromSupplierDashboard(), 
-                request.isRemoveChartFromInternalDashboard());
-        //TODO need to figure out response format
-        return "Success";
-    }
+	public @ResponseBody boolean removeChartFromDashboard(@RequestBody DashboardQueryDTO request) {
+            return dashboardService.removeChartFromDashboard(userInfo.getLoginId(), request);
+	}
     
     @RequestMapping(value = "/dashboard/assignChartToDashboard", method = RequestMethod.PUT)
     public @ResponseBody String assignChartToChart(@RequestBody DashboardQueryDTO request) {
@@ -166,9 +168,9 @@ public class DashboardController {
         return dashboardService.loadChartData(request.getChartId());
     }
     
-    @RequestMapping(value = "/dashboard/getDashboardPreferences", method = RequestMethod.PUT)
-    public @ResponseBody List<ChartDTO> getDashboardPreferences(@RequestBody DashboardQueryDTO request) {
-        return dashboardService.getDashboardPreferences(request.getUserType());
+    @RequestMapping(value = "/dashboard/drillDown", method = RequestMethod.PUT)
+    public @ResponseBody DashboardDrillDownDTO drillDownChart(@RequestBody DashboardQueryDTO request) {
+        return dashboardService.getDrillDownData(request.getgDashboardConfigWebPk());
     }
     
     /*
@@ -200,34 +202,10 @@ public class DashboardController {
     public @ResponseBody DashboardResponseDTO getFieldsOperators() {
         DashboardResponseDTO response = new DashboardResponseDTO();
         Map<String, List<FieldOperatorDTO>> fields= dashboardService.getFieldOperators();
-        
-/*        FieldOperatorDTO f1 = new FieldOperatorDTO();
-        f1.setDisplayKey("TEXT_EQUALS");
-        f1.setOpType("text");
-        f1.setTemplate("col = 'snip'");
-        f1.setValueAllowed("T");
-        f1.setValueType("text");
-        
-        FieldOperatorDTO f2 = new FieldOperatorDTO();
-        f2.setDisplayKey("TEXT_WHICH_IS_BLANK");
-        f2.setOpType("text");
-        f2.setTemplate("(col is null or col = '')");
-        f2.setValueAllowed("F");
-        f2.setValueType("text");
-           
-        FieldOperatorDTO f3 = new FieldOperatorDTO();
-        f3.setDisplayKey("DATE_IS_ON");
-        f3.setOpType("date");
-        f3.setTemplate("(col >= snip AND col < snip2)");
-        f3.setValueAllowed("T");
-        f3.setValueType("date");
-        
-        Map<String, List<FieldOperatorDTO>> fields = Maps.newHashMap();
-        fields.put("text", Lists.newArrayList(f1, f2));
-        fields.put("date", Lists.newArrayList(f3));*/
-        
         response.setFieldOperators(fields);
         
         return response;
     }
+    
+    
 }
