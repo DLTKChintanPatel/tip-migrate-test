@@ -3329,6 +3329,14 @@ a.remove-chart-control {
   content: "\f021";
 }
 
+.fa-sort-up:before, .fa-sort-asc:before {
+  content: "\f0de";
+}
+
+.fa-sort-down:before, .fa-sort-desc:before {
+  content: "\f0dd";
+}
+
 a.refresh-chart-control {
   float: left;
   position: relative;
@@ -3420,4 +3428,51 @@ a.refresh-chart-control {
 
 .action-icon {
   font-size: 13px !important;
+}
+
+#drilldownTable {
+  border-collapse: collapse;
+  width: 100%;
+  user-select: none !important;
+
+  td, th {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+
+  th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+  }
+
+  tr {
+    &:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    &:hover {
+      background-color: #307abb;
+      color: white;
+    }
+
+    &:first-child:hover {
+      background-color: transparent !important;
+      color: #333;
+    }
+  }
+}
+
+.make-invisible {
+  visibility: hidden;
+}
+
+.make-visible {
+  visibility: visible;
+}
+
+div[dx-chart] {
+  &.pointer-on-bars .dxc-series rect {
+      cursor: pointer;
+  }
 }

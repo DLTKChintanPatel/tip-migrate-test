@@ -41,7 +41,33 @@ class WoListService {
     }
 
     getDataForDashboardChart(params) {
-        
+        // var dummyData =  [
+        //     {
+        //         "xAxisField": 8,
+        //         "Time": "2018-01-24 14:49:34.0",
+        //         "key":76
+        //     },
+        //     {
+        //         "xAxisField": 15,
+        //         "Time": "2018-02-24 14:49:34.0",
+        //         "key":76
+        //     },
+        //     {
+        //         "xAxisField": 26,
+        //         "Time": "2018-03-24 14:49:34.0",
+        //         "key":76
+        //     },
+        //     {
+        //         "xAxisField": 5,
+        //         "Time": "2018-04-24 14:49:34.0",
+        //         "key":76
+        //     }
+        // ];
+        // return {
+        //     then: function (cb) {
+        //         cb(dummyData);
+        //     }
+        // };
         return this.dataservice.getDataForDashboardChart(params).then(result => result.data);
     }
 
@@ -65,6 +91,38 @@ class WoListService {
 
     getAllCharts(params) {
         return this.dataservice.getAllCharts(params).then(result => result.data);
+    }
+
+    getDrillDownData(params) {
+        // var dummyData = {
+        //     data: [
+        //         {
+        //             column1: 'MAINTENANC.SUPPLIES',
+        //             column2: 5
+        //         },
+        //         {
+        //             column1: 'JDJ_SUPPLIES',
+        //             column2: 3
+        //         },
+        //         {
+        //             column1: 'ANAND-COMMODITY',
+        //             column2: 28
+        //         },
+        //         {
+        //             column1: 'EQUIPMENT.A/V',
+        //             column2: 4
+        //         }
+        //     ],
+        //     headers: [ 'column1', 'column2' ],
+        //     displayLabels: [ 'Column One', 'Column Two' ]
+        // };
+        // // return dummyData;
+        // return {
+        //     then: function (cb) {
+        //         cb(dummyData);
+        //     }
+        // }
+        return this.dataservice.getDrillDownData(params).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -347,7 +347,7 @@ class WoListController extends ComponentController {
         // }
         var chartToBeRemoved = this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
         this.woListService.removeChartFromDashboard({
-            chartId: chartToBeRemoved.chartId,
+            chartId: chartToBeRemoved[0].chartId,
             userType: this.currentUserType
         }).then(data => {
             
@@ -363,8 +363,8 @@ class WoListController extends ComponentController {
                 dataSource: 'vm.allChartsData.chart' + chartDetails.chartId
             },
             commonSeriesSettings: {
-                // argumentField: "time",
-                // valueField: "amount",
+                argumentField: "Time",
+                valueField: "xAxisField",
                 type: "bar",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
@@ -376,26 +376,80 @@ class WoListController extends ComponentController {
                     }
                 }
             },
-            series: {
-                argumentField: "Time",
-                valueField: "xAxisField",
-                name: "Legend Here"
+            // series: {
+            //     argumentField: "Time",
+            //     valueField: "xAxisField",
+            //     name: "Legend Here"
+            // },
+            seriesTemplate: {
+                nameField: "Time"
+            },
+            valueAxis: {
+                title: {
+                    text: chartDetails.yAxisLabel
+                }/* ,
+                position: "left" */
+            },
+            argumentAxis: {
+                title: {
+                    text: chartDetails.xAxisLabel
+                }
             },
             title: chartDetails.chartName || "CHART",
             palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],
+            // palette: "soft",
             legend: {
                 verticalAlignment: "bottom",
-                horizontalAlignment: "center"
+                horizontalAlignment: "center",
+                visible: false
             },
             export: {
                 enabled: false
             },
             onPointClick: function (e) {
                 e.target.select();
+                var self = this.vm;
+                self.drilldownTable = {};
+                // var point = e.target;
+                var data = self.allChartsData['chart' + e.model.item.chartId][0];
+
+                self
+                    .woListService
+                    .getDrillDownData({
+                        gDashboardConfigWebPk: data.key
+                    })
+                    .then(data => {
+                        self.drilldownTable.headerFieldNames = data.headers;
+                        self.drilldownTable.headerDisplayLabels = data.displayLabels;
+                        self.drilldownTable.tableRecords = data.data;
+                        self.sortDrillDownTable(self.drilldownTable.headerFieldNames[0]);
+
+                        angular.element('#DrillDownModal').modal('show');
+                    });
             }
         };
 
         return barChartOptions;
+    }
+
+    sortDrillDownTable(index) {
+        var headerFieldName = this.drilldownTable.headerFieldNames[index];
+        
+        if (this.drilldownTable.currentSortColumn === headerFieldName) {
+            this.drilldownTable.currentSortOrder = this.drilldownTable.currentSortOrder === "asc" ? "desc" : "asc";    
+        } else {
+            this.drilldownTable.currentSortOrder = "asc";
+        }
+        var sortOrder = this.drilldownTable.currentSortOrder;
+        this.drilldownTable.currentSortColumn = headerFieldName;
+        this.drilldownTable.tableRecords.sort(function (item1, item2) {
+            if (item1[headerFieldName] < item2[headerFieldName]) {
+                return sortOrder === "asc" ? -1 : 1;
+            } else if (item1[headerFieldName] > item2[headerFieldName]) {
+                return sortOrder === "asc" ? 1 : -1;
+            }
+            return 0;
+        });
     }
     
     /* getCandleChartOptions(chartDetails) {
