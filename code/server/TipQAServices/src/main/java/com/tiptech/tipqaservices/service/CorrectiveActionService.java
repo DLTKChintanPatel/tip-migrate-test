@@ -1313,9 +1313,8 @@ public class CorrectiveActionService {
     
     public CaProcessResponseDTO createNewCAApproval(CaProcessRequestDTO req) throws Exception{
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
-        CaProcessResponseDTO response = new CaProcessResponseDTO();
+        CaProcessResponseDTO response = new CaProcessResponseDTO(); 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        
         CaAppr caAppr = new CaAppr();
         caAppr.setCasn(req.getCasn());
         caAppr.setPresp(req.getGroupId());
@@ -1449,12 +1448,9 @@ public class CorrectiveActionService {
     }
     
     private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo) throws SQLException, Exception{
-        if(StringHelper.isNullorEmpty(assignedTo)){
-            correctObj.setCaWhoResp("njp");
-            correctObj.setCaDeptResp("1");
-        }else{
-            correctObj.setCaWhoResp(assignedTo);
-        }
+        
+        correctObj.setCaWhoResp(assignedTo);
+        
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         if("T".equals(caTypeObj.getResetEscIfReassign())){
             if("NEW".equals(correctObj.getCaStatus())){
@@ -1575,20 +1571,6 @@ public class CorrectiveActionService {
         calineCls.setBusinessUnit(calineCaCo.getBusinessUnit());
         calineCls.setRevision(1);
         setDefaultValuesCalineCls(calineCls);
-    }
-    
-    
-    public CaProcessRequestDTO reassignCorrectiveAction(CaProcessRequestDTO req) throws SQLException, Exception{
-        Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
-        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, null); 
-        Boolean isCaUpdated = false;
-        isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
-        if(isCaUpdated){
-            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginId(), correctObj.getCaStatus(), correctObj.getCaStatus(),"");
-        }
-        return null;
     }
 
     private void updateCalineDMemoText(CalineD calineDUpdate) {

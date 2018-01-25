@@ -5,7 +5,6 @@
  */
 package com.tiptech.tipqaweb.security;
 
-import com.tiptech.tipqaweb.controller.Test;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -21,6 +20,6 @@ public class RestRequestIntercepterConfig extends WebMvcConfigurerAdapter  {
     public void addInterceptors(InterceptorRegistry registry) {
         
         System.out.println("Hello Hello");
-       registry.addInterceptor(new Test()).addPathPatterns("/**"); 
+       //registry.addInterceptor(new Test()).addPathPatterns("/**"); 
     }
 }

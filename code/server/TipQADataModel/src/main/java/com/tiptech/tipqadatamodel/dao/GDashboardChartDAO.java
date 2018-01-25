@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
+import com.tiptech.tipqadatamodel.domain.UserChart;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import java.util.ArrayList;
@@ -53,22 +54,27 @@ public class GDashboardChartDAO extends BaseDAO {
         return;
     }
 
-    public boolean removeChartFromDashboard(String loginId, Long chartId, boolean removeFromInternal, boolean removeFromSupplier) {
+    public boolean removeChartFromDashboard(String loginId, Long chartId, boolean removeForSupplier, boolean removeForInternal) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("update GDashboardChart gc set ");
-        if (removeFromInternal) {
-            sql.append("gc.internalDashboard='N' ");
-        }
-        if (removeFromSupplier) {
+        sql.append("UPDATE GDashboardChart gc SET ");
+        if (removeForSupplier) {
             sql.append("gc.supplierDashboard = 'N' ");
         }
-        sql.append(", gc.rStatus = 'N' ");
-        sql.append("where gc.chartId = :chartId AND gc.whoModified = :loginId");
+        
+        if (removeForInternal) {
+            if (removeForSupplier) {
+                sql.append(" , ");
+            }
+            sql.append(" gc.internalDashboard = 'N' ");
+        }
+        
+        sql.append(", dateModified = :dateModified");
+        sql.append(" WHERE chartId = :chartId AND whoModified = :loginId");
         Query query = session.createQuery(sql.toString());
         query.setParameter("chartId", chartId);
         query.setParameter("loginId", loginId);
-
+        query.setParameter("dateModified",utilDAO.getDBCurrentDate());
         return query.executeUpdate() > 0;
     }
 
@@ -79,13 +85,11 @@ public class GDashboardChartDAO extends BaseDAO {
         cr.add(
                 Restrictions.and(
                         Restrictions.eq("rStatus", "Y"),
-                        Restrictions.or(
-                                Restrictions.eq("whoModified", loginId),
-                                Restrictions.eq("internalDashboard", "Y"))));
+                        Restrictions.eq("internalDashboard", "Y")));
         return cr.list();
     }
 
-    public List<GDashboardChart> getSupplierCharts(String loginId) {
+    public List<GDashboardChart> getSupplierCharts() {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDashboardChart.class);
 
@@ -105,16 +109,6 @@ public class GDashboardChartDAO extends BaseDAO {
         return  cr.list();
     }
     
-//    public List<GDashboardChart> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
-//        if (getSupplierCharts) {
-//            return getSupplierCharts(loginId);
-//        } else if (getInternalCharts) {
-//            return getInternalCharts(loginId);
-//        }
-//
-//        return Lists.newArrayList();
-//    }
-
     public boolean disableChart(Long chartId) {
         Session session = sessionFactory.getCurrentSession();
         Query query = session.createQuery("UPDATE G_DASHBOARD_CHART SET R_STATUS=:R_STATUS where G_DASHBOARD_CHART_PK=:CHART_ID");
@@ -199,5 +193,17 @@ public class GDashboardChartDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(QOperation.class);
         return cr.list();
+    }
+    
+    public Long addChartMapping(UserChart userChart) {
+        return (Long)sessionFactory.getCurrentSession().save(userChart);
+    }
+    
+    public boolean removeFromUserChart(String loginId, Long chartId) {
+        Session session = sessionFactory.getCurrentSession();
+        Query query = session.createQuery("DELETE FROM UserChart uc WHERE uc.loginId=:loginId AND chartId=:chartId");
+        query.setParameter("loginId", loginId);
+        query.setParameter("chartId", chartId);
+        return query.executeUpdate() > 0;
     }
 }

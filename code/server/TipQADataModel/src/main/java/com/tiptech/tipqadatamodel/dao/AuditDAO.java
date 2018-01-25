@@ -424,9 +424,6 @@ public class AuditDAO extends BaseDAO{
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
         
         List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
-        if ( suppliers == null || suppliers.isEmpty() ) {
-            return response;
-        }
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
@@ -463,7 +460,9 @@ public class AuditDAO extends BaseDAO{
         }
         sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C')\n");
         sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");
+        if ((suppliers != null) && !suppliers.isEmpty()){
+          sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");    
+        }
         sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
         sql.append("AND (AUDIT_TYPE IN (:auditTypes))\n");
         for ( String crit : qOptions.getCriteria() ) {
@@ -475,7 +474,9 @@ public class AuditDAO extends BaseDAO{
         System.out.println(sql.toString());
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        query.setParameterList("supplier", suppliers);
+        if ((suppliers != null) && !suppliers.isEmpty()){
+          query.setParameterList("supplier", suppliers);
+        }
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("auditTypes", auditTypes);
         Map<String, List> vars = qOptions.getLists();
