@@ -4,7 +4,6 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
-import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
@@ -86,9 +85,6 @@ public class UserService {
     
     @Autowired
     private SecurityDAO securityDAO;
-    
-    @Autowired
-    private LicenseDAO licenseDAO;
 
     @Autowired
     private UserDAO userDAO;
@@ -113,6 +109,9 @@ public class UserService {
     
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     private final AtomicLong loginSession = new AtomicLong(0);
     
@@ -167,6 +166,7 @@ public class UserService {
 
         GSetup gSetup = gSetupDAO.getGSetup();
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnitName);
         Set<String> supplierList = new HashSet<>();
         Map<String, Set<String>> siteCodesBySupplierNum = new HashMap<>();
         
@@ -193,10 +193,9 @@ public class UserService {
             // get default query for internal users
             String queryType = "SM";
             QSavedQuery query =  queryDAO.getDefaultQuery(loginId, queryType);
-            if(query != null){ //only if default query is there
-                SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(businessUnitName);
+            if (query != null) { //only if default query is there
                 QueryOptionsDTO qOptions = queryService.processQuery(queryType, query.getConditions());
-                List<String> temp = supplierMasterDAO.getVNumbers(businessUnitName, buInfo.getParentBU(), qOptions);
+                List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions);
                 // add to supplierList
                 supplierList.addAll(temp);       
             }
@@ -382,7 +381,7 @@ public class UserService {
         exportLicense.setActivateExportControl("T".equals(gSetup.getActivateExportControl()));
         List<String> countryCodes = exportLicenseDAO.getLoginCountryCodes(loginId);
         
-        List exportDetails = exportLicenseDAO.getLicenseDetails(gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
+        List exportDetails = exportLicenseDAO.getLicenseDetails(businessUnits);
         exportLicense.setLicenseDetails(exportDetails);
                 
         Map<String, Boolean> countryMap = new HashMap();
@@ -391,7 +390,7 @@ public class UserService {
         }
         exportLicense.setCountryCodeMap(countryMap);
         
-        Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
+        Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, businessUnits);
         exportLicense.setAllowProprietary(propAttach);
         Map<String, Boolean> partMap = new HashMap();
         exportLicense.setPartNumberMap(partMap);

@@ -5,9 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -30,15 +29,13 @@ public class FracasIdentifierDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
-    public List<GFracasIdentifier> getAcitveOrDeactiveFracasIdentifier(String businessUnit, String rStatus) {
+    public List<GFracasIdentifier> getAcitveOrDeactiveFracasIdentifier(List<String> businessUnits, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
-        GBusinessUnit record = businessUnitDAO.getGBusinessUnit(businessUnit);
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(record.getParentBu());
+
         Criteria cr = session.createCriteria(GFracasIdentifier.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rStatus));
+        
         List<GFracasIdentifier> fracasIdentifierList = cr.list();
         return fracasIdentifierList;     
     }

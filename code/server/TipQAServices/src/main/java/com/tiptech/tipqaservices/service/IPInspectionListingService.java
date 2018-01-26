@@ -23,6 +23,9 @@ public class IPInspectionListingService {
     @Autowired
     private ExportLicenseService exportLicenseSvc;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     public InspectionListingResponseDTO getIPInspectionListingRecords(String businessUnit, String masterBusinessUnit, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder,String ipType, String[] serials) throws Exception{
         try{
             StringBuilder serialsStr = new StringBuilder();
@@ -39,7 +42,7 @@ public class IPInspectionListingService {
                 }
             }
 
-            List<String> availableSerials = new LinkedList<String>();  
+            List<String> availableSerials = new LinkedList<>();  
             if (serials != null) {
                 availableSerials.addAll( Arrays.asList(serials)); //JPC 12/27/15 List of all serials from Host.
             }
@@ -49,7 +52,9 @@ public class IPInspectionListingService {
                 if ("".compareTo(operation)==0){
                     operation = null;
                 }
-            List<Object[]> receivingInspectionListings = inspectionDAO.getIPInspectionListingRecords(businessUnit, masterBusinessUnit, OrderNum, operation, stepOrder, subStepOrder, ipType, serialsStr.toString());
+            
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+            List<Object[]> receivingInspectionListings = inspectionDAO.getIPInspectionListingRecords(businessUnits, OrderNum, operation, stepOrder, subStepOrder, ipType, serialsStr.toString());
             List<IPInspectionListDTO> ipList = new ArrayList(receivingInspectionListings.size());
             for (Object[] inspection: receivingInspectionListings){
                 if (!exportLicenseSvc.exportRestricted((String)inspection[10], "", false)) {

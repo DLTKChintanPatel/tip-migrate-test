@@ -807,9 +807,10 @@ public class SupplierPerformanceService {
     }
     
     public BaseDTO validatePartNumber(ValidatePNReqestDTO request) {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
-        BaseDTO response = new BaseDTO(); 
-        GItemMaster itemMaster = itemDAO.getItemMaster(request.getPartNumber(), request.getBusinessUnit(), null);
+        GItemMaster itemMaster = itemDAO.getItemMaster(request.getPartNumber(), businessUnits);
         if (!isNull(itemMaster)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("Part Number is Valid");

@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -43,13 +42,9 @@ public class ContractDAO extends BaseDAO {
         return gContract;
     }
     
-    public List<GProgramProjectRel> getProgramProjectRel(String aProject, String aBusinessUnit, String aMasterBusinessUnit) {
+    public List<GProgramProjectRel> getProgramProjectRel(String aProject, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProgramProjectRel.class);
-        
-        List<String> businessUnits = new ArrayList();
-        businessUnits.add(aBusinessUnit);
-        businessUnits.add(aMasterBusinessUnit);
         
         cr.add(Restrictions.eq("project", aProject));
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -58,7 +53,7 @@ public class ContractDAO extends BaseDAO {
         return gProgramProjectRels;
     }
     
-    public List<GContract> getContractList(GetContractRequestDTO gContract, List<String> businessUnitList) {
+    public List<GContract> getContractList(GetContractRequestDTO gContract, List<String> businessUnits) {
         List<GContract> response = new ArrayList<>();
         if(gContract != null){
             StringBuilder sql = new StringBuilder(512);
@@ -86,8 +81,8 @@ public class ContractDAO extends BaseDAO {
                         if(!isNullorEmpty(gContract.getProjectDesc())){
                             sql.append(" AND (PROJECT_DESC = :projectDesc)\n" );
                         }
-                        if(!isNull(businessUnitList) && !businessUnitList.isEmpty()){
-                            sql.append(" AND (BUSINESS_UNIT IN :businessUnitList)\n" );
+                        if(!isNull(businessUnits) && !businessUnits.isEmpty()){
+                            sql.append(" AND (BUSINESS_UNIT IN :businessUnits)\n" );
                         }
 
                         sql.append(" AND (R_STATUS = 'A')");
@@ -101,14 +96,9 @@ public class ContractDAO extends BaseDAO {
             query.setParameter("priorityRating", gContract.getPriorityRating());
             query.setParameter("appliesToFracas", gContract.getAppliesToFracas());
             query.setParameter("projectDesc", gContract.getProjectDesc());
-            query.setParameterList("businessUnitList", businessUnitList);
+            query.setParameterList("businessUnits", businessUnits);
             
             response = query.list();
-//            for(Object[] element : contractList){
-//                GContract record = new GContract();
-//                record.setProject((String)element[0]);
-//                record.setProject((String)element[0]);
-//            }
         }
         return response;
         

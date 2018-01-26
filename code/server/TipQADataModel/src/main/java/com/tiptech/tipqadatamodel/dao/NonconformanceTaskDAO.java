@@ -84,8 +84,8 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public List<TaskPlanDataDTO> getTaskPlanData(String businessUnit, String masterBusinessUnit, Long ncsn, String ncLetter, List<String> ncLetterList) throws Exception{
-        if (businessUnit == null || ncsn == null){
+    public List<TaskPlanDataDTO> getTaskPlanData(List<String> businessUnits, Long ncsn, String ncLetter, List<String> ncLetterList) throws Exception{
+        if (businessUnits == null || ncsn == null){
             return null;//Malformed input.
         }
         //Build the query string:
@@ -102,7 +102,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("FROM NC_TASK_PLAN \n");
         sql.append("LEFT JOIN NC_TASK_CODE \n");
         sql.append("  ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
-        sql.append("  AND (NC_TASK_CODE.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
+        sql.append("  AND (NC_TASK_CODE.BUSINESS_UNIT IN :businessUnits) \n");
         sql.append("LEFT OUTER JOIN NCLINE_D NCD \n");
         sql.append("  ON (NCD.NCSN = NC_TASK_PLAN.NCSN) \n");
         sql.append("  AND (NCD.NC_LETTER = NC_TASK_PLAN.NC_LETTER) \n");
@@ -122,18 +122,14 @@ public class NonconformanceTaskDAO extends BaseDAO{
         }
 
         sql.append("ORDER BY NC_LETTER, TASK_SEQUENCE, TASK_CODE \n");
-        /*sql.append("SELECT NC_TASK_PLAN.TASK_CODE, NC_TASK_PLAN.TASK_DESC, NC_TASK_PLAN.NC_LETTER, NC_TASK_PLAN.TASK_COMPLETE, NC_TASK_PLAN.INSPECT_COMPLETE, NC_TASK_PLAN.ASSIGN_TO, NC_TASK_PLAN.DATE_ACTION_DUE, NC_TASK_PLAN.DATE_EXTENDED, NC_TASK_PLAN.DATE_COMPLETED, NC_TASK_PLAN.DATE_INSPECTED, NC_TASK_PLAN.INSPECTED_BY, NC_TASK_PLAN.TASK_PLAN_MTSN, NC_TASK_PLAN.ATTACH_GRP_TASK_PLAN, NC_TASK_PLAN.ATTACH_GRP_RESULT, NC_TASK_PLAN.TASK_SEQUENCE, NC_TASK_PLAN.SKILL_LEVEL, NC_TASK_PLAN.ESCSN, NC_TASK_PLAN.IS_RESULT_TEXT_REVISED, NC_TASK_CODE.PREVENT_PRIOR_TASK_EDIT_SEQ, NC_TASK_CODE.TASK_PLAN_TYPE, NC_TASK_PLAN.NC_TASK_PLAN_PK, NC_TASK_PLAN.TPSN, NC_TASK_PLAN.NCSN\n");
-        sql.append("FROM NC_TASK_PLAN LEFT JOIN NC_TASK_CODE ON (NC_TASK_PLAN.TASK_CODE=NC_TASK_CODE.TASK_CODE) \n");
-        sql.append("AND (NC_TASK_CODE.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
-        sql.append("WHERE (NC_TASK_PLAN.NCSN = :ncsn) \n");
-        sql.append("AND (NC_TASK_PLAN.BUSINESS_UNIT = :businessUnit) \n");
-        sql.append("ORDER BY NC_LETTER, TASK_SEQUENCE, TASK_CODE \n");*/
+
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
+        
         //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("businessUnit", businessUnits.get(0));
         query.setParameter("ncsn", ncsn);
         if (ncLetter != null){
             query.setParameter("ncLetter", ncLetter);
@@ -153,10 +149,13 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public List<TaskPlanDataDTO> getTaskPlanDataForSQM(List<String> businessUnitList, String businessUnit, Long ncsn, String ncLetter, List<String> ncLetterList, long[] lineNumber) throws Exception{
-        if (businessUnitList == null || businessUnitList.isEmpty()){
+    public List<TaskPlanDataDTO> getTaskPlanDataForSQM(List<String> businessUnits, Long ncsn, String ncLetter, List<String> ncLetterList, long[] lineNumber) throws Exception{
+        if (businessUnits == null || businessUnits.isEmpty()){
             return null;//Malformed input.
         }
+        
+        String businessUnit = businessUnits.get(0);
+        
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DISTINCT NC_TASK_PLAN.NC_TASK_PLAN_PK, NC_TASK_PLAN.TASK_CODE, NC_TASK_PLAN.TASK_DESC, NC_TASK_PLAN.NC_LETTER, ");
@@ -206,7 +205,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
-        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("businessUnit", businessUnit);
         if(!(isNull(lineNumber) || lineNumber.length == 0)){
             query.setParameter("lineNumber1", lineNumber[0]);

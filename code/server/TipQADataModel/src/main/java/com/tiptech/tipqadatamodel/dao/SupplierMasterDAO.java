@@ -16,20 +16,12 @@ import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.QueryProcess;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.sql.Clob;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import static net.sf.saxon.exslt.Date.date;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -58,7 +50,7 @@ public class SupplierMasterDAO {
     private SessionFactory sessionFactory;
     
     public SupplierBySiteCodeDTO getSupplierBySiteCode(String businessUnit){
-        StringBuffer sb = new StringBuffer(1024);
+        StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT G_BUSINESS_UNIT.ACTIVATE_SUPPLIER_BY_SITE_CODE, \n");
         sb.append("G_BUSINESS_UNIT.BU_IS_MASTER_BU, \n");
         sb.append("G_BUSINESS_UNIT.PARENT_BU \n");
@@ -695,7 +687,7 @@ public class SupplierMasterDAO {
         
     }
         
-    public List<String> getVNumbers(String businessUnit,String parentBU, QueryOptionsDTO qOptions){
+    public List<String> getVNumbers(List<String> businessUnits, QueryOptionsDTO qOptions){
         
         StringBuilder sql = new StringBuilder(8192);
         sql.append("SELECT DISTINCT G_VENDOR.V_NUMBER \n");     //  0              
@@ -708,11 +700,7 @@ public class SupplierMasterDAO {
         
         sql.append("WHERE G_VENDOR.R_STATUS = 'A' \n");
         
-        if ( StringUtils.isEmpty(parentBU) ) {
-            sql.append("AND G_VENDOR.BUSINESS_UNIT = :businessUnit \n");
-        } else {
-            sql.append("AND (G_VENDOR.BUSINESS_UNIT = :businessUnit OR G_VENDOR.BUSINESS_UNIT = :parentBU) \n");    
-        }
+        sql.append("AND G_VENDOR.BUSINESS_UNIT in :businessUnits \n");
         
         for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
@@ -723,10 +711,8 @@ public class SupplierMasterDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
-        if(parentBU != null){
-            query.setParameter("parentBU", parentBU);
-        }
+        query.setParameterList("businessUnits", businessUnits);
+
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));

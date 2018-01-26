@@ -60,6 +60,9 @@ public class QueryService {
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     public QuerySetupResponseDTO getQuerySetup(QuerySetupRequestDTO req) throws Exception {
         QuerySetupResponseDTO response = new QuerySetupResponseDTO();
         Set<String> opNeeded = new HashSet<>();
@@ -88,12 +91,13 @@ public class QueryService {
     
     public QuerySaveResponseDTO saveUserQuery(QuerySaveRequestDTO req) throws Exception {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        
         QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions());
-        if ( "SM".equals(req.getQueryType()) && "T".equals(req.getqDefault()) ) {
+        if ("SM".equals(req.getQueryType()) && "T".equals(req.getqDefault())) {
             // run VNumber and put into userInfo
-            SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
             QueryOptionsDTO qOptions = processQuery(req.getQueryType(), req.getConditions());
-            List<String> temp = supplierMasterDAO.getVNumbers(userInfo.getBusinessUnit(), buInfo.getParentBU(), qOptions);
+            List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions);
             userInfo.setSuppliers(temp);
         }
         response.setId(sq.getId());

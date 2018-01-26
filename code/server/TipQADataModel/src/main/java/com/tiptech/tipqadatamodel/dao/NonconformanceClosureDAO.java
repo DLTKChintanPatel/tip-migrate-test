@@ -37,8 +37,8 @@ public class NonconformanceClosureDAO extends BaseDAO{
         return nonconform;
     }
     
-    public List<NCLetterDTO> getNonconformanceLetterInfo(String businessUnit, String masterBusinessUnit, Long ncsn) throws Exception{
-        if (businessUnit == null){
+    public List<NCLetterDTO> getNonconformanceLetterInfo(List<String> businessUnits, Long ncsn) throws Exception{
+        if (businessUnits == null){
             return null;//Malformed input.
         }
         if (ncsn == null){
@@ -58,20 +58,20 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append("FROM NCLINE NCL \n");
         sql.append("LEFT OUTER JOIN G_DEFECT_CODES GDFC \n");
         sql.append("  ON (GDFC.DEFECT_CODE = NCL.DEFECT_CODE) \n");
-        sql.append("  AND (GDFC.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
+        sql.append("  AND (GDFC.BUSINESS_UNIT IN :businessUnits) \n");
         sql.append("LEFT OUTER JOIN G_PROCESS_CODES GPC \n");
         sql.append("  ON (GPC.PROCESS_CODE = NCL.PROCESS_CODE) \n");
-        sql.append("  AND (GPC.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
+        sql.append("  AND (GPC.BUSINESS_UNIT IN :businessUnits) \n");
         sql.append("LEFT JOIN NCLINE_D NCD \n");
         sql.append("  ON (NCD.NCSN = NCL.NCSN) \n");
         sql.append("  AND (NCD.BUSINESS_UNIT = NCL.BUSINESS_UNIT) \n");
         sql.append("  AND (NCD.NC_LETTER = NCL.NC_LETTER) \n");
         sql.append("LEFT OUTER JOIN G_DISP_CODES GDC \n");
         sql.append("  ON (GDC.DIS_CODE = NCD.DISPOSITION) \n");
-        sql.append("  AND (GDC.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
+        sql.append("  AND (GDC.BUSINESS_UNIT IN :businessUnits) \n");
         sql.append("LEFT OUTER JOIN G_CAUSE_CODES GCC \n");
         sql.append("  ON (GCC.CAUSE_CODE = NCD.CAUSE_CODE) \n");
-        sql.append("  AND (GCC.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
+        sql.append("  AND (GCC.BUSINESS_UNIT IN :businessUnits) \n");
         sql.append("  LEFT JOIN NCLINE_CLS NCLS ON (NCLS.NCSN = NCL.NCSN) \n");
         sql.append("  AND (NCLS.NC_LETTER = NCL.NC_LETTER) \n");
         sql.append("  AND (NCLS.BUSINESS_UNIT = NCL.BUSINESS_UNIT) \n");
@@ -79,15 +79,19 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append("WHERE NCL.NCSN = :ncsn \n");
         sql.append("AND NCL.BUSINESS_UNIT = :businessUnit \n");
         sql.append("ORDER BY NCL.NC_LETTER, NCLS.LINE_NUMBER \n");
+        
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
+        
         //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameter("businessUnit", businessUnits.get(0));
+        query.setParameterList("businessUnits", businessUnits);
         query.setParameter("ncsn", ncsn);
+        
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
+        
         //Convert query response to return type:
         List<NCLetterDTO> response = new ArrayList();
         for (Object[] queryResponse : queryResponseList) {
@@ -217,16 +221,17 @@ public class NonconformanceClosureDAO extends BaseDAO{
         return updateResult;
     }
     
-    public Boolean isTaskPlanComplete(String businessUnit, String masterBusinessUnit, Long ncsn) throws Exception{
-        if (businessUnit == null || ncsn == null){
+    public Boolean isTaskPlanComplete(List<String> businessUnits, Long ncsn) throws Exception{
+        if (businessUnits == null || ncsn == null){
             return false;//Malformed input.
         }
+        
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT COUNT(*) \n");
         sql.append("FROM NC_TASK_PLAN, NC_TASK_CODE \n");
         sql.append("WHERE NC_TASK_PLAN.TASK_CODE = NC_TASK_CODE.TASK_CODE \n");
-        sql.append("AND NC_TASK_CODE.BUSINESS_UNIT IN (NC_TASK_PLAN.BUSINESS_UNIT, :masterBusinessUnit) \n");
+        sql.append("AND NC_TASK_CODE.BUSINESS_UNIT IN :businessUnits \n");
         sql.append("AND (((NC_TASK_PLAN.TASK_COMPLETE = 'F') \n");
         sql.append("  AND ((NC_TASK_CODE.TASK_PLAN_TYPE = 'T') \n");
         sql.append("    OR (NC_TASK_CODE.TASK_PLAN_TYPE = 'B'))) \n");
@@ -241,29 +246,32 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append("  AND LINE_NUMBER = NC_TASK_PLAN.LINE_NUMBER \n");
         sql.append("  AND BUSINESS_UNIT = NC_TASK_PLAN.BUSINESS_UNIT) \n");
         sql.append("AND NC_TASK_PLAN.NCSN = :ncsn \n");
-        sql.append("AND NC_TASK_PLAN.BUSINESS_UNIT in (:businessUnit, :masterBusinessUnit) \n");
+        sql.append("AND NC_TASK_PLAN.BUSINESS_UNIT in :businessUnits \n");
+        
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
+        
         //Add parameters in:
         query.setParameter("ncsn", ncsn);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameterList("businessUnit", businessUnits);
+
 //        return ((BigDecimal) query.uniqueResult() == BigDecimal.ZERO);
         long value = ((Number)query.uniqueResult()).longValue();
         return (value == 0);  
     }
     
-    public List<String[]> getAffectedNCSerials(String businessUnit, String masterBusinessUnit, Long ncsn){
-        if (businessUnit == null || ncsn == null){
+    public List<String[]> getAffectedNCSerials(List<String> businessUnits, Long ncsn){
+        if (businessUnits == null || ncsn == null){
             return null;//Malformed input.
         }
+        
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT G_DISP_CODES.MRP_DIS_CODE, NC_SERIAL_MASTER.SN \n");
         sql.append("FROM NCLINE_D \n");
         sql.append("  LEFT JOIN G_DISP_CODES ON (NCLINE_D.DISPOSITION=G_DISP_CODES.DIS_CODE) \n");
-        sql.append("  AND (G_DISP_CODES.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)), NC_SERIAL_CLS, NC_SERIAL_MASTER \n");
+        sql.append("  AND (G_DISP_CODES.BUSINESS_UNIT IN :businessUnits), NC_SERIAL_CLS, NC_SERIAL_MASTER \n");
         sql.append("WHERE (NCLINE_D.NCSN = :ncsn) \n");
         sql.append("AND (G_DISP_CODES.R_STATUS = 'A') \n");
         sql.append("AND ((NCLINE_D.NCSN = NC_SERIAL_CLS.NCSN) \n");
@@ -275,13 +283,16 @@ public class NonconformanceClosureDAO extends BaseDAO{
         sql.append("AND (NCLINE_D.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT) \n");
         sql.append("AND (NCLINE_D.BUSINESS_UNIT = :businessUnit) \n");
         sql.append("ORDER BY NC_SERIAL_MASTER.SN \n");
+        
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
+        
         //Add parameters in:
         query.setParameter("ncsn", ncsn);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("businessUnit", businessUnits.get(0));
+
         List queryResponse = query.list();
         List<String[]> queryResponseStr = new ArrayList();
         for (Object objArray : queryResponse){

@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,9 +29,13 @@ public class FracasIdentifierService {
     @Autowired
     private FracasIdentifierDAO fracasIdentifierDAO;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     public FracasIdentifierListResponseDTO getActiveorDeactiveFracasIdentifiersList(BaseRequestDTO req) {
         FracasIdentifierListResponseDTO response = new FracasIdentifierListResponseDTO();
-        List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(req.getBusinessUnit(), req.getrStatus());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnits, req.getrStatus());
         List<String> fracasIdentfierList = getListOfFracasIdentifierInString(fracasIdentifierList);
         response.setFracasIdentifierStringList(fracasIdentfierList);
         return response;

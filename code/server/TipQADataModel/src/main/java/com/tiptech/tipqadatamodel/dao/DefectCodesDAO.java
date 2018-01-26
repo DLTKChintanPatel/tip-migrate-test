@@ -33,33 +33,26 @@ public class DefectCodesDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GDefectCodes> getDefectCodes(String moduleType, String aBusinessUnit, String aParentBusinessUnit) {
+    public List<GDefectCodes> getDefectCodes(String moduleType, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(aBusinessUnit);
-        businessUnitList.add(aParentBusinessUnit);
         Criteria cr = session.createCriteria(GDefectCodes.class);
         
         if ("NC".equals(moduleType)) {
             cr.add(Restrictions.eq("appliesToNc", "T"));
         }
         
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         
         return (List<GDefectCodes>) cr.list();
     }
    
-    public GDefectCodes getDefectCode(String moduleType, String defectCode, String businessUnit, String masterBusinessUnit) { 
+    public GDefectCodes getDefectCode(String moduleType, String defectCode, List<String> businessUnits) { 
         Session session = sessionFactory.getCurrentSession();
 
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(masterBusinessUnit);
-
         Criteria cr = session.createCriteria(GDefectCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("defectCode", defectCode));
         cr.add(Restrictions.eq("RStatus", "A"));
         if ("NC".equals(moduleType)) {
@@ -69,48 +62,48 @@ public class DefectCodesDAO {
         return (GDefectCodes) cr.uniqueResult();
     }
     
-    public List<GDefectCodes> getDefectCodesForNc(List<String> businessUnitList, String ncType, String useNcToDef){
+    public List<GDefectCodes> getDefectCodesForNc(List<String> businessUnits, String ncType, String useNcToDef){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
         if(useNcToDef.equalsIgnoreCase("T")){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypDefCdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
             detachedCr.add(Restrictions.eq("ncType", ncType));
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectCode")));
             cr.add(Subqueries.propertyIn("defectCode", detachedCr));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("appliesToNc","T"));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GDefectCodes> defectCodeForNc = cr.list();   
         return defectCodeForNc;
     }
     
-    public List<GDefectCodes> getDefectCodesBasedOnProcCodeForNc(List<String> businessUnitList, String processCode){
+    public List<GDefectCodes> getDefectCodesBasedOnProcCodeForNc(List<String> businessUnits, String processCode){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(GProcessToDefectRel.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
         detachedCr.add(Restrictions.eq("processCode", processCode));
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectCode")));
         cr.add(Subqueries.propertyIn("defectCode", detachedCr));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("appliesToNc","T"));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GDefectCodes> defectCodeForNcBasedonProcCode = cr.list();   
         return defectCodeForNcBasedonProcCode;
     }
     
-    public List<GDefectCodes> getDefectCodesBasedOnDefLocForNc(List<String> businessUnitList, String defectLocation){
+    public List<GDefectCodes> getDefectCodesBasedOnDefLocForNc(List<String> businessUnits, String defectLocation){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(GDefectLocRel.class);
-        detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+        detachedCr.add(Restrictions.in("businessUnit", businessUnits));
         detachedCr.add(Restrictions.eq("defectLocation", defectLocation));
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectCode")));
         cr.add(Subqueries.propertyIn("defectCode", detachedCr));
         cr.add(Restrictions.eq("appliesToNc","T"));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GDefectCodes> defectCodeForNcBasedonDefLoc = cr.list();   
         return defectCodeForNcBasedonDefLoc;

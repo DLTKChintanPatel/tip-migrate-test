@@ -22,23 +22,30 @@ public class ReceivingCommodityService {
     @Autowired
     private ReceivingCommodityDAO receivingCommodityDAO;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     public List<CommodityDTO> getReceivingCommodityRecords(Map userMap, RecordStatus recordStatus) throws Exception {
-        String supplier = null, businessUnit = null, masterBusinessUnit = null;
+        String supplier = null, businessUnit = null;
         GBusinessUnit gBusinessUnit = null;
         AcIdsBum acIdsBum = null;
+        List<String> businessUnits = null;
+        
         if (userMap.containsKey("gBusinessUnit")){
             gBusinessUnit = (GBusinessUnit)userMap.get("gBusinessUnit");
             businessUnit = gBusinessUnit.getBusinessUnit();
-            masterBusinessUnit = gBusinessUnit.getParentBu();
         }
+        
         if (userMap.containsKey("acIdsBum")){
             acIdsBum = (AcIdsBum)userMap.get("acIdsBum");
             supplier = acIdsBum.getRestrictSupplier();
         }
-        List<SrCommodityStatus> receivingCommodities = receivingCommodityDAO.getReceivingCommodities(
-                                                supplier, 
-                                                businessUnit, 
-                                                masterBusinessUnit);
+        
+        if (businessUnit != null) {
+            businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        }
+        
+        List<SrCommodityStatus> receivingCommodities = receivingCommodityDAO.getReceivingCommodities(supplier, businessUnits);
         List<CommodityDTO> dtoList = new ArrayList(receivingCommodities.size());
         for (SrCommodityStatus commodity: receivingCommodities){
             CommodityDTO commodityDTO = new CommodityDTO();

@@ -28,6 +28,9 @@ public class FactoryService {
     
     @Autowired
     private FactoryDAO factoryDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     public FactoryCodeListResponseDTO getFactoryCodesBasedOnModule(FactoryCodeListRequestDTO req) {
         FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();
@@ -35,13 +38,15 @@ public class FactoryService {
         if(req.getAppliesToAm().equals("T")){
             module = "AM";
         }
-        List<GFactoryCode> factoryCodes = factoryDAO.getFactoryCodesBasedOnModule(req.getBusinessUnit(), module);
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GFactoryCode> factoryCodes = factoryDAO.getFactoryCodesBasedOnModule(businessUnits, module);
         List<String> factoryCodeListOfStrings = getListOfFactoryCodesInString(factoryCodes);
         response.setFactoryCodesStringList(factoryCodeListOfStrings);
         return response;
     }
     
-    private List<String> getListOfFactoryCodesInString(List<GFactoryCode> factoryCodes){
+    private List<String> getListOfFactoryCodesInString(List<GFactoryCode> factoryCodes) {
         List<String> factoryCodesString = new ArrayList<>();
         if(factoryCodes != null && !factoryCodes.isEmpty()){
             for(GFactoryCode factoryCode: factoryCodes){

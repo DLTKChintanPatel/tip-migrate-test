@@ -104,8 +104,8 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         return response;
     }
     
-    public List<FindApprGrpResponseDTO> getApprovals(String moduleType, String businessUnit, String masterBusinessUnit, String approvalGroup, String description) throws Exception{
-        if (businessUnit == null){
+    public List<FindApprGrpResponseDTO> getApprovals(String moduleType, List<String> businessUnits, String approvalGroup, String description) throws Exception{
+        if (businessUnits == null){
             return null;//Malformed input.
         }
         //Build the query string:
@@ -116,11 +116,11 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             sql.append("AND (G_APPR_GROUPS.BUSINESS_UNIT = G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT) \n"); 
             sql.append("AND (G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_ESCALATION = 'T') \n");
             sql.append("AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :moduleType) \n");
-            sql.append("WHERE (G_APPR_GROUPS.BUSINESS_UNIT in (:businessUnit, :MBU)) \n");
+            sql.append("WHERE (G_APPR_GROUPS.BUSINESS_UNIT in :businessUnits) \n");
         } else {
             sql.append("SELECT APPROVAL_GROUP, GROUP_NAME, '' as LOGINID, BUSINESS_UNIT, FORCE_LOGINID_USE \n");
             sql.append("FROM G_APPR_GROUPS \n");
-            sql.append("WHERE BUSINESS_UNIT in (:businessUnit, :MBU) \n");
+            sql.append("WHERE BUSINESS_UNIT in :businessUnits \n");
         }
         if (approvalGroup != null){
             if (approvalGroup.contains("%")) {
@@ -141,8 +141,8 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("MBU", masterBusinessUnit);
+        query.setParameterList("businessUnits", businessUnits);
+
         if ("AM".equals(moduleType) || "CA".equals(moduleType) || "CH".equals(moduleType) || "DM".equals(moduleType) || "NC".equals(moduleType) || "SPR".equals(moduleType) || "TM".equals(moduleType)){
             query.setParameter("moduleType", moduleType);
         }

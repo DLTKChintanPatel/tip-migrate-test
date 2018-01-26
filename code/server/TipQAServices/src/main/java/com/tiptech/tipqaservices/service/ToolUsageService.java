@@ -17,7 +17,6 @@ import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +39,10 @@ public class ToolUsageService {
     private IpToolUsageDAO ipToolUsageDAO;  
     
     @Autowired
-    private RiToolUsageDAO riToolUsageDAO;  
+    private RiToolUsageDAO riToolUsageDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     public RecordToolUsageResponseDTO updateToolUsageIP(RecordToolUsageRequestDTO req) throws Exception {
         req.setModule("IP");        
@@ -100,13 +102,15 @@ public class ToolUsageService {
         return resp;
     }    
 
-    private void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception{
+    private void update(ToolUpdateType updateType, RecordToolUsageRequestDTO req) throws Exception {
         writeNewToolUsageRecord(req);
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = toolDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), null, null);
         GtPreventMaintenance gtPM = toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
         GtType gtType = null;
         if(!isNull(gtMaster)){           
-            gtType = toolDAO.getGtType(gtMaster.getGtype(), gtMaster.getStockRoom(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+            gtType = toolDAO.getGtType(gtMaster.getGtype(), gtMaster.getStockRoom(), businessUnits);
         }
         String calculateToolUsage = "";
         if(!isNull(gtType)){
