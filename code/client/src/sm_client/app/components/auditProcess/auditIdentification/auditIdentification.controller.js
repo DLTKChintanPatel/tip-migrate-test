@@ -25,6 +25,12 @@ class AuditIdentificationController extends AuditProcessController {
         this.fromToBeAudited = true
         this.lookUp = {};
         this.defaultContacts = [];
+
+        this.processCodeListData = [];
+        this.partGroupListData = [];
+        this.commodityCodeListData = [];
+        this.partNumberListData = [];
+
         this.openCommodityFindForm = openCommodityFindForm
         this.isAmSchedulingDisabled = true;
         
@@ -71,6 +77,12 @@ class AuditIdentificationController extends AuditProcessController {
             self.auditParams = self.domain.getSelectedListRow();
             self.activate(self);
          });
+
+        $scope.$on('AM_RELOAD', function(event,arg){
+            self.params = self.domain.getSelectedListRow();
+            self.auditParams = self.domain.getSelectedListRow();
+            self.activate(self);
+        });
     }
 
     activate(self) {
@@ -248,8 +260,6 @@ class AuditIdentificationController extends AuditProcessController {
     updateFracasIdentifierList(){
         this.auditIdentificationData.amRecord.fracasIdentifierList = this.auditIdentificationData.fracasIdentifierList
     }
-
-
 
     assingViewDataSources(criticalView, standardView, adminDrawerView) {
         this.assignUILayoutDataSources(criticalView);
@@ -642,7 +652,7 @@ class AuditIdentificationController extends AuditProcessController {
             auditTypeCode: auditParams.auditType,
             lockRecord: !this.isAuditReadOnly
         }
-        self = this;
+        var self = this;
         if(request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.auditIdentificationService.getAuditIdentificationData(request)
                 .then(data => {
@@ -664,13 +674,13 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                 });
         }
-        if(!auditParams.amsn && auditParams.auditType){
+        if (!auditParams.amsn && auditParams.auditType) {
             let auditType = this.domain.getAmType();
             let data = {
-                amAuditToCommCodeTabDTO: null,
-                amAuditToPartNumTabDTO: null,
-                amAuditToPgrpTabDTO: null,
-                amAuditToProcTabDTO:null,
+                amAuditToCommCodeTabDTO: [],
+                amAuditToPartNumTabDTO: [],
+                amAuditToPgrpTabDTO: [],
+                amAuditToProcTabDTO: [],
                 amRecord: {
                     auditType: auditType.auditTypeCode,
                     auditTypeRev: auditType.auditTypeRev,
@@ -823,7 +833,6 @@ class AuditIdentificationController extends AuditProcessController {
                 this.lookUpUIElementById["20"].isVisible = true;
             }
 
-
             if(!this.isAuditReadOnly){
                 this.lookUpUIElementById["5"].isReadOnly = false
                 if(this.amTypeData.lockSiteCode == "T"){
@@ -846,8 +855,6 @@ class AuditIdentificationController extends AuditProcessController {
                     this.lookUpUIElementById["8"].isReadOnly = true;
                 }
             }
-
-
         }
     }
 
@@ -1011,26 +1018,25 @@ class AuditIdentificationController extends AuditProcessController {
     commodityFindFormGridClickOK(selectedRows){
         angular.element('#commodityQuery').modal('hide');
         //valid
-        if(selectedRows){
+        if (selectedRows) {
             let isCommodityExist = false
             let duplicateCode = ""
-            parentLoop: for(let j=0;j<selectedRows.length ;j++){
-            childLoop:    for(let i=0;i<this.commodityCodeListData.length; i++){
-                        if(selectedRows[j].commRefNum == this.commodityCodeListData[i].commRefNum){
-                            isCommodityExist = true
-                            duplicateCode = selectedRows[j].commRefNum
-                            break parentLoop;
+            parentLoop: for (let j = 0; j<selectedRows.length; j++) {
+            childLoop:      for (let i = 0; i < this.commodityCodeListData.length; i++) {
+                                if(selectedRows[j].commRefNum == this.commodityCodeListData[i].commRefNum){
+                                    isCommodityExist = true
+                                    duplicateCode = selectedRows[j].commRefNum
+                                    break parentLoop;
+                                }
+                            }
                         }
-                    }
-            }
 
-            if(isCommodityExist){
+            if (isCommodityExist) {
                 this.warningMessage = "A duplicate Commodity Code already exist in the database. Please re re-enter."
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 // save grid data
-                for(let i =0;i<selectedRows.length;i++){
+                for(let i = 0; i < selectedRows.length; i++){
                     let element = {
                         commRefNum: selectedRows[i].commRefNum,
                         whoModified: this.userData.loginId,
@@ -1041,16 +1047,17 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                     this.commodityCodeListData.push(element)
                 }
+                
                 let params = {
                     amAuditToCommList: this.commodityCodeListData,
                     amsn: this.auditIdentificationData.amRecord.amsn
                 }
-                this.auditIdentificationService.saveAmAuditToCommodity(params).then(data =>{
+                
+                this.auditIdentificationService.saveAmAuditToCommodity(params).then(data => {
                     if(data.message){
                         this.warningMessage = data.message
                         angular.element('#warningMess').modal('show');
-                    }
-                    else{
+                    } else {
                         this.commodityCodeListData = data.amAuditToCommList
                     }
                 })

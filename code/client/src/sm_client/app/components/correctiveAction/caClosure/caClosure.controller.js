@@ -8,7 +8,7 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 class CaClosureController extends CorrectiveActionController {
     constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
-        
+
         this.caClosureService = caClosureService;
         this.lookUp = {};
         this.caDomainData = this.domain.getDomainData();
@@ -19,7 +19,7 @@ class CaClosureController extends CorrectiveActionController {
         this.caLineItem = {};
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
-        this.isCaViewOnly = false; 
+        this.isCaViewOnly = false;
         this.isFromCaUIConfig = false;
 
         this.defaultContacts = [];
@@ -45,14 +45,14 @@ class CaClosureController extends CorrectiveActionController {
 
         this.activate();
     }
-    
+
     activate() {
         super.activate();
         this.initAttachmentBars();
         this.initUISortingOptions();
-        this.bindDataToScreen();   
+        this.bindDataToScreen();
     }
-    
+
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsAdminDrawer = {
@@ -98,7 +98,7 @@ class CaClosureController extends CorrectiveActionController {
 
     defaultUiFields() {
         this.adminDrawerView = [
-                            
+
         ];
         this.generalView = [
             {
@@ -110,7 +110,7 @@ class CaClosureController extends CorrectiveActionController {
                 dataSourceName: "caLineItem",
                 bindValue: "caLetter",
                 width: "col-xs-6 col-sm-3 col-md-2"
-            },           
+            },
             {
                 id: "letterHighest",
                 elementType: "input",
@@ -193,7 +193,7 @@ class CaClosureController extends CorrectiveActionController {
     /** bindDataToScreen binds the CAClosure information to the UI: Fields, grids and the CAClosure Objective attachment bar. */
     bindDataToScreen() {
         this.loadUILayout();
-    }    
+    }
 
      /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen() {
@@ -228,6 +228,9 @@ class CaClosureController extends CorrectiveActionController {
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
         }
+
+        this.domain.clearMemoText();
+
         if(cleanup){
             super.saveAndCleanup(params, cleanup);
         }else{
@@ -248,7 +251,7 @@ class CaClosureController extends CorrectiveActionController {
             });
         }
     }
-    
+
     clickPrevious() {
         $log.info('clickPrevious');
         if (this.scope.currentNumber <= 0) {
@@ -257,10 +260,10 @@ class CaClosureController extends CorrectiveActionController {
         this.saveData().then(data => {
             this.scope.currentNumber--;
             this.caLineItem = this.getCALine(this.caDomainData.caClosure, this.getLetterFromNumber(this.scope.currentNumber));
-            this.updateViews();          
-        });     
+            this.updateViews();
+        });
     }
-    
+
     clickNext() {
         $log.info('clickNext');
         if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
@@ -269,10 +272,10 @@ class CaClosureController extends CorrectiveActionController {
         this.saveData().then(data => {
             this.scope.currentNumber++;
             this.caLineItem = this.getCALine(this.caDomainData.caClosure, this.getLetterFromNumber(this.scope.currentNumber));
-            this.updateViews();        
+            this.updateViews();
         });
     }
-    
+
     clickFirst() {
         $log.info('clickFirst');
         if (this.scope.currentNumber <= 0) {
@@ -281,7 +284,7 @@ class CaClosureController extends CorrectiveActionController {
         this.saveData().then(data => {
             this.scope.currentNumber = 0;
             this.caLineItem = this.getCALine(this.caDomainData.caClosure, this.getLetterFromNumber(this.scope.currentNumber));
-            this.updateViews();       
+            this.updateViews();
         });
     }
 
@@ -316,6 +319,12 @@ class CaClosureController extends CorrectiveActionController {
         this.assingViewDataSources(this.adminDrawerView, this.generalView, this.teamRecognitionView);
     }
 
+    updateMemosTextForLetter() {
+        if (this.caLineItem.isTextRevised == 'T') {
+            this.domain.setMemoText(this.caLineItem.closureMtsn, this.caLineItem.closureComment);
+        }
+    }
+
     loadMemoTextForLetter(){
         let closureMemoReqDto = {
             moduleType: "CA",
@@ -323,11 +332,19 @@ class CaClosureController extends CorrectiveActionController {
             mtsn: this.caLineItem.closureMtsn,
             businessUnit: this.userData.businessUnit
         };
+
         if (closureMemoReqDto.mtsn != null && closureMemoReqDto.mtsn != 0) {
-            this.caClosureService.getMemoText(closureMemoReqDto)
-                .then(data => {
-                    this.caLineItem.closureComment = data.text;
-                });
+            let closeMemoText = this.domain.getMemoText(closureMemoReqDto.mtsn);
+
+            if (closeMemoText != null) {
+                this.caLineItem.descriptionText = closeMemoText;
+            } else {
+                this.caClosureService.getMemoText(closureMemoReqDto)
+                    .then(data => {
+                        this.caLineItem.closureComment = data.text;
+                        this.domain.setMemoText(closureMemoReqDto.mtsn, data.text);
+                    });
+            }
         } else {
             this.caLineItem.closureComment = '';
         }
@@ -358,10 +375,10 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     setScreenViewOnly() {
-        this.isCaViewOnly = true;    
-        this.closureAttachSettings.isViewOnly = true;    
+        this.isCaViewOnly = true;
+        this.closureAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);  
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     applyMenuItemAccess() {
@@ -419,7 +436,7 @@ class CaClosureController extends CorrectiveActionController {
             nextState: 'CLS',
             currentState: this.caRecord.caStatus,
             casn: this.caRecord.casn,
-            businessUnit: this.userData.businessUnit,   
+            businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
         }
         this.processCa(params).then(data => {
@@ -434,8 +451,8 @@ class CaClosureController extends CorrectiveActionController {
                 } else {
                     this.caDomainData.caResults = data.caRecord;
                     this.$state.go('app.correctiveaction.caclosure', {}, {reload: true});
-                }    
-        }); 
+                }
+        });
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -461,7 +478,7 @@ class CaClosureController extends CorrectiveActionController {
                         this.adminDrawerView = uiLayoutObj.adminDrawerView;
                     }
                 } else {
-                    this.defaultUiFields();                
+                    this.defaultUiFields();
                 }
             }
             else{
@@ -471,7 +488,7 @@ class CaClosureController extends CorrectiveActionController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);            
+            this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);
             let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             if(this.domain.getIsStateFromCaUIConfig() == true){
@@ -498,8 +515,8 @@ class CaClosureController extends CorrectiveActionController {
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         let uiLayout = {generalView: generalView, teamRecognitionView: teamRecognitionView, adminDrawerView: adminDrawerView};
-        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
-        
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
+
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
@@ -591,7 +608,7 @@ class CaClosureController extends CorrectiveActionController {
         super.setHeaderInfo(this.caRecord, this.parentScope);
     }
 
-    
+
     isNullOrEmpty(field){
         if(!field){
             if(field == 0){
@@ -601,17 +618,19 @@ class CaClosureController extends CorrectiveActionController {
         }
         return false
     }
-    
-    cleanup(eventType) {  
+
+    cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch(eventType) {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                // this.saveData();            
+                // this.saveData();
                 if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
                     super.unlockCa(this.caRecord.casn);
+                } else {
+                    this.updateMemosTextForLetter();
                 }
                 doLogout = false;
                 break;

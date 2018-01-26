@@ -285,7 +285,9 @@ class ReassigneeFindFormController{
                 if(fromModuleScreen == "CA"){
                     parentScope.createCAApprovalGroup(this.newWhoResp);
                 }
-                //else if fromModuleScreen == "NC"
+                else if(fromModuleScreen == "NC"){
+                    parentScope.createNCApprovalGroup(this.newWhoResp);
+                }
             }else if(parentScope.addApprovalGrp){
                     parentScope.createCAApprovalGroup(this.newWhoResp);
             } else {

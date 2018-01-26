@@ -16,11 +16,11 @@
             
             <div class="fixed-footer-button">
                <div class="div-display-inline"> 
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="" ng-click="">{{vm.vari[0].SORT_REQUIREMENT}}</button>
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="" ng-click="vm.markNotAppli()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>         
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.viewOnly" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.viewOnly" ng-click="">{{vm.vari[0].SORT_REQUIREMENT}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.viewOnly" ng-click="vm.markNotAppli()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.viewOnly" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.viewOnly" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>         
                 </div>
             </div>
         </div>

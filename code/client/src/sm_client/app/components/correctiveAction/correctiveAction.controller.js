@@ -72,6 +72,10 @@ class CorrectiveActionController extends ComponentController{
         return this.dataService.processCa(params).then(result => result.data)
     }
 
+    processNc(params){
+        return this.dataService.processNc(params).then(result => result.data)
+    }
+
     getCALine(lines , currentLetter) {
         if (currentLetter != '') {
             if (lines && lines.length > 0) {

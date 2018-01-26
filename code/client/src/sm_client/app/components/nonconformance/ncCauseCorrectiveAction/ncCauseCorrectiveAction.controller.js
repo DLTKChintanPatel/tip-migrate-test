@@ -23,7 +23,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncLineItem = {};
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
-        this.isNcViewOnly = false; 
+        this.isNcViewOnly = false;
         this.isFromNcUIConfig = false;
         this.defaultContacts = [];
         if(this.userData.restrictSupplier) {
@@ -44,14 +44,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         });
         this.activate();
     }
-    
+
     activate() {
         super.activate();
         this.initAttachmentBars();
         this.initUISortingOptions();
-        this.loadNcDomainData();   
+        this.loadNcDomainData();
     }
-    
+
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsAdminDrawerView = {
@@ -110,7 +110,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.setupAttachBars(this.causeAttachSettings);
         this.setupAttachBars(this.correctiveActionAttachSettings);
     }
-        
+
     assingViewDataSources(generalView, adminDrawerView) {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(adminDrawerView);
@@ -129,7 +129,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 width: 'col-xs-6 col-sm-3 col-md-3',
                 dataSourceName: "ncLineItem",
                 bindValue: "ncLetter",
-            },           
+            },
             {
                 id: "letterHighest",
                 elementType: "input",
@@ -210,7 +210,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 bindValue: "causeDescription",
                 attachmentSettingsName: "causeAttachSettings",
                 attachmentSaveEventName: "saveCauseAttachments",
-                ngChangeEventName: "updateCauseDescription", 
+                ngChangeEventName: "updateCauseDescription",
             },
             {
                 id: "correctiveActionDescription",
@@ -223,14 +223,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 bindValue: "correctiveActionDescription",
                 attachmentSettingsName: "correctiveActionAttachSettings",
                 attachmentSaveEventName: "saveCorrectiveActionAttachments",
-                ngChangeEventName: "updateCorrectiveActionDescription", 
+                ngChangeEventName: "updateCorrectiveActionDescription",
             },
 
         ];
     }
 
-    loadNcDomainData() {   
-        this.bindDataToScreen();      
+    loadNcDomainData() {
+        this.bindDataToScreen();
     }
 
     //  /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
@@ -243,7 +243,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.scope.letterHighest = this.getHighestNCLine(this.ncDomainData.nclinesCaCo).ncLetter;
             this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
         }
-        this.loadUILayout();  
+        this.loadUILayout();
     }
 
     populateCodes() {
@@ -296,6 +296,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
         }
+
+        this.domain.clearMemoText();
+
         if(cleanup){
             super.saveAndCleanup(params, cleanup);
         }else{
@@ -319,7 +322,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 });
         }
     }
-    
+
     clickPrevious() {
         $log.info('clickPrevious');
         if (this.scope.currentNumber <= 0) {
@@ -328,10 +331,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.saveData().then(data => {
             this.scope.currentNumber--;
             this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-            this.updateViews();          
-        });     
+            this.updateViews();
+        });
     }
-    
+
     clickNext() {
         $log.info('clickNext');
         if (this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter(this.scope.letterHighest)) {
@@ -340,10 +343,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.saveData().then(data => {
             this.scope.currentNumber++;
             this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-            this.updateViews();        
+            this.updateViews();
         });
     }
-    
+
     clickFirst() {
         $log.info('clickFirst');
         if (this.scope.currentNumber <= 0) {
@@ -351,7 +354,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
         this.scope.currentNumber = 0;
         this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-        this.updateViews();       
+        this.updateViews();
     }
 
     clickLast() {
@@ -384,18 +387,37 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.assingViewDataSources(this.generalView, this.adminDrawerView);
     }
 
-    loadMemoTextForLetter(){
+    updateMemosTextForLetter() {
+        if (this.ncLineItem.isCauseTextRevised == 'T') {
+            this.domain.setMemoText(this.ncLineItem.causeMtsn, this.ncLineItem.causeDescription);
+        }
+
+        if (this.ncLineItem.isCaTextRevised == 'T') {
+            this.domain.setMemoText(this.ncLineItem.correctMtsn, this.ncLineItem.correctiveActionDescription);
+        }
+    }
+
+    loadMemoTextForLetter() {
+
         let causeMemoReqDto = {
             moduleType: "NC",
             rStatus: "A",
             mtsn: this.ncLineItem.causeMtsn,
             businessUnit: this.userData.businessUnit
         };
+
         if (causeMemoReqDto.mtsn != null && causeMemoReqDto.mtsn != 0) {
-            this.ncCaCoService.getMemoText(causeMemoReqDto)
-                .then(data => {
-                    this.ncLineItem.causeDescription = data.text;
-                });
+            let caMemoText = this.domain.getMemoText(causeMemoReqDto.mtsn);
+
+            if (caMemoText != null) {
+                this.ncLineItem.causeDescription = caMemoText;
+            } else {
+                this.ncCaCoService.getMemoText(causeMemoReqDto)
+                    .then(data => {
+                        this.ncLineItem.causeDescription = data.text;
+                        this.domain.setMemoText(causeMemoReqDto.mtsn, data.text);
+                    });
+            }
         } else {
             this.ncLineItem.causeDescription = '';
         }
@@ -406,11 +428,19 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             mtsn: this.ncLineItem.correctMtsn,
             businessUnit: this.userData.businessUnit
         };
+
         if (correctMemoReqDto.mtsn != null && correctMemoReqDto.mtsn != 0) {
-            this.ncCaCoService.getMemoText(correctMemoReqDto)
-                .then(data => {
-                    this.ncLineItem.correctiveActionDescription = data.text;
-                });
+            let coMemoText = this.domain.getMemoText(correctMemoReqDto.mtsn);
+
+            if (coMemoText != null) {
+                this.ncLineItem.correctiveActionDescription = coMemoText;
+            } else {
+                this.ncCaCoService.getMemoText(correctMemoReqDto)
+                    .then(data => {
+                        this.ncLineItem.correctiveActionDescription = data.text;
+                        this.domain.setMemoText(correctMemoReqDto.mtsn, data.text);
+                    });
+                }
         } else {
             this.ncLineItem.correctiveActionDescription = '';
         }
@@ -455,7 +485,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);  
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     isNullOrEmpty(field){
@@ -532,7 +562,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.processToNextStatus();
         }
     }
-    
+
 
     loginIdModalClickOk(){
         this.ncRecord.ncWhoResp = this.assignToTemp;
@@ -577,7 +607,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                                     super.setHeaderInfo(this.ncRecord, this.parentScope);
                                     // this.eraseRedBorders();
                                     // Based on NC status change the state
-                                    this.changeState();     
+                                    this.changeState();
                                 }
                             })
                 }
@@ -621,7 +651,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         this.generalView = uiLayoutObj.generalView;
                     }
                 } else {
-                    this.defaultUiFields();                
+                    this.defaultUiFields();
                 }
             }
             else{
@@ -631,7 +661,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            this.assingViewDataSources(this.generalView, this.adminDrawerView);            
+            this.assingViewDataSources(this.generalView, this.adminDrawerView);
             let combinedArrayOfAllSection = [this.generalView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             super.setHeaderInfo(this.ncRecord, this.parentScope);
@@ -706,8 +736,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         let generalView = this.getViewWithoutDataSources(this.generalView);
 
         let uiLayout = {adminDrawerView: adminDrawerView, generalView: generalView};
-        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
-        
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
+
         let params = {
             loginId : this.userData.loginId,
             screenName : this.name,
@@ -813,7 +843,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         gridConfig['columns'] = this.ncCaCoService.getLoginIdGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.loginIdContainer);
             let keys = dataGrid.getSelectedRowKeys();
@@ -825,15 +855,15 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.setData(e.component.getSelectedRowsData(0));
             }
         }
-        gridConfig['paging'] = { 
-            pageSize: 10 
+        gridConfig['paging'] = {
+            pageSize: 10
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick getLoginIdGridConfig', e);
             this.setData(e.data)
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);         
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
         }
         gridConfig['export'] = {
             enabled: false
@@ -852,7 +882,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     //     this.caLineItem.actionDueDate = this.caLineItem.actionDueDate? this.frmtDateToDate(this.caLineItem.actionDueDate) : null;
     // }
 
-    cleanup(eventType) {  
+    cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.ncRecord) {
@@ -860,9 +890,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 case "stateChange":
                     super.cleanup();
                     $log.info("goingtostate=", super.getGoingToState());
-                    // this.saveData();            
+                    // this.saveData();
                     if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
                         super.unlockNc(this.ncRecord.ncsn);
+                    } else {
+                        this.updateMemosTextForLetter();
                     }
                     doLogout = false;
                     break;
@@ -874,7 +906,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                     break;
                 case "unloadHandler":
-                case "tip:logout": 
+                case "tip:logout":
                     super.cleanup();
                     this.saveData(true);
                     doLogout = false;
@@ -882,7 +914,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
         }
         return doLogout;
-    }  
+    }
 
 
 }

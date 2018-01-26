@@ -5,6 +5,7 @@ import GridController from '../grid/grid.controller';
 import { gridOption } from '../grid/grid.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
+import moment from 'moment';
 const REST = new WeakMap();
 
 class WoListController extends ComponentController {
@@ -163,7 +164,8 @@ class WoListController extends ComponentController {
         }
         var chartDetails = {
             chartId: selectedChart.chartId,
-            chartName: selectedChart.chartName
+            chartName: selectedChart.chartName,
+            chartType: selectedChart.chartType
         };
         this.dashboardLayout.push(chartDetails);
         this.assignChartToDashboard();
@@ -338,12 +340,31 @@ class WoListController extends ComponentController {
             .then(this.refreshChart.bind(this, chartDetails));
     }
 
+    formatTimeData(chartData) {
+        chartData.forEach(function (data) {
+            let momentObj = moment(data.Time, 'YYYY-MM-DD HH:mm:ss.S');
+            if (momentObj.isValid()) {
+                data.Time = momentObj.format('YYYY-MM-DD HH:mm');
+            }
+        });
+    }
+
     refreshChart(chartDetails, data) {
         var self = this;
+        this.formatTimeData(data);
         setTimeout((function (data, chartDetails) {
             return function () {
                 self.scope.$apply(function () {
                     self.allChartsData['chart' + chartDetails.chartId] = data;
+                    var chart = $("#dashboardChart-" + chartDetails.chartId).dxChart("instance");
+                    if (chart) {
+                        var selectedChartOptions = self.allChartsAvailable.filter(function (item) {
+                            return item.chartId === chartDetails.chartId;
+                        });
+                        chart.option(self.getBarChartOptions(selectedChartOptions[0]));
+                        var renderOptions = { force: true };
+                        chart.render(renderOptions);
+                    }
                 });
             }
         })(data, chartDetails), 10);
@@ -355,16 +376,27 @@ class WoListController extends ComponentController {
     }
 
     removeChartFromDashboard() {
-        // if (!this.canRemoveChart()) {
-        //     return;
-        // }
+        if (!this.isUserAllowedToUpdateDashboardPrefs()) {
+            return;
+        }
         var chartToBeRemoved = this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
-        this.woListService.removeChartFromDashboard({
-            chartId: chartToBeRemoved[0].chartId,
-            userType: this.currentUserType
-        }).then(data => {
-            
-        });
+        
+        if (this.userData.isWebAdmin) {
+            this.woListService.removeChartFromDashboard({
+                chartId: chartToBeRemoved[0].chartId,
+                userType: this.currentUserType
+            }).then(data => {
+                
+            });
+        } else {
+            this.woListService.removeChartFromDashboard({
+                chartId: chartToBeRemoved[0].chartId
+            }).then(data => {
+                
+            });
+        }
+        
+        
         this.currChartToBeRemoved = null;
         // this.saveNewLayoutPreference();
     }

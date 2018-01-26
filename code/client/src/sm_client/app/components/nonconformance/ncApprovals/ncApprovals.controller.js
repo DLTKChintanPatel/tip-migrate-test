@@ -56,7 +56,7 @@ class NcApprovalsController extends NonconformanceController {
                 this.viewOnly = false;
             }
         }
-        if(this.ncRecord.ncStatus != "WA"){
+        if((this.ncRecord.ncStatus != "WA") || (this.ncIdentificationData.recordAlreadyLocked)){
             this.viewOnly = true;
         }
      
