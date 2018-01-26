@@ -32,6 +32,10 @@ class ncDispositionController extends NonconformanceController {
         this.isProcessVisible = true; 
         this.taskPlanEnable = true;
         this.isFromNcUIConfig = false;
+        this.defaultContacts = [];
+        if(this.userData.restrictSupplier) {
+            this.getDefaultContacts();
+        }
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
         // }
@@ -570,14 +574,35 @@ class ncDispositionController extends NonconformanceController {
         // }
     }
 
+    getDefaultContacts() {
+        let params = {
+            "supplier": this.ncRecord.ncSupplier,
+            "siteCode": this.ncRecord.siteCode,
+            "businessUnit": this.ncRecord.businessUnit
+        }
+        this.dataService.getSupplierDefaultContacts(params).then(data =>{
+            if (data.data.message){
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                angular.element('#warningMess').modal('show');
+            } else {
+                if ( data.data.contactList.length > 0 ) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if ( data.data.contactList[1] ) {
+                        this.defaultContacts[1] = data.data.contactList[1];
+                    }
+                }
+            }
+        });
+    }    
+
     reassignNcPrompt(){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            if(this.ncType.reasCmntPrmpt == 'T' || !this.userData.restrictSupplier){
+            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                angular.element('#warningMess').modal('show');
+            } else if ( this.ncType.reasCmntPrmpt == 'T' ) {
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.ncType, this);
-            }
-            else{
-                this.reassignNc();
             }
         }
         else{
@@ -770,6 +795,9 @@ class ncDispositionController extends NonconformanceController {
                                     this.domain.setNcData(ncData);
                                     this.ncRecord = ncData.ncRecord;
                                     super.setHeaderInfo(this.ncRecord, this.parentScope);
+                                    if(this.userData.restrictSupplier) {
+                                        this.getDefaultContacts();
+                                    }
                                     // this.eraseRedBorders();
                                     this.changeState();
                                 }

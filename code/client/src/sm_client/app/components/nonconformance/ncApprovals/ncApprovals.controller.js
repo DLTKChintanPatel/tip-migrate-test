@@ -31,8 +31,8 @@ class NcApprovalsController extends NonconformanceController {
                 self.ncApprovalsGridConfig = self.getApprovalsGridConfig(self.vari);
             });       
         }
-
-    this.activate();
+        
+        this.activate();
     
     }
 
