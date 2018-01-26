@@ -29,7 +29,7 @@ class NcApprovalsController extends NonconformanceController {
             $scope.$on('LANGUAGE_READY',function(event,arg){
                 self.vari = self.dataService.returnLanguage();
                 self.ncApprovalsGridConfig = self.getApprovalsGridConfig(self.vari);
-            });       
+            });
         }    
         this.commentsAttachSettings = {
             isViewOnly: true,
@@ -42,7 +42,7 @@ class NcApprovalsController extends NonconformanceController {
             attachmentGrp: 0,
             viewingDoc: false
         };
-
+        
         this.updatecommentsAttachSettings = {
             isViewOnly: false,
             moduleType: "NC",
@@ -124,6 +124,7 @@ class NcApprovalsController extends NonconformanceController {
             // if(this.ncPwadmin.alwApprGroupAdd === "T"){
             //     this.initDragging(e.element, this); 
             // }
+
             if(this.ncApprovalsGridData){
                 if(this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA"){
                     this.process(); 

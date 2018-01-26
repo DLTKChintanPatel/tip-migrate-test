@@ -26,6 +26,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false;
         this.isFromCaUIConfig = false;
+        
+        this.defaultContacts = [];
+        if(this.userData.restrictSupplier) {
+            this.getDefaultContacts();
+        }
         this.isCreateApprovalGroup = false;
         $scope.$on('tip:logout', (event) => {
             $log.info("caCause tip:logout");
@@ -1045,17 +1050,37 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.$state.go('app.correctiveaction.cataskplan', params);
     }
 
+    getDefaultContacts() {
+        let params = {
+            "supplier": this.caRecord.caSupplier,
+            "siteCode": this.caRecord.siteCode,
+            "businessUnit": this.caRecord.businessUnit
+        }
+        this.dataService.getSupplierDefaultContacts(params).then(data =>{
+            if (data.data.message){
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                angular.element('#warningMess').modal('show');
+            } else {
+                if ( data.data.contactList.length > 0 ) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if ( data.data.contactList[1] ) {
+                        this.defaultContacts[1] = data.data.contactList[1];
+                    }
+                }
+            }
+        });
+    }
+
     reassignCaPrompt(){
         if(!this.isNullOrEmpty(this.caRecord.casn) && this.caRecord.casn != 0){
-            if(this.caType.reasCmntPrmpt == 'T' || !this.userData.restrictSupplier){
+            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                angular.element('#warningMess').modal('show');
+            } else  if ( this.caType.reasCmntPrmpt == 'T' ) {
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.caType, this, "CA");
             }
-            else{
-                this.reassignCa();
-            }
-        }
-        else{
+        } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST
             angular.element('#warningMess').modal('show');
         }
