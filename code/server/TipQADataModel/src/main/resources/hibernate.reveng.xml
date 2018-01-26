@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE hibernate-reverse-engineering PUBLIC "-//Hibernate/Hibernate Reverse Engineering DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-reverse-engineering-3.0.dtd">
 <hibernate-reverse-engineering>
-  <schema-selection match-schema="TEST_78"/>
+  <schema-selection match-schema="TEST_710"/>
   <table-filter match-name="CH_IDENTIFICATION_AUDIT"/>
   <table-filter match-name="G_WORK_DAYS"/>
   <table-filter match-name="IP_COMM_TO_CRIT"/>

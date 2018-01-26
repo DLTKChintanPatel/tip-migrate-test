@@ -267,5 +267,3 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/AmPwadmin.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
-  </session-factory>
-</hibernate-configuration>

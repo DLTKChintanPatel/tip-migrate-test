@@ -226,13 +226,13 @@ public class UserService {
         } else {
             if (!appAuthentication.equals(EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED.toString()) || !appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED.toString())) {    //will be called only when SFS Tip Authentication used
                 if(appAuthentication.equals(EnumTypes.APPLICATION_ID.SFS.toString()) || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())){               //will not evaluate password during iframe login
-//                   if (!validate(loginId, password, acIds)) {
-//                        System.out.println("Validating password"); 
-//                        userLoginResponseDTO.setLoginId(loginId);
-//                        userLoginResponseDTO.setMessage("Invalid login id or password");
-//                        businessUnitDAO.setLoginSuccess(loginId, false);
-//                        return userLoginResponseDTO;
-//                    }
+                   if (!validate(loginId, password, acIds)) {
+                        System.out.println("Validating password"); 
+                        userLoginResponseDTO.setLoginId(loginId);
+                        userLoginResponseDTO.setMessage("Invalid login id or password");
+                        businessUnitDAO.setLoginSuccess(loginId, false);
+                        return userLoginResponseDTO;
+                    }
                     if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
                         userLoginResponseDTO.setLoginId(loginId);
                         userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
