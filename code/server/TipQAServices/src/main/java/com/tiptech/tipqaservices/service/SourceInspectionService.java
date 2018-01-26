@@ -1144,8 +1144,9 @@ public class SourceInspectionService {
             criteriaFroPgrp.addAll(siComnPgrpCrit);
             String criteriaType = "P";
             siCriteriaDTOList.addAll(loadCommonCriteria(criteriaFroPgrp, siInitiateRequestDTO.getLotQty(), criteriaType, riSetup, siInitiateRequestDTO.getBusinessUnit()));
-            
-            criteriaFroClause.addAll(siComnClauseCrit);
+            if(siComnClauseCrit != null) {
+                criteriaFroClause.addAll(siComnClauseCrit);
+            }
             criteriaType = "L";
             siCriteriaDTOList.addAll(loadCommonCriteria(criteriaFroClause, siInitiateRequestDTO.getLotQty(), criteriaType, riSetup, siInitiateRequestDTO.getBusinessUnit()));
             

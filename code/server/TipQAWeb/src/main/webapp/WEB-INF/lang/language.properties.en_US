@@ -158,6 +158,8 @@ SELECT_STANDARD_TEXT = Select standard text
 NO_DEFAULT_CONTACT = No Default Contact found.
 FIND_PART_GROUP = Find part group 
 FIND_PROCESS_CODE = Find process code
+REACTIVATE = Reactivate
+PLEASE_SELECT_AM_TYPE = Please Select Am Type
 
 #SrCategorySetup
 #supplierCategory.html
@@ -1430,14 +1432,13 @@ SHOW_PRINTER_OPTIONS = Show Printer Options
 TEXT_WHICH_STARTS_WITH = Which starts with
 TEXT_NOT_STARTS_WITH = Which does not start with
 TEXT_WHICH_CONTAINS = Which contains
-TEXT_WHICH_IS_NOT_BLANK = Which is not blank
-TEXT_WHICH_IS_BLANK = Which is blank
+WHICH_IS_NOT_BLANK = Which is not blank
+WHICH_IS_BLANK = Which is blank
 TEXT_NOT_CONTAIN = Does not contain
 TEXT_ENDS_WITH = Ends with
 TEXT_NOT_ENDS_WITH = Does not end with
-TEXT_EQUALS = Equals
+EQUALS = Equals
 TEXT_CONTAINED_IN_LIST = Contained in List
-NUMERIC_EQUALS = Equals
 NUMERIC_LESS_THAN = Is less than
 NUMERIC_GREATER_THAN = Is greater than
 NUMERIC_LESS_OR_EQUAL = Is less than or equal to

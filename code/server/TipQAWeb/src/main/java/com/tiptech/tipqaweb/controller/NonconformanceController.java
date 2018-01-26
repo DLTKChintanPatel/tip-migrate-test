@@ -787,14 +787,26 @@ public class NonconformanceController {
         return response;
     }
     
-    @RequestMapping(value = "nc/ApprovalsList", method = RequestMethod.PUT)
-    public @ResponseBody NcApprovalsListResponseDTO getCAApprovalsList(@RequestBody NcApprovalsListRequestDTO req){
+    @RequestMapping(value = "/nc/ApprovalsList", method = RequestMethod.PUT)
+    public @ResponseBody NcApprovalsListResponseDTO getNcApprovalsList(@RequestBody NcApprovalsListRequestDTO req){
         NcApprovalsListResponseDTO response = null;
         try {
-            response = nonconformanceService.getCAApprovalsList(req);
+            response = nonconformanceService.getNcApprovalsList(req);
         } catch (Exception e) {
             response = new NcApprovalsListResponseDTO();
-            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/createOrUpdateApproval", method = RequestMethod.PUT)
+    public @ResponseBody NcProcessToNextStatusResponseDTO createNewNcApproval(@RequestBody NcProcessToNextStatusRequestDTO req){
+        NcProcessToNextStatusResponseDTO response = null;
+        try {
+            response = nonconformanceService.createNewNcApproval(req);
+        } catch (Exception e) {
+            response = new NcProcessToNextStatusResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
         }

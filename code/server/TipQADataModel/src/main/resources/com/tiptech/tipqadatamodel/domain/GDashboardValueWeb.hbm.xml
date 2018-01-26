@@ -3,7 +3,7 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GDashboardValueWeb" optimistic-lock="version" table="G_DASHBOARD_VALUE_WEB">
     <comment>Dashboard value web table</comment>
-    <id name="GDashboardValueWebPk" type="long">
+    <id name="gDashboardValueWebPk" type="long">
       <column name="G_DASHBOARD_VALUE_WEB_PK" precision="10" scale="0"/>
       <generator class="native">
           <param name="sequence">G_DASHBOARD_VALUE_WEB_SEQ</param>

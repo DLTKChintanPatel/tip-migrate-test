@@ -41,7 +41,9 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.LogicalExpression;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -1218,11 +1220,19 @@ public class NonconformanceDAO extends BaseDAO {
         return (String)query.uniqueResult();    
     }
     
-    public List<NcApprovals> getNcApprovalGroups(List<String> businessUnitList, String ncType, List<String> dispositionList){
+    public List<NcApprovals> getNcApprovalGroups(List<String> businessUnitList, String ncType, List<String> dispositionList, String locateCode, Boolean isEnableApprovalByLocateCode){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcApprovals.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("ncType", ncType));
+        Criterion nullCode = Restrictions.isNull("locateCode");
+        if(isEnableApprovalByLocateCode){
+            Criterion locCode = Restrictions.eq("locateCode", locateCode);
+            LogicalExpression orExp = Restrictions.or(nullCode,locCode);
+            cr.add(orExp);
+        }else{
+            cr.add(Restrictions.isNull("locateCode"));
+        }
         cr.add(Restrictions.in("disposition", dispositionList));
         cr.addOrder(Order.asc("asmntOrder"));
         List<NcApprovals> ncApprovals = cr.list();

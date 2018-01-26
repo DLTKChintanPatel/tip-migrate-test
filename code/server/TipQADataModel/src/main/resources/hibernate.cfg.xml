@@ -4,6 +4,7 @@
   <session-factory>
     <!--<property name="hibernate.show_sql">true</property> -->
     <property name="hibernate.dialect_resolvers">com.tiptech.tipqadatamodel.util.TipCustomDialectResolver</property>
+    <property name="hibernate.id.new_generator_mappings">false</property>
     <!--<property name="hibernate.default_schema"></property> -->
     <!-- enable second level cache and query cache -->
     <!--
@@ -262,5 +263,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardConfigWeb.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardChart.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardValueWeb.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/UserChart.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/AmPwadmin.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

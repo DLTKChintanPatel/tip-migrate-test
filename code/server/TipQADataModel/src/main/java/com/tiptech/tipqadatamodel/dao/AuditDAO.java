@@ -421,12 +421,9 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions) {
+    public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus) {
         
         List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
-        if ( suppliers == null || suppliers.isEmpty() ) {
-            return response;
-        }
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
@@ -463,21 +460,37 @@ public class AuditDAO extends BaseDAO{
         }
         sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C')\n");
         sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");
-        sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
+        if ((suppliers != null) && !suppliers.isEmpty()){
+          sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");    
+        }
         sql.append("AND (AUDIT_TYPE IN (:auditTypes))\n");
+        
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            sql.append("AND AM_RECORD.R_STATUS = :rStatus \n");
+        }else{
+            sql.append("AND AM_RECORD.R_STATUS = 'A'\n");
+        }
+        
         for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
             sql.append("\n");
         }
         sql.append("ORDER BY AM_RECORD.AUDIT_TYPE");
+        
         Session session = sessionFactory.getCurrentSession();
         System.out.println(sql.toString());
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        query.setParameterList("supplier", suppliers);
+        if ((suppliers != null) && !suppliers.isEmpty()){
+          query.setParameterList("supplier", suppliers);
+        }
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("auditTypes", auditTypes);
+        
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            query.setParameter("rStatus", rStatus);
+        }
+        
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
@@ -1435,4 +1448,22 @@ public class AuditDAO extends BaseDAO{
          query.executeUpdate();
          
     }
+    
+    public void reactivateScheduledAudit(long amsn, String businessUnit){
+         StringBuilder sql = new StringBuilder(512);
+         sql.append("UPDATE AM_RECORD\n");
+         sql.append("SET R_STATUS = 'A' \n");
+         sql.append("WHERE AMSN = :amsn \n");
+         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+         
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+            
+         query.setParameter("amsn", amsn);
+         query.setParameter("businessUnit", businessUnit);
+         query.executeUpdate();
+         
+    }
+    
+    
 }

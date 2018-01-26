@@ -22,7 +22,9 @@ import com.tiptech.tipqadatamodel.domain.GDashboardValue;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.QOperation;
+import com.tiptech.tipqadatamodel.domain.UserChart;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
@@ -113,35 +115,56 @@ public class DashboardService {
         return itemId > 0;
     }
 
+    public List<DashboardResponseDTO> listAllcharts() {
+        return gDashboardChartDAO.getCharts(true).stream().map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
+    }
+    
     public List<DashboardResponseDTO> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
-        List<GDashboardChart> charts = Lists.newArrayList();
-        if (getSupplierCharts) {
-            charts = gDashboardChartDAO.getSupplierCharts(loginId);
-            } else if (getInternalCharts) {
-            charts = gDashboardChartDAO.getInternalCharts(loginId);
-        } else {
-            charts = gDashboardChartDAO.getCharts(false);
+        return gDashboardChartDAO.getCharts(false)
+                .stream()
+                .map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
+    }
+    
+    public List<ChartDTO> getDashboardPreferences (String userType) {
+        List<ChartDTO> response = Lists.newArrayList();
+        ChartDTO chartInfo = new ChartDTO();
+        
+        if ("INTERNAL".equals(userType) || "WEB_ADMIN".equals(userType)) {
+            chartInfo.setUserType("INTERNAL");
+            
+            chartInfo.setPrefDetails(
+                    gDashboardChartDAO.getInternalCharts("INTERNAL".equals(userType) ? userInfo.getLoginId() : null)
+                            .stream()
+                            .map(chart -> generateResponseDTO(chart))
+                            .collect(Collectors.toList()));
+            response.add(chartInfo);
+        } 
+        
+        if ("SUPPLIER".equals(userType) || "WEB_ADMIN".equals(userType)) {
+            chartInfo = new ChartDTO();
+            chartInfo.setUserType("SUPPLIER");
+            chartInfo.setPrefDetails(
+                    gDashboardChartDAO.getSupplierCharts()
+                            .stream()
+                            .map(chart -> generateResponseDTO(chart))
+                            .collect(Collectors.toList()));
+            response.add(chartInfo);
         }
         
-        return charts.stream().map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
+        return response;
     }
+    
     
     public void assignChartToDashboard(String loginId, DashboardQueryDTO request) {
         
         GDashboardChart chart = gDashboardChartDAO.getChart(request.getChartId());
-        chart.setgDashboardChartPK(null);
-        LOGGER.info(request.getUserType());
+        
         if (request.getUserType().equalsIgnoreCase("INTERNAL")) {
             chart.setInternalDashboard("Y");
-        } 
-        else {
-            chart.setInternalDashboard("N");
         }
         
         if (request.getUserType().equals("SUPPLIER")) {
             chart.setSupplierDashboard("Y");
-        } else {
-            chart.setSupplierDashboard("N");
         }
         
         chart.setDateModified(utilDao.getDBCurrentDate());
@@ -152,60 +175,40 @@ public class DashboardService {
     }
     
     public boolean addChartToDashboard(String loginId, DashboardQueryDTO request) {
-        
-        GDashboardChart chart = new GDashboardChart();
-        
-        chart.setChartId(request.getChartId());
-        chart.setInternalDashboard("N");
-        chart.setSupplierDashboard("N");
-        chart.setDateModified(utilDao.getDBCurrentDate());
-        chart.setWhoModified(loginId);
-        chart.setrStatus("1");
-        gDashboardChartDAO.assignChart(chart);
-        return true;
+        Long result = 0L;
+        if ("INTERNAL".equalsIgnoreCase(request.getUserType())) {
+            UserChart userChart = new UserChart();
+            userChart.setChartId(request.getChartId());
+            userChart.setLoginId(loginId);
+            userChart.setDateCreated(utilDao.getDBCurrentDate());
+            try {
+            result = gDashboardChartDAO.addChartMapping(userChart);
+            } catch (Exception e) {
+                LOGGER.error("ërror saving", e);
+            }
+        }
+        return result > 0;
     }
     
-    public boolean removeChartFromDashboard(String loginId, Long chartId, boolean removeFromSupplier, boolean removeFromInternal){
-        return gDashboardChartDAO.removeChartFromDashboard(loginId, chartId, removeFromInternal, removeFromSupplier);
+    public boolean removeChartFromDashboard(String loginId, DashboardQueryDTO request){
+        if ("INTERNAL".equalsIgnoreCase(request.getUserType())) {
+            return gDashboardChartDAO.removeChartFromDashboard(
+                    userInfo.getLoginId(), 
+                    request.getChartId(), 
+                    false, 
+                    true);
+            
+        } else if ("SUPPLIER".equalsIgnoreCase(request.getUserType())) {
+            return gDashboardChartDAO.removeChartFromDashboard(
+                    userInfo.getLoginId(), 
+                    request.getChartId(), 
+                    true, 
+                    false);
+        } else {
+            return gDashboardChartDAO.removeFromUserChart(userInfo.getLoginId(), request.getChartId());
+        }
+        
     }
-    
-//    public List<ChartDTO> loadCharts(String userType, String loginId) {
-//
-//        List<GDashboardChart> charts;
-//        if (userType.equals("INTERNAL")) {
-//            charts = gDashboardChartDAO.getCharts(loginId, "N", "Y");
-//        } else {
-//            charts = gDashboardChartDAO.getCharts(loginId, "Y", "N");
-//        }
-//        
-////        charts.stream()
-////                .map(chart -> loadChartData(chart.getQueryId(),chart.getChart()))
-////                .map(value -> generateChartData(value))
-////                .collect(Collectors.toList());
-//        
-//        List<ChartDTO> chartDTOlist = new ArrayList<>();
-//        ChartDTO chartDTO = null;
-//        for (GDashboardChart chart : charts) {
-//            List<GDashboardValueWeb> dashboardValueWeb = loadChartData(chart.getQueryId(), chart.getChart());
-//            chartDTO = new ChartDTO();
-//            chartDTO.setChartName(chart.getChartName());
-//            Map<Date, Long> chartMap = new HashMap<>();
-//            for (GDashboardValueWeb gDashboardValueWeb : dashboardValueWeb) {
-//                chartMap.put(gDashboardValueWeb.getSnapshotDatetime(), gDashboardValueWeb.getValue());
-//            }
-//            chartDTO.setData(chartMap);
-//            chartDTO.setChart(chart.getChart());
-//            chartDTO.setDateModified(chart.getDateModified());
-//            chartDTO.setQueryId(chart.getQueryId());
-//            chartDTO.setChartId(chart.getChartId());
-//            chartDTO.setrStatus(chart.getrStatus());
-//            chartDTO.setInternalDashboard(chart.isInternalDashboard());
-//            chartDTO.setSupplierDashboard(chart.isSupplierDashboard());
-//            chartDTOlist.add(chartDTO);
-//        }
-//
-//        return chartDTOlist;
-//    }
 
     public List<Map<String, Object>> formatChartData(List<GDashboardValueWeb> values) {
         List<Map<String, Object>> response = Lists.newArrayList();
@@ -213,6 +216,7 @@ public class DashboardService {
             Map<String, Object> dataPoint = new HashMap<>();
             dataPoint.put("xAxisField", value.getValue());
             dataPoint.put("Time", value.getSnapshotDatetime().toString());
+            dataPoint.put("key", value.getgDashboardValueWebPk());
             response.add(dataPoint);
         }
         return response;
@@ -234,54 +238,23 @@ public class DashboardService {
         return Lists.newArrayList();
     }
     
-    public List<ChartDTO> getDashboardPreferences (String userType) {
-        List<ChartDTO> response = Lists.newArrayList();
-        if ("INTERNAL".equals(userType) || "WEB_ADMIN".equals(userType)) {
-            ChartDTO chartInfo = new ChartDTO();
-            chartInfo.setUserType("INTERNAL");
-            chartInfo.setPrefDetails(
-                    gDashboardChartDAO.getInternalCharts(userType)
-                            .stream()
-                            .map(chart -> generateResponseDTO(chart))
-                            .collect(Collectors.toList()));
-            response.add(chartInfo);
-        } 
-        
-        if ("SUPPLIER".equals(userType) || "WEB_ADMIN".equals(userType)) {
-            ChartDTO chartInfo = new ChartDTO();
-            chartInfo.setUserType("SUPPLIER");
-            chartInfo.setPrefDetails(
-                    gDashboardChartDAO.getSupplierCharts(userType)
-                            .stream()
-                            .map(chart -> generateResponseDTO(chart))
-                            .collect(Collectors.toList()));
-            response.add(chartInfo);
-        }
-        
-        return response;
-    }
-    
-    
     public List<GDashboardValueWeb> loadChartValues(long itemId, Clob chart) {
         // Read bean from database based on itemId and possibly chart id
         List<GDashboardValueWeb> gDashboardValueWebList = null;
         
-                        
-            String yAxisField = null;
-            if (chart != null) {
-                
-                try {
-                    String clob = chart.getSubString(1, (int) chart.length());
-                    Map<String, Object> chartClob = new ObjectMapper().configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true).readValue(clob, HashMap.class);
-                    Long fieldId = Long.parseLong(chartClob.get("yAxisField").toString());
-                    yAxisField = queryDAO.getFieldById(fieldId).getDbField();
-                } catch (Exception e) {
-                    LOGGER.error("Error parsing Chart clob", e);
-                }
+        String yAxisField = null;
+        if (chart != null) {
+            try {
+                String clob = chart.getSubString(1, (int) chart.length());
+                Map<String, Object> chartClob = new ObjectMapper().configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true).readValue(clob, HashMap.class);
+                Long fieldId = Long.parseLong(chartClob.get("yAxisField").toString());
+                yAxisField = queryDAO.getFieldById(fieldId).getDbField();
+            } catch (Exception e) {
+                LOGGER.error("Error parsing Chart clob", e);
             }
-            gDashboardValueWebList = gDashboardUserWebDAO.getgDashboardValueWeb(itemId, yAxisField);
+        }
+        gDashboardValueWebList = gDashboardUserWebDAO.getgDashboardValueWeb(itemId, yAxisField);
 
-        
         return gDashboardValueWebList;
     }
 
@@ -323,11 +296,14 @@ public class DashboardService {
         response.setItemId(chart.getQueryId());
         response.setQueryName(gDashboardConfigWebDAO.getDashboardQuery(chart.getQueryId()).getDescription());
         response.setLastModified(chart.getDateModified().toString());
+        response.setxAxisLabel("Time");
+        
         try {
             String chartClob = chart.getChart().getSubString(1, (int)chart.getChart().length());
             Map<String, Object> chartData = new ObjectMapper().readValue(chartClob, HashMap.class);
             response.setChartType(chartData.get("chartType").toString());
             response.setyAxisField((int)chartData.get("yAxisField"));
+            response.setyAxisLabel(queryDAO.getFieldById(Long.valueOf(response.getyAxisField())).getDisplayKey());
         } catch (Exception e) {
             LOGGER.error("Error parsing chart clob ", e);
         }
@@ -418,7 +394,40 @@ public class DashboardService {
         return gDashboardChartDAO.saveChart(request, userInfo.getLoginId());
     }
     
-    public void getDrillDownData(Long gDashboardConfigWebPK){
-        
+    public DashboardDrillDownDTO getDrillDownData(Long gDashboardConfigWebPK){
+        GDashboardValueWeb record = gDashboardConfigWebDAO.getChartValue(gDashboardConfigWebPK);
+        DashboardDrillDownDTO response = new DashboardDrillDownDTO();
+        try {
+            String clob = record.getDrilldownValue().getSubString(1, (int)record.getDrilldownValue().length());
+            LOGGER.info("Clob : " + clob);
+            List<List<Object>> data = new ObjectMapper().readValue(clob, ArrayList.class);
+            LOGGER.info(data);
+            
+            String fieldName = record.getFieldName().split("[.]")[1];
+            
+            List<Map<String, Object>> entries = Lists.newArrayList();
+            for(List<Object> entry : data) {
+                Map<String, Object> dataMap = Maps.newHashMap();
+                dataMap.put(fieldName, entry.get(0));
+                dataMap.put("Count", entry.get(1));
+                
+                entries.add(dataMap);
+            }
+
+            response.setData(entries);
+            
+//            response.setData(data.entrySet()
+//                    .stream()
+//                    .map(entry -> Maps.newHashMap(record.getFieldName(), entry.getKey(), "Count", entry.getValue()))
+////                    .map(entry -> Lists.newArrayList(entry.getKey(), String.valueOf(entry.getValue())))
+//                    .collect(Collectors.toList()));
+//            
+            response.setHeaders(Lists.newArrayList(record.getFieldName(), "Count"));
+            response.setDisplayKeys(Lists.newArrayList(record.getFieldName(), "Count"));
+            
+        } catch (Exception e) {
+            LOGGER.error("Error ", e);
+        }
+        return response;
     }
 }

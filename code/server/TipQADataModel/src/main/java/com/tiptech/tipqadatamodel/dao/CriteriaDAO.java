@@ -112,20 +112,22 @@ public class CriteriaDAO extends BaseDAO{
       public List<RiCommCrit> getCriteriaByClause(List clauseCodesList, String businessUnit, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiCommCrit.class);
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(RiClauseToCrit.class);
-            detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        DetachedCriteria detachedCr = DetachedCriteria.forClass(RiClauseToCrit.class);
+        detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+        if (clauseCodesList != null && clauseCodesList.size() > 0) {
             detachedCr.add(Restrictions.in("clauseCode", clauseCodesList));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
-            cr.add(Subqueries.propertyIn("critCode", detachedCr));    
+        }
+        detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
+        cr.add(Subqueries.propertyIn("critCode", detachedCr));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("sourceInsp", "T"));
-        if("T".equals(criteriaCert)){
+        if ("T".equals(criteriaCert)) {
             cr.add(Restrictions.eq("appliesToCertify", "T"));
         }
         cr.add(Restrictions.eq("critStatus", "A"));
-        List<RiCommCrit> siComnPgrpCrit = cr.list();   
+        List<RiCommCrit> siComnPgrpCrit = cr.list();
         return siComnPgrpCrit;
-      }
+    }
       
        public List<RiCommCrit> getCriteriaByComm(String commRefNum, String businessUnit, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();

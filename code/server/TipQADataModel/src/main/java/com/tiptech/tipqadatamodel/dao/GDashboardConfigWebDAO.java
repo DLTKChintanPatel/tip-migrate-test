@@ -148,10 +148,16 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         GDashboardValueWeb valueWeb = new GDashboardValueWeb();
         valueWeb.setItemId(itemId);
         valueWeb.setSnapshotDatetime(utilDAO.getDBCurrentDate());
-        valueWeb.setValue((long)records.size());
-        valueWeb.setDrilldownValue(Hibernate.getLobCreator(sessionFactory.getCurrentSession()).createClob(records.toString()));
+        valueWeb.setValue((long) records.size());
+        try {
+            valueWeb.setDrilldownValue(
+                    Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+                            .createClob(new ObjectMapper().writeValueAsString(records)));
+        } catch (Exception e) {
+            LOGGER.error("Error parsing json", e);
+        }
         valueWeb.setFieldName(fieldName);
-                
+
         session.save(valueWeb);
         return;
     }
@@ -236,4 +242,17 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             
             return saveOrUpdate(gDashboardConfigWeb);
 	}
+        
+    public GDashboardValueWeb getChartValue(Long gDashboardValueWebPK) {
+        Session session = sessionFactory.getCurrentSession();
+        try {
+        Criteria cr = session.createCriteria(GDashboardValueWeb.class)
+                .add(Restrictions.eq("gDashboardValueWebPk", gDashboardValueWebPK));
+        return (GDashboardValueWeb) cr.uniqueResult();
+        } catch (Exception e) {
+            LOGGER.error(e);
+        }
+        return null;
+    }
+    
 }   

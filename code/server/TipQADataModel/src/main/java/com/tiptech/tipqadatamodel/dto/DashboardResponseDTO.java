@@ -30,6 +30,8 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private Long queryId;
     private int xAxisField;
     private int yAxisField;
+    private String xAxisLabel;
+    private String yAxisLabel;
     private String chartType;
     private String queryName;
     private String rStatus;
@@ -226,5 +228,22 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     public void setQueryName(String queryName) {
         this.queryName = queryName;
     }
+
+    public String getxAxisLabel() {
+        return xAxisLabel;
+    }
+
+    public void setxAxisLabel(String xAxisLabel) {
+        this.xAxisLabel = xAxisLabel;
+    }
+
+    public String getyAxisLabel() {
+        return yAxisLabel;
+    }
+
+    public void setyAxisLabel(String yAxisLabel) {
+        this.yAxisLabel = yAxisLabel;
+    }
+    
     
 }
