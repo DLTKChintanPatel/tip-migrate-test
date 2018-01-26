@@ -342,6 +342,16 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
+    public List<AmAuditToCrit> getAmAuditToCritTab(String businessUnit){
+        StringBuilder sql = new StringBuilder(512);
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmAuditToCrit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        List<AmAuditToCrit> response = cr.list();
+        return response;
+    }
+    
     public void saveAuditToCommodityData(AmAuditToComm amAuditToComm){
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -744,7 +754,7 @@ public class AuditDAO extends BaseDAO{
         return amResult;
     }
     
-    public Boolean updateAmResult(AmResult amResult) throws Exception{
+    public Boolean updateAmResult(AmResult amResult, boolean isRecordNew) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -753,7 +763,12 @@ public class AuditDAO extends BaseDAO{
             tx.setTimeout(1000); 
             AmResultHist amResultHist = new AmResultHist();
             BeanUtils.copyProperties(amResultHist, amResult);
-            session.saveOrUpdate(amResult); 
+            if(isRecordNew){
+                session.save(amResult);
+            }
+            else{
+                session.update(amResult);
+            }
             session.save(amResultHist);
             tx.commit(); 
             session.close(); 

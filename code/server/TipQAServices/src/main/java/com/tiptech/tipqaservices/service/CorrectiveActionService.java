@@ -1713,7 +1713,7 @@ public class CorrectiveActionService {
         for(AmResult amResult: request.getAmResultList()){
             amResult.setCaNumber(response.getCaResults().getCanumber());
             amResult.setRevision(amResult.getRevision() + 1);
-            auditDAO.updateAmResult(amResult);
+            auditDAO.updateAmResult(amResult, false);
         }
         return response;
     }

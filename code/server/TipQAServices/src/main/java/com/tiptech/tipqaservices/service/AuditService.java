@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
 import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
+import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
@@ -72,6 +74,7 @@ import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditInitiateRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateAuditRequestDTO;
@@ -110,12 +113,14 @@ import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.net.UnknownHostException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -721,7 +726,7 @@ public class AuditService {
         boolean canSave = (PropertyHelper.isModified(originalAmResult, amResult, false, excludedProperties) || 
                     ("T".equalsIgnoreCase(amResult.getIsTextRevised())));
         if(canSave){
-            Boolean isSuccess = auditDAO.updateAmResult(amResult);
+            Boolean isSuccess = auditDAO.updateAmResult(amResult, false);
             response.setIsSuccess(isSuccess); 
             if(isSuccess){
                 response.setAmResult(amResult);
@@ -1623,4 +1628,159 @@ public class AuditService {
         return response;
     }
 
+    public BaseDTO auditInitiate(AuditInitiateRequestDTO request) throws SQLException, Exception{
+        BaseDTO response = new BaseDTO();
+        List<AmResult> amResultCriteriaList = new ArrayList<>();
+        List<AmCommCrit> pgrpToCommonCritList = new ArrayList();
+        List<AmCommCrit> partNumberToCommonCritList = new ArrayList();
+        List<AmCommCrit> commodityToCommonCritList = new ArrayList();
+        List<AmCommCrit> auditTypeToCommonCritList = new ArrayList();
+        List<AmCommCrit> processToCommonCritList = new ArrayList();
+        
+        String critType = "Specific";
+        List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode(), request.getLocationCode(), request.getAuditType());
+        amResultCriteriaList.addAll(transformSpecificCriteriasInAmResultCriterias(specificCriteriaList, critType, request));
+        
+        List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(request.getAmsn(), request.getBusinessUnit());
+        List<AmAuditToPgrpTabDTO> pgrpTabDataList = loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
+        for(AmAuditToPgrpTabDTO pgrpTabData: pgrpTabDataList){
+            pgrpToCommonCritList = criteriaDAO.getCriteriaByPgrpForAudit(pgrpTabData.getPartGroup(), pgrpTabData.getBusinessUnit());
+        }
+        
+        critType = "Common";
+        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(pgrpToCommonCritList, critType, request));
+        
+        List<AmAuditToCommCodeTabDTO> commodityTabDataList = null;
+        List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), request.getBusinessUnit());
+        commodityTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
+        for(AmAuditToCommCodeTabDTO commCodeTabData: commodityTabDataList){
+            commodityToCommonCritList = criteriaDAO.getCriteriaByCommodityForAudit(commCodeTabData.getCommRefNum(), commCodeTabData.getBusinessUnit());
+        }
+        
+        critType = "Common";
+        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(commodityToCommonCritList, critType, request));
+        
+        List<AmAuditToProcTabDTO> procCodeTabDataList = null;
+        List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), request.getBusinessUnit());
+        procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
+        for(AmAuditToProcTabDTO procCodeTabData: procCodeTabDataList){
+            processToCommonCritList = criteriaDAO.getCriteriaByProcessForAudit(procCodeTabData.getProcessCode(), procCodeTabData.getBusinessUnit());
+        }
+        
+        critType = "Common";
+        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(processToCommonCritList, critType, request));
+        
+        List<AmAuditToCrit> auditTypeToCritDataList =  auditDAO.getAmAuditToCritTab(request.getBusinessUnit());
+        for(AmAuditToCrit auditTypeToCritData: auditTypeToCritDataList){
+            auditTypeToCommonCritList = criteriaDAO.getCriteriaByProcessForAudit(auditTypeToCritData.getAuditTypeCode(), auditTypeToCritData.getBusinessUnit());
+        }
+        
+        critType = "Common";
+        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(auditTypeToCommonCritList, critType, request));
+        
+        if ((amResultCriteriaList == null || amResultCriteriaList.isEmpty())) {
+            response.setMessage("NO_CRITERIA_EXIST");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        else{
+            amResultCriteriaList = removeDuplicatesCriterias(amResultCriteriaList);
+            for(AmResult amResult: amResultCriteriaList){
+                auditDAO.updateAmResult(amResult, true);
+            }
+        }
+        
+        
+        return response;
+    }
+    
+    private List<AmResult> removeDuplicatesCriterias(List<AmResult> duplicateList) {
+        Map<String, AmResult> criteriaMap = new HashMap();
+        for (AmResult amResult : duplicateList) {
+            StringBuilder sb = new StringBuilder(128);
+            sb.append(amResult.getCritSn());
+            sb.append("-");
+            sb.append(amResult.getCritCode());
+            sb.append("-");
+            sb.append(amResult.getBusinessUnit());
+            criteriaMap.put(sb.toString(), amResult);
+        }
+        List<AmResult> cleanList = new ArrayList(criteriaMap.values());
+        return cleanList;
+    }
+    
+    private List<AmResult> transformCommonCriteriasInAmResultCriterias(List<AmCommCrit> commonCritList, String critType, AuditInitiateRequestDTO request) throws SQLException{
+       List<AmResult> response = new ArrayList<>();
+       for(AmCommCrit commonCrit: commonCritList){
+           AmResult amResult = new AmResult();
+           amResult.setAmsn(request.getAmsn());
+           amResult.setCritSn(commonCrit.getCritSn());
+           amResult.setCritCode(commonCrit.getCritCode());
+           amResult.setCritRev(commonCrit.getCritRev());
+           amResult.setWhoModified(userInfo.getLoginId());
+           amResult.setCritType(critType);
+           amResult.setRevisionDate(dateUtils.getCurrentDBDate());
+           amResult.setSkillLevel(commonCrit.getSkillLevel());
+           amResult.setResultMtsn(new Long(0));
+//           amResult.setPfCode(null);
+           amResult.setScore(new BigDecimal(BigInteger.ZERO));
+           amResult.setCaRequired("F");
+//           amResult.setCaNumber("");
+           amResult.setCritCodeOrder(commonCrit.getCritCodeOrder());
+//           amResult.setCritGroupOrder(commonCrit.getCritSn());
+//           amResult.setOperationStatus(null);
+           amResult.setBusinessUnit(request.getBusinessUnit());
+           amResult.setRevision(1);
+           amResult.setIsTextRevised("F");
+           amResult.setResultAttachmentGrp(0);
+//           amResult.setBlankCritDesc("");
+           amResult.setBlankInstMtsn(new Long(0));
+           amResult.setOrigBusinessUnit(commonCrit.getBusinessUnit());
+           amResult.setInstAttachmentGrp(commonCrit.getAttachmentGrp());
+           response.add(amResult);
+       }
+       return response;
+    }
+    
+    private List<AmResult> transformSpecificCriteriasInAmResultCriterias(List<AmCriteria> specificCritList, String critType, AuditInitiateRequestDTO request) throws SQLException{
+       List<AmResult> response = new ArrayList<>();
+       for(AmCriteria specificCrit: specificCritList){
+           AmResult amResult = new AmResult();
+           amResult.setAmsn(request.getAmsn());
+           amResult.setCritSn(specificCrit.getCritSn());
+           amResult.setCritCode(specificCrit.getCritCode());
+           amResult.setCritRev(specificCrit.getCritRev());
+           amResult.setWhoModified(userInfo.getLoginId());
+           amResult.setCritType(critType);
+           amResult.setRevisionDate(dateUtils.getCurrentDBDate());
+           amResult.setSkillLevel(specificCrit.getSkillLevel());
+           amResult.setResultMtsn(new Long(0));
+//           amResult.setPfCode(null);
+           amResult.setScore(new BigDecimal(BigInteger.ZERO));
+           amResult.setCaRequired("F");
+//           amResult.setCaNumber("");
+           amResult.setCritCodeOrder(specificCrit.getCritCodeOrder());
+//           amResult.setCritGroupOrder(commonCrit.getCritSn());
+//           amResult.setOperationStatus(null);
+           amResult.setBusinessUnit(request.getBusinessUnit());
+           amResult.setRevision(1);
+           amResult.setIsTextRevised("F");
+           amResult.setResultAttachmentGrp(0);
+//           amResult.setBlankCritDesc("");
+           amResult.setBlankInstMtsn(new Long(0));
+           amResult.setOrigBusinessUnit(specificCrit.getBusinessUnit());
+           amResult.setInstAttachmentGrp(specificCrit.getAttachmentGrp());
+           response.add(amResult);
+       }
+       return response;
+    }
+    
+    private List<String> getListOfPartGroup(List<Object[]> auditToPartGroup){
+        List<String> response = new ArrayList<>();
+        for(Object[] element: auditToPartGroup){
+            response.add((String)element[1]);
+        }
+        return response;
+    
+    }
 }
+

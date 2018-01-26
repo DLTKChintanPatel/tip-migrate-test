@@ -141,6 +141,8 @@ PASS_FAIL_IS_REQUIRED = Pass/Fail value must be selected.
 PASS_FAIL_IS_REQUIRED_CONTINUE = Pass/Fail value is needed to complete task. Continue?
 SELECT_CRITERIA_FOR_GENERATING_CA = Select criteria for generating CA
 GENERATE_CA = Generate CA
+NO_CRITERIA_EXIST = No Criteria on file.  Please contact your System Administrator.
+INITIATE = Initiate
 
 #AuditScheduling
 DATE_AUDIT_DUE_FROM = Date Audit Due From
