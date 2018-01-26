@@ -2,14 +2,13 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,9 +38,10 @@ public class ExportLicenseDAO {
         sql.append("and asg.ALLOW_PROPRIETARY_ATTACHMENTS = 'T'");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
-        query.setParameterList("businessUnit", businessUnits);
+        query.setParameter("businessUnit", businessUnits.get(0));
+        query.setParameterList("businessUnits", businessUnits);
 
         //Execute query and return result:
         long result = ((Number) query.uniqueResult()).longValue();
@@ -54,7 +54,7 @@ public class ExportLicenseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery("select COUNTRY_CODE from AC_ID_COUNTRY_CODE_REL where LOGINID = :loginId");
+        NativeQuery query = session.createNativeQuery("select COUNTRY_CODE from AC_ID_COUNTRY_CODE_REL where LOGINID = :loginId");
         query.setParameter("loginId", loginId);
         
         List result = query.list();
@@ -68,7 +68,7 @@ public class ExportLicenseDAO {
         sql.append("where PART_NUMBER = :partNumber and BUSINESS_UNIT in :businessUnits ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("partNumber", partNumber);
         query.setParameterList("businessUnits", businessUnits);
@@ -98,7 +98,7 @@ public class ExportLicenseDAO {
         sql.append("ORDER BY AD.ELSN, AD.BUSINESS_UNIT ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnits", businessUnits);
 
