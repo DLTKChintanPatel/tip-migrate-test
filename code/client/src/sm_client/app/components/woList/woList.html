@@ -93,7 +93,7 @@
                 <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
                     <icon class="fa fa-refresh"></icon>   
                 </a>
-                <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin || this.userData.restrictSupplier == null">
+                <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin || (this.userData.restrictSupplier == null && !item.isCreatedByAdmin)">
                     <icon class="fa fa-times"></icon>   
                 </a>
                 <!-- <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.queryId">
@@ -106,7 +106,7 @@
                     <div ng-switch-when="NCBDD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>    
                 </div> -->
                 <div class="widget widget-chart white-bg padding-0 red-border-top">
-                    <div id="bar" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(item);"></div>
+                    <div id="chart" ng-attr-id="{{ 'dashboardChart-' + item.chartId }}"   class="pointer-on-bars" dx-chart="vm.getBarChartOptions(item);"></div>
                 </div>
             </div>
         <!-- </div> -->

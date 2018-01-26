@@ -47,6 +47,17 @@ class AuditProcessController extends ComponentController{
         }
     }
 
+    clearHeaderInfo(thisScope){
+        
+        thisScope.sequenceNumber = "";
+        thisScope.auditType = "";
+        thisScope.auditStatus = "";
+        thisScope.businessUnit = "";
+        thisScope.assignedTo = "";
+        thisScope.dateAuditDue = "";
+       
+    }
+
     navigateToIdentification(params) {
         this.$state.go('app.auditprocess.auditidentification', params);
     }
@@ -306,7 +317,7 @@ class AuditProcessController extends ComponentController{
         this.setHeaderInfo(record,this.Scope);
         this.domain.setSelectedListRow(record);
         this.domain.setAmType([]);
-        this.domain.setAuditIdentificationParams("");
+        this.domain.setAuditIdentificationParams(record);
         this.domain.setAuditResultsParams("");
     }
 
