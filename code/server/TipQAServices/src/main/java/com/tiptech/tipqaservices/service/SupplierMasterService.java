@@ -255,7 +255,7 @@ public class SupplierMasterService {
     UserInfo userInfo;
     
     @Autowired
-    private UtilDAO utilDAO;
+    private UtilService utilService;
  
     public SupplierListResponseDTO getSupplierList(QueryRequestDTO req){
         
@@ -808,12 +808,12 @@ public class SupplierMasterService {
         }
         if ( temp != null ) {
             if ( temp.getDefaultInternalContact1() != null ) {
-                name = utilDAO.loginOrGroup(temp.getDefaultInternalContact1(), req.getBusinessUnit());
+                name = utilService.loginOrGroup(temp.getDefaultInternalContact1(), req.getBusinessUnit());
                 contact = new SupplierContactDTO(temp.getDefaultInternalContact1(), name);
                 response.getContactList().add(contact);
             }
             if ( temp.getDefaultInternalContact2() != null ) {
-                name = utilDAO.loginOrGroup(temp.getDefaultInternalContact2(), req.getBusinessUnit());
+                name = utilService.loginOrGroup(temp.getDefaultInternalContact2(), req.getBusinessUnit());
                 contact = new SupplierContactDTO(temp.getDefaultInternalContact2(), name);
                 response.getContactList().add(contact);
             }
@@ -830,12 +830,12 @@ public class SupplierMasterService {
             }
             if ( sset != null ) {
                 if ( sset.getDefaultInternalContact1() != null ) {
-                    name = utilDAO.loginOrGroup(sset.getDefaultInternalContact1(), req.getBusinessUnit());
+                    name = utilService.loginOrGroup(sset.getDefaultInternalContact1(), req.getBusinessUnit());
                     contact = new SupplierContactDTO(sset.getDefaultInternalContact1(), name);
                     response.getContactList().add(contact);
                 }
                 if ( sset.getDefaultInternalContact2() != null ) {
-                    name = utilDAO.loginOrGroup(sset.getDefaultInternalContact2(), req.getBusinessUnit());
+                    name = utilService.loginOrGroup(sset.getDefaultInternalContact2(), req.getBusinessUnit());
                     contact = new SupplierContactDTO(sset.getDefaultInternalContact2(), name);
                     response.getContactList().add(contact);
                 }

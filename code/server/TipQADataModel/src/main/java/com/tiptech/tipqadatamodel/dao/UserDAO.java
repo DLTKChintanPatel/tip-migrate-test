@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.util.TipUtils;
 
 import java.util.List;
 import java.util.Date;
+import javax.persistence.EntityManager;
+import javax.persistence.criteria.CriteriaBuilder;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -33,6 +35,21 @@ public class UserDAO extends BaseDAO {
     
     @Autowired
     DateUtils dateUtils;
+    
+    public AcIds getAcIds(String loginId) {
+        //CriteriaBuilder builder = entityManager.getCriteriaBuilder();
+        //CriteriaQuery<AcIds> criteria = builder.createQuery( AcIds.class );
+        //Root<AcIds> root = criteria.from( AcIds.class );
+        //criteria.select( root );
+        //criteria.where( builder.equal( root.get( AcIds_.loginid ), loginId ) );
+        //List<AcIds> AcIdsList = entityManager.createQuery( criteria ).getResultList();
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIds.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        AcIds acIds = (AcIds)cr.uniqueResult();
+        return acIds;
+    }
             
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
         if (businessUnit == null || loginId == null){

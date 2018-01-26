@@ -73,37 +73,5 @@ public class UtilDAO extends BaseDAO {
 
         }
     }
-    
-    public String loginOrGroup(String name, String bu) {
-        if ( name == null ) {
-            return "";
-        }
-        StringBuilder fName = new StringBuilder(256);
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr;
-        if ( name.toUpperCase().equals(name) ) {
-            // group name
-            cr = session.createCriteria(GApprGroups.class);
-            cr.add(Restrictions.eq("approvalGroup", name));
-            cr.add(Restrictions.eq("businessUnit", bu));
-            GApprGroups gApprGroups = (GApprGroups)cr.uniqueResult();
-            if ( gApprGroups != null ) {
-                fName.append(gApprGroups.getGroupName());
-            }
-        } else if ( name.toLowerCase().equals(name) ) {
-            // login name
-            cr = session.createCriteria(AcIds.class);
-            cr.add(Restrictions.eq("loginid", name));
-            AcIds acIds = (AcIds)cr.uniqueResult();
-            fName.append(acIds.getFirstname());
-            if ( fName.length() > 0 ) {
-                fName.append(" ");
-            }
-            fName.append(acIds.getLastname());
-        }
-        if ( fName.length() < 1 ) {
-            fName.append(name);
-        }
-        return fName.toString();
-    }
+   
 }

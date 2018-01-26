@@ -694,7 +694,7 @@ public class AuditDAO extends BaseDAO{
 //        return response;
 //    }
     
-    public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(long critSn, List<String> businessUnits, Long critRev, String critType) {
+    public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(long critSn, String businessUnit, Long critRev, String critType) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CRIT_DESC, \n");
         sql.append(" R_STATUS, \n");
@@ -710,14 +710,14 @@ public class AuditDAO extends BaseDAO{
         else{ 
             sql.append("FROM AM_CRITERIA \n");
         }
-        sql.append(" WHERE     (CRIT_SN = :critSn) \n");
-        sql.append(" AND (BUSINESS_UNIT IN (:businessUnits)) \n");
+        sql.append(" WHERE (CRIT_SN = :critSn) \n");
+        sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (CRIT_REV = :critRev) ");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("critSn", critSn);
-        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("businessUnit", businessUnit);
         query.setParameter("critRev", critRev);
         CommonCriteriaQueryResponseDTO  response =  new CommonCriteriaQueryResponseDTO();
         Object[]  temp = (Object[]) query.uniqueResult();
