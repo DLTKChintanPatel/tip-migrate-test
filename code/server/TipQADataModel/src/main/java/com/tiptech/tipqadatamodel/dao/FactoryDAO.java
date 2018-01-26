@@ -5,11 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
-import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -28,38 +25,30 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class FactoryDAO {
     @Autowired
-    private SessionFactory sessionFactory;
+    private SessionFactory sessionFactory;    
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-    
-    
-    public GFactoryCode getFactory(String aFactory, String aBusinessUnit, String aParentBusinessUnit) {
+    public GFactoryCode getFactory(String aFactory, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(aBusinessUnit);
-        businessUnitList.add(aParentBusinessUnit);
-        
+               
         Criteria cr = session.createCriteria(GFactoryCode.class);
         cr.add(Restrictions.eq("factoryCode", aFactory));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
+        
         GFactoryCode gFactoryCode = (GFactoryCode) cr.uniqueResult();
         return gFactoryCode;
     }
     
-    public List<GFactoryCode> getFactoryCodesBasedOnModule(String businessUnit, String module) {
+    public List<GFactoryCode> getFactoryCodesBasedOnModule(List<String> businessUnits, String module) {
         Session session = sessionFactory.getCurrentSession();
-        GBusinessUnit record = businessUnitDAO.getGBusinessUnit(businessUnit);
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(record.getParentBu());
+        
         Criteria cr = session.createCriteria(GFactoryCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
-        if(!StringHelper.isNullorEmpty(module) && module.equals("AM")){
-            cr.add(Restrictions.eq("appliesToAm", "T"));
+        
+        
+        if(!StringHelper.isNullorEmpty(module)){
+            cr.add(Restrictions.eq(StringHelper.formatAppliesTo(module), "T"));
         }
         
         List<GFactoryCode> factoryCodes = cr.list();

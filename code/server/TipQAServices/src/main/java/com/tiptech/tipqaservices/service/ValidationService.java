@@ -99,7 +99,6 @@ public class ValidationService {
 
     //private static final String TOOL_UNAVAILAIBLE = "Tool %s has been %s already. Please select another Tool.";
 
-
     @Autowired
     private ItemDAO itemDAO;
 
@@ -141,6 +140,9 @@ public class ValidationService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     private boolean commonValidate(String value, ValidationType aValidationType) {
         if (aValidationType.equals(ValidationType.Off)) {
@@ -156,11 +158,13 @@ public class ValidationService {
 
     public ResultAndMessage validatePart(String aPartNumber, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
-
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+        
         if (commonValidate(aPartNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GItemMaster aPartRecord = itemDAO.getItemMaster(aPartNumber, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            
+            GItemMaster aPartRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
             resultPair.isSuccessful = (!isNull(aPartRecord) && aPartNumber.equals(aPartRecord.getPartNumber()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part number", aPartNumber);
@@ -168,7 +172,7 @@ public class ValidationService {
             if (aValidationType.equals(ValidationType.NullAllow) && (isNull(aPartNumber) || aPartNumber.isEmpty())) {
                 resultPair.isSuccessful = true;
             } else {
-                aPartRecord = itemDAO.getItemMaster(aPartNumber, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+                aPartRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
 
                 resultPair.isSuccessful = (!isNull(aPartRecord) && aPartNumber.equals(aPartRecord.getPartNumber()));
             }
@@ -183,7 +187,8 @@ public class ValidationService {
         if (commonValidate(aFactory, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GFactoryCode aFactoryRecord = factoryDAO.getFactory(aFactory, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            GFactoryCode aFactoryRecord = factoryDAO.getFactory(aFactory, businessUnits);
             resultPair.isSuccessful = (!isNull(aFactoryRecord) && aFactory.equals(aFactoryRecord.getFactoryCode()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "factory code", aFactory);
@@ -200,7 +205,8 @@ public class ValidationService {
         if (commonValidate(aLocation, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GLocationCodes aLocationRecord = locationDAO.getLocation(aLocation, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            GLocationCodes aLocationRecord = locationDAO.getLocation(aLocation, businessUnits);
             resultPair.isSuccessful = (!isNull(aLocationRecord) && aLocation.equals(aLocationRecord.getLocateCode()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "location code", aLocation);
@@ -217,7 +223,8 @@ public class ValidationService {
         if (commonValidate(aProgram, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GProgramCode aProgramRecord = programDAO.getProgram(aProgram, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            GProgramCode aProgramRecord = programDAO.getProgram(aProgram, businessUnits);
             resultPair.isSuccessful = (!isNull(aProgramRecord) && aProgram.equals(aProgramRecord.getProgramCode()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "program code", aProgram);
@@ -234,7 +241,8 @@ public class ValidationService {
         if (commonValidate(aPartCriticality, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GPartCriticality aPartCriticalityRecord = partCriticalityDAO.getPartCriticality(aPartCriticality, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            GPartCriticality aPartCriticalityRecord = partCriticalityDAO.getPartCriticality(aPartCriticality, businessUnits);
             resultPair.isSuccessful = (!isNull(aPartCriticalityRecord) && aPartCriticality.equals(aPartCriticalityRecord.getPartCriticalityCode()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "part criticality code", aPartCriticality);
@@ -251,7 +259,8 @@ public class ValidationService {
         if (commonValidate(aWorkCenter, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GWorkCenter aWorkCenterRecord = workCenterDAO.getWorkCenter(aWorkCenter, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            GWorkCenter aWorkCenterRecord = workCenterDAO.getWorkCenter(aWorkCenter, businessUnits);
             resultPair.isSuccessful = (!isNull(aWorkCenterRecord) && aWorkCenter.equals(aWorkCenterRecord.getWorkCenter()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "work center", aWorkCenter);
@@ -263,7 +272,9 @@ public class ValidationService {
 
     public PartNumberValidationResponseDTO validatePartNumber(String partNumber, String businessUnit, String masterBusinessUnit) {
         PartNumberValidationResponseDTO partNumberValidationResponseDTO = new PartNumberValidationResponseDTO();
-        GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnit, masterBusinessUnit);
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        
+        GItemMaster gItemMaster = itemDAO.getItemMaster(partNumber, businessUnits);
         if (gItemMaster == null) {
             partNumberValidationResponseDTO.setIsValid(false);
             partNumberValidationResponseDTO.setBusinesUnit(businessUnit);
@@ -304,7 +315,8 @@ public class ValidationService {
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GOperation aRecord = operationDAO.getOperation(value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            GOperation aRecord = operationDAO.getOperation(value, businessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getOperationCode()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "operation code", value);
@@ -312,7 +324,6 @@ public class ValidationService {
         }
 
         return resultPair;
-
     }
 
     public ResultAndMessage validateDefectCode(String moduleType, String value, String aBusinessUnit, ValidationType aValidationType) {
@@ -321,7 +332,8 @@ public class ValidationService {
         if (commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            GDefectCodes aRecord = defectCodesDAO.getDefectCode(moduleType, value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            GDefectCodes aRecord = defectCodesDAO.getDefectCode(moduleType, value, businessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getDefectCode()));
             if (!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "defect code", value);
@@ -384,8 +396,9 @@ public class ValidationService {
             ulLlDupCheckResponseDTO.setUlSerialNumber(snUpperLevel.getUlSerialNumber());
             ulLlDupCheckResponseDTO.setUlRev(snUpperLevel.getUlRev());
             ulLlDupCheckResponseDTO.setDuplicateCount(1L);  //At least one at this point. If the Item Master duplicate parameter is not enabled then a count of one to indicate a duplicate is all we need.
-
-            GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+            GItemMaster gItemMaster = itemDAO.getItemMaster(requestDTO.getPartNumber(), businessUnits);
             
             //mob 7/15/16 #32909: I believe we should check AllowDupLlForAQty flag first
             if (gItemMaster != null && ("T".equals(gItemMaster.getAllowDupLlForAQty())) && (gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)) {
@@ -473,7 +486,8 @@ public class ValidationService {
                     }
                     if (!done) {
                         //Failed Calibration ref. #24195
-                        GtType gtTypeRecord = toolDAO.getGtType(toolRecord.getGtype(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+                        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+                        GtType gtTypeRecord = toolDAO.getGtType(toolRecord.getGtype(), businessUnits);
                         if(!isNull(gtTypeRecord)){
                             if ("F".equalsIgnoreCase(toolRecord.getPassFail()) && "F".equalsIgnoreCase(gtTypeRecord.getAlwRecToolIfCalFail())) {
                                 message.append(String.format("The Tool Number %s have failed calibration inspection. Due to GT Type setup, the Record Tool(s) Usage cannot be done at this time.  ", req.getToolNum()));
@@ -851,9 +865,10 @@ public class ValidationService {
     
     public ResultAndMessage validatePartAndMfgPart(String aPartNumber, String mfgPartNumber, String aBusinessUnit) {
         ResultAndMessage resultPair = new ResultAndMessage();  
-
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+        
         //Validate part number
-        GItemMaster aPartRecord = itemDAO.getItemMaster(aPartNumber, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+        GItemMaster aPartRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
         resultPair.isSuccessful = (aPartRecord != null && aPartNumber.equals(aPartRecord.getPartNumber()));
         if (!resultPair.isSuccessful) {
             resultPair.message = "PART_NOT_FOUND_IN_DATABASE";
@@ -861,7 +876,7 @@ public class ValidationService {
         
         //Validate MFG part number
         if(resultPair.isSuccessful && !StringHelper.isNullorEmpty(mfgPartNumber)){
-            List<GAltItem> aMfgPartRecord = itemDAO.getAtlItem(aPartNumber, mfgPartNumber, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            List<GAltItem> aMfgPartRecord = itemDAO.getAtlItem(aPartNumber, mfgPartNumber, businessUnits);
             resultPair.isSuccessful = !aMfgPartRecord.isEmpty();
             if (!resultPair.isSuccessful) {
                 resultPair.message = "MFG_PART_NOT_FOUND_IN_DATABASE";

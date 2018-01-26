@@ -31,6 +31,9 @@ public class ExportLicenseService {
     @Autowired
     private ExportLicenseDAO exportLicenseDAO;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     private long elsn = 0L;
     private boolean hasParts = false;
     private boolean foundPart = false;
@@ -63,8 +66,8 @@ public class ExportLicenseService {
     }
 
     private Boolean checkRestricted(String partNumber, String countryCode) {
-                
-        GItemMaster gItemMaster = exportLicenseDAO.getPartProperties(partNumber, userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
+        GItemMaster gItemMaster = exportLicenseDAO.getPartProperties(partNumber, businessUnits);
         
         Boolean restricted = true;
         Map hm = exportLicense.getPartNumberMap();

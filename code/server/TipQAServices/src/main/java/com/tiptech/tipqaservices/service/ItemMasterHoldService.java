@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dao.ItemMasterHoldDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,12 +18,16 @@ public class ItemMasterHoldService {
     @Autowired
     ItemMasterHoldDAO itemMasterHoldDAO;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     final static Logger logger = LogManager.getLogger(ItemMasterHoldService.class);
     
     public ItemMasterHoldResponseDTO getItemMasterOnHold(ItemMasterHoldRequestDTO req) throws Exception {
         ItemMasterHoldResponseDTO response = new ItemMasterHoldResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         
-        GItemMasterHold holdRecord = itemMasterHoldDAO.getItemMasterOnHold(req.getPartNumber(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+        GItemMasterHold holdRecord = itemMasterHoldDAO.getItemMasterOnHold(req.getPartNumber(), businessUnits);
         response.setgItemMasterHold(holdRecord);
         
         boolean isOnHold = false;

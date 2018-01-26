@@ -1,6 +1,5 @@
 package com.tiptech.tipqaservices.service;
 
-import com.sun.javafx.scene.control.skin.VirtualFlow;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -27,7 +26,6 @@ import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
@@ -171,9 +169,6 @@ public class CorrectiveActionService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
-    
-    @Autowired
-    private UserService userService;
     
     @Autowired
     private AgingService agingService;
@@ -415,7 +410,7 @@ public class CorrectiveActionService {
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         response.setCaPwadmin(caPwAdmin);
         if(!isNull(caRecords.getCaPn())){
-            GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), caRecords.getBusinessUnit(), userService.getParentBusinessUnit(caRecords.getBusinessUnit()));
+            GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), businessUnitList);
             if(gItem != null){
                 caRecords.setPartDescription(gItem.getPartDesc());
                 caRecords.setMslLevel(gItem.getMslLevel());

@@ -28,12 +28,17 @@ public class LocationService {
 
     @Autowired
     private LocationDAO locationDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     // This method will return the list of Location Codes for the drop-down in Asset Management screens.
     public LocationCodeResponseListDTO getLocationCodes(LocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = new LocationCodeResponseListDTO();
         LocationCodeResponseDTO locationDTO;
-        List<GLocationCodes> locations = locationDAO.getLocationCodes(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GLocationCodes> locations = locationDAO.getLocationCodes(businessUnits);
+        
         List<LocationCodeResponseDTO> locationList = new ArrayList(locations.size());
         for (GLocationCodes location : locations) {
             locationDTO = new LocationCodeResponseDTO();
@@ -47,10 +52,13 @@ public class LocationService {
     public LocationCodeResponseListDTO getLocationCodesBasedOnModule(LocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = new LocationCodeResponseListDTO();
         String module = null;
+        
         if(req.getAppliesToAm().equals("T")){
             module = "AM";
         }
-        List<GLocationCodes> locations = locationDAO.getLocationCodesBasedOnModule(req.getBusinessUnit(), module);
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GLocationCodes> locations = locationDAO.getLocationCodesBasedOnModule(businessUnits, module);
         List<String> locationListOfStrings = getListOfLocdationCodesInString(locations);
         response.setLocationCodesStringList(locationListOfStrings);
         return response;

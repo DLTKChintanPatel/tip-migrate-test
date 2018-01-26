@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,12 +25,15 @@ public class ItemMasterService {
     @Autowired
     ItemDAO itemDao;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     final static Logger logger = LogManager.getLogger(ItemMasterService.class);
     
     public String getTraceBySerialNumber(ItemMasterGetItemRequestDTO request) throws Exception{
-        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         String traceBySerialStatus = "";
-        GItemMaster gItemMaster = itemDao.getItemMaster(request.getPartNum(), request.getBusinessUnit(), request.getMasterBusinessUnit());
+        GItemMaster gItemMaster = itemDao.getItemMaster(request.getPartNum(), businessUnits);
             
         try{
             traceBySerialStatus = gItemMaster.getTraceBySerialNumber(); 
