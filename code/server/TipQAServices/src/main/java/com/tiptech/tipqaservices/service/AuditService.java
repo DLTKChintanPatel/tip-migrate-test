@@ -101,7 +101,6 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
-import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
@@ -206,8 +205,7 @@ public class AuditService {
     
     @Autowired
     private FracasIdentifierService fracasIdentifierService;
-    
-    
+      
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
     
@@ -340,8 +338,7 @@ public class AuditService {
                 identificationRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 identificationRequestDTO.setLockRecord(true);
                 identificationRequestDTO.setLoginId(userInfo.getLoginId());
-                AuditIdentificationResponseDTO identificationData = new AuditIdentificationResponseDTO();
-                identificationData = getAuditIdentification(identificationRequestDTO);
+                AuditIdentificationResponseDTO identificationData = getAuditIdentification(identificationRequestDTO);
                 request.setAuditIdentificationData(identificationData);
             }
         }else{
@@ -383,8 +380,8 @@ public class AuditService {
         
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
-            List<String> partNumbers = new ArrayList<>();
-            partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
+            
+            List<String> partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
             if(partNumbers.size()>0){
                 for(String partNumber: partNumbers){
                     if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
@@ -424,8 +421,8 @@ public class AuditService {
         List<AuditListResultDTO> resultList = new ArrayList<>();
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
-            List<String> partNumbers = new ArrayList<>();
-            partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
+
+            List<String> partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
             if(partNumbers.size()>0){
                 for(String partNumber: partNumbers){
                     if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
@@ -730,12 +727,7 @@ public class AuditService {
     }
     
     public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request) throws Exception{
-        
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
-
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(request.getBusinessUnit());
-        businessUnits.add(gBusinessUnit.getParentBu());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
         List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();
         
@@ -950,7 +942,7 @@ public class AuditService {
     public GetAmCommodityCodeToCommonCritListResponseDTO getActivatedAndOrDeactivatedCommodityToCommonCritRelList(GetAmCommodityCodeToCommonCritListRequestDTO request){
         GetAmCommodityCodeToCommonCritListResponseDTO response = new GetAmCommodityCodeToCommonCritListResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<AmCommToCrit> commodityToCommonCritList = new ArrayList<>();
+        List<AmCommToCrit> commodityToCommonCritList;
         if(!request.isGetAllRecords()){
             commodityToCommonCritList = criteriaDAO.getActiveOrDeactiveAmCommToCritList(request.getCommRef(), businessUnitList, request.isActivatedCriterias());
         }
