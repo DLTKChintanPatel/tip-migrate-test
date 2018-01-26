@@ -230,36 +230,31 @@ public class ItemDAO extends BaseDAO {
         return snSetup;
     }
 
-    public GItemMaster getItemMasterWithMatchingWorkOrder(String workOrder, String businessUnit, String masterBusinessUnit) {
+    public GItemMaster getItemMasterWithMatchingWorkOrder(String workOrder, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(256);
-        sb.append("Select * ");
-        sb.append("from G_ITEM_MASTER  gim ");
-        sb.append("where gim.BUSINESS_UNIT in (:BUSINESS_UNIT, :MASTER_BUSINESS_UNIT) ");
-        sb.append("and gim.PART_NUMBER = (Select PART_NUMBER  ");
+        sb.append("select * ");
+        sb.append("from G_ITEM_MASTER gim ");
+        sb.append("where gim.BUSINESS_UNIT in :BUSINESS_UNITS) ");
+        sb.append("and gim.PART_NUMBER = (select PART_NUMBER  ");
         sb.append("		        from G_WORK_ORDERS  gwo");
         sb.append("		        where gwo.WORK_ORDER = :WORK_ORDER  ");
-        sb.append("			  and gwo.BUSINESS_UNIT in (:BUSINESS_UNIT, :MASTER_BUSINESS_UNIT)) ");
+        sb.append("			  and gwo.BUSINESS_UNIT in :BUSINESS_UNITS) ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.addEntity(GItemMaster.class);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("BUSINESS_UNITS", businessUnits);
         query.setParameter("WORK_ORDER", workOrder);
-        query.setParameter("MASTER_BUSINESS_UNIT", masterBusinessUnit);
         
         GItemMaster gItemMaster = (GItemMaster) query.uniqueResult();
         return gItemMaster;
     }
 
-    public GItemMaster getItemMaster(String partNumber, String businessUnit, String masterBusinessUnit) {
+    public GItemMaster getItemMaster(String partNumber, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
 
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(masterBusinessUnit);
-
         Criteria cr = session.createCriteria(GItemMaster.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("partNumber", partNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
 
@@ -267,15 +262,11 @@ public class ItemDAO extends BaseDAO {
         return gItemMaster;
     }
     
-    public List<GAltItem> getAtlItem(String partNumber, String mfgPartNumber, String businessUnit, String masterBusinessUnit) {
+    public List<GAltItem> getAtlItem(String partNumber, String mfgPartNumber, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
 
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(masterBusinessUnit);
-
         Criteria cr = session.createCriteria(GAltItem.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("partNumber", partNumber));
         cr.add(Restrictions.eq("mfgPartNumber", mfgPartNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
@@ -366,12 +357,9 @@ public class ItemDAO extends BaseDAO {
         return configCount;
     }
 
-    public List<GWorkOrdersPickList> getPickListValues(String workOrder, String llPartNumber, String llComponentBomConfigID, String businessUnit, String masterBusinessUnit) {
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(masterBusinessUnit);
-
+    public List<GWorkOrdersPickList> getPickListValues(String workOrder, String llPartNumber, String llComponentBomConfigID, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
+        
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("component", llPartNumber));
@@ -380,8 +368,9 @@ public class ItemDAO extends BaseDAO {
         } else {
             cr.add(Restrictions.eq("lLComponentBomConfigId", llComponentBomConfigID));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
+        
         List<GWorkOrdersPickList> gWorkOrdersPickListList = cr.list();
         return gWorkOrdersPickListList;
     }

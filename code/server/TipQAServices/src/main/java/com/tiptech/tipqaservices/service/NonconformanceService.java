@@ -2,7 +2,6 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
@@ -21,7 +20,6 @@ import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
-import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -55,7 +53,6 @@ import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
-import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Ncline;
@@ -130,7 +127,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 import org.apache.commons.lang.ArrayUtils;
 import org.springframework.beans.BeanUtils;
@@ -205,10 +201,10 @@ public class NonconformanceService {
     private BusinessUnitDAO businessUnitDAO;
      
     @Autowired
-    DispositionCodesDAO dispositionCodesDAO;
+    private DispositionCodesDAO dispositionCodesDAO;
     
     @Autowired
-    MemoService memoService;
+    private MemoService memoService;
     
     @Autowired
     private WorkOrderDAO workOrderDAO;    
@@ -321,7 +317,8 @@ public class NonconformanceService {
     }
     
     public String getPartDescription(String partNumber, String businessUnit) {
-        GItemMaster part = itemDAO.getItemMaster(partNumber, businessUnit, userService.getParentBusinessUnit(businessUnit));
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        GItemMaster part = itemDAO.getItemMaster(partNumber, businessUnits);
         String description = "";
         
         if (nonNull(part)) {
@@ -330,7 +327,6 @@ public class NonconformanceService {
         
         return description;
     }
-    
     
     private List<TraceableElementDTO> getTraceableElements(long ncsn, String businessUnit) {
         List<NcSerialMaster> ncSerialMasters = nonconformanceDAO.getNcSerialMasters(ncsn, businessUnit);
@@ -577,18 +573,15 @@ public class NonconformanceService {
                 }
             }
             
-            List<GProgramProjectRel> records = contractDAO.getProgramProjectRel(nonconformance.getNcProject(), nonconformance.getBusinessUnit(), userService.getParentBusinessUnit(nonconformance.getBusinessUnit()));
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
+            List<GProgramProjectRel> records = contractDAO.getProgramProjectRel(nonconformance.getNcProject(), businessUnits);
             if (nonNull(records) && records.size() == 1) {
                 if (isNullorEmpty(nonconformance.getNcProgramcode()) && nonNull(records.get(0).getProgramCode())) {
                     nonconformance.setNcProgramcode(records.get(0).getProgramCode());
                 }
             }
-            
-            
-            
-           
-          
-            GItemMaster part = itemDAO.getItemMaster(nonconformance.getNcPn(), nonconformance.getBusinessUnit(), userService.getParentBusinessUnit(nonconformance.getBusinessUnit()));
+
+            GItemMaster part = itemDAO.getItemMaster(nonconformance.getNcPn(), businessUnits);
             if (nonNull(part)) {
                 aRequest.setNcPnDesc(part.getPartDesc());
                 
@@ -1439,9 +1432,9 @@ public class NonconformanceService {
     public List<DefectCodeResponseDTO> getNcDefectCodes(SimpleCodeRequestDTO aRequest) {
        List<DefectCodeResponseDTO> response = new ArrayList();
        
-       String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
+       List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
        
-       List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodes("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
+       List<GDefectCodes> defectCodes = defectCodesDAO.getDefectCodes("NC", businessUnits);
        
        for (GDefectCodes defectCode: defectCodes) {
            DefectCodeResponseDTO dto = new DefectCodeResponseDTO();
@@ -1455,9 +1448,9 @@ public class NonconformanceService {
     public List<DispositionCodeResponseDTO> getNcDispositionCodes(SimpleCodeRequestDTO aRequest) {
        List<DispositionCodeResponseDTO> response = new ArrayList();
        
-       String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
+       List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
        
-       List<GDispCodes> dispositionCodes = dispositionCodesDAO.getDispositionCodes(aRequest.getBusinessUnit(), parentBusinessUnit, aRequest.getUseRelation(), aRequest.getTypeCode());
+       List<GDispCodes> dispositionCodes = dispositionCodesDAO.getDispositionCodes(businessUnits, aRequest.getUseRelation(), aRequest.getTypeCode());
        
        for (GDispCodes dispositionCode: dispositionCodes) {
            DispositionCodeResponseDTO dto = new DispositionCodeResponseDTO();
@@ -1471,9 +1464,9 @@ public class NonconformanceService {
     public List<DefectLocationResponseDTO> getNcDefectLocations(SimpleCodeRequestDTO aRequest) {
         List<DefectLocationResponseDTO> response = new ArrayList();
         
-        String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
         
-        List<GDefectLocation> defectLocations = defectLocationDAO.getDefectLocations("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
+        List<GDefectLocation> defectLocations = defectLocationDAO.getDefectLocations("NC", businessUnits);
                
         for (GDefectLocation defectLocation: defectLocations) {
            DefectLocationResponseDTO dto = new DefectLocationResponseDTO();
@@ -1845,7 +1838,7 @@ public class NonconformanceService {
     
     public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {
         NonconformanceDTO ncResponse = new NonconformanceDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
         String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
         Nonconform nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
         BeanUtils.copyProperties(nonconformance, ncResponse, PropertyHelper.getNullPropertyNames(nonconformance));
@@ -1887,19 +1880,19 @@ public class NonconformanceService {
         setupNcPwadmin(ncResponse);
         List<GDefectCodes> ncDefectCodes = null;
  
-        List<GProcessCodes> ncProcessCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnitList);
-        List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseCcToTypeRel());
+        List<GProcessCodes> ncProcessCodes = gProcessCodesDAO.getProcessCodesForNc(businessUnits);
+        List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnits, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseCcToTypeRel());
         if(ncResponse.getNcTypeObject().getUseDefToTypRel().equals("T")){
-            ncDefectCodes = defectCodesDAO.getDefectCodesForNc(businessUnitList, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDefToTypRel());
+            ncDefectCodes = defectCodesDAO.getDefectCodesForNc(businessUnits, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDefToTypRel());
         }
         else if(!ncResponse.getNcTypeObject().getUseDefectLocRel().equals("T") && !ncResponse.getNcTypeObject().getUseProcessToDefect().equals("T")){
-             ncDefectCodes = defectCodesDAO.getDefectCodesForNc(businessUnitList, ncResponse.getNcTypeObject().getTypeCode(), "F");
+             ncDefectCodes = defectCodesDAO.getDefectCodesForNc(businessUnits, ncResponse.getNcTypeObject().getTypeCode(), "F");
         }
-        List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", aRequest.getBusinessUnit(), parentBusinessUnit);
-        List<NcTaskCode> ncTaskCodeList = nonconformanceTaskDAO.getNcTaskCodes(businessUnitList);
-        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnitList, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), aRequest.getSecurityGroups());
+        List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", businessUnits);
+        List<NcTaskCode> ncTaskCodeList = nonconformanceTaskDAO.getNcTaskCodes(businessUnits);
+        List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), aRequest.getSecurityGroups());
         List<String> subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit());
-        List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnitList);
+        List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnits);
         ncResponse.setProcessCodes(ncProcessCodes);
         ncResponse.setNcCauseCodes(ncCauseCodes);
         ncResponse.setNcDefectCodes(ncDefectCodes);
@@ -2279,7 +2272,9 @@ public class NonconformanceService {
      
      public ValidatePartNumberResponseDTO validatePartNumber(ValidatePartNumberRequestDTO req){
          ValidatePartNumberResponseDTO response = new ValidatePartNumberResponseDTO();
-         GItemMaster record = itemDAO.getItemMaster(req.getPartNumber(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+         
+         GItemMaster record = itemDAO.getItemMaster(req.getPartNumber(), businessUnits);
          if(isNull(record)){
              response.setMessage("INVALID_PART_NUMBER");
              response.setIsValidPartNumber(Boolean.FALSE);
@@ -2339,8 +2334,11 @@ public class NonconformanceService {
             case WD: 
                 nonconformObj = processNcToWD(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
                 break;
-            case WA: 
-                nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
+            case WA:
+                response = checkForApprovalGrp(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
+                if(response.getApprovalGroups() != null){
+                    nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, response.getApprovalGroups());
+                }             
                 break;
             case WCL: 
                 nonconformObj = processNcToWCL(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
@@ -2414,7 +2412,7 @@ public class NonconformanceService {
             response.setMessage("NO_TASKPLAN_ASSOCIATED");
         }
         return aNonconformance;
-    } 
+    }
    
     private Nonconform processNcToWCA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {  
         if(hastaskPlan(aNonconformance)){
@@ -2494,38 +2492,46 @@ public class NonconformanceService {
         return aNonconformance;
     } 
     
-    private Nonconform processNcToWA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception { 
+    private NcProcessToNextStatusResponseDTO checkForApprovalGrp(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj, NcProcessToNextStatusRequestDTO req) throws Exception { 
+        NcProcessToNextStatusResponseDTO ncProcessToNextStatusResponseDTO = new NcProcessToNextStatusResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
+        List<String> dispositionList = new ArrayList<>();
+        if(aNonconformance.getNcStatus().equals("WD")){
+            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+            if(!isNull(nclineDList) && !nclineDList.isEmpty()){
+                for(NclineD nclineD: nclineDList){
+                    if(!isNullorEmpty(nclineD.getDisposition())){
+                        dispositionList.add(nclineD.getDisposition());
+                    }
+                }
+            }
+        }
+        else{
+            List<Ncline> nclinesList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+            if(!isNull(nclinesList) && !nclinesList.isEmpty()){
+                for(Ncline ncline: nclinesList){
+                    if(!isNullorEmpty(ncline.getDisposition())){
+                        dispositionList.add(ncline.getDisposition());
+                    }
+                }
+            }
+        }
+        List<NcApprovals> approvalGroups = null;
+        if(!isNull(dispositionList) && !dispositionList.isEmpty()){
+            approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList, aNonconformance.getNcType(), dispositionList, req.getLocateCode(), req.getEnableApprovalByLocateCode());
+        }
+        
+        if(ncTypeHistObj.getBypassStatusWa().equals("F") && (isNull(approvalGroups)|| approvalGroups.isEmpty())){
+              ncProcessToNextStatusResponseDTO.setIsCreateApprovalGroup(true);
+        }else{
+            ncProcessToNextStatusResponseDTO.setApprovalGroups(approvalGroups);
+        }
+       return ncProcessToNextStatusResponseDTO; 
+    }
+    
+    private Nonconform processNcToWA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj, List<NcApprovals> approvalGroups) throws Exception { 
         if(hastaskPlan(aNonconformance)){
-            List<String> businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
-            List<String> dispositionList = new ArrayList<>();
-            if(aNonconformance.getNcStatus().equals("WD")){
-                List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
-                if(!isNull(nclineDList) && !nclineDList.isEmpty()){
-                    for(NclineD nclineD: nclineDList){
-                        if(!isNullorEmpty(nclineD.getDisposition())){
-                            dispositionList.add(nclineD.getDisposition());
-                        }
-                    }
-                }
-            }
-            else{
-                List<Ncline> nclinesList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
-                if(!isNull(nclinesList) && !nclinesList.isEmpty()){
-                    for(Ncline ncline: nclinesList){
-                        if(!isNullorEmpty(ncline.getDisposition())){
-                            dispositionList.add(ncline.getDisposition());
-                        }
-                    }
-                }
-            }
-            List<NcApprovals> approvalGroups = null;
-            if(!isNull(dispositionList) && !dispositionList.isEmpty()){
-                approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList, aNonconformance.getNcType(), dispositionList);
-            }
-            if(ncTypeHistObj.getBypassStatusWa().equals("F") && (isNull(approvalGroups)|| approvalGroups.isEmpty())){
-                
-            }
-            else{
+            
                 if(ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroups)|| approvalGroups.isEmpty())){
                     processNcToWCL(aNonconformance, acIdsBumObj, response, ncTypeHistObj);
                 }
@@ -2558,7 +2564,6 @@ public class NonconformanceService {
                         }
                     }
                 }
-            }
         }
         else{
             response.setMessage("NO_TASKPLAN_ASSOCIATED");
@@ -3109,8 +3114,9 @@ public class NonconformanceService {
                 }
             }
             else if("WA".equals(nonconformance.getNcStatus())){
+                nonconformance.setLastEscLoginid(null);
                 Integer escNotifyWa = ncTypeObj.getEscNotifyWa();
-                if(escNotifyWa != null){
+                if(escNotifyWa != null && "T".equals(ncTypeObj.getResetEscIfReassign())){
                     Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifyWa, businessUnit);
                     if (nextEscDate.compareTo(dateToday) == 0) {
                         nextEscDate = dateUtils.addDay(nextEscDate, escNotifyWa);
@@ -3189,8 +3195,8 @@ public class NonconformanceService {
     }
     
     public boolean isTaskPlansCompleted(Nonconform nonconformance) throws Exception{
-        List<String> buList = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
-        List<TaskPlanDataDTO> taskplanList = nonconformanceTaskDAO.getTaskPlanDataForSQM(buList, nonconformance.getBusinessUnit(),nonconformance.getNcsn() , null, null, null);
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
+        List<TaskPlanDataDTO> taskplanList = nonconformanceTaskDAO.getTaskPlanDataForSQM(businessUnits, nonconformance.getNcsn() , null, null, null);
         for(TaskPlanDataDTO taskPlanData : taskplanList){
             if(taskPlanData.getTaskPlanType().equalsIgnoreCase("B") && (isNull(taskPlanData.getDateCompleted()) || isNull(taskPlanData.getDateInspected()))){
                 return false;
@@ -3433,9 +3439,9 @@ public class NonconformanceService {
         if(req.getNA() != null){
             ncAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
         }
-//        ncAppr.setApprovedby(req.getCaWhoResp());
-//        ncAppr.setNA(req.getNA());
-//        ncAppr.setCaApprPk(req.getCaApprPk());
+        ncAppr.setApprovedby(req.getNcWhoResp());
+        ncAppr.setNA(req.getNA());
+        ncAppr.setNcApprPk(req.getNcApprPk());
         ncAppr.setBusinessUnit(nonconform.getBusinessUnit());
         ncAppr.setAsmntOrder(req.getAsmntOrder());
         nonconformanceDAO.saveNcAppr(ncAppr);

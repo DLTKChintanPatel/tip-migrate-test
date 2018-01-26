@@ -13,8 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class IPStandardRemarkDAO extends BaseDAO{
 
-    public List<IPStandardRemarkDTO> getStandardRemarks(String businessUnit, String masterBusinessUnit) throws Exception{
-        if (businessUnit == null){
+    public List<IPStandardRemarkDTO> getStandardRemarks(List<String> businessUnits) throws Exception{
+        if (businessUnits == null){
             return null;//Malformed input.
         }
         //Build the query string:
@@ -23,17 +23,20 @@ public class IPStandardRemarkDAO extends BaseDAO{
         sql.append("FROM G_STANDARD_TEXT \n");
         sql.append("WHERE APPLIES_TO_IP_CRITERIA = 'T' \n");
         sql.append("AND R_STATUS = 'A' \n");
-        sql.append("AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) \n");
+        sql.append("AND BUSINESS_UNIT IN :businessUnits \n");
         sql.append("ORDER BY SHORT_DESC \n");
+        
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
+        
         //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameterList("businessUnit", businessUnits);
+
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<IPStandardRemarkDTO> response = new ArrayList();
+        
         //Convert query response to return type:
         for (Object[] queryResponse : queryResponseList) {
             response.add(new IPStandardRemarkDTO(queryResponse));

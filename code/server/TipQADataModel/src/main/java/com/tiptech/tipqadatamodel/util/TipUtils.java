@@ -13,7 +13,7 @@ public final class TipUtils {
     
     final static Logger logger = LogManager.getLogger(TipUtils.class);
     
-    public final static String CHILKAT_UNLOCKBUNDLE_CODE = "TPTECH.CB11017_G9CLhYpy315f";
+    public final static String CHILKAT_UNLOCKBUNDLE_CODE = "TIPTCH.CB1012021_baAEKULg7R5i";
     
     public static void loadDependentLibs(String absoluteContextPath) {
         boolean isOSUnixBased = true;

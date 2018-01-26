@@ -102,29 +102,37 @@ public class WorkOrderDAO extends BaseDAO {
         return responseList;
     }
     
-    public List<WorkListResults> getWoList(String partNumber,String workOrder, String workCenter,String factoryCode,String currentOperation,String warehouse,String lastOperation,String serialNumber,String dateReleased1,String workOrderStatus,String businessUnit,long maxRecordCount, String masterBusinessUnit, String projectAccess1, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String loginId) throws ParseException{
+    public List<WorkListResults> getWoList(String partNumber, 
+                                            String workOrder, 
+                                            String workCenter, 
+                                            String factoryCode, 
+                                            String currentOperation, 
+                                            String warehouse,
+                                            String lastOperation, 
+                                            String serialNumber, 
+                                            String dateReleased1, 
+                                            String workOrderStatus, 
+                                            List<String> businessUnits, 
+                                            long maxRecordCount, 
+                                            String projectAccess1, 
+                                            String activateProjAccs, 
+                                            Long sigNumOfPrjCh, 
+                                            String inclNullProjects, 
+                                            String loginId) throws ParseException{
         Date dateReleased = null;
-        if(dateReleased1 != null){
-            if(!dateReleased1.isEmpty()){
-            String startDateString = dateReleased1;
-            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-            try {
-                dateReleased = df.parse(startDateString);
-            } catch (ParseException e) {
-                e.printStackTrace();
-            }
-//            System.out.println("dateReleased "+dateReleased1);
-//            Date dateREL = new Date(dateReleased1);
-//            System.out.println("dateREL "+dateREL);
-//            SimpleDateFormat asd = new SimpleDateFormat("dd-MMM-yy");
-//            String dateRelease2 = new SimpleDateFormat("dd-MMM-yy").format(dateREL);
-//            System.out.println("dateRelease2 "+dateRelease2);
-//            dateReleased = new Date(dateReleased1); //asd.parse(dateRelease2);
+        if (dateReleased1 != null) {
+            if (!dateReleased1.isEmpty()) {
+                String startDateString = dateReleased1;
+                DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+                
+                try {
+                    dateReleased = df.parse(startDateString);
+                } catch (ParseException e) {
+                    e.printStackTrace();
+                }
             }
         }
         
-        
-       
         System.out.println("dateReleased "+dateReleased);
         System.out.println("projectAccess1 "+projectAccess1);
         System.out.println("activateProjAccs "+activateProjAccs);
@@ -134,8 +142,7 @@ public class WorkOrderDAO extends BaseDAO {
         System.out.println("workOrderStatus "+workOrderStatus);
         List<WorkListResults> response = new ArrayList();
         
-        if (businessUnit != null){
-            
+        if (businessUnits != null) {
             StringBuilder rvSubQuery = new StringBuilder(200)
                     .append("WITH RV AS\n")
                     .append("  (SELECT BUSINESS_UNIT,\n")
@@ -159,41 +166,42 @@ public class WorkOrderDAO extends BaseDAO {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
             
-            if((ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) && (workCenter != null || currentOperation != null || lastOperation != null)){
+            if ((ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) && 
+                    (workCenter != null || currentOperation != null || lastOperation != null)) {
                 sql.append(rvSubQuery.toString());
             }
 
             sql.append("SELECT G.WORK_ORDER,\n" +
-            "  G.PART_NUMBER,\n" +
-            "  G.WORK_ORDER_STATUS,\n" +
-            "  G.PART_REVISION,\n" +
-            "  G.PROJECT,\n" +
-            "  G.ORDER_QTY,\n" +
-            "  G.SCH_COMPLETE_DATE,\n" +
-            "  G.ROUTE_REV,\n" +
-//            "  count(G.WORK_ORDER) AS record_count,\n" +
-            "  COALESCE(\n" +
-            "  (SELECT H.PART_IS_ON_HOLD\n" +
-            "  FROM G_ITEM_MASTER_HOLD H\n" +
-            "  WHERE H.PART_NUMBER  = G.PART_NUMBER\n" +
-            "  AND H.BUSINESS_UNIT IN (G.BUSINESS_UNIT, :masterBusinessUnit)\n" +
-            "  AND H.HOLDSN         =\n" +
-            "    (SELECT MAX(HOLDSN)\n" +
-            "    FROM G_ITEM_MASTER_HOLD\n" +
-            "    WHERE PART_NUMBER = H.PART_NUMBER\n" +
-            "    AND BUSINESS_UNIT = H.BUSINESS_UNIT\n" +
-            "    )\n" +
-            "  ), 'F') AS PART_HELD,\n" +
-            "  COALESCE(\n" +
-            "  (SELECT DISTINCT 'T'\n" +
-            "  FROM NONCONFORM N\n" +
-            "  WHERE N.NC_PN        = G.PART_NUMBER\n" +
-            "  AND N.BUSINESS_UNIT  = G.BUSINESS_UNIT\n" +
-            "  AND N.NC_STATUS NOT IN ('VD','CLS')\n" +
-            "  ), 'F') AS OPEN_NC\n" +
-            "FROM g_work_orders G\n" +
-            "WHERE G.r_status    = 'A'\n" +
-            "AND G.business_unit = :businessUnit\n");
+                "  G.PART_NUMBER,\n" +
+                "  G.WORK_ORDER_STATUS,\n" +
+                "  G.PART_REVISION,\n" +
+                "  G.PROJECT,\n" +
+                "  G.ORDER_QTY,\n" +
+                "  G.SCH_COMPLETE_DATE,\n" +
+                "  G.ROUTE_REV,\n" +
+    //            "  count(G.WORK_ORDER) AS record_count,\n" +
+                "  COALESCE(\n" +
+                "  (SELECT H.PART_IS_ON_HOLD\n" +
+                "  FROM G_ITEM_MASTER_HOLD H\n" +
+                "  WHERE H.PART_NUMBER  = G.PART_NUMBER\n" +
+                "  AND H.BUSINESS_UNIT IN :businessUnits\n" +
+                "  AND H.HOLDSN         =\n" +
+                "    (SELECT MAX(HOLDSN)\n" +
+                "    FROM G_ITEM_MASTER_HOLD\n" +
+                "    WHERE PART_NUMBER = H.PART_NUMBER\n" +
+                "    AND BUSINESS_UNIT = H.BUSINESS_UNIT\n" +
+                "    )\n" +
+                "  ), 'F') AS PART_HELD,\n" +
+                "  COALESCE(\n" +
+                "  (SELECT DISTINCT 'T'\n" +
+                "  FROM NONCONFORM N\n" +
+                "  WHERE N.NC_PN        = G.PART_NUMBER\n" +
+                "  AND N.BUSINESS_UNIT  = G.BUSINESS_UNIT\n" +
+                "  AND N.NC_STATUS NOT IN ('VD','CLS')\n" +
+                "  ), 'F') AS OPEN_NC\n" +
+                "FROM g_work_orders G\n" +
+                "WHERE G.r_status    = 'A'\n" +
+                "AND G.BUSINESS_UNIT = :businessUnit\n");
             
             if (partNumber != null) {
                 if(partNumber.contains("%") || partNumber.contains("_")) {
@@ -203,205 +211,193 @@ public class WorkOrderDAO extends BaseDAO {
                 }
             }
             
-            if(workOrder != null)
-            {
-                if(workOrder.contains("%") || workOrder.contains("_") )
-                {
+            if (workOrder != null) {
+                if (workOrder.contains("%") || workOrder.contains("_")) {
                     sql.append("AND G.WORK_ORDER like :workOrder\n");
                 }
-                else{
+                else {
                     sql.append("AND G.WORK_ORDER = :workOrder\n");
                 }
             }
             
-            if(dateReleased != null)
-            {
-                    sql.append("AND G.JOBDATE  = :dateReleased\n");   
+            if (dateReleased != null) {
+                sql.append("AND G.JOBDATE  = :dateReleased\n");   
             }
             
-            if(factoryCode != null)
-            {
-                if(factoryCode.contains("%") || factoryCode.contains("_") )
-                {
+            if (factoryCode != null) {
+                if (factoryCode.contains("%") || factoryCode.contains("_")) {
                     sql.append("AND G.FACTORY_CODE like :factoryCode\n");
                 }
-                else{
+                else {
                     sql.append("AND G.FACTORY_CODE = :factoryCode\n");
                 }
             }
             
-            if(warehouse != null)
+            if (warehouse != null)
             {
-                if(warehouse.contains("%") || warehouse.contains("_") )
-                {
+                if (warehouse.contains("%") || warehouse.contains("_")) {
                     sql.append("AND G.WAREHOUSE like :warehouse\n");
                 }
-                else{
+                else {
                     sql.append("AND G.WAREHOUSE = :warehouse\n");
                 }
             }
             
-            if(serialNumber != null)
+            if (serialNumber != null)
             {
-                if(serialNumber.contains("%") || serialNumber.contains("_") )
-                {
+                if (serialNumber.contains("%") || serialNumber.contains("_")) {
                     sql.append("AND (G.WORK_ORDER IN (SELECT WORK_ORDER FROM G_SERIAL_ASSIGN S WHERE S.SERIALNUM like :serialNumber AND S.BUSINESS_UNIT = :businessUnit))\n");
                 }
-                else{
+                else {
                     sql.append("AND (G.WORK_ORDER IN (SELECT WORK_ORDER FROM G_SERIAL_ASSIGN S WHERE S.SERIALNUM = :serialNumber AND S.BUSINESS_UNIT = :businessUnit))\n");
                 }
             }
             
-            if(workOrderStatus != null){
-                
-                if("Both".equals(workOrderStatus)){
+            if (workOrderStatus != null) {
+                if("Both".equals(workOrderStatus)) {
                     sql.append("AND (G.WORK_ORDER_STATUS = 'REL' OR G.WORK_ORDER_STATUS = 'WIP')\n");
                 }
-                else{
+                else {
                     sql.append("AND G.WORK_ORDER_STATUS = :workOrderStatus\n");
                 }
             }
             
-            if(workCenter != null || currentOperation != null || lastOperation != null)
-            {  
-                    sql.append("AND EXISTS\n ("); 
-                     if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                         sql.append(rvSubQuery.toString());
-                     }
-            
-            if(workCenter != null){
+            if (workCenter != null || currentOperation != null || lastOperation != null) {  
+                sql.append("AND EXISTS\n ("); 
                 
-                sql.append(" SELECT 1\n" +
-                "FROM G_WORK_ORDER_OPERATION_STEPS R,\n" +
-                "  RV\n" +
-                "WHERE R.BUSINESS_UNIT = :businessUnit\n" +
-                "AND RV.WORK_ORDER     = G.WORK_ORDER\n" +
-                "AND R.STEP_SN         = RV.STEP_SN\n");
-                
-                if(workCenter.contains("%") || workCenter.contains("_") )
-                {
-                    sql.append("AND R.WORK_CENTER like :workCenter\n");
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    sql.append(rvSubQuery.toString());
                 }
-                else{
-                    sql.append("AND R.WORK_CENTER = :workCenter\n");
+            
+                if (workCenter != null) {
+                    sql.append(" SELECT 1\n" +
+                        "FROM G_WORK_ORDER_OPERATION_STEPS R,\n" +
+                        "  RV\n" +
+                        "WHERE R.BUSINESS_UNIT = :businessUnit\n" +
+                        "AND RV.WORK_ORDER     = G.WORK_ORDER\n" +
+                        "AND R.STEP_SN         = RV.STEP_SN\n");
+
+                    if (workCenter.contains("%") || workCenter.contains("_")) {
+                        sql.append("AND R.WORK_CENTER like :workCenter\n");
+                    }
+                    else {
+                        sql.append("AND R.WORK_CENTER = :workCenter\n");
+                    }
                 }
 
-            }
-            
-        
-            if(lastOperation != null){
+                if (lastOperation != null) {
+                    if(workCenter != null) {
+                        sql.append("INTERSECT\n");
+                    }
+
+                    sql.append("SELECT 1\n" +
+                        "FROM G_WORK_ORDER_OPERATION_STEPS R0,\n" +
+                        "  (SELECT MAX(R.STEP_ORDER) AS STEP_ORDER,\n" +
+                        "    MAX(R.STEP_ORDER_SUB)   AS STEP_ORDER_SUB,\n" +
+                        "    R.WORK_ORDER\n" +
+                        "  FROM G_WORK_ORDER_OPERATION_STEPS R,\n" +
+                        "    RV\n" +
+                        "  WHERE R.BUSINESS_UNIT   = :businessUnit\n" +
+                        "  AND RV.WORK_ORDER       = R.WORK_ORDER\n" +
+                        "  AND R.STEP_SN           = RV.STEP_SN\n" +
+                        "  AND R.OPERATION_STATUS = 'C'\n" +
+                        "  GROUP BY R.WORK_ORDER    \n" +
+                        "  ) R1\n" +
+                        "WHERE R0.STEP_ORDER      = R1.STEP_ORDER\n" +
+                        "AND R0.STEP_ORDER_SUB    = R1.STEP_ORDER_SUB\n" +
+                        "AND R0.WORK_ORDER        = R1.WORK_ORDER\n" +
+                        "AND R0.BUSINESS_UNIT     = :businessUnit\n" +
+                        "AND R0.WORK_ORDER        = G.WORK_ORDER\n" +
+                        "AND R0.OPERATION_STATUS = 'C'\n");
+
+                    if (lastOperation.contains("%") || lastOperation.contains("_")) {
+                        sql.append("AND R0.OPERATION_CODE like :lastOperation\n");
+                    }
+                    else {
+                        sql.append("AND R0.OPERATION_CODE = :lastOperation\n");
+                    }
+                } 
+
+                if (currentOperation != null) {
+                    if(workCenter != null || lastOperation != null) {
+                        sql.append("INTERSECT\n");
+                    }
+
+                    sql.append("SELECT 1\n" +
+                        "FROM G_WORK_ORDER_OPERATION_STEPS R0,\n" +
+                        "  (SELECT MIN(R.STEP_ORDER) AS STEP_ORDER,\n" +
+                        "    MIN(R.STEP_ORDER_SUB)   AS STEP_ORDER_SUB, R.WORK_ORDER\n" +
+                        "  FROM G_WORK_ORDER_OPERATION_STEPS R,\n" +
+                        "    RV\n" +
+                        "  WHERE R.BUSINESS_UNIT  = :businessUnit\n" +
+                        "  AND RV.WORK_ORDER      = R.WORK_ORDER\n" +
+                        "  AND R.STEP_SN          = RV.STEP_SN\n" +
+                        "  AND R.OPERATION_STATUS <> 'C'\n" +
+                        "  GROUP BY R.WORK_ORDER\n" +
+                        "  ) R1\n" +
+                        "WHERE R0.STEP_ORDER     = R1.STEP_ORDER\n" +
+                        "AND R0.STEP_ORDER_SUB   = R1.STEP_ORDER_SUB\n" +
+                        "AND R0.WORK_ORDER       = R1.WORK_ORDER\n" +
+                        "AND R0.BUSINESS_UNIT    = :businessUnit\n" +
+                        "AND R0.WORK_ORDER       = G.WORK_ORDER\n" +
+                        "AND R0.OPERATION_STATUS <> 'C'\n");
+
+                    if(currentOperation.contains("%") || currentOperation.contains("_")) {
+                       sql.append("AND R0.OPERATION_CODE like :currentOperation\n");
+                    }
+                    else {
+                        sql.append("AND R0.OPERATION_CODE = :currentOperation\n");
+                    }   
+                }
                 
-                if(workCenter != null){
-                    sql.append("INTERSECT\n");
-                }
-                sql.append("SELECT 1\n" +
-                "FROM G_WORK_ORDER_OPERATION_STEPS R0,\n" +
-                "  (SELECT MAX(R.STEP_ORDER) AS STEP_ORDER,\n" +
-                "    MAX(R.STEP_ORDER_SUB)   AS STEP_ORDER_SUB,\n" +
-                "    R.WORK_ORDER\n" +
-                "  FROM G_WORK_ORDER_OPERATION_STEPS R,\n" +
-                "    RV\n" +
-                "  WHERE R.BUSINESS_UNIT   = :businessUnit\n" +
-                "  AND RV.WORK_ORDER       = R.WORK_ORDER\n" +
-                "  AND R.STEP_SN           = RV.STEP_SN\n" +
-                "  AND R.OPERATION_STATUS = 'C'\n" +
-                "  GROUP BY R.WORK_ORDER    \n" +
-                "  ) R1\n" +
-                "WHERE R0.STEP_ORDER      = R1.STEP_ORDER\n" +
-                "AND R0.STEP_ORDER_SUB    = R1.STEP_ORDER_SUB\n" +
-                "AND R0.WORK_ORDER        = R1.WORK_ORDER\n" +
-                "AND R0.BUSINESS_UNIT     = :businessUnit\n" +
-                "AND R0.WORK_ORDER        = G.WORK_ORDER\n" +
-                "AND R0.OPERATION_STATUS = 'C'\n");
-                
-                if(lastOperation.contains("%") || lastOperation.contains("_") )
-                {
-                    sql.append("AND R0.OPERATION_CODE like :lastOperation\n");
-                }
-                else{
-                    sql.append("AND R0.OPERATION_CODE = :lastOperation\n");
-                }
-            } 
-            
-            if(currentOperation != null)
-            {
-                if(workCenter != null || lastOperation != null){
-                    sql.append("INTERSECT\n");
-                }
-                
-                sql.append("SELECT 1\n" +
-                "FROM G_WORK_ORDER_OPERATION_STEPS R0,\n" +
-                "  (SELECT MIN(R.STEP_ORDER) AS STEP_ORDER,\n" +
-                "    MIN(R.STEP_ORDER_SUB)   AS STEP_ORDER_SUB, R.WORK_ORDER\n" +
-                "  FROM G_WORK_ORDER_OPERATION_STEPS R,\n" +
-                "    RV\n" +
-                "  WHERE R.BUSINESS_UNIT  = :businessUnit\n" +
-                "  AND RV.WORK_ORDER      = R.WORK_ORDER\n" +
-                "  AND R.STEP_SN          = RV.STEP_SN\n" +
-                "  AND R.OPERATION_STATUS <> 'C'\n" +
-                "  GROUP BY R.WORK_ORDER\n" +
-                "  ) R1\n" +
-                "WHERE R0.STEP_ORDER     = R1.STEP_ORDER\n" +
-                "AND R0.STEP_ORDER_SUB   = R1.STEP_ORDER_SUB\n" +
-                "AND R0.WORK_ORDER       = R1.WORK_ORDER\n" +
-                "AND R0.BUSINESS_UNIT    = :businessUnit\n" +
-                "AND R0.WORK_ORDER       = G.WORK_ORDER\n" +
-                "AND R0.OPERATION_STATUS <> 'C'\n");
-                
-                if(currentOperation.contains("%") || currentOperation.contains("_")){
-                
-                   sql.append("AND R0.OPERATION_CODE like :currentOperation\n");
-                }
-                else
-                {
-                    sql.append("AND R0.OPERATION_CODE = :currentOperation\n");
-                }
-                    
-                }
                 sql.append(") \n");
             }
             
 //            boolean inclNullProjs = Boolean.parseBoolean(inclNullProjects);
+            String primaryBusinessUnit = businessUnits.get(0);
+
             ProjectAccess projAccess = new ProjectAccess();
-            String projFilteredQuery = projAccess.CreateProjectSQL("G.PROJECT",projectAccess1, loginId, businessUnit, sigNumOfPrjCh, inclNullProjects);
+            String projFilteredQuery = projAccess.CreateProjectSQL("G.PROJECT", projectAccess1, loginId, primaryBusinessUnit, sigNumOfPrjCh, inclNullProjects);
             sql.append(projFilteredQuery);
 
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
-            query = projAccess.ProjAccessDataBind(query, loginId, businessUnit);
+
+            query = projAccess.ProjAccessDataBind(query, loginId, primaryBusinessUnit);
             
             //Add parameters in:
-            query.setParameter("businessUnit", businessUnit);
-            query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
-            if (partNumber != null){
+            query.setParameterList("businessUnits", businessUnits);
+            query.setParameter("businessUnit", primaryBusinessUnit);
+            
+            if (partNumber != null) {
                 query.setParameter("partNumber", partNumber);
             }
-            if (workOrder != null){
+            if (workOrder != null) {
                 query.setParameter("workOrder", workOrder);
             }
-            if (dateReleased != null){
+            if (dateReleased != null) {
                 query.setParameter("dateReleased", dateReleased);
             }
-            if (factoryCode != null){
+            if (factoryCode != null) {
                 query.setParameter("factoryCode", factoryCode);
             }
-            if (warehouse != null){
+            if (warehouse != null) {
                 query.setParameter("warehouse", warehouse);
             }
-            if (serialNumber != null){
+            if (serialNumber != null) {
                 query.setParameter("serialNumber", serialNumber);
             }
-            if (workCenter != null){
+            if (workCenter != null) {
                 query.setParameter("workCenter", workCenter);
             }
-            if (lastOperation != null){
+            if (lastOperation != null) {
                 query.setParameter("lastOperation", lastOperation);
             }
-             if (currentOperation != null){
+             if (currentOperation != null) {
                 query.setParameter("currentOperation", currentOperation);
             }
-            if (workOrderStatus != null && !("Both".equals(workOrderStatus))){
+            if (workOrderStatus != null && !("Both".equals(workOrderStatus))) {
                 query.setParameter("workOrderStatus", workOrderStatus);
             }
             if (maxRecordCount > 0) {
@@ -410,11 +406,9 @@ public class WorkOrderDAO extends BaseDAO {
             logger.debug(sql.toString());
             //Get query response and convert it to required return object:
             List<Object[]> mainQueryResponse = query.list();
-            WorkListResults woList = null;
-//            if (maxRecordCount > 0) {
-//                query.setMaxResults((int) maxRecordCount);
-//            }
-            if(mainQueryResponse.size() > 1000){
+            WorkListResults woList;
+
+            if (mainQueryResponse.size() > 1000) {
                 WorkListResults woItem = new WorkListResults();
                 woItem.setMessage("So many records");
                 woItem.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -435,16 +429,16 @@ public class WorkOrderDAO extends BaseDAO {
                 "  GROUP BY GROUP_ID) \n" +
                 "  ORDER by STEP_ORDER, STEP_ORDER_SUB");
             System.out.println("Subquery : "+sql_sub_query.toString());
-            for (Object[] record : mainQueryResponse){
+            
+            for (Object[] record : mainQueryResponse) {
                 woList = new WorkListResults();
                 
                 woList.updateObject(record);
-               
-                
+
                 SQLQuery query1 = session.createSQLQuery(sql_sub_query.toString());
                 
                 //Add parameters in:
-                query1.setParameter("businessUnit", businessUnit);
+                query1.setParameter("businessUnit", primaryBusinessUnit);
                 query1.setParameter("workOrder", record[0]);
                 query1.setParameter("route_rev", record[7]);
                 

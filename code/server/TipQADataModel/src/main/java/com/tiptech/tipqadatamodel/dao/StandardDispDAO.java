@@ -18,8 +18,8 @@ import org.springframework.transaction.annotation.Transactional;
 //JPC 3/7/16 ID#31955 Standard Disposition.
 public class StandardDispDAO extends BaseDAO {
 
-    public List<StandardDispDTO> getStandardDisp(String businessUnit, String masterBusinessUnit, boolean useNcFactoryRelationship, String factoryCode) throws Exception{
-        if (businessUnit == null){
+    public List<StandardDispDTO> getStandardDisp(List<String> businessUnits, boolean useNcFactoryRelationship, String factoryCode) throws Exception{
+        if (businessUnits == null){
             return null;//Malformed input.
         }
         StringBuilder sql = new StringBuilder(2048);
@@ -31,26 +31,27 @@ public class StandardDispDAO extends BaseDAO {
             sql.append("FROM G_STANDARD_DISP G, NC_STD_DSP_TO_FCT N ");
             sql.append("WHERE G.UNIQUESN = N.UNIQUESN AND N.FACTORY_CODE = :factoryCode ");
             sql.append("AND N.ORIG_BUSINESS_UNIT = G.BUSINESS_UNIT ");  //JPC 3/10/16 ID#31955 use ORIG_BUSINESS_UNIT as they key along with uniquesn.
-            sql.append("AND G.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
+            sql.append("AND G.BUSINESS_UNIT IN :businessUnits ");
             sql.append("ORDER BY N.FACTORY_CODE, G.SHORT_DESC");
             
             query = session.createSQLQuery(sql.toString());
             query.setParameter("factoryCode", factoryCode);
-            query.setParameter("businessUnit", businessUnit);
-            query.setParameter("masterBusinessUnit", masterBusinessUnit);
+            query.setParameterList("businessUnit", businessUnits);
         } else {
             //Build the query string:
             sql.append("SELECT SHORT_DESC, BUSINESS_UNIT, STAND_DISP_MTSN, ATTACHMENT_GRP, '' as FACTORY_CODE \n");
             sql.append("FROM G_STANDARD_DISP ");
             sql.append("WHERE R_STATUS = 'A' ");
-            sql.append("AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) ");
+            sql.append("AND BUSINESS_UNIT IN :businessUnits ");
             sql.append("ORDER BY SHORT_DESC ");
+            
             //Get current session and create query:
             query = session.createSQLQuery(sql.toString());
+            
             //Add parameters in:
-            query.setParameter("businessUnit", businessUnit);
-            query.setParameter("masterBusinessUnit", masterBusinessUnit);
+            query.setParameterList("businessUnit", businessUnits);
         }
+        
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         //Convert query response to return type:

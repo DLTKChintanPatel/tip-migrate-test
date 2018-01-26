@@ -395,22 +395,21 @@ public class PurchasingDetailDAO extends BaseDAO {
         return resultList;
     }
 
-    public List<PurchasingDetailClause> getPuchasingDetailClause(String poNumber, long poLineNumber, String businessUnit, String masterBusinessUnit) {
+    public List<PurchasingDetailClause> getPuchasingDetailClause(String poNumber, long poLineNumber, List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
         sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
         sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
-        sql.append("where RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+        sql.append("where RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN :businessUnits ");
         sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine ");
-        sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+        sql.append("and RC.BUSINESS_UNIT IN :businessUnits ");
         sql.append("order by RC.CLAUSE_CODE");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLineNumber);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("mbu", masterBusinessUnit);
+        query.setParameterList("businessUnits", businessUnits);
 
         List<Object[]> qryResponse = query.list();
 
@@ -453,18 +452,17 @@ public class PurchasingDetailDAO extends BaseDAO {
         return resultList;
     }
 
-    public List<PurchasingDetailClauseListResponseDTO> getClauseCodes(String businessUnit, String masterBusinessUnit) {
+    public List<PurchasingDetailClauseListResponseDTO> getClauseCodes(List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select CLAUSE_CODE, CLAUSE_DESC, CLAUSE_MTSN, ATTACHMENT_GRP, BUSINESS_UNIT, G_CLAUSE_CODE_PK ");
         sql.append("from G_CLAUSE_CODE ");
-        sql.append("where BUSINESS_UNIT IN (:businessUnit, :mbu) ");
+        sql.append("where BUSINESS_UNIT IN :businessUnits");
         sql.append("and R_STATUS = 'A' ");
         sql.append("order by CLAUSE_CODE");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("mbu", masterBusinessUnit);
+        query.setParameterList("businessUnit", businessUnits);
 
         List<Object[]> qryResponse = query.list();
 

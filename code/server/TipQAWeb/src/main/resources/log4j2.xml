@@ -13,11 +13,34 @@
             </Policies>
             <DefaultRolloverStrategy max="20"/>
         </RollingFile>
+        <RollingFile name="HibernateRollingFile" fileName="${sys:catalina.home}/TipQA/logs/dberrors.log"
+                     filePattern="logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <Policies>
+               <TimeBasedTriggeringPolicy />
+               <SizeBasedTriggeringPolicy size="5 MB"/> 
+            </Policies>
+            <DefaultRolloverStrategy max="15"/>
+        </RollingFile>
     </Appenders>
     <Loggers>
+        <Logger name="org.hibernate" level="error" additivity="false">
+            <AppenderRef ref="HibernateRollingFile" />
+        </Logger>
+
+        <!-- Log SQL statements -->
+        <Logger name="org.hibernate.SQL" level="error" additivity="false">
+            <AppenderRef ref="HibernateRollingFile" />
+        </Logger>
+
+        <!-- Log JDBC bind parameters -->
+        <Logger name="org.hibernate.type.descriptor.sql" level="error" additivity="false">
+            <AppenderRef ref="HibernateRollingFile" />
+        </Logger>
         <Root level="ALL">
             <AppenderRef ref="Console" level="DEBUG"/>
-            <AppenderRef ref="RollingFile" level="DEBUG"/>
+            <AppenderRef ref="RollingFile" level="WARN"/>
+            <AppenderRef ref="HibernateRollingFile" level="ERROR"/>
         </Root>
     </Loggers>
 </Configuration>

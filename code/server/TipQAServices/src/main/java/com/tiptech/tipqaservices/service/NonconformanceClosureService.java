@@ -35,7 +35,6 @@ import com.tiptech.tipqaservices.dto.NonconformProcessToCloseRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -106,24 +105,32 @@ public class NonconformanceClosureService {
     private ContractDAO contractDAO;    
     
     @Autowired
-    private BusinessUnitDAO businessUnitDAO;    
+    private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
         
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(NonconformCloseRequestDTO request) throws Exception{
+        List<String> businessUnits = null;
+        
         String businessUnit = request.getBusinessUnit();
-        String masterBusinessUnit = request.getMasterBusinessUnit();
         String loginId = request.getLoginId();
         String ncNumber = request.getNcNumber();
         Long ncsn = request.getNcsn();
         //DAO expects null, not empty strings:
         if ("".equals(businessUnit)) businessUnit = null;
-        if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
+        if (businessUnit != null) {
+            businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        }
         if ("".equals(loginId)) loginId = null;
         if ("".equals(ncNumber)) ncNumber = null;
         NonconformCloseResponseDTO response = new NonconformCloseResponseDTO();
         Nonconform nonconform = nonconformanceClosureDAO.getNonconformanceInfo(businessUnit, ncNumber);
         if (ncsn == null) ncsn = nonconform.getNcsn();
+        
         pushHeaderInfoToResponse(nonconform, response);
-        List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, masterBusinessUnit, ncsn);
+        
+        List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnits, ncsn);
         for (NCLetterDTO ncLetter : ncLetters){
             nonconformanceClosureDAO.populateNCLetterSerials(businessUnit, ncsn, ncLetter);
         }
@@ -211,8 +218,10 @@ public class NonconformanceClosureService {
         String ncWhoResp = request.getNcWhoResp();
         String ncInspector = request.getNcInspector();
         boolean canCloseIP = false;
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+
         //If task plan is not complete, we can not continue.
-        if (!nonconformanceClosureDAO.isTaskPlanComplete(businessUnit, masterBusinessUnit, ncsn)){
+        if (!nonconformanceClosureDAO.isTaskPlanComplete(businessUnits, ncsn)){
             response.setSuccess("F");
             response.setErrorMessage("TaskPlan is not complete");
             return response;
@@ -252,7 +261,7 @@ public class NonconformanceClosureService {
                     }
                 }
                 if ("T".equals(ipInspection.getIsSerialized())){
-                    List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnit, masterBusinessUnit, ncsn);
+                    List<String[]> affectedSerials = nonconformanceClosureDAO.getAffectedNCSerials(businessUnits, ncsn);
                     long scrap = 0, accept = 0, mrb = 0;
                     for (String[] affectedSerial : affectedSerials){
                         if (affectedSerial[0] == null || "".equals(affectedSerial[0])){//Error, method failed, clean up:
@@ -269,7 +278,7 @@ public class NonconformanceClosureService {
                             accept++;
                         }
                         if ("T".equals(ipTypeParameters[0])){//Index 0 of list corresponds to createSnTransRecord.
-                            BaseDTO snResponse = WriteSnTestInspectRecord(nonconformToUpdate, ipInspection, masterBusinessUnit,
+                            BaseDTO snResponse = WriteSnTestInspectRecord(nonconformToUpdate, ipInspection,
                                     affectedSerial[0].toString(), affectedSerial[1].toString());
                             
                             if (snResponse != null && snResponse.getMessage() != null) {                               
@@ -380,9 +389,11 @@ public class NonconformanceClosureService {
         return response;
     }
     
-    public BaseDTO WriteSnTestInspectRecord(Nonconform nonconform, IpRecord ipRecord, String masterBusinessUnit, String dispCode, String serialNum)  throws Exception {
+    public BaseDTO WriteSnTestInspectRecord(Nonconform nonconform, IpRecord ipRecord, String dispCode, String serialNum)  throws Exception {
         BaseDTO response = null;
         String businessUnit = nonconform.getBusinessUnit();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        
         long ncsn = nonconform.getNcsn();
         
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
@@ -416,7 +427,7 @@ public class NonconformanceClosureService {
             snProcRequestDTO.setSerialnum(ipTransact.getSerialNum());
             
             if ("N".equals(ipTransact.getMrpStatus())) {
-                List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnit, masterBusinessUnit, ncsn);
+                List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnits, ncsn);
                 for (NCLetterDTO ncLetter : ncLetters){
                     snProcRequestDTO.setNcnumber(nonconform.getNcnumber());
                     snProcRequestDTO.setNcsn(ncsn);
@@ -442,7 +453,6 @@ public class NonconformanceClosureService {
             nonconformanceClosureDAO.commitChanges(ipTransact);
             
             inspectionService.WriteSnTestInspectRecord(ipRecord, ipTransact);
-            
         }
         if (response == null) {
             response = new BaseDTO();
@@ -498,8 +508,8 @@ public class NonconformanceClosureService {
 
     public boolean nonconformanceCheckTaskIsComplete(NonconformProcessToCloseRequestDTO params) throws Exception {
         String businessUnit = params.getBusinessUnit();
-        String masterBusinessUnit = params.getMasterBusinessUnit();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         Long ncsn = params.getNcsn();
-        return nonconformanceClosureDAO.isTaskPlanComplete(businessUnit, masterBusinessUnit, ncsn);
+        return nonconformanceClosureDAO.isTaskPlanComplete(businessUnits, ncsn);
     }
 }

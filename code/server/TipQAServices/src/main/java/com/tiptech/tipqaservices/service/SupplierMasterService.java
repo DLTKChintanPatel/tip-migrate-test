@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
-import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierRecoveryDAO;
 import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
@@ -34,7 +33,6 @@ import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
-import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
@@ -187,10 +185,7 @@ public class SupplierMasterService {
     
     @Autowired
     private DateUtils dateUtils;
-    
-    @Autowired
-    private SrConfigurationDAO srConfigurationDAO;
-    
+        
     @Autowired
     private GVendorSurveyDAO gVendorSurveyDAO;
     
@@ -226,10 +221,7 @@ public class SupplierMasterService {
    
     @Autowired
     private GCommCodeDAO gCommCodeDAO; 
-    
-    @Autowired
-    private GUserSettingsDAO gUserSettingsDAO;
-   
+       
     @Autowired
     DMDocumentDAO dmDocumentDAO; 
    
@@ -270,10 +262,8 @@ public class SupplierMasterService {
             }
             else{
                 result.setIsSupplierViewOnly(true);
-            }
-            
+            } 
         }
-        
         
         SupplierListResponseDTO response = new SupplierListResponseDTO();
         
@@ -286,9 +276,9 @@ public class SupplierMasterService {
     }
 
     public List<String> getVNumbers(QueryRequestDTO req){
-        SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
-        List<String> temp = supplierMasterDAO.getVNumbers(userInfo.getBusinessUnit(), buInfo.getParentBU(), qOptions);
+        List<String> businesUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> temp = supplierMasterDAO.getVNumbers(businesUnits, qOptions);
         return temp;
     }
     
@@ -299,9 +289,9 @@ public class SupplierMasterService {
         List<String> temp;
         if(query != null){ //only if default query is there
             // get supplier list
-            SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
             QueryOptionsDTO qOptions = queryService.processQuery(queryType, query.getConditions());
-            temp = supplierMasterDAO.getVNumbers(userInfo.getBusinessUnit(), buInfo.getParentBU(), qOptions);
+            List<String> businesUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            temp = supplierMasterDAO.getVNumbers(businesUnits, qOptions);
             // add to supplierList
             response.setVnumbers(temp);       
         } else {
@@ -320,7 +310,6 @@ public class SupplierMasterService {
     }
     
     public SmCreateOrUpdateResponseDTO createOrUpdate (SmCreateOrUpdateRequestDTO request)throws Exception {
-        
         SmCreateOrUpdateResponseDTO response = new SmCreateOrUpdateResponseDTO();
         
         boolean isSuccess = false;
@@ -507,15 +496,18 @@ public class SupplierMasterService {
         
         return response;        
     }
+    
     public SupplierRecoveryList getSupplierRecoveryList(SupplierRecoveryRequestDTO req){
         SupplierRecoveryList response = new SupplierRecoveryList();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
         List<SupplierRecoveryDetails> supRecovery = supplierRecoveryDAO.getSupplierRecoveryList(req.getSupplierList(), req.getCaNumberList(), 
-                req.getReferenceDocumentList(), req.getDocTypeList(), req.getBusinessUnit(), req.getMasterBusinessUnit());
+                req.getReferenceDocumentList(), req.getDocTypeList(), businessUnitList);
         response.setSupplierRecovery(supRecovery); 
        return response;
     }
     
-        public SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails(SiteDetailsCreateOrUpdateRequestDTO request)throws Exception {
+    public SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails(SiteDetailsCreateOrUpdateRequestDTO request)throws Exception {
         
         SiteDetailsCreateOrUpdateResponseDTO response = new SiteDetailsCreateOrUpdateResponseDTO();
         

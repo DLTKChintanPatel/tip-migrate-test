@@ -141,7 +141,7 @@ public class DashboardService {
         } 
         
         if ("SUPPLIER".equals(userType) || "WEB_ADMIN".equals(userType)) {
-            
+            chartInfo = new ChartDTO();
             chartInfo.setUserType("SUPPLIER");
             chartInfo.setPrefDetails(
                     gDashboardChartDAO.getSupplierCharts()

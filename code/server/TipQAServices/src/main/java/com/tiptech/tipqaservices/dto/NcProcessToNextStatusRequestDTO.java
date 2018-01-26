@@ -12,16 +12,16 @@ package com.tiptech.tipqaservices.dto;
 public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private String nextState;
     private String currentState;
-//    private String caType;
-//    private String locateCode;
-//    private Boolean enableApprovalByLocateCode;
-//    private Boolean isCreateApprovalGroup;
+    private Boolean isCreateApprovalGroup;
+    private String locateCode;
+    private Boolean enableApprovalByLocateCode;
     private String groupId;
-//    private String caWhoResp;
     private String NA;
-//    private long caApprPk;
-//    Boolean isInternalUser;
     private Long asmntOrder;
+    private String ncType;
+    private String ncWhoResp;
+    private long ncApprPk;
+    Boolean isInternalUser;
 
     public String getNextState() {
         return nextState;
@@ -37,6 +37,30 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
 
     public void setCurrentState(String currentState) {
         this.currentState = currentState;
+    }
+
+    public Boolean getIsCreateApprovalGroup() {
+        return isCreateApprovalGroup;
+    }
+
+    public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
+        this.isCreateApprovalGroup = isCreateApprovalGroup;
+    }
+
+    public String getLocateCode() {
+        return locateCode;
+    }
+
+    public void setLocateCode(String locateCode) {
+        this.locateCode = locateCode;
+    }
+
+    public Boolean getEnableApprovalByLocateCode() {
+        return enableApprovalByLocateCode;
+    }
+
+    public void setEnableApprovalByLocateCode(Boolean enableApprovalByLocateCode) {
+        this.enableApprovalByLocateCode = enableApprovalByLocateCode;
     }
 
     public String getGroupId() {
@@ -63,4 +87,36 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
         this.asmntOrder = asmntOrder;
     }
 
+    public String getNcType() {
+        return ncType;
+    }
+
+    public void setNcType(String ncType) {
+        this.ncType = ncType;
+    }
+
+    public String getNcWhoResp() {
+        return ncWhoResp;
+    }
+
+    public void setNcWhoResp(String ncWhoResp) {
+        this.ncWhoResp = ncWhoResp;
+    }
+
+    public long getNcApprPk() {
+        return ncApprPk;
+    }
+
+    public void setNcApprPk(long ncApprPk) {
+        this.ncApprPk = ncApprPk;
+    }
+
+    public Boolean getIsInternalUser() {
+        return isInternalUser;
+    }
+
+    public void setIsInternalUser(Boolean isInternalUser) {
+        this.isInternalUser = isInternalUser;
+    }
+   
 }

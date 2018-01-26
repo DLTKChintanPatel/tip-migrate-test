@@ -19,18 +19,20 @@ public class ReceivingCommodityDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<SrCommodityStatus> getReceivingCommodities(String supplier, String businessUnit, String masterBusinessUnit){
+    public List<SrCommodityStatus> getReceivingCommodities(String supplier, List<String> businessUnits){
         try {
             StringBuilder sql = new StringBuilder(2048);
-            sql.append("SELECT * FROM SR_COMMODITY_STATUS WHERE SUPPLIER_NUMBER = :SUPPLIER AND (BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU)) ORDER BY COMM_REF_NUM ASC");
+            sql.append("SELECT * FROM SR_COMMODITY_STATUS WHERE SUPPLIER_NUMBER = :SUPPLIER AND (BUSINESS_UNIT in :BUSINESS_UNITS) ORDER BY COMM_REF_NUM ASC");
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
+
             //Define what to map query to:
             query.addEntity(SrCommodityStatus.class);
+
             //Set up SQL bindings:
             query.setParameter("SUPPLIER", supplier);
-            query.setParameter("BUSINESS_UNIT", businessUnit);
-            query.setParameter("MBU", masterBusinessUnit);
+            query.setParameterList("BUSINESS_UNITS", businessUnits);
+
             //Get the query:
             List commodities = query.list();
             return commodities;

@@ -33,7 +33,7 @@ public class SupplierRecoveryDAO {
     private SessionFactory sessionFactory;
 
     public List<SupplierRecoveryDetails> getSupplierRecoveryList(List<String> supplierNumberList, List<String> caNumberList, List<String> refDocList, 
-            List<String> docTypeList, String businessUnit, String masterBusinessUnit){
+            List<String> docTypeList, List<String> businessUnits){
         
         List<SupplierRecoveryDetails> response = new ArrayList<>();
         
@@ -67,11 +67,9 @@ public class SupplierRecoveryDAO {
         }
         sql.append("FROM AC_IDS WHERE (CA_SUPREC_POP_DETAIL.ENTERED_BY = AC_IDS.LOGINID)) AS ENTERED_BY_FULLNAME \n");
         sql.append("FROM CA_SUPREC_POP_DETAIL \n");
-        if ( StringUtils.isEmpty(masterBusinessUnit) ) {
-            sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
-        } else {
-            sql.append("WHERE (BUSINESS_UNIT = :businessUnit OR BUSINESS_UNIT = :masterBusinessUnit) \n");
-        }
+ 
+        sql.append("WHERE (BUSINESS_UNIT in :businessUnits) \n");
+
         sql.append("AND CA_SUPREC_POP_DETAIL.CASN IN \n");
         sql.append("     (SELECT CASN FROM CORRECT WHERE CA_SUPREC_POP_DETAIL.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
         sql.append("      AND CA_STATUS = 'CLS') \n"); 
@@ -125,10 +123,9 @@ public class SupplierRecoveryDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
-        if ( !StringUtils.isEmpty(masterBusinessUnit) ) {
-            query.setParameter("masterBusinessUnit", masterBusinessUnit);
-        }
+        
+        query.setParameterList("businessUnits", businessUnits);
+
         if(supplierNumberList != null && supplierNumberList.size() > 0) {
             if ( supplierNumberList.size() > 1 ) {
                 query.setParameterList("supplierNumber", supplierNumberList);

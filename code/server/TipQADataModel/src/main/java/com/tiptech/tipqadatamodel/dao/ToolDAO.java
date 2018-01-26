@@ -1,6 +1,5 @@
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -15,7 +14,6 @@ import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
@@ -27,20 +25,15 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.ProjectionList;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "ToolDAO")
 @Transactional
 public class ToolDAO extends BaseDAO {
-    
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
     
     final static Logger logger = LogManager.getLogger(ToolDAO.class);
     
@@ -62,29 +55,25 @@ public class ToolDAO extends BaseDAO {
         return gtStatus;  
     }
     
-    public GtType getGtType(String gtype, String businessUnit, String masterBusinessUnit) {  
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(masterBusinessUnit);
-        
+    public GtType getGtType(String gtype, List<String> businessUnits) {         
         Session session = sessionFactory.getCurrentSession();
+        
         Criteria cr = session.createCriteria(GtType.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList)); 
+        cr.add(Restrictions.in("businessUnit", businessUnits)); 
         cr.add(Restrictions.eq("gtype", gtype));
+        
         GtType gtType = (GtType) cr.uniqueResult();
         return gtType; 
     }
     
-    public GtType getGtType(String gtype, String stockRoom, String businessUnit, String masterBusinessUnit) {
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(masterBusinessUnit);
-        
+    public GtType getGtType(String gtype, String stockRoom, List<String> businessUnits) {       
         Session session = sessionFactory.getCurrentSession();
+        
         Criteria cr = session.createCriteria(GtType.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList)); 
+        cr.add(Restrictions.in("businessUnit", businessUnits)); 
         cr.add(Restrictions.eq("gtype", gtype));
         cr.add(Restrictions.eq("defaultStockRoom", stockRoom));
+        
         GtType gtType = (GtType) cr.uniqueResult();
         return gtType; 
     }
@@ -336,15 +325,13 @@ public class ToolDAO extends BaseDAO {
     }
 
     // This method returns the list of GT Statuses for the drop-down in Asset Management screens.
-    public List<GtStatus> getGtStatuses(String businessUnit) {
-        GBusinessUnit record = businessUnitDAO.getGBusinessUnit(businessUnit);
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(record.getParentBu());
+    public List<GtStatus> getGtStatuses(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
+        
         Criteria cr = session.createCriteria(GtStatus.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
+        
         List<GtStatus> gtStatuses = cr.list();
         return gtStatuses;     
     }
