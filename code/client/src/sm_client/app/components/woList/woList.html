@@ -106,7 +106,7 @@
                     <div ng-switch-when="NCBDD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>    
                 </div> -->
                 <div class="widget widget-chart white-bg padding-0 red-border-top">
-                    <div id="bar" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(item);"></div>
+                    <div id="chart" ng-attr-id="{{ 'dashboardChart-' + item.chartId }}"   class="pointer-on-bars" dx-chart="vm.getBarChartOptions(item);"></div>
                 </div>
             </div>
         <!-- </div> -->

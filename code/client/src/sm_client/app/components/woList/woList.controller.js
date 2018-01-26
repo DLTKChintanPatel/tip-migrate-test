@@ -163,7 +163,8 @@ class WoListController extends ComponentController {
         }
         var chartDetails = {
             chartId: selectedChart.chartId,
-            chartName: selectedChart.chartName
+            chartName: selectedChart.chartName,
+            chartType: selectedChart.chartType
         };
         this.dashboardLayout.push(chartDetails);
         this.assignChartToDashboard();
@@ -344,6 +345,15 @@ class WoListController extends ComponentController {
             return function () {
                 self.scope.$apply(function () {
                     self.allChartsData['chart' + chartDetails.chartId] = data;
+                    var chart = $("#dashboardChart-" + chartDetails.chartId).dxChart("instance");
+                    if (chart) {
+                        var selectedChartOptions = self.allChartsAvailable.filter(function (item) {
+                            return item.chartId === chartDetails.chartId;
+                        });
+                        chart.option(self.getBarChartOptions(selectedChartOptions[0]));
+                        var renderOptions = { force: true };
+                        chart.render(renderOptions);
+                    }
                 });
             }
         })(data, chartDetails), 10);
