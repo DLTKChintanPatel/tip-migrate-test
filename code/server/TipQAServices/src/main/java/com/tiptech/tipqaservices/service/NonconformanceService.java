@@ -3439,9 +3439,9 @@ public class NonconformanceService {
         if(req.getNA() != null){
             ncAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
         }
-//        ncAppr.setApprovedby(req.getCaWhoResp());
-//        ncAppr.setNA(req.getNA());
-//        ncAppr.setCaApprPk(req.getCaApprPk());
+        ncAppr.setApprovedby(req.getNcWhoResp());
+        ncAppr.setNA(req.getNA());
+        ncAppr.setNcApprPk(req.getNcApprPk());
         ncAppr.setBusinessUnit(nonconform.getBusinessUnit());
         ncAppr.setAsmntOrder(req.getAsmntOrder());
         nonconformanceDAO.saveNcAppr(ncAppr);
