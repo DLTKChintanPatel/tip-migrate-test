@@ -5,6 +5,7 @@ import GridController from '../grid/grid.controller';
 import { gridOption } from '../grid/grid.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
+import moment from 'moment';
 const REST = new WeakMap();
 
 class WoListController extends ComponentController {
@@ -339,8 +340,18 @@ class WoListController extends ComponentController {
             .then(this.refreshChart.bind(this, chartDetails));
     }
 
+    formatTimeData(chartData) {
+        chartData.forEach(function (data) {
+            let momentObj = moment(data.Time, 'YYYY-MM-DD HH:mm:ss.S');
+            if (momentObj.isValid()) {
+                data.Time = momentObj.format('YYYY-MM-DD HH:mm');
+            }
+        });
+    }
+
     refreshChart(chartDetails, data) {
         var self = this;
+        this.formatTimeData(data);
         setTimeout((function (data, chartDetails) {
             return function () {
                 self.scope.$apply(function () {
