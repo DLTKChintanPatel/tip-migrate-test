@@ -21,7 +21,6 @@ class CaApprovalsController extends CorrectiveActionController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.caApprovalsgridCanEdit = false;
-        this.internalUser = (this.userData.restrictSupplier == null? true:false);
         if (this.vari){
             this.caApprovalsGridConfig = this.getApprovalsGridConfig(this.vari);
         } else {

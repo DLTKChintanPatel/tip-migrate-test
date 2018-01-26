@@ -799,13 +799,13 @@ class ncDispositionController extends NonconformanceController {
         let params = {
     
                 ncsn: this.ncRecord.ncsn,
-                ncType: this.ncType.type,
-                enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
-                locateCode: this.caRecord.caLocation,
+                ncType: this.ncType,
+                enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+                locateCode: this.ncRecord.ncLocation,
                 businessUnit: this.userData.businessUnit,   
                 loginId: this.userData.loginId,
                 groupId: newWhoResp,
-                isInternalUser: this.isInternalUser
+                isInternalUser: this.internalUser
     
         }
         this.createApproval(params).then(data => {
@@ -819,8 +819,8 @@ class ncDispositionController extends NonconformanceController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     angular.element('#findAssigneeModel').modal('hide'); 
-                    this.ncIdentificationData.ncResults = data.ncRecord;
-                    super.setHeaderInfo(this.ncIdentificationData.ncResults, this.parentScope);
+                    this.ncData.ncRecord = data.ncRecord;
+                    super.setHeaderInfo(this.ncData.ncRecord, this.parentScope);
                     this.$state.go('app.correctiveaction.ncapprovals', {}, {reload: 'app.correctiveaction.ncapprovals'});
                 }    
         });    
@@ -835,7 +835,7 @@ class ncDispositionController extends NonconformanceController {
             this.$state.go('app.nonconformance.ncclosure');
         }
         else if(this.ncRecord.ncStatus == 'WA'){
-            this.$state.go('app.nonconformance.ncApprovals');
+            this.$state.go('app.nonconformance.ncapprovals');
         }
     }
 
