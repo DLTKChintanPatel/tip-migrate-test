@@ -51,6 +51,10 @@ class AuditIdentificationService
         return this.dataService.deleteProcessCodeList(request).then(result => result.data);
     }
 
+    auditInitiate(request){
+        return this.dataService.auditInitiate(request).then(result => result.data);
+    }
+
     getProcessCodeListGridColumns(lang) {
         let columns = [
             {

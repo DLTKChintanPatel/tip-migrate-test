@@ -1269,6 +1269,10 @@ class DataService {
         return this.doPut('audit/deleteAmAuditToPartNumber', params);
     }
 
+    auditInitiate(params){
+        return this.doPut('audit/auditInitiate', params);
+    }
+
     //Code Maintenance server calls
     getCapabilities(params){
         return this.doPut('configuration/capability/list', params);

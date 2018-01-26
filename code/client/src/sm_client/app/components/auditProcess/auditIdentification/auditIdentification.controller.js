@@ -798,7 +798,7 @@ class AuditIdentificationController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier || this.auditIdentificationData.amRecord.rstatus == "I" || this.auditIdentificationData.amRecord.auditStatus == "W"){
+        if(this.userData.restrictSupplier || this.isAmSchedulingDisabled || this.auditIdentificationData.amRecord.rstatus == "I" || (this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit)  || (this.auditIdentificationData.amRecord.auditStatus == "W" && this.auditIdentificationData.amRecord.amsn &&  this.auditIdentificationData.amRecord.amsn > 0)){
             this.setScreenViewOnly();
         }
         else if(!this.userData.restrictSupplier){
@@ -820,43 +820,57 @@ class AuditIdentificationController extends AuditProcessController {
             } 
             else{
                 this.lookUpUIElementById["10"].isVisible = true;
-            }           
+            }   
+
             if(this.amTypeData.supplierValidate == "D"){
                 this.lookUpUIElementById["4"].isVisible = false;
             }
             else{
                 this.lookUpUIElementById["4"].isVisible = true;
             }
+
             if(this.amTypeData.factoryValidate == "D"){
                 this.lookUpUIElementById["11"].isVisible = false;
             }
             else{
                 this.lookUpUIElementById["11"].isVisible = true;
             }
+
             if(this.amTypeData.programValidate == "D"){
                 this.lookUpUIElementById["12"].isVisible = false;
             }
             else{
                 this.lookUpUIElementById["12"].isVisible = true;
             }
+
             if(this.amTypeData.projectValidate == "D"){
                 this.lookUpUIElementById["15"].isVisible = false;
             }
             else{
                 this.lookUpUIElementById["15"].isVisible = true;
             }
+
             if(this.amTypeData.fracasValidate == "D"){
                 this.lookUpUIElementById["16"].isVisible = false;
             }
             else{
                 this.lookUpUIElementById["16"].isVisible = true;
             }
+
             if(this.amTypeData.customerValidate == "D"){
                 this.lookUpUIElementById["20"].isVisible = false;
             }
             else{
                 this.lookUpUIElementById["20"].isVisible = true;
             }
+
+            if(this.amTypeData.activateScheduleComments == "F"){
+                this.lookUpUIElementById["35"].isVisible = false;
+            }
+            else{
+                this.lookUpUIElementById["35"].isVisible = true;
+            }
+
 
 
             if(!this.isAuditReadOnly){
@@ -875,10 +889,20 @@ class AuditIdentificationController extends AuditProcessController {
                     this.lookUpUIElementById["15"].isReadOnly = true;
                 }
 
-                8
+                
                 this.lookUpUIElementById["8"].isReadOnly = false
                 if(this.amTypeData.lockDateCompleted == "T"){
                     this.lookUpUIElementById["8"].isReadOnly = true;
+                }
+
+                this.lookUpUIElementById["13"].isReadOnly = true;
+                if(this.amTypeData.allowDateInspEdit == "T"){
+                    this.lookUpUIElementById["13"].isReadOnly = false;
+                }
+
+                this.lookUpUIElementById["8"].isReadOnly = true;
+                if(this.amTypeData.allowDateCompleteEdit == "T"){
+                    this.lookUpUIElementById["8"].isReadOnly = false;
                 }
             }
 
@@ -916,6 +940,7 @@ class AuditIdentificationController extends AuditProcessController {
             if(this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && this.lookUpUIElementById["4"].isRequired == true){
                 this.lookUpUIElementById["5"].isRequired = true;
             }
+            
         }
     }
 
@@ -947,9 +972,8 @@ class AuditIdentificationController extends AuditProcessController {
                 }
                 else{
                     this.auditIdentificationData = data.auditIdentificationData
-                    this.assignDataToElements(data.auditIdentificationData);
+                    this.bindDataToScreen(data.auditIdentificationData);
                     this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
-                    this.updateViews();
                 }
             })
         }
@@ -1497,6 +1521,26 @@ class AuditIdentificationController extends AuditProcessController {
             return true;
         }
         return false
+    }
+
+    // Audit set Parameters
+    openAuditSetParameters(){
+        angular.element('#setAuditParams').modal('show');
+    }
+
+    clickOkSetAuditParameters(){
+        let params={
+            
+        }
+        this.auditIdentificationService.auditInitiate(params).then(data =>{
+            if(data.message = "NO_CRITERIA_EXIST"){
+                this.warningMessage = this.vari[0][data.message];
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+
+            }
+        })
     }
 
 }
