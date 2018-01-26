@@ -93,6 +93,8 @@ import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestD
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
@@ -3452,6 +3454,17 @@ public class NonconformanceService {
         nonconformanceDAO.saveNcAppr(ncAppr);
         response.setNcRecord(nonconform);
         response.setIsCreateApprovalGroup(Boolean.TRUE);
+        return response;
+    }
+    
+    public NCApprovalCommentsResponseDTO saveUpdateApprovalComments (NCApprovalCommentsRequestDTO req) throws Exception {
+        NCApprovalCommentsResponseDTO response = new NCApprovalCommentsResponseDTO();
+        Nonconform ncRecord = null;
+        ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+        BeanUtils.copyProperties(req.getNcRecord(),ncRecord);
+        ncRecord.setApprovalMtsn(memoService.saveMemo("NC", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
+        nonconformanceDAO.updateNonconformance(ncRecord);
+        response.setNcRecord(ncRecord);
         return response;
     }
 }            
