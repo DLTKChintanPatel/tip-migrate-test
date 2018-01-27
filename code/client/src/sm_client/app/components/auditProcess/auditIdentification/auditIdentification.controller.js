@@ -677,7 +677,7 @@ class AuditIdentificationController extends AuditProcessController {
                 amAuditToProcTabDTO: [],
                 amRecord: {
                     auditType: auditType.auditTypeCode,
-                    auditTypeRev: auditType.auditTypeRev,
+                    auditTypeRev: auditType.typeRev,
                     auditStatus: "W",
                     businessUnit: this.userData.businessUnit,
                     supplier: this.userData.restrictSupplier,
@@ -685,9 +685,9 @@ class AuditIdentificationController extends AuditProcessController {
                 },
                 objCommentText:"",
                 commCodeTabVisible: auditType.showTabCommCode,
-                partGroupTabVisible:auditType.showTabPartGroup,
-                partNumTabVisible:auditType.showTabPartNumber,
-                procCodeTabVisible:auditType.showTabProcessCode
+                partGroupTabVisible: auditType.showTabPartGroup,
+                partNumTabVisible: auditType.showTabPartNumber,
+                procCodeTabVisible: auditType.showTabProcessCode
             }
 
             this.bindDataToScreen(data);
