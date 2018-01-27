@@ -118,6 +118,7 @@ MANUFACTURING = Manufacturing
 PHANTOM = Phantom
 SAVE_BEFORE_REASSIGN = Please save your record before reassigning.
 RECORD_REASSIGNED = Record has been reassigned to 
+NO_CONTACT_FOR_REASSIGN = No Customer Internal Contacts have been established. The Reassign function will cancel
 
 #auditResult.html
 INSTRUCTION = Instruction

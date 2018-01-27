@@ -34,10 +34,12 @@ import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
+import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZNextIdDAO;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
@@ -57,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
@@ -105,6 +108,7 @@ import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierContactDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierDefaultResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
@@ -122,6 +126,8 @@ import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierDefaultContactRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierDefaultContactResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
@@ -235,7 +241,13 @@ public class SupplierMasterService {
     QueryService queryService;
     
     @Autowired
+    private SrSetupDAO srSetupDAO;
+    
+    @Autowired
     UserInfo userInfo;
+    
+    @Autowired
+    private UtilService utilService;
  
     public SupplierListResponseDTO getSupplierList(QueryRequestDTO req){
         
@@ -767,6 +779,61 @@ public class SupplierMasterService {
             }
         }
         response.setSiteCodeList(siteCodes);
+        return response;
+    }
+    
+    public SupplierDefaultContactResponseDTO getDefaultInternalContacts(SupplierDefaultContactRequestDTO req) {
+        SupplierDefaultContactResponseDTO response = new SupplierDefaultContactResponseDTO();
+        // Get Site details
+        // get appropriate site
+        String name;
+        SupplierContactDTO contact;
+        SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails(req.getBusinessUnit(), req.getSupplier(), req.getSiteCode());
+        if ( temp == null ) {
+            // are we site code managed?
+            GBusinessUnit gbu = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+            String sCode = req.getSiteCode();
+            if ( "F".equals(gbu.getActivateSupplierBySiteCode()) ) {
+                sCode = gbu.getDefaultSiteCode();
+                temp = supplierMasterDAO.getSiteDetails(req.getBusinessUnit(), req.getSupplier(), sCode);
+            }
+        }
+        if ( temp != null ) {
+            if ( temp.getDefaultInternalContact1() != null ) {
+                name = utilService.loginOrGroup(temp.getDefaultInternalContact1(), req.getBusinessUnit());
+                contact = new SupplierContactDTO(temp.getDefaultInternalContact1(), name);
+                response.getContactList().add(contact);
+            }
+            if ( temp.getDefaultInternalContact2() != null ) {
+                name = utilService.loginOrGroup(temp.getDefaultInternalContact2(), req.getBusinessUnit());
+                contact = new SupplierContactDTO(temp.getDefaultInternalContact2(), name);
+                response.getContactList().add(contact);
+            }
+        }
+        if ( response.getContactList().size() == 0 ) {
+            // no contacts on the site, go for the sr_category
+            // get supplier
+            GVendor sup = gVendorDAO.getGVendor(req.getSupplier(), req.getBusinessUnit());
+            //
+            // get SR Category
+            SrSetup sset = null;
+            if ( sup != null ) {
+                sset = srSetupDAO.getActiveCategory(sup.getSrCategory(), req.getBusinessUnit());
+            }
+            if ( sset != null ) {
+                if ( sset.getDefaultInternalContact1() != null ) {
+                    name = utilService.loginOrGroup(sset.getDefaultInternalContact1(), req.getBusinessUnit());
+                    contact = new SupplierContactDTO(sset.getDefaultInternalContact1(), name);
+                    response.getContactList().add(contact);
+                }
+                if ( sset.getDefaultInternalContact2() != null ) {
+                    name = utilService.loginOrGroup(sset.getDefaultInternalContact2(), req.getBusinessUnit());
+                    contact = new SupplierContactDTO(sset.getDefaultInternalContact2(), name);
+                    response.getContactList().add(contact);
+                }
+            }
+        }
+        
         return response;
     }
     
