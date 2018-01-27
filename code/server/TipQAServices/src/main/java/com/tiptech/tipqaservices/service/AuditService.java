@@ -325,6 +325,11 @@ public class AuditService {
                     amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
                 }
                 if(request.isIsAuditCreating()){
+                    amRecord.setRStatus("A");
+                    amRecord.setAssigneeNotified("F");
+                    amRecord.setAuditedNotified("F");
+                    amRecord.setAuditApproved("F");
+                    
                     auditDAO.updateAmRecord(amRecord, true);
                 }
                 else if(request.isIsAuditUpdating()){
@@ -591,15 +596,15 @@ public class AuditService {
             amRecordAndDesc.setRStatus((String) temp[11]);
             amRecordAndDesc.setPassFail((String) temp[12]);
             amRecordAndDesc.setInspBy((String) temp[13]);
-            amRecordAndDesc.setInspMtsn((temp[14] != null) ? ((BigDecimal) temp[14]).longValueExact() : null);
-            amRecordAndDesc.setAuditTypeRev((temp[15] != null) ? ((BigDecimal) temp[15]).longValueExact() : null);
+            amRecordAndDesc.setInspMtsn((temp[14] != null) ? ((BigDecimal) temp[14]).longValueExact() : 0);
+            amRecordAndDesc.setAuditTypeRev((temp[15] != null) ? ((BigDecimal) temp[15]).longValueExact() : 0);
             amRecordAndDesc.setTotalPossible((BigDecimal) temp[16]);
             amRecordAndDesc.setTotalScore((BigDecimal) temp[17]);
             amRecordAndDesc.setTotalWeighted((BigDecimal) temp[18]);
             amRecordAndDesc.setTotalPosWeighted((BigDecimal) temp[19]);
             amRecordAndDesc.setPcntMaxWeighted((BigDecimal) temp[20]);
-            amRecordAndDesc.setTotalPassed((temp[21] != null) ? ((BigDecimal) temp[21]).longValueExact() : null);
-            amRecordAndDesc.setTotalFailed((temp[22] != null) ? ((BigDecimal) temp[22]).longValueExact() : null);
+            amRecordAndDesc.setTotalPassed((temp[21] != null) ? ((BigDecimal) temp[21]).longValueExact() : 0);
+            amRecordAndDesc.setTotalFailed((temp[22] != null) ? ((BigDecimal) temp[22]).longValueExact() : 0);
             amRecordAndDesc.setPcntPassed((BigDecimal) temp[23]);
             amRecordAndDesc.setAssignedTo((String) temp[24]);
             amRecordAndDesc.setAttachmentGrp((temp[25] != null) ? ((BigDecimal) temp[25]).longValueExact() : 0);
@@ -619,9 +624,9 @@ public class AuditService {
             amRecordAndDesc.setProgramCode((String) temp[39]);
             amRecordAndDesc.setCustomerNumber((String) temp[40]);
             amRecordAndDesc.setSiteCode((String) temp[41]);
-            amRecordAndDesc.setObjCommentMtsn((temp[42] != null) ? ((BigDecimal) temp[42]).longValueExact() : null);
+            amRecordAndDesc.setObjCommentMtsn((temp[42] != null) ? ((BigDecimal) temp[42]).longValueExact() : 0);
             amRecordAndDesc.setFracasIdentifier((String) temp[43]);
-            amRecordAndDesc.setEscsn((temp[44] != null) ? ((BigDecimal) temp[44]).longValueExact() : null);
+            amRecordAndDesc.setEscsn((temp[44] != null) ? ((BigDecimal) temp[44]).longValueExact() : 0);
             amRecordAndDesc.setSummary((String) temp[45]);
             amRecordAndDesc.setScheduleComments((String) temp[46]);
             amRecordAndDesc.setAuditApproved((String) temp[47]);
