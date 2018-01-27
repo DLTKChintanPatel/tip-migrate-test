@@ -193,6 +193,7 @@ class NcApprovalsController extends NonconformanceController {
         this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto)
         .then(data => {
             this.ncRecord = data.ncRecord;
+            this.domain.ncData.ncRecord = this.ncRecord;
             angular.element('#approvalCommentsModel').modal('hide');
         });
         
@@ -210,11 +211,11 @@ class NcApprovalsController extends NonconformanceController {
 
     process(){
         let approvedList = [];
-        for(var i=0; i<this.ncApprovalsGridData.length; i++){
+        for(let i=0; i<this.ncApprovalsGridData.length; i++){
             approvedList.push(this.ncApprovalsGridData[i].datetimeAppr);
         }
-        var count = 0;
-        for(var j=0; j<approvedList.length; j++){
+        let count = 0;
+        for(let j=0; j<approvedList.length; j++){
             if(approvedList[j] == null){
                 count = count + 1;
             }
