@@ -440,11 +440,11 @@ saveComments(){
 
 process(){
     let approvedList = [];
-    for(var i=0; i<this.caApprovalsGridData.length; i++){
+    for(let i=0; i<this.caApprovalsGridData.length; i++){
         approvedList.push(this.caApprovalsGridData[i].datetimeAppr);
     }
-    var count = 0;
-    for(var j=0; j<approvedList.length; j++){
+    let count = 0;
+    for(let j=0; j<approvedList.length; j++){
         if(approvedList[j] == null){
             count = count + 1;
         }

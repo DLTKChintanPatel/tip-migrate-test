@@ -19,7 +19,6 @@ class AuditIdentificationController extends AuditProcessController {
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
         this.auditIdentificationService = auditIdentificationService;
-        this.userData = this.dataService.getUser().getUserData();
         this.params = this.domain.getAuditIdentificationParams();
         this.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly)? true : false);
         this.fromAssignedTo = false;
@@ -33,13 +32,15 @@ class AuditIdentificationController extends AuditProcessController {
         this.partNumberListData = [];
 
         this.openCommodityFindForm = openCommodityFindForm
-        this.isAmSchedulingDisabled = true 
-        if(!this.userData.restrictSupplier && this.userData.menuAccessMap.AMfrmAmAuditMaint384){
-            if(this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && (this.isAuditReadOnly == false)){
+        this.isAmSchedulingDisabled = true;
+        
+        if(this.userData.menuAccessMap.AMfrmAmAuditMaint384){
+            this.userCanEdit = this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E";
+            if ( this.userCanEdit && !this.isAuditReadOnly ) {
                 this.isAmSchedulingDisabled = false
             }
         }
-
+        
 		//Check if fromState is Ui configuration state, if it is, load data without data
         if(this.auditParams){
             this.domain.setAuditIdentificationParams(this.auditParams);
@@ -642,29 +643,34 @@ class AuditIdentificationController extends AuditProcessController {
         ];
     }
     loadAuditIdentificationData(auditParams) {
-        let userData = this.dataService.getUser().getUserData();
+        this.isAuditReadOnly = ((auditParams && auditParams.isAuditViewOnly)? true : false);
         let request = {
             amSn: auditParams.amsn,
             auditTypeRev: auditParams.auditTypeRev,
-            loginId: userData.loginId,
+            loginId: this.userData.loginId,
             businessUnit: auditParams.businessUnit,
             auditTypeCode: auditParams.auditType,
             lockRecord: !this.isAuditReadOnly
         }
-        if (request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
+        var self = this;
+        if(request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.auditIdentificationService.getAuditIdentificationData(request)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.$state.go('error', { data: data.message });
+                        self.$state.go('error', { data: data.message });
                     } else if(data.message && data.messageType == 'INFO'){
-                        this.warningMessage = data.message;
+                        self.warningMessage = data.message;
                         angular.element('#warningMess').modal('show');
                         /*Make read only screen when record is locked*/
-                        this.isRecordViewOnly = true;
-                        this.bindDataToScreen(data);
+                        self.isAmSchedulingDisabled = true;
+                        self.bindDataToScreen(data);
+                        self.setScreenViewOnly();
                     }else {
-                        this.bindDataToScreen(data);
+                        self.bindDataToScreen(data);
+                        if(self.userCanEdit && !self.isAuditReadOnly){
+                            self.isAmSchedulingDisabled = false;
+                        }
                     }
                 });
         }
@@ -761,7 +767,7 @@ class AuditIdentificationController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier || this.auditIdentificationData.amRecord.rstatus == "I"){
+        if(!this.userCanEdit || this.auditIdentificationData.amRecord.rstatus == "I"){
             this.setScreenViewOnly();
         }
         else if(!this.userData.restrictSupplier){
@@ -772,7 +778,13 @@ class AuditIdentificationController extends AuditProcessController {
     /**Set screen in view only mode */
     setScreenViewOnly() {  
         this.isAuditReadOnly = true; 
-        let combinedArrayOfAllSection = [this.criticalView, this.standardView];
+        let combinedArrayOfAllSection = [];
+        if ( this.criticalView ) {
+            combinedArrayOfAllSection.push(this.criticalView);
+        }
+        if ( this.standardView ) {
+            combinedArrayOfAllSection.push(this.standardView);
+        }
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
@@ -1390,15 +1402,17 @@ class AuditIdentificationController extends AuditProcessController {
             "siteCode": this.amRecord.siteCode,
             "businessUnit": this.amRecord.businessUnit
         }
+        var self = this;
         this.dataService.getSupplierDefaultContacts(params).then(data =>{
             if (data.data.message){
                 this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
                 angular.element('#warningMess').modal('show');
             } else {
+                self.defaultContacts = [];
                 if ( data.data.contactList.length > 0 ) {
-                    this.defaultContacts[0] = data.data.contactList[0];
+                    self.defaultContacts[0] = data.data.contactList[0];
                     if ( data.data.contactList[1] ) {
-                        this.defaultContacts[1] = data.data.contactList[1];
+                        self.defaultContacts[1] = data.data.contactList[1];
                     }
                 }
             }

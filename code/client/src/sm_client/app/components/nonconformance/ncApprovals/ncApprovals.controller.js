@@ -29,8 +29,34 @@ class NcApprovalsController extends NonconformanceController {
             $scope.$on('LANGUAGE_READY',function(event,arg){
                 self.vari = self.dataService.returnLanguage();
                 self.ncApprovalsGridConfig = self.getApprovalsGridConfig(self.vari);
-            });       
-        }
+            });
+        }    
+        this.commentsAttachSettings = {
+            isViewOnly: true,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        
+        this.updatecommentsAttachSettings = {
+            isViewOnly: false,
+            moduleType: "NC",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
+    this.setupAttachBars(this.commentsAttachSettings);
+    this.setupAttachBars(this.updatecommentsAttachSettings);
 
     this.activate();
     
@@ -41,12 +67,13 @@ class NcApprovalsController extends NonconformanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.ncApprovalsData = this.domain.getNcData(); 
         if(this.ncApprovalsData.ncRecord){
-            this.loadNCApprovalsGrid();    
+            this.loadNCApprovalsGrid();
+            this.commentsAttachSettings.attachmentGrp = this.ncRecord.attachGrpAppr;    
         }
         this.addApprovalGrp = false;
         if(this.ncRecord){
             this.allowAccess();
-            // this.loadCommentMemoText();
+            this.loadCommentMemoText();
         }
     }
 
@@ -97,11 +124,12 @@ class NcApprovalsController extends NonconformanceController {
             // if(this.ncPwadmin.alwApprGroupAdd === "T"){
             //     this.initDragging(e.element, this); 
             // }
-            // if(this.ncApprovalsGridData){
-            //     if(this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA"){
-            //         this.process(); 
-            //     }      
-            // }
+
+            if(this.ncApprovalsGridData){
+                if(this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA"){
+                    this.process(); 
+                }      
+            }
              
         }
         gridConfig['forceIsoDateParsing'] = false;
@@ -132,7 +160,124 @@ class NcApprovalsController extends NonconformanceController {
                 }
             });
     }
+
+    loadCommentMemoText(){
+        let descriptionMemoReqDto = {
+            moduleType: "NC",
+            rStatus: "A",
+            mtsn: this.ncRecord.approvalMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
+        .then(data => {
+            this.ncIdentificationData.descriptionText = data.text;
+        });
+    }
+
+    addMemoText(){
+        this.updatecommentsAttachSettings.attachmentGrp = this.ncRecord.attachGrpAppr;
+        angular.element('#approvalCommentsModel').modal('show'); 
+    }
+
+    saveComments(){
+        let coRecordParams = angular.copy(this.ncRecord);
+        coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDate(coRecordParams.ncDateCreat) : null;
+        coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate(coRecordParams.ncDateReq) : null;
+        let descriptionMemoReqDto = {
+            ncsn: this.ncRecord.ncsn,
+            approvalDescription: this.ncIdentificationData.descriptionText,
+            approvalMtsn: this.ncRecord.approvalMtsn,
+            businessUnit: this.userData.businessUnit,
+            ncRecord: coRecordParams
+        };
+        this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto)
+        .then(data => {
+            this.ncRecord = data.ncRecord;
+            this.domain.ncData.ncRecord = this.ncRecord;
+            angular.element('#approvalCommentsModel').modal('hide');
+        });
+        
+    }
+
+    saveCommentAttachments(attachmentGrp) {
+        this.commentsAttachSettings.attachmentGrp = attachmentGrp;
+        this.ncRecord.attachGrpAppr = attachmentGrp;
+    }
+
+    apprModelClear(){
+        this.ApprUserName = null;
+        this.ApprPassword = null;
+    }
+
+    process(){
+        let approvedList = [];
+        for(let i=0; i<this.ncApprovalsGridData.length; i++){
+            approvedList.push(this.ncApprovalsGridData[i].datetimeAppr);
+        }
+        let count = 0;
+        for(let j=0; j<approvedList.length; j++){
+            if(approvedList[j] == null){
+                count = count + 1;
+            }
+        }
+        if(count == 0){
+            this.processToNextStatus();
+        }
+    }
     
+    processToNextStatus(){
+        let params = {
+            ncsn: this.ncRecord.ncsn,
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId
+        }
+        this.ncCaCoService.processToNextNcStatus(params)
+            .then(data =>{
+                if(data.message){
+                    this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    let reqParams = {
+                            ncnumber:data.ncRecord.ncnumber,
+                            loginId:this.userData.loginId,
+                            businessUnit:this.userData.businessUnit,
+                            ncsn: data.ncRecord.ncsn,
+                            siteCode: data.ncRecord.siteCode,
+                            supplierNumber: data.ncRecord.ncSupplier,
+                            securityGroups: this.userData.securityGroups
+                        }
+                        this.ncCaCoService.getNcRecord(reqParams).
+                            then(ncData => {
+                                if(ncData.message){
+
+                                }else{
+                                    this.domain.setNcData(ncData);
+                                    this.ncRecord = ncData.ncRecord;
+                                    super.setHeaderInfo(this.ncRecord, this.parentScope);
+                                    // this.eraseRedBorders();
+                                    // Based on NC status change the state
+                                    this.changeState();
+                                }
+                            })
+                }
+            });
+    }
+
+    changeState(){
+        if(this.ncRecord.ncStatus == 'WPD'){
+            this.$state.go('app.nonconformance.ncdiscrepancy');
+        }
+        else if(this.ncRecord.ncStatus == 'WD'){
+            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+        else if(this.ncRecord.ncStatus == 'WA'){
+            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+        else if(this.ncRecord.ncStatus == 'WCL'){
+            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
+    }
 
 }
 export default NcApprovalsController;
