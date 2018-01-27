@@ -685,8 +685,8 @@ WORK_SUPERVISOR = Work Supervisor
 PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
 CA_MODEL_NUMBER = End Use Part/Model Number
 MOISTURE_SENSITIVITY = Moisture Sensitivity
-MOD_LINK_FROM = Module Code
-MOD_LINK_SN = Linked Sequesnce Number
+MOD_LINK_FROM = Linked Module Code
+MOD_LINK_SN = Linked Sequence Number
 
 #caDiscrepancy.html
 WARN_D2_PROBLEM_DEFINED = The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action.
