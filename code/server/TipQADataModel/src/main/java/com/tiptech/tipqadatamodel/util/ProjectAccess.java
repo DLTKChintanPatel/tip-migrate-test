@@ -14,14 +14,11 @@ import org.hibernate.SQLQuery;
 public class ProjectAccess {
     
    public String CreateProjectSQL(String projectField, String projectAccessType, String loginId, String businessUnit, long leftProjectDigits, String includeNullProjects){
-    
-       
        String projectSelect;
        String projectRelSelect;
        String isNotIn = "";  
-       String result ="";
-       
-       
+       String result = "";
+         
        if(leftProjectDigits > 0){
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
                 projectSelect = "SUBSTR(";
@@ -56,12 +53,10 @@ public class ProjectAccess {
    
    
    public SQLQuery ProjAccessDataBind(SQLQuery query, String loginId, String businessUnit){
-   
        query.setParameter("loginId", loginId);
        query.setParameter("businessUnit", businessUnit);
 
        return query;
-
    }
  
 }

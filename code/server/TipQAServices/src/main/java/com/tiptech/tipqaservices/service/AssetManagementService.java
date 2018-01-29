@@ -111,6 +111,9 @@ public class AssetManagementService {
 
     @Autowired
     private IpToolUsageService ipToolUsageService;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     /**
      *
@@ -282,7 +285,9 @@ public class AssetManagementService {
     public GtStatusResponseListDTO getGtStatuses(GtStatusRequestDTO req) {
         GtStatusResponseListDTO response = new GtStatusResponseListDTO();
         GtStatusResponseDTO gtStatusDTO;
-        List<GtStatus> gtStatuses = toolDAO.getGtStatuses(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        List<GtStatus> gtStatuses = toolDAO.getGtStatuses(businessUnits);
         List<GtStatusResponseDTO> gtStatusListDTO = new ArrayList(gtStatuses.size());
         for (GtStatus gtStatus : gtStatuses) {
             gtStatusDTO = new GtStatusResponseDTO();

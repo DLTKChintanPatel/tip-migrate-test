@@ -44,13 +44,10 @@ import com.tiptech.tipqadatamodel.dto.SrCommodityStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusSaveResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SrConfigurationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SrConfigurationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierAddDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierDeleteDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierDefaultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierDefaultResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryList;
@@ -84,6 +81,8 @@ import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierDefaultContactRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierDefaultContactResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierPartCertificationListDTO;
 /*import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
@@ -389,6 +388,19 @@ public class SupplierMasterController {
             response = supplierMasterService.getSupplierSiteCodes(req);
         } catch (Exception e) {
             response = new SupplierSiteCodeListDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/sm/getDefaultInternalContacts", method = RequestMethod.PUT)
+    public @ResponseBody SupplierDefaultContactResponseDTO getDefaultInternalContacts(@RequestBody SupplierDefaultContactRequestDTO req){
+        SupplierDefaultContactResponseDTO response = null;
+        try {
+            response = supplierMasterService.getDefaultInternalContacts(req);
+        } catch (Exception e) {
+            response = new SupplierDefaultContactResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
         }

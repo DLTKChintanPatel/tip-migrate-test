@@ -1,0 +1,62 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+/**
+ *
+ * @author Paul
+ */
+@Service(value = "UtilService")
+@Scope("singleton")
+public class UtilService {
+    
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
+    
+    @Autowired
+    private UserDAO userDAO;
+    
+    public String loginOrGroup(String name, String bu) {
+        if ( name == null ) {
+            return "";
+        }
+        StringBuilder fName = new StringBuilder(256);
+        if ( name.toUpperCase().equals(name) ) {
+            // group name
+            List<String> bUnits = new ArrayList<>();
+            bUnits.add(bu);
+            GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(bUnits, name);
+            if ( gApprGroups != null ) {
+                fName.append(gApprGroups.getGroupName());
+            }
+        } else if ( name.toLowerCase().equals(name) ) {
+            // login name
+            AcIds acIds = userDAO.getAcIds(name);
+            if ( acIds != null ) {
+                fName.append(acIds.getFirstname());
+                if ( fName.length() > 0 ) {
+                    fName.append(" ");
+                }
+                fName.append(acIds.getLastname());
+            }
+        }
+        if ( fName.length() < 1 ) {
+            fName.append(name);
+        }
+        return fName.toString();
+    }
+    
+}

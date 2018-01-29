@@ -18,6 +18,8 @@ import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
+import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
@@ -807,6 +809,20 @@ public class NonconformanceController {
             response = nonconformanceService.createNewNcApproval(req);
         } catch (Exception e) {
             response = new NcProcessToNextStatusResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/saveUpdateApprovalComments", method = RequestMethod.PUT)
+    public @ResponseBody NCApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody NCApprovalCommentsRequestDTO req){
+        NCApprovalCommentsResponseDTO response = null;
+        try {
+            response = nonconformanceService.saveUpdateApprovalComments(req);
+        } catch (Exception e) {
+            response = new NCApprovalCommentsResponseDTO();
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
         }

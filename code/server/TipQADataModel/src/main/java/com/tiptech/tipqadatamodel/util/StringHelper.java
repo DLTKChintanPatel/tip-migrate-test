@@ -104,4 +104,12 @@ public final class StringHelper {
         }
         return build.toString();
     }
+    
+    public static String toInitialCaps(String aValue) {
+        return org.apache.commons.lang.WordUtils.capitalizeFully(aValue);
+    }
+    
+    public static String formatAppliesTo(String aModule) {
+        return "appliesTo" + StringHelper.toInitialCaps(aModule);
+    }
 }

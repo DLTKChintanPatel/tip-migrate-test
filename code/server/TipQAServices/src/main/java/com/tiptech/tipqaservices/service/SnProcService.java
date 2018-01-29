@@ -7,7 +7,6 @@ import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
@@ -36,18 +35,27 @@ import org.springframework.stereotype.Service;
 public class SnProcService {
     @Autowired
     private SnProcDAO snProcDAO;
+    
     @Autowired
     private ItemDAO itemDAO;
+    
     @Autowired
     private OperationDAO operationDAO;
+    
     @Autowired
     private ValidationService validationService;
+    
     @Autowired
     private UserService userService;
+    
     @Autowired
-    DateUtils dateUtils;
+    private DateUtils dateUtils;
+    
     @Autowired
-    BusinessUnitDAO businessUnitDAO;
+    private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
        
     private SnSetup snSetup;
     private Boolean inspectionOperation;    
@@ -244,6 +252,7 @@ public class SnProcService {
         List<OperationStepDTO> operationSteps = null;
         OperationStepDTO woOperationStep = null;
         OperationStepDTO result = new OperationStepDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
         
 //        nextOpStepOrder = 0L;
 //        nextOpStepOrderSub = 0L;
@@ -304,10 +313,7 @@ public class SnProcService {
                                 // is on for the last operation and the last operation failed then return
                                 // the last operation as the next one: keep the part at this operation.
                                 if (getNext && checkOperation) {
-                                    GOperation operation = operationDAO.getOperation(
-                                            nextOperationStep.getOperationCode(), 
-                                            aRequest.getBusinessUnit(), 
-                                            userService.getParentBusinessUnit(aRequest.getBusinessUnit()));
+                                    GOperation operation = operationDAO.getOperation(nextOperationStep.getOperationCode(), businessUnits);
                                     
                                     if ("T".equals(operation.getPassFail())) {
                                         result = nextOperationStep;
