@@ -103,6 +103,7 @@ import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialDispListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
@@ -3440,7 +3441,7 @@ public class NonconformanceService {
         }
         for(NcAppr ncApproval : approvalList){
             if(ncApproval.equals(req.getGroupId())){
-                response.setMessage("DUPLICATE_LOGINID_APPROVAL GROUP");
+                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
                 return response;
             }
         }
@@ -3470,6 +3471,15 @@ public class NonconformanceService {
         ncRecord.setApprovalMtsn(memoService.saveMemo("NC", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
         nonconformanceDAO.updateNonconformance(ncRecord);
         response.setNcRecord(ncRecord);
+        return response;
+    }
+    
+    public BaseDTO sortApprovals (NcSortApprovalRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<NcAppr> ncApprovalsList = req.getNcApprList();
+        for(NcAppr ncApprRecord : ncApprovalsList){
+            nonconformanceDAO.saveNcAppr(ncApprRecord);
+        }
         return response;
     }
 }            

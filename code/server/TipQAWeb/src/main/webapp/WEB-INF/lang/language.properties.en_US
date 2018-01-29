@@ -161,6 +161,7 @@ FIND_PART_GROUP = Find part group
 FIND_PROCESS_CODE = Find process code
 REACTIVATE = Reactivate
 PLEASE_SELECT_AM_TYPE = Please Select Am Type
+DELETE_AUDIT = Delete Audit
 
 #SrCategorySetup
 #supplierCategory.html
@@ -380,7 +381,7 @@ RESULTS = Results
 
 #ncApprovals
 SELECT_LOGINID_OR_APPROVAL_GRP =  Select login id or approval group before continue.
-DUPLICATE_LOGINID_APPROVAL GROUP = Login id or approval group already exist.
+DUPLICATE_LOGINID_APPROVAL_GRP = Login id or approval group already exist.
 
 #tcDetail.html
 VIEW_CONFIGURATION = View Configuration
