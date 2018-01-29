@@ -289,6 +289,16 @@ public class LicenseService {
                         isAccessAllowed = false;
                     }
                     break;
+                case "SQM" :
+                    if(!licenseInfo.hasSqmLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SQMSeats" :
+                    if(!licenseInfo.hasSQMSeatsLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
                 default :
             }
         
