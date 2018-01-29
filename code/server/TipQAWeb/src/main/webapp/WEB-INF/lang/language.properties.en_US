@@ -160,6 +160,7 @@ FIND_PART_GROUP = Find part group
 FIND_PROCESS_CODE = Find process code
 REACTIVATE = Reactivate
 PLEASE_SELECT_AM_TYPE = Please Select Am Type
+DELETE_AUDIT = Delete Audit
 
 #SrCategorySetup
 #supplierCategory.html

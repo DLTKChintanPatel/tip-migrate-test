@@ -74,6 +74,7 @@ import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmReverseAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
@@ -402,8 +403,16 @@ public class AuditService {
         auditTypesAvailableToViewOnly.addAll(auditTypesToView);
         auditTypesAvailableToViewOnly.removeAll(auditTypesToEdit);
         
+        //rStatus of inactive
+        boolean isQueryForInactive = false;
+        if(!StringHelper.isNullorEmpty(req.getrStatus())){
+            if(req.getrStatus().equals("I")){
+                isQueryForInactive = true;
+            }
+        }
+        
         for(AuditListResultDTO audit : resultList){
-            if ( auditTypesAvailableToViewOnly.contains(audit.getAuditType()) ) {
+            if ( auditTypesAvailableToViewOnly.contains(audit.getAuditType()) || isQueryForInactive) {
                 audit.setIsAuditViewOnly(Boolean.TRUE); 
             } else {
                 audit.setIsAuditViewOnly(Boolean.FALSE);
@@ -1648,6 +1657,60 @@ public class AuditService {
     public AmPwadmin getAmPwadmin() throws Exception{
         AmPwadmin amPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), AmPwadmin.class);
         return amPwAdmin;
+    }
+    public AuditListResponseDTO reverseAudit(AmReverseAuditRequestDTO request) throws Exception{
+        
+        AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+        
+        switch (amRecord.getAuditStatus()){
+            case "C":
+                amRecord.setDateCompleted(null);
+                amRecord.setAuditStatus("S");
+                amRecord.setInspBy(null);
+                amRecord.setWhoModified(request.getLoginId());
+                amRecord.setDateModified(dateUtils.getCurrentDBDate());
+                amRecord.setRevision(amRecord.getRevision() + 1);
+                amRecord.setEscsn((auditDAO.maxEscsn(request.getAmsn(), request.getBusinessUnit()) + 1));
+                
+                if(request.isClearReview()){
+                    amRecord.setAuditApproved("F");
+                    amRecord.setDateApproved(null);
+                    amRecord.setWhoApproved(null);
+                }
+                
+                auditDAO.updateAmRecord(amRecord, false);
+                
+                break;
+            case "S":
+                amRecord.setDateStarted(null);
+                amRecord.setAuditStatus("W");
+                amRecord.setTotalPossible(BigDecimal.ZERO);
+                amRecord.setTotalScore(BigDecimal.ZERO);
+                amRecord.setTotalWeighted(BigDecimal.ZERO);
+                amRecord.setTotalPosWeighted(BigDecimal.ZERO);
+                amRecord.setPcntPassed(BigDecimal.ZERO);
+                amRecord.setStartedBy(null);
+                amRecord.setDateModified(dateUtils.getCurrentDBDate());
+                amRecord.setRevision(1);
+                amRecord.setEscsn((auditDAO.maxEscsn(request.getAmsn(), request.getBusinessUnit()) + 1));
+                
+                auditDAO.deleteAmRecordHistory(request.getAmsn(), request.getBusinessUnit());
+                auditDAO.deleteAmResult(request.getAmsn(), request.getBusinessUnit());
+                auditDAO.deleteAmResultHistory(request.getAmsn(), request.getBusinessUnit());
+
+                auditDAO.updateAmRecord(amRecord, false);
+                
+                break;
+            default:
+                break;
+        }
+
+        QueryRequestDTO query = new QueryRequestDTO();
+        query.setConditions(request.getConditions());
+        query.setQueryType(request.getQueryType());
+        AuditListResponseDTO response = queryAuditList(query);
+        
+        return response;
     }
 
 }
