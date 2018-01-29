@@ -26,10 +26,12 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -226,28 +228,72 @@ public class CriteriaDAO extends BaseDAO{
        return siSuppRecord;
     }
     
-    public  List<AmCriteria> getSpecificCritForAudit(String businessUnit,String supplier, String siteCode ,String location, String auditType){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmCriteria.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(!isNullorEmpty(supplier)){
-            cr.add(Restrictions.eq("supplier", supplier));
-        }
-        if(!isNullorEmpty(siteCode)){
-            cr.add(Restrictions.eq("siteCode", siteCode));
-        }
-//       cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        if(!isNullorEmpty(location)){
-            cr.add(Restrictions.eq("location", location));
-        }
+    public  List<AmCriteria> getSpecificCritForAudit(String businessUnit,String supplier, String siteCode ,String location, String auditType, List<String> partNumbers){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT * \n");
+        sql.append(" FROM AM_CRITERIA \n");
+        sql.append(" WHERE ( \n");
         if(!isNullorEmpty(auditType)){
-            cr.add(Restrictions.eq("auditType", auditType));
+            sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) or ");
         }
-        List<AmCriteria> siSuppRecord =  cr.list();
+        sql.append(" (AM_CRITERIA.AUDIT_TYPE is null)  or  (AM_CRITERIA.AUDIT_TYPE = '')) ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit AND \n");
 
+        if(!isNullorEmpty(supplier)){
+            sql.append(" ((AM_CRITERIA.SUPPLIER = :supplier ");
+            if(!isNullorEmpty(siteCode)){
+                sql.append(" and (AM_CRITERIA.SITE_CODE = :siteCode) ");
+            }
+             sql.append(") or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (AM_CRITERIA.SUPPLIER is null)  or  (AM_CRITERIA.SUPPLIER = '')) AND");
+
+        if(!isNullorEmpty(siteCode)){
+            sql.append(" ((AM_CRITERIA.SITE_CODE = :siteCode) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (AM_CRITERIA.SITE_CODE is null)  or  (AM_CRITERIA.SITE_CODE = '')) AND");
+
+        if(!isNull(partNumbers)){
+            sql.append(" ((AM_CRITERIA.PART_NUMBER IN  (:partNumbers)) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (AM_CRITERIA.PART_NUMBER is null)  or  (AM_CRITERIA.PART_NUMBER = '')) AND");
+
+        if(!isNull(location)){
+            sql.append(" ((AM_CRITERIA.LOCATION = :location) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (AM_CRITERIA.LOCATION is null)  or  (AM_CRITERIA.LOCATION = '')) ");
+        sql.append(" AND AM_CRITERIA.R_STATUS = 'A' \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("auditType", auditType);
+        query.setParameter("supplier", supplier);
+        query.setParameter("siteCode", siteCode);
+        query.setParameter("location", location);
+        query.setParameterList("partNumber", partNumbers);
+        //Execute query and get response:
+        List<Object[]> queryResponse = query.list();
+        List<AmCriteria> response =  new ArrayList<>();
+        for(Object[] resultElement : queryResponse){
+            AmCriteria specificCritRecord = new AmCriteria(resultElement);
+            response.add(specificCritRecord);
+        }
         
-       return siSuppRecord;
+       return response;
     }
        
     public RiCommCritIntfc getDefaultCrit(String businessUnit){

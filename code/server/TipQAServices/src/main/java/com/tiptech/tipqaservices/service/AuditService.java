@@ -1628,17 +1628,23 @@ public class AuditService {
         return response;
     }
 
-    public BaseDTO auditInitiate(AuditInitiateRequestDTO request) throws SQLException, Exception{
-        BaseDTO response = new BaseDTO();
+    public CreateOrUpdateAuditRequestDTO auditInitiate(AuditInitiateRequestDTO request) throws SQLException, Exception{
+        CreateOrUpdateAuditRequestDTO response = new CreateOrUpdateAuditRequestDTO();
         List<AmResult> amResultCriteriaList = new ArrayList<>();
         List<AmCommCrit> pgrpToCommonCritList = new ArrayList();
-        List<AmCommCrit> partNumberToCommonCritList = new ArrayList();
         List<AmCommCrit> commodityToCommonCritList = new ArrayList();
         List<AmCommCrit> auditTypeToCommonCritList = new ArrayList();
         List<AmCommCrit> processToCommonCritList = new ArrayList();
         
         String critType = "Specific";
-        List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode(), request.getLocationCode(), request.getAuditType());
+        List<AmAuditToPartNumTabDTO> partNumTabDataList = null;
+        List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(request.getAmsn(), request.getBusinessUnit());
+        partNumTabDataList = loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
+        List<String> partNumberList = new ArrayList<>();
+        for(AmAuditToPartNumTabDTO record: partNumTabDataList){
+            partNumberList.add(record.getPartNumber());
+        }
+        List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode(), request.getLocationCode(), request.getAuditType(), partNumberList);
         amResultCriteriaList.addAll(transformSpecificCriteriasInAmResultCriterias(specificCriteriaList, critType, request));
         
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(request.getAmsn(), request.getBusinessUnit());
@@ -1678,7 +1684,7 @@ public class AuditService {
         critType = "Common";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(auditTypeToCommonCritList, critType, request));
         
-        if ((amResultCriteriaList == null || amResultCriteriaList.isEmpty())) {
+        if ((amResultCriteriaList.isEmpty())) {
             response.setMessage("NO_CRITERIA_EXIST");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
@@ -1687,8 +1693,14 @@ public class AuditService {
             for(AmResult amResult: amResultCriteriaList){
                 auditDAO.updateAmResult(amResult, true);
             }
+            AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+            amRecord.setAuditStatus("S");
+            amRecord.setWhoModified(userInfo.getLoginId());
+            amRecord.setDateModified(dateUtils.getCurrentDBDate());
+            amRecord.setRevision(amRecord.getRevision() + 1);
+            auditDAO.updateAmRecord(amRecord, false);
+            response.setAmRecord(amRecord);
         }
-        
         
         return response;
     }

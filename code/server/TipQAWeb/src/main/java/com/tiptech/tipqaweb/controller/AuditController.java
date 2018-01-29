@@ -735,13 +735,13 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/auditInitiate", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO auditInitiate(@RequestBody AuditInitiateRequestDTO request) {
-        BaseDTO response = null;
+    public @ResponseBody CreateOrUpdateAuditRequestDTO auditInitiate(@RequestBody AuditInitiateRequestDTO request) {
+        CreateOrUpdateAuditRequestDTO response = null;
         try {
             response = auditService.auditInitiate(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new BaseDTO();
+            response = new CreateOrUpdateAuditRequestDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
