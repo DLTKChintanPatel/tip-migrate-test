@@ -6,7 +6,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -23,17 +22,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ProgramDAO extends BaseDAO {
     
-    public GProgramCode getProgram(String program, String businessUnit, String parentBusinessUnit) {
+    public GProgramCode getProgram(String program, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(parentBusinessUnit);
         
         Criteria cr = session.createCriteria(GProgramCode.class);
         cr.add(Restrictions.eq("programCode", program));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
+        
         return (GProgramCode) cr.uniqueResult();
     }
 }

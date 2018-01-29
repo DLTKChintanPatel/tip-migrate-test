@@ -7,7 +7,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
-import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.PortalCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
@@ -21,8 +20,6 @@ import com.tiptech.tipqaservices.dto.PortalChartSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalNcSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalSummaryResponseDTO;
 import com.tiptech.tipqaservices.dto.PortalVendorSummaryDTO;
-import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
-import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -51,6 +48,9 @@ public class PortalService {
 
     @Autowired
     private SupplierRatingDAO supplierRatingDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     public PortalSummaryResponseDTO getPortalSummary(PortalRequestDTO req) throws Exception {
         PortalSummaryResponseDTO response = new PortalSummaryResponseDTO();
@@ -65,7 +65,9 @@ public class PortalService {
     }
 
     private void setupChartSummaries(PortalRequestDTO req, PortalSummaryResponseDTO repsonse) throws Exception {
-        SrVendorLetter vendorLetter = supplierRatingDAO.getChartPeriods(req.getBusinessUnit(), req.getMasterBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        
+        SrVendorLetter vendorLetter = supplierRatingDAO.getChartPeriods(businessUnits);
 
         repsonse.setDeliverySummary(getDeliverySummary(req, vendorLetter.getPeriodsDelvryChart()));
         repsonse.setQualitySummary(getQualitySummary(req, vendorLetter.getPeriodsQualityChart()));

@@ -32,35 +32,32 @@ public class DefectLocationDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GDefectLocation> getDefectLocations(String moduleType, String aBusinessUnit, String aParentBusinessUnit) {
+    public List<GDefectLocation> getDefectLocations(String moduleType, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
 
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(aBusinessUnit);
-        businessUnitList.add(aParentBusinessUnit);
         Criteria cr = session.createCriteria(GDefectLocation.class);
 
         if ("NC".equals(moduleType)) {
             cr.add(Restrictions.eq("appliesToNc", "T"));
         }
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
 
         return (List<GDefectLocation>) cr.list();
     }
     
-     public List<GDefectLocation> getCaDefectLocation (List<String> businessUnitList, String caType, String useCaToDefectLocation){
+     public List<GDefectLocation> getCaDefectLocation (List<String> businessUnits, String caType, String useCaToDefectLocation){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectLocation.class);
         if(useCaToDefectLocation.equalsIgnoreCase("T")){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeDefectLocationRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
             detachedCr.add(Restrictions.eq("caType", caType));
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("defectLocation")));
             cr.add(Subqueries.propertyIn("defectLocation", detachedCr));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("appliesToCa", "T"));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GDefectLocation> caDefectLocation = cr.list();   

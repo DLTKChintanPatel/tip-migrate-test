@@ -5,20 +5,15 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SFSWorkListQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SFSWorkListQueryResponseDTO;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.Date;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -40,7 +35,11 @@ public class WOListService {
     @Autowired
     private ExportLicenseService exportLicenseSvc;
     
-    public SFSWorkListQueryResponseDTO getWoList(SFSWorkListQueryRequestDTO request) throws Exception{
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    public SFSWorkListQueryResponseDTO getWoList(SFSWorkListQueryRequestDTO request) throws Exception {
+        List<String> businessUnits = null;
         
         String businessUnit = request.getBusinessUnit();
         String partNumber = request.getPartNumber();
@@ -54,20 +53,18 @@ public class WOListService {
         String serialNumber = request.getSerialNumber();
         String workOrderStatus = request.getWorkOrderStatus();
         long maxRecordCount = request.getMaxRecordCount();
-        String masterBusinessUnit = request.getMasterBusinessUnit();
         String projectAccess = request.getProjectAccess();
         String activateProjAccs = request.getActivateProjAccs();
         Long signNumOfPrjCh = request.getSigNumOfPrjCh();
         String inclNullProjects = request.getInclNullProjects();
         String loginId = request.getLoginId();
-        
-        
-        if ((StringHelper.EMPTY_STRING).equals(masterBusinessUnit)) {
-            masterBusinessUnit = null;
-        }
-        
+                
          if ((StringHelper.EMPTY_STRING).equals(businessUnit)) {
             businessUnit = null;
+        }
+         
+        if (businessUnit != null) {
+            businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         }
         
         if ((StringHelper.EMPTY_STRING).equals(partNumber)) {
@@ -128,7 +125,10 @@ public class WOListService {
         //DATE FILTER.....................
         SFSWorkListQueryResponseDTO response = new SFSWorkListQueryResponseDTO();
                 
-          List<WorkListResults> woTempList = workOrderDAO.getWoList(partNumber,workOrder,workCenter,factoryCode,currentOperation,warehouse,lastOperation,serialNumber,dateReleased,workOrderStatus,businessUnit,maxRecordCount,masterBusinessUnit,projectAccess, activateProjAccs, signNumOfPrjCh, inclNullProjects, loginId);
+          List<WorkListResults> woTempList = workOrderDAO.getWoList(partNumber, workOrder, workCenter, factoryCode, currentOperation, 
+                                                                    warehouse, lastOperation, serialNumber, dateReleased, workOrderStatus, 
+                                                                    businessUnits, maxRecordCount, projectAccess, activateProjAccs, signNumOfPrjCh, 
+                                                                    inclNullProjects, loginId);
           if(woTempList.size() == 1){
               if(woTempList.get(0).getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)){
                   response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

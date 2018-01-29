@@ -18,6 +18,10 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private String groupId;
     private String NA;
     private Long asmntOrder;
+    private String ncType;
+    private String ncWhoResp;
+    private long ncApprPk;
+    Boolean isInternalUser;
 
     public String getNextState() {
         return nextState;
@@ -83,4 +87,36 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
         this.asmntOrder = asmntOrder;
     }
 
+    public String getNcType() {
+        return ncType;
+    }
+
+    public void setNcType(String ncType) {
+        this.ncType = ncType;
+    }
+
+    public String getNcWhoResp() {
+        return ncWhoResp;
+    }
+
+    public void setNcWhoResp(String ncWhoResp) {
+        this.ncWhoResp = ncWhoResp;
+    }
+
+    public long getNcApprPk() {
+        return ncApprPk;
+    }
+
+    public void setNcApprPk(long ncApprPk) {
+        this.ncApprPk = ncApprPk;
+    }
+
+    public Boolean getIsInternalUser() {
+        return isInternalUser;
+    }
+
+    public void setIsInternalUser(Boolean isInternalUser) {
+        this.isInternalUser = isInternalUser;
+    }
+   
 }

@@ -221,6 +221,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             gDashboardConfigWeb.setScheduleType(query.getScheduleType());
             gDashboardConfigWeb.setDescription(query.getDescription());
             gDashboardConfigWeb.setWhoModified(loginId);
+            gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
+                    
             Map<String, Object> queryMap = Maps.newHashMap();
             if (query.getConditions() != null) {
                 try {

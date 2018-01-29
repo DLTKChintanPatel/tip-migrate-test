@@ -23,9 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
-import com.tiptech.tipqadatamodel.dto.AuditSchedulingListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
@@ -35,11 +33,9 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Map;
-import java.util.Set;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -47,14 +43,12 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.transform.Transformers;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -67,12 +61,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class AuditDAO extends BaseDAO{
     
-    final static Logger logger = LogManager.getLogger(AuditDAO.class);
-    @Autowired
-    private SessionFactory sessionFactory;  
+    final static Logger logger = LogManager.getLogger(AuditDAO.class);    
     
-    
-    public Object[] getAuditIdentification(long amSn, String businessUnit){
+    public Object[] getAuditIdentification(long amSn, String businessUnit) {
 
         String addOp = "+";  //TODO refactor these to consts or enum. 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
@@ -209,22 +200,22 @@ public class AuditDAO extends BaseDAO{
     
     public List<Object[]> getAmAuditToPartNumTab(long amSn, String businessUnit){
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT AMSN,\n"
-                + "      PART_NUMBER,\n"
+        sql.append("select AMSN,\n"
+                + "       PART_NUMBER,\n"
                 + "       PART_REVISION,\n"
                 + "       WHO_MODIFIED,\n"
                 + "       DATE_MODIFIED,\n"
                 + "       BUSINESS_UNIT,\n"
                 + "       AM_AUDIT_TO_PN_PK,\n"
                 + "       ORIG_BUSINESS_UNIT,\n"
-                + "       (SELECT PART_DESC\n"
-                + "          FROM G_ITEM_MASTER\n"
-                + "         WHERE (PART_NUMBER = A.PART_NUMBER) AND (BUSINESS_UNIT IN (:businessUnit  )))\n"
-                + "           AS PART_DESC\n"
-                + "  FROM AM_AUDIT_TO_PN A\n"
-                + " WHERE   (A.AMSN = :amSn) AND (A.BUSINESS_UNIT = :businessUnit)");
+                + "       (select PART_DESC\n"
+                + "         from G_ITEM_MASTER\n"
+                + "         where (PART_NUMBER = A.PART_NUMBER) and (BUSINESS_UNIT = A.ORIG_BUSINESS_UNIT))\n"
+                + "       as PART_DESC\n"
+                + " from AM_AUDIT_TO_PN A\n"
+                + " where (A.AMSN = :amSn) and (A.BUSINESS_UNIT = :businessUnit)");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("amSn", amSn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> response = query.list();
@@ -247,7 +238,6 @@ public class AuditDAO extends BaseDAO{
         }
     }
     
-
     public void deleteAuditToPnData(AmAuditToPn amAuditToPn){
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -330,12 +320,13 @@ public class AuditDAO extends BaseDAO{
     
     public List<Object[]> getAmAuditToCommCodeTab(long amSn, String businessUnit){
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT AM_AUDIT_TO_COMM.* , G_COMM_CODE.COMM_DESC \n"
-                + "  FROM AM_AUDIT_TO_COMM LEFT JOIN G_COMM_CODE ON \n"
-                + "AM_AUDIT_TO_COMM.COMM_REF_NUM = G_COMM_CODE.COMM_REF_NUM\n"
-                + " WHERE AM_AUDIT_TO_COMM.AMSN = :amSn AND AM_AUDIT_TO_COMM.ORIG_BUSINESS_UNIT = :businessUnit AND G_COMM_CODE.BUSINESS_UNIT = :businessUnit   ");
+        sql.append("select AM_AUDIT_TO_COMM.* , G_COMM_CODE.COMM_DESC \n"
+                + " from AM_AUDIT_TO_COMM left join G_COMM_CODE ON \n"
+                + " AM_AUDIT_TO_COMM.COMM_REF_NUM = G_COMM_CODE.COMM_REF_NUM\n"
+                + " where AM_AUDIT_TO_COMM.AMSN = :amSn \n" 
+                + " and AM_AUDIT_TO_COMM.BUSINESS_UNIT = :businessUnit and G_COMM_CODE.BUSINESS_UNIT = AM_AUDIT_TO_COMM.ORIG_BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("amSn", amSn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> response = query.list();
@@ -376,12 +367,13 @@ public class AuditDAO extends BaseDAO{
     
     public List<Object[]> getAmAuditToPgrpTab(long amSn, String businessUnit){
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT AM_AUDIT_TO_PGRP.*, G_PART_GROUP.PART_GROUP_DESC \n"
-                + "  FROM AM_AUDIT_TO_PGRP LEFT JOIN G_PART_GROUP ON \n"
-                + "AM_AUDIT_TO_PGRP.PART_GROUP = G_PART_GROUP.PART_GROUP\n"
-                + " WHERE AM_AUDIT_TO_PGRP.AMSN = :amSn AND AM_AUDIT_TO_PGRP.ORIG_BUSINESS_UNIT = :businessUnit AND G_PART_GROUP.BUSINESS_UNIT = :businessUnit");
+        sql.append("select AM_AUDIT_TO_PGRP.*, G_PART_GROUP.PART_GROUP_DESC \n"
+                + " from AM_AUDIT_TO_PGRP left join G_PART_GROUP ON \n"
+                + " AM_AUDIT_TO_PGRP.PART_GROUP = G_PART_GROUP.PART_GROUP\n"
+                + " where AM_AUDIT_TO_PGRP.AMSN = :amSn\n"
+                + " and AM_AUDIT_TO_PGRP.BUSINESS_UNIT = :businessUnit and G_PART_GROUP.BUSINESS_UNIT = AM_AUDIT_TO_PGRP.ORIG_BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("amSn", amSn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> response = query.list();
@@ -390,13 +382,13 @@ public class AuditDAO extends BaseDAO{
     
     public List<Object[]> getAmAuditToProcTab(long amSn, String businessUnit) {
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT AM_AUDIT_TO_PROC.*, G_PROCESS_CODES.PROCESS_DESC \n"
-                + "  FROM AM_AUDIT_TO_PROC LEFT JOIN G_PROCESS_CODES ON \n"
-                + "AM_AUDIT_TO_PROC.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE\n"
-                + " WHERE AM_AUDIT_TO_PROC.AMSN = :amSn\n"
-                + " AND AM_AUDIT_TO_PROC.ORIG_BUSINESS_UNIT = :businessUnit AND G_PROCESS_CODES.BUSINESS_UNIT = :businessUnit  ");
+        sql.append("select AM_AUDIT_TO_PROC.*, G_PROCESS_CODES.PROCESS_DESC \n"
+                + " from AM_AUDIT_TO_PROC LEFT JOIN G_PROCESS_CODES ON \n"
+                + " AM_AUDIT_TO_PROC.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE\n"
+                + " where AM_AUDIT_TO_PROC.AMSN = :amSn\n"
+                + " and AM_AUDIT_TO_PROC.BUSINESS_UNIT = :businessUnit and G_PROCESS_CODES.BUSINESS_UNIT = AM_AUDIT_TO_PROC.ORIG_BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("amSn", amSn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> response = query.list();
@@ -423,7 +415,7 @@ public class AuditDAO extends BaseDAO{
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus) {
         
-        List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
+        List<AuditListResultDTO> response = new ArrayList<>();
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
@@ -544,7 +536,7 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes) {
-        List<AuditListResultDTO> response = new ArrayList<AuditListResultDTO>();
+        List<AuditListResultDTO> response = new ArrayList<>();
         if (suppliers != null && !suppliers.isEmpty() && businessUnit != null && auditTypes != null) {
             StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
@@ -581,6 +573,7 @@ public class AuditDAO extends BaseDAO{
             sql.append("AND AM_RECORD.R_STATUS = 'A' \n");
             sql.append("AND (AM_RECORD.AUDIT_TYPE IN (:auditTypes)) \n");           
             sql.append("ORDER BY AM_RECORD.AUDIT_TYPE");
+            
             Session session = sessionFactory.getCurrentSession();
             System.out.println(sql.toString());
             SQLQuery query = session.createSQLQuery(sql.toString());
@@ -706,7 +699,7 @@ public class AuditDAO extends BaseDAO{
 //        return response;
 //    }
     
-    public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(long critSn, List<String> businessUnits, Long critRev, String critType) {
+    public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(long critSn, String businessUnit, Long critRev, String critType) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CRIT_DESC, \n");
         sql.append(" R_STATUS, \n");
@@ -722,14 +715,14 @@ public class AuditDAO extends BaseDAO{
         else{ 
             sql.append("FROM AM_CRITERIA \n");
         }
-        sql.append(" WHERE     (CRIT_SN = :critSn) \n");
-        sql.append(" AND (BUSINESS_UNIT IN (:businessUnits)) \n");
+        sql.append(" WHERE (CRIT_SN = :critSn) \n");
+        sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (CRIT_REV = :critRev) ");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("critSn", critSn);
-        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("businessUnit", businessUnit);
         query.setParameter("critRev", critRev);
         CommonCriteriaQueryResponseDTO  response =  new CommonCriteriaQueryResponseDTO();
         Object[]  temp = (Object[]) query.uniqueResult();

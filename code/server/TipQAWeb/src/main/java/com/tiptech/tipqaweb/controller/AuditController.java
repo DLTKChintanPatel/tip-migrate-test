@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
@@ -27,7 +26,6 @@ import com.tiptech.tipqaservices.dto.AmReverseAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
-import com.tiptech.tipqaservices.dto.AuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
@@ -47,8 +45,6 @@ import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
-import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
@@ -88,8 +84,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "AuditController")
 public class AuditController {
-    
-    
+     
     final static Logger logger = LogManager.getLogger(AuditController.class);
     
     @Autowired
@@ -100,14 +95,9 @@ public class AuditController {
     
     @Autowired
     private UserService userService;
-    
-    @Autowired
-    private LocationService locationCodeService;
-    
+        
     @Autowired
     private ProcessCodeService processCodeService;
-
-    
     
     @Autowired
     private PartGroupService partGroupService;
@@ -507,7 +497,6 @@ public class AuditController {
         }   
         return response;
     }
-    
     
     @RequestMapping(value = "/audit/getAmPartGroupToCommonCritRelList", method = RequestMethod.PUT)
     public @ResponseBody GetAmPartGroupToCommonCritListResponseDTO getPartGroupToCommonCritRelationList(@RequestBody GetAmPartGroupToCommonCritListRequestDTO request) {

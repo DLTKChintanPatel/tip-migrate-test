@@ -40,24 +40,28 @@ public class WorkOrderCompleteService {
     @Autowired
     TransactionDAO transactionDAO;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     private static final String TRUE_FLAG = "T";
 
     final static Logger logger = LogManager.getLogger(WorkOrderCompleteService.class);
     
     public WorkOrderCompleteResponse calculateWorkOrderComplete(WorkOrderCompleteRequest workOrderCompleteRequest) {
         
-        String defaultScrapOperation = new String();
-        Long routeRev = 0L;
-        BigDecimal orderQty = new BigDecimal(0L);
-        GBusinessUnit gBusinessUnit = null;
-        GItemMaster gItemMaster = null;
-        BigDecimal orderQtySN = new BigDecimal(0L);
-        BigDecimal orderQtySNScrapped = new BigDecimal(0L);
-        BigDecimal orderQtyIP = new BigDecimal(0L);
-        BigDecimal orderQtyIPAccept = new BigDecimal(0L);
-        BigDecimal orderQtyIPScrap = new BigDecimal(0L);
+        String defaultScrapOperation;
+        Long routeRev;
+        BigDecimal orderQty;
+        GBusinessUnit gBusinessUnit;
+        GItemMaster gItemMaster;
+        BigDecimal orderQtySN;
+        BigDecimal orderQtySNScrapped;
+        BigDecimal orderQtyIP;
+        BigDecimal orderQtyIPAccept;
+        BigDecimal orderQtyIPScrap;
 
         WorkOrderCompleteResponse workOrderCompleteResponse = new WorkOrderCompleteResponse();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(workOrderCompleteRequest.getBusinessUnit());
 
         SnSetup snSetup = itemDAO.getSnSetup(workOrderCompleteRequest.getBusinessUnit());
         defaultScrapOperation = snSetup.getDfltScrapOpCode();
@@ -68,7 +72,7 @@ public class WorkOrderCompleteService {
 
         gBusinessUnit = (GBusinessUnit) businessUnitDAO.getGBusinessUnit(workOrderCompleteRequest.getBusinessUnit());
 
-        gItemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), gBusinessUnit.getParentBu());
+        gItemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(workOrderCompleteRequest.getOrderNum(), businessUnits);
 
         // Check for open NCs 
         if ((gBusinessUnit.getPrvntWoCloseOpenNc().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseOpenNc().equals(TRUE_FLAG))) {
@@ -145,7 +149,6 @@ public class WorkOrderCompleteService {
                             routeRev);
             
             for (GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
-                
                 orderQtySN = new BigDecimal(0L);
                 orderQtySNScrapped = new BigDecimal(0L);
                 orderQtyIP = new BigDecimal(0L);

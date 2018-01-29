@@ -9,6 +9,7 @@ import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupRequestDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.util.CalculationHelper;
 import java.math.BigDecimal;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -19,15 +20,15 @@ public class CriteriaService {
     
     @Autowired 
     private CriteriaDAO criteriaDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
-        String businessUnit = request.getBusinessUnit();
-        String masterBusinessUnit = request.getMasterBusinessUnit();
-        //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
-        if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
         CommonCriteriaLookupResponseDTO response = new CommonCriteriaLookupResponseDTO();
-        response.setCommonCriteriaList(criteriaDAO.lookupCommonCriteria(businessUnit, masterBusinessUnit));
+        response.setCommonCriteriaList(criteriaDAO.lookupCommonCriteria(businessUnits));
         return response;
     }
     
