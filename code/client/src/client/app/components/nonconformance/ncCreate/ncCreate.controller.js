@@ -915,6 +915,7 @@ class NcCreateController extends NonConformanceController {
         if (index != -1) {
             ncLineItem.defectCode = this.defectCode.defectCodes;
             ncLineItem.defectLocation = this.defectLocation.defectLocation;
+            ncLineItem.description = $("#ncDescription").html();
             this.ncData.ncline[index] = jQuery.extend(true, {}, ncLineItem);
         }
     }
