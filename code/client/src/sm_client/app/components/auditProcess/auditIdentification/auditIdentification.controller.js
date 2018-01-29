@@ -337,7 +337,7 @@ class AuditIdentificationController extends AuditProcessController {
     defaultUiFields() {
         this.adminDrawerView = [
             {
-                id: 25,
+                id: 25, 
                 elementType: "input",
                 displayLabelID: "APPROVED_BY",
                 isVisible: true,
@@ -1530,15 +1530,31 @@ class AuditIdentificationController extends AuditProcessController {
 
     clickOkSetAuditParameters(){
         let params={
-            
+            amsn : this.auditIdentificationData.amRecord.amsn,
+            supplier: this.auditIdentificationData.amRecord.supplier,
+            siteCode: this.auditIdentificationData.amRecord.siteCode,
+            project: this.auditIdentificationData.amRecord.project,
+            locationCode: this.auditIdentificationData.amRecord.location,
+            factoryCode: this.auditIdentificationData.amRecord.factoryCode,
+            auditType: this.auditIdentificationData.amRecord.auditType,
+            typeRev: this.auditIdentificationData.amRecord.auditTypeRev,
+            businessUnit: this.userData.businessUnit
         }
         this.auditIdentificationService.auditInitiate(params).then(data =>{
             if(data.message = "NO_CRITERIA_EXIST"){
                 this.warningMessage = this.vari[0][data.message];
                 angular.element('#warningMess').modal('show');
             }
+            else if(data.message){
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            }
             else{
-
+                this.auditIdentificationData.amRecord = data.amRecord
+                this.amRecord = data.amRecord
+                this.loadUILayout(data.amRecord.auditType)
+                this.updateViews();
+                this.setHeaderInfo(this.amRecord, this.parentScope);
             }
         })
     }

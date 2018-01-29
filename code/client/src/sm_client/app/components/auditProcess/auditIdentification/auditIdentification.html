@@ -233,7 +233,7 @@
                         <label>{{vm.vari[0].LOCATION_CODE}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input class="form-control" type="text" ng-model="vm.auditIdentificationData.amRecord.location" >
+                        <select ng-model="vm.auditIdentificationData.amRecord.location" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.locationCodeList" ></select>
                     </div>
                 </div>
                 <div class="row">
@@ -241,7 +241,7 @@
                         <label>{{vm.vari[0].FACTORY_CODE}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input class="form-control" type="text" ng-model="vm.auditIdentificationData.amRecord.factoryCode" >
+                        <select ng-model="vm.auditIdentificationData.amRecord.factoryCode" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.factoryCodeList" ></select>
                     </div>
                 </div>
             </div>
