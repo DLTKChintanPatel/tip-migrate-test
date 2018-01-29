@@ -1363,7 +1363,7 @@ public class NonconformanceService {
             }
 
             ncline.setNdate(dateUtils.getCurrentDBDate());
-            String ncDescription = covertHTMLToRTF(dto.getDescription());
+            String ncDescription = StringHelper.isNullorEmpty(dto.getDescription())? "" : covertHTMLToRTF(dto.getDescription());
             if (isNew) {
                 ncline.setRevision(1);
                 nonconformanceDAO.saveNcLine(ncline, ncDescription, "");
