@@ -197,7 +197,9 @@ createCAApprovalGroup(newWhoResp){
             let message = data.message;
             if (message) {
                 if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = "A duplicate Approval Requirement already exists in the database. Please re-enter.";
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
                 }
                 angular.element('#warningMess').modal('show');
             } else {
@@ -220,7 +222,7 @@ incrementOrd(){
 }
 
 createApproval(params){
-    return this.dataService.createApproval(params).then(result => result.data);
+    return this.dataService.createOrUpdateCaApproval(params).then(result => result.data);
 }
 
 initDragging($gridElement, self) {

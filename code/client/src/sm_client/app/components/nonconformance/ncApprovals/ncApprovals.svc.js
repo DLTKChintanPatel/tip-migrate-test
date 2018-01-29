@@ -10,6 +10,10 @@ class ncApprovalsService {
         return this.dataService.getNCApprovals(param).then(result => result.data);
     }
 
+    sortApprovals(request){
+        return this.dataService.sortNcApprovals(request).then(result => result.data);
+    }
+
     getApprovalsGridColumns(lang){
         let columns = [
            {            
@@ -61,8 +65,13 @@ class ncApprovalsService {
                     this.defaultSetCellValue(rowData, newValue);
                 },
                 width: '10%'
-            },      
-
+            },   
+            {
+                alignment: 'center',
+                dataField: 'asmntOrder',
+                caption: lang.TASK_SEQUENCE,
+                sortOrder: 'asc'
+            }
        ];
        return columns;
    }

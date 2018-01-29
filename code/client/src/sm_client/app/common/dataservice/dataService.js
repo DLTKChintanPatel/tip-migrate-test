@@ -1447,12 +1447,12 @@ class DataService {
         return this.doPut('ca/processCa', params);
     }
 
-    createApproval(params){
+    createOrUpdateCaApproval(params){
         return this.doPut('ca/createOrUpdateApproval', params);
     }
 
-    markNotApplicable(params){
-        return this.doPut('ca/createOrUpdateApproval', params);
+    createOrUpdateNcApproval(params){
+        return this.doPut('nc/createOrUpdateApproval', params);
     }
 
     validateApprovedGrp(params){
@@ -1505,8 +1505,8 @@ class DataService {
         return this.doPut('ca/saveUpdateApprovalComments', params);
     }
 
-    sortApprovals(params){
-        return this.doPut('ca/sortCaApprovals', params);
+    sortCaApprovals(params){
+        return this.doPut('ca/sortApprovals', params);
     }
 
     //Nonconformance
@@ -1608,6 +1608,10 @@ class DataService {
 
     saveCaCoForNc(params){
         return this.doPut('nc/saveCaCoForNc', params);
+    }
+
+    sortNcApprovals(params){
+        return this.doPut('nc/sortApprovals', params);
     }
 
     saveNcTaskPlans(params, hideLoadPanel, sync){
