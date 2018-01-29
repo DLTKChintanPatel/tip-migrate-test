@@ -3482,4 +3482,15 @@ public class NonconformanceService {
         }
         return response;
     }
+    
+    private void assignToNextApproval(NcProcessToNextStatusRequestDTO request, Nonconform ncRecord, List<String> businessUnitList) throws Exception {
+        List<NcAppr> approvalGroups = nonconformanceDAO.getNcApprovals(request.getNcsn(), request.getBusinessUnit());
+//        NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
+//        for(NcAppr apprList : approvalGroups){
+//            if(apprList.getDatetimeAppr() == null){
+//                reassignNc(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp());
+//                break;
+//            }
+//        }
+    }
 }            
