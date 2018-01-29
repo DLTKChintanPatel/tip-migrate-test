@@ -347,6 +347,7 @@ class NcCreateController extends NonConformanceController {
             // with the copy of ncCreateObj, we need to bind the events and services to the new object.  
             this.dataService = dataService;
             this.standardDispGridConfiguration = this.getStandardDispGridConfig(this.ncData.ncTypeObject.useFctryStdDsp);
+           this.isFirstTimeLoad = false; 
             var self1 = this;
             $('#ncDescription').on("DOMSubtreeModified",function(){
                     if(!self1.isFirstTimeLoad){
