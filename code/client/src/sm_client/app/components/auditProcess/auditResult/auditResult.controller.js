@@ -165,7 +165,7 @@ class AuditResultController extends AuditProcessController {
     setGridConfigForCriteriaGrid(){
         let self1 = this
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
-        this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns();
+        this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns(this.vari[0]);
         this.gridConfig['editing'] = {
             mode: 'cell'
         }
