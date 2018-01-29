@@ -270,7 +270,7 @@ class ReassigneeFindFormController{
 
     assigneeGridClickOK(){
         if(this.assigneeRowData){
-            if(this.assigneeFindForm.apprGrp || this.assigneeFindForm.description){
+            if(this.assigneeRowData.apprGrp || this.assigneeRowData.description){
                 this.newWhoResp = this.assigneeRowData.apprGrp;
             }
             else{
@@ -289,7 +289,12 @@ class ReassigneeFindFormController{
                     parentScope.createNCApprovalGroup(this.newWhoResp);
                 }
             }else if(parentScope.addApprovalGrp){
+                if(fromModuleScreen == "CA"){
                     parentScope.createCAApprovalGroup(this.newWhoResp);
+                }
+                else if(fromModuleScreen == "NC"){
+                    parentScope.createNCApprovalGroup(this.newWhoResp);
+                }
             } else {
                 // this.clearFieldsForAssigneeFindForm();
                 if(this.newWhoResp){
