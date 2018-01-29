@@ -71,7 +71,8 @@ class caApprovalsService {
                 alignment: 'center',
                 dataField: 'asmntOrder',
                 caption: lang.TASK_SEQUENCE,
-                sortOrder: 'asc'
+                sortOrder: 'asc',
+                visible: false
             },     
 
        ];

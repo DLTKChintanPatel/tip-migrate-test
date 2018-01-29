@@ -153,7 +153,9 @@ class NcApprovalsController extends NonconformanceController {
                 let message = data.message;
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = "A duplicate Approval Requirement already exists in the database. Please re-enter.";
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
                     }
                     angular.element('#warningMess').modal('show');
                 } else {
@@ -233,6 +235,46 @@ class NcApprovalsController extends NonconformanceController {
                 self.sortApprovals();
             }
         });
+    }
+
+    markNotApplicable(){
+        
+    }
+
+    markNotApplicable(markedTrue){
+        if(!markedTrue){
+            if(this.selectedRowData.na != null){
+                this.warningMessage = "This approval has already been marked."
+                angular.element('#warningMess').modal('show');
+            }else{
+                this.infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to " +this.selectedRowData.presp+ " ?"
+                angular.element('#infoMess').modal('show');
+            } 
+        }else{
+            let params = {
+                    ncsn: this.ncRecord.ncsn,
+                    ncType: this.ncType.type,
+                    businessUnit: this.userData.businessUnit,
+                    groupId: this.selectedRowData.presp,
+                    ncWhoResp: this.userData.loginId,
+                    na: "T",
+                    ncApprPk: this.selectedRowData.ncApprPk,
+                    asmntOrder: this.selectedRowData.asmntOrder
+                }
+            this.markNotApplicable = this.ncApprovalsService.markNotApplicable(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }else{
+                        this.ncIdentificationData.ncRecord = data.ncRecord;
+                        super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
+                        this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                        angular.element('#findAssigneeModel').modal('hide');                        
+                    }
+                });
+        }
+
     }
 
 }
