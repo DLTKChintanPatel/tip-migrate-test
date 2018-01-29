@@ -13,7 +13,9 @@ import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
@@ -38,6 +40,8 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
@@ -110,6 +114,7 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
+import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.net.UnknownHostException;
@@ -161,6 +166,9 @@ public class AuditService {
     private GProcessCodesDAO gprocessCodesDAO;
     
     @Autowired
+    private GVendorDAO gVendorDAO;
+    
+    @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
     @Autowired
@@ -171,6 +179,9 @@ public class AuditService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private NextDateInRange nextDateInRange;
     
     @Autowired
     private DateUtils dateUtils;
@@ -207,6 +218,9 @@ public class AuditService {
       
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
+    
+    @Autowired
+    private SrSetupDAO srSetupDAO;
     
     @Autowired
     private UtilService utilService;
@@ -870,7 +884,17 @@ public class AuditService {
                 amRecord.setAssignedTo(temp.getDefaultInternalContact2());
                 foundAssignTo = true;
             } else {
-                response.setMessage("NO_DEFAULT_CONTACT");
+                GVendor gVendor = gVendorDAO.getGVendor(supplier, amRecord.getBusinessUnit());
+                SrSetup srSetup = srSetupDAO.getActiveCategory(gVendor.getSrCategory(), amRecord.getBusinessUnit());
+                if ( srSetup.getDefaultInternalContact1() != null ) {
+                    amRecord.setAssignedTo(srSetup.getDefaultInternalContact1());
+                    foundAssignTo = true;
+                } else if ( srSetup.getDefaultInternalContact2() != null ) {
+                    amRecord.setAssignedTo(srSetup.getDefaultInternalContact2());
+                    foundAssignTo = true;
+                } else {
+                    response.setMessage("NO_DEFAULT_CONTACT");
+                }
             }
         }
         
@@ -881,12 +905,27 @@ public class AuditService {
             amRecord.setWhoModified(userInfo.getLoginId());
             Date currentDBDate = dateUtils.getCurrentDBDate();
             amRecord.setDateModified(currentDBDate);
-            isSuccess = auditDAO.updateAmRecord(amRecord, false);        }
+            // set escalation info
+            amRecord.setLastEscLoginid("");
+            // escalation values
+            List<String> buList = new ArrayList<>();
+            buList.add(amRecord.getBusinessUnit());
+            AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
+            if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
+                Date dateToday = dateUtils.getCurrentDBDate();
+                int escNotify = amType.getEscNotify().intValue();
+                Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotify, amRecord.getBusinessUnit());
+                amRecord.setNextEscDate(nextEscDate);
+            }
+            
+            isSuccess = auditDAO.updateAmRecord(amRecord, false);        
+        }
         
         if(isSuccess){
             //get assigned_to name
             fullName = utilService.loginOrGroup(amRecord.getAssignedTo(), amRecord.getBusinessUnit());
-            // send Email
+            // send Email?
+            
             emailService.createEmailRecord(Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(), 
                                   userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
                                   null, amRecord.getAmsn(), 0, null,  null,
@@ -896,6 +935,10 @@ public class AuditService {
             transactionManagementService = transactionManagementService.getInstance();
             Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
         
+            // escalation
+            
+            
+            //
             response.setWhoModified(amRecord.getWhoModified());
             response.setDateModified(amRecord.getDateModified());
             response.setRevision(amRecord.getRevision());

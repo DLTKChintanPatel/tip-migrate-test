@@ -22,7 +22,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
+import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -51,7 +51,7 @@ import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
-import com.tiptech.tipqadatamodel.domain.SrConfiguration;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
@@ -192,6 +192,9 @@ public class CorrectiveActionService {
     private SecurityDAO securityDAO;
     
     @Autowired
+    private SrSetupDAO srSetupDAO;
+    
+    @Autowired
     private CaStdLinesDAO caStdLinesDAO;
     
     @Autowired
@@ -202,9 +205,6 @@ public class CorrectiveActionService {
     
     @Autowired
     private GVendorDAO gVendorDAO;
-    
-    @Autowired
-    private SrConfigurationDAO srConfigurationDAO;
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -1390,10 +1390,10 @@ public class CorrectiveActionService {
         Correct caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaTypeHist caTypeObj = caTypeDAO.getCaType  (businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
-        if(req.isIsSupplier()){
+        if( req.getNewCaWhoResp() == null || req.getNewCaWhoResp().length() == 0 ) {
             GVendor gVendor = gVendorDAO.getGVendor(req.getSupplierNumber(), req.getBusinessUnit());
-            SrConfiguration srConfiguration = srConfigurationDAO.getSrConfigurationDetails(gVendor.getSrCategory(), req.getBusinessUnit());
-            reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, srConfiguration.getDfltIntQualContactLoginId());
+            SrSetup srSetup = srSetupDAO.getActiveCategory(gVendor.getSrCategory(), req.getBusinessUnit());
+            reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, srSetup.getDefaultInternalContact1());
         }
         else{
             reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, req.getNewCaWhoResp());
