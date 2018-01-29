@@ -25,6 +25,10 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false;
         this.isFromCaUIConfig = false;
+        this.defaultContacts = [];
+        if(this.userData.restrictSupplier) {
+            this.getDefaultContacts();
+        }
         this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
         $scope.$on('tip:logout', (event) => {
             $log.info("caDiscrepancy tip:logout");
@@ -1254,14 +1258,35 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.dateContainmentDue = this.caLineItem.dateContainmentDue? this.frmtDateToDate(this.caLineItem.dateContainmentDue) : null;
     }
 
+    getDefaultContacts() {
+        let params = {
+            "supplier": this.caRecord.caSupplier,
+            "siteCode": this.caRecord.siteCode,
+            "businessUnit": this.caRecord.businessUnit
+        }
+        this.dataService.getSupplierDefaultContacts(params).then(data =>{
+            if (data.data.message){
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                angular.element('#warningMess').modal('show');
+            } else {
+                if ( data.data.contactList.length > 0 ) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if ( data.data.contactList[1] ) {
+                        this.defaultContacts[1] = data.data.contactList[1];
+                    }
+                }
+            }
+        });
+    }
+
     reassignCaPrompt(){
         if(!this.isNullOrEmpty(this.caRecord.casn)){
-            if(this.caType.reasCmntPrmpt == 'T' || !this.userData.restrictSupplier){
+            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                angular.element('#warningMess').modal('show');
+            } else if(this.caType.reasCmntPrmpt == 'T' ) {
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.caType, this, "CA");
-            }
-            else{
-                this.reassignCa();
             }
         }
         else{

@@ -4,6 +4,8 @@ import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, gridDoubleClick} from '../../grid/grid.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
         super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout);
@@ -14,14 +16,15 @@ class AuditResultController extends AuditProcessController {
         this.auditResultGenericName = this.enums.AUDIT_RESULT_GRID_GENERIC_NAME;
         this.gridInstance = null;
         this.gridConfig = null;
-        this.userData = this.dataService.getUser().getUserData();
         this.auditResultService = auditResultService;
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData =[]
         this.params = this.domain.getAuditIdentificationParams();
+        this.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly)? true : false);
         var self = this;
         this.state = $state
         this.stateParams = $stateParams;
+        this.defaultContacts = [];
         this.loadDataBasedOnPreviousState()
         if (this.vari) {
             this.activate(self);
@@ -631,7 +634,13 @@ class AuditResultController extends AuditProcessController {
     setScreenViewOnly() {
         this.gridCanEdit = false;
         this.isAuditReadOnly = true;
-        let combinedArrayOfAllSection = [this.criteriaSectionElements, this.resultSectionElements];
+        let combinedArrayOfAllSection = [];
+        if ( this.criteriaSectionElements ) {
+            combinedArrayOfAllSection.push(this.criteriaSectionElements);
+        }
+        if ( this.resultSectionElements ) {
+            combinedArrayOfAllSection.push(this.resultSectionElements);
+        }
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
@@ -666,9 +675,11 @@ class AuditResultController extends AuditProcessController {
             lockRecord: !this.isRecordViewOnly
         }
         if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
+            this.isAuditReadOnly = false;
             this.auditResultService.getCriteria(request)
                 .then(data => {
                     $log.info('Received: ', data);
+                    
                     if (data.message && data.messageType == 'ERROR') {
                         this.$state.go('error', { data: data.message });
                     } else if (data.message && data.messageType == 'INFO') {
@@ -676,7 +687,7 @@ class AuditResultController extends AuditProcessController {
                         angular.element('#warningMess').modal('show');
 
                         /*Make read only screen when record is locked*/
-                        this.isRecordViewOnly = true;
+                        this.setScreenViewOnly();
                         this.gridCanEdit = false;
                     }
                     this.auditCriteriaAndDetails = data;
@@ -684,8 +695,14 @@ class AuditResultController extends AuditProcessController {
                     this.loadUILayout(data.auditRecord.auditType)
                     this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
                     this.setAttachmentBars();
-                    this.setGridConfigForCriteriaGrid()
-                    this.setAuditToCaListGrid()
+                    this.setGridConfigForCriteriaGrid();
+                    this.setAuditToCaListGrid();
+                    if (params && params.isAuditViewOnly) {
+                        this.setScreenViewOnly();
+                    } else if(this.userData.restrictSupplier) {
+                        this.getDefaultContacts();
+                    }
+                    
                 });
         }
     }
@@ -1489,6 +1506,77 @@ class AuditResultController extends AuditProcessController {
         }
 
         return caLineDList;
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    getDefaultContacts() {
+        let selected = this.domain.getSelectedListRow();
+        let params = {
+            "supplier": selected.supplier,
+            "siteCode": selected.siteCode,
+            "businessUnit": selected.businessUnit
+        }
+        this.dataService.getSupplierDefaultContacts(params).then(data =>{
+            if (data.data.message){
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                angular.element('#warningMess').modal('show');
+            } else {
+                if ( data.data.contactList.length > 0 ) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if ( data.data.contactList[1] ) {
+                        this.defaultContacts[1] = data.data.contactList[1];
+                    }
+                }
+            }
+        });
+    }
+
+    reassignAmPrompt() {
+        if ( !this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0 ) {
+            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                angular.element('#warningMess').modal('show');
+            } else  {
+                angular.element('#reassignModel').modal('show');
+                openReassignModal(this.uiDataSource.auditType, this, "AM");
+            }
+        } else {
+            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    reassignAm(toWho) {
+        if(!this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0) {
+            let params = {
+                amsn: this.uiDataSource.amsn,
+                assignTo: toWho
+            }
+            this.dataService.reassignAudit(params).then(data =>{
+                $log.info("reassignAm: " + data);
+                $log.info("message: " + data.data.message);
+                if(data.data.message){
+                    this.warningMessage = this.vari[0][data.data.message];
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.updateRecordFieldAfterReassign(data.data);
+                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN
+            angular.element('#warningMess').modal('show');
+        }
+        
     }
 
 }

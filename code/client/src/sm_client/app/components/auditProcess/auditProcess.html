@@ -31,7 +31,7 @@
         <button class="btn" title="Forward" ng-disabled="" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button class="btn" title="End" ng-disabled="" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         <button class="btn" title="New" ng-disabled="vm.isAmSchedulingDisabled" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-        <button class="btn" title="Delete" ng-disabled="vm.canDeleteAudit()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.deleteAudit()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button class="btn" title="Delete" ng-disabled="vm.canDeleteAudit()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
         <button class="btn" title="Save" ng-disabled="vm.isAmSchedulingDisabled" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
         <button class="btn" title="Cancel" ng-disabled="vm.isAmSchedulingDisabled" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.domain.getQuery().rStatus != 'I'"  ng-click="vm.reactivateAudit()">{{vm.vari[0].REACTIVATE}}</button>
@@ -108,3 +108,19 @@
             </div>
         </div>
     </div> 
+
+
+<!-- Delete Warning -->
+<div class="modal" id="deleteWarning" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.vari[0].DELETE_AUDIT}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteAudit()">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div> 
