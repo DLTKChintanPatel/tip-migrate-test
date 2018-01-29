@@ -21,7 +21,6 @@ class CaApprovalsController extends CorrectiveActionController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.caApprovalsgridCanEdit = false;
-        this.internalUser = (this.userData.restrictSupplier == null? true:false);
         if (this.vari){
             this.caApprovalsGridConfig = this.getApprovalsGridConfig(this.vari);
         } else {
@@ -441,11 +440,11 @@ saveComments(){
 
 process(){
     let approvedList = [];
-    for(var i=0; i<this.caApprovalsGridData.length; i++){
+    for(let i=0; i<this.caApprovalsGridData.length; i++){
         approvedList.push(this.caApprovalsGridData[i].datetimeAppr);
     }
-    var count = 0;
-    for(var j=0; j<approvedList.length; j++){
+    let count = 0;
+    for(let j=0; j<approvedList.length; j++){
         if(approvedList[j] == null){
             count = count + 1;
         }

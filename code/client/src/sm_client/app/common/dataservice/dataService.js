@@ -1501,7 +1501,7 @@ class DataService {
         return this.doPut('ca/reassigCorrectiveAction', params);
     }
 
-    updateApprovalComment(params){
+    updateCAApprovalComment(params){
         return this.doPut('ca/saveUpdateApprovalComments', params);
     }
 
@@ -1650,6 +1650,10 @@ class DataService {
 
     findAssigneeList(params){
         return this.doPut('find/Assignee', params);
+    }
+
+    updateNCApprovalComment(params){
+        return this.doPut('nc/saveUpdateApprovalComments', params);
     }
 
     validateAssignToData(params , hideLoadPanel){
