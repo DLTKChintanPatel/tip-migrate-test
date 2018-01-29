@@ -30,6 +30,7 @@ import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialDispListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
@@ -823,6 +824,19 @@ public class NonconformanceController {
         } catch (Exception e) {
             response = new NCApprovalCommentsResponseDTO();
             System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "nc/sortApprovals", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO sortApprovals(@RequestBody NcSortApprovalRequestDTO req){
+        BaseDTO response = null;
+        try {
+            response = nonconformanceService.sortApprovals(req);
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
         }
