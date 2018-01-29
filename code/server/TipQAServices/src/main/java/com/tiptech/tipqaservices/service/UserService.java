@@ -203,7 +203,7 @@ public class UserService {
         if (isPortal || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())) { 
             //ToDo: validate for password when we implement in web
 //            if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
-            if (!"A".equals(acIds.getRStatus())) {    
+            if (!"A".equals(acIds.getRStatus())) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or password");
                 businessUnitDAO.setLoginSuccess(loginId, false);

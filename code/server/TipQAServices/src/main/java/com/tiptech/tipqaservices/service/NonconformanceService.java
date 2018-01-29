@@ -3437,6 +3437,17 @@ public class NonconformanceService {
     public NcProcessToNextStatusResponseDTO createNewNcApproval(NcProcessToNextStatusRequestDTO req) throws Exception{
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();        
+        List<NcAppr> approvalList = nonconformanceDAO.getNcApprovals(req.getNcsn(), req.getBusinessUnit());
+        if(StringHelper.isNullorEmpty(req.getGroupId())){
+            response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
+            return response;
+        }
+        for(NcAppr ncApproval : approvalList){
+            if(ncApproval.equals(req.getGroupId())){
+                response.setMessage("DUPLICATE_LOGINID_APPROVAL GROUP");
+                return response;
+            }
+        }
         NcAppr ncAppr = new NcAppr();   
         ncAppr.setNcsn(req.getNcsn());
         ncAppr.setPresp(req.getGroupId());

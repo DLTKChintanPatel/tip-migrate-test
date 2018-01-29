@@ -377,6 +377,9 @@ NONCONFORMANCE_TASK_PLAN = Nonconformance Task Plan
 DISPOSITION_TASK_INSTRUCTIONS = Disposition Task Instructions
 RESULTS = Results
 
+#ncApprovals
+SELECT_LOGINID_OR_APPROVAL_GRP =  Select login id or approval group before continue.
+DUPLICATE_LOGINID_APPROVAL GROUP = Login id or approval group already exist.
 
 #tcDetail.html
 VIEW_CONFIGURATION = View Configuration
