@@ -22,7 +22,7 @@
         </finalName>
     </build>
     <properties>
-        <buildNumber>10.0.0-iFrame.20.F</buildNumber>
+        <buildNumber>10.0.0-iFrame.20.G</buildNumber>
         <TipqaDBCompatibleVersion>7.9.11</TipqaDBCompatibleVersion>    
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <tomcat-version>7.0.65</tomcat-version>
