@@ -16,11 +16,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class WOStatusDAO extends BaseDAO{
     
-    public List<WOIPRecordsDTO> getWOIPRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+    public List<WOIPRecordsDTO> getWOIPRecords(List<String> businessUnits, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
         
         List<WOIPRecordsDTO> response = new ArrayList();
         
-        if (businessUnit != null && orderNum != null){
+        if (businessUnits != null && orderNum != null){
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT ");
@@ -33,7 +33,7 @@ public class WOStatusDAO extends BaseDAO{
             sql.append("    SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
             sql.append("    WHERE IP.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
-            sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) \n");
+            sql.append("    AND BUSINESS_UNIT IN :businessUnits) \n");
             sql.append("    AS PART_DESC, N.NCNUMBER, N.NC_STATUS, IP.TYPE_CODE \n");
             sql.append("FROM IP_RECORD IP \n");
             if (serials != null){
@@ -64,12 +64,14 @@ public class WOStatusDAO extends BaseDAO{
                 sql.append("AND T.SERIAL_NUM IN (").append(serials).append(") \n");
             }
             sql.append("ORDER BY IP.IPSN \n");
+            
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
+            
             //Add parameters in:
-            query.setParameter("businessUnit", businessUnit);
-            query.setParameter("masterBusinessUnit", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
+            query.setParameterList("businessUnits", businessUnits);
+
             query.setParameter("orderNum", orderNum);
             if (operation != null){
                 query.setParameter("operation", operation);
@@ -96,7 +98,7 @@ public class WOStatusDAO extends BaseDAO{
         return response;
     }
     
-    public List<WONCRecordsDTO> getWONCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+    public List<WONCRecordsDTO> getWONCRecords(String businessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
         List<WONCRecordsDTO> response = new ArrayList();
         if (businessUnit == null || orderNum == null) {
             return response;//Malformed input.
@@ -163,7 +165,7 @@ public class WOStatusDAO extends BaseDAO{
         return response;
     }
         
-    public List<WOTCRecordsDTO> getWOTCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
+    public List<WOTCRecordsDTO> getWOTCRecords(String businessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, String serials, String partNum){
         List<WOTCRecordsDTO> response = new ArrayList();
         
         if (businessUnit == null || orderNum == null || serials == null){

@@ -27,7 +27,7 @@ public class ConnectionStats {
     private void initializeDBConfiguration() {
         Connection conn = null;
         try {
-
+            System.getProperties().put("hibernate.id.new_generator_mappings", "false");
             InitialContext ctx = new InitialContext();
             Object dsObj = ctx.lookup("java:comp/env/jdbc/tipqa");
             final String dsName = dsObj.getClass().getName();

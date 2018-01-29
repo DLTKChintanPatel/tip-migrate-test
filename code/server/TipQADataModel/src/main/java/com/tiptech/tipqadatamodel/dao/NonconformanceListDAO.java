@@ -23,10 +23,10 @@ public class NonconformanceListDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(NonconformanceListDAO.class);
 
-    public List<NonconformanceListDTO> getNonconformanceList(String atRework, String businessUnit, String masterBusinessUnit, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception {
+    public List<NonconformanceListDTO> getNonconformanceList(String atRework, List<String> businessUnits, String serials, String orderNum, String operation, String stepOrder, String subStepOrder, String partNum) throws Exception {
         List<NonconformanceListDTO> response = new ArrayList();
 
-        if (businessUnit != null && orderNum != null) {
+        if (businessUnits != null && orderNum != null) {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
             sql.append("SELECT ");
@@ -38,7 +38,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, ( \n");
             sql.append("    SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
-            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
+            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN :businessUnits) AS PART_DESC, \n");
             sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, NT.ACTIVATE_DISPOSITION_MANAGER \n");  //JPC 3/9/16 ID31952 Added NC_SUMMARY.  //mob 3/10/16 #31960: Added NC_WHO_RESP
             if (serials != null) {
                 sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S, NC_TYPE_HIST NT \n");
@@ -87,7 +87,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, ( \n");
             sql.append("    SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
-            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
+            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN :businessUnits) AS PART_DESC, \n");
             sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, NT.ACTIVATE_DISPOSITION_MANAGER \n");
             if (serials != null) {
                 sql.append("FROM NONCONFORM N, NC_SERIAL_MASTER S, NC_TYPE_HIST NT \n");
@@ -98,7 +98,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("WHERE N.NC_SERIALS = 'F' \n");
             }
             sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN (SELECT NCSN FROM NC_MULTIPLE_WORK_ORDERS NMWO WHERE NMWO.WORK_ORDER = :orderNum AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
-            sql.append("AND N.NC_TYPE IN (SELECT TYPE_CODE FROM NC_TYPE_HIST WHERE ACTIVATE_DISPOSITION_MANAGER = 'T' AND TYPE_REV = N.NC_TYPE_REV AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
+            sql.append("AND N.NC_TYPE IN (SELECT TYPE_CODE FROM NC_TYPE_HIST WHERE ACTIVATE_DISPOSITION_MANAGER = 'T' AND TYPE_REV = N.NC_TYPE_REV AND BUSINESS_UNIT IN :businessUnits) \n");
             sql.append("AND N.NC_TYPE = NT.TYPE_CODE AND N.NC_TYPE_REV = NT.TYPE_REV AND NT.BUSINESS_UNIT = :businessUnit \n");
             if (partNum != null) {
                 sql.append("AND N.NC_PN = :partNum \n");
@@ -109,12 +109,15 @@ public class NonconformanceListDAO extends BaseDAO {
             }
 
             sql.append("ORDER BY NCSN \n");
+            
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
+            
             //Add parameters in:
-            query.setParameter("businessUnit", businessUnit);
-            query.setParameter("masterBusinessUnit", masterBusinessUnit);
+            query.setParameterList("businessUnits", businessUnits);
+            query.setParameter("businessUnit", businessUnits.get(0));
+
             query.setParameter("orderNum", orderNum);
             if ("N".equalsIgnoreCase(atRework)) {
                 query.setParameter("operation", operation);
@@ -134,9 +137,9 @@ public class NonconformanceListDAO extends BaseDAO {
                 query.setParameter("partNum", partNum);
             }
 
-            logger.log(Level.DEBUG, "The query information is : " + sql.toString());
+            logger.log(Level.DEBUG, "The query information is: " + sql.toString());
             logger.log(Level.DEBUG,
-                    " BUSINESS_UNIT=" + businessUnit + " MBU=" + masterBusinessUnit + " orderNum=" + orderNum + "operation=" + operation + " stepOrder=" + stepOrder + " subStepOrder=" + subStepOrder);
+                    " BUSINESS_UNITS = " + businessUnits.toString() + " orderNum=" + orderNum + "operation=" + operation + " stepOrder=" + stepOrder + " subStepOrder=" + subStepOrder);
 
             List<Object[]> queryResponse = query.list();
             for (Object[] record : queryResponse) {
@@ -147,17 +150,17 @@ public class NonconformanceListDAO extends BaseDAO {
     }
 
     //mwi 6/6/2016 #31965 - returns a list of open (have not been closed or voided) nonconformances
-    public List<NonconformanceListDTO> getOpenNcData(Long ipsn, String businessUnit, String masterBusinessUnit) throws Exception {
+    public List<NonconformanceListDTO> getOpenNcData(Long ipsn, List<String> businessUnits) throws Exception {
         List<NonconformanceListDTO> response = new ArrayList();
 
-        if (businessUnit != null && ipsn != null) {
+        if (businessUnits != null && ipsn != null) {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
             sql.append(" SELECT ");
             sql.append(" S.SN, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, \n");
             sql.append("    (SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
-            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
+            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN :businessUnits) AS PART_DESC, \n");
             sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, T.ACTIVATE_DISPOSITION_MANAGER \n");
             sql.append("FROM NONCONFORM N \n");
             sql.append("LEFT OUTER JOIN NC_SERIAL_MASTER S \n");
@@ -176,14 +179,15 @@ public class NonconformanceListDAO extends BaseDAO {
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
+            
             //Add parameters in:
-            query.setParameter("businessUnit", businessUnit);
+            query.setParameterList("businessUnits", businessUnits);
+            query.setParameter("businessUnit", businessUnits.get(0));
             query.setParameter("ipsn", ipsn);
-            query.setParameter("masterBusinessUnit", masterBusinessUnit);
-
+            
             logger.log(Level.DEBUG, "The query information is : " + sql.toString());
             logger.log(Level.DEBUG,
-                    " IPSN=" + ipsn + " BUSINESS_UNIT=" + businessUnit + " MASTER_BUSINESS_UNIT =" + masterBusinessUnit);
+                    " IPSN = " + ipsn + " BUSINESS_UNITS = " + businessUnits.toString());
 
             List<Object[]> queryResponse = query.list();
             for (Object[] record : queryResponse) {

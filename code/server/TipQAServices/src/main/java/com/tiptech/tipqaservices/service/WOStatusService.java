@@ -24,8 +24,11 @@ public class WOStatusService {
     @Autowired
     private ExportLicenseService exportLicenseSvc;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     public WOStatusResponseDTO getWOStatus(WOStatusRequestDTO request) throws Exception{
-        
+        List<String> businessUnits = null;
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();
@@ -38,6 +41,10 @@ public class WOStatusService {
         //DAO expects null, not empty parameters.
         if ((StringHelper.EMPTY_STRING).equals(businessUnit)) {
             businessUnit = null;
+        }
+        
+        if (businessUnit != null) {
+            businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         }
         
         if ((StringHelper.EMPTY_STRING).equals(masterBusinessUnit)) {
@@ -83,9 +90,9 @@ public class WOStatusService {
         }
         //Build response DTO:
         WOStatusResponseDTO response = new WOStatusResponseDTO();
-        List<WOIPRecordsDTO> woIpTempList = woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum);
-        List<WONCRecordsDTO> woNcTempList = woStatusDAO.getWONCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum);
-        List<WOTCRecordsDTO> woTcTempList = woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum);
+        List<WOIPRecordsDTO> woIpTempList = woStatusDAO.getWOIPRecords(businessUnits, orderNum, operation, stepOrder, subStepOrder, serials, partNum);
+        List<WONCRecordsDTO> woNcTempList = woStatusDAO.getWONCRecords(businessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum);
+        List<WOTCRecordsDTO> woTcTempList = woStatusDAO.getWOTCRecords(businessUnit, orderNum, operation, stepOrder, subStepOrder, serials, partNum);
 
         
         List<WOIPRecordsDTO> woIpList = new ArrayList();

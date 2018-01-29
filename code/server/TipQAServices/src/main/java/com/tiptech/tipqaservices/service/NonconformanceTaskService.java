@@ -5,16 +5,13 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
-import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -75,22 +72,24 @@ public class NonconformanceTaskService {
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(NonconformanceTaskLoadRequestDTO request) throws Exception{
         NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
         String businessUnit = request.getBusinessUnit();
-        String masterBusinessUnit = request.getMasterBusinessUnit();
+        List<String> businessUnits = null;
         String loginId = request.getLoginId();
         Long ncsn = request.getNcsn();
         String ncLetter = request.getNcLetter();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
-        if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
+        if (businessUnit != null) {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+
         if ("".equals(loginId)) loginId = null;
         if ("".equals(ncLetter)) ncLetter = null;
         response.setSkillLevels(nonconformanceTaskDAO.getLoginSkillLevels(businessUnit, loginId));
         if(StringHelper.isNullorEmpty(request.getFromSQM())){
-            response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnit, masterBusinessUnit, ncsn, ncLetter, null));
+            response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanData(businessUnits, ncsn, ncLetter, null));
         }
         else{
-            List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-            response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanDataForSQM(buList, request.getBusinessUnit() ,ncsn, null, request.getNcLetterList(), request.getLineNumber()));
+            response.setTaskPlanData(nonconformanceTaskDAO.getTaskPlanDataForSQM(businessUnits, ncsn, null, request.getNcLetterList(), request.getLineNumber()));
         }
 
         response.setApprovalGroups(nonconformanceTaskDAO.getUsersApprGrps(businessUnit, loginId));

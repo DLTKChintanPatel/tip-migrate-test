@@ -5,9 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -28,15 +26,12 @@ public class GManufacturerDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-      public List<GManufacturer> getManufacturer(String businessUnit,String masterBusinessUnit){
+      public List<GManufacturer> getManufacturer(List<String> businessUnits){
        Session session = sessionFactory.getCurrentSession();
-       
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(masterBusinessUnit);
-        
+               
        Criteria cr = session.createCriteria(GManufacturer.class);
-       cr.add(Restrictions.in("businessUnit", businessUnitList));
+       cr.add(Restrictions.in("businessUnit", businessUnits));
+       
        List<GManufacturer> manufacturerRecord = cr.list();
        return manufacturerRecord;
     }

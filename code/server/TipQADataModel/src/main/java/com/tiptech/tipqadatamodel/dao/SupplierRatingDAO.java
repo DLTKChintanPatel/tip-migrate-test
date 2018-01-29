@@ -423,26 +423,22 @@ public class SupplierRatingDAO {
 //        return currentRating;
 //    }
 //
-    public SrVendorLetter getChartPeriods(String aBusinessUnit, String aParentBU) {
+    public SrVendorLetter getChartPeriods(List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append("select * from SR_VENDOR_LETTER ");
         sql.append(" where CONFIG_NAME = ");
         sql.append(" (select CONFIG_NAME from SR_VENDOR_LETTER ");
         sql.append(" where (BUSINESS_UNIT = :BUSINESS_UNIT) and (USE_AS_PORTAL_DEFAULT = 'T'))");
-        sql.append(" and (BUSINESS_UNIT in (:BUSINESS_UNIT_LIST))");
+        sql.append(" and (BUSINESS_UNIT in :BUSINESS_UNITS)");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.addEntity(SrVendorLetter.class);
 
-        query.setParameter("BUSINESS_UNIT", aBusinessUnit);
+        query.setParameter("BUSINESS_UNIT", businessUnits.get(0));
 
-        List<String> businessUnits = new ArrayList();
-        businessUnits.add(aBusinessUnit);
-        businessUnits.add(aParentBU);
-
-        query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
+        query.setParameterList("BUSINESS_UNITS", businessUnits);
 
         SrVendorLetter queryResult = (SrVendorLetter) query.uniqueResult();
 

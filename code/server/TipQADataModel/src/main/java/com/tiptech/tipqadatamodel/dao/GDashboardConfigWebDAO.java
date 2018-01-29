@@ -99,6 +99,14 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         return  (GDashboardConfigWeb) cr.uniqueResult();
     }
     
+    public GDashboardConfigWeb getDashboardWebQuery(long gDashboardConfigWebPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
+        cr.add(Restrictions.eq("gDashboardConfigWebPk", gDashboardConfigWebPk));
+        return  (GDashboardConfigWeb) cr.uniqueResult();
+    }
+    
     public GDashboardConfigWeb getDashboardQuery(long itemId) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -136,15 +144,21 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     }
     
     public void saveDashboardValue(long itemId, String fieldName, List<Object[]> records) {
-        
+        Session session = sessionFactory.getCurrentSession();
         GDashboardValueWeb valueWeb = new GDashboardValueWeb();
         valueWeb.setItemId(itemId);
         valueWeb.setSnapshotDatetime(utilDAO.getDBCurrentDate());
-        valueWeb.setValue((long)records.size());
-        valueWeb.setDrilldownValue(Hibernate.getLobCreator(sessionFactory.getCurrentSession()).createClob(records.toString()));
+        valueWeb.setValue((long) records.size());
+        try {
+            valueWeb.setDrilldownValue(
+                    Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+                            .createClob(new ObjectMapper().writeValueAsString(records)));
+        } catch (Exception e) {
+            LOGGER.error("Error parsing json", e);
+        }
         valueWeb.setFieldName(fieldName);
-                
-        saveOrUpdate(valueWeb);
+
+        session.save(valueWeb);
         return;
     }
 
@@ -207,6 +221,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             gDashboardConfigWeb.setScheduleType(query.getScheduleType());
             gDashboardConfigWeb.setDescription(query.getDescription());
             gDashboardConfigWeb.setWhoModified(loginId);
+            gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
+                    
             Map<String, Object> queryMap = Maps.newHashMap();
             if (query.getConditions() != null) {
                 try {
@@ -228,4 +244,17 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             
             return saveOrUpdate(gDashboardConfigWeb);
 	}
+        
+    public GDashboardValueWeb getChartValue(Long gDashboardValueWebPK) {
+        Session session = sessionFactory.getCurrentSession();
+        try {
+        Criteria cr = session.createCriteria(GDashboardValueWeb.class)
+                .add(Restrictions.eq("gDashboardValueWebPk", gDashboardValueWebPK));
+        return (GDashboardValueWeb) cr.uniqueResult();
+        } catch (Exception e) {
+            LOGGER.error(e);
+        }
+        return null;
+    }
+    
 }   

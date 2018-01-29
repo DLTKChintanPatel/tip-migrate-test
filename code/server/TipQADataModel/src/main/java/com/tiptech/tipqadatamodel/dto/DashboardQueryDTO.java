@@ -40,10 +40,8 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     String chartName;
     Long queryId;
     Long itemId;
-    private boolean addChartToInternalDashboard;
-    private boolean removeChartFromInternalDashboard;
-    private boolean addChartToSupplierDashboard;
-    private boolean removeChartFromSupplierDashboard;
+    String chartType;
+    Long yAxisColumn;
     
     private long gDashboardConfigWebPk;
     private String userType;
@@ -202,38 +200,6 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
         this.lastModifiedDate = lastModifiedDate;
     }
 
-    public boolean isAddChartToInternalDashboard() {
-        return addChartToInternalDashboard;
-    }
-
-    public void setAddChartToInternalDashboard(boolean addChartToInternalDashboard) {
-        this.addChartToInternalDashboard = addChartToInternalDashboard;
-    }
-
-    public boolean isRemoveChartFromInternalDashboard() {
-        return removeChartFromInternalDashboard;
-    }
-
-    public void setRemoveChartFromInternalDashboard(boolean removeChartFromInternalDashboard) {
-        this.removeChartFromInternalDashboard = removeChartFromInternalDashboard;
-    }
-
-    public boolean isAddChartToSupplierDashboard() {
-        return addChartToSupplierDashboard;
-    }
-
-    public void setAddChartToSupplierDashboard(boolean addChartToSupplierDashboard) {
-        this.addChartToSupplierDashboard = addChartToSupplierDashboard;
-    }
-
-    public boolean isRemoveChartFromSupplierDashboard() {
-        return removeChartFromSupplierDashboard;
-    }
-
-    public void setRemoveChartFromSupplierDashboard(boolean removeChartFromSupplierDashboard) {
-        this.removeChartFromSupplierDashboard = removeChartFromSupplierDashboard;
-    }
-
     public String getChartName() {
         return chartName;
     }
@@ -336,11 +302,28 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     public void setItemId(Long itemId) {
         this.itemId = itemId;
     }
-    
-    
-    @Override
-    public String toString() {
-        return "DashboardQueryDTO{" + "active=" + active + ", displayType=" + displayType + ", sqlQuery=" + sqlQuery + ", frequency=" + frequency + ", lastRunTime=" + lastRunTime + ", nextStartTime=" + nextStartTime + ", threshold=" + threshold + ", highAlert=" + highAlert + ", lowAlert=" + lowAlert + ", emailOnHighAlert=" + emailOnHighAlert + ", emailOnLowAlert=" + emailOnLowAlert + ", highAlarm=" + highAlarm + ", lowAlarm=" + lowAlarm + ", businessUnit=" + businessUnit + ", lastModifiedBy=" + lastModifiedBy + ", lastModifiedDate=" + lastModifiedDate + ", chartId=" + chartId + ", chartName=" + chartName + ", queryId=" + queryId + ", addChartToInternalDashboard=" + addChartToInternalDashboard + ", removeChartFromInternalDashboard=" + removeChartFromInternalDashboard + ", addChartToSupplierDashboard=" + addChartToSupplierDashboard + ", removeChartFromSupplierDashboard=" + removeChartFromSupplierDashboard + ", userType=" + userType + '}';
+
+    public String getChartType() {
+        return chartType;
     }
 
+    public void setChartType(String chartType) {
+        this.chartType = chartType;
+    }
+
+    public Long getyAxisColumn() {
+        return yAxisColumn;
+    }
+
+    public void setyAxisColumn(Long yAxisColumn) {
+        this.yAxisColumn = yAxisColumn;
+    }
+    
+    
+
+    @Override
+    public String toString() {
+        return "DashboardQueryDTO{" + "active=" + active + ", displayType=" + displayType + ", sqlQuery=" + sqlQuery + ", frequency=" + frequency + ", lastRunTime=" + lastRunTime + ", nextStartTime=" + nextStartTime + ", threshold=" + threshold + ", highAlert=" + highAlert + ", lowAlert=" + lowAlert + ", emailOnHighAlert=" + emailOnHighAlert + ", emailOnLowAlert=" + emailOnLowAlert + ", highAlarm=" + highAlarm + ", lowAlarm=" + lowAlarm + ", businessUnit=" + businessUnit + ", lastModifiedBy=" + lastModifiedBy + ", lastModifiedDate=" + lastModifiedDate + ", chartId=" + chartId + ", chartName=" + chartName + ", queryId=" + queryId + ", itemId=" + itemId + ", chartType=" + chartType + ", gDashboardConfigWebPk=" + gDashboardConfigWebPk + ", userType=" + userType + ", queryType=" + queryType + ", rStatus=" + rStatus + ", gDashboardChartPK=" + gDashboardChartPK + ", scheduleType=" + scheduleType + ", scheduleInterval=" + scheduleInterval + ", scheduleIntervalTime=" + scheduleIntervalTime + ", columnList=" + columnList + ", description=" + description + ", conditions=" + conditions + '}';
+    }
+    
 }

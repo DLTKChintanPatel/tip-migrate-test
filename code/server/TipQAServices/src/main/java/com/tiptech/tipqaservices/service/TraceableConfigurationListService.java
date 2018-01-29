@@ -1,7 +1,6 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -29,13 +28,11 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
-import java.math.MathContext;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 
 import java.util.List;
-import java.util.Map;
 import org.apache.commons.beanutils.BeanUtils;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,9 +56,6 @@ public class TraceableConfigurationListService {
     private SecurityDAO securityDAO;
 
     @Autowired
-    private DeviceApprovalDAO deviceApprovalDAO;
-
-    @Autowired
     private MemosDAO memosDAO;
     
     @Autowired
@@ -69,18 +63,22 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(TraceableConfigurationListRequestDTO request) throws Exception {
         String businessUnit = request.getBusinessUnit();
-        String masterBusinessUnit = request.getMasterBusinessUnit();
+        List<String> businessUnits = null;
+        
         String orderNum = request.getOrderNum();
         List<String> serialsList = request.getSerials();
         //DAO expects null, not empty parameters.
         if ("".equals(businessUnit)) {
             businessUnit = null;
         }
-        if ("".equals(masterBusinessUnit)) {
-            masterBusinessUnit = null;
+        if (businessUnit != null) {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         if ("".equals(orderNum)) {
             orderNum = null;
@@ -99,8 +97,8 @@ public class TraceableConfigurationListService {
             serials = null;
         }
         TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
-        //response.setTCList(traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials));
-        List<TraceableConfigurationListDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials);
+
+        List<TraceableConfigurationListDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(businessUnits, orderNum, serials);
         if (tcTempList != null) {
             List<TraceableConfigurationListDTO> tcList = new ArrayList();
             for (TraceableConfigurationListDTO traceableConfigurationItem : tcTempList) {
@@ -220,7 +218,10 @@ public class TraceableConfigurationListService {
 
     public TraceableConfigurationPickListResponseDTO getPickListValues(TraceableConfigurationPickListRequestDTO requestDTO) {
         TraceableConfigurationPickListResponseDTO responseDTO = new TraceableConfigurationPickListResponseDTO();
-        List<GWorkOrdersPickList> gWorkOrdersPickListList = itemDAO.getPickListValues(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), requestDTO.getComponentBomConfigID(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+        
+        List<GWorkOrdersPickList> gWorkOrdersPickListList = itemDAO.getPickListValues(requestDTO.getWorkOrder(), requestDTO.getPartNumber(), 
+                                                                                        requestDTO.getComponentBomConfigID(), businessUnits);
         for (GWorkOrdersPickList gWorkOrdersPickList : gWorkOrdersPickListList) {
             if(gWorkOrdersPickList.getSerialNumber() != null) 
                 responseDTO.getSerialNumberList().add(gWorkOrdersPickList.getSerialNumber());

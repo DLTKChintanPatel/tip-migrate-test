@@ -113,6 +113,12 @@ public class TipQALicense {
     @JsonProperty("SFS")
     public boolean sFS;
     
+    @JsonProperty("SQM")
+    public boolean sQM;
+    
+    @JsonProperty("SQMSeats")
+    public boolean sQMSeats;
+    
     @JsonProperty("SFSSeats")
     public boolean sFSSeats;
     //Additional 7.7 properties and constructor:

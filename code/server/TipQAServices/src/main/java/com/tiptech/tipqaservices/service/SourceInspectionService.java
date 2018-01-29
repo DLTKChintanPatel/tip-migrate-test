@@ -200,6 +200,9 @@ public class SourceInspectionService {
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
    public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
@@ -224,7 +227,9 @@ public class SourceInspectionService {
     public SiCreateBeginResponseDTO getSiconfig(SiCreateBeginRequestDTO request) throws Exception{
         SiCreateBeginResponseDTO response = new SiCreateBeginResponseDTO();
         RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
-        List<GManufacturer> gManufacturer = gManufacturerDAO.getManufacturer(request.getBusinessUnit(), userService.getParentBusinessUnit(request.getBusinessUnit()));
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        List<GManufacturer> gManufacturer = gManufacturerDAO.getManufacturer(businessUnits);
         
         response.setgManufacturer(gManufacturer);
         response.setRiSetup(siConfig);
@@ -285,12 +290,17 @@ public class SourceInspectionService {
     
     public SiRecordsResponseDTO getSIRecord(SiRecordsRequestDTO request) throws Exception{
         SiRecordsResponseDTO response = new SiRecordsResponseDTO();
-        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(),request.getSupplier(),request.getPoNumber(),request.getPoLine(), request.getReqPoLineNumSi(),request.getReleaseNum());
-        if(siRecord.getPartNumber()!= null){
-         GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(),request.getBusinessUnit(),request.getMasterBusinessUnit());
+        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(), request.getSupplier(), request.getPoNumber(), 
+                                                                    request.getPoLine(), request.getReqPoLineNumSi(), request.getReleaseNum());
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(siRecord.getBusinessUnit());
+        
+        if(siRecord.getPartNumber() != null) {
+         GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
           response.setSiPartRecord(siItem);
         }
-        GVendorSites vendorDetails = gVendorSitesDAO.getVendorDetails(request.getBusinessUnit(),request.getSiteCode());
+        
+        GVendorSites vendorDetails = gVendorSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getSiteCode());
         response.setVendorDetails(vendorDetails);
         response.setSiRecord(siRecord);
         return response;
@@ -298,8 +308,9 @@ public class SourceInspectionService {
      
     public SiIdentificationResponseDTO getSiIdentification(SiIdentificationRequestDTO request) throws Exception{
         SiIdentificationResponseDTO response = new SiIdentificationResponseDTO();
-
-        GItemMaster siItem = itemDAO.getItemMaster(request.getPartNumber(),request.getBusinessUnit(),request.getMasterBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        GItemMaster siItem = itemDAO.getItemMaster(request.getPartNumber(), businessUnits);
         RiRecord siRecord = riRecordDAO.getSiRecordByRisn(request.getRisn(),request.getBusinessUnit(),request.getSupplier());
         RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
         RiPwadmin riPwAdmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), RiPwadmin.class);
@@ -345,20 +356,14 @@ public class SourceInspectionService {
         //    IpSetup ipSetup = inspectionDAO.getIpSetup(inspectionListingRequestDTO.getBusinessUnit());
          //   inspectionResponseDTO.setIpSetup(ipSetup);
             
-            response = getInspectionRecord(response,
-                    request,
-                    siConfig);
+            response = getInspectionRecord(response, request, siConfig);
         }
         
-        List<GSkillsToEmp> gSkillsToEmpList
-                = userService.getGSkillsToEmpList(
-                        request.getWhoModified(),
-                        request.getBusinessUnit());
+        List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(request.getWhoModified(), request.getBusinessUnit());
+        
         response.setgSkillsToEmpList(gSkillsToEmpList);
         
-        List<GDefectCodes> gDefectCodeList
-                = inspectionDAO.getSiDefectCodeList(request.getBusinessUnit(),
-                        request.getMasterBusinessUnit());
+        List<GDefectCodes> gDefectCodeList = inspectionDAO.getSiDefectCodeList(businessUnits);
 
         List<DefectCodeDTO> defectCodeDTOList = new ArrayList();
         for (GDefectCodes dto : gDefectCodeList) {
@@ -371,11 +376,7 @@ public class SourceInspectionService {
         response.setDefectCodeList(defectCodeDTOList);
         
         String allowRiUseCriteriaStatus = request.getAllowRiUseCriteriaStatus();
-        List<GOperationStatus> gOperationStatusList
-                = inspectionDAO.getGOperationStatusForRI(
-                        request.getBusinessUnit(), 
-                        request.getMasterBusinessUnit(),
-                        allowRiUseCriteriaStatus);
+        List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
         response.setgOperationStatusList(gOperationStatusList);
         response.setBusinessUnit(request.getBusinessUnit());
         response.setWhoModified(request.getWhoModified());
@@ -389,12 +390,15 @@ public class SourceInspectionService {
     }
     
     private SiIdentificationResponseDTO getInspectionRecord(SiIdentificationResponseDTO response, SiIdentificationRequestDTO request, RiSetup riSetup) throws Exception {
-
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
         if (response.getPartGroup() == null || response.getCommRefNum() == null) {
-            GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), request.getBusinessUnit(), request.getMasterBusinessUnit());
+            GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), businessUnits);
+            
             if (StringUtils.isEmpty(response.getPartGroup())) {
                 response.setPartGroup(gItemMaster.getPartGroup());
             }
+            
             if (StringUtils.isEmpty(response.getCommRefNum())) {
                 response.setCommRefNum(gItemMaster.getCommRefNum());
             }
@@ -661,29 +665,25 @@ public class SourceInspectionService {
     
     public SiInitiateResponseDTO SiCritInitiate(SiInitiateRequestDTO request) throws Exception{
         SiInitiateResponseDTO response = new SiInitiateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
         RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
-        SrPnCert srPnCert= srPnCertDAO.getRecordByPN(request.getBusinessUnit(),request.getPartNumber(), request.getSupplier());
-        GVendorSurvey supplierRecord = gVendorSurveyDAO.getSupplierRecord(request.getBusinessUnit(),request.getSupplier(),request.getSiteCode());
+        SrPnCert srPnCert= srPnCertDAO.getRecordByPN(request.getBusinessUnit(), request.getPartNumber(), request.getSupplier());
+        GVendorSurvey supplierRecord = gVendorSurveyDAO.getSupplierRecord(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode());
         
-    if("F".equals(siConfig.getIgnoreCritCert())){      
-       this.checkSuppPNCert(siConfig, srPnCert, supplierRecord, request);
-    }
-        
-    if("W".equals(request.getInspStatus())){
-        
-        performInitialSaveAndUpdateResponse(response, request, siConfig);
-        
-    }
-    List<GSkillsToEmp> gSkillsToEmpList
-                = userService.getGSkillsToEmpList(
-                        request.getWhoModified(),
-                        request.getBusinessUnit());
-        response.setgSkillsToEmpList(gSkillsToEmpList);
+        if("F".equals(siConfig.getIgnoreCritCert())) {      
+           this.checkSuppPNCert(siConfig, srPnCert, supplierRecord, request);
+        }
+
+        if("W".equals(request.getInspStatus())) {
+            performInitialSaveAndUpdateResponse(response, request, siConfig); 
+        }
+
+        List<GSkillsToEmp> gSkillsToEmpList = userService.getGSkillsToEmpList(request.getWhoModified(), request.getBusinessUnit());
+            response.setgSkillsToEmpList(gSkillsToEmpList);
 
         //TODO need to update
-        List<GDefectCodes> gDefectCodeList
-                = inspectionDAO.getSiDefectCodeList(request.getBusinessUnit(),
-                        request.getMasterBusinessUnit());
+        List<GDefectCodes> gDefectCodeList = inspectionDAO.getSiDefectCodeList(businessUnits);
 
         List<DefectCodeDTO> defectCodeDTOList = new ArrayList();
         for (GDefectCodes dto : gDefectCodeList) {
@@ -696,11 +696,7 @@ public class SourceInspectionService {
         response.setDefectCodeList(defectCodeDTOList);
 
         String allowRiUseCriteriaStatus = request.getAllowRiUseCriteriaStatus();
-        List<GOperationStatus> gOperationStatusList
-                = inspectionDAO.getGOperationStatusForRI(
-                        request.getBusinessUnit(), 
-                        request.getMasterBusinessUnit(),
-                        allowRiUseCriteriaStatus);
+        List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
         response.setgOperationStatusList(gOperationStatusList);
         response.setBusinessUnit(request.getBusinessUnit());
         response.setWhoModified(request.getWhoModified());
@@ -1048,15 +1044,14 @@ public class SourceInspectionService {
     }
     
     private SiInitiateResponseDTO createInspectionAndUpdateResponse(SiInitiateResponseDTO siInitiateResponseDTO, SiInitiateRequestDTO siInitiateRequestDTO, RiSetup riTypeDBObj)throws Exception{
-        GItemMaster siItem = itemDAO.getItemMaster(siInitiateRequestDTO.getPartNumber(),siInitiateRequestDTO.getBusinessUnit(),siInitiateRequestDTO.getMasterBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(siInitiateRequestDTO.getBusinessUnit());
+        
+        GItemMaster siItem = itemDAO.getItemMaster(siInitiateRequestDTO.getPartNumber(),businessUnits);
         RiRecord siRecord = riRecordDAO.getSiRecordByRisn(siInitiateRequestDTO.getRisn(),siInitiateRequestDTO.getBusinessUnit(),siInitiateRequestDTO.getSupplier());
         List<SourceInspectionCriteriaDTO> siCriteriaDTOList = new ArrayList();
         RiSetup riSetup = riSetupDAO.getSiConfig(siInitiateRequestDTO.getBusinessUnit());
         
-        GItemMaster gItemMaster = itemDAO.getItemMaster(
-                siInitiateRequestDTO.getPartNumber(),
-                siInitiateRequestDTO.getBusinessUnit(),
-                siInitiateRequestDTO.getMasterBusinessUnit());
+        GItemMaster gItemMaster = itemDAO.getItemMaster(siInitiateRequestDTO.getPartNumber(), businessUnits);
         
         if (gItemMaster != null) {
             siInitiateResponseDTO.setPartGroup(gItemMaster.getPartGroup());
@@ -1149,8 +1144,9 @@ public class SourceInspectionService {
             criteriaFroPgrp.addAll(siComnPgrpCrit);
             String criteriaType = "P";
             siCriteriaDTOList.addAll(loadCommonCriteria(criteriaFroPgrp, siInitiateRequestDTO.getLotQty(), criteriaType, riSetup, siInitiateRequestDTO.getBusinessUnit()));
-            
-            criteriaFroClause.addAll(siComnClauseCrit);
+            if(siComnClauseCrit != null) {
+                criteriaFroClause.addAll(siComnClauseCrit);
+            }
             criteriaType = "L";
             siCriteriaDTOList.addAll(loadCommonCriteria(criteriaFroClause, siInitiateRequestDTO.getLotQty(), criteriaType, riSetup, siInitiateRequestDTO.getBusinessUnit()));
             

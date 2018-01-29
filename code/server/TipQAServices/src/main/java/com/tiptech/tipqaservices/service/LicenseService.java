@@ -35,7 +35,7 @@ import org.apache.logging.log4j.Logger;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "7.10.0"; 
+    public static final String TARGET_TIPQA_VERSION = "7.10.1"; 
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -286,6 +286,16 @@ public class LicenseService {
                     break;
                 case "SFSSeats" :
                     if(!licenseInfo.hasSFSSeatsLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SQM" :
+                    if(!licenseInfo.hasSqmLicense()){
+                        isAccessAllowed = false;
+                    }
+                    break;
+                case "SQMSeats" :
+                    if(!licenseInfo.hasSQMSeatsLicense()){
                         isAccessAllowed = false;
                     }
                     break;

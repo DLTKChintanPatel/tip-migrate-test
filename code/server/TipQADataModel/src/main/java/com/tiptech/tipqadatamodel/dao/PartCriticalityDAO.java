@@ -6,7 +6,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -23,17 +22,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class PartCriticalityDAO extends BaseDAO {
     
-    public GPartCriticality getPartCriticality(String partCiticality, String businessUnit, String parentBusinessUnit) {
+    public GPartCriticality getPartCriticality(String partCiticality, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        
-        List<String> businessUnitList = new ArrayList();
-        businessUnitList.add(businessUnit);
-        businessUnitList.add(parentBusinessUnit);
-        
+                
         Criteria cr = session.createCriteria(GPartCriticality.class);
         cr.add(Restrictions.eq("partCriticalityCode", partCiticality));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
+        
         return (GPartCriticality) cr.uniqueResult();
     }
 }

@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 import java.sql.Clob;
 import java.sql.Timestamp;
+import java.util.Date;
 
 /**
  *
@@ -24,7 +25,7 @@ public class GDashboardChart implements Serializable{
     private Long queryId;
     private String rStatus;
     private String whoModified;
-    private Timestamp dateModified;
+    private Date dateModified;
     private String internalDashboard;
     private String supplierDashboard;
 
@@ -76,11 +77,11 @@ public class GDashboardChart implements Serializable{
         this.whoModified = whoModified;
     }
 
-    public Timestamp getDateModified() {
+    public Date getDateModified() {
         return dateModified;
     }
 
-    public void setDateModified(Timestamp dateModified) {
+    public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
 

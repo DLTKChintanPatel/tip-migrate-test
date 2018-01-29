@@ -37,7 +37,7 @@ public class QueryExecutor extends QuartzJobBean{
            
     @Override
     protected void executeInternal(JobExecutionContext context) throws JobExecutionException {
-        LOGGER.info("Job has run finally.. " + context);
+        LOGGER.info("Scheduled job executing." + context.getJobDetail().getJobDataMap());
         LOGGER.info(context.getJobDetail().getJobDataMap());
         Map<String, Object> data = context.getJobDetail().getJobDataMap();        
         schedulerService.executeQuery((Long)data.get("itemId"), data.get("BU").toString(), data.get("MBU").toString());

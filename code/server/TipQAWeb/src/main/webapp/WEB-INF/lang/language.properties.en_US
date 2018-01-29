@@ -118,6 +118,7 @@ MANUFACTURING = Manufacturing
 PHANTOM = Phantom
 SAVE_BEFORE_REASSIGN = Please save your record before reassigning.
 RECORD_REASSIGNED = Record has been reassigned to 
+NO_CONTACT_FOR_REASSIGN = No Customer Internal Contacts have been established. The Reassign function will cancel
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -158,6 +159,10 @@ DATE_APPROVED_TO = Date Approved To
 AUDITED_BY = Audited By
 SELECT_STANDARD_TEXT = Select standard text
 NO_DEFAULT_CONTACT = No Default Contact found.
+FIND_PART_GROUP = Find part group 
+FIND_PROCESS_CODE = Find process code
+REACTIVATE = Reactivate
+PLEASE_SELECT_AM_TYPE = Please Select Am Type
 
 #SrCategorySetup
 #supplierCategory.html
@@ -375,6 +380,9 @@ NONCONFORMANCE_TASK_PLAN = Nonconformance Task Plan
 DISPOSITION_TASK_INSTRUCTIONS = Disposition Task Instructions
 RESULTS = Results
 
+#ncApprovals
+SELECT_LOGINID_OR_APPROVAL_GRP =  Select login id or approval group before continue.
+DUPLICATE_LOGINID_APPROVAL GROUP = Login id or approval group already exist.
 
 #tcDetail.html
 VIEW_CONFIGURATION = View Configuration
@@ -683,8 +691,8 @@ WORK_SUPERVISOR = Work Supervisor
 PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
 CA_MODEL_NUMBER = End Use Part/Model Number
 MOISTURE_SENSITIVITY = Moisture Sensitivity
-MOD_LINK_FROM = Module Code
-MOD_LINK_SN = Linked Sequesnce Number
+MOD_LINK_FROM = Linked Module Code
+MOD_LINK_SN = Linked Sequence Number
 
 #caDiscrepancy.html
 WARN_D2_PROBLEM_DEFINED = The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action.
@@ -1233,8 +1241,8 @@ STATE = State
 ZIP = Postal Code
 PHONE = Phone Number
 FAX = Fax Number
-INTERNAL_CONTACT = Internal Approval Contact 1
-INTERNAL_CONTACT2 = Internal Approval Contact 2
+INTERNAL_CONTACT = Primary Internal Contact
+INTERNAL_CONTACT2 = Secondary Internal Contact
 CONTACT1 = Purchasing Contact
 CONTACT1_PHONE = Purchasing Contact Phone
 CONTACT1_EMAIL = Purchasing Contact Email
@@ -1430,14 +1438,13 @@ SHOW_PRINTER_OPTIONS = Show Printer Options
 TEXT_WHICH_STARTS_WITH = Which starts with
 TEXT_NOT_STARTS_WITH = Which does not start with
 TEXT_WHICH_CONTAINS = Which contains
-TEXT_WHICH_IS_NOT_BLANK = Which is not blank
-TEXT_WHICH_IS_BLANK = Which is blank
+WHICH_IS_NOT_BLANK = Which is not blank
+WHICH_IS_BLANK = Which is blank
 TEXT_NOT_CONTAIN = Does not contain
 TEXT_ENDS_WITH = Ends with
 TEXT_NOT_ENDS_WITH = Does not end with
-TEXT_EQUALS = Equals
+EQUALS = Equals
 TEXT_CONTAINED_IN_LIST = Contained in List
-NUMERIC_EQUALS = Equals
 NUMERIC_LESS_THAN = Is less than
 NUMERIC_GREATER_THAN = Is greater than
 NUMERIC_LESS_OR_EQUAL = Is less than or equal to
@@ -1623,6 +1630,17 @@ DELETE = Delete
 EDIT = Edit
 SELECT_DATASOURCE_TO_CONFIGURE_SECTION = Please select a Data Source to configure this section
 DATE_MODIFIED = DATE MODIFIED
+CHART_WIZARD = Chart Wizard
+NEW_CHART = New Chart
+EDIT_CHART = Edit Chart
+CHART_NAME = Chart Name
+CHART_TYPE = Chart Type
+DATASET = Dataset
+X_AXIS = X Axis
+Y_AXIS = Y Axis
+DELETE_CHART_TITLE = Delete Chart
+DELETE_CHART_DESCRIPTION = Are you sure you want to delete the Chart?
+DATASET_NAME = Dataset Name
 
 ##Warning Error Text
 # CA

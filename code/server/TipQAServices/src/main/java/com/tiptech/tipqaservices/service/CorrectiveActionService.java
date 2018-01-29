@@ -1,6 +1,5 @@
 package com.tiptech.tipqaservices.service;
 
-import com.sun.javafx.scene.control.skin.VirtualFlow;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -27,7 +26,6 @@ import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
@@ -171,9 +169,6 @@ public class CorrectiveActionService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
-    
-    @Autowired
-    private UserService userService;
     
     @Autowired
     private AgingService agingService;
@@ -415,7 +410,7 @@ public class CorrectiveActionService {
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         response.setCaPwadmin(caPwAdmin);
         if(!isNull(caRecords.getCaPn())){
-            GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), caRecords.getBusinessUnit(), userService.getParentBusinessUnit(caRecords.getBusinessUnit()));
+            GItemMaster gItem = itemDAO.getItemMaster(caRecords.getCaPn(), businessUnitList);
             if(gItem != null){
                 caRecords.setPartDescription(gItem.getPartDesc());
                 caRecords.setMslLevel(gItem.getMslLevel());
@@ -1313,9 +1308,8 @@ public class CorrectiveActionService {
     
     public CaProcessResponseDTO createNewCAApproval(CaProcessRequestDTO req) throws Exception{
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
-        CaProcessResponseDTO response = new CaProcessResponseDTO();
+        CaProcessResponseDTO response = new CaProcessResponseDTO(); 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        
         CaAppr caAppr = new CaAppr();
         caAppr.setCasn(req.getCasn());
         caAppr.setPresp(req.getGroupId());
@@ -1449,12 +1443,9 @@ public class CorrectiveActionService {
     }
     
     private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo) throws SQLException, Exception{
-        if(StringHelper.isNullorEmpty(assignedTo)){
-            correctObj.setCaWhoResp("njp");
-            correctObj.setCaDeptResp("1");
-        }else{
-            correctObj.setCaWhoResp(assignedTo);
-        }
+        
+        correctObj.setCaWhoResp(assignedTo);
+        
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         if("T".equals(caTypeObj.getResetEscIfReassign())){
             if("NEW".equals(correctObj.getCaStatus())){
@@ -1575,20 +1566,6 @@ public class CorrectiveActionService {
         calineCls.setBusinessUnit(calineCaCo.getBusinessUnit());
         calineCls.setRevision(1);
         setDefaultValuesCalineCls(calineCls);
-    }
-    
-    
-    public CaProcessRequestDTO reassignCorrectiveAction(CaProcessRequestDTO req) throws SQLException, Exception{
-        Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        CaTypeHist caTypeObj = caTypeDAO.getCaType(businessUnitList, correctObj.getTypeRev(), correctObj.getCaType());
-        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, null); 
-        Boolean isCaUpdated = false;
-        isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
-        if(isCaUpdated){
-            updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginId(), correctObj.getCaStatus(), correctObj.getCaStatus(),"");
-        }
-        return null;
     }
 
     private void updateCalineDMemoText(CalineD calineDUpdate) {

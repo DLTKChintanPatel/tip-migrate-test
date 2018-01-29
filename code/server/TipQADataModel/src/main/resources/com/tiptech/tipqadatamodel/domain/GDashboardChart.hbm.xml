@@ -11,7 +11,7 @@
 			</generator>
 		</id>
 		<property name="chartId" type="java.lang.Long">
-			<column name="CHART_ID" not-null="true" precision="10" scale="0" />
+			<column name="CHART_ID" precision="10" scale="0" />
 		</property>
 		<property name="chartName" type="string">
 			<column name="CHART_NAME" length="50" />

@@ -4,7 +4,6 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
-import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
@@ -61,7 +60,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
-import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -88,9 +88,6 @@ public class UserService {
     private SecurityDAO securityDAO;
     
     @Autowired
-    private LicenseDAO licenseDAO;
-
-    @Autowired
     private UserDAO userDAO;
     
     @Autowired
@@ -113,6 +110,9 @@ public class UserService {
     
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     private final AtomicLong loginSession = new AtomicLong(0);
     
@@ -167,6 +167,7 @@ public class UserService {
 
         GSetup gSetup = gSetupDAO.getGSetup();
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(loginId, businessUnitName);
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnitName);
         Set<String> supplierList = new HashSet<>();
         Map<String, Set<String>> siteCodesBySupplierNum = new HashMap<>();
         
@@ -193,10 +194,9 @@ public class UserService {
             // get default query for internal users
             String queryType = "SM";
             QSavedQuery query =  queryDAO.getDefaultQuery(loginId, queryType);
-            if(query != null){ //only if default query is there
-                SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(businessUnitName);
+            if (query != null) { //only if default query is there
                 QueryOptionsDTO qOptions = queryService.processQuery(queryType, query.getConditions());
-                List<String> temp = supplierMasterDAO.getVNumbers(businessUnitName, buInfo.getParentBU(), qOptions);
+                List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions);
                 // add to supplierList
                 supplierList.addAll(temp);       
             }
@@ -205,7 +205,7 @@ public class UserService {
         if (isPortal || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())) { 
             //ToDo: validate for password when we implement in web
 //            if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
-            if (!"A".equals(acIds.getRStatus())) {    
+            if (!"A".equals(acIds.getRStatus())) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or password");
                 businessUnitDAO.setLoginSuccess(loginId, false);
@@ -228,13 +228,13 @@ public class UserService {
         } else {
             if (!appAuthentication.equals(EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED.toString()) || !appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED.toString())) {    //will be called only when SFS Tip Authentication used
                 if(appAuthentication.equals(EnumTypes.APPLICATION_ID.SFS.toString()) || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())){               //will not evaluate password during iframe login
-//                   if (!validate(loginId, password, acIds)) {
-//                        System.out.println("Validating password"); 
-//                        userLoginResponseDTO.setLoginId(loginId);
-//                        userLoginResponseDTO.setMessage("Invalid login id or password");
-//                        businessUnitDAO.setLoginSuccess(loginId, false);
-//                        return userLoginResponseDTO;
-//                    }
+                   if (!validate(loginId, password, acIds)) {
+                        System.out.println("Validating password"); 
+                        userLoginResponseDTO.setLoginId(loginId);
+                        userLoginResponseDTO.setMessage("Invalid login id or password");
+                        businessUnitDAO.setLoginSuccess(loginId, false);
+                        return userLoginResponseDTO;
+                    }
                     if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
                         userLoginResponseDTO.setLoginId(loginId);
                         userLoginResponseDTO.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
@@ -382,7 +382,7 @@ public class UserService {
         exportLicense.setActivateExportControl("T".equals(gSetup.getActivateExportControl()));
         List<String> countryCodes = exportLicenseDAO.getLoginCountryCodes(loginId);
         
-        List exportDetails = exportLicenseDAO.getLicenseDetails(gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
+        List exportDetails = exportLicenseDAO.getLicenseDetails(businessUnits);
         exportLicense.setLicenseDetails(exportDetails);
                 
         Map<String, Boolean> countryMap = new HashMap();
@@ -391,7 +391,7 @@ public class UserService {
         }
         exportLicense.setCountryCodeMap(countryMap);
         
-        Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, gBusinessUnit.getBusinessUnit(), gBusinessUnit.getParentBu());
+        Boolean propAttach = exportLicenseDAO.getAllowPropAttachments(loginId, businessUnits);
         exportLicense.setAllowProprietary(propAttach);
         Map<String, Boolean> partMap = new HashMap();
         exportLicense.setPartNumberMap(partMap);
@@ -635,23 +635,20 @@ public class UserService {
 
     public boolean validate(String user, String password, AcIds acIds) {
         boolean isValid = false;
-
-//        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-//        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
-        final String hashedPassword = getHash(user, password);
-
+        final String hashedPassword = ((acIds.getPasswordSalt() != null) ? getHash(acIds.getPasswordSalt(), password) : getHash(user, password));
         if (hashedPassword.equals(acIds.getPasswd())) {
             isValid = true;
         }
-
         return isValid;
     }
 
-    private String getHash(String user, String password) {
-        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
+    private String getHash(String string1, String string2) {
+        
+        PasswordEncoder passwordEncoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+        String encodeInput = ("{sha256}"+ string1 + string2);
+        final String hashedPassword = passwordEncoder.encode(encodeInput).toUpperCase();
         return hashedPassword;
-    }    
+    }
     
     private Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
         List userNCTypesView = securityDAO.getUserNCTypesView(businessUnit, businessUnitList, securityGroupList);
@@ -693,8 +690,9 @@ public class UserService {
         final String password = userLoginRequestDTO.getPassword();
         final String newpassword = userLoginRequestDTO.getNewpassword();
         final String confirmpassword = userLoginRequestDTO.getConfirmpassword();
-        final String hashedPassword = getHash(loginId, newpassword);
-
+        final String newPasswordSalt = userDAO.getPasswordSalt();
+        final String hashedPassword = getHash(newPasswordSalt, newpassword);
+        
         AcIds acIds = businessUnitDAO.getAcIds(loginId);
         
         String strPwErrorMessage = null;
@@ -767,7 +765,7 @@ public class UserService {
             }
         }
         if (strPwErrorMessage == null) {
-                final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword);
+                final Boolean result = userDAO.UpdatePassword(loginId, hashedPassword, newPasswordSalt);
                 if (result) {
                     userChangePasswordResponseDTO.setIsSuccess(true);
                     userChangePasswordResponseDTO.setMessage("SUCCESS");
@@ -881,9 +879,4 @@ public class UserService {
         response.setGUserSettingsPk(userSettings.getGUserSettingsPk());
         return response;
     }
-    
-    /*public List getDataForDashboardQuery(SQMDashboardQueryGetDataDTO reqDTO) {
-        return userDAO.getDataForDashboardQuery(reqDTO);
-    }*/
-    
 }

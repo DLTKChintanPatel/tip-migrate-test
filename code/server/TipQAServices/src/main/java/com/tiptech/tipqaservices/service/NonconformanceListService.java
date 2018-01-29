@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.NcSQMListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
@@ -59,7 +58,7 @@ public class NonconformanceListService {
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
         String atRework = request.getAtRework();
         String businessUnit = request.getBusinessUnit();
-        String masterBusinessUnit = request.getMasterBusinessUnit();
+        List<String> businessUnits = null;
         String orderNum = request.getOrderNum();
         String operation = request.getOperation();
         String stepOrder = request.getStepOrder();
@@ -68,7 +67,10 @@ public class NonconformanceListService {
         List<String> serialsList = request.getSerialsList();
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
-        if ("".equals(masterBusinessUnit)) masterBusinessUnit = null;
+        if (businessUnit != null) {
+            businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        }
+        
         if ("".equals(orderNum)) orderNum = null;
         if ("".equals(operation)) operation = null;
         if ("".equals(stepOrder)) stepOrder = null;
@@ -92,7 +94,7 @@ public class NonconformanceListService {
         }
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
 //        response.setNonconformanceList(nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum));
-        List<NonconformanceListDTO> nonconformanceTempList = nonconformanceListDAO.getNonconformanceList(atRework, businessUnit, masterBusinessUnit, serials, orderNum, operation, stepOrder, subStepOrder, partNum);
+        List<NonconformanceListDTO> nonconformanceTempList = nonconformanceListDAO.getNonconformanceList(atRework, businessUnits, serials, orderNum, operation, stepOrder, subStepOrder, partNum);
         List<NonconformanceListDTO> nonconformanceList = new ArrayList();
         for(NonconformanceListDTO nonconformanceItem: nonconformanceTempList){
             if (!exportLicenseSvc.exportRestricted(nonconformanceItem.getNcPn(), "", false)) {
@@ -106,11 +108,15 @@ public class NonconformanceListService {
     public NonconformanceListResponseDTO getOpenNcData(NonconformanceListRequestDTO request) throws Exception{   
         Long ipsn = request.getIpsn();
         String businessUnit = request.getBusinessUnit();
-        String masterBusinessUnit = request.getMasterBusinessUnit();
+        List<String> businessUnits = null;
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) businessUnit = null;
+        if (businessUnit != null) {
+            businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        }
+        
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
-        response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(ipsn, businessUnit, masterBusinessUnit));
+        response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(ipsn, businessUnits));
         return response;
     }
     
