@@ -181,39 +181,45 @@ class SourceResultsController extends SourceInspectionController {
 
     }
 
-    // cleanup(eventType) {  //JPC 5/27/16 ID#32765 IFrame_Close and window body unload handlers, handle close & logout     
-    //     $log.info("cleanup eventType =" + eventType);
-    //     var doLogout = true;
-    //     if (eventType === "messageHandler") {
-    //         super.cleanup();
-    //         $log.info("IP is closed or locked =", this.recordIsViewOnly);
-    //         if (!this.recordIsViewOnly) {
-    //             //if(!this.isSavedOnce){
-    //                 this.saveInspection();
-    //             //}
-    //         }
-    //     }
-    //     if (eventType === "unloadHandler") {
-    //         if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
-    //             this.instructionAttachSettings.viewingDoc = false;
-    //             this.resultAttachSettings.viewingDoc = false;
-    //             this.standardRemarkAttachSettings.viewingDoc = false;
-    //             doLogout = false;
-    //         }
-    //         else {
-    //             super.cleanup();
-    //             $log.info("IP is closed or locked =", this.recordIsViewOnly);
-    //             if (!this.recordIsViewOnly) {
-    //                 //There can be only one call to the server, so the unlock and logout will be done with the saveInspection call. 
-    //                 //if(!this.isSavedOnce){
-    //                     this.saveInspection(true);   //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-    //                     doLogout = false;
-    //                 //}
-    //             }
-    //         }
-    //     }
-    //     return doLogout;
-    // }
+    cleanup(eventType) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                if (super.getGoingToState() != "app.sourceinspection.sourceidentification") {
+                    this.unlockInspection();
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockInspection(true);
+                doLogout = false;
+                break;
+
+        }
+        return doLogout;
+    }
+
+    unlockInspection(cleanup) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "whoModified": this.userData.loginId,
+            "risn": this.siResultsData.risn
+        };
+        $log.info('params: ' + params);
+        this.dataService.unlockSourceInspection(params, cleanup);
+    }
 
     saveResultAttachments(attachmentGrp) {
         $log.info('saveResultAttachments');

@@ -154,7 +154,7 @@
                     <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
                 </div>
                 <div class="div-display-inline" style="margin-left:15px">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignAudit()">{{vm.vari[0].REASSIGN_AUDIT}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.isAuditReadOnly" ng-click="vm.reassignAmPrompt()">{{vm.vari[0].REASSIGN}}</button>
                 </div>
                 <!-- <div class="div-display-inline" style="margin-left:15px">
                     <a>
@@ -269,3 +269,6 @@
         </div>
     </div>
 </div>
+
+<!-- Reassign and Find Assignee model -->
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>

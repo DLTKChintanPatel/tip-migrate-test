@@ -33,7 +33,9 @@ class AuditProcessController extends ComponentController{
         }
         this.loadAndPopulateCodesInDomain();
 
+        this.setPwadmin(self)
     }
+
 
     setHeaderInfo(rowData, thisScope){
         if(rowData){
@@ -46,8 +48,111 @@ class AuditProcessController extends ComponentController{
         }
     }
 
+    clearHeaderInfo(thisScope){
+        
+        thisScope.sequenceNumber = "";
+        thisScope.auditType = "";
+        thisScope.auditStatus = "";
+        thisScope.businessUnit = "";
+        thisScope.assignedTo = "";
+        thisScope.dateAuditDue = "";
+       
+    }
+
     navigateToIdentification(params) {
         this.$state.go('app.auditprocess.auditidentification', params);
+    }
+
+    setPwadmin(self){
+        this.dataService.getAMPwadmin()
+        .then(data => {
+            $log.info('get AMPWADMMIN: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });
+            } else {
+                this.domain.setAmPwadmin(data.data);                
+            }
+
+        });
+    }
+
+    
+    canDeleteAudit(){
+        let disableDelete = true;
+        let params = this.domain.getAmPwadmin();
+        let selectedRow = this.domain.getSelectedListRow();
+        if(!this.isAmSchedulingDisabled){
+            if(params.alwDelStatWa == "T" && selectedRow.auditStatus == "W"){
+                disableDelete = false;
+            }
+            if(params.alwDelStatAll == "T"){
+                disableDelete = false;
+            }
+        }
+        return disableDelete;
+    }
+
+    deleteAudit(){
+        let selectedRow = this.domain.getSelectedListRow();
+        let query = this.domain.getQuery();
+
+        let params = {
+            amsn: selectedRow.amsn,
+            businessUnit: selectedRow.businessUnit,
+            queryType: query.queryType,
+            conditions: query.conditions
+        }
+
+        this.auditProcessService.deleteAudit(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                   this.reloadList(data);
+                }
+
+            });
+    }
+
+    reactivateAudit(){
+        let selectedRow = this.domain.getSelectedListRow();
+        let query = this.domain.getQuery();
+
+        let params = {
+            amsn: selectedRow.amsn,
+            businessUnit: selectedRow.businessUnit,
+            queryType: query.queryType,
+            conditions: query.conditions,
+            rStatus: query.rStatus
+        }
+
+        this.auditProcessService.reactivateAudit(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                   this.reloadList(data);
+                }
+
+            });
+    }
+
+    reloadList(data){
+        this.domain.clearAndInitiate();
+        this.domain.setAuditList(data.auditResponseDTO);
+        if(data.auditResponseDTO.length > 0 && data.auditResponseDTO.length-1 > this.domain.currentAuditRecordIndex-1){
+            this.domain.currentAuditRecordIndex--;
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+        }else if(data.length == 1){
+            this.domain.currentAuditRecordIndex == 0;
+            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+        }else{
+            this.domain.currentAuditRecordIndex = 0;
+        }
+
+        this.scope.$broadcast('AM_RELOAD');
     }
 
 
@@ -66,6 +171,7 @@ class AuditProcessController extends ComponentController{
                 }
 
             });
+
     }
 
     getAmTypeListGridConfigs() {
@@ -213,7 +319,7 @@ class AuditProcessController extends ComponentController{
         this.setHeaderInfo(record,this.Scope);
         this.domain.setSelectedListRow(record);
         this.domain.setAmType([]);
-        this.domain.setAuditIdentificationParams("");
+        this.domain.setAuditIdentificationParams(record);
         this.domain.setAuditResultsParams("");
     }
 

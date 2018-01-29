@@ -23,7 +23,7 @@ class caApprovalsService {
     }
 
     updateApprovalComment(request) {
-        return this.dataService.updateApprovalComment(request).then(result => result.data);
+        return this.dataService.updateCAApprovalComment(request).then(result => result.data);
     }
 
     sortApprovals(request){

@@ -47,8 +47,10 @@ License: You must have a valid license purchased only from themeforest(the above
         <!-- START LOGIN STYLES -->
         <link href="./assets/login/css/style.css" rel="stylesheet" type="text/css" />
         <!-- END LOGIN STYLES -->
-
-        <link rel="shortcut icon" href="favicon.ico" /> </head>
+	
+		<link rel="shortcut icon" href="favicon.ico" /> 
+		<link rel="manifest" href="manifest.json">
+	</head>
     <!-- END HEAD -->
     <!-- BEGIN BODY -->
     <!-- DOC: Apply "page-header-fixed-mobile" and "page-footer-fixed-mobile" class to body element to force fixed header or footer in mobile devices -->
@@ -61,7 +63,7 @@ License: You must have a valid license purchased only from themeforest(the above
     <!-- DOC: Apply "page-sidebar-reversed" class to put the sidebar on the right side -->
     <!-- DOC: Apply "page-full-width" class to the body element to have full width page without the sidebar menu -->
 
-    <body ng-app="MetronicLoginApp" class="page-header-fixed page-sidebar-closed-hide-logo page-on-load">
+    <body ng-app="MetronicLoginApp" class="page-header-fixed page-sidebar-closed-hide-logo page-on-load" style="overflow:hidden">
         <!-- BEGIN PAGE SPINNER -->
         <div id="loader" class="page-spinner-bar">
             <div class="bounce1"></div>
@@ -71,24 +73,23 @@ License: You must have a valid license purchased only from themeforest(the above
         <!-- END PAGE SPINNER -->
         <!--div class="clearfix"> </div-->
         <!-- BEGIN CONTAINER -->
-		
 		<div id="loginForm" class="login-container">
 			<div class="login-wrapper text-center">
 				<img src="./assets/login/images/login-logo.png" alt="logo">
-				<h1>Welcome to TIPQA</h1>
+				<h1>Welcome to TIPSQM</h1>
 				<h3>Please sign in to your account</h3>
 				<div id="name-container" class="input-wrapper">
 					<div class="input-icon right">
 						<i class="fa fa-warning tooltips"></i>
 					</div>
-					<input type="text" ng-model="email" placeholder="Login Id" name="name" id="name">
+					<input type="text" ng-model="login" placeholder="Login Id" name="name" id="loginid" autocapitalize=off >
 					<label class="validate-lbl">Please enter a valid login id</label>
 				</div>
 				<div id="password-container" class="input-wrapper">
 					<div class="input-icon right">
 						<i class="fa fa-warning tooltips"></i>
 					</div>
-					<input type="password" ng-model="password" placeholder="Password" name="word" id="word">
+					<input type="password" ng-model="password" placeholder="Password" name="word" id="pwd" autocapitalize=off>
 					<label class="validate-lbl">Please enter your password</label>
 				</div>
 				<div class="mt-checkbox-list text-left">
@@ -141,6 +142,7 @@ License: You must have a valid license purchased only from themeforest(the above
         <script src="./assets/global/scripts/app.min.js" type="text/javascript"></script>
         <script src="./assets/layouts/layout/scripts/layout.min.js" type="text/javascript"></script>
         <script src="./assets/layouts/layout/scripts/demo.min.js" type="text/javascript"></script>
+		<script type="text/javascript" src="clock_assets/flipclock.js"></script>
 		<script>
 			$(document).ready(function(){
 			var $loading = $('#loader').hide();
@@ -170,10 +172,10 @@ License: You must have a valid license purchased only from themeforest(the above
 			  $("#login").click(doLogin);
 			  
 			  function doLogin() {	
-					  username = $("#name").val().toLowerCase();
-					  password = $("#word").val();
+					  username = $("#loginid").val().toLowerCase();
+					  password = $("#pwd").val();
 				   var request;
-				   request = $.ajax('/TipQAWeb/sm/login', {
+				   request = $.ajax('http://localhost:8080/TipQAWeb/sm/login', {
 						method: 'PUT',
 						contentType: 'application/json',
 						xhrFields: {
@@ -181,15 +183,15 @@ License: You must have a valid license purchased only from themeforest(the above
 						},
 						beforeSend: function()
 							{
-							  if($("#name").val().trim() == '' && $("#word").val().trim() == ''){
+							  if($("#loginid").val().trim() == '' && $("#pwd").val().trim() == ''){
 								$('#name-container').addClass('warning');
 								$('#password-container').addClass('warning');
 								return false;
-							  }else if($("#name").val().trim() == ''){
+							  }else if($("#loginid").val().trim() == ''){
 								$('#password-container').removeClass('warning');
 								$('#name-container').addClass('warning');
 								return false;
-							  }else if($("#word").val().trim() == ''){
+							  }else if($("#pwd").val().trim() == ''){
 							    $('#name-container').removeClass('warning');
 								$('#password-container').addClass('warning');
 								return false;

@@ -10,6 +10,14 @@ class ncApprovalsService {
         return this.dataService.getNCApprovals(param).then(result => result.data);
     }
 
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    updateApprovalComment(request) {
+        return this.dataService.updateNCApprovalComment(request).then(result => result.data);
+    }
+
     getApprovalsGridColumns(lang){
         let columns = [
            {            

@@ -7,6 +7,16 @@
                     <h5 class="modal-title text-center">{{vm.lang.DOC_REASSIGNMENTS}}</h5>
                 </div>
                 <div class="modal-body">
+                    <div ng-if="vm.userData.restrictSupplier && vm.loadContacts()">
+                        <div class="row">
+                            <div class="col-sm-4 "> 
+                                <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
+                            </div>
+                            <div class="col-sm-8 has-feedback"> 
+                                <select ng-model="vm.newWhoResp" class="form-control" ng-options="who.id as who.name for who in vm.defaultContacts"></select>
+                            </div>
+                        </div>
+                    </div>
                     <div ng-if="!vm.userData.restrictSupplier">
                         <div class="row">
                             <div class="col-sm-4 "> 
@@ -196,3 +206,17 @@
         </div>
     </div>
 </div>
+
+<div class="modal" id="reassignWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.lang.VIEW_PERSON_APPR_GRP}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+

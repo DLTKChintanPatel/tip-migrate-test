@@ -19,7 +19,6 @@ class AuditListController extends AuditProcessController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.parent = AuditProcessController;
         this.auditListGridData = []
-
         if (this.vari) {
             this.activate(self);
         } else {
@@ -67,6 +66,9 @@ class AuditListController extends AuditProcessController {
 
         $scope.$on('AM_RECORD_CHANGED', function(event,arg){
             self.changeSelectedRow();
+         });
+         $scope.$on('AM_RELOAD', function(event,arg){
+            self.reloadGridData();
          });
 
     }
@@ -137,6 +139,7 @@ class AuditListController extends AuditProcessController {
                 if (e.component.getSelectedRowsData(0)[0]) {
                     self.domain.setAuditIdentificationParams(e.component.getSelectedRowsData(0)[0]);
                     self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
+                    self.domain.setSelectedListRow(e.component.getSelectedRowsData(0)[0]);
                 }
             } else if (lastSelectedRow){
                 e.component.selectRowsByIndexes(e.component.getRowIndexByKey(lastSelectedRow));
@@ -173,12 +176,23 @@ class AuditListController extends AuditProcessController {
                 if (data.data.message) {
                     this.$state.go('error', { data: data.data.message });
                 }
+                this.domain.clearAndInitiate();
+                this.domain.setQuery(params);
                 this.auditListGridData = data.data.auditResponseDTO;
                 if (this.auditListGridData) {
                     this.domain.setAuditList(this.auditListGridData);
+                    if(this.auditListGridData.length > 1){
+                        this.setRecord(this.auditListGridData[0]);
+                    }
+                    else{this.clearHeaderInfo(this.parentScope);}
                 }
                 $log.info('RESULTS: ', this.auditListGridData);
             });
+    }
+
+    reloadGridData(){
+        this.auditListGridData = this.domain.getAuditList();
+        this.changeSelectedRow();
     }
 
     changeSelectedRow(){

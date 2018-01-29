@@ -32,6 +32,10 @@ class ncClosureController extends NonconformanceController {
         this.isProcessVisible = true;
         this.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
+        this.defaultContacts = [];
+        if(this.userData.restrictSupplier) {
+            this.getDefaultContacts();
+        }
         $scope.$on('tip:logout', (event) => {
             $log.info("ncClosure tip:logout");
             this.removeOrAddListeners(false);
@@ -326,7 +330,7 @@ class ncClosureController extends NonconformanceController {
             //     this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": "+ this.ncData.nclinesCls[i].letterAndLine;
             //     angular.element('#warningMess').modal('show');
             //     return false;
-            // }   
+            // }
             if (this.getLineQtyFromNclineD(this.ncData.nclinesCls[i].letterAndLine) > this.ncData.nclinesCls[i].physicalQty) {
                 this.lookUpUIElementById["physicalQty"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].PHYSICAL_QTY_VALIDATION + ": " + this.ncData.nclinesCls[i].letterAndLine
@@ -348,6 +352,9 @@ class ncClosureController extends NonconformanceController {
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
         }
+
+        this.domain.clearMemoText();
+
         if (cleanup) {
             super.saveAndCleanup(params, cleanup);
         }
@@ -454,6 +461,9 @@ class ncClosureController extends NonconformanceController {
                                 this.domain.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
                                 super.setHeaderInfo(this.ncRecord, this.parentScope);
+                                if(this.userData.restrictSupplier) {
+                                    this.getDefaultContacts();
+                                }
                                 // this.eraseRedBorders();
                                 this.changeState();
                             }
@@ -486,7 +496,7 @@ class ncClosureController extends NonconformanceController {
                 }
             }
         }
-        
+
         return lineQty;
     }
 
@@ -603,6 +613,12 @@ class ncClosureController extends NonconformanceController {
         this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);
     }
 
+    updateMemosTextForLetter() {
+        if (this.ncLineItem.isTextRevised == 'T') {
+            this.domain.setMemoText(this.ncLineItem.closeMtsn, this.ncLineItem.clsCommentsText);
+        }
+    }
+
     loadMemoTextForLetter() {
         let descriptionMemoReqDto = {
             moduleType: "NC",
@@ -610,11 +626,19 @@ class ncClosureController extends NonconformanceController {
             mtsn: this.ncLineItem.closeMtsn,
             businessUnit: this.userData.businessUnit
         };
+
         if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
-            return this.ncClosureService.getMemoText(descriptionMemoReqDto)
-                .then(data => {
-                    this.ncLineItem.clsCommentsText = data.text;
-                });
+            let clMemoText = this.domain.getMemoText(descriptionMemoReqDto.mtsn);
+
+            if (clMemoText != null) {
+                this.ncLineItem.causeDescription = clMemoText;
+            } else {
+                return this.ncClosureService.getMemoText(descriptionMemoReqDto)
+                    .then(data => {
+                        this.ncLineItem.clsCommentsText = data.text;
+                        this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
+                    });
+                }
         } else {
             this.ncLineItem.clsCommentsText = '';
         }
@@ -708,7 +732,7 @@ class ncClosureController extends NonconformanceController {
                 if(this.ncRecord && this.ncRecord.ncStatus){
                     //TODO: Need to remove after TUG
                     // if(!this.userData.menuAccessMap.PStsClosure349 && this.userData.isWebAdmin != true){
-                    //     this.$state.go('error', { data: "User do not have access to the screen: Closure (CLS)" }); 
+                    //     this.$state.go('error', { data: "User do not have access to the screen: Closure (CLS)" });
                     // }
                     // else if((this.userData.menuAccessMap.PStsClosure349.accessType == 'V' && this.userData.isWebAdmin != true) || this.ncRecord.ncStatus != 'WCL'){
                     //     this.setScreenViewOnly();
@@ -745,15 +769,35 @@ class ncClosureController extends NonconformanceController {
         this.$state.go('app.nonconformance.nctaskplan', params);
     }
 
+    getDefaultContacts() {
+        let params = {
+            "supplier": this.ncRecord.ncSupplier,
+            "siteCode": this.ncRecord.siteCode,
+            "businessUnit": this.ncRecord.businessUnit
+        }
+        this.dataService.getSupplierDefaultContacts(params).then(data =>{
+            if (data.data.message){
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                angular.element('#warningMess').modal('show');
+            } else {
+                if ( data.data.contactList.length > 0 ) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if ( data.data.contactList[1] ) {
+                        this.defaultContacts[1] = data.data.contactList[1];
+                    }
+                }
+            }
+        });
+    }
 
     reassignNcPrompt(){
          if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
-            if(this.ncType.reasCmntPrmpt == 'T' || !this.userData.restrictSupplier){
+            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                angular.element('#warningMess').modal('show');
+            } else if ( this.ncType.reasCmntPrmpt == 'T' ) {
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.ncType, this);
-            }
-            else{
-                this.reassignNc();
             }
          }
          else{
@@ -809,7 +853,7 @@ class ncClosureController extends NonconformanceController {
         let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
 
         let uiLayout = { generalView: generalView, standardView: standardView, NCDrawerView: NCDrawerView };
-        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties. 
+        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
 
         let params = {
             loginId: this.userData.loginId,
@@ -853,7 +897,7 @@ class ncClosureController extends NonconformanceController {
             $log.info('onSelectionChanged', e);
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }       
+            // }
         }
         gridConfig['export'] = {
             enabled: false
@@ -888,7 +932,7 @@ class ncClosureController extends NonconformanceController {
             this.setDataToGlobalVar(e)
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }       
+            // }
         }
         gridConfig['export'] = {
             enabled: false
@@ -923,7 +967,7 @@ class ncClosureController extends NonconformanceController {
             this.setDataToGlobalVar(e)
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
-            // }       
+            // }
         }
         gridConfig['export'] = {
             enabled: false
@@ -1225,9 +1269,11 @@ class ncClosureController extends NonconformanceController {
                 case "stateChange":
                     super.cleanup();
                     $log.info("goingtostate=", super.getGoingToState());
-                    // this.saveData();            
+                    // this.saveData();
                     if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
                         super.unlockNc(this.ncRecord.ncsn);
+                    } else {
+                        this.updateMemosTextForLetter();
                     }
                     doLogout = false;
                     break;

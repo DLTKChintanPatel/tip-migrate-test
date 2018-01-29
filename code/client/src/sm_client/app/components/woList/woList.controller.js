@@ -5,6 +5,7 @@ import GridController from '../grid/grid.controller';
 import { gridOption } from '../grid/grid.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
+import moment from 'moment';
 const REST = new WeakMap();
 
 class WoListController extends ComponentController {
@@ -163,7 +164,8 @@ class WoListController extends ComponentController {
         }
         var chartDetails = {
             chartId: selectedChart.chartId,
-            chartName: selectedChart.chartName
+            chartName: selectedChart.chartName,
+            chartType: selectedChart.chartType
         };
         this.dashboardLayout.push(chartDetails);
         this.assignChartToDashboard();
@@ -182,12 +184,25 @@ class WoListController extends ComponentController {
             chartId: this.newChartId,
             userType: this.getCurrentView()
         };
-        this
+
+        if (this.userData.isWebAdmin) {
+            this
             .woListService
             .assignChartToDashboard(params)
             .then(data => {
                 $log.info('assignChartToDashboard saved successfully');
             });
+        } else {
+            this
+            .woListService
+            .addChartToDashboard(params)
+            .then(data => {
+                $log.info('addChartToDashboard saved successfully');
+            });
+
+        }
+
+        
     }
 
     /*
@@ -217,7 +232,7 @@ class WoListController extends ComponentController {
     */
 
     isUserAllowedToUpdateDashboardPrefs() {
-        return this.userData.isWebAdmin ? true : false;
+        return this.userData.isWebAdmin || this.userData.restrictSupplier  === null ? true : false;
     }
 
     scrollToChart() {
@@ -325,12 +340,31 @@ class WoListController extends ComponentController {
             .then(this.refreshChart.bind(this, chartDetails));
     }
 
+    formatTimeData(chartData) {
+        chartData.forEach(function (data) {
+            let momentObj = moment(data.Time, 'YYYY-MM-DD HH:mm:ss.S');
+            if (momentObj.isValid()) {
+                data.Time = momentObj.format('YYYY-MM-DD HH:mm');
+            }
+        });
+    }
+
     refreshChart(chartDetails, data) {
         var self = this;
+        this.formatTimeData(data);
         setTimeout((function (data, chartDetails) {
             return function () {
                 self.scope.$apply(function () {
                     self.allChartsData['chart' + chartDetails.chartId] = data;
+                    var chart = $("#dashboardChart-" + chartDetails.chartId).dxChart("instance");
+                    if (chart) {
+                        var selectedChartOptions = self.allChartsAvailable.filter(function (item) {
+                            return item.chartId === chartDetails.chartId;
+                        });
+                        chart.option(self.getBarChartOptions(selectedChartOptions[0]));
+                        var renderOptions = { force: true };
+                        chart.render(renderOptions);
+                    }
                 });
             }
         })(data, chartDetails), 10);
@@ -342,34 +376,44 @@ class WoListController extends ComponentController {
     }
 
     removeChartFromDashboard() {
-        if (!this.canRemoveChart()) {
+        if (!this.isUserAllowedToUpdateDashboardPrefs()) {
             return;
         }
         var chartToBeRemoved = this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
-        this.woListService.removeChartFromDashboard({
-            chartId: chartToBeRemoved.chartId,
-            userType: this.currentUserType
-        }).then(data => {
-            
-        });
+        
+        if (this.userData.isWebAdmin) {
+            this.woListService.removeChartFromDashboard({
+                chartId: chartToBeRemoved[0].chartId,
+                userType: this.currentUserType
+            }).then(data => {
+                
+            });
+        } else {
+            this.woListService.removeChartFromDashboard({
+                chartId: chartToBeRemoved[0].chartId
+            }).then(data => {
+                
+            });
+        }
+        
+        
         this.currChartToBeRemoved = null;
         // this.saveNewLayoutPreference();
     }
 
-    canRemoveChart() {
-        return this.dashboardLayout.length > 1 ? true : false;
-    }
-
     getBarChartOptions(chartDetails) {
+        if (!chartDetails) {
+            return;
+        }
         var barChartOptions = {
             dataSource: this.allChartsData['chart' + chartDetails.chartId],
             bindingOptions: {
                 dataSource: 'vm.allChartsData.chart' + chartDetails.chartId
             },
             commonSeriesSettings: {
-                // argumentField: "time",
-                // valueField: "amount",
-                type: "bar",
+                argumentField: "Time",
+                valueField: "xAxisField",
+                type: chartDetails.chartType || "bar",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
                 label: {
@@ -380,26 +424,96 @@ class WoListController extends ComponentController {
                     }
                 }
             },
-            series: {
-                argumentField: "Time",
-                valueField: "xAxisField",
-                name: "Legend Here"
+            // series: {
+            //     argumentField: "Time",
+            //     valueField: "xAxisField",
+            //     name: "Legend Here"
+            // },
+            // seriesTemplate: {
+            //     nameField: "Time"
+            // },
+            valueAxis: {
+                title: {
+                    text: chartDetails.yAxisLabel || ''
+                }/* ,
+                position: "left" */
+            },
+            argumentAxis: {
+                title: {
+                    text: chartDetails.xAxisLabel || ''
+                }
             },
             title: chartDetails.chartName || "CHART",
             palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],
+            // palette: "soft",
             legend: {
                 verticalAlignment: "bottom",
-                horizontalAlignment: "center"
+                horizontalAlignment: "center",
+                visible: false
             },
             export: {
                 enabled: false
             },
             onPointClick: function (e) {
                 e.target.select();
+                var self = this.vm;
+                self.drilldownTable = {};
+                // var point = e.target;
+                self.lastClickedChart = e.model.item;
+
+                var data = self.allChartsData['chart' + e.model.item.chartId][0];
+                self
+                    .woListService
+                    .getDrillDownData({
+                        gDashboardConfigWebPk: data.key
+                    })
+                    .then(data => {
+                        self.drilldownTable.headerFieldNames = data.headers;
+                        self.drilldownTable.headerDisplayKeys = data.displayKeys;
+                        self.drilldownTable.tableRecords = data.data;
+                        self.sortDrillDownTable(self.drilldownTable.headerFieldNames[0]);
+
+                        angular.element('#DrillDownModal').modal('show');
+                        var chart = $("#drillDownMiniChart").dxChart("instance");
+                        chart.option(self.getBarChartOptions(self.lastClickedChart));
+                        var renderOptions = { force: true };
+                        chart.render(renderOptions);
+                    });
             }
         };
 
+        if (chartDetails.chartType === 'line') {
+            barChartOptions.series = { 
+                argumentField: "Time", 
+                valueField: "xAxisField" 
+            };
+        } else {
+            barChartOptions.seriesTemplate = {
+                nameField: "Time"
+            };
+        }
+
         return barChartOptions;
+    }
+
+    sortDrillDownTable(index) {
+        var headerFieldName = this.drilldownTable.headerFieldNames[index];
+        
+        if (this.drilldownTable.currentSortColumn === headerFieldName) {
+            this.drilldownTable.currentSortOrder = this.drilldownTable.currentSortOrder === "asc" ? "desc" : "asc";    
+        } else {
+            this.drilldownTable.currentSortOrder = "asc";
+        }
+        var sortOrder = this.drilldownTable.currentSortOrder;
+        this.drilldownTable.currentSortColumn = headerFieldName;
+        this.drilldownTable.tableRecords.sort(function (item1, item2) {
+            if (item1[headerFieldName] < item2[headerFieldName]) {
+                return sortOrder === "asc" ? -1 : 1;
+            } else if (item1[headerFieldName] > item2[headerFieldName]) {
+                return sortOrder === "asc" ? 1 : -1;
+            }
+            return 0;
+        });
     }
     
     /* getCandleChartOptions(chartDetails) {

@@ -17,6 +17,18 @@ class AuditProcessService {
         return this.dataService.unlockAudit(request).then(result => result.data);
     }
 
+    getAMPwadmin() {
+        return this.dataService.getAMPwadmin().then(result => result.data);
+    }
+
+    deleteAudit(request){
+        return this.dataService.deleteAudit(request).then(result => result.data);
+    }
+
+    reactivateAudit(request){
+        return this.dataService.reactivateAudit(request).then(result => result.data);
+    }
+
     getAuditSchedulingTypeSelect(userData){
             let request = {
                 "loginID": userData.loginId,

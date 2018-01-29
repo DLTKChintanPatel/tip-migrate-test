@@ -22,6 +22,7 @@ class QueryBuilderController extends ComponentController {
         this.isQueryBuilderExpanded = false;
         this.bindCounter = 0;
         this.counter = 1;
+        this.showActive = false;
         this.isQueryViewOnly = false;
         this.internalUser = (this.userData.restrictSupplier==null? true:false);
         this.queryType = null;
@@ -69,6 +70,14 @@ class QueryBuilderController extends ComponentController {
         $log.info("getSetup: " + this.qbContext.queryType);
         let params = { "queryType": this.qbContext.queryType };
         // var self = qbContext_;
+        //add other modules with active status here &&
+        if(params.queryType == "AM"){
+            this.showActive = true;
+        }
+        else{
+            this.showActive = false; 
+        }
+
         this.dataService.getQuerySetup(params).then(data => {
             $log.info('querySetup Received: ', data);
             if (data.message) {
@@ -188,10 +197,14 @@ class QueryBuilderController extends ComponentController {
         $log.info("applyQuery");
         if( this.validateQueryBuilderRequiredFields() ) {
             var params = { queryType: this.qbContext.queryType };
-            $log.info("applyQuery: " + params);   
+            $log.info("applyQuery: " + params);
             var crit = this.captureConditions(); 
             let q = {
                 "conditions" : crit
+            }
+            //Add other modules with Active status here &&
+            if(params.queryType == "AM"){
+                params.rStatus = this.isStatusActive;
             }
             params.conditions = JSON.stringify(q);
             this.loadData(params);

@@ -8,6 +8,8 @@ class AuditProcessDomain {
         this.clearAndInitiate()
 
         this.currentAuditRecordIndex = 0;
+        this.amPwadmin = "";
+        this.query = "";
     }
 
     dumpToLog(){
@@ -30,6 +32,22 @@ class AuditProcessDomain {
         this.locationCodes = []
         this.fracasIdentifierList = []
         this.factoryCodes =[]
+    }
+    
+    setQuery(params){
+        this.query = params;
+    }
+
+    getQuery(){
+        return this.query;
+    }
+
+    getAmPwadmin(){
+        return this.amPwadmin;
+    }
+
+    setAmPwadmin(amPwadmin){
+        this.amPwadmin = amPwadmin;
     }
 
     getSelectedListRow(){
