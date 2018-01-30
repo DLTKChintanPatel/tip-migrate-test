@@ -124,12 +124,19 @@ class SupplierStatusController extends CodeMaintenanceController {
             if (e.data.supplierStatus || e.data.supplierStatus === "" && e.data.supplierStatus !== ""){
                 e.data.supplierStatus = angular.uppercase(e.data.supplierStatus);
             }
-            if(e.data.supplierStatus){
+            if (e.data.statusCode || e.data.statusCode === "" && e.data.statusCode !== ""){
+                e.data.statusCode = angular.uppercase(e.data.statusCode);
+            }
+            if(e.data.supplierStatus && e.data.statusCode){
                 let defer = $.Deferred();
                 this.insertRow(e.data, defer);
                 e.cancel = defer.promise();
             }else{
-                this.warningMessage = 'Supplier Status code can not be left blank.';
+                if(!e.data.supplierStatus){
+                  this.warningMessage = 'Supplier Status code cannot be left blank.';
+                }else{
+                  this.warningMessage = 'MRP Status code cannot be left blank.';  
+                }
                 angular.element('#warningMess').modal('show'); 
                 e.cancel = true;
             }

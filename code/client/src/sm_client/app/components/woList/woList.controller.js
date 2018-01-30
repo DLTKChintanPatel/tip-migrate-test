@@ -434,13 +434,13 @@ class WoListController extends ComponentController {
             // },
             valueAxis: {
                 title: {
-                    text: chartDetails.yAxisLabel || ''
+                    text: this.vari[0][chartDetails.yAxisLabel] || chartDetails.yAxisLabel || ''
                 }/* ,
                 position: "left" */
             },
             argumentAxis: {
                 title: {
-                    text: chartDetails.xAxisLabel || ''
+                    text: this.vari[0][chartDetails.xAxisLabel] || chartDetails.xAxisLabel ||  ''
                 }
             },
             title: chartDetails.chartName || "CHART",
@@ -457,9 +457,12 @@ class WoListController extends ComponentController {
             onPointClick: function (e) {
                 e.target.select();
                 var self = this.vm;
-                self.drilldownTable = {};
-                // var point = e.target;
                 self.lastClickedChart = e.model.item;
+                if (!self.lastClickedChart) {
+                    return;
+                }
+
+                self.drilldownTable = {};
 
                 var data = self.allChartsData['chart' + e.model.item.chartId][0];
                 self
@@ -471,13 +474,16 @@ class WoListController extends ComponentController {
                         self.drilldownTable.headerFieldNames = data.headers;
                         self.drilldownTable.headerDisplayKeys = data.displayKeys;
                         self.drilldownTable.tableRecords = data.data;
-                        self.sortDrillDownTable(self.drilldownTable.headerFieldNames[0]);
+                        self.sortDrillDownTable(0);
 
                         angular.element('#DrillDownModal').modal('show');
                         var chart = $("#drillDownMiniChart").dxChart("instance");
-                        chart.option(self.getBarChartOptions(self.lastClickedChart));
-                        var renderOptions = { force: true };
-                        chart.render(renderOptions);
+                        var miniChartOptions = self.getBarChartOptions(self.lastClickedChart);
+                        delete miniChartOptions.onPointClick;
+                        chart.option(miniChartOptions);
+                        chart.render({ 
+                            force: true
+                        });
                     });
             }
         };

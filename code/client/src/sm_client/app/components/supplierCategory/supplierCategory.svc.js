@@ -238,7 +238,7 @@ class SupplierCategoryService {
             {
                 alignment: 'center',
                 dataField: 'qicWeight',
-                caption: lang.Weight,
+                caption: lang.WEIGHT,
                 dataType: 'number',
                 format: { type: 'fixedPoint', precision: 2 },
                 validationRules: [{
