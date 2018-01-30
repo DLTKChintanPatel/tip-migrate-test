@@ -40,6 +40,7 @@ class AuditProcessController extends ComponentController{
     setHeaderInfo(rowData, thisScope){
         if(rowData){
             thisScope.sequenceNumber = rowData.amsn;
+            thisScope.revision = rowData.revision;
             thisScope.auditType = rowData.auditType;
             thisScope.auditStatus = rowData.auditStatus;
             thisScope.businessUnit = rowData.businessUnit;
@@ -51,6 +52,7 @@ class AuditProcessController extends ComponentController{
     clearHeaderInfo(thisScope){
         
         thisScope.sequenceNumber = "";
+        thisScope.revision = "";
         thisScope.auditType = "";
         thisScope.auditStatus = "";
         thisScope.businessUnit = "";
@@ -268,6 +270,7 @@ class AuditProcessController extends ComponentController{
         
         let header = {
             sequenceNumber: "",
+            revision: "",
             auditType: selectedRow[0].auditTypeCode,
             auditStatus: "W",
             businessUnit: this.userData.businessUnit,

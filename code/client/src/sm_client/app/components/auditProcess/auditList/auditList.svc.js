@@ -131,7 +131,7 @@ class AuditListService {
             {
                 alignment: 'center',
                 dataField: 'customerNumber',
-                caption: lang.CUSTOMER,
+                caption: lang.CUSTOMER_NUM,
 
             },
             {
@@ -252,7 +252,7 @@ class AuditListService {
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.WHO_REVISED,
+                caption: lang.REVISED_BY,
 
             },
             {
@@ -260,7 +260,7 @@ class AuditListService {
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
 
-            },
+            }
         ];
         return columns;
     }
