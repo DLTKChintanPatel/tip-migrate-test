@@ -1053,7 +1053,7 @@ public class SourceInspectionService {
         
         GItemMaster gItemMaster = itemDAO.getItemMaster(siInitiateRequestDTO.getPartNumber(), businessUnits);
         
-            if (gItemMaster != null) {
+        if (gItemMaster != null) {
             siInitiateResponseDTO.setPartGroup(gItemMaster.getPartGroup());
             siInitiateResponseDTO.setCommRefNum(gItemMaster.getCommRefNum());
             siInitiateResponseDTO.setPartCriticalityCode(gItemMaster.getPartCriticalityCode());
@@ -1111,7 +1111,7 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setMrpStatus("O");
             siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentDBDate());
             
-            List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCrit(siInitiateRequestDTO.getBusinessUnit(),siInitiateRequestDTO.getSupplier(),
+            List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(siInitiateRequestDTO.getBusinessUnit(),siInitiateRequestDTO.getSupplier(),
                     siInitiateRequestDTO.getPartNumber(),siInitiateRequestDTO.getPoLine(),
                     siInitiateRequestDTO.getPoNumber(),siInitiateRequestDTO.getPartRevision(), 
                     riSetup.getIgnorePartRev());
@@ -1123,7 +1123,7 @@ public class SourceInspectionService {
             List<RiCommCrit> criteriaFroClause = new ArrayList();
             List<RiCommCrit> criteriaFroCommodity = new ArrayList();
             
-            List<RiCommCrit>  siComnPgrpCrit  = criteriaDAO.getCriteriaByPG(siItem.getPartGroup(), siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getIsCriteriaCert());        
+            List<RiCommCrit>  siComnPgrpCrit  = criteriaDAO.getCriteriaByPGForReceivingInspection(siItem.getPartGroup(), siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getIsCriteriaCert());        
             List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(siInitiateRequestDTO.getBusinessUnit(),siInitiateRequestDTO.getPoNumber(),siInitiateRequestDTO.getPoLine(), siInitiateRequestDTO.getReleaseNum());
             List clauseCodesList = new ArrayList();
             for(int i=0; i<clauseCodes.size(); i++){
