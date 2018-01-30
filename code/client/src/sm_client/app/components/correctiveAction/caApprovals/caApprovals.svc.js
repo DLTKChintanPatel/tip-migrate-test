@@ -11,7 +11,7 @@ class caApprovalsService {
     }
 
     markNotApplicable(param){
-        return this.dataService.markNotApplicable(param).then(result => result.data);
+        return this.dataService.createOrUpdateCaApproval(param).then(result => result.data);
     }
 
     validateApprovedGrp(param){
@@ -27,7 +27,7 @@ class caApprovalsService {
     }
 
     sortApprovals(request){
-        return this.dataService.sortApprovals(request).then(result => result.data);
+        return this.dataService.sortCaApprovals(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang){
@@ -71,7 +71,8 @@ class caApprovalsService {
                 alignment: 'center',
                 dataField: 'asmntOrder',
                 caption: lang.TASK_SEQUENCE,
-                sortOrder: 'asc'
+                sortOrder: 'asc',
+                visible: false
             },     
 
        ];

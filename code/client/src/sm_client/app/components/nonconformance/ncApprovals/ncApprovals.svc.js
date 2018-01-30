@@ -18,7 +18,19 @@ class ncApprovalsService {
         return this.dataService.updateNCApprovalComment(request).then(result => result.data);
     }
 
-    processToNextNcStatus(request){
+    sortApprovals(request){
+        return this.dataService.sortNcApprovals(request).then(result => result.data);
+    }
+
+    markNotApplicable(param){
+        return this.dataService.createOrUpdateNcApproval(param).then(result => result.data);
+    }
+
+    validateApprovedGrp(param){
+        return this.dataService.validateApprovedGrp(param).then(result => result.data);
+    }
+	
+	processToNextNcStatus(request){
         return this.dataService.processToNextNcStatus(request).then(result => result.data);
     }
 
@@ -60,9 +72,8 @@ class ncApprovalsService {
                 setCellValue: function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue);
+                }
                 },
-                width: '10%'
-            },
             {            
                 alignment: 'center',
                 dataField: 'markNoNaAppr',
@@ -75,10 +86,15 @@ class ncApprovalsService {
                 setCellValue: function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue);
-                },
-                width: '10%'
+                }
             },      
-
+            {
+                alignment: 'center',
+                dataField: 'asmntOrder',
+                caption: lang.TASK_SEQUENCE,
+                sortOrder: 'asc',
+                visible: false
+            }
        ];
        return columns;
    }

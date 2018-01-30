@@ -1281,6 +1281,10 @@ class DataService {
         return this.doPut('audit/deleteAmAuditToPartNumber', params);
     }
 
+    auditInitiate(params){
+        return this.doPut('audit/auditInitiate', params);
+    }
+
     //Code Maintenance server calls
     getCapabilities(params){
         return this.doPut('configuration/capability/list', params);
@@ -1447,12 +1451,12 @@ class DataService {
         return this.doPut('ca/processCa', params);
     }
 
-    createApproval(params){
+    createOrUpdateCaApproval(params){
         return this.doPut('ca/createOrUpdateApproval', params);
     }
 
-    markNotApplicable(params){
-        return this.doPut('ca/createOrUpdateApproval', params);
+    createOrUpdateNcApproval(params){
+        return this.doPut('nc/createOrUpdateApproval', params);
     }
 
     validateApprovedGrp(params){
@@ -1505,8 +1509,8 @@ class DataService {
         return this.doPut('ca/saveUpdateApprovalComments', params);
     }
 
-    sortApprovals(params){
-        return this.doPut('ca/sortCaApprovals', params);
+    sortCaApprovals(params){
+        return this.doPut('ca/sortApprovals', params);
     }
 
     //Nonconformance
@@ -1608,6 +1612,14 @@ class DataService {
 
     saveCaCoForNc(params){
         return this.doPut('nc/saveCaCoForNc', params);
+    }
+
+    sortNcApprovals(params){
+        return this.doPut('nc/sortApprovals', params);
+    }
+
+    validateNcApprovedGrp(params){
+        return this.doPut('nc/validateApprovedGrp', params);
     }
 
     saveNcTaskPlans(params, hideLoadPanel, sync){

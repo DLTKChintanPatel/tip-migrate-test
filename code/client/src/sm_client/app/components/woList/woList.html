@@ -258,7 +258,7 @@
     </div>
 </div>
 <div class="modal" id="DrillDownModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
             <!-- <div class="modal-header">
                 <h5 class="modal-title">{{ vm.vari[0].REMOVE_CHART_TITLE }}</h5>
@@ -266,26 +266,29 @@
             <div class="modal-body">
                 <div id="drillDownMiniChart" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(vm.lastClickedChart);"></div>
                 <table id="drilldownTable">
-                    <tr>
-                        <th 
-                            ng-repeat="header in vm.drilldownTable.headerDisplayKeys"
-                            ng-click="vm.sortDrillDownTable($index);"> 
-                            {{ header }}&nbsp;&nbsp;
-                            <i 
-                            class="make-invisible"
-                            ng-class="{ 
-                                'fa fa-sort-asc': vm.drilldownTable.currentSortOrder === 'asc', 
-                                'fa fa-sort-desc': vm.drilldownTable.currentSortOrder === 'desc', 
-                                'make-visible': vm.drilldownTable.currentSortColumn === vm.drilldownTable.headerFieldNames[$index] }">
-                            </i>
-                        </th>
-                    </tr>
-                    
-                    <tr ng-repeat = "record in vm.drilldownTable.tableRecords">
-                       <td ng-repeat="(key, value) in record">
-                           {{ value }}
-                        </td>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th 
+                                ng-repeat="header in vm.drilldownTable.headerDisplayKeys"
+                                ng-click="vm.sortDrillDownTable($index);"> 
+                                {{ header }}&nbsp;&nbsp;
+                                <i 
+                                class="make-invisible"
+                                ng-class="{ 
+                                    'fa fa-sort-asc': vm.drilldownTable.currentSortOrder === 'asc', 
+                                    'fa fa-sort-desc': vm.drilldownTable.currentSortOrder === 'desc', 
+                                    'make-visible': vm.drilldownTable.currentSortColumn === vm.drilldownTable.headerFieldNames[$index] }">
+                                </i>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat = "record in vm.drilldownTable.tableRecords">
+                            <td ng-repeat="(key, value) in record">
+                                {{ value }}
+                             </td>
+                         </tr>
+                    </tbody>
                  </table>
             </div>
             <div class="modal-footer">
