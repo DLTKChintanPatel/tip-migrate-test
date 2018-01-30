@@ -23,6 +23,7 @@ import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmReverseAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
@@ -768,14 +769,14 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/reverseAudit", method = RequestMethod.PUT)
-    public @ResponseBody AuditListResponseDTO reverseAudit(@RequestBody AmReverseAuditRequestDTO request) {
-        AuditListResponseDTO response = null;
+    public @ResponseBody AmReverseAuditResponseDTO reverseAudit(@RequestBody AmReverseAuditRequestDTO request) {
+        AmReverseAuditResponseDTO response = null;
         try {
             //recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
             response = auditService.reverseAudit(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new AuditListResponseDTO();
+            response = new AmReverseAuditResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   

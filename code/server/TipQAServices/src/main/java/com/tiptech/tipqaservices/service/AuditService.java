@@ -74,6 +74,7 @@ import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmReverseAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
@@ -1667,7 +1668,7 @@ public class AuditService {
         AmPwadmin amPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), AmPwadmin.class);
         return amPwAdmin;
     }
-    public AuditListResponseDTO reverseAudit(AmReverseAuditRequestDTO request) throws Exception{
+    public AmReverseAuditResponseDTO reverseAudit(AmReverseAuditRequestDTO request) throws Exception{
         
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
         
@@ -1713,11 +1714,9 @@ public class AuditService {
             default:
                 break;
         }
-
-        QueryRequestDTO query = new QueryRequestDTO();
-        query.setConditions(request.getConditions());
-        query.setQueryType(request.getQueryType());
-        AuditListResponseDTO response = queryAuditList(query);
+        
+        AmReverseAuditResponseDTO response = new AmReverseAuditResponseDTO();
+        response.setAmRecord(auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit()));
         
         return response;
     }

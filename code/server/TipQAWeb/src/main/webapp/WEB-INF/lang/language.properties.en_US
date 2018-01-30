@@ -7,6 +7,7 @@ ENTER_REQUIRED_FIELDS = Please enter all required fields.
 CANCEL = Cancel
 INSERT = Insert
 SEQUENCE = Sequence
+ADDITIONAL_INFORMATION = (for additional information, please contact Customer Support.)
 
 #Workflow status
 #AM/SI
@@ -162,6 +163,11 @@ FIND_PROCESS_CODE = Find process code
 REACTIVATE = Reactivate
 PLEASE_SELECT_AM_TYPE = Please Select Am Type
 DELETE_AUDIT = Delete Audit
+REVERSE = Reverse
+CONFIRM_REVERSE_FROM_CLOSED = Do you wish to reverse the current audit from status complete to status started?
+CLEAR_DATA_FROM_THE_REVIEW_APPROVAL = Clear data from the Review / Approval?
+CONFIRM_REVERSE_FROM_STARTED = Warning: Reversing the current audit from status started to status waiting will clear all results previously entered for the audit criteria, as well as audit trail history and Audit Approval(where applicable by AM Type).
+
 
 #SrCategorySetup
 #supplierCategory.html
