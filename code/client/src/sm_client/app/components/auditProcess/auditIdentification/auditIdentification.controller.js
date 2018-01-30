@@ -82,7 +82,7 @@ class AuditIdentificationController extends AuditProcessController {
     assignVariables(){
         this.fromAssignedTo = false;
         this.fromToBeAudited = true;
-        this.isAuditReadOnly = false
+        this.isAuditReadOnly = (this.auditParams && this.auditParams.isAuditViewOnly) ? true: false
         this.isAmSchedulingDisabled = true 
     }
 
@@ -720,7 +720,7 @@ class AuditIdentificationController extends AuditProcessController {
                         self.bindDataToScreen(data);
                     }else {
                         self.bindDataToScreen(data);
-                        if(self.userCanEdit && !self.isAuditReadOnly){
+                        if(!self.isAuditReadOnly){
                             self.isAmSchedulingDisabled = false;
                         }
                     }

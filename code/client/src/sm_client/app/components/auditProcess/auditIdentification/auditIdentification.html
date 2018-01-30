@@ -178,8 +178,6 @@
             <div class="div-display-inline" ng-hide="!vm.viewReverseButton()">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickReverse()">{{vm.vari[0].REVERSE}}</button>
             </div>
-            <div class="div-display-inline" style="margin-left:15px">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.userData.restrictSupplier" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             <div class="div-display-inline" ng-show="vm.userData.isWebAdmin">
                 <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
@@ -264,7 +262,7 @@
 <!-- Commodity Find Form -->
 <tipcommodityfindform lang='vm.vari[0]' pagescope='vm' ></tipcommodityfindform>
 
-<!-- Commodity Find Form -->
+<!-- Part Number Find Form -->
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>
 
 <!-- ProcessCode Find Form -->
