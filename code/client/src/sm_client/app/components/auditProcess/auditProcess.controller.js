@@ -390,7 +390,7 @@ class AuditProcessController extends ComponentController{
 
     viewReverseButton(){
         let canReverse = false;
-        if(this.domain.getAuditList().length > 0){
+        if(this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null){
             if(this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false){
                 if(this.domain.getSelectedListRow().auditStatus == "C" || this.domain.getSelectedListRow().auditStatus == "S"){
                     canReverse = true;
