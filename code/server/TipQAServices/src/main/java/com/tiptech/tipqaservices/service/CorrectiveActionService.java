@@ -1370,31 +1370,40 @@ public class CorrectiveActionService {
                 return response;
             }
         }
-        if(req.getLoginid().equals(req.getResponsibleForAppr())){
+        if (req.getLoginid().equals(req.getResponsibleForAppr())){
+            /** Handles the scenario where the approver is same as the person logged in */
             response.setIsValid(true);
-        }else{  
+        } else {  
+        
             
-        // Get Approval List base on login and BU
-        List<AcIdSecgrpRel> securityGrp1  = userDAO.getSecurityGrp(req.getLoginid(), req.getBusinessUnit());
-        List<String> securityGrpList1 = new ArrayList();
-        for(int i=0; i<securityGrp1.size(); i++){
-            securityGrpList1.add(securityGrp1.get(i).getSecurityGroup());
-        }
-        List<GSecToApprGrp> approvalGrp1  = userDAO.getApprovalGrp(securityGrpList1, req.getBusinessUnit());
-        List<String> approvalGrpList1 = new ArrayList();
-        for(int i=0; i<approvalGrp1.size(); i++){
-            approvalGrpList1.add(approvalGrp1.get(i).getApprovalGroup());
+            List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp(req.getLoginid(), req.getBusinessUnit());
+            List<String> allowedSecurityGroupList = new ArrayList<>();
+            Set<String> allowedApprovalGroupsSet = new HashSet<>();
+            if(loginIdToSecurityGrpList != null) {
+                loginIdToSecurityGrpList.forEach((loginIdToSecurityGrp) -> {
+                    allowedSecurityGroupList.add(loginIdToSecurityGrp.getSecurityGroup());
+                });
+            }
+            if(!allowedSecurityGroupList.isEmpty()) {
+                List<GSecToApprGrp> securityGrpToApprovalGrpList  = userDAO.getApprovalGrp(allowedSecurityGroupList, req.getBusinessUnit());
+                if(securityGrpToApprovalGrpList != null) {
+                    securityGrpToApprovalGrpList.forEach((securityGrpToApprovalGrp) -> {
+                        allowedApprovalGroupsSet.add(securityGrpToApprovalGrp.getApprovalGroup());
+                    });
+                }
+            }
+            if(allowedApprovalGroupsSet.contains(req.getResponsibleForAppr())) {
+                /** Handles the case where the logged in user has authority to approve based on security group and approval group relations */
+                response.setIsValid(true);
+            } else {
+                Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList(req.getBusinessUnit()), req.getResponsibleForAppr());
+                if(allowedLoginIdsForApproval != null && allowedLoginIdsForApproval.contains(req.getLoginid())) {
+                    /** Handles the case where the logged in user has authority to approve based on approval group to login relation */
+                    response.setIsValid(true);
+                }
+            }
         }
         
-        // Get Approval List base on Responsible For Approval and BU
-        List<AcIdSecgrpRel> securityGrp2  = userDAO.getSecurityGrp(req.getResponsibleForAppr(), req.getBusinessUnit());
-        
-            if(securityGrp2.isEmpty()){
-               response.setIsValid(approvalGrpList1.contains(req.getResponsibleForAppr()));
-            }else{
-                response.setIsValid(false);       
-            }      
-        }
         return response;
     }
     
