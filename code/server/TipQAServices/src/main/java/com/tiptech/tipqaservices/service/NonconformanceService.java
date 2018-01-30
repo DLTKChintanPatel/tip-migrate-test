@@ -251,6 +251,9 @@ public class NonconformanceService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDao;
+    
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{          
@@ -2549,6 +2552,10 @@ public class NonconformanceService {
                             NcAppr ncAppr = new NcAppr();
                             ncAppr.setNcsn(aNonconformance.getNcsn());
                             ncAppr.setPresp(approvalGroups.get(i).getApprovalGroup());
+                            if(approvalGroups.get(i).getDisposition() != null){
+                               GDispCodes gDispositionCode = dispositionCodesDao.getDisposition(approvalGroups.get(i).getDisposition(), aNonconformance.getBusinessUnit());
+                               ncAppr.setMarkNoNaAppr(gDispositionCode.getMarkNoNaAppr());
+                            }
                             ncAppr.setRevision(aNonconformance.getNcRev());
                             ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
                             ncAppr.setAsmntOrder(approvalGroups.get(i).getAsmntOrder());
@@ -2612,10 +2619,13 @@ public class NonconformanceService {
         aNonconformance.setNcStatus("WCL");
         //Set next escalation date
         if(ncTypeHistObj.getEscNotifyWcl()!= null){
-            Date nextEscDate = this.addDates(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWcl(), aNonconformance.getBusinessUnit());
+             Date nextEscDate = nextDateInRange.getNextDateInRange(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWcl(), aNonconformance.getBusinessUnit());
             if (nextEscDate.compareTo(aNonconformance.getNcDateCreat()) == 0) {
                 nextEscDate = dateUtils.addDay(nextEscDate, ncTypeHistObj.getEscNotifyWcl());
             }
+            if (nextEscDate.compareTo(aNonconformance.getNcDateCreat()) == 0) {
+                nextEscDate = dateUtils.addDay(nextEscDate, ncTypeHistObj.getEscNotifyWcl());  
+            } 
             aNonconformance.setNextEscDate(nextEscDate);
         }
         //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
@@ -3435,6 +3445,7 @@ public class NonconformanceService {
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();        
         List<NcAppr> approvalList = nonconformanceDAO.getNcApprovals(req.getNcsn(), req.getBusinessUnit());
+        boolean isUpdate = false;
         if(StringHelper.isNullorEmpty(req.getGroupId())){
             response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
             return response;
@@ -3451,6 +3462,7 @@ public class NonconformanceService {
         ncAppr.setRevision(nonconform.getNcRev());
         if(req.getNA() != null){
             ncAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+            isUpdate = true;
         }
         ncAppr.setApprovedby(req.getNcWhoResp());
         ncAppr.setNA(req.getNA());
@@ -3458,6 +3470,10 @@ public class NonconformanceService {
         ncAppr.setBusinessUnit(nonconform.getBusinessUnit());
         ncAppr.setAsmntOrder(req.getAsmntOrder());
         nonconformanceDAO.saveNcAppr(ncAppr);
+        if(isUpdate){
+            assignToNextApproval(req, nonconform, req.getBusinessUnit());
+            this.updateNc(nonconform, "");
+        }
         response.setNcRecord(nonconform);
         response.setIsCreateApprovalGroup(Boolean.TRUE);
         return response;
@@ -3468,6 +3484,11 @@ public class NonconformanceService {
         Nonconform ncRecord = null;
         ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         BeanUtils.copyProperties(req.getNcRecord(),ncRecord);
+        if(req.getApprovalMtsn() == null){
+            Integer zero = 0;
+            long mtsn = zero.longValue();
+            req.setApprovalMtsn(mtsn);
+        }
         ncRecord.setApprovalMtsn(memoService.saveMemo("NC", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
         nonconformanceDAO.updateNonconformance(ncRecord);
         response.setNcRecord(ncRecord);
@@ -3483,14 +3504,14 @@ public class NonconformanceService {
         return response;
     }
     
-    private void assignToNextApproval(NcProcessToNextStatusRequestDTO request, Nonconform ncRecord, List<String> businessUnitList) throws Exception {
+    private void assignToNextApproval(NcProcessToNextStatusRequestDTO request, Nonconform ncRecord, String businessUnit) throws Exception {
         List<NcAppr> approvalGroups = nonconformanceDAO.getNcApprovals(request.getNcsn(), request.getBusinessUnit());
-//        NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
-//        for(NcAppr apprList : approvalGroups){
-//            if(apprList.getDatetimeAppr() == null){
-//                reassignNc(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp());
-//                break;
-//            }
-//        }
+        NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnit);
+        for(NcAppr apprList : approvalGroups){
+            if(apprList.getDatetimeAppr() == null){
+                reassignNc(ncRecord, request.getBusinessUnit(), ncTypeObj, apprList.getPresp());
+                break;
+            }
+        }
     }
 }            

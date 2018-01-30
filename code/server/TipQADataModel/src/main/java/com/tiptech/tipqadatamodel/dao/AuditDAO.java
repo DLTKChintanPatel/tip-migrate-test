@@ -1486,8 +1486,9 @@ public class AuditDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("amsn", amsn);
         query.setParameter("businessUnit", businessUnit);
-        
-        long result = (Long) query.uniqueResult();
+        //(BigDecimal)temp[3]).longValueExact() : 0
+        BigDecimal temp = (BigDecimal) query.uniqueResult();
+        long result = temp.longValue();
         
         return result;
     }

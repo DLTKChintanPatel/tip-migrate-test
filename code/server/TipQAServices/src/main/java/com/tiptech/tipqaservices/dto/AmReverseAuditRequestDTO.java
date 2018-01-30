@@ -12,8 +12,6 @@ package com.tiptech.tipqaservices.dto;
 
 public class AmReverseAuditRequestDTO {
     
-    private String conditions;
-    private String queryType;
     private long amsn;
     private String businessUnit;
     private String loginId; 
@@ -25,22 +23,6 @@ public class AmReverseAuditRequestDTO {
 
     public void setClearReview(boolean clearReview) {
         this.clearReview = clearReview;
-    }
-
-    public String getConditions() {
-        return conditions;
-    }
-
-    public void setConditions(String conditions) {
-        this.conditions = conditions;
-    }
-
-    public String getQueryType() {
-        return queryType;
-    }
-
-    public void setQueryType(String queryType) {
-        this.queryType = queryType;
     }
 
     public long getAmsn() {

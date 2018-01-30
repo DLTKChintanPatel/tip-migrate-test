@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -49,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
@@ -225,6 +227,12 @@ public class CorrectiveActionService {
     
     @Autowired
     private AuditDAO auditDAO;
+    
+    @Autowired
+    private UserService userService;
+    
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -1311,6 +1319,7 @@ public class CorrectiveActionService {
     public CaProcessResponseDTO createNewCAApproval(CaProcessRequestDTO req) throws Exception{
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         CaProcessResponseDTO response = new CaProcessResponseDTO(); 
+        boolean isUpdate = false;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<CaAppr> approvalList = correctiveActionDAO.getCaApprovals(req.getCasn(), req.getBusinessUnit());
         if(StringHelper.isNullorEmpty(req.getGroupId())){
@@ -1329,6 +1338,7 @@ public class CorrectiveActionService {
         caAppr.setRevision(correctObj.getCaRev());
         if(req.getNA() != null){
             caAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+            isUpdate = true;
         }
         caAppr.setApprovedby(req.getCaWhoResp());
         caAppr.setNA(req.getNA());
@@ -1336,7 +1346,10 @@ public class CorrectiveActionService {
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
         caAppr.setAsmntOrder(req.getAsmntOrder());
         correctiveActionDAO.saveCaAppr(caAppr);
-        assignToNextApproval(req, correctObj, businessUnitList);
+        if(isUpdate){
+            assignToNextApproval(req, correctObj, businessUnitList);
+            correctiveActionDAO.updateCaRecord(correctObj);
+        }
         response.setCaRecord(correctObj);
         return response;
     }
@@ -1358,43 +1371,63 @@ public class CorrectiveActionService {
         //Need to update loging validation once we have add code for validating loging with the password. curruntly, we are only looking the logingId.
         if(req.getPasswd() != null){
             AcIds acIds = businessUnitDAO.getAcIds(req.getLoginid());
-            if (acIds == null ) {
+            
+            if (acIds == null || !req.getLoginid().equals(req.getResponsibleForAppr())) {
                 response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
                 response.setIsValid(false);
                 return response;
-            }else if(req.getLoginid().equals(req.getResponsibleForAppr())){
-                response.setIsValid(true);
-                return response;
-            }else{
+            } else if(!"A".equals(acIds.getRStatus())){   //Uncomment below line one password verification is done
+//            } else if(!"A".equals(acIds.getRStatus()) || !userService.validate(req.getLoginid(), req.getPasswd(), acIds)){
+                response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
                 response.setIsValid(false);
+                businessUnitDAO.setLoginSuccess(req.getLoginid(), false);
                 return response;
             }
-        }
-        if(req.getLoginid().equals(req.getResponsibleForAppr())){
-            response.setIsValid(true);
-        }else{  
             
-        // Get Approval List base on login and BU
-        List<AcIdSecgrpRel> securityGrp1  = userDAO.getSecurityGrp(req.getLoginid(), req.getBusinessUnit());
-        List<String> securityGrpList1 = new ArrayList();
-        for(int i=0; i<securityGrp1.size(); i++){
-            securityGrpList1.add(securityGrp1.get(i).getSecurityGroup());
+            GSetup gSetup = gSetupDAO.getGSetup();
+            if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
+                response.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
+                response.setIsValid(false);
+                return response;
+            } 
+            businessUnitDAO.setLoginSuccess(req.getLoginid(), true); // need to update table on successful login
+            response.setIsValid(true);
+            return response;
         }
-        List<GSecToApprGrp> approvalGrp1  = userDAO.getApprovalGrp(securityGrpList1, req.getBusinessUnit());
-        List<String> approvalGrpList1 = new ArrayList();
-        for(int i=0; i<approvalGrp1.size(); i++){
-            approvalGrpList1.add(approvalGrp1.get(i).getApprovalGroup());
+        if (req.getLoginid().equals(req.getResponsibleForAppr())){
+            /** Handles the scenario where the approver is same as the person logged in */
+            response.setIsValid(true);
+        } else {  
+        
+            
+            List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp(req.getLoginid(), req.getBusinessUnit());
+            List<String> allowedSecurityGroupList = new ArrayList<>();
+            Set<String> allowedApprovalGroupsSet = new HashSet<>();
+            if(loginIdToSecurityGrpList != null) {
+                loginIdToSecurityGrpList.forEach((loginIdToSecurityGrp) -> {
+                    allowedSecurityGroupList.add(loginIdToSecurityGrp.getSecurityGroup());
+                });
+            }
+            if(!allowedSecurityGroupList.isEmpty()) {
+                List<GSecToApprGrp> securityGrpToApprovalGrpList  = userDAO.getApprovalGrp(allowedSecurityGroupList, req.getBusinessUnit());
+                if(securityGrpToApprovalGrpList != null) {
+                    securityGrpToApprovalGrpList.forEach((securityGrpToApprovalGrp) -> {
+                        allowedApprovalGroupsSet.add(securityGrpToApprovalGrp.getApprovalGroup());
+                    });
+                }
+            }
+            if(allowedApprovalGroupsSet.contains(req.getResponsibleForAppr())) {
+                /** Handles the case where the logged in user has authority to approve based on security group and approval group relations */
+                response.setIsValid(true);
+            } else {
+                Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList(req.getBusinessUnit()), req.getResponsibleForAppr());
+                if(allowedLoginIdsForApproval != null && allowedLoginIdsForApproval.contains(req.getLoginid())) {
+                    /** Handles the case where the logged in user has authority to approve based on approval group to login relation */
+                    response.setIsValid(true);
+                }
+            }
         }
         
-        // Get Approval List base on Responsible For Approval and BU
-        List<AcIdSecgrpRel> securityGrp2  = userDAO.getSecurityGrp(req.getResponsibleForAppr(), req.getBusinessUnit());
-        
-            if(securityGrp2.isEmpty()){
-               response.setIsValid(approvalGrpList1.contains(req.getResponsibleForAppr()));
-            }else{
-                response.setIsValid(false);       
-            }      
-        }
         return response;
     }
     
