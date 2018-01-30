@@ -738,7 +738,7 @@ class AuditIdentificationController extends AuditProcessController {
                     auditStatus: "W",
                     businessUnit: this.userData.businessUnit,
                     supplier: this.userData.restrictSupplier,
-                    siteCode: this.userData.restrictedSupplierSite
+                    siteCode: this.userData.restrictedSupplierSite,
                 },
                 objCommentText:"",
                 commCodeTabVisible: auditType.showTabCommCode,
@@ -1007,6 +1007,11 @@ class AuditIdentificationController extends AuditProcessController {
                     this.auditIdentificationData = data.auditIdentificationData
                     this.bindDataToScreen(data.auditIdentificationData);
                     this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
+                    let auditList = this.domain.getAuditList();
+                    auditList.push(data.auditIdentificationData.amRecord);
+                    this.domain.setAuditList(auditList);
+                    this.setRecord(data.auditIdentificationData.amRecord);
+                    this.domain.currentAuditRecordIndex = (this.domain.getAuditList().length) - 1;
                 }
             })
         }

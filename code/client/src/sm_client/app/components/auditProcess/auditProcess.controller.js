@@ -81,7 +81,7 @@ class AuditProcessController extends ComponentController{
         let disableDelete = true;
         let params = this.domain.getAmPwadmin();
         let selectedRow = this.domain.getSelectedListRow();
-        if(!this.isAmSchedulingDisabled){
+        if(!this.isAmSchedulingDisabled && this.domain.getSelectedListRow()){
             if(params.alwDelStatWa == "T" && selectedRow.auditStatus == "W"){
                 disableDelete = false;
             }
@@ -118,6 +118,22 @@ class AuditProcessController extends ComponentController{
                 }
 
             });
+    }
+
+    schedulingAllowed(){
+        let allowScheduling = false;
+        if(!this.isAmSchedulingDisable && this.domain.getAuditList().length > 0){
+            allowScheduling = true;
+        }
+        return allowScheduling;
+    }
+
+    allowNav(){
+        let allowNav = false;
+        if(this.domain.getAuditList().length > 0){
+            allowNav = true;
+        }
+        return allowNav;
     }
 
     reactivateAudit(){
@@ -225,40 +241,42 @@ class AuditProcessController extends ComponentController{
         let selectedRow = dataGrid.getSelectedRowsData();
 
         let newAuditParams = {
-            amsn: null,
-            assignedTo: null,
-            assignedToName: null,
-            auditApproved: null,
-            auditPerformedBy: null,
-            auditStatus: null,
-            auditType: selectedRow[0].auditTypeCode,
-            auditTypeRev: selectedRow[0].typeRev,
-            auditperformedByName: null,
-            businessUnit: this.userData.businessUnit,
-            contract: null,
-            customerName: null,
-            customerNumber: null,
-            dateApproved: null,
-            dateCompleted: null,
-            dateStarted: null,
-            factoryCode: null,
-            inspBy: null,
-            inspByName: null,
-            isAuditViewOnly: false,
-            location: null,
-            passFail: null,
-            priorityRating: null,
-            programCode: null,
-            project: null,
-            revision: 0,
-            scheduleComments: null,
-            scheduledDate: null,
-            siteCode: null,
-            summary: null,
-            supplier: null,
-            supplierName: null,
-            toBeAudited: null,
-            toBeAuditedName: null,
+            auditDTO:{
+                amsn: null,
+                assignedTo: null,
+                assignedToName: null,
+                auditApproved: null,
+                auditPerformedBy: null,
+                auditStatus: null,
+                auditType: selectedRow[0].auditTypeCode,
+                auditTypeRev: selectedRow[0].typeRev,
+                auditperformedByName: null,
+                businessUnit: this.userData.businessUnit,
+                contract: null,
+                customerName: null,
+                customerNumber: null,
+                dateApproved: null,
+                dateCompleted: null,
+                dateStarted: null,
+                factoryCode: null,
+                inspBy: null,
+                inspByName: null,
+                isAuditViewOnly: false,
+                location: null,
+                passFail: null,
+                priorityRating: null,
+                programCode: null,
+                project: null,
+                revision: 0,
+                scheduleComments: null,
+                scheduledDate: null,
+                siteCode: null,
+                summary: null,
+                supplier: null,
+                supplierName: null,
+                toBeAudited: null,
+                toBeAuditedName: null,
+            }
 
         };
 
@@ -277,10 +295,9 @@ class AuditProcessController extends ComponentController{
 
         this.setHeaderInfo(header, this.Scope);
         
-
-
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.$state.go('app.auditprocess.auditidentification', newAuditParams);
+        this.$state.go('app.auditprocess.auditidentification', newAuditParams, {reload:true});
+        // this.$state.go('app.auditprocess.auditidentification', newAuditParams);
 
     }
 
@@ -443,6 +460,11 @@ class AuditProcessController extends ComponentController{
 
         });
 
+    }
+
+    cancelChanges(){
+        this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+        this.scope.$broadcast('AM_RECORD_CHANGED');
     }
 
 
