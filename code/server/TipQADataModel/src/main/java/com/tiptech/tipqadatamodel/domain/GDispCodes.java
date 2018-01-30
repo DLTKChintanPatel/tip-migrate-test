@@ -20,6 +20,7 @@ public class GDispCodes  implements java.io.Serializable {
      private String promptForConfigUpdate;
      private String deviceHistoryCheck;
      private String useForRework;
+     private String markNoNaAppr;
 
     public GDispCodes() {
     }
@@ -128,8 +129,13 @@ public class GDispCodes  implements java.io.Serializable {
         this.useForRework = useForRework;
     }
 
+    public String getMarkNoNaAppr() {
+        return markNoNaAppr;
+    }
 
-
+    public void setMarkNoNaAppr(String markNoNaAppr) {
+        this.markNoNaAppr = markNoNaAppr;
+    }
 
 }
 
