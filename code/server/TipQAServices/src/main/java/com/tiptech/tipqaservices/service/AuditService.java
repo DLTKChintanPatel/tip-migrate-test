@@ -820,13 +820,7 @@ public class AuditService {
         Long amsn = amRecord.getAmsn();
         List<Correct> caRecordsList = correctiveActionDAO.getListOfGeneratedLinkedCAsBasedOnModule("AM", amsn, userInfo.getBusinessUnit());
         
-        List<GSkillsToEmp> gSkillsToEmp = userDao.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit());
-        List<GSkillsToEmpDTO> empSkillList = new ArrayList<>();
-        for(GSkillsToEmp skill: gSkillsToEmp){
-            GSkillsToEmpDTO gSkillDto = new GSkillsToEmpDTO();
-            PropertyHelper.copyProperties(skill, gSkillDto);
-            empSkillList.add(gSkillDto);
-        }
+        List<String> empSkillList = userDao.getSkillsForModule(userInfo.getLoginId(), userInfo.getBusinessUnit(), "AM");
         SavedCriteriaListResponseDTO response = new SavedCriteriaListResponseDTO();
         response.setCriteriaDetailsResponseListDTO(criteriaList); 
         response.setPassFailCodesListDTO(pfCodes);

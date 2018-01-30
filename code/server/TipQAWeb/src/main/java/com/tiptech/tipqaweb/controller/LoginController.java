@@ -5,10 +5,8 @@ import java.io.FilenameFilter;
 import java.io.FileInputStream;
 import java.util.Enumeration;
 import java.util.Properties;
-import java.util.Locale;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
@@ -17,35 +15,29 @@ import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryGetDataDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
+import com.tiptech.tipqaservices.dto.UserModuleSkillsRequestDTO;
+import com.tiptech.tipqaservices.dto.UserModuleSkillsResponseDTO;
 import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 //import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaweb.security.TipAuthenticationProvider;
 import com.tiptech.tipqaweb.security.TipUser;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
-import java.util.logging.Level;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
-import org.opensaml.xml.util.XMLHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -53,12 +45,9 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.saml.SAMLCredential;
-import org.springframework.security.saml.util.SAMLUtil;
-import org.springframework.security.web.authentication.WebAuthenticationDetails;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -71,14 +60,11 @@ public class LoginController {
     final static Logger logger = LogManager.getLogger(LoginController.class);
 
     @Autowired
-    private UserService userService;
-    
-  //  @Autowired
-  //  private SrAgentService srAgentService;
-    
-    @Autowired
     private ServletContext context;
     
+    @Autowired
+    private UserService userService;
+       
     public LoginController() {
     }
     
@@ -458,7 +444,7 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/setDefaultBU", method = RequestMethod.PUT)
-    public setDefaultBUResponseDTO setDeafaultBU(@RequestBody setDefaultBURequestDTO defaultBURequestDTO) {
+    public setDefaultBUResponseDTO setDefaultBU(@RequestBody setDefaultBURequestDTO defaultBURequestDTO) {
         try {
             setDefaultBUResponseDTO resp = userService.setDefaultBU(defaultBURequestDTO);
             return resp;
@@ -469,6 +455,23 @@ public class LoginController {
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+    }
+    
+    @RequestMapping(value = "/getSkillsForModule", method = RequestMethod.PUT)
+    public UserModuleSkillsResponseDTO getSkillsForModule(@RequestBody UserModuleSkillsRequestDTO req) {
+        UserModuleSkillsResponseDTO response = null;
+        try {
+            response = userService.getSkillsForModule(req);
+            
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            e.printStackTrace();
+            response = new UserModuleSkillsResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        
+        return response;
     }
     
     @RequestMapping(value = "/getBUObj", method = RequestMethod.PUT)
