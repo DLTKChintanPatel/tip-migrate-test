@@ -108,10 +108,12 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.commons.lang.ArrayUtils;
@@ -1493,7 +1495,7 @@ public class CorrectiveActionService {
                     }
                     correctObj.setNextEscDate(nextEscDate);
                 }
-                createEmail(correctObj, businessUnit);
+                createEmail(userInfo.getLoginId(), correctObj, businessUnit); //ASSIGN
             }
             if("WA".equals(correctObj.getCaStatus())){
                 correctObj.setLastEscLoginid(null);
@@ -1508,28 +1510,13 @@ public class CorrectiveActionService {
                     correctObj.setNextEscDate(nextEscDate);
                 }               
                 
-                List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(assignedTo, buList, "CA");
-                if(recordList != null){
-                    for(int i=0; i< recordList.size(); i++){                    
-                        AcIds loginAlias = businessUnitDAO.getAcIds(recordList.get(i).getLoginid());
-                        if("T".equals(loginAlias.getReceiveCaEmail())){
-                            emailService.createEmailRecord(correctObj.getCanumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
-                              loginAlias.getLoginid(), businessUnit, null, null, 
-                              null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
-                              correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
-                              false,"", "", "");
-                        }
+                Set loginIdsToNotify = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.APPROVALS, buList, assignedTo);
+                if (loginIdsToNotify != null) {
+                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
+                    while(loginIdsToNotifyIter.hasNext()) {
+                        createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
                     }
-                }else{
-                    AcIds loginAlias = businessUnitDAO.getAcIds(assignedTo);
-                    if("T".equals(loginAlias.getReceiveCaEmail())){
-                        emailService.createEmailRecord(correctObj.getCanumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
-                          loginAlias.getLoginid(), businessUnit, null, null, 
-                          null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
-                          correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
-                          false,"", "", "");
-                    }
-                }   
+                }
             }
             if("WFL".equals(correctObj.getCaStatus())){
                 Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
@@ -1541,7 +1528,14 @@ public class CorrectiveActionService {
                     }
                     correctObj.setNextEscDate(nextEscDate);
                 }
-                createEmail(correctObj, businessUnit);       
+                //createEmail(userInfo.getLoginId(), correctObj, businessUnit);  //ASSIGN     
+                Set loginIdsToNotify = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.ASSIGN, buList, assignedTo);
+                if (loginIdsToNotify != null) {
+                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
+                    while(loginIdsToNotifyIter.hasNext()) {
+                        createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
+                    }
+                }
             }
             if("WCL".equals(correctObj.getCaStatus())){
                 Integer escNotifyWCL = caTypeObj.getEscNotifyWcl();
@@ -1553,16 +1547,23 @@ public class CorrectiveActionService {
                     }
                     correctObj.setNextEscDate(nextEscDate);
                 }
-                createEmail(correctObj, businessUnit);
+                //createEmail(userInfo.getLoginId(), correctObj, businessUnit);  //ASSIGN     
+                Set loginIdsToNotify = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.ASSIGN, buList, assignedTo);
+                if (loginIdsToNotify != null) {
+                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
+                    while(loginIdsToNotifyIter.hasNext()) {
+                        createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
+                    }
+                }
             }
         }
        
     }
     
-    private void createEmail(Correct correctObj, String businessUnit) throws Exception{
-        
+    private void createEmail(String loginId, Correct correctObj, String businessUnit) throws Exception{
+
         emailService.createEmailRecord(correctObj.getCanumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
-            userInfo.getLoginId(), businessUnit, null, null, 
+            loginId, businessUnit, null, null, 
             null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
             correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
             false,"", "", "");
@@ -1725,7 +1726,7 @@ public class CorrectiveActionService {
         for(AmResult amResult: request.getAmResultList()){
             amResult.setCaNumber(response.getCaResults().getCanumber());
             amResult.setRevision(amResult.getRevision() + 1);
-            auditDAO.updateAmResult(amResult);
+            auditDAO.updateAmResult(amResult, false);
         }
         return response;
     }
@@ -1754,5 +1755,114 @@ public class CorrectiveActionService {
         List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(finalCaTypes, buList);
         response.setCaTypes(caTypes);
         return response;
+    }
+    
+
+    public enum EMAIL_TYPE {
+        WARN_USER, ASSIGN, APPROVALS, ESCALATION
+    };
+
+    public enum MODULE_NAME {
+        AM, CA, NC, RI, SI
+    };
+
+    /**
+     * This method returns the list of login id's that need email notification.
+     * @param moduleName
+     * @param emailType
+     * @param buList
+     * @param approvalGrpOrLoginId
+     * @return 
+     */
+    public Set<String> getLoginIdsForNotification(MODULE_NAME moduleName, EMAIL_TYPE emailType, List<String> buList, String approvalGrpOrLoginId) {
+        Set<String> emailAddressesToNotify = new HashSet<String>();
+
+        if (moduleName != null && emailType != null && buList != null && approvalGrpOrLoginId != null) {
+
+            List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(approvalGrpOrLoginId, buList, moduleName.toString());
+            if (approvalGroupsToLoginIdRelation != null && approvalGroupsToLoginIdRelation.size() > 0) {
+                /**
+                 * Logic to handle approval groups
+                 */
+                for (GApprGroupsToLoginRel apprGroupsToLoginRelation : approvalGroupsToLoginIdRelation) {
+                    switch (emailType) {
+                        case WARN_USER:
+                        case ASSIGN:
+                            if ("T".equals(apprGroupsToLoginRelation.getUseAsPrimary())) {
+                                String loginIdToNotify = getLoginIdToNotify(moduleName, apprGroupsToLoginRelation.getLoginid());
+                                if (loginIdToNotify != null) {
+                                    emailAddressesToNotify.add(loginIdToNotify);
+                                }
+                            }
+                            break;
+                        case APPROVALS:
+                            if ("T".equals(apprGroupsToLoginRelation.getAppliesToApprovals())) {
+                                String loginIdToNotify = getLoginIdToNotify(moduleName, apprGroupsToLoginRelation.getLoginid());
+                                if (loginIdToNotify != null) {
+                                    emailAddressesToNotify.add(loginIdToNotify);
+                                }
+                            }
+                            break;
+                        case ESCALATION:
+                            if ("T".equals(apprGroupsToLoginRelation.getUseAsEscalation())) {
+                                String loginIdToNotify = getLoginIdToNotify(moduleName, apprGroupsToLoginRelation.getLoginid());
+                                if (loginIdToNotify != null) {
+                                    emailAddressesToNotify.add(loginIdToNotify);
+                                }
+                            }
+                            break;
+                        default:
+                            throw new IllegalStateException("Unsupported email type :" + emailType);
+
+                    }
+                }
+
+            } else {
+                /**
+                 * Logic to handle login id
+                 */
+                String loginIdToNotify = getLoginIdToNotify(moduleName, approvalGrpOrLoginId);
+                if (loginIdToNotify != null) {
+                    emailAddressesToNotify.add(loginIdToNotify);
+                }
+            }
+
+        }
+        return emailAddressesToNotify;
+    }
+
+    private String getLoginIdToNotify(MODULE_NAME moduleName, String loginIdToCheckForNotification) {
+        AcIds acidsRec = businessUnitDAO.getAcIds(loginIdToCheckForNotification);
+        String loginIdToNotify = null;
+        if (acidsRec != null) {
+            switch (moduleName) {
+                case AM:
+                    if ("T".equals(acidsRec.getReceiveAmEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case CA:
+                    if ("T".equals(acidsRec.getReceiveCaEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case NC:
+                    if ("T".equals(acidsRec.getReceiveNcEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case RI:
+                case SI:
+                    if ("T".equals(acidsRec.getReceiveRiEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                default:
+                    throw new IllegalStateException("Unsupported module name :" + moduleName.toString());
+
+            }
+
+        }
+        return loginIdToNotify;
     }
 }
