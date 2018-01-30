@@ -35,5 +35,10 @@
     <!--<div class="fixed-footer-button" >
         <button class="btn btn-primary btn-md" type="button" name="button">Save Configuration</button>
     </div>-->
+    <div class="fixed-footer-button">
+        <div class="div-display-inline" ng-hide="!vm.viewReverseButton()">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickReverse()">{{vm.vari[0].REVERSE}}</button>
+        </div>
+    </div>
 </div>
 

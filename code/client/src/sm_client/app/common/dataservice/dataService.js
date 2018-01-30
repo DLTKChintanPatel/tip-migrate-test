@@ -1166,6 +1166,10 @@ class DataService {
         return this.doPut('audit/reactivateScheduledAudit', params);
     }
 
+    reverseAudit(params){
+        return this.doPut('audit/reverseAudit', params);
+    }
+
     // Audit Scheduling Server Calls
     auditSchedulingQuery(params){
         return this.doPut('audit/amSchedulingGetList', params);        

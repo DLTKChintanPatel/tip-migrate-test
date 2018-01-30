@@ -37,6 +37,10 @@ class AuditProcessService {
         return this.dataService.getAuditSchedulingTypeSelect(request).then(result => result.data);
     }
 
+    reverseAudit(request){
+        return this.dataService.reverseAudit(request).then(result => result.data);
+    }
+
     getAmTypeListGridColumns(lang){
         let columns = [
            {            
