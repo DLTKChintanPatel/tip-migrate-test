@@ -213,7 +213,7 @@ public class CriteriaDAO extends BaseDAO{
         return siComnPgrpCrit;
     }
        
-    public  List<RiCriteria> getSpecificCritForSourceInspection(List<String> businessUnits, String supplier, String partNumber, long poLine, String poNumber, String partRevision, String ignorePartRev){
+    public List<RiCriteria> getSpecificCritForSourceInspection(List<String> businessUnits, String supplier, String partNumber, long poLine, String poNumber, String partRevision, String ignorePartRev){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiCriteria.class);
         
@@ -234,7 +234,7 @@ public class CriteriaDAO extends BaseDAO{
         return siSuppRecord;
     }
     
-    public  List<AmCriteria> getSpecificCritForAudit(String businessUnit,String supplier, String siteCode, String location, String auditType, List<String> partNumbers){
+    public List<AmCriteria> getSpecificCritForAudit(List<String> businessUnits, String supplier, String siteCode, String location, String auditType, List<String> partNumbers){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT * \n");
         sql.append(" FROM AM_CRITERIA \n");
@@ -243,7 +243,7 @@ public class CriteriaDAO extends BaseDAO{
             sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) or ");
         }
         sql.append(" (AM_CRITERIA.AUDIT_TYPE is null)  or  (AM_CRITERIA.AUDIT_TYPE = '')) ");
-        sql.append(" AND BUSINESS_UNIT = :businessUnit AND \n");
+        sql.append(" AND BUSINESS_UNIT = :businessUnits AND \n");
 
         if(!isNullorEmpty(supplier)){
             sql.append(" ((AM_CRITERIA.SUPPLIER = :supplier ");
@@ -255,7 +255,7 @@ public class CriteriaDAO extends BaseDAO{
         else{
             sql.append("( ");
         }
-        sql.append(" (AM_CRITERIA.SUPPLIER is null)  or  (AM_CRITERIA.SUPPLIER = '')) AND");
+        sql.append(" (AM_CRITERIA.SUPPLIER is null) or (AM_CRITERIA.SUPPLIER = '')) AND");
 
         if(!isNullorEmpty(siteCode)){
             sql.append(" ((AM_CRITERIA.SITE_CODE = :siteCode) or ");
@@ -287,7 +287,7 @@ public class CriteriaDAO extends BaseDAO{
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnits", businessUnits);
         query.setParameter("auditType", auditType);
         if(!isNullorEmpty(supplier)){
             query.setParameter("supplier", supplier);

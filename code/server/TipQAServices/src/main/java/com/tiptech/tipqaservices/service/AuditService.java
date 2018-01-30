@@ -1784,21 +1784,21 @@ public class AuditService {
         List<AmResult> amResultCriteriaList = new ArrayList<>();
         List<AmCommCrit> pgrpToCommonCritList = new ArrayList();
         List<AmCommCrit> commodityToCommonCritList = new ArrayList();
-        List<AmCommCrit> auditTypeToCommonCritList = new ArrayList();
         List<AmCommCrit> processToCommonCritList = new ArrayList();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        AmType amType = auditDAO.getAmType(request.getAuditType(), request.getTypeRev(), businessUnitList);
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        AmType amType = auditDAO.getAmType(request.getAuditType(), request.getTypeRev(), businessUnits);
         
         String critType = "Specific";
         String criteriaAssociationType = "specific";
-        List<AmAuditToPartNumTabDTO> partNumTabDataList = null;
+        List<AmAuditToPartNumTabDTO> partNumTabDataList;
         List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(request.getAmsn(), request.getBusinessUnit());
         partNumTabDataList = loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
         List<String> partNumberList = new ArrayList<>();
         for(AmAuditToPartNumTabDTO record: partNumTabDataList){
             partNumberList.add(record.getPartNumber());
         }
-        List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode(), request.getLocationCode(), request.getAuditType(), partNumberList);
+        List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(businessUnits, request.getSupplier(), request.getSiteCode(), request.getLocationCode(), request.getAuditType(), partNumberList);
         amResultCriteriaList.addAll(transformSpecificCriteriasInAmResultCriterias(specificCriteriaList, critType, request, amType, criteriaAssociationType));
         
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(request.getAmsn(), request.getBusinessUnit());
@@ -1838,7 +1838,7 @@ public class AuditService {
         
 //        List<AmAuditToCrit> auditTypeToCritDataList =  auditDAO.getAmAuditToCritTab(request.getBusinessUnit(), request.getAuditType());
 //        for(AmAuditToCrit auditTypeToCritData: auditTypeToCritDataList){
-            auditTypeToCommonCritList = criteriaDAO.getCriteriaByAuditTypeForAudit(request.getAuditType(), businessUnitList);
+        List<AmCommCrit> auditTypeToCommonCritList = criteriaDAO.getCriteriaByAuditTypeForAudit(request.getAuditType(), businessUnits);
 //        }
         
         critType = "Common";
