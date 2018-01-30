@@ -580,45 +580,68 @@ public class CorrectiveActionService {
         }
     }
     
-    public List<CaTaskPlanTemplateResponseDTO> getTaskPlanTemplate (CaTaskPlanTemplateRequestDTO request)throws Exception {       
+    public List<CaTaskPlanTemplateResponseDTO> getTaskPlanTemplate (CaTaskPlanTemplateRequestDTO request) throws Exception {       
+        CaTaskPlanTemplateResponseDTO temp;
+        List<CaTaskPlanTemplateLowerDTO> TaskPlanLower;
+        List<CaTaskPlanTemplateUpperDTO> CaTaskPlanTemplateUpperDTO;
         
         List<CaTypeTaskPlanTemplateDTO> CaTypeTaskPlanTemplateDTO = caTaskPlanDAO.getTypeTaskPlanTemplate(request.getCaType(), request.getBusinessUnit());
         
         List<CaTaskPlanTemplateResponseDTO> response = new ArrayList();
-        
-        if(CaTypeTaskPlanTemplateDTO.size() > 0){    
+        List<String> businessUnits;
+         
+        if (CaTypeTaskPlanTemplateDTO.size() > 0) {    
+            businessUnits = new ArrayList<>();
+            
             for(CaTypeTaskPlanTemplateDTO CaTypeTaskPlanTemplateDTO1 : CaTypeTaskPlanTemplateDTO){
-                List<CaTaskPlanTemplateUpperDTO> CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(CaTypeTaskPlanTemplateDTO1.getTemplateName(),CaTypeTaskPlanTemplateDTO1.getBusinessUnit());
+                //lgh - 1/29/2018: We only need the specific business unit from the CA Type associated template we are currently working with.
+                businessUnits.clear();
+                businessUnits.add(CaTypeTaskPlanTemplateDTO1.getBusinessUnit()); 
+                
+                CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(CaTypeTaskPlanTemplateDTO1.getTemplateName(), businessUnits);
+
                 for(CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO){
-                    CaTaskPlanTemplateResponseDTO temp = new CaTaskPlanTemplateResponseDTO();
-                    List<List<CaTaskPlanTemplateLowerDTO>>CaTaskPlanTemplateLowerDTOList = new ArrayList();
-                    List<CaTaskPlanTemplateLowerDTO> TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(),CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
+                    temp = new CaTaskPlanTemplateResponseDTO();
+                    
+                    TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
+                    
                     temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
                     temp.setTaskPlanTemplateLower(TaskPlanLower);
+                    
                     response.add(temp);
                 }               
             }
-        }else{
-            List<CaTaskPlanTemplateUpperDTO> CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(null,request.getBusinessUnit());
+        } else {
+            //lgh - 1/29/2018: We have no CA Type associated templates, so we need to find templates from the current business unit and any parent business unit.
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            
+            CaTaskPlanTemplateUpperDTO = caTaskPlanDAO.getTaskPlanTemplateUpper(null, businessUnits);
+            
             for (CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpperDTO1 : CaTaskPlanTemplateUpperDTO) {
-                CaTaskPlanTemplateResponseDTO temp = new CaTaskPlanTemplateResponseDTO();
-                List<CaTaskPlanTemplateLowerDTO> TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
+                temp = new CaTaskPlanTemplateResponseDTO();
+                
+                TaskPlanLower = caTaskPlanDAO.getTaskPlanTemplateLower(CaTaskPlanTemplateUpperDTO1.getTemplateULSN(), CaTaskPlanTemplateUpperDTO1.getBusinessUnit());
+                
                 temp.setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO1);
                 temp.setTaskPlanTemplateLower(TaskPlanLower);
+                
                 response.add(temp);
             }           
         }
+        
         return response;
     }
     
     public PartNumberResponseDTO getPartNumber(PartNumberRequestDTO request)throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         PartNumberResponseDTO response = itemDAO.getPartNumByPO(businessUnitList, request.getPoNumber(), request.getPoLine(), request.getReleaseNum(), request.getSupplierNum());
-        if(response == null){
+        
+        if (response == null) {
             response = new PartNumberResponseDTO();
             response.setMessage("PART_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
         }
+        
         return response;
     }
     
