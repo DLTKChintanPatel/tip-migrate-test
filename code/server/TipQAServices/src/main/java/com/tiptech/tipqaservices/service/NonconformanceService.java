@@ -3435,6 +3435,7 @@ public class NonconformanceService {
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();        
         List<NcAppr> approvalList = nonconformanceDAO.getNcApprovals(req.getNcsn(), req.getBusinessUnit());
+        boolean isUpdate = false;
         if(StringHelper.isNullorEmpty(req.getGroupId())){
             response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
             return response;
@@ -3451,6 +3452,7 @@ public class NonconformanceService {
         ncAppr.setRevision(nonconform.getNcRev());
         if(req.getNA() != null){
             ncAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+            isUpdate = true;
         }
         ncAppr.setApprovedby(req.getNcWhoResp());
         ncAppr.setNA(req.getNA());
@@ -3458,6 +3460,10 @@ public class NonconformanceService {
         ncAppr.setBusinessUnit(nonconform.getBusinessUnit());
         ncAppr.setAsmntOrder(req.getAsmntOrder());
         nonconformanceDAO.saveNcAppr(ncAppr);
+        if(isUpdate){
+            assignToNextApproval(req, nonconform, req.getBusinessUnit());
+            nonconformanceDAO.updateNonconformance(nonconform);
+        }
         response.setNcRecord(nonconform);
         response.setIsCreateApprovalGroup(Boolean.TRUE);
         return response;
@@ -3483,14 +3489,14 @@ public class NonconformanceService {
         return response;
     }
     
-    private void assignToNextApproval(NcProcessToNextStatusRequestDTO request, Nonconform ncRecord, List<String> businessUnitList) throws Exception {
+    private void assignToNextApproval(NcProcessToNextStatusRequestDTO request, Nonconform ncRecord, String businessUnit) throws Exception {
         List<NcAppr> approvalGroups = nonconformanceDAO.getNcApprovals(request.getNcsn(), request.getBusinessUnit());
-//        NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
-//        for(NcAppr apprList : approvalGroups){
-//            if(apprList.getDatetimeAppr() == null){
-//                reassignNc(correctObj, request.getBusinessUnit(), caTypeObj, apprList.getPresp());
-//                break;
-//            }
-//        }
+        NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnit);
+        for(NcAppr apprList : approvalGroups){
+            if(apprList.getDatetimeAppr() == null){
+                reassignNc(ncRecord, request.getBusinessUnit(), ncTypeObj, apprList.getPresp());
+                break;
+            }
+        }
     }
 }            
