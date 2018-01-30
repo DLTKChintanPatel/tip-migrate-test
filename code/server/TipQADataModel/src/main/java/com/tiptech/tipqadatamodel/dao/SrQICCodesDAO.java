@@ -6,6 +6,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
+import com.tiptech.tipqadatamodel.domain.SrQicRanks;
+import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import java.sql.SQLException;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -74,5 +76,23 @@ public class SrQICCodesDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+    
+    public boolean isQICCodeUsedBySupplier(String qicCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrQicRanks.class);
+        cr.add(Restrictions.eq("qicCode", qicCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<SrQicRanks> srQICRanks = cr.list();
+        return srQICRanks.size() > 0;
+    }
+    
+    public boolean isQICCodeUsedBySrCategory(String qicCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrQicWeights.class);
+        cr.add(Restrictions.eq("qicCode", qicCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<SrQicWeights> srQICWeights = cr.list();
+        return srQICWeights.size() > 0;
     }
 }
