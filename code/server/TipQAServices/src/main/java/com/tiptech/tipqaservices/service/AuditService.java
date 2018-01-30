@@ -1753,6 +1753,15 @@ public class AuditService {
             amRecord.setWhoModified(userInfo.getLoginId());
             amRecord.setDateModified(dateUtils.getCurrentDBDate());
             amRecord.setRevision(amRecord.getRevision() + 1);
+            if(!isNullorEmpty(request.getFactoryCode())){
+                amRecord.setFactoryCode(request.getFactoryCode());
+            }
+            if(!isNullorEmpty(request.getProject())){
+                amRecord.setProject(request.getProject());
+            }
+            if(!isNullorEmpty(request.getLocationCode())){
+                amRecord.setLocation(request.getLocationCode());
+            }
             auditDAO.updateAmRecord(amRecord, false);
             response.setAmRecord(amRecord);
         }
