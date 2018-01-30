@@ -378,8 +378,6 @@ public class AuditService {
             amRecord.setAuditApproved("F");
             amRecord.setRStatus("A");
         }
-        
-
     }
     
     public MemoResponseDTO getMemoText(MemoRequestDTO memoRequestDTO) {
@@ -827,6 +825,7 @@ public class AuditService {
             PropertyHelper.copyProperties(skill, gSkillDto);
             empSkillList.add(gSkillDto);
         }
+        addRowOrderToCriteriaList(criteriaList);
         SavedCriteriaListResponseDTO response = new SavedCriteriaListResponseDTO();
         response.setCriteriaDetailsResponseListDTO(criteriaList); 
         response.setPassFailCodesListDTO(pfCodes);
@@ -853,6 +852,14 @@ public class AuditService {
             }
         }
         return response;
+    }
+    
+    private void addRowOrderToCriteriaList(List<CriteriaDetailsResponseDTO> criteriaList){
+        long i = 0;
+        for(CriteriaDetailsResponseDTO criteria: criteriaList){
+            i = i+1;
+            criteria.setRowOrder(i);
+        }
     }
     
     public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request, String remoteHost) throws Exception{
@@ -1915,7 +1922,7 @@ public class AuditService {
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
            amResult.setIsTextRevised("F");
-           amResult.setResultAttachmentGrp(0);
+           amResult.setResultAttachmentGrp(commonCrit.getAttachmentGrpTemplate());
 //           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(commonCrit.getBusinessUnit());
@@ -1949,7 +1956,7 @@ public class AuditService {
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
            amResult.setIsTextRevised("F");
-           amResult.setResultAttachmentGrp(0);
+           amResult.setResultAttachmentGrp(specificCrit.getAttachmentGrpTemplate());
 //           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(specificCrit.getBusinessUnit());

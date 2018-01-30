@@ -280,10 +280,18 @@ public class CriteriaDAO extends BaseDAO{
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("auditType", auditType);
-        query.setParameter("supplier", supplier);
-        query.setParameter("siteCode", siteCode);
-        query.setParameter("location", location);
-        query.setParameterList("partNumbers", partNumbers);
+        if(!isNullorEmpty(supplier)){
+            query.setParameter("supplier", supplier);
+        }
+        if(!isNullorEmpty(siteCode)){
+            query.setParameter("siteCode", siteCode);
+        }
+        if(!isNullorEmpty(location)){
+            query.setParameter("location", location);
+        }
+        if(!isNull(partNumbers)){
+            query.setParameterList("partNumbers", partNumbers);
+        }
         //Execute query and get response:
         List<Object[]> queryResponse = query.list();
         List<AmCriteria> response =  new ArrayList<>();
