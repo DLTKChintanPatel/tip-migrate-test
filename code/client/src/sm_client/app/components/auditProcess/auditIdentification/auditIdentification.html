@@ -169,7 +169,7 @@
            <div class="div-display-inline" ng-hide="vm.isAuditReadOnly"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickSaveIdentification()">{{vm.vari[0].SAVE}}</button>
             </div>     
-            <div class="div-display-inline" ng-show="!vm.userData.restrictSupplier && vm.auditIdentificationData.amRecord.auditStatus == 'W'"> 
+            <div class="div-display-inline" ng-show="!vm.userData.restrictSupplier && vm.auditIdentificationData.amRecord.auditStatus == 'W' &&  vm.auditIdentificationData.amRecord.amsn &&  vm.auditIdentificationData.amRecord.amsn > 0 "> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openAuditSetParameters()">{{vm.vari[0].INITIATE}}</button>
             </div>       
             <div class="div-display-inline" ng-hide="vm.userData.restrictSupplier"> 
@@ -178,8 +178,6 @@
             <div class="div-display-inline" ng-hide="!vm.viewReverseButton()">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickReverse()">{{vm.vari[0].REVERSE}}</button>
             </div>
-            <div class="div-display-inline" style="margin-left:15px">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.userData.restrictSupplier" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             <div class="div-display-inline" ng-show="vm.userData.isWebAdmin">
                 <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
@@ -210,43 +208,43 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-2">
-                        <label>{{vm.vari[0].SUPPLER}}</label>
+                    <div class="col-md-2 col-sm-2">
+                        <label>{{vm.vari[0].SUPPLIER}}</label><span ng-show="vm.isSupplierReq" class="required">*</span>
                     </div>
-                    <div class="col-sm-5">
-                        <input class="form-control" type="text" ng-model="vm.auditIdentificationData.amRecord.supplier" readonly>
+                    <div class="col-md-5 col-sm-5">
+                        <input class="form-control" type="text" ng-model="vm.setParams.supplier" ng-disabled="vm.isSupplierReadOnly">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].SITE_CODE}}</label>
+                        <label>{{vm.vari[0].SITE_CODE}}</label><span ng-show="vm.isSiteCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <input class="form-control" type="text" ng-model="vm.auditIdentificationData.amRecord.siteCode" readonly>
+                        <select ng-model="vm.setParams.siteCode" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.siteCodeList" ng-disabled="vm.isSiteCodeReadOnly"></select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].PROJECT}}</label>
+                        <label>{{vm.vari[0].PROJECT}}</label><span ng-show="vm.isProjectReq" class="required">*</span>
                     </div>
-                    <div class="col-sm-4">
-                        <input class="form-control" type="text" ng-model="vm.auditIdentificationData.amRecord.project" >
+                    <div class="col-sm-5">
+                        <input class="form-control" type="text" ng-model="vm.setParams.project" ng-disabled="vm.isProjectReadOnly">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                        <label>{{vm.vari[0].LOCATION_CODE}}</label><span ng-show="vm.isLocationCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select ng-model="vm.auditIdentificationData.amRecord.location" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.locationCodeList" ></select>
+                        <select ng-model="vm.setParams.location" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.locationCodeList" ng-disabled="vm.isLocationCodeReadOnly"></select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label>{{vm.vari[0].FACTORY_CODE}}</label>
+                        <label>{{vm.vari[0].FACTORY_CODE}}</label><span ng-show="vm.isFactoryCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select ng-model="vm.auditIdentificationData.amRecord.factoryCode" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.factoryCodeList" ></select>
+                        <select ng-model="vm.setParams.factoryCode" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.factoryCodeList" ng-disabled="vm.isFactoryCodeReadOnly"></select>
                     </div>
                 </div>
             </div>
@@ -264,7 +262,7 @@
 <!-- Commodity Find Form -->
 <tipcommodityfindform lang='vm.vari[0]' pagescope='vm' ></tipcommodityfindform>
 
-<!-- Commodity Find Form -->
+<!-- Part Number Find Form -->
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>
 
 <!-- ProcessCode Find Form -->

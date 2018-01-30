@@ -19,7 +19,7 @@
                     </tipgrid>
                 </div>
             </div>
-            <tipadminuidrawer ng-class="{'ng-hide': vm.userData.restrictSupplier && !vm.userData.menuAccessMap.AMfrmAmType472 }" sortable-obptions="vm.sortableObptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+            <tipadminuidrawer ng-show="vm.userData.isWebAdmin" sortable-obptions="vm.sortableObptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
             <div class="">
                 <div class="row">
                     <div class="col-md-12">

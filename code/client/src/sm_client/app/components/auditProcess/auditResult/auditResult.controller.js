@@ -625,7 +625,7 @@ class AuditResultController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V") {
+        if ((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V") || this.auditCriteriaAndDetails.auditRecord.auditStatus != "S" || this.auditCriteriaAndDetails.auditRecord.RStatus == "I") {
             this.setScreenViewOnly();
         }
     }
