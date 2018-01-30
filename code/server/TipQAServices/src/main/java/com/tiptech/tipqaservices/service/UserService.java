@@ -143,6 +143,8 @@ public class UserService {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         
+        boolean isSupplierRestricted = false;
+        
         String defaultBU;
         AcIdSupplierRel defaultAcIdSupplierRel = null ;//new AcIdSupplierRel();
         String loginId = userLoginRequestDTO.getLoginId();
@@ -177,10 +179,12 @@ public class UserService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnitName);
         Set<String> supplierList = new HashSet<>();
         Map<String, Set<String>> siteCodesBySupplierNum = new HashMap<>();
-        
+                
         if (acIdSupplierRel != null && !acIdSupplierRel.isEmpty()) {
             Set<String> siteCodeSet;
             String supplierNumber;
+            isSupplierRestricted = true;
+            
             for (AcIdSupplierRel supplierRel : acIdSupplierRel) {
                 supplierNumber = supplierRel.getSupplierNumber();
                 supplierList.add(supplierNumber);
@@ -274,7 +278,8 @@ public class UserService {
             licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
         }
         else {
-            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString()); 
+            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+            licenseRequestDTO.setIsSupplierRestricted(isSupplierRestricted);
         }
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);

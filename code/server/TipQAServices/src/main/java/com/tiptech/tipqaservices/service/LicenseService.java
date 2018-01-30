@@ -46,6 +46,7 @@ public class LicenseService {
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
         String client = licenseRequestDTO.getClient();
         String moduleId = licenseRequestDTO.getModuleId();
+        String moduleIdFrom = licenseRequestDTO.getModuleId();
         String loginId = licenseRequestDTO.getLoginId();
         String businessUnit = licenseRequestDTO.getBusinessUnit();
         String qaVersion = TARGET_TIPQA_VERSION; 
@@ -55,7 +56,13 @@ public class LicenseService {
         TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
-               
+
+        // SQM_SUPPLIERS are licensed differently, so need to be stored in G_AUDIT 
+        // uniquely so they don't get counted as active users.
+        if (licenseRequestDTO.getIsSupplierRestricted()) {
+            moduleId = EnumTypes.APPLICATION_ID.SQM_SUPPLIER.toString(); 
+        }
+                
         //0/2. Verify License Validity, check for matching Version, CompanyId, along w/ Overdue
         // expiration date (past 30 days). Also verify Modbit for pre-7.8 version since there is no encryption
         resp = licenseInfo.verifyLicenseValidity(qaVersion, true, isVersionAbove77);
@@ -65,9 +72,9 @@ public class LicenseService {
             return licenseResponseDTO;
         }
 
-        if(!this.checkModuleLicense(moduleId, licenseInfo)){
+        if(!this.checkModuleLicense(moduleIdFrom, licenseInfo)){
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            resp = String.format("You don't have license to use TIPQA "+moduleId);
+            resp = String.format("You don't have license to use TIPQA "+moduleIdFrom);
             licenseResponseDTO.setMessage(resp);
             return licenseResponseDTO;
         }
@@ -84,7 +91,7 @@ public class LicenseService {
         licenseInfo.setUserAlreadyLoggedIn(licenseDAO.getUserAlreadyLoggedIn(loginId, client, moduleId));
 
         //6. User Count Exceeded
-        licenseInfo.setUserCount(licenseDAO.getUserCount(moduleId));
+        licenseInfo.setUserCount(licenseDAO.getUserCount(moduleIdFrom));
         if (licenseInfo.isUserCountExceeded()) {  //Error
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             resp = String.format("User Count Exceeded");
@@ -93,7 +100,7 @@ public class LicenseService {
         }
 
         //Get Computer Count for a LoginId
-        licenseInfo.setComputerCount(licenseDAO.getComputerCount(loginId, moduleId));
+        licenseInfo.setComputerCount(licenseDAO.getComputerCount(loginId, moduleIdFrom));
 
         //Get overgae count
         licenseInfo.setOverageCount(licenseDAO.getOverageCount((int)Math.round(licenseInfo.qaLicense.modSeats * 1.2)));  //20% buffer
@@ -109,8 +116,8 @@ public class LicenseService {
             //let it continue with warning and delay
         }
 
-        //Sync up the G_AUDIT: Insert or Update on login, Delete on logout
-        if (!licenseDAO.syncAudit(client, moduleId, loginId, businessUnit, isLogout)) {
+        //Sync up the G_AUDIT: Insert org Update on login, Delete on logout
+        if (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout)) {
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
             return licenseResponseDTO;
@@ -123,6 +130,7 @@ public class LicenseService {
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
         String client = licenseRequestDTO.getClient();
         String moduleId = licenseRequestDTO.getModuleId();
+        String moduleIdFrom = licenseRequestDTO.getModuleId();
         String loginId = licenseRequestDTO.getLoginId();
         String businessUnit = licenseRequestDTO.getBusinessUnit();
         String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
@@ -142,7 +150,7 @@ public class LicenseService {
         }
         
         //Sync up the G_AUDIT: Delete on logout
-        if (!licenseDAO.syncAudit(client, moduleId, loginId, businessUnit, isLogout)) {
+        if (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout)) {
             licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
             return licenseResponseDTO;
