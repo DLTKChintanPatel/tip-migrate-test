@@ -92,6 +92,10 @@ class AuditProcessController extends ComponentController{
         return disableDelete;
     }
 
+    deleteWarning(){
+        angular.element('#deleteWarning').modal('show');
+    }
+
     deleteAudit(){
         let selectedRow = this.domain.getSelectedListRow();
         let query = this.domain.getQuery();
@@ -100,7 +104,8 @@ class AuditProcessController extends ComponentController{
             amsn: selectedRow.amsn,
             businessUnit: selectedRow.businessUnit,
             queryType: query.queryType,
-            conditions: query.conditions
+            conditions: query.conditions,
+            loginID: this.userData.loginId
         }
 
         this.auditProcessService.deleteAudit(params)

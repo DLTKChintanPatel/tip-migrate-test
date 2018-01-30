@@ -47,70 +47,78 @@ class AuditResultService
     return this.dataService.getCaTypesListForCaGeneration(request).then(result => result.data);
   }
 
-  getAuditResultGridColumns(){
+  getAuditResultGridColumns(lang){
       let columns = [
                 {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'amResult.critCode',
-                    caption: 'Criteria Code',
+                    caption: lang.CRITERIA_CODE,
                     width: "10%"
-                }, {
+                }, 
+                {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'critDesc',
-                    caption: 'Description',
+                    caption: lang.DESCRIPTION,
                     width: "40%"
-                }, {
+                }, 
+                {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'minScore',
-                    caption: 'Minimum',
+                    caption: lang.MINIMUM,
                     visible: false
-                }, {
+                }, 
+                {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'maxScore',
-                    caption: 'Maximum',
+                    caption: lang.MAXIMUM,
                     visible: false
-                }, {
+                }, 
+                {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'weight',
-                    caption: 'Weight',
+                    caption: lang.WEIGHT,
                     visible: false
-                }, {
+                }, 
+                {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'Score',
-                    caption: 'Score',
+                    caption: lang.SCORE,
                     visible: false
-                }, {
+                }, 
+                {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'Weighted Score',
-                    caption: 'Weighted Score',
+                    caption: lang.WEIGHTED_SCORE,
                     visible: false
-                }, {
+                }, 
+                {
                     alignment: 'center',
                     dataField: 'amResult.pfCode',
-                    caption: 'Pass or Fail',
+                    caption: lang.PASS_OR_FAIL,
                     cellTemplate: function (container, options) {
                         container.addClass('tip-blue-background');
                         container[0].innerText = options.data.amResult.pfCode? options.data.amResult.pfCode : "";
                     },
                     width: '10%'
-                }, {
+                }, 
+                {
                     alignment: 'center',
                     dataField: 'amResult.caRequired',
-                    caption: 'CA Required',
+                    caption: lang.CA_REQUIRED,
                     dataType: 'boolean',
                     calculateCellValue: function (data) {
                         let cellvalue = (data.amResult.caRequired == 'T' || data.amResult.caRequired == true)? true: false;
@@ -121,18 +129,92 @@ class AuditResultService
                         this.defaultSetCellValue(rowData, newValue);
                     },
                     width: '10%'
-                }, {                
+                }, 
+                {                
                     alignment: 'center',
                     dataField: 'amResult.operationStatus',
-                    caption: 'Criteria Status',
+                    caption: lang.CRITERIA_STATUS,
                     width: '10%'
-                }, {
+                }, 
+                {
                     allowEditing: false,
                     cssClass: 'readonly',
                     alignment: 'center',
                     dataField: 'amResult.caNumber',
-                    caption: 'CA Number',
+                    caption: lang.CA_NUMBER,
                     width: '20%'
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'amResult.skillLevel',
+                    caption: lang.SKILL_LEVEL,
+                    visible: false
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'amResult.critRev',
+                    caption: lang.CRITERIA_REV,
+                    visible: false
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'amResult.critType',
+                    caption: lang.CRITERIA_TYPE,
+                    visible: false
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'amResult.revision',
+                    caption: lang.REVISION,
+                    visible: false
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'amResult.whoModified',
+                    caption: lang.REVISED_BY,
+                    visible: false
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'amResult.revisionDate',
+                    caption: lang.DATE_REVISED,
+                    visible: false
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'amResult.businessUnit',
+                    caption: lang.BUSINESS_UNIT,
+                    visible: false
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'amResult.origBusinessUnit',
+                    caption: lang.ORIGINATING_BUSINESS_UNIT,
+                    visible: false
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'processCode',
+                    caption: lang.PROCESS_CODE,
+                    visible: false
                 }
             ];
           return columns; 

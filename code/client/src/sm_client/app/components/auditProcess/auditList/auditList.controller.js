@@ -181,7 +181,7 @@ class AuditListController extends AuditProcessController {
                 this.auditListGridData = data.data.auditResponseDTO;
                 if (this.auditListGridData) {
                     this.domain.setAuditList(this.auditListGridData);
-                    if(this.auditListGridData.length > 1){
+                    if(this.auditListGridData.length > 0){
                         this.setRecord(this.auditListGridData[0]);
                     }
                     else{this.clearHeaderInfo(this.parentScope);}
