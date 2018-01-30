@@ -333,11 +333,12 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AmAuditToCrit> getAmAuditToCritTab(String businessUnit){
+    public List<AmAuditToCrit> getAmAuditToCritTab(String businessUnit, String auditTypeCode){
         StringBuilder sql = new StringBuilder(512);
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmAuditToCrit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("auditTypeCode",auditTypeCode));
         cr.add(Restrictions.eq("rStatus", "A"));
         List<AmAuditToCrit> response = cr.list();
         return response;

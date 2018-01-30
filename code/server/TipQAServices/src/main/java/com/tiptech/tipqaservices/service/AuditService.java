@@ -1680,8 +1680,11 @@ public class AuditService {
         List<AmCommCrit> commodityToCommonCritList = new ArrayList();
         List<AmCommCrit> auditTypeToCommonCritList = new ArrayList();
         List<AmCommCrit> processToCommonCritList = new ArrayList();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        AmType amType = auditDAO.getAmType(request.getAuditType(), request.getTypeRev(), businessUnitList);
         
         String critType = "Specific";
+        String criteriaAssociationType = "specific";
         List<AmAuditToPartNumTabDTO> partNumTabDataList = null;
         List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(request.getAmsn(), request.getBusinessUnit());
         partNumTabDataList = loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
@@ -1690,44 +1693,51 @@ public class AuditService {
             partNumberList.add(record.getPartNumber());
         }
         List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode(), request.getLocationCode(), request.getAuditType(), partNumberList);
-        amResultCriteriaList.addAll(transformSpecificCriteriasInAmResultCriterias(specificCriteriaList, critType, request));
+        amResultCriteriaList.addAll(transformSpecificCriteriasInAmResultCriterias(specificCriteriaList, critType, request, amType, criteriaAssociationType));
         
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(request.getAmsn(), request.getBusinessUnit());
         List<AmAuditToPgrpTabDTO> pgrpTabDataList = loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
         for(AmAuditToPgrpTabDTO pgrpTabData: pgrpTabDataList){
-            pgrpToCommonCritList = criteriaDAO.getCriteriaByPgrpForAudit(pgrpTabData.getPartGroup(), pgrpTabData.getBusinessUnit());
+             List<AmCommCrit> tempList = criteriaDAO.getCriteriaByPgrpForAudit(pgrpTabData.getPartGroup(), pgrpTabData.getBusinessUnit());
+             pgrpToCommonCritList.addAll(tempList);
         }
         
         critType = "Common";
-        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(pgrpToCommonCritList, critType, request));
+        criteriaAssociationType = "partGroupCrit";
+        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(pgrpToCommonCritList, critType, request,amType, criteriaAssociationType));
         
         List<AmAuditToCommCodeTabDTO> commodityTabDataList = null;
         List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), request.getBusinessUnit());
         commodityTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
         for(AmAuditToCommCodeTabDTO commCodeTabData: commodityTabDataList){
-            commodityToCommonCritList = criteriaDAO.getCriteriaByCommodityForAudit(commCodeTabData.getCommRefNum(), commCodeTabData.getBusinessUnit());
+            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByCommodityForAudit(commCodeTabData.getCommRefNum(), commCodeTabData.getBusinessUnit());
+            commodityToCommonCritList.addAll(tempList);
         }
         
         critType = "Common";
-        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(commodityToCommonCritList, critType, request));
+        criteriaAssociationType = "commodityCrit";
+        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(commodityToCommonCritList, critType, request, amType, criteriaAssociationType));
         
         List<AmAuditToProcTabDTO> procCodeTabDataList = null;
-        List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), request.getBusinessUnit());
+        List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(request.getAmsn(), request.getBusinessUnit());
         procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
         for(AmAuditToProcTabDTO procCodeTabData: procCodeTabDataList){
-            processToCommonCritList = criteriaDAO.getCriteriaByProcessForAudit(procCodeTabData.getProcessCode(), procCodeTabData.getBusinessUnit());
+            List<AmCommCrit> tempList = criteriaDAO.getCriteriaByProcessForAudit(procCodeTabData.getProcessCode(), procCodeTabData.getBusinessUnit());
+            processToCommonCritList.addAll(tempList);
         }
         
         critType = "Common";
-        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(processToCommonCritList, critType, request));
+        criteriaAssociationType = "processCodeCrit";
+        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(processToCommonCritList, critType, request, amType, criteriaAssociationType));
         
-        List<AmAuditToCrit> auditTypeToCritDataList =  auditDAO.getAmAuditToCritTab(request.getBusinessUnit());
-        for(AmAuditToCrit auditTypeToCritData: auditTypeToCritDataList){
-            auditTypeToCommonCritList = criteriaDAO.getCriteriaByProcessForAudit(auditTypeToCritData.getAuditTypeCode(), auditTypeToCritData.getBusinessUnit());
-        }
+//        List<AmAuditToCrit> auditTypeToCritDataList =  auditDAO.getAmAuditToCritTab(request.getBusinessUnit(), request.getAuditType());
+//        for(AmAuditToCrit auditTypeToCritData: auditTypeToCritDataList){
+            auditTypeToCommonCritList = criteriaDAO.getCriteriaByAuditTypeForAudit(request.getAuditType(), businessUnitList);
+//        }
         
         critType = "Common";
-        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(auditTypeToCommonCritList, critType, request));
+        criteriaAssociationType = "auditTypeCrit";
+        amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(auditTypeToCommonCritList, critType, request, amType, criteriaAssociationType));
         
         if ((amResultCriteriaList.isEmpty())) {
             response.setMessage("NO_CRITERIA_EXIST");
@@ -1765,8 +1775,9 @@ public class AuditService {
         return cleanList;
     }
     
-    private List<AmResult> transformCommonCriteriasInAmResultCriterias(List<AmCommCrit> commonCritList, String critType, AuditInitiateRequestDTO request) throws SQLException{
+    private List<AmResult> transformCommonCriteriasInAmResultCriterias(List<AmCommCrit> commonCritList, String critType, AuditInitiateRequestDTO request, AmType amType, String criteriaAssociationType) throws SQLException{
        List<AmResult> response = new ArrayList<>();
+       Long criteriaGroupOrd = getCriteriaGroupOrder(amType, criteriaAssociationType);
        for(AmCommCrit commonCrit: commonCritList){
            AmResult amResult = new AmResult();
            amResult.setAmsn(request.getAmsn());
@@ -1782,8 +1793,9 @@ public class AuditService {
            amResult.setScore(new BigDecimal(BigInteger.ZERO));
            amResult.setCaRequired("F");
 //           amResult.setCaNumber("");
-           amResult.setCritCodeOrder(commonCrit.getCritCodeOrder());
-//           amResult.setCritGroupOrder(commonCrit.getCritSn());
+           amResult.setCritCodeOrder((commonCrit.getCritCodeOrder() != null) ? commonCrit.getCritCodeOrder(): new Long(0));
+           
+           amResult.setCritGroupOrder(criteriaGroupOrd);
 //           amResult.setOperationStatus(null);
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
@@ -1798,8 +1810,9 @@ public class AuditService {
        return response;
     }
     
-    private List<AmResult> transformSpecificCriteriasInAmResultCriterias(List<AmCriteria> specificCritList, String critType, AuditInitiateRequestDTO request) throws SQLException{
+    private List<AmResult> transformSpecificCriteriasInAmResultCriterias(List<AmCriteria> specificCritList, String critType, AuditInitiateRequestDTO request, AmType amType, String criteriaAssociationType) throws SQLException{
        List<AmResult> response = new ArrayList<>();
+       Long criteriaGroupOrd = getCriteriaGroupOrder(amType, criteriaAssociationType);
        for(AmCriteria specificCrit: specificCritList){
            AmResult amResult = new AmResult();
            amResult.setAmsn(request.getAmsn());
@@ -1815,8 +1828,8 @@ public class AuditService {
            amResult.setScore(new BigDecimal(BigInteger.ZERO));
            amResult.setCaRequired("F");
 //           amResult.setCaNumber("");
-           amResult.setCritCodeOrder(specificCrit.getCritCodeOrder());
-//           amResult.setCritGroupOrder(commonCrit.getCritSn());
+           amResult.setCritCodeOrder((specificCrit.getCritCodeOrder() != null) ? specificCrit.getCritCodeOrder(): new Long(0));
+           amResult.setCritGroupOrder(criteriaGroupOrd);
 //           amResult.setOperationStatus(null);
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
@@ -1831,13 +1844,40 @@ public class AuditService {
        return response;
     }
     
-    private List<String> getListOfPartGroup(List<Object[]> auditToPartGroup){
-        List<String> response = new ArrayList<>();
-        for(Object[] element: auditToPartGroup){
-            response.add((String)element[1]);
+    private Long getCriteriaGroupOrder(AmType amType, String criteriaAssociationType){
+        Long criteriaGroupOrd = new Long(0);
+        switch(criteriaAssociationType)
+        {
+           // case statements
+           // values must be of same type of expression
+           case "specific" :
+              // Statements
+              criteriaGroupOrd = amType.getSpecGrpOrder();
+              break; // break is optional
+
+           case "partGroupCrit" :
+              // Statements
+              criteriaGroupOrd = amType.getPgrpGrpOrder();
+              break; // break is optional
+
+           case "commodityCrit":
+               criteriaGroupOrd = amType.getCommGrpOrder();
+               break;
+               
+           case "processCodeCrit":
+               criteriaGroupOrd = amType.getProcGrpOrder();
+               break;
+               
+           case "auditTypeCrit":
+               criteriaGroupOrd = amType.getAuditGrpOrder();
+               break;
+           // We can have any number of case statements
+           // below is default statement,used when none of the cases is true. 
+           // No break is needed in the default case.
+           default : 
+              // Statements
         }
-        return response;
-    
+        return criteriaGroupOrd;
     }
 }
 

@@ -157,16 +157,16 @@ public class CriteriaDAO extends BaseDAO{
         return commonCrit;
     }
     
-    public List<AmCommCrit>  getCriteriaByAuditTypeForAudit(String auditTypeCode, String businessUnit){
+    public List<AmCommCrit>  getCriteriaByAuditTypeForAudit(String auditTypeCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmCommCrit.class);
             DetachedCriteria detachedCr = DetachedCriteria.forClass(AmAuditToCrit.class);
-            detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
             detachedCr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
             detachedCr.add(Restrictions.eq("rStatus", "A"));
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
             cr.add(Subqueries.propertyIn("critCode", detachedCr));    
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<AmCommCrit> commonCrit = cr.list();   
         return commonCrit;
@@ -283,7 +283,7 @@ public class CriteriaDAO extends BaseDAO{
         query.setParameter("supplier", supplier);
         query.setParameter("siteCode", siteCode);
         query.setParameter("location", location);
-        query.setParameterList("partNumber", partNumbers);
+        query.setParameterList("partNumbers", partNumbers);
         //Execute query and get response:
         List<Object[]> queryResponse = query.list();
         List<AmCriteria> response =  new ArrayList<>();
