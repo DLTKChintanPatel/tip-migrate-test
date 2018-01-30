@@ -1070,7 +1070,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     setDefaultValues() {
-        this.srCertFromSmPn = "B";
+        this.srCertFromSmPn = "S";
         this.calcActiveOrCal = "A";
         this.dormantInactiveMonths = 24;
         this.caPoints = 5;
