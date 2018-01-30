@@ -18,11 +18,12 @@ import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.SrConfigurationDAO;
+import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -49,9 +50,10 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
-import com.tiptech.tipqadatamodel.domain.SrConfiguration;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
@@ -106,10 +108,12 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.commons.lang.ArrayUtils;
@@ -192,6 +196,9 @@ public class CorrectiveActionService {
     private SecurityDAO securityDAO;
     
     @Autowired
+    private SrSetupDAO srSetupDAO;
+    
+    @Autowired
     private CaStdLinesDAO caStdLinesDAO;
     
     @Autowired
@@ -202,9 +209,6 @@ public class CorrectiveActionService {
     
     @Autowired
     private GVendorDAO gVendorDAO;
-    
-    @Autowired
-    private SrConfigurationDAO srConfigurationDAO;
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -223,6 +227,12 @@ public class CorrectiveActionService {
     
     @Autowired
     private AuditDAO auditDAO;
+    
+    @Autowired
+    private UserService userService;
+    
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -1309,13 +1319,26 @@ public class CorrectiveActionService {
     public CaProcessResponseDTO createNewCAApproval(CaProcessRequestDTO req) throws Exception{
         Correct correctObj = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         CaProcessResponseDTO response = new CaProcessResponseDTO(); 
+        boolean isUpdate = false;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<CaAppr> approvalList = correctiveActionDAO.getCaApprovals(req.getCasn(), req.getBusinessUnit());
+        if(StringHelper.isNullorEmpty(req.getGroupId())){
+            response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
+            return response;
+        }
+        for(CaAppr caApproval : approvalList){
+            if(caApproval.equals(req.getGroupId())){
+                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                return response;
+            }
+        }
         CaAppr caAppr = new CaAppr();
         caAppr.setCasn(req.getCasn());
         caAppr.setPresp(req.getGroupId());
         caAppr.setRevision(correctObj.getCaRev());
         if(req.getNA() != null){
             caAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+            isUpdate = true;
         }
         caAppr.setApprovedby(req.getCaWhoResp());
         caAppr.setNA(req.getNA());
@@ -1323,7 +1346,10 @@ public class CorrectiveActionService {
         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
         caAppr.setAsmntOrder(req.getAsmntOrder());
         correctiveActionDAO.saveCaAppr(caAppr);
-        assignToNextApproval(req, correctObj, businessUnitList);
+        if(isUpdate){
+            assignToNextApproval(req, correctObj, businessUnitList);
+            correctiveActionDAO.updateCaRecord(correctObj);
+        }
         response.setCaRecord(correctObj);
         return response;
     }
@@ -1345,43 +1371,63 @@ public class CorrectiveActionService {
         //Need to update loging validation once we have add code for validating loging with the password. curruntly, we are only looking the logingId.
         if(req.getPasswd() != null){
             AcIds acIds = businessUnitDAO.getAcIds(req.getLoginid());
-            if (acIds == null ) {
+            
+            if (acIds == null || !req.getLoginid().equals(req.getResponsibleForAppr())) {
                 response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
                 response.setIsValid(false);
                 return response;
-            }else if(req.getLoginid().equals(req.getResponsibleForAppr())){
-                response.setIsValid(true);
-                return response;
-            }else{
+            } else if(!"A".equals(acIds.getRStatus())){   //Uncomment below line one password verification is done
+//            } else if(!"A".equals(acIds.getRStatus()) || !userService.validate(req.getLoginid(), req.getPasswd(), acIds)){
+                response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
                 response.setIsValid(false);
+                businessUnitDAO.setLoginSuccess(req.getLoginid(), false);
                 return response;
             }
-        }
-        if(req.getLoginid().equals(req.getResponsibleForAppr())){
-            response.setIsValid(true);
-        }else{  
             
-        // Get Approval List base on login and BU
-        List<AcIdSecgrpRel> securityGrp1  = userDAO.getSecurityGrp(req.getLoginid(), req.getBusinessUnit());
-        List<String> securityGrpList1 = new ArrayList();
-        for(int i=0; i<securityGrp1.size(); i++){
-            securityGrpList1.add(securityGrp1.get(i).getSecurityGroup());
+            GSetup gSetup = gSetupDAO.getGSetup();
+            if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
+                response.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
+                response.setIsValid(false);
+                return response;
+            } 
+            businessUnitDAO.setLoginSuccess(req.getLoginid(), true); // need to update table on successful login
+            response.setIsValid(true);
+            return response;
         }
-        List<GSecToApprGrp> approvalGrp1  = userDAO.getApprovalGrp(securityGrpList1, req.getBusinessUnit());
-        List<String> approvalGrpList1 = new ArrayList();
-        for(int i=0; i<approvalGrp1.size(); i++){
-            approvalGrpList1.add(approvalGrp1.get(i).getApprovalGroup());
+        if (req.getLoginid().equals(req.getResponsibleForAppr())){
+            /** Handles the scenario where the approver is same as the person logged in */
+            response.setIsValid(true);
+        } else {  
+        
+            
+            List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp(req.getLoginid(), req.getBusinessUnit());
+            List<String> allowedSecurityGroupList = new ArrayList<>();
+            Set<String> allowedApprovalGroupsSet = new HashSet<>();
+            if(loginIdToSecurityGrpList != null) {
+                loginIdToSecurityGrpList.forEach((loginIdToSecurityGrp) -> {
+                    allowedSecurityGroupList.add(loginIdToSecurityGrp.getSecurityGroup());
+                });
+            }
+            if(!allowedSecurityGroupList.isEmpty()) {
+                List<GSecToApprGrp> securityGrpToApprovalGrpList  = userDAO.getApprovalGrp(allowedSecurityGroupList, req.getBusinessUnit());
+                if(securityGrpToApprovalGrpList != null) {
+                    securityGrpToApprovalGrpList.forEach((securityGrpToApprovalGrp) -> {
+                        allowedApprovalGroupsSet.add(securityGrpToApprovalGrp.getApprovalGroup());
+                    });
+                }
+            }
+            if(allowedApprovalGroupsSet.contains(req.getResponsibleForAppr())) {
+                /** Handles the case where the logged in user has authority to approve based on security group and approval group relations */
+                response.setIsValid(true);
+            } else {
+                Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList(req.getBusinessUnit()), req.getResponsibleForAppr());
+                if(allowedLoginIdsForApproval != null && allowedLoginIdsForApproval.contains(req.getLoginid())) {
+                    /** Handles the case where the logged in user has authority to approve based on approval group to login relation */
+                    response.setIsValid(true);
+                }
+            }
         }
         
-        // Get Approval List base on Responsible For Approval and BU
-        List<AcIdSecgrpRel> securityGrp2  = userDAO.getSecurityGrp(req.getResponsibleForAppr(), req.getBusinessUnit());
-        
-            if(securityGrp2.isEmpty()){
-               response.setIsValid(approvalGrpList1.contains(req.getResponsibleForAppr()));
-            }else{
-                response.setIsValid(false);       
-            }      
-        }
         return response;
     }
     
@@ -1390,10 +1436,10 @@ public class CorrectiveActionService {
         Correct caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaTypeHist caTypeObj = caTypeDAO.getCaType  (businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
-        if(req.isIsSupplier()){
+        if( req.getNewCaWhoResp() == null || req.getNewCaWhoResp().length() == 0 ) {
             GVendor gVendor = gVendorDAO.getGVendor(req.getSupplierNumber(), req.getBusinessUnit());
-            SrConfiguration srConfiguration = srConfigurationDAO.getSrConfigurationDetails(gVendor.getSrCategory(), req.getBusinessUnit());
-            reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, srConfiguration.getDfltIntQualContactLoginId());
+            SrSetup srSetup = srSetupDAO.getActiveCategory(gVendor.getSrCategory(), req.getBusinessUnit());
+            reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, srSetup.getDefaultInternalContact1());
         }
         else{
             reassignCa(caRecord, caRecord.getBusinessUnit(), caTypeObj, req.getNewCaWhoResp());
@@ -1458,7 +1504,7 @@ public class CorrectiveActionService {
                     }
                     correctObj.setNextEscDate(nextEscDate);
                 }
-                createEmail(correctObj, businessUnit);
+                createEmail(userInfo.getLoginId(), correctObj, businessUnit); //ASSIGN
             }
             if("WA".equals(correctObj.getCaStatus())){
                 correctObj.setLastEscLoginid(null);
@@ -1473,28 +1519,13 @@ public class CorrectiveActionService {
                     correctObj.setNextEscDate(nextEscDate);
                 }               
                 
-                List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(assignedTo, buList, "CA");
-                if(recordList != null){
-                    for(int i=0; i< recordList.size(); i++){                    
-                        AcIds loginAlias = businessUnitDAO.getAcIds(recordList.get(i).getLoginid());
-                        if("T".equals(loginAlias.getReceiveCaEmail())){
-                            emailService.createEmailRecord(correctObj.getCanumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
-                              loginAlias.getLoginid(), businessUnit, null, null, 
-                              null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
-                              correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
-                              false,"", "", "");
-                        }
+                Set loginIdsToNotify = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.APPROVALS, buList, assignedTo);
+                if (loginIdsToNotify != null) {
+                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
+                    while(loginIdsToNotifyIter.hasNext()) {
+                        createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
                     }
-                }else{
-                    AcIds loginAlias = businessUnitDAO.getAcIds(assignedTo);
-                    if("T".equals(loginAlias.getReceiveCaEmail())){
-                        emailService.createEmailRecord(correctObj.getCanumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
-                          loginAlias.getLoginid(), businessUnit, null, null, 
-                          null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
-                          correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
-                          false,"", "", "");
-                    }
-                }   
+                }
             }
             if("WFL".equals(correctObj.getCaStatus())){
                 Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
@@ -1506,7 +1537,14 @@ public class CorrectiveActionService {
                     }
                     correctObj.setNextEscDate(nextEscDate);
                 }
-                createEmail(correctObj, businessUnit);       
+                //createEmail(userInfo.getLoginId(), correctObj, businessUnit);  //ASSIGN     
+                Set loginIdsToNotify = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.ASSIGN, buList, assignedTo);
+                if (loginIdsToNotify != null) {
+                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
+                    while(loginIdsToNotifyIter.hasNext()) {
+                        createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
+                    }
+                }
             }
             if("WCL".equals(correctObj.getCaStatus())){
                 Integer escNotifyWCL = caTypeObj.getEscNotifyWcl();
@@ -1518,16 +1556,23 @@ public class CorrectiveActionService {
                     }
                     correctObj.setNextEscDate(nextEscDate);
                 }
-                createEmail(correctObj, businessUnit);
+                //createEmail(userInfo.getLoginId(), correctObj, businessUnit);  //ASSIGN     
+                Set loginIdsToNotify = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.ASSIGN, buList, assignedTo);
+                if (loginIdsToNotify != null) {
+                    Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
+                    while(loginIdsToNotifyIter.hasNext()) {
+                        createEmail(loginIdsToNotifyIter.next(), correctObj, businessUnit);
+                    }
+                }
             }
         }
        
     }
     
-    private void createEmail(Correct correctObj, String businessUnit) throws Exception{
-        
+    private void createEmail(String loginId, Correct correctObj, String businessUnit) throws Exception{
+
         emailService.createEmailRecord(correctObj.getCanumber(), "CA", correctObj.getCaWhoResp(), correctObj.getCaStatus(), 
-            userInfo.getLoginId(), businessUnit, null, null, 
+            loginId, businessUnit, null, null, 
             null, correctObj.getCasn(), 0, null,  correctObj.getCaDateReq(),
             correctObj.getCaExtension(), correctObj.getCaActionBy(),  false,
             false,"", "", "");
@@ -1690,7 +1735,7 @@ public class CorrectiveActionService {
         for(AmResult amResult: request.getAmResultList()){
             amResult.setCaNumber(response.getCaResults().getCanumber());
             amResult.setRevision(amResult.getRevision() + 1);
-            auditDAO.updateAmResult(amResult);
+            auditDAO.updateAmResult(amResult, false);
         }
         return response;
     }
@@ -1719,5 +1764,114 @@ public class CorrectiveActionService {
         List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(finalCaTypes, buList);
         response.setCaTypes(caTypes);
         return response;
+    }
+    
+
+    public enum EMAIL_TYPE {
+        WARN_USER, ASSIGN, APPROVALS, ESCALATION
+    };
+
+    public enum MODULE_NAME {
+        AM, CA, NC, RI, SI
+    };
+
+    /**
+     * This method returns the list of login id's that need email notification.
+     * @param moduleName
+     * @param emailType
+     * @param buList
+     * @param approvalGrpOrLoginId
+     * @return 
+     */
+    public Set<String> getLoginIdsForNotification(MODULE_NAME moduleName, EMAIL_TYPE emailType, List<String> buList, String approvalGrpOrLoginId) {
+        Set<String> emailAddressesToNotify = new HashSet<String>();
+
+        if (moduleName != null && emailType != null && buList != null && approvalGrpOrLoginId != null) {
+
+            List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(approvalGrpOrLoginId, buList, moduleName.toString());
+            if (approvalGroupsToLoginIdRelation != null && approvalGroupsToLoginIdRelation.size() > 0) {
+                /**
+                 * Logic to handle approval groups
+                 */
+                for (GApprGroupsToLoginRel apprGroupsToLoginRelation : approvalGroupsToLoginIdRelation) {
+                    switch (emailType) {
+                        case WARN_USER:
+                        case ASSIGN:
+                            if ("T".equals(apprGroupsToLoginRelation.getUseAsPrimary())) {
+                                String loginIdToNotify = getLoginIdToNotify(moduleName, apprGroupsToLoginRelation.getLoginid());
+                                if (loginIdToNotify != null) {
+                                    emailAddressesToNotify.add(loginIdToNotify);
+                                }
+                            }
+                            break;
+                        case APPROVALS:
+                            if ("T".equals(apprGroupsToLoginRelation.getAppliesToApprovals())) {
+                                String loginIdToNotify = getLoginIdToNotify(moduleName, apprGroupsToLoginRelation.getLoginid());
+                                if (loginIdToNotify != null) {
+                                    emailAddressesToNotify.add(loginIdToNotify);
+                                }
+                            }
+                            break;
+                        case ESCALATION:
+                            if ("T".equals(apprGroupsToLoginRelation.getUseAsEscalation())) {
+                                String loginIdToNotify = getLoginIdToNotify(moduleName, apprGroupsToLoginRelation.getLoginid());
+                                if (loginIdToNotify != null) {
+                                    emailAddressesToNotify.add(loginIdToNotify);
+                                }
+                            }
+                            break;
+                        default:
+                            throw new IllegalStateException("Unsupported email type :" + emailType);
+
+                    }
+                }
+
+            } else {
+                /**
+                 * Logic to handle login id
+                 */
+                String loginIdToNotify = getLoginIdToNotify(moduleName, approvalGrpOrLoginId);
+                if (loginIdToNotify != null) {
+                    emailAddressesToNotify.add(loginIdToNotify);
+                }
+            }
+
+        }
+        return emailAddressesToNotify;
+    }
+
+    private String getLoginIdToNotify(MODULE_NAME moduleName, String loginIdToCheckForNotification) {
+        AcIds acidsRec = businessUnitDAO.getAcIds(loginIdToCheckForNotification);
+        String loginIdToNotify = null;
+        if (acidsRec != null) {
+            switch (moduleName) {
+                case AM:
+                    if ("T".equals(acidsRec.getReceiveAmEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case CA:
+                    if ("T".equals(acidsRec.getReceiveCaEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case NC:
+                    if ("T".equals(acidsRec.getReceiveNcEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case RI:
+                case SI:
+                    if ("T".equals(acidsRec.getReceiveRiEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                default:
+                    throw new IllegalStateException("Unsupported module name :" + moduleName.toString());
+
+            }
+
+        }
+        return loginIdToNotify;
     }
 }

@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
@@ -27,6 +28,8 @@ import com.tiptech.tipqaservices.dto.AmReverseAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditInitiateRequestDTO;
+import com.tiptech.tipqaservices.dto.AuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
@@ -767,6 +770,20 @@ public class AuditController {
         }   
         return response;
     }
+    @RequestMapping(value = "/audit/auditInitiate", method = RequestMethod.PUT)
+    public @ResponseBody CreateOrUpdateAuditRequestDTO auditInitiate(@RequestBody AuditInitiateRequestDTO request) {
+        CreateOrUpdateAuditRequestDTO response = null;
+        try {
+            response = auditService.auditInitiate(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CreateOrUpdateAuditRequestDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
     
     @RequestMapping(value = "/audit/reverseAudit", method = RequestMethod.PUT)
     public @ResponseBody AmReverseAuditResponseDTO reverseAudit(@RequestBody AmReverseAuditRequestDTO request) {

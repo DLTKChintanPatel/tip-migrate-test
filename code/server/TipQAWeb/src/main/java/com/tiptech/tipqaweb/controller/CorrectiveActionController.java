@@ -366,7 +366,7 @@ public class CorrectiveActionController {
         return response;
     }
     
-    @RequestMapping(value = "ca/sortCaApprovals", method = RequestMethod.PUT)
+    @RequestMapping(value = "ca/sortApprovals", method = RequestMethod.PUT)
     public @ResponseBody CASortApprovalResponseDTO sortApprovals(@RequestBody CASortApprovalRequestDTO req){
         CASortApprovalResponseDTO response = null;
         try {

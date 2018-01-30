@@ -120,4 +120,14 @@ public class DispositionCodesDAO {
         }
         return defectCodeForNc;
     }
+    
+    public GDispCodes getDisposition(String disCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDispCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.in("disCode", disCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GDispCodes gDispositionCode = (GDispCodes) cr.uniqueResult();
+        return gDispositionCode;
+    }
 }

@@ -53,7 +53,9 @@ AUDIT_STATUS = Audit Status
 SEQUENCE_NUMBER = Sequence Number
 UI_CONFIG = UI Configuration
 STARTED = Started
-
+DESCRIPTION = Description
+MINIMUM = Minimum
+MAXIMUM = Maximum
 
 #auditTypeList.html
 TYPE_REV = Type Revision
@@ -127,6 +129,8 @@ RESULT = Result
 AUDITORS_REMARKS = Auditor's Remarks
 PERCENT_QUANTITY_PASSED = % Quantity Passed
 CRITERIA = Criteria
+CRITERIA_REV = Criteria Revision
+CRITERIA_TYPE = Criteria Type
 AUDIT_SCORE_TOTALS = Audit Score Totals
 TOTAL_POSSIBLE_SCORE = Total Possible Score
 TOTAL_SCORE = Total Score
@@ -143,6 +147,11 @@ PASS_FAIL_IS_REQUIRED = Pass/Fail value must be selected.
 PASS_FAIL_IS_REQUIRED_CONTINUE = Pass/Fail value is needed to complete task. Continue?
 SELECT_CRITERIA_FOR_GENERATING_CA = Select criteria for generating CA
 GENERATE_CA = Generate CA
+NO_CRITERIA_EXIST = No Criteria on file.  Please contact your System Administrator.
+INITIATE = Initiate
+WEIGHTED_SCORE = Weighted Score
+CA_REQUIRED = CA Required
+CRITERIA_STATUS = Criteria Status
 
 #AuditScheduling
 DATE_AUDIT_DUE_FROM = Date Audit Due From
@@ -387,7 +396,7 @@ RESULTS = Results
 
 #ncApprovals
 SELECT_LOGINID_OR_APPROVAL_GRP =  Select login id or approval group before continue.
-DUPLICATE_LOGINID_APPROVAL GROUP = Login id or approval group already exist.
+DUPLICATE_LOGINID_APPROVAL_GRP = Login id or approval group already exist.
 
 #tcDetail.html
 VIEW_CONFIGURATION = View Configuration
@@ -650,7 +659,7 @@ LIST = List
 #SRCAT QUALITATIVE SCREEN
 QUALITATIVE_ANALYSIS_SETUP = Qualitative Analysis Setup
 Qualitative_Indicator_Code = Qualitative Indicator Code
-Weight = Weight
+WEIGHT = Weight
 
 #SRCAT PO SCREEN
 PO_WITH_NO_DATE= PO with no Date
@@ -1379,7 +1388,6 @@ DM_NUMBER = DM Number
 DOC_REVISION = Doc Revision
 DOCUMENT = Document
 TITLE = Title
-DOC_REVISION = Doc Revision
 DM_STATUS = DM Status
 DM_TYPE = DM Type
 CATEGORY = Category

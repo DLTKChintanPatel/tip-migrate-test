@@ -122,10 +122,14 @@ public class GDashboardChartDAO extends BaseDAO {
     
     public boolean disableChart(Long chartId) {
         Session session = sessionFactory.getCurrentSession();
-        Query query = session.createQuery("UPDATE G_DASHBOARD_CHART SET R_STATUS=:R_STATUS where G_DASHBOARD_CHART_PK=:CHART_ID");
-        query.setParameter("R_STATUS", "N");
-        query.setParameter("CHART_ID", chartId);
-        return query.executeUpdate() > 0;
+        GDashboardChart chart = getChart(chartId);
+        chart.setrStatus("N");
+        session.update(chart);
+        return true;
+//        Query query = session.createQuery("UPDATE GDashboardChart SET rStstus=:R_STATUS where gDashboardChartPK=:CHART_ID");
+//        query.setParameter("R_STATUS", "N");
+//        query.setParameter("CHART_ID", chartId);
+//        return query.executeUpdate() > 0;
     }
 
     public GDashboardChart getChart(Long chartId) {

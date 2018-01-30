@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToCritHist;
 import com.tiptech.tipqadatamodel.domain.AmCommCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCrit;
 import com.tiptech.tipqadatamodel.domain.AmCommToCritHist;
+import com.tiptech.tipqadatamodel.domain.AmCriteria;
 import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCritHist;
@@ -22,10 +23,12 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -91,7 +94,7 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
     
-     public List<RiCommCrit> getCriteriaByPG(String partGroup, String businessUnit, String criteriaCert){
+     public List<RiCommCrit>  getCriteriaByPGForReceivingInspection(String partGroup, String businessUnit, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiCommCrit.class);
             DetachedCriteria detachedCr = DetachedCriteria.forClass(RiPgrpToCrit.class);
@@ -109,7 +112,67 @@ public class CriteriaDAO extends BaseDAO{
         return siComnPgrpCrit;
       }
      
-      public List<RiCommCrit> getCriteriaByClause(List clauseCodesList, String businessUnit, String criteriaCert){
+    public List<AmCommCrit>  getCriteriaByPgrpForAudit(String partGroup, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(AmPgrpToCrit.class);
+            detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+            detachedCr.add(Restrictions.eq("partGroup", partGroup));
+            detachedCr.add(Restrictions.eq("rStatus", "A"));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
+            cr.add(Subqueries.propertyIn("critCode", detachedCr));    
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<AmCommCrit> commonCrit = cr.list();   
+        return commonCrit;
+    }
+    
+    public List<AmCommCrit>  getCriteriaByCommodityForAudit(String commRefNum, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(AmCommToCrit.class);
+            detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+            detachedCr.add(Restrictions.eq("commRefNum", commRefNum));
+            detachedCr.add(Restrictions.eq("rStatus", "A"));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
+            cr.add(Subqueries.propertyIn("critCode", detachedCr));    
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<AmCommCrit> commonCrit = cr.list();   
+        return commonCrit;
+    }
+    
+    public List<AmCommCrit>  getCriteriaByProcessForAudit(String processCode, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(AmProcessToCrit.class);
+            detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
+            detachedCr.add(Restrictions.eq("processCode", processCode));
+            detachedCr.add(Restrictions.eq("rStatus", "A"));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
+            cr.add(Subqueries.propertyIn("critCode", detachedCr));    
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<AmCommCrit> commonCrit = cr.list();   
+        return commonCrit;
+    }
+    
+    public List<AmCommCrit>  getCriteriaByAuditTypeForAudit(String auditTypeCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmCommCrit.class);
+            DetachedCriteria detachedCr = DetachedCriteria.forClass(AmAuditToCrit.class);
+            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
+            detachedCr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
+            detachedCr.add(Restrictions.eq("rStatus", "A"));
+            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
+            cr.add(Subqueries.propertyIn("critCode", detachedCr));    
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<AmCommCrit> commonCrit = cr.list();   
+        return commonCrit;
+    }
+     
+    public List<RiCommCrit>  getCriteriaByClause ( List clauseCodesList, String businessUnit, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiCommCrit.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(RiClauseToCrit.class);
@@ -129,7 +192,7 @@ public class CriteriaDAO extends BaseDAO{
         return siComnPgrpCrit;
     }
       
-       public List<RiCommCrit> getCriteriaByComm(String commRefNum, String businessUnit, String criteriaCert){
+    public List<RiCommCrit>  getCriteriaByComm ( String commRefNum, String businessUnit, String criteriaCert){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiCommCrit.class);
             DetachedCriteria detachedCr = DetachedCriteria.forClass(RiCommToCrit.class);
@@ -145,9 +208,9 @@ public class CriteriaDAO extends BaseDAO{
         cr.add(Restrictions.eq("critStatus", "A"));
         List<RiCommCrit> siComnPgrpCrit = cr.list();   
         return siComnPgrpCrit;
-      }
+    }
        
-       public  List<RiCriteria> getSpecificCrit(String businessUnit, String supplier, String partNumber, long poLine, String poNumber, String partRevision, String ignorePartRev){
+    public  List<RiCriteria> getSpecificCritForSourceInspection(String businessUnit,String supplier, String partNumber,long poLine, String poNumber, String partRevision ,String ignorePartRev){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(RiCriteria.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -162,6 +225,74 @@ public class CriteriaDAO extends BaseDAO{
        }
         List<RiCriteria> siSuppRecord =  cr.list();
        return siSuppRecord;
+    }
+    
+    public  List<AmCriteria> getSpecificCritForAudit(String businessUnit,String supplier, String siteCode ,String location, String auditType, List<String> partNumbers){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT * \n");
+        sql.append(" FROM AM_CRITERIA \n");
+        sql.append(" WHERE ( \n");
+        if(!isNullorEmpty(auditType)){
+            sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) or ");
+        }
+        sql.append(" (AM_CRITERIA.AUDIT_TYPE is null)  or  (AM_CRITERIA.AUDIT_TYPE = '')) ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit AND \n");
+
+        if(!isNullorEmpty(supplier)){
+            sql.append(" ((AM_CRITERIA.SUPPLIER = :supplier ");
+            if(!isNullorEmpty(siteCode)){
+                sql.append(" and (AM_CRITERIA.SITE_CODE = :siteCode) ");
+            }
+             sql.append(") or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (AM_CRITERIA.SUPPLIER is null)  or  (AM_CRITERIA.SUPPLIER = '')) AND");
+
+        if(!isNullorEmpty(siteCode)){
+            sql.append(" ((AM_CRITERIA.SITE_CODE = :siteCode) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (AM_CRITERIA.SITE_CODE is null)  or  (AM_CRITERIA.SITE_CODE = '')) AND");
+
+        if(!isNull(partNumbers)){
+            sql.append(" ((AM_CRITERIA.PART_NUMBER IN  (:partNumbers)) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (AM_CRITERIA.PART_NUMBER is null)  or  (AM_CRITERIA.PART_NUMBER = '')) AND");
+
+        if(!isNull(location)){
+            sql.append(" ((AM_CRITERIA.LOCATION = :location) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (AM_CRITERIA.LOCATION is null)  or  (AM_CRITERIA.LOCATION = '')) ");
+        sql.append(" AND AM_CRITERIA.R_STATUS = 'A' \n");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("auditType", auditType);
+        query.setParameter("supplier", supplier);
+        query.setParameter("siteCode", siteCode);
+        query.setParameter("location", location);
+        query.setParameterList("partNumbers", partNumbers);
+        //Execute query and get response:
+        List<Object[]> queryResponse = query.list();
+        List<AmCriteria> response =  new ArrayList<>();
+        for(Object[] resultElement : queryResponse){
+            AmCriteria specificCritRecord = new AmCriteria(resultElement);
+            response.add(specificCritRecord);
+        }
+        
+       return response;
     }
        
     public RiCommCritIntfc getDefaultCrit(String businessUnit){
