@@ -92,17 +92,32 @@ class CapabilityCodeController extends CodeMaintenanceController {
             e.data.businessUnit = this.userData.businessUnit;
             e.component.columnOption("statusCode", "allowEditing", true);
         }
-         gridConfig['onRowInserting'] = (e) => {
+        gridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e);
+            if(e.newData.statusDesc == ""){
+                this.warningMessage = 'Description cannot be left blank.';
+                angular.element('#warningMess').modal('show'); 
+                e.cancel = true;    
+            }   
+        }
+        gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.statusCode || e.data.statusCode === "" && e.data.statusCode !== ""){
                 e.data.statusCode = angular.uppercase(e.data.statusCode);
             }
-            if(e.data.statusCode){
+            if (e.data.statusDesc || e.data.statusDesc === "" && e.data.statusDesc !== ""){
+                e.data.statusDesc = angular.uppercase(e.data.statusDesc);
+            }
+            if(e.data.statusCode && e.data.statusDesc){
                 let defer = $.Deferred();
                 this.insertRow(e.data, defer);
                 e.cancel = defer.promise();
             }else{
-                this.warningMessage = 'Capability code can not be left blank.';
+                if(!e.data.statusCode){
+                    this.warningMessage = 'Capability code cannot be left blank.';
+                }else{
+                    this.warningMessage = 'Description cannot be left blank.';
+                }
                 angular.element('#warningMess').modal('show'); 
                 e.cancel = true;
             }

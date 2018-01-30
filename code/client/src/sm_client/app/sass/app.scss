@@ -3435,6 +3435,30 @@ a.refresh-chart-control {
   width: 100%;
   user-select: none !important;
 
+  thead, tbody {
+    display: block;
+
+    th:first-child, td:first-child {
+      width: 400px;
+    }
+
+    th:last-child, td:last-child {
+      width: 100px;
+    }
+  }
+
+  tbody {
+    height: 210px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    tr:first-child {
+      td {
+        border-top: none;
+      }
+    }
+  }
+
   td, th {
     border: 1px solid #ddd;
     padding: 8px;

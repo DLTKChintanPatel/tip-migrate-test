@@ -18,6 +18,26 @@ class ncApprovalsService {
         return this.dataService.updateNCApprovalComment(request).then(result => result.data);
     }
 
+    sortApprovals(request){
+        return this.dataService.sortNcApprovals(request).then(result => result.data);
+    }
+
+    markNotApplicable(param){
+        return this.dataService.createOrUpdateNcApproval(param).then(result => result.data);
+    }
+
+    validateApprovedGrp(param){
+        return this.dataService.validateApprovedGrp(param).then(result => result.data);
+    }
+	
+	processToNextNcStatus(request){
+        return this.dataService.processToNextNcStatus(request).then(result => result.data);
+    }
+
+    getNcRecord(request) {
+        return this.dataService.getNcRecord(request).then(result => result.data);
+    }
+
     getApprovalsGridColumns(lang){
         let columns = [
            {            
@@ -52,25 +72,29 @@ class ncApprovalsService {
                 setCellValue: function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue);
+                }
                 },
-                width: '10%'
-            },
             {            
                 alignment: 'center',
-                dataField: 'na',
+                dataField: 'markNoNaAppr',
                 caption: lang.N_A_NOT_ALLOWED,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.na == 'T')? true: false;
+                    let cellvalue = (data.markNoNaAppr == 'T')? true: false;
                     return cellvalue;
                 },
                 setCellValue: function (rowData, value) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue);
-                },
-                width: '10%'
+                }
             },      
-
+            {
+                alignment: 'center',
+                dataField: 'asmntOrder',
+                caption: lang.TASK_SEQUENCE,
+                sortOrder: 'asc',
+                visible: false
+            }
        ];
        return columns;
    }

@@ -95,17 +95,32 @@ class SupplierTypeController extends CodeMaintenanceController {
             e.component.columnOption("vendorType", "allowEditing", true);
             e.component.columnOption("vendorTypeDesc", "allowEditing", true);
         }
+        gridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e);
+            if(e.newData.vendorTypeDesc == ""){
+                this.warningMessage = 'Description cannot be left blank.';
+                angular.element('#warningMess').modal('show'); 
+                e.cancel = true;    
+            }   
+        }
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.vendorType || e.data.vendorType === "" && e.data.vendorType !== ""){
                 e.data.vendorType = angular.uppercase(e.data.vendorType);
             }
-            if(e.data.vendorType){
+            if (e.data.vendorTypeDesc || e.data.vendorTypeDesc === "" && e.data.vendorTypeDesc !== ""){
+                e.data.vendorTypeDesc = angular.uppercase(e.data.vendorTypeDesc);
+            }
+            if(e.data.vendorType && e.data.vendorTypeDesc){
                 let defer = $.Deferred();
                 this.insertRow(e.data, defer);
                 e.cancel = defer.promise();
             }else{
-                this.warningMessage = 'Supplier Type code can not be left blank.';
+                if(!e.data.vendorType){
+                    this.warningMessage = 'Supplier Type code cannot be left blank.';
+                }else{
+                    this.warningMessage = 'Description cannot be left blank.';
+                }
                 angular.element('#warningMess').modal('show'); 
                 e.cancel = true;
             }
