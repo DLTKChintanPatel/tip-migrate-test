@@ -247,8 +247,8 @@ class AuditResultController extends AuditProcessController {
                 this.hasRequiredSkill = true;
                 if (rowData.amResult.skillLevel) {
                     var hasSkill = this.auditCriteriaAndDetails.employeeSkills.some(skill => {
-                        return skill.skillLevel === rowData.amResult.skillLevel;
-                    })
+                        return skill === rowData.amResult.skillLevel;
+                    });
                     if (!hasSkill) {
                         self1.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.amResult.skillLevel).concat(") or the required Skill Level has expired.");
                         angular.element('#warningMess').modal('show');
