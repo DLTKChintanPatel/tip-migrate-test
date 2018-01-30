@@ -168,10 +168,14 @@ class NcApprovalsController extends NonconformanceController {
             mtsn: this.ncRecord.approvalMtsn,
             businessUnit: this.userData.businessUnit
         };
-        this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
-        .then(data => {
-            this.ncIdentificationData.descriptionText = data.text;
-        });
+        if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
+            this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
+                .then(data => {
+                    this.ncIdentificationData.descriptionText = data.text;
+                });
+        } else {
+            this.ncIdentificationData.descriptionText = '';
+        }
     }
 
     addMemoText(){
@@ -382,10 +386,6 @@ class NcApprovalsController extends NonconformanceController {
         });
     }
 
-    markNotApplicable(){
-        
-    }
-
     markNotApplicable(markedTrue){
         if(!markedTrue){
             if(this.selectedRowData.na != null){
@@ -420,6 +420,96 @@ class NcApprovalsController extends NonconformanceController {
                 });
         }
 
+    }
+
+    markAsApprove(clickedYes){
+        if(!clickedYes){
+            if(this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby){
+                this.warningMessage = "This approval has already been marked."
+                angular.element('#warningMess').modal('show');
+            }else{
+                let params={
+                    loginid: this.userData.loginId,
+                    businessUnit: this.userData.businessUnit,
+                    responsibleForAppr: this.selectedRowData.presp
+                }
+                this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }else{
+                        if(data.isValid == true){
+                            this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to "+ this.selectedRowData.presp +" ?";
+                            angular.element('#markAsApproval').modal('show');
+                        }else{
+                            angular.element('#changeApprovalModel').modal('show');
+                        }
+                        
+                    }
+                });
+            }
+        }else{
+            let params = {
+                ncsn: this.ncRecord.ncsn,
+                ncType: this.ncType.type,
+                businessUnit: this.userData.businessUnit,
+                groupId: this.selectedRowData.presp,
+                ncWhoResp: this.userData.loginId,
+                na: "F",
+                ncApprPk: this.selectedRowData.ncApprPk,
+                asmntOrder: this.selectedRowData.asmntOrder
+            }
+            this.markNotApplicable = this.ncApprovalsService.markNotApplicable(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { data: data.message });                    
+                    }else{
+                        this.ncIdentificationData.ncRecord = data.ncRecord;
+                        super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
+                        this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});    
+                    }
+                });
+        }
+    }
+
+    changeAppr(){
+        if(!this.ApprUserName && !this.ApprPassword){
+            this.warningMessage = "Please enter a valid login and Password combination before continuing."
+            angular.element('#warningMess').modal('show');
+        }else{
+            let params={
+                loginid: this.ApprUserName,
+                passwd: this.ApprPassword,
+                businessUnit: this.userData.businessUnit,
+                responsibleForAppr: this.selectedRowData.presp
+            }    
+            this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    angular.element('#changeApprovalModel').modal('hide');
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');                
+                }else{
+                    if(data.isValid == true){
+                        angular.element('#changeApprovalModel').modal('hide');
+                        this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to "+ this.selectedRowData.presp +" ?";
+                        angular.element('#markAsApproval').modal('show');
+                    }else{       
+                        apprModelClear();
+                        angular.element('#changeApprovalModel').modal('show');
+                    }
+                    
+                }
+            });
+        }
+    }
+
+    apprModelClear(){
+        this.ApprUserName = null;
+        this.ApprPassword = null;
     }
 
 }

@@ -23,7 +23,11 @@ class ncApprovalsService {
     }
 
     markNotApplicable(param){
-        return this.dataService.createOrUpdateCaApproval(param).then(result => result.data);
+        return this.dataService.createOrUpdateNcApproval(param).then(result => result.data);
+    }
+
+    validateApprovedGrp(param){
+        return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang){

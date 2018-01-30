@@ -1614,6 +1614,10 @@ class DataService {
         return this.doPut('nc/sortApprovals', params);
     }
 
+    validateNcApprovedGrp(params){
+        return this.doPut('nc/validateApprovedGrp', params);
+    }
+
     saveNcTaskPlans(params, hideLoadPanel, sync){
         if(sync){
             return this.doSyncPut('nc/saveNcTaskPlans', params, hideLoadPanel);
