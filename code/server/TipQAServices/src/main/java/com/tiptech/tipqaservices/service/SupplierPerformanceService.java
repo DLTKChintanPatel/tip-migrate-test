@@ -211,13 +211,13 @@ public class SupplierPerformanceService {
         SupplierPerformanceResponseDTO spResponse = new SupplierPerformanceResponseDTO();
         /* Note: We can send the rating result for only one vendor to the UI */
         SpRatingResult spSupplierRatingResult = new SpRatingResult();
-        List<SupplierRIDelivery> riDeliveries = null;
-        List<SupplierRIQuality> riQualities = null;
-        List<SupplierPODelivery> poDeliveries = null;
-        List<SupplierCaTransaction> caTransactions = null;
-        List<SupplierNCLineRecords> nonconformances = null;
-        List<SrVendorRateQic> qualitativeRecords = null;
-        List<SupplierRating> blendRates = null;
+        List<SupplierRIDelivery> riDeliveries;
+        List<SupplierRIQuality> riQualities;
+        List<SupplierPODelivery> poDeliveries;
+        List<SupplierCaTransaction> caTransactions;
+        List<SupplierNCLineRecords> nonconformances;
+        List<SrVendorRateQic> qualitativeRecords;
+        List<SupplierRating> blendRates;
 
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
 

@@ -14,19 +14,15 @@ import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import org.hibernate.SQLQuery;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 
 /**
@@ -36,9 +32,6 @@ import org.springframework.beans.BeanUtils;
 @Repository(value = "CaTaskPlanDAO")
 @Transactional
 public class CaTaskPlanDAO extends BaseDAO{
-    
-    @Autowired
-    private SessionFactory sessionFactory;
     
      public List<CaTaskPlan> getCaTaskPlans(String businessUnit, Long casn,List<String> letters ){
         Session session = sessionFactory.getCurrentSession();
@@ -61,7 +54,7 @@ public class CaTaskPlanDAO extends BaseDAO{
                 "CASN = :casn and \n" +
                 "BUSINESS_UNIT = :businessUnit"; 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("casn", casn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResponse = query.list();
@@ -72,8 +65,7 @@ public class CaTaskPlanDAO extends BaseDAO{
         return letters;
   }
     
-    public List<CaTaskPlanTemplateLowerDTO> getTaskPlanTemplateLower(BigDecimal ULSN, String businessUnit){
-        
+    public List<CaTaskPlanTemplateLowerDTO> getTaskPlanTemplateLower(BigDecimal ULSN, String businessUnit){      
         String sql = 
                 "SELECT CA_TASK_PLAN_TEMPLATE_LOWER.* \n" +
                 "FROM CA_TASK_PLAN_TEMPLATE_LOWER \n" +
@@ -82,12 +74,11 @@ public class CaTaskPlanDAO extends BaseDAO{
                 "   AND (CA_TASK_PLAN_TEMPLATE_LOWER.BUSINESS_UNIT = :businessUnit) \n" +
                 "ORDER BY CA_TASK_PLAN_TEMPLATE_LOWER.TASK_SEQUENCE";
         
-        
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("ULSN", ULSN);
         query.setParameter("businessUnit", businessUnit);
-        List<CaTaskPlanTemplateLowerDTO> response = new ArrayList<CaTaskPlanTemplateLowerDTO>();
+        List<CaTaskPlanTemplateLowerDTO> response = new ArrayList<>();
         List<Object[]> queryResponse = query.list();
         for(Object item[] : queryResponse){
             CaTaskPlanTemplateLowerDTO task = new CaTaskPlanTemplateLowerDTO();
@@ -104,29 +95,29 @@ public class CaTaskPlanDAO extends BaseDAO{
             task.setAssignedTo((String)item[10]);
             response.add(task);
         }
-        return response;
         
+        return response;  
     }
     
-    public List<CaTaskPlanTemplateUpperDTO> getTaskPlanTemplateUpper(String templateName, String businessUnit){
+    public List<CaTaskPlanTemplateUpperDTO> getTaskPlanTemplateUpper(String templateName, List<String> businessUnits){
         StringBuilder sql = new StringBuilder(512);
         sql.append(
                 "SELECT CA_TASK_PLAN_TEMPLATE_UPPER.* \n" +
                 "FROM CA_TASK_PLAN_TEMPLATE_UPPER \n" +
                 "WHERE \n" +
-                "   CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT = :businessUnit \n");
+                "   CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT = :businessUnits \n");
                 if(templateName!=null){
                   sql.append("AND CA_TASK_PLAN_TEMPLATE_UPPER.TEMPLATE_NAME =:templateName");  
                 }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         if(templateName!=null){
             query.setParameter("templateName", templateName);
         }
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnits", businessUnits);
         List<Object[]> queryResponse = query.list();
-        List<CaTaskPlanTemplateUpperDTO> response = new ArrayList<CaTaskPlanTemplateUpperDTO>();
+        List<CaTaskPlanTemplateUpperDTO> response = new ArrayList<>();
         
         for(Object item[] : queryResponse){
                 CaTaskPlanTemplateUpperDTO task = new CaTaskPlanTemplateUpperDTO();
@@ -143,7 +134,6 @@ public class CaTaskPlanDAO extends BaseDAO{
     }
     
     public List<CaTypeTaskPlanTemplateDTO> getTypeTaskPlanTemplate(String caType, String businessUnit){
-        
         String sql = 
                 "SELECT CA_TYPE_TASK_PLAN_TEMPLATE.* \n" +
                 "FROM CA_TYPE_TASK_PLAN_TEMPLATE \n" +
@@ -152,11 +142,11 @@ public class CaTaskPlanDAO extends BaseDAO{
                 "   AND (CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT = :businessUnit)";
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("caType", caType);
         query.setParameter("businessUnit", businessUnit); 
         List<Object[]> queryResponse = query.list();
-        List<CaTypeTaskPlanTemplateDTO> response = new ArrayList<CaTypeTaskPlanTemplateDTO>();
+        List<CaTypeTaskPlanTemplateDTO> response = new ArrayList<>();
                    
             for(Object item[] : queryResponse){
                 CaTypeTaskPlanTemplateDTO task = new CaTypeTaskPlanTemplateDTO();
@@ -167,8 +157,7 @@ public class CaTaskPlanDAO extends BaseDAO{
             }
            
    
-        return response;
-        
+        return response;  
     }
     
     public Boolean deleteTaskPlan(CaTaskPlan caTaskPlan) throws Exception{

@@ -24,7 +24,6 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
@@ -429,16 +428,15 @@ public class ItemDAO extends BaseDAO {
         return dupCount;
     }
     public void saveSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception {
-        Transaction tx = null;
-        ZNextId zNextIdSnUpperLevel = null;
 
         if (snUpperLevel.getUlsn()== 0) {
-            zNextIdSnUpperLevel = getNext("SN_UPPER_LEVEL", snUpperLevel.getBusinessUnit(), "ULSN");
+            ZNextId zNextIdSnUpperLevel = getNext("SN_UPPER_LEVEL", snUpperLevel.getBusinessUnit(), "ULSN");
             snUpperLevel.setUlsn(zNextIdSnUpperLevel.getNextId());
         }
+        
         Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
         try {
-            tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.saveOrUpdate(snUpperLevel);
             tx.commit();
@@ -532,8 +530,7 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("llPartNumber", llPartNumber);
         
         
-        List<Object[]> queryResult = new ArrayList();
-        queryResult = query.list();
+        List<Object[]> queryResult = query.list();
         return queryResult;
     }
 
@@ -551,7 +548,7 @@ public class ItemDAO extends BaseDAO {
         query.setParameter("llPk", key); 
         
         int isSucess = query.executeUpdate();
-        return (isSucess > 0)? true : false;
+        return (isSucess > 0);
     }
     
     public PartNumberResponseDTO getPartNumByPO(List<String> businessUnitList, String poNumber, long poLine, long releaseNum, String supplierNumber){
@@ -704,13 +701,13 @@ public class ItemDAO extends BaseDAO {
         return gItemMasters;
     }
     
-    public List<RiMaster> getRiMaster(String partNumber, String supplier, String businessUnit, String SiteCode, boolean manageSupplierBySiteCode) {
+    public List<RiMaster> getRiMaster(String partNumber, String supplier, List<String> businessUnits, String SiteCode, boolean manageSupplierBySiteCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiMaster.class);
         cr.add(Restrictions.eq("partNumber", partNumber));
         cr.add(Restrictions.eq("supplier", supplier));
         cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         if(manageSupplierBySiteCode){
             cr.add(Restrictions.eq("siteCode", SiteCode));
         }

@@ -115,6 +115,8 @@ public class SupplierCategoryService {
     * Get NC scale
     * Get disposition codes for NC scale
     * Bundle everything into one DTO and return
+     * @param request
+     * @return 
     **/
     public SrCategoryResponseDTO getSupplierCategory(SrCategoryRequestDTO request){
         SrCategoryResponseDTO response = new SrCategoryResponseDTO();
@@ -154,11 +156,12 @@ public class SupplierCategoryService {
      * If active category exist, return error message
      * If active category doesn't exist, lookup in history table.
      * If category exist in history table, return most recent revision of category.
+     * @param request
+     * @return 
     **/
     public DuplicateSrCategoryResponseDTO isCategoryAlreadyExist(SrCategoryRequestDTO request){
         DuplicateSrCategoryResponseDTO response = new DuplicateSrCategoryResponseDTO();
         
-
         SrSetup srSetup = srSetupDao.getActiveCategory(request.getSupplierCategory(), request.getBusinessUnit());
         
         if(srSetup == null){
@@ -232,35 +235,35 @@ public class SupplierCategoryService {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
         }
-        if((request.isIsCategoryUpdating() || request.isIsCategoryCreating()) && srCategory != null){
+        
+        if ((request.isIsCategoryUpdating() || request.isIsCategoryCreating()) && srCategory != null) {
             srCategory.setRStatus("A");
             srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
             srCategory.setRevisedBy(userInfo.getLoginId());
             srCategory.setRevisionDate(dateUtils.getCurrentDBDate());
             isSuccess = this.saveSrCategory(srCategory, request);
-            if(isSuccess && (response.getMessage() == null || (response.getMessage() != null && !response.getMessage().equals("INVALID_SKIP_LOT_PARAMS")))){
+            if(isSuccess && (response.getMessage() == null || (response.getMessage() != null && !response.getMessage().equals("INVALID_SKIP_LOT_PARAMS")))) {
                 //Determine if the user has turned skip lot on or off 
                 boolean userTurnedSkipLotOn = ("F".equalsIgnoreCase(useInSkipLotOldValue) || "".equals(useInSkipLotOldValue)) && "T".equalsIgnoreCase(srCategory.getUseInSkipLot());
                 boolean userTurnedSkipLotOff = ("T".equalsIgnoreCase(useInSkipLotOldValue) || "".equals(useInSkipLotOldValue)) && "F".equalsIgnoreCase(srCategory.getUseInSkipLot());
                 
-                if(userTurnedSkipLotOn && request.isUpdatePnCert()) {
+                if (userTurnedSkipLotOn && request.isUpdatePnCert()) {
                     srSetupDao.updatePnCertSrSetup(srCategory.getSrCategory(), srCategory.getBusinessUnit());
-                } else 
-                if(userTurnedSkipLotOff) {
+                } else if (userTurnedSkipLotOff) {
                     srSetupDao.resetSkipLotForCategory(srCategory.getSrCategory(), srCategory.getBusinessUnit(), srCategory.getSkipFrequency(), srCategory.getQualLotsReq(), srCategory.getOverrideDays());
                 }
 
-                if(request.isSetResetCategoryForSkipLot()) {  
+                if (request.isSetResetCategoryForSkipLot()) {  
                     String flag = request.getSetOrResetFlag(); //can be 'set' or 'reset'
                     if("SET".equalsIgnoreCase(flag)) {
                         srSetupDao.setSkipLotForCategory(srCategory.getSrCategory(), srCategory.getBusinessUnit(), srCategory.getSkipFrequency(), srCategory.getQualLotsReq(), srCategory.getOverrideDays());
-                    } else 
-                    if("RESET".equalsIgnoreCase(flag)){
+                    } else if ("RESET".equalsIgnoreCase(flag)) {
                         srSetupDao.resetSkipLotForCategory(srCategory.getSrCategory(), srCategory.getBusinessUnit(), srCategory.getSkipFrequency(), srCategory.getQualLotsReq(), srCategory.getOverrideDays());
                     }
                 }                                
             }
         }
+        
         response.setIsSuccess(isSuccess);
         return response;
     }
@@ -276,13 +279,12 @@ public class SupplierCategoryService {
         List<SrNcScale> srNcScale = request.isIsNcScaleUpdating()? request.getNcScale() : null;
         List<SrQicWeights> srQciWeights = request.isIsQicWeightsUpdating()? request.getQicWeights() : null;
         Map<String, Long> oldWeights = new HashMap<>();
+        
         if(srQciWeights != null && !srQciWeights.isEmpty()){
-            List<SrQicWeights> oldSrQicWeights = new ArrayList<>();
-            oldSrQicWeights = srSetupDao.getQicWeights(request.getSrCategory(), request.getBusinessUnit());
+            List<SrQicWeights> oldSrQicWeights = srSetupDao.getQicWeights(request.getSrCategory(), request.getBusinessUnit());
             for(SrQicWeights scale : oldSrQicWeights){
                 oldWeights.put(scale.getQicCode(), scale.getQicWeight());
             }
-            
         }
 
        /** 
@@ -295,13 +297,12 @@ public class SupplierCategoryService {
         * in all supplier master record associated to that category.
        **/
         if(request.isIsQicWeightsUpdating() && isSuccess){
-            List<SrQicWeights> newSrQicWeights = new ArrayList<>();
-            newSrQicWeights = srSetupDao.getQicWeights(request.getSrCategory(), request.getBusinessUnit());
+            List<SrQicWeights> newSrQicWeights = srSetupDao.getQicWeights(request.getSrCategory(), request.getBusinessUnit());
             Map<String, Long> newWeights = new HashMap<>();
-            for(SrQicWeights scale : newSrQicWeights){
+            for (SrQicWeights scale : newSrQicWeights) {
                 newWeights.put(scale.getQicCode(), scale.getQicWeight());
             }
-            for(String qicCode : oldWeights.keySet()){
+            for (String qicCode : oldWeights.keySet()) {
                 if(newWeights.get(qicCode) == null){
                     //Delete QIC from all supplier master record
                     qicRanksDao.deleteQicOnCategoryUpdate(request.getSrCategory(), qicCode, request.getBusinessUnit());
@@ -315,16 +316,18 @@ public class SupplierCategoryService {
                     //Add new QIC in all supplier master record
                     List<GVendor> gVendorList = gVendorDao.getAllSupplierByCategory(request.getSrCategory(), request.getBusinessUnit());
                     GBusinessUnit buObj = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+                    
                     for(GVendor gVendor : gVendorList){
                         if(buObj.getActivateSupplierBySiteCode().equals("T")){
                             List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit());
+                            
                             for(GVendorSites gVendorSites: gVendorSitesList){
                                 if(!gVendorSites.getSiteCode().equalsIgnoreCase(buObj.getDefaultSiteCode())){ // Do not insert record with N/A Site Code 
                                     qicRanksDao.addQicOnCategoryUpdate(gVendorSites.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), gVendorSites.getSiteCode());
                                 }
                             }
                         }
-                        else{
+                        else {
                             String siteCode = buObj.getDefaultSiteCode();
                             qicRanksDao.addQicOnCategoryUpdate(gVendor.getVNumber(), request.getSrCategory(), qicCode, request.getBusinessUnit(), newWeights.get(qicCode), siteCode);
                         }
@@ -346,7 +349,7 @@ public class SupplierCategoryService {
         }else{
             SrSetup srSetup = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
             //Valid, if it's not exist
-            isSrCategoryValid = (srSetup == null)? true : false;
+            isSrCategoryValid = (srSetup == null);
             if(!isSrCategoryValid){
                 response.setMessage("ACTIVE_CATEGORY_EXIST");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -414,11 +417,11 @@ public class SupplierCategoryService {
     public SrCategoryUpdateResponseDTO deleteSrCategory(SrCategoryUpdateRequestDTO request) throws SQLException{
         SrCategoryUpdateResponseDTO response = new SrCategoryUpdateResponseDTO();
         boolean isSuccess = false;   
-        SrSetup srCategory = null;
-        if(request.isIsCategoryDeleting()){
+
+        if (request.isIsCategoryDeleting()) {
             if(!gVendorDao.isSupplierCategoryUsed(request.getSrCategory(), request.getBusinessUnit())){
-                srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
-                if(srCategory != null){
+                SrSetup srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
+                if (srCategory != null) {
                     srCategory.setRStatus("I");
                     srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
                     srCategory.setRevisedBy(request.getLoginId());

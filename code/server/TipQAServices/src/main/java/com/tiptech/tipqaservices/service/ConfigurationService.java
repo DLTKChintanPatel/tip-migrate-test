@@ -372,11 +372,17 @@ public class ConfigurationService {
         List<String> childBusinessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
         if(request.isDoDeleteCode()){
-            if(!gVendorSurveyDAO.isSurveyApprovalClassUsed(request.getCode(), childBusinessUnits)){
-                srQICCode.setrStatus("I");
+            if(!srQICCodesDAO.isQICCodeUsedBySupplier(request.getCode(), childBusinessUnits)){
+                if(!srQICCodesDAO.isQICCodeUsedBySrCategory(request.getCode(), childBusinessUnits)){
+                    srQICCode.setrStatus("I");
+                }else{
+                    response.setIsSuccess(false);
+                    response.setMessage("QIC code is being used by a SR Category. You can not delete it.");
+                    return response;
+                }
             }else{
                 response.setIsSuccess(false);
-                response.setMessage("QIC code is being used. You can not delete it.");
+                response.setMessage("QIC code is being used by a supplier. You can not delete it.");
                 return response;
             }
         }else{

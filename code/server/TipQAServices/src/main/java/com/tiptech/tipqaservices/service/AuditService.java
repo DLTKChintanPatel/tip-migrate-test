@@ -379,8 +379,6 @@ public class AuditService {
             amRecord.setAuditApproved("F");
             amRecord.setRStatus("A");
         }
-        
-
     }
     
     public MemoResponseDTO getMemoText(MemoRequestDTO memoRequestDTO) {
@@ -822,6 +820,7 @@ public class AuditService {
         List<Correct> caRecordsList = correctiveActionDAO.getListOfGeneratedLinkedCAsBasedOnModule("AM", amsn, userInfo.getBusinessUnit());
         
         List<String> empSkillList = userDao.getSkillsForModule(userInfo.getLoginId(), userInfo.getBusinessUnit(), "AM");
+        addRowOrderToCriteriaList(criteriaList);
         SavedCriteriaListResponseDTO response = new SavedCriteriaListResponseDTO();
         response.setCriteriaDetailsResponseListDTO(criteriaList); 
         response.setPassFailCodesListDTO(pfCodes);
@@ -848,6 +847,14 @@ public class AuditService {
             }
         }
         return response;
+    }
+    
+    private void addRowOrderToCriteriaList(List<CriteriaDetailsResponseDTO> criteriaList){
+        long i = 0;
+        for(CriteriaDetailsResponseDTO criteria: criteriaList){
+            i = i+1;
+            criteria.setRowOrder(i);
+        }
     }
     
     public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request, String remoteHost) throws Exception{
@@ -1777,21 +1784,21 @@ public class AuditService {
         List<AmResult> amResultCriteriaList = new ArrayList<>();
         List<AmCommCrit> pgrpToCommonCritList = new ArrayList();
         List<AmCommCrit> commodityToCommonCritList = new ArrayList();
-        List<AmCommCrit> auditTypeToCommonCritList = new ArrayList();
         List<AmCommCrit> processToCommonCritList = new ArrayList();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        AmType amType = auditDAO.getAmType(request.getAuditType(), request.getTypeRev(), businessUnitList);
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        AmType amType = auditDAO.getAmType(request.getAuditType(), request.getTypeRev(), businessUnits);
         
         String critType = "Specific";
         String criteriaAssociationType = "specific";
-        List<AmAuditToPartNumTabDTO> partNumTabDataList = null;
+        List<AmAuditToPartNumTabDTO> partNumTabDataList;
         List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(request.getAmsn(), request.getBusinessUnit());
         partNumTabDataList = loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
         List<String> partNumberList = new ArrayList<>();
         for(AmAuditToPartNumTabDTO record: partNumTabDataList){
             partNumberList.add(record.getPartNumber());
         }
-        List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode(), request.getLocationCode(), request.getAuditType(), partNumberList);
+        List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(businessUnits, request.getSupplier(), request.getSiteCode(), request.getLocationCode(), request.getAuditType(), partNumberList);
         amResultCriteriaList.addAll(transformSpecificCriteriasInAmResultCriterias(specificCriteriaList, critType, request, amType, criteriaAssociationType));
         
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(request.getAmsn(), request.getBusinessUnit());
@@ -1831,7 +1838,7 @@ public class AuditService {
         
 //        List<AmAuditToCrit> auditTypeToCritDataList =  auditDAO.getAmAuditToCritTab(request.getBusinessUnit(), request.getAuditType());
 //        for(AmAuditToCrit auditTypeToCritData: auditTypeToCritDataList){
-            auditTypeToCommonCritList = criteriaDAO.getCriteriaByAuditTypeForAudit(request.getAuditType(), businessUnitList);
+        List<AmCommCrit> auditTypeToCommonCritList = criteriaDAO.getCriteriaByAuditTypeForAudit(request.getAuditType(), businessUnits);
 //        }
         
         critType = "Common";
@@ -1908,7 +1915,7 @@ public class AuditService {
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
            amResult.setIsTextRevised("F");
-           amResult.setResultAttachmentGrp(0);
+           amResult.setResultAttachmentGrp(commonCrit.getAttachmentGrpTemplate());
 //           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(commonCrit.getBusinessUnit());
@@ -1942,7 +1949,7 @@ public class AuditService {
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
            amResult.setIsTextRevised("F");
-           amResult.setResultAttachmentGrp(0);
+           amResult.setResultAttachmentGrp(specificCrit.getAttachmentGrpTemplate());
 //           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(specificCrit.getBusinessUnit());

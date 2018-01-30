@@ -238,7 +238,7 @@ public class SourceInspectionService {
     
     public SiCreateResponseDTO SiCreate(SiCreateRequestDTO request) throws Exception{
         SiCreateResponseDTO response = new SiCreateResponseDTO();
-        boolean isSuccess = false;
+
         RiRecord siRecord = new RiRecord();
         org.springframework.beans.BeanUtils.copyProperties(request, siRecord);        
         siRecord.setRStatus("A");
@@ -274,8 +274,8 @@ public class SourceInspectionService {
         siRecord.setQtyDestroyed(BigDecimal.ZERO);
         siRecord.setOrigLotQty(BigDecimal.ZERO);
         
-        isSuccess = riRecordDAO.createSIRecord(siRecord);
-        if(isSuccess){
+        boolean isSuccess = riRecordDAO.createSIRecord(siRecord);
+        if (isSuccess) {
             BeanUtils.copyProperties(siRecord, response);
         }
         response.setIsSuccess(isSuccess);
@@ -434,8 +434,6 @@ public class SourceInspectionService {
         
         for (RiSrcResult riResult : riResultList) {
             SourceInspectionCriteriaDTO sourceInspectionCriteriaDTO = new SourceInspectionCriteriaDTO();
-            CriteriaIntfc riCriteria = null;
-            RiCommCritIntfc riCommCrit = null;
 
             BeanUtils.copyProperties(riResult, sourceInspectionCriteriaDTO);
 
@@ -474,7 +472,7 @@ public class SourceInspectionService {
             } else if ("S".equals(riResult.getCritType()) || "D".equals(riResult.getCritType())) {
                 
                 //if (!"T".equalsIgnoreCase(riSetup.getReqCritApproval()) || "D".equals(riResult.getCritType())) {
-                    riCriteria = inspectionDAO.getSiCriteria(riResult.getCritSn(), riResult.getCritRev(), riResult.getOriginatingBusinessUnit());
+                   CriteriaIntfc riCriteria = inspectionDAO.getSiCriteria(riResult.getCritSn(), riResult.getCritRev(), riResult.getOriginatingBusinessUnit());
                 //}
               
                     sourceInspectionCriteriaDTO.setCritDesc(riCriteria.getCritDesc());
@@ -504,13 +502,15 @@ public class SourceInspectionService {
                     }
 
             } else {  //Common Criteria. 
-                riCommCrit = null;  //JPC 4/4/16 ID#32281 If criteria approval is enabled then pull criteria info from history.
+                RiCommCritIntfc riCommCrit = null;  //JPC 4/4/16 ID#32281 If criteria approval is enabled then pull criteria info from history.
                 if (!"T".equalsIgnoreCase(riSetup.getReqCritApproval())) {
                     riCommCrit = inspectionDAO.getSiCommCriteria(riResult.getCritCode(), riResult.getCritRev(), riResult.getOriginatingBusinessUnit());
                 }
+                
                 if (riCommCrit == null) {
                     riCommCrit = inspectionDAO.getSiCommCriteria(riResult.getCritCode(), riResult.getCritRev(), riResult.getOriginatingBusinessUnit(), true);
                 }
+                
                 if (riCommCrit != null) {
                     sourceInspectionCriteriaDTO.setCritDesc(riCommCrit.getCritDesc());
                     sourceInspectionCriteriaDTO.setInstructionsMTSN(riCommCrit.getInstMtsn());
@@ -575,7 +575,7 @@ public class SourceInspectionService {
                 List<String> serials = new ArrayList();
                 if ("T".equalsIgnoreCase(riSetup.getRequireSerialMeasurements())
                         && (response.getSerialList().size() == 1
-                        || ((response.getSerialList().size() > 1) && (lotQty.compareTo(Long.valueOf(sampleSize)) == 0)))) {
+                        || ((response.getSerialList().size() > 1) && (lotQty.compareTo(sampleSize) == 0)))) {
                     for (SiSerialDTO sn : response.getSerialList()) {
                         serials.add(sn.getSerialNum());
                     }
@@ -711,42 +711,43 @@ public class SourceInspectionService {
     }
     
     private void checkSuppPNCert(RiSetup siConfig, SrPnCert srPnCert, GVendorSurvey supplierRecord,SiInitiateRequestDTO request){
-         
-            if("B".equals(siConfig.getUseSupOrPnCert())){
-                if("T".equals(srPnCert.getCertificationFlag())){
-                    request.setIsCriteriaCert("T");
-               }
-               else if("T".equals(supplierRecord.getCertificationFlag())){
-                    request.setIsCriteriaCert("T");
-               }
-            }else if("P".equals(siConfig.getUseSupOrPnCert())){
-                if("T".equals(srPnCert.getCertificationFlag())){
-                    request.setIsCriteriaCert("T");
-               }
-            }else if("S".equals(siConfig.getUseSupOrPnCert())){
-                if("T".equals(supplierRecord.getCertificationFlag())){
-                    request.setIsCriteriaCert("T");
-                }                
-            }
+        if("B".equals(siConfig.getUseSupOrPnCert())){
+            if("T".equals(srPnCert.getCertificationFlag())){
+                request.setIsCriteriaCert("T");
+           }
+           else if("T".equals(supplierRecord.getCertificationFlag())){
+                request.setIsCriteriaCert("T");
+           }
+        }else if("P".equals(siConfig.getUseSupOrPnCert())){
+            if("T".equals(srPnCert.getCertificationFlag())){
+                request.setIsCriteriaCert("T");
+           }
+        }else if("S".equals(siConfig.getUseSupOrPnCert())){
+            if("T".equals(supplierRecord.getCertificationFlag())){
+                request.setIsCriteriaCert("T");
+            }                
+        }
     }
   
     public class SiCriteriaComparator implements Comparator<SourceInspectionCriteriaDTO> {
-    public int compare(SourceInspectionCriteriaDTO c1, SourceInspectionCriteriaDTO c2) {
-        int value1 = c1.getSpecGrpOrd().compareTo(c2.getSpecGrpOrd());
-        if (value1 == 0) {
-            int value2 = c1.getCommGrpOrd().compareTo(c2.getCommGrpOrd());
-            if (value2 == 0) {
-                int value3 = c1.getPgrpGrpOrd().compareTo(c2.getPgrpGrpOrd());
-                if (value3 == 0) {
-                    return c1.getClauseGrpOrd().compareTo(c2.getClauseGrpOrd());
+        @Override
+        public int compare(SourceInspectionCriteriaDTO c1, SourceInspectionCriteriaDTO c2) {
+            int value1 = c1.getSpecGrpOrd().compareTo(c2.getSpecGrpOrd());
+            if (value1 == 0) {
+                int value2 = c1.getCommGrpOrd().compareTo(c2.getCommGrpOrd());
+                if (value2 == 0) {
+                    int value3 = c1.getPgrpGrpOrd().compareTo(c2.getPgrpGrpOrd());
+                    if (value3 == 0) {
+                        return c1.getClauseGrpOrd().compareTo(c2.getClauseGrpOrd());
+                    } else
+                        return value3;                
                 } else
-                    return value3;                
-            } else
-                return value2;
+                    return value2;
+            }
+            
+            return value1;
         }
-        return value1;
     }
-}
     
     private void performInitialSaveAndUpdateResponse(SiInitiateResponseDTO siInitiateResponseDTO, SiInitiateRequestDTO siInitiateRequestDTO,RiSetup riSetup) throws Exception{
         
@@ -784,32 +785,28 @@ public class SourceInspectionService {
         riRecordDAO.UpdateSIRecord(siRecord);
         org.springframework.beans.BeanUtils.copyProperties(siRecord, siInitiateResponseDTO.getRiRecord());
         //mwi 6/14/2016 #32816 - lock the inspection when we create it
-            boolean recordLockOk = true;
-            String errorMessage = "";
+        String errorMessage = "";
 
-            RecordLockingResponseDTO recordLockingResponseDTO
-                    = recordLockingService.lockRecord(
-                            siRecord.getRisn(),
-                            "RI",
-                            siInitiateRequestDTO.getWhoModified(),
-                            siInitiateRequestDTO.getBusinessUnit());
+        RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.lockRecord(
+                        siRecord.getRisn(),
+                        "RI",
+                        siInitiateRequestDTO.getWhoModified(),
+                        siInitiateRequestDTO.getBusinessUnit());
 
-            recordLockOk = recordLockingResponseDTO.isSuccess();
-            if (!recordLockOk) {
-                errorMessage = recordLockingResponseDTO.getMessage();
-                siInitiateResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }            
-            siInitiateResponseDTO.setMessage(errorMessage);
-            
-            siInitiateResponseDTO.setRisn(siRecord.getRisn());  //Update the response with the newly created RISN. 
+        boolean recordLockOk = recordLockingResponseDTO.isSuccess();
+        if (!recordLockOk) {
+            errorMessage = recordLockingResponseDTO.getMessage();
+            siInitiateResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }            
+        siInitiateResponseDTO.setMessage(errorMessage);
+
+        siInitiateResponseDTO.setRisn(siRecord.getRisn());  //Update the response with the newly created RISN. 
                                
-        
         // Save Begin and End SN record
         for (SiSerialDTO serialDTO : siInitiateResponseDTO.getSerialList()) {
             serialDTO.setMrpStatus("O");    
 
-            RiTransact riTransact = null;
-            riTransact = new RiTransact();
+            RiTransact riTransact = new RiTransact();
             riTransact.setReceiverNum(siInitiateResponseDTO.getRiRecord().getReceiverNum());
             riTransact.setBusinessUnit(siInitiateResponseDTO.getRiRecord().getBusinessUnit());
             riTransact.setPartNumber(siInitiateResponseDTO.getRiRecord().getPartNumber());
@@ -872,8 +869,8 @@ public class SourceInspectionService {
 
             if (("S".equals(riResult.getCritType()) || "H".equals(riResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
                 Map criteriaMap = getInitialCriteria(riResult.getCritSn(), riResult.getBusinessUnit(), riResult.getCritRev());
-                CriteriaIntfc ipCriteriaIntfc = null;
-                ipCriteriaIntfc = (CriteriaIntfc) criteriaMap.get("ipCriteriaIntfc");
+
+                CriteriaIntfc ipCriteriaIntfc = (CriteriaIntfc) criteriaMap.get("ipCriteriaIntfc");
                 if (ipCriteriaIntfc != null) {
                     if ("S".equals(ipCriteriaIntfc.getPeriodType())) {
                         if ("D".equals(ipCriteriaIntfc.getFrequencyType())) {
@@ -938,10 +935,9 @@ public class SourceInspectionService {
                     critList.addAll(generateRequiredMeasurementRows(dto, serials, siInitiateRequestDTO.getRisn()));
                 }
             }
-            siInitiateResponseDTO.setSiCriteriaDTO(critList);
-
-        }
             
+            siInitiateResponseDTO.setSiCriteriaDTO(critList);
+        }        
     }
     
         private List<SiInspectionSaveCritDTO> generateRequiredMeasurementRows(
@@ -955,11 +951,11 @@ public class SourceInspectionService {
          3)	If the w/o is non-serialized, then we load the criteria based on the “Preload Data Capture Grid” settings from the Criteria.            
          4) IF the w/o is non-serialized, then when the criteria Preload Type is 1, do not populate the piece field. 
          */
-        long numRows = 1;
+        long numRows;
         //long displayNum = ((inputInspectionCriteriaDTO.getRowOrder() == 0) ? 1 : inputInspectionCriteriaDTO.getRowOrder());
         long sampleSize = ((inputInspectionCriteriaDTO.getSampleSize() == 0) ? 1 : inputInspectionCriteriaDTO.getSampleSize());
         
-        boolean fillSerialNumber = ((serialsList != null && serialsList.size() > 0) ? true : false);
+        boolean fillSerialNumber = ((serialsList != null && serialsList.size() > 0));
         String serialnum = "";
 
         List<SiInspectionSaveCritDTO> critList = new ArrayList();
@@ -1047,8 +1043,8 @@ public class SourceInspectionService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(siInitiateRequestDTO.getBusinessUnit());
         
         GItemMaster siItem = itemDAO.getItemMaster(siInitiateRequestDTO.getPartNumber(),businessUnits);
-        RiRecord siRecord = riRecordDAO.getSiRecordByRisn(siInitiateRequestDTO.getRisn(),siInitiateRequestDTO.getBusinessUnit(),siInitiateRequestDTO.getSupplier());
-        List<SourceInspectionCriteriaDTO> siCriteriaDTOList = new ArrayList();
+        RiRecord siRecord = riRecordDAO.getSiRecordByRisn(siInitiateRequestDTO.getRisn(), siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getSupplier());
+        List<SourceInspectionCriteriaDTO> siCriteriaDTOList;
         RiSetup riSetup = riSetupDAO.getSiConfig(siInitiateRequestDTO.getBusinessUnit());
         
         GItemMaster gItemMaster = itemDAO.getItemMaster(siInitiateRequestDTO.getPartNumber(), businessUnits);
@@ -1065,13 +1061,11 @@ public class SourceInspectionService {
             }
         }
             
-        if("P".equals(riSetup.getInvokeTraceControl()) && "T".equals(gItemMaster.getTraceBySerialNumber()) && siInitiateRequestDTO.getSerials().length <= 0){
-                logger.error("The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create an IP Inspection");
-                siInitiateResponseDTO.setMessage("The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create an IP Inspection");
+        if ("P".equals(riSetup.getInvokeTraceControl()) && "T".equals(gItemMaster.getTraceBySerialNumber()) && siInitiateRequestDTO.getSerials().length <= 0) {
+                logger.error("The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create a source inspection");
+                siInitiateResponseDTO.setMessage("The Traceability method for the associated Part Number requires serial numbers to be used. If you continue without selecting one or more serial numbers, you will not be allowed to create an source inspection");
                 siInitiateResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
-        }
-        else{
-            
+        } else {
             siInitiateResponseDTO.setInspStatus("S");
             siInitiateResponseDTO.setFromHost("F");
             siInitiateResponseDTO.setSerializedFrmHst("F");
@@ -1079,20 +1073,19 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setLotResultMtsn(0L);
             
             if (siInitiateRequestDTO.getSerials().length > 0) {
-            siInitiateRequestDTO.setLotQty(siInitiateRequestDTO.getSerials().length);
+                siInitiateRequestDTO.setLotQty(siInitiateRequestDTO.getSerials().length);
             }
             siInitiateResponseDTO.setLotQty(siInitiateRequestDTO.getLotQty());
             siInitiateResponseDTO.setQtyAccepted(BigDecimal.ZERO);
             siInitiateResponseDTO.setQtyMrb(BigDecimal.ZERO);
             
             siInitiateResponseDTO.setIsSerialized("F");
-            if (siInitiateRequestDTO.getSerials() != null
-                    && siInitiateRequestDTO.getSerials().length > 0) {
+            if (siInitiateRequestDTO.getSerials() != null && siInitiateRequestDTO.getSerials().length > 0) {
                 siInitiateResponseDTO.setIsSerialized("T");
             }
-            SiSerialDTO serialDTO = null;
+
             for (String serialNum : siInitiateRequestDTO.getSerials()) {
-                serialDTO = new SiSerialDTO();
+                SiSerialDTO serialDTO = new SiSerialDTO();
                 BeanUtils.copyProperties(siInitiateResponseDTO, serialDTO);
                 serialDTO.setSerialNum(serialNum);
                 siInitiateResponseDTO.getSerialList().add(serialDTO); //TODO need to check
@@ -1111,11 +1104,10 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setMrpStatus("O");
             siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentDBDate());
             
-            List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(siInitiateRequestDTO.getBusinessUnit(),siInitiateRequestDTO.getSupplier(),
-                    siInitiateRequestDTO.getPartNumber(),siInitiateRequestDTO.getPoLine(),
-                    siInitiateRequestDTO.getPoNumber(),siInitiateRequestDTO.getPartRevision(), 
+            List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(),
+                    siInitiateRequestDTO.getPartNumber(), siInitiateRequestDTO.getPoLine(),
+                    siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPartRevision(), 
                     riSetup.getIgnorePartRev());
-            
             
             siCriteriaDTOList = filterSpecificCriteria(ipCriteriaList, siInitiateResponseDTO.getLotQty(), riSetup, siInitiateRequestDTO.getBusinessUnit());
 
@@ -1123,10 +1115,10 @@ public class SourceInspectionService {
             List<RiCommCrit> criteriaFroClause = new ArrayList();
             List<RiCommCrit> criteriaFroCommodity = new ArrayList();
             
-            List<RiCommCrit>  siComnPgrpCrit  = criteriaDAO.getCriteriaByPGForReceivingInspection(siItem.getPartGroup(), siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getIsCriteriaCert());        
-            List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(siInitiateRequestDTO.getBusinessUnit(),siInitiateRequestDTO.getPoNumber(),siInitiateRequestDTO.getPoLine(), siInitiateRequestDTO.getReleaseNum());
+            List<RiCommCrit>  siComnPgrpCrit  = criteriaDAO.getCriteriaByPGForReceivingInspection(siItem.getPartGroup(), businessUnits, siInitiateRequestDTO.getIsCriteriaCert());        
+            List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPoLine(), siInitiateRequestDTO.getReleaseNum());
             List clauseCodesList = new ArrayList();
-            for(int i=0; i<clauseCodes.size(); i++){
+            for (int i=0; i < clauseCodes.size(); i++){
                clauseCodesList.add(clauseCodes.get(i).getClauseCode());
             }
             // save Clause Code to RI Receiver Clause
@@ -1138,13 +1130,13 @@ public class SourceInspectionService {
                 riReClause.setOrigBusinessUnit(siRecord.getBusinessUnit());
                 riReceiverClauseDAO.saveClauseCode(riReClause);
             }
-            List<RiCommCrit>  siComnClauseCrit  = criteriaDAO.getCriteriaByClause( clauseCodesList, siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getIsCriteriaCert());
-            List<RiCommCrit>  siComnCommCrit  = criteriaDAO.getCriteriaByComm( siItem.getCommRefNum(), siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getIsCriteriaCert());
+            List<RiCommCrit> siComnClauseCrit = criteriaDAO.getCriteriaByClause(clauseCodesList, businessUnits, siInitiateRequestDTO.getIsCriteriaCert());
+            List<RiCommCrit> siComnCommCrit = criteriaDAO.getCriteriaByComm(siItem.getCommRefNum(), businessUnits, siInitiateRequestDTO.getIsCriteriaCert());
          
             criteriaFroPgrp.addAll(siComnPgrpCrit);
             String criteriaType = "P";
             siCriteriaDTOList.addAll(loadCommonCriteria(criteriaFroPgrp, siInitiateRequestDTO.getLotQty(), criteriaType, riSetup, siInitiateRequestDTO.getBusinessUnit()));
-            if(siComnClauseCrit != null) {
+            if (siComnClauseCrit != null) {
                 criteriaFroClause.addAll(siComnClauseCrit);
             }
             criteriaType = "L";
@@ -1154,45 +1146,38 @@ public class SourceInspectionService {
             criteriaType = "C";
             siCriteriaDTOList.addAll(loadCommonCriteria(criteriaFroCommodity, siInitiateRequestDTO.getLotQty(), criteriaType, riSetup, siInitiateRequestDTO.getBusinessUnit()));
             
-            if ((siCriteriaDTOList == null || siCriteriaDTOList.isEmpty())) {
-            if ("T".equals(riSetup.getUseDefIfnoCrit())) {
-                
-                String businessUnitForCriteria = null;
-                if ((siInitiateRequestDTO.getMasterBusinessUnit() == null) || (siInitiateRequestDTO.getMasterBusinessUnit().trim().length() == 0)) {
-                    businessUnitForCriteria = siInitiateRequestDTO.getBusinessUnit();
+            if (siCriteriaDTOList.isEmpty()) {
+                if ("T".equals(riSetup.getUseDefIfnoCrit())) {
+                    RiCommCritIntfc defaultCriteriaList  = criteriaDAO.getDefaultCrit(businessUnits);
+                    siCriteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, siInitiateRequestDTO.getLotQty(), riSetup, siInitiateRequestDTO.getBusinessUnit()));
                 } else {
-                    businessUnitForCriteria = siInitiateRequestDTO.getMasterBusinessUnit();
+                    //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
+                    if (riSetup.getNoCritCmnt1() != null && riSetup.getNoCritCmnt2() != null && riSetup.getNoCritCmnt3() != null && riSetup.getNoCritCmnt1().concat(riSetup.getNoCritCmnt2()).concat(riSetup.getNoCritCmnt3()).length() > 0) {
+                        siInitiateResponseDTO.setMessage(riSetup.getNoCritCmnt1().concat("\n").concat(riSetup.getNoCritCmnt2()).concat("\n").concat(riSetup.getNoCritCmnt3()));
+                    } else {
+                        siInitiateResponseDTO.setMessage("No Criteria on file.  Please contact your System Administrator.");
+                    }
+
+                    siInitiateResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
-                RiCommCritIntfc defaultCriteriaList  = criteriaDAO.getDefaultCrit(siInitiateRequestDTO.getBusinessUnit());
-                siCriteriaDTOList.addAll(loadDefaultCriteria(defaultCriteriaList, siInitiateRequestDTO.getLotQty(), riSetup, siInitiateRequestDTO.getBusinessUnit()));
             } else {
-                //JPC 3/8/16 ID#31948 Send message to view instead of creating inspection. 
-                if (riSetup.getNoCritCmnt1() != null && riSetup.getNoCritCmnt2() != null && riSetup.getNoCritCmnt3() != null && riSetup.getNoCritCmnt1().concat(riSetup.getNoCritCmnt2()).concat(riSetup.getNoCritCmnt3()).length() > 0) {
-                    siInitiateResponseDTO.setMessage(riSetup.getNoCritCmnt1().concat("\n").concat(riSetup.getNoCritCmnt2()).concat("\n").concat(riSetup.getNoCritCmnt3()));
-                } else {
-                    siInitiateResponseDTO.setMessage("No Criteria on file.  Please contact your System Administrator.");
-                }
-                siInitiateResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                siCriteriaDTOList = removeDuplicates(siCriteriaDTOList);
+                siCriteriaDTOList = sortCriteria(siCriteriaDTOList);
             }
-        } else {
-            siCriteriaDTOList = removeDuplicates(siCriteriaDTOList);
-            siCriteriaDTOList = sortCriteria(siCriteriaDTOList);
+        
+            siInitiateResponseDTO.setSiCriteriaDTO(siCriteriaDTOList);
+            processDMTemplatesAndUpdateCriteriaDTOList(siInitiateResponseDTO);
+            siInitiateResponseDTO.setRiSetup(riSetup);
+            siInitiateResponseDTO.setSiPartRecord(siItem);
+            siInitiateResponseDTO.setRiRecord(siRecord);
         }
         
-        siInitiateResponseDTO.setSiCriteriaDTO(siCriteriaDTOList);
-        processDMTemplatesAndUpdateCriteriaDTOList(siInitiateResponseDTO);
-        siInitiateResponseDTO.setRiSetup(riSetup);
-        siInitiateResponseDTO.setSiPartRecord(siItem);
-        siInitiateResponseDTO.setRiRecord(siRecord);
-        }
         return siInitiateResponseDTO;
-   
     }
     
     private void processDMTemplatesAndUpdateCriteriaDTOList(
         SiInitiateResponseDTO responseDTO) throws Exception {
-        
-        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
+
         AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
         AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
         copyFromRequestDTO.setModuleType("RI");
@@ -1204,7 +1189,7 @@ public class SourceInspectionService {
                 copyFromRequestDTO.setBusinessUnit(sourceInspectionCriteriaDTO.getOriginatingBusinessUnit());
                 copyFromRequestDTO.setAttachmentGrp(sourceInspectionCriteriaDTO.getAttachmentGrpTemplate());
                 
-                attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
+                AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
                 attachmentCopyRequestDTO.setCopyFromAttachmentDTO(copyFromRequestDTO);
                 
                 org.apache.commons.beanutils.BeanUtils.copyProperties(copyToRequestDTO, copyFromRequestDTO);
@@ -1231,10 +1216,9 @@ public class SourceInspectionService {
         return resultMap;
     }
       
-    private List<SourceInspectionCriteriaDTO> filterSpecificCriteria(List<RiCriteria> ipCriteriaList, Integer lotQty, RiSetup riSetup, String businessUnit) throws Exception {
-        List<SourceInspectionCriteriaDTO> sourceInspectionCriteriaDTO = new ArrayList(ipCriteriaList.size());
-        for (RiCriteria siCriteria : ipCriteriaList) {
-//            assert (ipCriteria != null) : "Unexpected Scenario - ipCriteria is NULL";
+    private List<SourceInspectionCriteriaDTO> filterSpecificCriteria(List<RiCriteria> riCriteriaList, Integer lotQty, RiSetup riSetup, String businessUnit) throws Exception {
+        List<SourceInspectionCriteriaDTO> sourceInspectionCriteriaDTO = new ArrayList(riCriteriaList.size());
+        for (RiCriteria siCriteria : riCriteriaList) {
             boolean loadThisCrit = true;
             boolean loadCritHidden = false;
 
@@ -1280,6 +1264,7 @@ public class SourceInspectionService {
                 loadSpecificCriteriaDTO(sourceInspectionCriteriaDTO, siCriteria, loadCritHidden, riSetup, lotQty, businessUnit);
             }
         }
+        
         return sourceInspectionCriteriaDTO;
     }
     
@@ -1337,7 +1322,7 @@ public class SourceInspectionService {
             sourceInspectionCriteriaDTO.setOriginatingBusinessUnit(ipCommCritIntfc.getBusinessUnit());
             sourceInspectionCriteriaDTO.setBusinessUnit(businessUnit);
             sourceInspectionCriteriaDTO.setCritType(criteriaType);
-            sourceInspectionCriteriaDTO.setMeasurementRequired(ipCommCritIntfc.getMeasurementReq().equals("Y") ? true : false);
+            sourceInspectionCriteriaDTO.setMeasurementRequired(ipCommCritIntfc.getMeasurementReq().equals("Y"));
            // sourceInspectionCriteriaDTO.setMinimumDecimalPrecision(ipCommCritIntfc.getMinimumDecimalPrecision());
             sourceInspectionCriteriaDTO.setCritGroupOrder(deriveCritGroupOrder(criteriaType, riSetup));
 
@@ -1375,7 +1360,7 @@ public class SourceInspectionService {
             sourceInspectionCriteriaDTO.setOriginatingBusinessUnit(riDefaultCriteriaList.getBusinessUnit());
             sourceInspectionCriteriaDTO.setBusinessUnit(businessUnit);
             sourceInspectionCriteriaDTO.setCritType("D");
-            sourceInspectionCriteriaDTO.setMeasurementRequired(riDefaultCriteriaList.getMeasurementReq().equals("Y") ? true : false);
+            sourceInspectionCriteriaDTO.setMeasurementRequired(riDefaultCriteriaList.getMeasurementReq().equals("Y"));
            // sourceInspectionCriteriaDTO.setMinimumDecimalPrecision(ipDefaultCriteriaList.getMinimumDecimalPrecision());
             sourceInspectionCriteriaDTO.setCritGroupOrder(riSetup.getSpecGrpOrd());
             sourceInspectionCriteriaDTO.setClauseGrpOrd(riSetup.getClauseGrpOrd());
@@ -1531,14 +1516,17 @@ public class SourceInspectionService {
                 req.setProject(siRecord.getWdsProject());
                 req.setStepOrder(siRecord.getStepOrder());
                 req.setStepOrderSub(siRecord.getStepOrder());                
+                
                 GContract contract = contractDAO.getContract(siRecord.getWdsProject(), saveInspectionRowRequestDTO.getBusinessUnit());
-                if(!isNull(contract)) {
+                if (!isNull(contract)) {
                     req.setContract(contract.getContract());
                 }
+                
                 AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(saveInspectionRowRequestDTO.getLoginId(), saveInspectionRowRequestDTO.getBusinessUnit());
                 if(!isNull(acIdsBum)) {
                     req.setDeptNumber(acIdsBum.getDeptNum());
                 }
+                
                 toolUsageService.updateToolUsageRI(req);
             }
         }
@@ -1643,7 +1631,7 @@ public class SourceInspectionService {
     }
     
     public BaseDTO writeSnTestInspectRecord(RiRecord riRecord, RiTransact riTransact) throws Exception {
-        BaseDTO response = null;
+        BaseDTO response;
         String businessUnit = riRecord.getBusinessUnit();
 //        long ncsn = nonconform.getNcsn();
 
@@ -1681,7 +1669,6 @@ public class SourceInspectionService {
             snProcRequestDTO.setDefectCode("0");
         }
         response = snProcService.executeSnProc(snProcRequestDTO);
-//        }
 
         if (response == null) {
             response = new BaseDTO();
@@ -1722,8 +1709,7 @@ public class SourceInspectionService {
     }
     
     private void saveGHostTrans(SiInitiateResponseDTO inspectionResponseDTO, long risn, String hostOrderNumber, Date dateCompleted) throws IllegalAccessException, InvocationTargetException, Exception {
-        GHostTrans gHostTrans = null;
-        gHostTrans = new GHostTrans();
+        GHostTrans gHostTrans = new GHostTrans();
         org.apache.commons.beanutils.BeanUtils.copyProperties(gHostTrans, inspectionResponseDTO);
         logger.log(Level.DEBUG, "set gHostTrans data");
         gHostTrans.setTranstat("R");
@@ -1749,11 +1735,8 @@ public class SourceInspectionService {
         long gHostTransPk = inspectionDAO.saveGHostTrans(gHostTrans);
 
         for (SiSerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
-            GHostTransDisp gHostTransDisp = null;
-            //gHostTransDisp = inspectionDAO.getGHostTransDisp(gHostTrans.getBusinessUnit(), gHostTrans.getTransId(), serialDTO.getSerialNum());
-            //if (gHostTransDisp == null) {
-            gHostTransDisp = new GHostTransDisp();
-            //}
+            GHostTransDisp gHostTransDisp = new GHostTransDisp();
+
             logger.log(Level.DEBUG, "set gHostTransDisp data");
             gHostTransDisp.setTranstat("R");
             gHostTransDisp.setModuleCode("RI");

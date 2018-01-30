@@ -16,7 +16,7 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 public class CaTaskPlanTemplateResponseDTO{
 
     CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpper;
-    List<CaTaskPlanTemplateLowerDTO>CaTaskPlanTemplateLower;
+    List<CaTaskPlanTemplateLowerDTO> CaTaskPlanTemplateLower;
     
     
     public CaTaskPlanTemplateUpperDTO getTaskPlanTemplateUpper(){
@@ -24,7 +24,7 @@ public class CaTaskPlanTemplateResponseDTO{
     }
     
     public void setTaskPlanTemplateUpper(CaTaskPlanTemplateUpperDTO CaTaskPlanTemplateUpper){
-        this.CaTaskPlanTemplateUpper =CaTaskPlanTemplateUpper;
+        this.CaTaskPlanTemplateUpper = CaTaskPlanTemplateUpper;
     }
     
     public List<CaTaskPlanTemplateLowerDTO> getTaskPlanTemplateLower(){

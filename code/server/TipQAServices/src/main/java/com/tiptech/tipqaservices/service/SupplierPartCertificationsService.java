@@ -124,10 +124,9 @@ public class SupplierPartCertificationsService {
             response.setMessage("MANAGE_BY_SITE_ERR");
             return response;
         }
-        
-        List<SupplierPartCertificationDTO> responseList = new ArrayList<>();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<SupplierPartCertificationDTO> pnCertificationFromDb = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList);       
+
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<SupplierPartCertificationDTO> pnCertificationFromDb = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits);       
         List<SupplierPartCertificationDTO> pnCertDto = req.getPartCertifications();
         
         /** Delete part certification **/
@@ -194,13 +193,16 @@ public class SupplierPartCertificationsService {
                 response.setRefreshGrid(true);
             }
         }
-        responseList = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList);       
+        List<SupplierPartCertificationDTO> responseList = partCertificationsDAO.getSupplierPartCertifications(req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnits);       
         response.setPnCertifications(responseList);
         return response;
     }
      
     private void updateRiMaster(SrPnCert srPnCert, SupplierPartCertificationListDTO request) throws Exception {
-        List<RiMaster> riMasterRecords= itemDao.getRiMaster(srPnCert.getPartNumber(), srPnCert.getSupplierNumber(), srPnCert.getBusinessUnit(), srPnCert.getSiteCode(), request.isManageSupplierBySiteCode());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        List<RiMaster> riMasterRecords= itemDao.getRiMaster(srPnCert.getPartNumber(), srPnCert.getSupplierNumber(), businessUnits, srPnCert.getSiteCode(), request.isManageSupplierBySiteCode());
+        
         String useAsSkipLot = srPnCert.getSkipLotApproved();
         Date currentDate = dateUtils.getCurrentDBDate();
         if(!riMasterRecords.isEmpty()){

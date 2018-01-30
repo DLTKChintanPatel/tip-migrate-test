@@ -190,7 +190,7 @@ public class SupplierPerformanceReceivingService {
     private List<SupplierRIDelivery> calculateReceivingDelivery(SpSupplierSearch spSupplierSearch,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<SrDelivery> srDeliveries, List<String> childBusinessUnitList, 
-            List<String> businessUnitMBUList,Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth) throws Exception {
 
         
         SpRIDelivery riDeliveryRating = spSupplierRatingResult.getRiDelivery();
