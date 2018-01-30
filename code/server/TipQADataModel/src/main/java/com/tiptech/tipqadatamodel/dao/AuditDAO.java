@@ -1474,5 +1474,68 @@ public class AuditDAO extends BaseDAO{
          
     }
     
+    public long maxEscsn(long amsn,String businessUnit){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT MAX (ESCSN) AS NextESCSN \n");
+        sql.append("FROM AM_RECORD_HIST \n");
+        sql.append("WHERE AMSN = :amsn \n");
+        sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("amsn", amsn);
+        query.setParameter("businessUnit", businessUnit);
+        
+        long result = (Long) query.uniqueResult();
+        
+        return result;
+    }
+    
+    public void deleteAmResultHistory(long amsn, String businessUnit){
+        
+         StringBuilder sql = new StringBuilder(512);
+         sql.append("DELETE FROM AM_RESULT_HIST \n");
+         sql.append("WHERE AMSN = :amsn \n");
+         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+         
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+         query.setParameter("amsn", amsn);
+         query.setParameter("businessUnit", businessUnit);
+         query.executeUpdate();
+
+    }
+    
+    public void deleteAmRecordHistory(long amsn, String businessUnit){
+        
+         StringBuilder sql = new StringBuilder(512);
+         sql.append("DELETE FROM AM_RECORD_HIST \n");
+         sql.append("WHERE AMSN = :amsn \n");
+         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+         
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+         query.setParameter("amsn", amsn);
+         query.setParameter("businessUnit", businessUnit);
+         query.executeUpdate();
+
+    } 
+    
+    public void deleteAmResult(long amsn, String businessUnit){
+        
+         StringBuilder sql = new StringBuilder(512);
+         sql.append("DELETE FROM AM_RESULT \n");
+         sql.append("WHERE AMSN = :amsn \n");
+         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+         
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+         query.setParameter("amsn", amsn);
+         query.setParameter("businessUnit", businessUnit);
+         query.executeUpdate();
+
+    } 
+    
     
 }

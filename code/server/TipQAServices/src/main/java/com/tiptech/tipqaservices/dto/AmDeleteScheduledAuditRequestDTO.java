@@ -16,6 +16,15 @@ public class AmDeleteScheduledAuditRequestDTO extends BaseDTO{
     private String businessUnit;
     private String queryType;
     private String conditions;
+    private String loginID;
+
+    public String getLoginID() {
+        return loginID;
+    }
+
+    public void setLoginID(String loginID) {
+        this.loginID = loginID;
+    }
 
     public String getQueryType() {
         return queryType;
