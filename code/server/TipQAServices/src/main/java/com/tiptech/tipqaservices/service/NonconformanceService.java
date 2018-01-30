@@ -3462,7 +3462,7 @@ public class NonconformanceService {
         nonconformanceDAO.saveNcAppr(ncAppr);
         if(isUpdate){
             assignToNextApproval(req, nonconform, req.getBusinessUnit());
-            nonconformanceDAO.updateNonconformance(nonconform);
+            this.updateNc(nonconform, "");
         }
         response.setNcRecord(nonconform);
         response.setIsCreateApprovalGroup(Boolean.TRUE);
