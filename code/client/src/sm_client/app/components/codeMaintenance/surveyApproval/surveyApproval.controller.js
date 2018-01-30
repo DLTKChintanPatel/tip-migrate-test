@@ -96,17 +96,32 @@ class SurveyApprovalController extends CodeMaintenanceController {
             e.component.columnOption("appClass", "allowEditing", true);
             e.component.columnOption("appDescription", "allowEditing", true);
         }
+        gridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e);
+            if(e.newData.appDescription == ""){
+                this.warningMessage = 'Description cannot be left blank.';
+                angular.element('#warningMess').modal('show'); 
+                e.cancel = true;    
+            }   
+        }
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.appClass || e.data.appClass === "" && e.data.appClass !== ""){
                 e.data.appClass = angular.uppercase(e.data.appClass);
             }
-            if(e.data.appClass){
+            if (e.data.appDescription || e.data.appDescription === "" && e.data.appDescription !== ""){
+                e.data.appDescription = angular.uppercase(e.data.appDescription);
+            }
+            if(e.data.appClass && e.data.appDescription){
                 let defer = $.Deferred();
                 this.insertRow(e.data, defer);
                 e.cancel = defer.promise();
             }else{
-                this.warningMessage = 'Survey Approval Class code can not be left blank.';
+                if(!e.data.appClass){
+                    this.warningMessage = 'Survey Approval Class code cannot be left blank.';
+                }else{
+                    this.warningMessage = 'Description cannot be left blank.';
+                }
                 angular.element('#warningMess').modal('show'); 
                 e.cancel = true;
             }
