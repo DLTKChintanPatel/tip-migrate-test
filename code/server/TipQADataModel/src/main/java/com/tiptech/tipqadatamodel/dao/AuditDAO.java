@@ -333,6 +333,17 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
+    public List<AmAuditToCrit> getAmAuditToCritTab(String businessUnit, String auditTypeCode){
+        StringBuilder sql = new StringBuilder(512);
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmAuditToCrit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("auditTypeCode",auditTypeCode));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        List<AmAuditToCrit> response = cr.list();
+        return response;
+    }
+    
     public void saveAuditToCommodityData(AmAuditToComm amAuditToComm){
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -750,7 +761,7 @@ public class AuditDAO extends BaseDAO{
         return amResult;
     }
     
-    public Boolean updateAmResult(AmResult amResult) throws Exception{
+    public Boolean updateAmResult(AmResult amResult, boolean isRecordNew) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -759,7 +770,12 @@ public class AuditDAO extends BaseDAO{
             tx.setTimeout(1000); 
             AmResultHist amResultHist = new AmResultHist();
             BeanUtils.copyProperties(amResultHist, amResult);
-            session.saveOrUpdate(amResult); 
+            if(isRecordNew){
+                session.save(amResult);
+            }
+            else{
+                session.update(amResult);
+            }
             session.save(amResultHist);
             tx.commit(); 
             session.close(); 
@@ -1457,6 +1473,70 @@ public class AuditDAO extends BaseDAO{
          query.executeUpdate();
          
     }
+    
+    public long maxEscsn(long amsn,String businessUnit){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT MAX (ESCSN) AS NextESCSN \n");
+        sql.append("FROM AM_RECORD_HIST \n");
+        sql.append("WHERE AMSN = :amsn \n");
+        sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("amsn", amsn);
+        query.setParameter("businessUnit", businessUnit);
+        //(BigDecimal)temp[3]).longValueExact() : 0
+        BigDecimal temp = (BigDecimal) query.uniqueResult();
+        long result = temp.longValue();
+        
+        return result;
+    }
+    
+    public void deleteAmResultHistory(long amsn, String businessUnit){
+        
+         StringBuilder sql = new StringBuilder(512);
+         sql.append("DELETE FROM AM_RESULT_HIST \n");
+         sql.append("WHERE AMSN = :amsn \n");
+         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+         
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+         query.setParameter("amsn", amsn);
+         query.setParameter("businessUnit", businessUnit);
+         query.executeUpdate();
+
+    }
+    
+    public void deleteAmRecordHistory(long amsn, String businessUnit){
+        
+         StringBuilder sql = new StringBuilder(512);
+         sql.append("DELETE FROM AM_RECORD_HIST \n");
+         sql.append("WHERE AMSN = :amsn \n");
+         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+         
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+         query.setParameter("amsn", amsn);
+         query.setParameter("businessUnit", businessUnit);
+         query.executeUpdate();
+
+    } 
+    
+    public void deleteAmResult(long amsn, String businessUnit){
+        
+         StringBuilder sql = new StringBuilder(512);
+         sql.append("DELETE FROM AM_RESULT \n");
+         sql.append("WHERE AMSN = :amsn \n");
+         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+         
+         Session session = sessionFactory.getCurrentSession();
+         SQLQuery query = session.createSQLQuery(sql.toString());
+         query.setParameter("amsn", amsn);
+         query.setParameter("businessUnit", businessUnit);
+         query.executeUpdate();
+
+    } 
     
     
 }

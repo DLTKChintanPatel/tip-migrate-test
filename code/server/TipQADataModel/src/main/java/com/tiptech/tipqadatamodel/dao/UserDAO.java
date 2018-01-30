@@ -8,21 +8,19 @@ import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 
 import java.util.List;
 import java.util.Date;
-import javax.persistence.EntityManager;
-import javax.persistence.criteria.CriteriaBuilder;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -55,6 +53,8 @@ public class UserDAO extends BaseDAO {
         if (businessUnit == null || loginId == null){
             return null;//Malformed input.
         }
+        Date today = DateUtils.truncate(new Date());
+        
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
 
@@ -65,14 +65,9 @@ public class UserDAO extends BaseDAO {
         sql.append(" AND (R_STATUS = 'A') \n");
         sql.append(" AND (DATE_SKILL_OBTAINED IS NOT NULL) \n");
         sql.append(" AND ((DATE_SKILL_EXPIRES IS NULL) \n");
-        if(ConnectionStats.SUPPORTED_DATABASES.ORACLE.equals(ConnectionStats.USED_DATABASE)) {
-            sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_SKILL_EXPIRES >= CURRENT_DATE)) \n");
-            sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_EXTENDED IS NOT NULL) AND (DATE_EXTENDED >= CURRENT_DATE))) \n");
-        }
-        else{
-            sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_SKILL_EXPIRES >= GETDATE())) \n");
-            sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_EXTENDED IS NOT NULL) AND (DATE_EXTENDED >= GETDATE()))) \n");
-        }
+        sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_SKILL_EXPIRES >= :today)) \n");
+        sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_EXTENDED IS NOT NULL) AND (DATE_EXTENDED >= :today))) \n");
+        
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -80,9 +75,58 @@ public class UserDAO extends BaseDAO {
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("loginId", loginId);
+        query.setParameter("today", today);
         //Execute query and get response:
         List<GSkillsToEmp> response = query.list();
-        return response;        
+        return response;
+    }
+    
+    public List<String> getSkillsForModule(String loginid, String businessUnit, String module) {
+        if ( businessUnit == null || loginid == null || module == null ) {
+            return null;//Malformed input.
+        }
+        
+        Date today = DateUtils.truncate(new Date());
+        
+        //Build the query string:
+        String colName;
+        switch( module.toUpperCase() ) {
+            case "SI":
+                colName = "APPLIES_TO_RI";
+                break;
+            default:
+                colName = "APPLIES_TO_" + module.toUpperCase();
+        }
+        
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT GS.SKILL_LEVEL \n");
+        sql.append("FROM G_SKILLS_TO_EMP GS \n");
+        sql.append("INNER JOIN G_INSP_SKILL_LEVEL ISL ON ISL.SKILL_LEVEL = GS.SKILL_LEVEL ");
+        sql.append("AND ISL.BUSINESS_UNIT = GS.BUSINESS_UNIT \n");
+        sql.append("WHERE (LOGINID = :loginId) \n");
+        sql.append(" AND (GS.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append(" AND (GS.R_STATUS = 'A') \n");
+        sql.append(" AND (ISL.");
+        sql.append(colName);
+        sql.append(" = 'T')");
+        sql.append(" AND (DATE_SKILL_OBTAINED IS NOT NULL) \n");
+        sql.append(" AND ((DATE_SKILL_EXPIRES IS NULL) \n");
+        sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_SKILL_EXPIRES >= :today)) \n");
+        sql.append("       OR ((DATE_SKILL_EXPIRES IS NOT NULL) AND (DATE_EXTENDED IS NOT NULL) AND (DATE_EXTENDED >= :today))) \n");
+        
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery<String> query = session.createNativeQuery(sql.toString());
+        
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("loginId", loginid);
+        query.setParameter("today", today);
+        //Execute query and get response:
+        List<String> response = query.list();
+        
+        return response;      
     }
 
     public Boolean UpdatePassword(String loginid, String password, String passwordSalt) {

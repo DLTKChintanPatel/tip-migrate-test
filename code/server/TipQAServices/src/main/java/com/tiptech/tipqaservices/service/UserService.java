@@ -24,7 +24,6 @@ import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
@@ -39,6 +38,8 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
+import com.tiptech.tipqaservices.dto.UserModuleSkillsRequestDTO;
+import com.tiptech.tipqaservices.dto.UserModuleSkillsResponseDTO;
 import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
@@ -130,6 +131,12 @@ public class UserService {
     public List<GSkillsToEmp> getGSkillsToEmpList(String loginId, String businessUnit) {
         List<GSkillsToEmp> gSkillsToEmpList = userDAO.getGSkillsToEmpList( loginId,  businessUnit);
         return gSkillsToEmpList;
+    }
+    
+    public UserModuleSkillsResponseDTO getSkillsForModule(UserModuleSkillsRequestDTO req) {
+        List<String> temp = userDAO.getSkillsForModule(userInfo.getLoginId(), userInfo.getBusinessUnit(), req.getModule());
+        UserModuleSkillsResponseDTO response = new UserModuleSkillsResponseDTO(temp);
+        return response;
     }
     
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String appAuthentication, String absoluteContextPath) throws Exception {

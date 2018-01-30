@@ -1104,7 +1104,7 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setMrpStatus("O");
             siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentDBDate());
             
-            List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCrit(businessUnits, siInitiateRequestDTO.getSupplier(),
+            List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(),
                     siInitiateRequestDTO.getPartNumber(), siInitiateRequestDTO.getPoLine(),
                     siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPartRevision(), 
                     riSetup.getIgnorePartRev());
@@ -1115,7 +1115,7 @@ public class SourceInspectionService {
             List<RiCommCrit> criteriaFroClause = new ArrayList();
             List<RiCommCrit> criteriaFroCommodity = new ArrayList();
             
-            List<RiCommCrit>  siComnPgrpCrit  = criteriaDAO.getCriteriaByPG(siItem.getPartGroup(), businessUnits, siInitiateRequestDTO.getIsCriteriaCert());        
+            List<RiCommCrit>  siComnPgrpCrit  = criteriaDAO.getCriteriaByPGForReceivingInspection(siItem.getPartGroup(), businessUnits, siInitiateRequestDTO.getIsCriteriaCert());        
             List<RiPoLineItemClause> clauseCodes = riPoLineItemClauseDAO.getClauseCodes(siInitiateRequestDTO.getBusinessUnit(), siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPoLine(), siInitiateRequestDTO.getReleaseNum());
             List clauseCodesList = new ArrayList();
             for (int i=0; i < clauseCodes.size(); i++){

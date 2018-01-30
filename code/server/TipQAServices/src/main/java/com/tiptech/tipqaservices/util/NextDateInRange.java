@@ -12,6 +12,7 @@ public class NextDateInRange {
     
     @Autowired
     WorkDayCalendarDAO workDayCalendarDAO;
+    
     public Date getNextDateInRange(Date indexDate, int offset, String businessUnit) {
         Date nextDate = indexDate;
         

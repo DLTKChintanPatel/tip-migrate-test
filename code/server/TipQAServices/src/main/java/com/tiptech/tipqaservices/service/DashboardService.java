@@ -412,7 +412,7 @@ public class DashboardService {
             String clob = record.getDrilldownValue().getSubString(1, (int)record.getDrilldownValue().length());
             LOGGER.info("Clob : " + clob);
             List<List<Object>> data = new ObjectMapper().readValue(clob, ArrayList.class);
-            LOGGER.info(data);
+//            LOGGER.info(data);
             
             String fieldName = record.getFieldName().split("[.]")[1];
             
@@ -433,8 +433,8 @@ public class DashboardService {
 ////                    .map(entry -> Lists.newArrayList(entry.getKey(), String.valueOf(entry.getValue())))
 //                    .collect(Collectors.toList()));
 //            
-            response.setHeaders(Lists.newArrayList(record.getFieldName(), "Count"));
-            response.setDisplayKeys(Lists.newArrayList(record.getFieldName(), "Count"));
+            response.setHeaders(Lists.newArrayList(fieldName, "Count"));
+            response.setDisplayKeys(Lists.newArrayList(fieldName, "Count"));
             
         } catch (Exception e) {
             LOGGER.error("Error ", e);

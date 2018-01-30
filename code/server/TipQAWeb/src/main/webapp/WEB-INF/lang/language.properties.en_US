@@ -7,6 +7,7 @@ ENTER_REQUIRED_FIELDS = Please enter all required fields.
 CANCEL = Cancel
 INSERT = Insert
 SEQUENCE = Sequence
+ADDITIONAL_INFORMATION = (for additional information, please contact Customer Support.)
 
 #Workflow status
 #AM/SI
@@ -52,7 +53,9 @@ AUDIT_STATUS = Audit Status
 SEQUENCE_NUMBER = Sequence Number
 UI_CONFIG = UI Configuration
 STARTED = Started
-
+DESCRIPTION = Description
+MINIMUM = Minimum
+MAXIMUM = Maximum
 
 #auditTypeList.html
 TYPE_REV = Type Revision
@@ -119,6 +122,7 @@ PHANTOM = Phantom
 SAVE_BEFORE_REASSIGN = Please save your record before reassigning.
 RECORD_REASSIGNED = Record has been reassigned to 
 NO_CONTACT_FOR_REASSIGN = No Customer Internal Contacts have been established. The Reassign function will cancel
+SET_AUDIT_PARAMETERS = Set Audit Parameters
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -126,6 +130,8 @@ RESULT = Result
 AUDITORS_REMARKS = Auditor's Remarks
 PERCENT_QUANTITY_PASSED = % Quantity Passed
 CRITERIA = Criteria
+CRITERIA_REV = Criteria Revision
+CRITERIA_TYPE = Criteria Type
 AUDIT_SCORE_TOTALS = Audit Score Totals
 TOTAL_POSSIBLE_SCORE = Total Possible Score
 TOTAL_SCORE = Total Score
@@ -142,6 +148,12 @@ PASS_FAIL_IS_REQUIRED = Pass/Fail value must be selected.
 PASS_FAIL_IS_REQUIRED_CONTINUE = Pass/Fail value is needed to complete task. Continue?
 SELECT_CRITERIA_FOR_GENERATING_CA = Select criteria for generating CA
 GENERATE_CA = Generate CA
+NO_CRITERIA_EXIST = No Criteria on file.  Please contact your System Administrator.
+INITIATE = Initiate
+WEIGHTED_SCORE = Weighted Score
+CA_REQUIRED = CA Required
+CRITERIA_STATUS = Criteria Status
+ROW_ORDER = Row Order
 
 #AuditScheduling
 DATE_AUDIT_DUE_FROM = Date Audit Due From
@@ -161,6 +173,12 @@ FIND_PART_GROUP = Find part group
 FIND_PROCESS_CODE = Find process code
 REACTIVATE = Reactivate
 PLEASE_SELECT_AM_TYPE = Please Select Am Type
+DELETE_AUDIT = Delete Audit
+REVERSE = Reverse
+CONFIRM_REVERSE_FROM_CLOSED = Do you wish to reverse the current audit from status complete to status started?
+CLEAR_DATA_FROM_THE_REVIEW_APPROVAL = Clear data from the Review / Approval?
+CONFIRM_REVERSE_FROM_STARTED = Warning: Reversing the current audit from status started to status waiting will clear all results previously entered for the audit criteria, as well as audit trail history and Audit Approval(where applicable by AM Type).
+
 
 #SrCategorySetup
 #supplierCategory.html
@@ -380,7 +398,7 @@ RESULTS = Results
 
 #ncApprovals
 SELECT_LOGINID_OR_APPROVAL_GRP =  Select login id or approval group before continue.
-DUPLICATE_LOGINID_APPROVAL GROUP = Login id or approval group already exist.
+DUPLICATE_LOGINID_APPROVAL_GRP = Login id or approval group already exist.
 
 #tcDetail.html
 VIEW_CONFIGURATION = View Configuration
@@ -643,7 +661,7 @@ LIST = List
 #SRCAT QUALITATIVE SCREEN
 QUALITATIVE_ANALYSIS_SETUP = Qualitative Analysis Setup
 Qualitative_Indicator_Code = Qualitative Indicator Code
-Weight = Weight
+WEIGHT = Weight
 
 #SRCAT PO SCREEN
 PO_WITH_NO_DATE= PO with no Date
@@ -1372,7 +1390,6 @@ DM_NUMBER = DM Number
 DOC_REVISION = Doc Revision
 DOCUMENT = Document
 TITLE = Title
-DOC_REVISION = Doc Revision
 DM_STATUS = DM Status
 DM_TYPE = DM Type
 CATEGORY = Category
