@@ -29,6 +29,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.partGroupListData = [];
         this.commodityCodeListData = [];
         this.partNumberListData = [];
+        this.isRecordLocked = false
 
         this.openCommodityFindForm = openCommodityFindForm
         this.assignVariables()
@@ -715,8 +716,8 @@ class AuditIdentificationController extends AuditProcessController {
                         angular.element('#warningMess').modal('show');
                         /*Make read only screen when record is locked*/
                         self.isAmSchedulingDisabled = true;
+                        self.isRecordLocked = true
                         self.bindDataToScreen(data);
-                        self.setScreenViewOnly();
                     }else {
                         self.bindDataToScreen(data);
                         if(self.userCanEdit && !self.isAuditReadOnly){
@@ -818,7 +819,7 @@ class AuditIdentificationController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier || this.auditIdentificationData.amRecord.rstatus == "I" || (this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) || this.auditIdentificationData.amRecord.auditStatus == "C" ){
+        if(this.userData.restrictSupplier || this.isRecordLocked ||this.auditIdentificationData.amRecord.rstatus == "I" || (this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) || this.auditIdentificationData.amRecord.auditStatus == "C" ){
             this.setScreenViewOnly();
         }
         else if(!this.userData.restrictSupplier){
@@ -945,31 +946,47 @@ class AuditIdentificationController extends AuditProcessController {
 
     drawAsterisks(){
         if(this.amTypeData){
+            this.lookUpUIElementById["10"].isRequired = false;
             if(this.amTypeData.locationValidate == "V"){
                 this.lookUpUIElementById["10"].isRequired = true;
             }            
+
+            this.lookUpUIElementById["4"].isRequired = false
             if(this.amTypeData.supplierValidate == "V"){
                 this.lookUpUIElementById["4"].isRequired = true;
             }
+
+            this.lookUpUIElementById["11"].isRequired = false;
             if(this.amTypeData.factoryValidate == "V"){
                 this.lookUpUIElementById["11"].isRequired = true;
             }
+
+            this.lookUpUIElementById["12"].isRequired = false;
             if(this.amTypeData.programValidate == "V"){
                 this.lookUpUIElementById["12"].isRequired = true;
             }
+
+            this.lookUpUIElementById["15"].isRequired = false;
             if(this.amTypeData.projectValidate == "V"){
                 this.lookUpUIElementById["15"].isRequired = true;
             }
+
+            this.lookUpUIElementById["16"].isRequired = false;
             if(this.amTypeData.fracasValidate == "V"){
                 this.lookUpUIElementById["16"].isRequired = true;
             }
+
+            this.lookUpUIElementById["20"].isRequired = false;
             if(this.amTypeData.customerValidate == "V"){
                 this.lookUpUIElementById["20"].isRequired = true;
             }
+
+            this.lookUpUIElementById["1"].isRequired = false;
             if(this.amTypeData.forceSummary == "T"){
                 this.lookUpUIElementById["1"].isRequired = true;
             }
 
+            this.lookUpUIElementById["5"].isRequired = false;
             if(this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && this.lookUpUIElementById["4"].isRequired == true){
                 this.lookUpUIElementById["5"].isRequired = true;
             }
@@ -1585,16 +1602,74 @@ class AuditIdentificationController extends AuditProcessController {
     // Audit set Parameters
     openAuditSetParameters(){
         angular.element('#setAuditParams').modal('show');
+        this.setParams ={
+            supplier: this.auditIdentificationData.amRecord.supplier,
+            siteCode: this.auditIdentificationData.amRecord.siteCode,
+            project: this.auditIdentificationData.amRecord.project,
+            locationCode: this.auditIdentificationData.amRecord.location,
+            factoryCode: this.auditIdentificationData.amRecord.factoryCode
+        }
+
+        this.isSupplierReadOnly = false
+        if(this.setParams.supplier && this.setParams.supplier.trim() != ""){
+            this.isSupplierReadOnly = true
+        }
+
+        this.isSiteCodeReadOnly = false
+        if(this.setParams.siteCode && this.setParams.siteCode.trim() != ""){
+            this.isSiteCodeReadOnly = true
+        }
+
+
+        this.isProjectReadOnly = false
+        if(this.setParams.project && this.setParams.project.trim() != ""){
+            this.isProjectReadOnly = true
+        }
+
+        this.isLocationCodeReadOnly = false
+        if(this.setParams.locationCode && this.setParams.locationCode.trim() != ""){
+            this.isLocationCodeReadOnly = true
+        }
+
+        this.isFactoryCodeReadOnly = false
+        if(this.setParams.factoryCode && this.setParams.factoryCode.trim() != ""){
+            this.isFactoryCodeReadOnly = true
+        }
+        
+        this.isLocationCodeReq = false
+        if(this.lookUpUIElementById["10"].isRequired == true){
+            this.isLocationCodeReq = true
+        }
+        
+        this.isSupplierReq = false
+        if(this.lookUpUIElementById["4"].isRequired == true){
+            this.isSupplierReq = true
+        }
+
+        this.isFactoryCodeReq = false;
+        if(this.lookUpUIElementById["11"].isRequired == true){
+            this.isFactoryCodeReq = true;
+        }
+
+        this.isProjectReq = false;
+        if(this.lookUpUIElementById["15"].isRequired == true){
+            this.isProjectReq = true;
+        }
+
+        this.isSiteCodeReq = false;
+        if(this.lookUpUIElementById["5"].isRequired == true){
+            this.isSiteCodeReq = true;
+        }
     }
 
     clickOkSetAuditParameters(){
         let params={
             amsn : this.auditIdentificationData.amRecord.amsn,
-            supplier: this.auditIdentificationData.amRecord.supplier,
-            siteCode: this.auditIdentificationData.amRecord.siteCode,
-            project: this.auditIdentificationData.amRecord.project,
-            locationCode: this.auditIdentificationData.amRecord.location,
-            factoryCode: this.auditIdentificationData.amRecord.factoryCode,
+            supplier: this.setParams.supplier,
+            siteCode: this.setParams.siteCode,
+            project: this.setParams.project,
+            locationCode: this.setParams.location,
+            factoryCode: this.setParams.factoryCode,
             auditType: this.auditIdentificationData.amRecord.auditType,
             typeRev: this.auditIdentificationData.amRecord.auditTypeRev,
             businessUnit: this.userData.businessUnit
@@ -1617,6 +1692,8 @@ class AuditIdentificationController extends AuditProcessController {
             }
         })
     }
+
+
 
 }
 

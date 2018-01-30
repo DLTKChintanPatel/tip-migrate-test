@@ -215,7 +215,15 @@ class AuditResultService
                     dataField: 'processCode',
                     caption: lang.PROCESS_CODE,
                     visible: false
-                }
+                },
+                {
+                    allowEditing: false,
+                    cssClass: 'readonly',
+                    alignment: 'center',
+                    dataField: 'rowOrder',
+                    caption: lang.ROW_ORDER,
+                    visible: false
+                }, 
             ];
           return columns; 
   }
