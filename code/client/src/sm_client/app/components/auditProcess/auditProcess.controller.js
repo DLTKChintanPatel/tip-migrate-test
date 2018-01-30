@@ -385,6 +385,67 @@ class AuditProcessController extends ComponentController{
         })
     }
 
+
+//reverse Function
+
+    viewReverseButton(){
+        let canReverse = false;
+        if(this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null){
+            if(this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false){
+                if(this.domain.getSelectedListRow().auditStatus == "C" || this.domain.getSelectedListRow().auditStatus == "S"){
+                    canReverse = true;
+                }
+            }
+            if(this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false){
+                if(this.domain.getSelectedListRow().auditStatus == "S"){
+                    canReverse = true;
+                }
+            }
+        }
+        return canReverse;
+    }
+
+    clickReverse(){
+        if(this.domain.getSelectedListRow().auditStatus == "S"){
+            angular.element('#AmRevFromS').modal('show');
+        }
+        else{
+            angular.element('#AmRevFromC').modal('show');
+        }
+    }
+
+    reverseComp(){
+        angular.element('#AmRevClearReview').modal('show');  
+    }
+
+    reverseAudit(input){
+
+        let query = this.domain.getQuery();
+
+        let params = {
+            amsn: this.domain.getSelectedListRow().amsn,
+            businessUnit: this.domain.getSelectedListRow().businessUnit,
+            loginId: this.userData.loginId,
+            clearReview: Boolean(input)
+        }
+        
+        this.auditProcessService.reverseAudit(params)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.$state.go('error', { data: data.message });
+            } else {
+                let AuditList = this.domain.getAuditList();
+                AuditList[this.domain.currentAuditRecordIndex] = data.amRecord;
+                this.domain.setAuditList(AuditList);
+                this.setRecord(data.amRecord);
+            }
+
+        });
+
+    }
+
+
     /** Convert date object into mm/dd/yyyy format */
     dateToFrmtDate(dateObj) {
         if(dateObj){

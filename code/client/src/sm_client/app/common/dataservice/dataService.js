@@ -1166,6 +1166,10 @@ class DataService {
         return this.doPut('audit/reactivateScheduledAudit', params);
     }
 
+    reverseAudit(params){
+        return this.doPut('audit/reverseAudit', params);
+    }
+
     // Audit Scheduling Server Calls
     auditSchedulingQuery(params){
         return this.doPut('audit/amSchedulingGetList', params);        
@@ -1616,6 +1620,10 @@ class DataService {
 
     sortNcApprovals(params){
         return this.doPut('nc/sortApprovals', params);
+    }
+
+    validateNcApprovedGrp(params){
+        return this.doPut('nc/validateApprovedGrp', params);
     }
 
     saveNcTaskPlans(params, hideLoadPanel, sync){

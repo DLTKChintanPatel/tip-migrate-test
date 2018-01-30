@@ -23,7 +23,19 @@ class ncApprovalsService {
     }
 
     markNotApplicable(param){
-        return this.dataService.createOrUpdateCaApproval(param).then(result => result.data);
+        return this.dataService.createOrUpdateNcApproval(param).then(result => result.data);
+    }
+
+    validateApprovedGrp(param){
+        return this.dataService.validateApprovedGrp(param).then(result => result.data);
+    }
+	
+	processToNextNcStatus(request){
+        return this.dataService.processToNextNcStatus(request).then(result => result.data);
+    }
+
+    getNcRecord(request) {
+        return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
     getApprovalsGridColumns(lang){
@@ -61,7 +73,7 @@ class ncApprovalsService {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue);
                 }
-            },
+                },
             {            
                 alignment: 'center',
                 dataField: 'markNoNaAppr',
@@ -75,7 +87,7 @@ class ncApprovalsService {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue);
                 }
-            },   
+            },      
             {
                 alignment: 'center',
                 dataField: 'asmntOrder',
