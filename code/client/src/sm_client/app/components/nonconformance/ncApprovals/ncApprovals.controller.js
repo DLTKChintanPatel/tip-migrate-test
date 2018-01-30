@@ -73,8 +73,11 @@ class NcApprovalsController extends NonconformanceController {
         this.addApprovalGrp = false;
         if(this.ncRecord){
             this.allowAccess();
-            this.loadCommentMemoText();
+            if(this.ncRecord.approvalMtsn){  
+                this.loadCommentMemoText();
+            }
         }
+       
     }
 
     allowAccess(){
@@ -239,7 +242,7 @@ class NcApprovalsController extends NonconformanceController {
             businessUnit: this.userData.businessUnit,
             loginId: this.userData.loginId
         }
-        this.ncCaCoService.processToNextNcStatus(params)
+        this.ncApprovalsService.processToNextNcStatus(params)
             .then(data =>{
                 if(data.message){
                     this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
@@ -255,7 +258,7 @@ class NcApprovalsController extends NonconformanceController {
                             supplierNumber: data.ncRecord.ncSupplier,
                             securityGroups: this.userData.securityGroups
                         }
-                        this.ncCaCoService.getNcRecord(reqParams).
+                        this.ncApprovalsService.getNcRecord(reqParams).
                             then(ncData => {
                                 if(ncData.message){
 
@@ -273,17 +276,11 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     changeState(){
-        if(this.ncRecord.ncStatus == 'WPD'){
-            this.$state.go('app.nonconformance.ncdiscrepancy');
-        }
-        else if(this.ncRecord.ncStatus == 'WD'){
-            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
-        }
-        else if(this.ncRecord.ncStatus == 'WA'){
-            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        if(this.ncRecord.ncStatus == 'WA'){
+            this.$state.go('app.nonconformance.ncapprovals');
         }
         else if(this.ncRecord.ncStatus == 'WCL'){
-            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+            this.$state.go('app.nonconformance.ncclosure');
         }
     }
 

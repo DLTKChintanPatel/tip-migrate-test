@@ -104,6 +104,52 @@
         </div>
     </div> 
 
+<!--Reverse Completed Warning -->
+<div class="modal" id="AmRevFromC" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.vari[0].CONFIRM_REVERSE_FROM_CLOSED}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.reverseComp()">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Reverse Completed Warning Clear Review/Approval  -->
+<div class="modal" id="AmRevClearReview" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.vari[0].CLEAR_DATA_FROM_THE_REVIEW_APPROVAL}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.reverseAudit()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.reverseAudit('True')">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Reverse Started Warning  -->
+<div class="modal" id="AmRevFromS" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.vari[0].CONFIRM_REVERSE_FROM_STARTED}}</br></br>
+                {{vm.vari[0].ADDITIONAL_INFORMATION}}</br></br>
+                {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.reverseAudit()">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div> 
 
 <!-- Delete Warning -->
 <div class="modal" id="deleteWarning" tabindex="-1" role="dialog" data-backdrop="static">

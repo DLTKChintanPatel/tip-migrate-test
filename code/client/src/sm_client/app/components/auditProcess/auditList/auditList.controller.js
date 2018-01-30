@@ -170,6 +170,7 @@ class AuditListController extends AuditProcessController {
     }
 
     loadAuditList(params) {
+        this.domain.currentAuditRecordIndex = 0;
         this.dataService.queryAuditList(params)
             .then(data => {
                 $log.info('loadAuditList Received: ', data);
