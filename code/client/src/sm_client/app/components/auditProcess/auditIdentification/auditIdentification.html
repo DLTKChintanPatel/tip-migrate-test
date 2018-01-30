@@ -204,19 +204,19 @@
                 <h5 class="modal-title text-center">{{vm.vari[0].SET_AUDIT_PARAMETERS}}</h5>
             </div>
             <div class="modal-body">
-                <div class="row">
+                <div class="row margin-btn-rows">
                     <div class="col-sm-2">
                         <label>{{vm.vari[0].SUPPLER}}</label>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-5">
                         <input class="form-control" type="text" ng-model="vm.auditIdentificationData.amRecord.supplier" readonly>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row margin-btn-rows">
                     <div class="col-sm-2">
                         <label>{{vm.vari[0].SITE_CODE}}</label>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-5">
                         <input class="form-control" type="text" ng-model="vm.auditIdentificationData.amRecord.siteCode" readonly>
                     </div>
                 </div>
@@ -228,26 +228,26 @@
                         <input class="form-control" type="text" ng-model="vm.auditIdentificationData.amRecord.project" >
                     </div>
                 </div>
-                <div class="row">
+                <div class="row margin-btn-rows">
                     <div class="col-sm-2">
                         <label>{{vm.vari[0].LOCATION_CODE}}</label>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-5">
                         <select ng-model="vm.auditIdentificationData.amRecord.location" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.locationCodeList" ></select>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row margin-btn-rows">
                     <div class="col-sm-2">
                         <label>{{vm.vari[0].FACTORY_CODE}}</label>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-5">
                         <select ng-model="vm.auditIdentificationData.amRecord.factoryCode" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.factoryCodeList" ></select>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.clickOkSetAuditParameters()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.clickOkSetAuditParameters()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

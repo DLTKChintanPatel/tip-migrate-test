@@ -83,11 +83,6 @@ class AuditIdentificationController extends AuditProcessController {
         this.fromToBeAudited = true;
         this.isAuditReadOnly = false
         this.isAmSchedulingDisabled = true 
-        if(!this.userData.restrictSupplier && this.userData.menuAccessMap.AMfrmAmAuditMaint384){
-            if(this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && (this.isAuditReadOnly == false)){
-                this.isAmSchedulingDisabled = false
-            }
-        }
     }
 
     activate(self) {
@@ -252,7 +247,13 @@ class AuditIdentificationController extends AuditProcessController {
         this.updateFactoryCodeList();
         this.updateFracasIdentifierList();
         this.populateSiteCodes();
-        this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);   
+        this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView); 
+        this.isAmSchedulingDisabled = true
+        if(!this.userData.restrictSupplier && this.userData.menuAccessMap.AMfrmAmAuditMaint384){
+            if(this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && (this.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ){
+                this.isAmSchedulingDisabled = false
+            }
+        }
     }
 
     updateLocationList(){
@@ -486,7 +487,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "SUPPLIER_NAME", //Supplier Name",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "vname",
             },
@@ -595,7 +596,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "STARTED_BY",
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "startedBy",
             }, 
@@ -659,7 +660,7 @@ class AuditIdentificationController extends AuditProcessController {
                 elementType: "input",
                 displayLabelID: "AUDIT_STATUS", 
                 isVisible: true,
-                isReadOnly: false,
+                isReadOnly: true,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "auditStatus",
             }, 
@@ -817,7 +818,7 @@ class AuditIdentificationController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(!this.userCanEdit || this.userData.restrictSupplier || this.isAmSchedulingDisabled || this.auditIdentificationData.amRecord.rstatus == "I" || (this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit)  || (this.auditIdentificationData.amRecord.auditStatus == "W" && this.auditIdentificationData.amRecord.amsn &&  this.auditIdentificationData.amRecord.amsn > 0)){
+        if(this.userData.restrictSupplier || this.auditIdentificationData.amRecord.rstatus == "I" || (this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) || this.auditIdentificationData.amRecord.auditStatus == "C" ){
             this.setScreenViewOnly();
         }
         else if(!this.userData.restrictSupplier){
@@ -849,9 +850,11 @@ class AuditIdentificationController extends AuditProcessController {
 
             if(this.amTypeData.supplierValidate == "D"){
                 this.lookUpUIElementById["4"].isVisible = false;
+                this.lookUpUIElementById["3"].isVisible = false;
             }
             else{
                 this.lookUpUIElementById["4"].isVisible = true;
+                this.lookUpUIElementById["3"].isVisible = true;
             }
 
             if(this.amTypeData.factoryValidate == "D"){
@@ -929,6 +932,13 @@ class AuditIdentificationController extends AuditProcessController {
                 if(this.amTypeData.allowDateCompleteEdit == "T"){
                     this.lookUpUIElementById["8"].isReadOnly = false;
                 }
+            }
+
+            if(this.auditIdentificationData.amRecord.auditStatus == "S"){
+                this.lookUpUIElementById["4"].isReadOnly = true;
+                this.lookUpUIElementById["3"].isReadOnly = true;
+                this.lookUpUIElementById["10"].isReadOnly = true;
+                this.lookUpUIElementById["15"].isReadOnly = true;
             }
         }
     }
@@ -1590,7 +1600,7 @@ class AuditIdentificationController extends AuditProcessController {
             businessUnit: this.userData.businessUnit
         }
         this.auditIdentificationService.auditInitiate(params).then(data =>{
-            if(data.message = "NO_CRITERIA_EXIST"){
+            if(data.message == "NO_CRITERIA_EXIST"){
                 this.warningMessage = this.vari[0][data.message];
                 angular.element('#warningMess').modal('show');
             }
