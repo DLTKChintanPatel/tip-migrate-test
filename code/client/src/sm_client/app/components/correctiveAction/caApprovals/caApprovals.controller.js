@@ -288,14 +288,15 @@ yesMarkNotAppli(){
         caWhoResp: this.userData.loginId,
         na: "T",
         caApprPk: this.selectedRowData.caApprPk,
-        asmntOrder: this.selectedRowData.asmntOrder
-        
+        asmntOrder: this.selectedRowData.asmntOrder,
+        revision: this.selectedRowData.revision
     }
     this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
         .then(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                this.$state.go('error', { data: data.message });                    
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');                    
             }else{
                 this.caIdentificationData.caResults = data.caRecord;
                 super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
@@ -305,20 +306,22 @@ yesMarkNotAppli(){
 }
 
 markAsApprove(){
-    if(this.selectedRowData.na != null){
+    if(this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby){
         this.warningMessage = "This approval has already been marked."
         angular.element('#warningMess').modal('show');
     }else{
         let params={
             loginid: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
-            responsibleForAppr: this.selectedRowData.presp
+            responsibleForAppr: this.selectedRowData.presp,
+            moduleName: "CA"
         }
         this.validateApprovedGrp = this.caApprovalsService.validateApprovedGrp(params)
         .then(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                this.$state.go('error', { data: data.message });                    
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');                
             }else{
                 if(data.isValid == true){
                     this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to "+ this.selectedRowData.presp +" ?";
@@ -344,8 +347,12 @@ changeAppr(){
             loginid: this.ApprUserName,
             passwd: this.ApprPassword,
             businessUnit: this.userData.businessUnit,
-            responsibleForAppr: this.selectedRowData.presp
+            responsibleForAppr: this.selectedRowData.presp,
+            userChanged: true,
+            moduleName: "CA"
         }    
+        this.ApprUserName = null;
+        this.ApprPassword = null;
         this.validateApprovedGrp = this.caApprovalsService.validateApprovedGrp(params)
         .then(data => {
             $log.info('Received: ', data);
@@ -385,14 +392,15 @@ yesMarkAsApproved(){
                 caWhoResp: this.userData.loginId,
                 na: "F",
                 caApprPk: this.selectedRowData.caApprPk,
-                asmntOrder: this.selectedRowData.asmntOrder
-                
+                asmntOrder: this.selectedRowData.asmntOrder,
+                revision: this.selectedRowData.revision
             }
             this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');               
                     }else{
                         this.caIdentificationData.caResults = data.caRecord;
                         super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
@@ -503,6 +511,35 @@ sortApprovals(){
     });
 
 }
+
+cleanup(eventType) {  
+    $log.info("cleanup eventType =" + eventType);
+    var doLogout = true;
+    switch(eventType) {
+        case "stateChange":
+            super.cleanup();
+            $log.info("goingtostate=", super.getGoingToState());
+            // this.saveData();            
+            if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                super.unlockCa(this.caRecord.casn);
+            }
+            doLogout = false;
+            break;
+        case "tip:download":
+            if (this.commentsAttachSettings.viewingDoc || this.updatecommentsAttachSettings.viewingDoc) {
+                this.commentsAttachSettings.viewingDoc = false;
+                this.updatecommentsAttachSettings.viewingDoc = false;
+                doLogout = false;
+            }
+            break;
+        case "unloadHandler":
+        case "tip:logout":
+            super.cleanup();
+            doLogout = false;
+            break;
+    }
+    return doLogout;
+}  
     
 }
 
