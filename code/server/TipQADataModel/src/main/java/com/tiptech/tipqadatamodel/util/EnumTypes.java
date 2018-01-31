@@ -29,6 +29,7 @@ public final class EnumTypes {
         SFS_AUTHENTICATED,
         SQM,
         SQM_AUTHENTICATED,
+        SQM_SUPPLIER
     };
     
     public static enum HANDHELD_ASSET_TRANSACTION_TYPE {

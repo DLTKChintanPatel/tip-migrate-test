@@ -33,6 +33,7 @@ import org.hibernate.criterion.Projections;
 import com.chilkatsoft.CkCrypt2;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import org.hibernate.criterion.Criterion;
 
 
 /**
@@ -198,7 +199,7 @@ public class LicenseDAO extends BaseDAO {
      * @param isLogout: A flag denotes whether login or logout is being triggered. False means Login, True means Logout
      * @return true/false
      */
-    public boolean syncAudit(String client, String moduleId, String loginId, String businessUnit, boolean isLogout) {
+    public boolean syncAudit(String client, String moduleId, String moduleFrom,  String loginId, String businessUnit, boolean isLogout) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
@@ -207,7 +208,14 @@ public class LicenseDAO extends BaseDAO {
             tx.setTimeout(10000);
             Criteria cr = session.createCriteria(GAudit.class);
             cr.add(Restrictions.eq("machine", client));
-            cr.add(Restrictions.eq("moduleid", moduleId));
+            // Need this to handle ModuleID = SQM_SUPPLIER, which has ModuleFrom = SQM
+            Criterion moduleIdEq = Restrictions.eq("moduleid", moduleId);
+            Criterion moduleFromEq = Restrictions.eq("modulefrom", moduleFrom);
+            Criterion modules = Restrictions.disjunction().add(moduleIdEq)
+                                                          .add(moduleFromEq);
+            cr.add(modules);
+            
+//            cr.add(Restrictions.eq("moduleid", moduleId));
             cr.add(Restrictions.eq("loginid", loginId));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             cr.add(Restrictions.eq("serverName", serverName));
@@ -227,7 +235,7 @@ public class LicenseDAO extends BaseDAO {
                     gNewAudit.setLoginid(loginId);
                     gNewAudit.setBusinessUnit(businessUnit);
                     gNewAudit.setLastPingTime(dateUtils.getCurrentDBDate());
-                    gNewAudit.setModulefrom(moduleId);
+                    gNewAudit.setModulefrom(moduleFrom);
                     gNewAudit.setServerName(serverName);
                     session.save(gNewAudit);
                 }

@@ -88,6 +88,7 @@ REVISION = Revision
 REVISED_BY = Revised By
 DATE_REVISED = Date Revised
 CUSTOMER = Customer
+CUSTOMER_NUM = Customer Number
 CUSTOMER_NAME = Customer Name
 APPROVED_BY = Approved By
 AUDIT_APPROVED = Audit Approved
@@ -313,7 +314,7 @@ CLOSURE_COMMENTS = Closure Comments
 
 
 #ncCreate.html
-SUMMARY = Summary:
+SUMMARY = Summary
 STANDARD_DISPOSITION = Standard Disposition
 ALLOCATE_OR_DEALLOCATE = Allocate / Deallocate
 
@@ -519,7 +520,7 @@ BOTH = Both
 WINDOW = Window
 SCALE = Scale
 SCALE_FACTOR = Scale Factor
-USER_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calendar months when processing Blended Ratings
+USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = Use Active or Calendar months when processing Blended Ratings
 CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
 REVISION = Revision
 VERSION = Version
@@ -1619,6 +1620,7 @@ FIND_PART_NUMBER = Find Part Number
 ALT_MFG_PART_NUMBER = Alternate Manufacturer Part Number
 
 #Dashboard
+DASHBOARD = Dashboard
 ADD_CHART_TITLE = Add chart to dashboard
 ADD_CHART_DESC = Please fill in the below details and hit Add Chart button
 ADD_CHART_TYPE = Chart Type
