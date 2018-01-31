@@ -247,8 +247,8 @@ class AuditResultController extends AuditProcessController {
                 this.hasRequiredSkill = true;
                 if (rowData.amResult.skillLevel) {
                     var hasSkill = this.auditCriteriaAndDetails.employeeSkills.some(skill => {
-                        return skill.skillLevel === rowData.amResult.skillLevel;
-                    })
+                        return skill === rowData.amResult.skillLevel;
+                    });
                     if (!hasSkill) {
                         self1.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.amResult.skillLevel).concat(") or the required Skill Level has expired.");
                         angular.element('#warningMess').modal('show');
@@ -625,7 +625,7 @@ class AuditResultController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V") {
+        if ((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V") || this.auditCriteriaAndDetails.auditRecord.auditStatus != "S" || this.auditCriteriaAndDetails.auditRecord.RStatus == "I") {
             this.setScreenViewOnly();
         }
     }

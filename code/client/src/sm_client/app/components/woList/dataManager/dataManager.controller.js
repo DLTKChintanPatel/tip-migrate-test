@@ -74,6 +74,7 @@ class DataManagerController extends ComponentController {
             $scope.$on('LANGUAGE_READY',function(event,arg){
                 self.vari = self.dataService.returnLanguage();
                 self.dataManagerGridConfig = self.getDataManagerGridConfig(self.vari);
+                this.lang = this.vari[0];
             });       
         }
 
@@ -115,6 +116,7 @@ class DataManagerController extends ComponentController {
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
+        this.lang = this.vari[0];
     }
 
     isAddDataSetModalSubmitBtnDisabled() {
@@ -222,19 +224,16 @@ class DataManagerController extends ComponentController {
 
                     this.$q.all([ promise1, promise2 ]).then(data => {
                         angular.element('#AddDataSetModal').modal('show');
+                        self.initQueryBuilder();
                         self.addDataSet.dataSetName = recordDetails.description;
                         self.addDataSet.dataSource = recordDetails.queryType;
                         self.addDataSet.updateFrequency = recordDetails.scheduleType;
                         self.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
                         self.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
-                        var selectedColumns = recordDetails.columnList || [  
-                            116,
-                            117,
-                            118
-                         ];
+                        // var selectedColumns = recordDetails.columnList;
                         self.queryConditions = recordDetails.conditions || [];
                          self.normalizeQueryConditionsData();
-                        self.addDataSet.columnsToSelect = selectedColumns;
+                        self.addDataSet.columnsToSelect = recordDetails.columnList;
                         self.addToSelectedColumns();
                         self.loadExistingQuery();
                     });

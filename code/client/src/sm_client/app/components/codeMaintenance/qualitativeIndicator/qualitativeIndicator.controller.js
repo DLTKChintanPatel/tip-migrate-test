@@ -95,23 +95,36 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
             e.component.columnOption("qicCode", "allowEditing", true);
             e.component.columnOption("qicDesc", "allowEditing", true);
         }
-
+        gridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e);
+            if(e.newData.qicDesc == ""){
+                this.warningMessage = 'Description cannot be left blank.';
+                angular.element('#warningMess').modal('show'); 
+                e.cancel = true;    
+            }   
+        }
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.qicCode || e.data.qicCode === "" && e.data.qicCode !== ""){
                 e.data.qicCode = angular.uppercase(e.data.qicCode);
             }
-            if(e.data.qicCode){
+            if (e.data.qicDesc || e.data.qicDesc === "" && e.data.qicDesc !== ""){
+                e.data.qicDesc = angular.uppercase(e.data.qicDesc);
+            }
+            if(e.data.qicCode && e.data.qicDesc){
                 let defer = $.Deferred();
                 this.insertRow(e.data, defer);
                 e.cancel = defer.promise();
             }else{
-                this.warningMessage = 'QIC code can not be left blank.';
+                if(!e.data.qicCode){
+                    this.warningMessage = 'QIC code cannot be left blank.';
+                }else{
+                    this.warningMessage = 'Description cannot be left blank.';
+                }
                 angular.element('#warningMess').modal('show'); 
                 e.cancel = true;
             }
         }
-        
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
             var dataGrid = getGridInstance(this.gridContainer);
