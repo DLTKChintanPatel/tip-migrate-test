@@ -766,7 +766,7 @@ public class NonconformanceService {
             if("T".equals(ncTypeHistObj.getMoveCcaToCls())){
                 if(currentStatus == result.SPR){
                     result = currentStatus.WCA;
-                    result = result.getNext();
+            result = result.getNext();
 
                 }else if(currentStatus == result.WCA){
                        result = currentStatus.WA;
@@ -1657,13 +1657,7 @@ public class NonconformanceService {
         
         if (escDelay > 0) {
             Date escDate = dateUtils.getCurrentDBDate();
-            Date tempEscDate = nextDateInRange.getNextDateInRange(escDate, escDelay, nonconform.getBusinessUnit());
-            if (tempEscDate.compareTo(escDate) == 0) {
-                escDate = dateUtils.addDay(escDate, escDelay);
-                nonconform.setNextEscDate(escDate);
-            } else {
-                nonconform.setNextEscDate(tempEscDate);
-            }
+            nonconform.setNextEscDate(nextDateInRange.calculateNextDate(escDate, escDelay, nonconform.getBusinessUnit()));
         } else {
             nonconform.setNextEscDate(null);
         }
@@ -2492,10 +2486,10 @@ public class NonconformanceService {
         if(hastaskPlan(aNonconformance)){
             if("F".equals(ncTypeHistObj.getMoveCcaToCls())){
             List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
-                if(nclineCList == null || nclineCList.isEmpty()){
-                    List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
-                    insertIntoNclineCFromNcline(nclineList);
-                }
+            if(nclineCList == null || nclineCList.isEmpty()){
+                List<Ncline> nclineList = nonconformanceDAO.getNclines(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
+                insertIntoNclineCFromNcline(nclineList);
+            }
             }
 
             aNonconformance.setNcStatus("WD");
@@ -2651,12 +2645,8 @@ public class NonconformanceService {
         }
         aNonconformance.setNcStatus("WCL");
         //Set next escalation date
-        if(ncTypeHistObj.getEscNotifyWcl()!= null){
-             Date nextEscDate = nextDateInRange.getNextDateInRange(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWcl(), aNonconformance.getBusinessUnit());
-            if (nextEscDate.compareTo(aNonconformance.getNcDateCreat()) == 0) {
-                nextEscDate = dateUtils.addDay(nextEscDate, ncTypeHistObj.getEscNotifyWcl());
-            }
-            aNonconformance.setNextEscDate(nextEscDate);
+        if(ncTypeHistObj.getEscNotifyWcl()!= null && ncTypeHistObj.getEscNotifyWcl() != null){
+            aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWcl(), aNonconformance.getBusinessUnit()));
         }
         //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
         return aNonconformance;
@@ -3110,75 +3100,46 @@ public class NonconformanceService {
             if("NEW".equals(nonconformance.getNcStatus())){
                 Integer escNotifyNEW = ncTypeObj.getEscNotifyNew();
                 if(escNotifyNEW != null){
-                    Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifyNEW, businessUnit);
-                    if (nextEscDate.compareTo(dateToday) == 0) {
-                        nextEscDate = dateUtils.addDay(nextEscDate, escNotifyNEW);
-                    }
-                    nonconformance.setNextEscDate(nextEscDate);
+                    nonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyNEW, businessUnit));
                 }
             }
             else if("SPR".equals(nonconformance.getNcStatus())){
                 Integer escNotifySpr = ncTypeObj.getEscNotifySpr();
                 if(escNotifySpr != null){
-                    Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifySpr, businessUnit);
-                    if (nextEscDate.compareTo(dateToday) == 0) {
-                        nextEscDate = dateUtils.addDay(nextEscDate, escNotifySpr);
-                    }
-                    nonconformance.setNextEscDate(nextEscDate);
+                    nonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifySpr, businessUnit));
                 }
             }
             else if("WCA".equals(nonconformance.getNcStatus())){
                 Integer escNotifyWca = ncTypeObj.getEscNotifyWca();
                 if(escNotifyWca != null){
-                    Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifyWca, businessUnit);
-                    if (nextEscDate.compareTo(dateToday) == 0) {
-                        nextEscDate = dateUtils.addDay(nextEscDate, escNotifyWca);
-                    }
-                    nonconformance.setNextEscDate(nextEscDate);
+                    nonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWca, businessUnit));
                 }
             }
             else if("WPD".equals(nonconformance.getNcStatus())){
                 Integer escNotifyWpd = ncTypeObj.getEscNotifyWpd();
                 if(escNotifyWpd != null){
-                    Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifyWpd, businessUnit);
-                    if (nextEscDate.compareTo(dateToday) == 0) {
-                        nextEscDate = dateUtils.addDay(nextEscDate, escNotifyWpd);
-                    }
-                    nonconformance.setNextEscDate(nextEscDate);
+                    nonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWpd, businessUnit));
                 }
             }
             else if("WD".equals(nonconformance.getNcStatus())){
                 Integer escNotifyWd = ncTypeObj.getEscNotifyWd();
                 if(escNotifyWd != null){
-                    Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifyWd, businessUnit);
-                    if (nextEscDate.compareTo(dateToday) == 0) {
-                        nextEscDate = dateUtils.addDay(nextEscDate, escNotifyWd);
-                    }
-                    nonconformance.setNextEscDate(nextEscDate);
+                    nonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWd, businessUnit));
                 }
             }
             else if("WA".equals(nonconformance.getNcStatus())){
                 nonconformance.setLastEscLoginid(null);
                 Integer escNotifyWa = ncTypeObj.getEscNotifyWa();
                 if(escNotifyWa != null && "T".equals(ncTypeObj.getResetEscIfReassign())){
-                    Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifyWa, businessUnit);
-                    if (nextEscDate.compareTo(dateToday) == 0) {
-                        nextEscDate = dateUtils.addDay(nextEscDate, escNotifyWa);
-                    }
-                    nonconformance.setNextEscDate(nextEscDate);
+                    nonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWa, businessUnit));
                 }
             }
             else if("WCL".equals(nonconformance.getNcStatus())){
                 Integer escNotifyWcl = ncTypeObj.getEscNotifyWcl();
                 if(escNotifyWcl != null){
-                    Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotifyWcl, businessUnit);
-                    if (nextEscDate.compareTo(dateToday) == 0) {
-                        nextEscDate = dateUtils.addDay(nextEscDate, escNotifyWcl);
-                    }
-                    nonconformance.setNextEscDate(nextEscDate);
+                    nonconformance.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWcl, businessUnit));
                 }
-            }
-            
+            } 
         }
         
         emailService.createEmailRecord(nonconformance.getNcnumber(), "NC", nonconformance.getNcWhoResp(), nonconformance.getNcStatus(), 
