@@ -10,6 +10,7 @@ class SmRatingHistoryController extends SupplierMasterController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        this.stateName = $state.current.name;
         this.supplierMasterDomain = suppliermasterdomain;
         this.smRatingHistoryService = smRatingHistoryService;
         this.smRatingHistoryGridContainer = 'smRatingHistoryGridContainer';
@@ -17,8 +18,8 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();
         this.userData = this.dataService.getUser().getUserData();
-        this.isSmRatingViewOnly = false;
-        this.gridCanEdit = true;
+        this.isSmRatingViewOnly = this.domain.getSupplierReadOnly();;
+        this.gridCanEdit = !this.isSmRatingViewOnly;
         this.loadRatingHistoryGrid();
         this.showRatingHistoryDetailView = false;
         this.activate();
@@ -30,6 +31,18 @@ class SmRatingHistoryController extends SupplierMasterController {
         });
 
         $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmRatingViewOnly = false;
+                if ( self.domain.rwChange ) {
+                    self.gridCanEdit = true;
+                    //self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            
             self.loadRatingHistoryGrid();
         });
     }

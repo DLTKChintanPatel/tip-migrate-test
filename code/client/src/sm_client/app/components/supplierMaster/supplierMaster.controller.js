@@ -121,9 +121,9 @@ class SupplierMasterController extends ComponentController{
 
     getSupplierCurrentIndex() {
         this.currentSupplier = this.domain.getCurrentSupplier();
-        if ( this.currentSupplier === undefined)
+        if ( this.currentSupplier === undefined) {
             return 0;
-
+        }
         this.suppliers = this.domain.getSupplierList();
         return this.domain.supplierList.indexOf(this.currentSupplier);
     }

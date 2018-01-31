@@ -9,11 +9,18 @@ class SmSurveyResultsController extends SupplierMasterController {
         super('smSurveyResults', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.stateParams = $stateParams;
+        this.stateName = $state.current.name;
         this.location =  $location;
         this.smSurveyResultsService = smSurveyResultsService;
         this.initUISortingOptions();
-        this.internalUser = (this.userData.restrictSupplier==null? true:false);
-        this.isSmViewOnly = !this.internalUser;
+        if ( this.userData.restrictSupplier == null ) {
+            this.internalUser = true;
+            this.isSmViewOnly = this.domain.getSupplierReadOnly();
+        } else {
+            this.internalUser = false;
+            this.isSmViewOnly = true;
+        }
+        
         this.activate();        
         this.loadSurveyResults();
 
@@ -25,6 +32,16 @@ class SmSurveyResultsController extends SupplierMasterController {
 
         $scope.$on('SUPPLIER_CHANGED', (event) => {
             $log.info("SMSurveyResults SUPPLIER_CHANGED");
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmViewOnly = !self.internalUser;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
             self.loadSurveyResults();
         });
 
