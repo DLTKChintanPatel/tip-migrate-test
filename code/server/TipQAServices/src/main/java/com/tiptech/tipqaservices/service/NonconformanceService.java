@@ -3459,7 +3459,7 @@ public class NonconformanceService {
         NcAppr ncAppr = new NcAppr();   
         ncAppr.setNcsn(req.getNcsn());
         ncAppr.setPresp(req.getGroupId());
-        ncAppr.setRevision(nonconform.getNcRev());
+        ncAppr.setRevision(StringHelper.isNullorEmpty(req.getRevision())? nonconform.getNcRev() : req.getRevision());
         if(req.getNA() != null){
             ncAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
             isUpdate = true;
