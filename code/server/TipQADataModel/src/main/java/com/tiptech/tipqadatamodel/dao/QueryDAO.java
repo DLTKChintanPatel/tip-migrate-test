@@ -49,6 +49,8 @@ public class QueryDAO {
     static Map<String, List<QField>> fieldMap = new ConcurrentHashMap<>();
     static Map<String, List<QOperation>> opMap = new ConcurrentHashMap<>();
     static Map<String, QOpGroup> groupMap = new ConcurrentHashMap<>();
+    static Map<String, QField> fieldList = new ConcurrentHashMap<>();
+    
     
     private void loadAllFields() {
         Session session = sessionFactory.getCurrentSession();
@@ -58,7 +60,13 @@ public class QueryDAO {
             if ( ! QueryDAO.allField.containsKey(qf.getId()) ) {
                 QueryDAO.allField.put(qf.getId(), qf);
             }
+            
+            if ( ! QueryDAO.fieldList.containsKey(qf.getDbField()) ) {
+                QueryDAO.fieldList.put(qf.getDbField(), qf);
+            }
         }
+        
+        
     }
     
     private void loadStaticOps() {
@@ -254,6 +262,15 @@ public class QueryDAO {
         if ( response == null ) {
             loadAllFields();
             response = QueryDAO.allField.get(id);
+        }
+        return response;
+    }
+    
+    public QField getFieldByDBKey(String dbKey) {
+        QField response = QueryDAO.fieldList.get(dbKey);
+        if ( response == null ) {
+            loadAllFields();
+            response = QueryDAO.fieldList.get(dbKey);
         }
         return response;
     }
