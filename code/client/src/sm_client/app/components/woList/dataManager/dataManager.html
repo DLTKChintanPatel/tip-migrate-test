@@ -90,7 +90,7 @@
                         </div>
                         <div class="row" ng-show="vm.addDataSet.dataSource">
                             <div class="col-md-5">
-                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsToSelect" ng-options="option.id as option.displayKey for option in vm.addDataSet.remainingColumns"></select>
+                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsToSelect" ng-options="option.id as vm.vari[0][option.displayKey] for option in vm.addDataSet.remainingColumns"></select>
                             </div>
                             <div class="col-md-2">
                                 <div class="list-buttons">
@@ -103,7 +103,7 @@
                                 </div>
                             </div>
                             <div class="col-md-5">
-                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsSelected" ng-options="option.id as option.displayKey for option in vm.addDataSet.selectedColumns"></select>
+                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsSelected" ng-options="option.id as vm.vari[0][option.displayKey] for option in vm.addDataSet.selectedColumns"></select>
                             </div>
                         </div>
                     </div>
