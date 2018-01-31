@@ -51,6 +51,7 @@ import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
+import com.tiptech.tipqaservices.service.ApprovalGroupService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -84,6 +85,9 @@ public class CorrectiveActionController {
     
     @Autowired
     private RecordLockingService recordLockingService;
+    
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
     
     @RequestMapping(value = "/ca/queryCAList", method = RequestMethod.PUT)
     public @ResponseBody CaListResponseDTO queryCAList(@RequestBody QueryRequestDTO req){
@@ -300,7 +304,7 @@ public class CorrectiveActionController {
     public @ResponseBody ValidateApprovedGrpResponseDTO validateApprovedGrp(@RequestBody ValidateApprovedGrpRequestDTO req){
         ValidateApprovedGrpResponseDTO response = null;
         try {
-            response = correctiveActionService.validateApprovedGrp(req);
+            response = approvalGroupService.validateApprovedGrp(req);
         } catch (Exception e) {
             response = new ValidateApprovedGrpResponseDTO();
             System.out.println(req.toString());
