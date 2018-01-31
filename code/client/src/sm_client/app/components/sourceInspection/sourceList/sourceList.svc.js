@@ -79,7 +79,8 @@ class sourceListService {
             "manufacturer":params.manufacturer,
             "inspStatus": params.inspStatus,
             "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
-            "securityGroups": userData.securityGroups
+            "securityGroups": userData.securityGroups,
+            "lockRecord": params.lockRecord
             //"serials":  ["AK2001","AK2002"] //TODO Need to update
             
         }
