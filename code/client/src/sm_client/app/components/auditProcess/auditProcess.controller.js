@@ -165,10 +165,10 @@ class AuditProcessController extends ComponentController{
         this.domain.setAuditList(data.auditResponseDTO);
         if(data.auditResponseDTO.length > 0 && data.auditResponseDTO.length-1 > this.domain.currentAuditRecordIndex-1){
             this.domain.currentAuditRecordIndex--;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
         }else if(data.length == 1){
             this.domain.currentAuditRecordIndex == 0;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
         }else{
             this.domain.currentAuditRecordIndex = 0;
         }
@@ -303,42 +303,42 @@ class AuditProcessController extends ComponentController{
 
     //navigation
     prevRecord(){
-        if(this.domain.auditResults && this.domain.auditResults.length > 1 && this.domain.currentAuditRecordIndex > 0){
+        if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex > 0){
             this.domain.currentAuditRecordIndex--;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
         }
     }
 
     nextRecord(){
-        if(this.domain.auditResults && this.domain.auditResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.auditResults.length-1){
+        if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.currentGridResults.length-1){
             this.domain.currentAuditRecordIndex++;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
         }
 
     }
 
     firstRecord(){
-        if(this.domain.auditResults && this.domain.auditResults.length > 1){
+        if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1){
             this.domain.currentAuditRecordIndex = 0;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');;
         }
 
     }
 
     lastRecord(){
-        if(this.domain.auditResults && this.domain.auditResults.length > 1){
-            this.domain.currentAuditRecordIndex = this.domain.auditResults.length-1;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+        if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1){
+            this.domain.currentAuditRecordIndex = this.domain.currentGridResults.length-1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
         }
     }
  
 
-    setRecord(record){
-        this.setHeaderInfo(record,this.Scope);
+    setRecord(record, scope){
+        this.setHeaderInfo(record,scope);
         this.domain.setSelectedListRow(record);
         this.domain.setAmType([]);
         this.domain.setAuditIdentificationParams(record);
@@ -463,7 +463,7 @@ class AuditProcessController extends ComponentController{
     }
 
     cancelChanges(){
-        this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+        this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
         this.scope.$broadcast('AM_RECORD_CHANGED');
     }
 
