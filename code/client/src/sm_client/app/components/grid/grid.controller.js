@@ -258,7 +258,7 @@ export function gridDeleteRow(containerName, rowIndex) {
 }
 
 export function gridCloseEditCell(containerName) {
-    $log.info('gridSaveEditData');
+    $log.info('gridCloseEditCell');
     return getGridInstance(containerName).closeEditCell();
 };
 
