@@ -14,6 +14,8 @@ class SupplierMasterDomain {
          this.currentSiteCode = null;
          this.smRatingHistory = {};
          this.supplierSelected = true;
+         this.supplierReadOnly = false;
+         this.rwChange = false;
     }
 
     setSupplierList(supplierList) {
@@ -30,6 +32,19 @@ class SupplierMasterDomain {
 
     getSupplierSelected() {
         return this.supplierSelected;
+    }
+
+    setSupplierReadOnly(val) {
+        if ( this.supplierReadOnly != val ) {
+            this.rwChange = true;
+        } else {
+            this.rwChange = false;
+        }
+        this.supplierReadOnly = val;
+    }
+
+    getSupplierReadOnly() {
+        return this.supplierReadOnly;
     }
 
     clear() {
