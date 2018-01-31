@@ -644,6 +644,7 @@ class CaClosureController extends CorrectiveActionController {
             case "tip:logout":
                 super.cleanup();
                 this.saveData(true);
+                super.unlockCa(this.caRecord.casn);
                 doLogout = false;
                 break;
         }

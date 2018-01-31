@@ -103,6 +103,9 @@ class CaListController extends CorrectiveActionController {
                 e.component.selectRowsByIndexes(0);
                 this.caRowData = e.component.getSelectedRowsData(0)[0];
                 if(this.caRowData){
+                    
+                    this.caRowData.isCaViewOnly = true; 
+                    
                     let defer = this.getCA(this.caRowData);
                     defer.then(data => {
                         if (!data.message || data.messageType === 'INFO') {
@@ -110,6 +113,8 @@ class CaListController extends CorrectiveActionController {
                             let rowData = data.caResults;
                             super.setHeaderInfo(rowData, this.parentScope);
                         }
+                        
+                        this.caRowData.isCaViewOnly = false; 
                     });
                 }
             }   
