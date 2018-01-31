@@ -271,7 +271,7 @@
                             <th 
                                 ng-repeat="header in vm.drilldownTable.headerDisplayKeys"
                                 ng-click="vm.sortDrillDownTable($index);"> 
-                                {{ header }}&nbsp;&nbsp;
+                                {{ vm.vari[0][header] || header }}&nbsp;&nbsp;
                                 <i 
                                 class="make-invisible"
                                 ng-class="{ 

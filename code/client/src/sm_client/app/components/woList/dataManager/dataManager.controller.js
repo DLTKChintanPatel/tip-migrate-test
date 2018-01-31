@@ -74,6 +74,7 @@ class DataManagerController extends ComponentController {
             $scope.$on('LANGUAGE_READY',function(event,arg){
                 self.vari = self.dataService.returnLanguage();
                 self.dataManagerGridConfig = self.getDataManagerGridConfig(self.vari);
+                this.lang = this.vari[0];
             });       
         }
 
@@ -115,6 +116,7 @@ class DataManagerController extends ComponentController {
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
+        this.lang = this.vari[0];
     }
 
     isAddDataSetModalSubmitBtnDisabled() {
