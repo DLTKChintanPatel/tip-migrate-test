@@ -401,13 +401,15 @@ class NcApprovalsController extends NonconformanceController {
                     ncWhoResp: this.userData.loginId,
                     na: "T",
                     ncApprPk: this.selectedRowData.ncApprPk,
-                    asmntOrder: this.selectedRowData.asmntOrder
+                    asmntOrder: this.selectedRowData.asmntOrder,
+                    revision: this.selectedRowData.revision
                 }
             this.markNotApplicable = this.ncApprovalsService.markNotApplicable(params)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');           
                     }else{
                         this.ncIdentificationData.ncRecord = data.ncRecord;
                         super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
@@ -428,13 +430,15 @@ class NcApprovalsController extends NonconformanceController {
                 let params={
                     loginid: this.userData.loginId,
                     businessUnit: this.userData.businessUnit,
-                    responsibleForAppr: this.selectedRowData.presp
+                    responsibleForAppr: this.selectedRowData.presp,
+                    moduleName: "NC"
                 }
                 this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp(params)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');               
                     }else{
                         if(data.isValid == true){
                             this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to "+ this.selectedRowData.presp +" ?";
@@ -455,13 +459,15 @@ class NcApprovalsController extends NonconformanceController {
                 ncWhoResp: this.userData.loginId,
                 na: "F",
                 ncApprPk: this.selectedRowData.ncApprPk,
-                asmntOrder: this.selectedRowData.asmntOrder
+                asmntOrder: this.selectedRowData.asmntOrder,
+                revision: this.selectedRowData.revision
             }
             this.markNotApplicable = this.ncApprovalsService.markNotApplicable(params)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');                    
                     }else{
                         this.ncIdentificationData.ncRecord = data.ncRecord;
                         super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
@@ -480,8 +486,12 @@ class NcApprovalsController extends NonconformanceController {
                 loginid: this.ApprUserName,
                 passwd: this.ApprPassword,
                 businessUnit: this.userData.businessUnit,
-                responsibleForAppr: this.selectedRowData.presp
+                responsibleForAppr: this.selectedRowData.presp,
+                userChanged: true,
+                moduleName: "NC"
             }    
+            this.ApprUserName = null;
+            this.ApprPassword = null;
             this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp(params)
             .then(data => {
                 $log.info('Received: ', data);
@@ -508,6 +518,35 @@ class NcApprovalsController extends NonconformanceController {
         this.ApprUserName = null;
         this.ApprPassword = null;
     }
+
+    cleanup(eventType) {  
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch(eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                // this.saveData();            
+                if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                    super.unlockCa(this.caRecord.casn);
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                if (this.commentsAttachSettings.viewingDoc || this.updatecommentsAttachSettings.viewingDoc) {
+                    this.commentsAttachSettings.viewingDoc = false;
+                    this.updatecommentsAttachSettings.viewingDoc = false;
+                    doLogout = false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }  
 
 }
 export default NcApprovalsController;

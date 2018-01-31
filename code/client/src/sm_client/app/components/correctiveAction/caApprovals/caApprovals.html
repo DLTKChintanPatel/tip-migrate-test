@@ -1,30 +1,31 @@
 <div role="tabpanel" class="tab-pane active" id="tab_approvals">
     <div id="" class="white-bk">
-        <tipgrid 
-            gridcontainer= "vm.caApprovalsGridContainer" 
-            gridconfig= "vm.caApprovalsGridConfig" 
-            results= "vm.caApprovalsGridData" 
-            gridcanedit= "vm.caApprovalsgridCanEdit"
-            stategenericname= "vm.caListConfigGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caListGridContainer]" 
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm">
-        </tipgrid>
-        <div class="row"> 
-            <div class="col-sm-12" style="position: fixed; bottom: 8%;">
-                    <div class="row">
-                            <div class="col-sm-12" id="approvalsContainer">
-                                <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.caIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
-                            </div>
+        <div>
+            <tipgrid 
+                gridcontainer= "vm.caApprovalsGridContainer" 
+                gridconfig= "vm.caApprovalsGridConfig" 
+                results= "vm.caApprovalsGridData" 
+                gridcanedit= "vm.caApprovalsgridCanEdit"
+                stategenericname= "vm.caListConfigGenericName"
+                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caListGridContainer]" 
+                lang= "vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate= "vm.saveGridConfigOkClick"
+                deletestate= "vm.onGridConfigDeleteClick"
+                pagescope= "vm">
+            </tipgrid>
+        </div>
+        <br/>
+        <div>
+            <div class="row">
+                    <div class="col-sm-12" id="approvalsContainer">
+                        <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.caIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
                     </div>
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <attachmentbar  settings="vm.commentsAttachSettings"></attachmentbar>
-                        </div>
-                    </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <attachmentbar  settings="vm.commentsAttachSettings"></attachmentbar>
+                </div>
             </div>
         </div>
         <div class="fixed-footer-button">
