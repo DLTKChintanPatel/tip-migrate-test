@@ -24,6 +24,7 @@ import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveResponseDTO;
+import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -68,7 +69,11 @@ public class NonconformanceTaskService {
     NonconformanceService nonconformanceService;
     
     @Autowired
+    private NextDateInRange nextDateInRange;
+    
+    @Autowired
     private UserInfo userInfo;
+    
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(NonconformanceTaskLoadRequestDTO request) throws Exception{
         NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
         String businessUnit = request.getBusinessUnit();
@@ -209,7 +214,7 @@ public class NonconformanceTaskService {
                 baseDate = dateUtils.getCurrentDBDate();
             }
             if(!isNull(baseDate)){
-                Date nextEscDate = nonconformanceService.addDates(baseDate, ncTypeHist.getTaskEscNotify(), businessUnit);
+                Date nextEscDate = nextDateInRange.getNextDateInRange(baseDate, ncTypeHist.getTaskEscNotify(), businessUnit);
                 if (nextEscDate.compareTo(baseDate) == 0) {
                     nextEscDate = dateUtils.addDay(nextEscDate, ncTypeHist.getTaskEscNotify());
                 }
