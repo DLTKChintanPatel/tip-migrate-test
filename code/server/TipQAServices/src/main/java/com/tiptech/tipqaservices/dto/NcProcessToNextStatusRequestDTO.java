@@ -22,6 +22,7 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private String ncWhoResp;
     private long ncApprPk;
     Boolean isInternalUser;
+    private String revision;
 
     public String getNextState() {
         return nextState;
@@ -117,6 +118,14 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
 
     public void setIsInternalUser(Boolean isInternalUser) {
         this.isInternalUser = isInternalUser;
+    }
+
+    public String getRevision() {
+        return revision;
+    }
+
+    public void setRevision(String revision) {
+        this.revision = revision;
     }
    
 }

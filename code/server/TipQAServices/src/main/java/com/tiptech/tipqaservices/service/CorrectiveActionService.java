@@ -1358,7 +1358,7 @@ public class CorrectiveActionService {
         CaAppr caAppr = new CaAppr();
         caAppr.setCasn(req.getCasn());
         caAppr.setPresp(req.getGroupId());
-        caAppr.setRevision(correctObj.getCaRev());
+        caAppr.setRevision(StringHelper.isNullorEmpty(req.getRevision())? correctObj.getCaRev() : req.getRevision());
         if(req.getNA() != null){
             caAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
             isUpdate = true;
@@ -1371,7 +1371,7 @@ public class CorrectiveActionService {
         correctiveActionDAO.saveCaAppr(caAppr);
         if(isUpdate){
             assignToNextApproval(req, correctObj, businessUnitList);
-            correctiveActionDAO.updateCaRecord(correctObj);
+            this.updateCa(correctObj, "");
         }
         response.setCaRecord(correctObj);
         return response;
@@ -1391,68 +1391,79 @@ public class CorrectiveActionService {
     
     public ValidateApprovedGrpResponseDTO validateApprovedGrp(ValidateApprovedGrpRequestDTO req) throws Exception{ 
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
-        //Need to update loging validation once we have add code for validating loging with the password. curruntly, we are only looking the logingId.
-        if(req.getPasswd() != null){
-            AcIds acIds = businessUnitDAO.getAcIds(req.getLoginid());
-            
-            if (acIds == null || !req.getLoginid().equals(req.getResponsibleForAppr())) {
-                response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
-                response.setIsValid(false);
-                return response;
-            } else if(!"A".equals(acIds.getRStatus())){   //Uncomment below line one password verification is done
-//            } else if(!"A".equals(acIds.getRStatus()) || !userService.validate(req.getLoginid(), req.getPasswd(), acIds)){
-                response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
-                response.setIsValid(false);
-                businessUnitDAO.setLoginSuccess(req.getLoginid(), false);
-                return response;
-            }
-            
-            GSetup gSetup = gSetupDAO.getGSetup();
-            if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
-                response.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
-                response.setIsValid(false);
-                return response;
-            } 
-            businessUnitDAO.setLoginSuccess(req.getLoginid(), true); // need to update table on successful login
-            response.setIsValid(true);
-            return response;
-        }
-        if (req.getLoginid().equals(req.getResponsibleForAppr())){
+        
+        if (req.getLoginid().equals(req.getResponsibleForAppr()) && !req.isUserChanged()){
             /** Handles the scenario where the approver is same as the person logged in */
             response.setIsValid(true);
-        } else {  
-        
-            
-            List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp(req.getLoginid(), req.getBusinessUnit());
-            List<String> allowedSecurityGroupList = new ArrayList<>();
-            Set<String> allowedApprovalGroupsSet = new HashSet<>();
-            if(loginIdToSecurityGrpList != null) {
-                loginIdToSecurityGrpList.forEach((loginIdToSecurityGrp) -> {
-                    allowedSecurityGroupList.add(loginIdToSecurityGrp.getSecurityGroup());
-                });
-            }
-            if(!allowedSecurityGroupList.isEmpty()) {
-                List<GSecToApprGrp> securityGrpToApprovalGrpList  = userDAO.getApprovalGrp(allowedSecurityGroupList, req.getBusinessUnit());
-                if(securityGrpToApprovalGrpList != null) {
-                    securityGrpToApprovalGrpList.forEach((securityGrpToApprovalGrp) -> {
-                        allowedApprovalGroupsSet.add(securityGrpToApprovalGrp.getApprovalGroup());
-                    });
+            return response;
+        }else{
+            //Validate if Login id is same as responsible for approvale. If not then validate if login id is valid member of approval group
+            if(!this.validateLoginIdOrApprGrp(req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response) && req.isUserChanged()){
+
+                //Validate login id and password when approving as another user
+                AcIds acIds = businessUnitDAO.getAcIds(req.getLoginid());
+                if (acIds == null || !req.getLoginid().equals(req.getResponsibleForAppr())) {
+                    response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
+                    response.setIsValid(false);
+                    return response;
+                } else if(!"A".equals(acIds.getRStatus())){   //Uncomment below line once password verification is done
+    //            } else if(!"A".equals(acIds.getRStatus()) || !userService.validate(req.getLoginid(), req.getPasswd(), acIds)){
+                    response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
+                    response.setIsValid(false);
+                    businessUnitDAO.setLoginSuccess(req.getLoginid(), false);
+                    return response;
                 }
-            }
-            if(allowedApprovalGroupsSet.contains(req.getResponsibleForAppr())) {
-                /** Handles the case where the logged in user has authority to approve based on security group and approval group relations */
+
+                GSetup gSetup = gSetupDAO.getGSetup();
+                if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
+                    response.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
+                    response.setIsValid(false);
+                    return response;
+                } 
+                businessUnitDAO.setLoginSuccess(req.getLoginid(), true); // need to update table on successful login
                 response.setIsValid(true);
-            } else {
-                Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList(req.getBusinessUnit()), req.getResponsibleForAppr());
-                if(allowedLoginIdsForApproval != null && allowedLoginIdsForApproval.contains(req.getLoginid())) {
-                    /** Handles the case where the logged in user has authority to approve based on approval group to login relation */
-                    response.setIsValid(true);
-                }
+                return response;
             }
         }
         
         return response;
     }
+    
+    public boolean validateLoginIdOrApprGrp(String loginId, String businessUnit, String responsibleForAppr, EnumTypes.MODULE_NAME moduleName, ValidateApprovedGrpResponseDTO response){
+        boolean isValid = false; 
+        List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp(loginId, businessUnit);
+        List<String> allowedSecurityGroupList = new ArrayList<>();
+        Set<String> allowedApprovalGroupsSet = new HashSet<>();
+        if(loginIdToSecurityGrpList != null) {
+            loginIdToSecurityGrpList.forEach((loginIdToSecurityGrp) -> {
+                allowedSecurityGroupList.add(loginIdToSecurityGrp.getSecurityGroup());
+            });
+        }
+        if(!allowedSecurityGroupList.isEmpty()) {
+            List<GSecToApprGrp> securityGrpToApprovalGrpList  = userDAO.getApprovalGrp(allowedSecurityGroupList, businessUnit);
+            if(securityGrpToApprovalGrpList != null) {
+                securityGrpToApprovalGrpList.forEach((securityGrpToApprovalGrp) -> {
+                    allowedApprovalGroupsSet.add(securityGrpToApprovalGrp.getApprovalGroup());
+                });
+            }
+        }
+        if(allowedApprovalGroupsSet.contains(responsibleForAppr)) {
+            /** Handles the case where the logged in user has authority to approve based on security group and approval group relations */
+            response.setIsValid(true);
+            isValid = true;
+        } else {
+            Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification(moduleName, EnumTypes.EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList(businessUnit), responsibleForAppr);
+            if(allowedLoginIdsForApproval != null && allowedLoginIdsForApproval.contains(loginId)) {
+                /** Handles the case where the logged in user has authority to approve based on approval group to login relation */
+                response.setIsValid(true);
+                isValid = true;
+            }else{
+                response.setIsValid(false);
+            }
+        }
+        
+        return isValid;
+    } 
     
     public ReassignCaResponseDTO reassignCaRecord(ReassignCaRequestDTO req) throws Exception{
         ReassignCaResponseDTO response = new ReassignCaResponseDTO();
@@ -1542,7 +1553,7 @@ public class CorrectiveActionService {
                     correctObj.setNextEscDate(nextEscDate);
                 }               
                 
-                Set loginIdsToNotify = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.APPROVALS, buList, assignedTo);
+                Set loginIdsToNotify = getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, assignedTo);
                 if (loginIdsToNotify != null) {
                     Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
                     while(loginIdsToNotifyIter.hasNext()) {
@@ -1561,7 +1572,7 @@ public class CorrectiveActionService {
                     correctObj.setNextEscDate(nextEscDate);
                 }
                 //createEmail(userInfo.getLoginId(), correctObj, businessUnit);  //ASSIGN     
-                Set loginIdsToNotify = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.ASSIGN, buList, assignedTo);
+                Set loginIdsToNotify = getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.ASSIGN, buList, assignedTo);
                 if (loginIdsToNotify != null) {
                     Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
                     while(loginIdsToNotifyIter.hasNext()) {
@@ -1580,7 +1591,7 @@ public class CorrectiveActionService {
                     correctObj.setNextEscDate(nextEscDate);
                 }
                 //createEmail(userInfo.getLoginId(), correctObj, businessUnit);  //ASSIGN     
-                Set loginIdsToNotify = getLoginIdsForNotification(MODULE_NAME.CA, EMAIL_TYPE.ASSIGN, buList, assignedTo);
+                Set loginIdsToNotify = getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.ASSIGN, buList, assignedTo);
                 if (loginIdsToNotify != null) {
                     Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
                     while(loginIdsToNotifyIter.hasNext()) {
@@ -1790,13 +1801,7 @@ public class CorrectiveActionService {
     }
     
 
-    public enum EMAIL_TYPE {
-        WARN_USER, ASSIGN, APPROVALS, ESCALATION
-    };
 
-    public enum MODULE_NAME {
-        AM, CA, NC, RI, SI
-    };
 
     /**
      * This method returns the list of login id's that need email notification.
@@ -1806,7 +1811,7 @@ public class CorrectiveActionService {
      * @param approvalGrpOrLoginId
      * @return 
      */
-    public Set<String> getLoginIdsForNotification(MODULE_NAME moduleName, EMAIL_TYPE emailType, List<String> buList, String approvalGrpOrLoginId) {
+    public Set<String> getLoginIdsForNotification(EnumTypes.MODULE_NAME moduleName, EnumTypes.EMAIL_TYPE emailType, List<String> buList, String approvalGrpOrLoginId) {
         Set<String> emailAddressesToNotify = new HashSet<String>();
 
         if (moduleName != null && emailType != null && buList != null && approvalGrpOrLoginId != null) {
@@ -1863,7 +1868,7 @@ public class CorrectiveActionService {
         return emailAddressesToNotify;
     }
 
-    private String getLoginIdToNotify(MODULE_NAME moduleName, String loginIdToCheckForNotification) {
+    private String getLoginIdToNotify(EnumTypes.MODULE_NAME moduleName, String loginIdToCheckForNotification) {
         AcIds acidsRec = businessUnitDAO.getAcIds(loginIdToCheckForNotification);
         String loginIdToNotify = null;
         if (acidsRec != null) {

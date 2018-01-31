@@ -41,6 +41,14 @@ public final class EnumTypes {
         TOOL_USAGE_WO
     };
     
+    public enum EMAIL_TYPE {
+        WARN_USER, ASSIGN, APPROVALS, ESCALATION
+    };
+
+    public enum MODULE_NAME {
+        AM, CA, NC, RI, SI
+    };
+    
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {
         SUPPLIER ("S"),
         PART_NUMBER ("P"),
