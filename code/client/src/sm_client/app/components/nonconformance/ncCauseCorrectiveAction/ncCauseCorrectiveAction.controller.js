@@ -619,13 +619,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.$state.go('app.nonconformance.ncdiscrepancy');
         }
         else if(this.ncRecord.ncStatus == 'WD'){
-            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+            this.$state.go('app.nonconformance.ncdisposition');
         }
         else if(this.ncRecord.ncStatus == 'WA'){
-            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+            this.$state.go('app.nonconformance.ncapprovals');
         }
-        else if(this.ncRecord.ncStatus == 'WCL'){
-            // this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        else if(this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS'){
+            this.$state.go('app.nonconformance.ncclosure');
         }
     }
 
