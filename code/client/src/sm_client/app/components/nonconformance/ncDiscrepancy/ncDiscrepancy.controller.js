@@ -2025,6 +2025,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 case "tip:logout":
                     super.cleanup();
                     this.saveData(true);
+                    super.unlockNc(this.ncRecord.ncsn);
                     doLogout = false;
                     break;
             }
