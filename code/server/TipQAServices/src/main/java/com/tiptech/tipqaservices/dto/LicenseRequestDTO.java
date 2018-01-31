@@ -18,6 +18,7 @@ public class LicenseRequestDTO extends BaseDTO {
     private String businessUnit;
     private String qaVersion;
     private boolean isLogout;
+    private boolean isSupplierRestricted;
 
     public String getClient() {
         return client;
@@ -66,4 +67,11 @@ public class LicenseRequestDTO extends BaseDTO {
         this.isLogout = isLogout;
     }
 
+    public boolean getIsSupplierRestricted() {
+        return isSupplierRestricted;
+    }
+
+    public void setIsSupplierRestricted(boolean isSupplierRestricted) {
+        this.isSupplierRestricted = isSupplierRestricted;
+    }
 }

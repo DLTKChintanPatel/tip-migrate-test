@@ -578,15 +578,15 @@ public class NonconformanceService {
                     nonconformance.setNcContract(contract.getContract());
                 }
             }
-            
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
-            List<GProgramProjectRel> records = contractDAO.getProgramProjectRel(nonconformance.getNcProject(), businessUnits);
+
+            List<GProgramProjectRel> records = contractDAO.getProgramProjectRel(nonconformance.getNcProject(), nonconformance.getBusinessUnit());
             if (nonNull(records) && records.size() == 1) {
                 if (isNullorEmpty(nonconformance.getNcProgramcode()) && nonNull(records.get(0).getProgramCode())) {
                     nonconformance.setNcProgramcode(records.get(0).getProgramCode());
                 }
             }
 
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(nonconformance.getBusinessUnit());
             GItemMaster part = itemDAO.getItemMaster(nonconformance.getNcPn(), businessUnits);
             if (nonNull(part)) {
                 aRequest.setNcPnDesc(part.getPartDesc());

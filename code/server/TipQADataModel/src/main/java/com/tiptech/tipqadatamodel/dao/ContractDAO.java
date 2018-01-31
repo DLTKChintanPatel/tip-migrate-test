@@ -15,9 +15,7 @@ import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,8 +27,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "ContractDAO")
 @Transactional
 public class ContractDAO extends BaseDAO {
-    @Autowired
-    private SessionFactory sessionFactory;
     
     public GContract getContract(String aProject, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -42,12 +38,12 @@ public class ContractDAO extends BaseDAO {
         return gContract;
     }
     
-    public List<GProgramProjectRel> getProgramProjectRel(String aProject, List<String> businessUnits) {
+    public List<GProgramProjectRel> getProgramProjectRel(String aProject, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProgramProjectRel.class);
         
         cr.add(Restrictions.eq("project", aProject));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
         List<GProgramProjectRel> gProgramProjectRels = cr.list();
         return gProgramProjectRels;
@@ -100,8 +96,8 @@ public class ContractDAO extends BaseDAO {
             
             response = query.list();
         }
-        return response;
         
+        return response;
     }
     
 }

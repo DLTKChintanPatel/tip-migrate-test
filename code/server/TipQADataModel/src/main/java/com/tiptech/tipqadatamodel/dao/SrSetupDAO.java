@@ -7,20 +7,16 @@ import com.tiptech.tipqadatamodel.domain.SrPoScale;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SrSetupHist;
-import com.tiptech.tipqadatamodel.domain.SrConfiguration;
-import com.tiptech.tipqadatamodel.domain.SrConfigurationHist;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
@@ -29,7 +25,6 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -157,46 +152,45 @@ public class SrSetupDAO extends BaseDAO{
             session.save(srSetupHist);
             
             if(srDelScale != null){
-                List<SrDelScale> oldSrDelScale = new ArrayList<>();
-                oldSrDelScale = getRecDeliveryScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
-                for(SrDelScale scale : oldSrDelScale){
+                List<SrDelScale> oldSrDelScale = getRecDeliveryScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
+                for (SrDelScale scale : oldSrDelScale) {
                         session.delete(scale);
                 }
                 session.flush();
-                for(SrDelScale scale : srDelScale){
+                for (SrDelScale scale : srDelScale){
                         session.save(scale);
                 }
             }
+            
             if(srPoScale != null){
-                List<SrPoScale> oldSrPoScale = new ArrayList<>();
-                oldSrPoScale = getPoScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
-                for(SrPoScale scale : oldSrPoScale){
+                List<SrPoScale> oldSrPoScale = getPoScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
+                for (SrPoScale scale : oldSrPoScale) {
                     session.delete(scale);
                 }
                 session.flush();
-                for(SrPoScale scale : srPoScale){
+                for (SrPoScale scale : srPoScale) {
                     session.save(scale);
                 }
             }
+            
             if(srNcScale != null){
-                List<SrNcScale> oldSrNcScale = new ArrayList<>();
-                oldSrNcScale = getNcScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
-                for(SrNcScale scale : oldSrNcScale){
+                List<SrNcScale> oldSrNcScale = getNcScale(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
+                for (SrNcScale scale : oldSrNcScale) {
                     session.delete(scale);
                 }
                 session.flush();
-                for(SrNcScale scale : srNcScale){
+                for (SrNcScale scale : srNcScale) {
                     session.merge(scale);
                 }
             }
+            
             if(srQciWeights != null){
-                List<SrQicWeights> oldSrQicWeights = new ArrayList<>();
-                oldSrQicWeights = getQicWeights(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
-                for(SrQicWeights scale : oldSrQicWeights){
+                List<SrQicWeights> oldSrQicWeights = getQicWeights(supplierCategory.getSrCategory(), supplierCategory.getBusinessUnit());
+                for (SrQicWeights scale : oldSrQicWeights) {
                     session.delete(scale);
                 }
                 session.flush();
-                for(SrQicWeights scale : srQciWeights){
+                for (SrQicWeights scale : srQciWeights) {
                     session.save(scale);
                 }       
             }
@@ -324,7 +318,7 @@ public class SrSetupDAO extends BaseDAO{
 
         //First find all RI Master Relationship records related to the supplier in the Supplier Category where there is no matching supplier part number certification record.
         // We just need the record keys, part number, supplier, site code and BU to create new Supplier Part Number Certification records. 
-        SQLQuery queryRiMasters = session.createSQLQuery(getRiMastersSQL);
+        NativeQuery queryRiMasters = session.createNativeQuery(getRiMastersSQL);
         queryRiMasters.setParameter("SR_CAT", srCategory);
         queryRiMasters.setParameter("BU", businessUnit);
         List<Object[]> riMasters = queryRiMasters.list();
@@ -334,7 +328,7 @@ public class SrSetupDAO extends BaseDAO{
             String siteCode = (String) record[2];
 
             //With the above list of RI Master relationship records, create new Supplier Part Number certification records
-            SQLQuery insertPNCert = session.createSQLQuery(insertPNCertSQL);
+            NativeQuery insertPNCert = session.createNativeQuery(insertPNCertSQL);
             insertPNCert.setParameter("SUPPLIER", supplier);
             insertPNCert.setParameter("PART_NUMBER", partNumber);
             insertPNCert.setParameter("SITE_CODE", siteCode);
@@ -343,7 +337,7 @@ public class SrSetupDAO extends BaseDAO{
             insertPNCert.executeUpdate();
 
             //Write an audit trail for each insert
-            SQLQuery auditTrailPNCert = session.createSQLQuery(auditTrailPNCertSQL);
+            NativeQuery auditTrailPNCert = session.createNativeQuery(auditTrailPNCertSQL);
             auditTrailPNCert.setParameter("SUPPLIER", supplier);
             auditTrailPNCert.setParameter("PART_NUMBER", partNumber);
             auditTrailPNCert.setParameter("SITE_CODE", siteCode);
@@ -431,14 +425,14 @@ public class SrSetupDAO extends BaseDAO{
         Date date = dateUtils.getCurrentDBDate();
         
         //First, each supplier in the SR Category shall have their Use in Skip Lot parameter set to True.  
-        SQLQuery setVendor = session.createSQLQuery(setVendorSQL);
+        NativeQuery setVendor = session.createNativeQuery(setVendorSQL);
         setVendor.setParameter("SR_CAT", srCategory);
         setVendor.setParameter("BU", businessUnit);
         setVendor.executeUpdate();
         //There is no audit trail on G_VENDOR_SURVEY.
 
         //Next, update PN Certs set Use In Skip Lot to True. To do this start by getting all Vendors that are set for skip lot in the category.
-        SQLQuery getAllSkipLotVendors = session.createSQLQuery(getAllSkipLotVendorsSQL);
+        NativeQuery getAllSkipLotVendors = session.createNativeQuery(getAllSkipLotVendorsSQL);
         getAllSkipLotVendors.setParameter("SR_CAT", srCategory);
         getAllSkipLotVendors.setParameter("BU", businessUnit);
         List<Object[]> allSkipLotVendors = getAllSkipLotVendors.list();
@@ -448,7 +442,7 @@ public class SrSetupDAO extends BaseDAO{
             String supplier = (String) record[0];
             String siteCode = (String) record[1];
 
-            SQLQuery getPNCertRows = session.createSQLQuery(getPNCertRowsSQL);
+            NativeQuery getPNCertRows = session.createNativeQuery(getPNCertRowsSQL);
             getPNCertRows.setParameter("SN", supplier);
             getPNCertRows.setParameter("SC", siteCode);
             getPNCertRows.setParameter("BU", businessUnit);
@@ -458,19 +452,19 @@ public class SrSetupDAO extends BaseDAO{
             for (Object pnCert : pnCertRows) {
                 long pnCertPK = ((BigDecimal)pnCert).longValue();
 
-                SQLQuery updatePNCert = session.createSQLQuery(updatePNCertSQL);
+                NativeQuery updatePNCert = session.createNativeQuery(updatePNCertSQL);
                 updatePNCert.setParameter("PK", pnCertPK);
                 updatePNCert.executeUpdate();
 
                 //Write Audit Trail
-                SQLQuery insertPNCertAuditTrail = session.createSQLQuery(insertPNCertAuditTrailSQL);
+                NativeQuery insertPNCertAuditTrail = session.createNativeQuery(insertPNCertAuditTrailSQL);
                 insertPNCertAuditTrail.setParameter("PK", pnCertPK);
                 insertPNCertAuditTrail.executeUpdate();
             }
         }
         
         //Next, Copy the SR Category Skip Lot parameters over to each PN in RI_MASTER.  Find all RI Masters related to the Category.
-        SQLQuery getRIMasters = session.createSQLQuery(getRIMastersSQL);
+        NativeQuery getRIMasters = session.createNativeQuery(getRIMastersSQL);
         getRIMasters.setParameter("SR_CAT", srCategory);
         getRIMasters.setParameter("BU", businessUnit);
         List<Object> riMasters = getRIMasters.list();
@@ -479,7 +473,7 @@ public class SrSetupDAO extends BaseDAO{
         for (Object pkRecord : riMasters) {
             long riMasterPk = ((BigDecimal)pkRecord).longValue();
 
-            SQLQuery updateRIMaster = session.createSQLQuery(updateRIMasterSQL);
+            NativeQuery updateRIMaster = session.createNativeQuery(updateRIMasterSQL);
             updateRIMaster.setParameter("PK", riMasterPk);
             updateRIMaster.setParameter("DATE", date);
             updateRIMaster.setParameter("FREQ", skipFrequency);
@@ -487,7 +481,7 @@ public class SrSetupDAO extends BaseDAO{
             updateRIMaster.setParameter("OD", overrideDays);
             updateRIMaster.executeUpdate();
             
-            SQLQuery insertRiMasterAuditTrail = session.createSQLQuery(insertRiMasterAuditTrailSQL);
+            NativeQuery insertRiMasterAuditTrail = session.createNativeQuery(insertRiMasterAuditTrailSQL);
             insertRiMasterAuditTrail.setParameter("PK", riMasterPk);
             insertRiMasterAuditTrail.executeUpdate();            
         }
@@ -551,14 +545,14 @@ public class SrSetupDAO extends BaseDAO{
         Date date = dateUtils.getCurrentDBDate();
 
         //First, each supplier in the Supplier Category shall have their Use in Skip Lot parameter set to False. 
-        SQLQuery setVendor = session.createSQLQuery(setVendorSQL);
+        NativeQuery setVendor = session.createNativeQuery(setVendorSQL);
         setVendor.setParameter("SR_CAT", srCategory);
         setVendor.setParameter("BU", businessUnit);
         setVendor.executeUpdate();
         //There is no audit trail on G_VENDOR_SURVEY.
 
         //Finally, the USE_FOR_SKIPLOT flag in RI_MASTER for each part shall also be set to False.  To do this start by finding all RI Master Relationships that are set for skip lot in the category.
-        SQLQuery getRIMasters = session.createSQLQuery(getRIMastersSQL);
+        NativeQuery getRIMasters = session.createNativeQuery(getRIMastersSQL);
         getRIMasters.setParameter("SR_CAT", srCategory);
         getRIMasters.setParameter("BU", businessUnit);
         List<Object> riMasters = getRIMasters.list();
@@ -568,13 +562,13 @@ public class SrSetupDAO extends BaseDAO{
             long riMasterPk = ((BigDecimal)record).longValue();
 
             //For each RI Master found update USE_AS_SKIP_LOT.
-            SQLQuery updateRIMaster = session.createSQLQuery(updateRIMasterSQL);
+            NativeQuery updateRIMaster = session.createNativeQuery(updateRIMasterSQL);
             updateRIMaster.setParameter("PK", riMasterPk);
             updateRIMaster.setParameter("DATE", date);
             updateRIMaster.executeUpdate();
 
             //Write Audit Trail
-            SQLQuery insertRiMasterAuditTrail = session.createSQLQuery(insertRiMasterAuditTrailSQL);
+            NativeQuery insertRiMasterAuditTrail = session.createNativeQuery(insertRiMasterAuditTrailSQL);
             insertRiMasterAuditTrail.setParameter("PK", riMasterPk);
             insertRiMasterAuditTrail.executeUpdate();
         }

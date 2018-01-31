@@ -24,7 +24,6 @@ import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
@@ -39,6 +38,8 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
+import com.tiptech.tipqaservices.dto.UserModuleSkillsRequestDTO;
+import com.tiptech.tipqaservices.dto.UserModuleSkillsResponseDTO;
 import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
@@ -132,9 +133,17 @@ public class UserService {
         return gSkillsToEmpList;
     }
     
+    public UserModuleSkillsResponseDTO getSkillsForModule(UserModuleSkillsRequestDTO req) {
+        List<String> temp = userDAO.getSkillsForModule(userInfo.getLoginId(), userInfo.getBusinessUnit(), req.getModule());
+        UserModuleSkillsResponseDTO response = new UserModuleSkillsResponseDTO(temp);
+        return response;
+    }
+    
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String appAuthentication, String absoluteContextPath) throws Exception {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
+        
+        boolean isSupplierRestricted = false;
         
         String defaultBU;
         AcIdSupplierRel defaultAcIdSupplierRel = null ;//new AcIdSupplierRel();
@@ -170,10 +179,12 @@ public class UserService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnitName);
         Set<String> supplierList = new HashSet<>();
         Map<String, Set<String>> siteCodesBySupplierNum = new HashMap<>();
-        
+                
         if (acIdSupplierRel != null && !acIdSupplierRel.isEmpty()) {
             Set<String> siteCodeSet;
             String supplierNumber;
+            isSupplierRestricted = true;
+            
             for (AcIdSupplierRel supplierRel : acIdSupplierRel) {
                 supplierNumber = supplierRel.getSupplierNumber();
                 supplierList.add(supplierNumber);
@@ -267,7 +278,8 @@ public class UserService {
             licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
         }
         else {
-            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString()); 
+            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+            licenseRequestDTO.setIsSupplierRestricted(isSupplierRestricted);
         }
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);

@@ -56,12 +56,12 @@ public class GVendorDAO {
         return supplierTypes.size() > 0;
     }
     
-    public boolean isSupplierCategoryUsed(String supplierCategory, String businessUnitList) {
+    public boolean isSupplierCategoryUsed(String supplierCategory, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendor.class);
         cr.add(Restrictions.eq("srCategory", supplierCategory));
         cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<GVendor> supplierTypes = cr.list();
         return supplierTypes.size() > 0;
     }
@@ -235,8 +235,8 @@ public class GVendorDAO {
                         "   LEFT JOIN G_VENDOR_SURVEY\n" +
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER)\n" +
                         "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT)\n" +
-                        "         LEFT JOIN G_VENDOR_SITES\n" +
-                        "           ON (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER)\n" +
+                        "   LEFT JOIN G_VENDOR_SITES\n" +
+                        "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER)\n" +
                         "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT)\n" +
                         "   WHERE (1 = 1) \n");
                         if(!StringHelper.isNullorEmpty(req.getSupplier())){
@@ -375,9 +375,9 @@ public class GVendorDAO {
                             }
                         }
                         query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
-                        query.append(" AND g_vendor.r_status = 'A'\n" +
-                        " AND g_vendor_sites.r_status = 'A'\n" +
-                        " ORDER BY g_vendor.v_number, g_vendor.v_name");
+                        query.append(" AND G_VENDOR.R_STATUS = 'A'\n" +
+                        " AND G_VENDOR_SITES.R_STATUS = 'A'\n" +
+                        " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME");
             
             Session session = sessionFactory.getCurrentSession();
             SQLQuery sql = session.createSQLQuery(query.toString());
