@@ -282,6 +282,9 @@ class NcApprovalsController extends NonconformanceController {
         else if(this.ncRecord.ncStatus == 'WCL'){
             this.$state.go('app.nonconformance.ncclosure');
         }
+        else if(this.ncRecord.ncStatus == 'WCA'){
+            this.$state.go('app.nonconformance.nccausecorrectiveaction');
+        }
     }
 
     createNCApprovalGroup(newWhoResp){
