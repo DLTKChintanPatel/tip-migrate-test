@@ -7,70 +7,89 @@ package com.tiptech.tipqadatamodel.dto;
 
 /**
  *
- * @author mob
+ * @author lgh
  */
 public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
-    private String ratingMonth;
-    private String ratingYear;
-    private Boolean limitRatingPeriodCurrYear;  //to current year
-    private Boolean includeMonthsForNoActivity;
-    private Boolean useSupplierReportSetupDest;
-    private String letterSetupType;
+        private String month;
+        private String year;
+        private boolean limitRating;
+        private boolean includeMonth;
+        private boolean useSupplier;
+        private String setupType;
+        private boolean includeGraphic;
+        private String reportOption;
+        private String supplier;
+        private String supplierType;
+        private String destGroup;
+        private String mrpStatus;
+        private String srCategory;
+        private String qualOneMonth;
+        private String delOneMonth;
+        private String overallOneMonth;
+        private String qualThreeMonth;
+        private String delThreeMonth;
+        private String overallThreeMonth;
+        private String qualSixMonth;
+        private String delSixMonth;
+        private String overallSixMonth;
+        private String qualTwelveMonth;
+        private String delTwelveMonth;
+        private String overallTwelveMonth;
 
-    public String getRatingMonth() {
-        return ratingMonth;
+    public String getMonth() {
+        return month;
     }
 
-    public void setRatingMonth(String ratingMonth) {
-        this.ratingMonth = ratingMonth;
+    public void setMonth(String month) {
+        this.month = month;
     }
 
-    public String getRatingYear() {
-        return ratingYear;
+    public String getYear() {
+        return year;
     }
 
-    public void setRatingYear(String ratingYear) {
-        this.ratingYear = ratingYear;
+    public void setYear(String year) {
+        this.year = year;
     }
 
-    public Boolean getLimitRatingPeriodCurrYear() {
-        return limitRatingPeriodCurrYear;
+    public boolean isLimitRating() {
+        return limitRating;
     }
 
-    public void setLimitRatingPeriodCurrYear(Boolean limitRatingPeriodCurrYear) {
-        this.limitRatingPeriodCurrYear = limitRatingPeriodCurrYear;
+    public void setLimitRating(boolean limitRating) {
+        this.limitRating = limitRating;
     }
 
-    public Boolean getIncludeMonthsForNoActivity() {
-        return includeMonthsForNoActivity;
+    public boolean isIncludeMonth() {
+        return includeMonth;
     }
 
-    public void setIncludeMonthsForNoActivity(Boolean includeMonthsForNoActivity) {
-        this.includeMonthsForNoActivity = includeMonthsForNoActivity;
+    public void setIncludeMonth(boolean includeMonth) {
+        this.includeMonth = includeMonth;
     }
 
-    public Boolean getUseSupplierReportSetupDest() {
-        return useSupplierReportSetupDest;
+    public boolean isUseSupplier() {
+        return useSupplier;
     }
 
-    public void setUseSupplierReportSetupDest(Boolean useSupplierReportSetupDest) {
-        this.useSupplierReportSetupDest = useSupplierReportSetupDest;
+    public void setUseSupplier(boolean useSupplier) {
+        this.useSupplier = useSupplier;
     }
 
-    public String getLetterSetupType() {
-        return letterSetupType;
+    public String getSetupType() {
+        return setupType;
     }
 
-    public void setLetterSetupType(String letterSetupType) {
-        this.letterSetupType = letterSetupType;
+    public void setSetupType(String setupType) {
+        this.setupType = setupType;
     }
 
-    public Boolean getIncludeImageOnHeader() {
-        return includeImageOnHeader;
+    public boolean isIncludeGraphic() {
+        return includeGraphic;
     }
 
-    public void setIncludeImageOnHeader(Boolean includeImageOnHeader) {
-        this.includeImageOnHeader = includeImageOnHeader;
+    public void setIncludeGraphic(boolean includeGraphic) {
+        this.includeGraphic = includeGraphic;
     }
 
     public String getReportOption() {
@@ -97,12 +116,12 @@ public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
         this.supplierType = supplierType;
     }
 
-    public String getDestinationGroup() {
-        return DestinationGroup;
+    public String getDestGroup() {
+        return destGroup;
     }
 
-    public void setDestinationGroup(String DestinationGroup) {
-        this.DestinationGroup = DestinationGroup;
+    public void setDestGroup(String destGroup) {
+        this.destGroup = destGroup;
     }
 
     public String getMrpStatus() {
@@ -120,12 +139,101 @@ public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
     }
-    private Boolean includeImageOnHeader;
-    private String reportOption;  //Supplier or SiteCode
-    private String supplier;
-    private String supplierType;
-    private String DestinationGroup;
-    private String mrpStatus;
-    private String srCategory;
+
+    public String getQualOneMonth() {
+        return qualOneMonth;
+    }
+
+    public void setQualOneMonth(String qualOneMonth) {
+        this.qualOneMonth = qualOneMonth;
+    }
+
+    public String getDelOneMonth() {
+        return delOneMonth;
+    }
+
+    public void setDelOneMonth(String delOneMonth) {
+        this.delOneMonth = delOneMonth;
+    }
+
+    public String getOverallOneMonth() {
+        return overallOneMonth;
+    }
+
+    public void setOverallOneMonth(String overallOneMonth) {
+        this.overallOneMonth = overallOneMonth;
+    }
+
+    public String getQualThreeMonth() {
+        return qualThreeMonth;
+    }
+
+    public void setQualThreeMonth(String qualThreeMonth) {
+        this.qualThreeMonth = qualThreeMonth;
+    }
+
+    public String getDelThreeMonth() {
+        return delThreeMonth;
+    }
+
+    public void setDelThreeMonth(String delThreeMonth) {
+        this.delThreeMonth = delThreeMonth;
+    }
+
+    public String getOverallThreeMonth() {
+        return overallThreeMonth;
+    }
+
+    public void setOverallThreeMonth(String overallThreeMonth) {
+        this.overallThreeMonth = overallThreeMonth;
+    }
+
+    public String getQualSixMonth() {
+        return qualSixMonth;
+    }
+
+    public void setQualSixMonth(String qualSixMonth) {
+        this.qualSixMonth = qualSixMonth;
+    }
+
+    public String getDelSixMonth() {
+        return delSixMonth;
+    }
+
+    public void setDelSixMonth(String delSixMonth) {
+        this.delSixMonth = delSixMonth;
+    }
+
+    public String getOverallSixMonth() {
+        return overallSixMonth;
+    }
+
+    public void setOverallSixMonth(String overallSixMonth) {
+        this.overallSixMonth = overallSixMonth;
+    }
+
+    public String getQualTwelveMonth() {
+        return qualTwelveMonth;
+    }
+
+    public void setQualTwelveMonth(String qualTwelveMonth) {
+        this.qualTwelveMonth = qualTwelveMonth;
+    }
+
+    public String getDelTwelveMonth() {
+        return delTwelveMonth;
+    }
+
+    public void setDelTwelveMonth(String delTwelveMonth) {
+        this.delTwelveMonth = delTwelveMonth;
+    }
+
+    public String getOverallTwelveMonth() {
+        return overallTwelveMonth;
+    }
+
+    public void setOverallTwelveMonth(String overallTwelveMonth) {
+        this.overallTwelveMonth = overallTwelveMonth;
+    }
     
 }
