@@ -9,8 +9,10 @@ class SmAddressController extends SupplierMasterController {
         super('smAddress', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.stateParams = $stateParams;
+        this.stateName = $state.current.name;
         this.location =  $location;
         this.smAddressService = smAddressService;
+        this.isSmAddressViewOnly = this.domain.getSupplierReadOnly();
         this.loadUILayout();
         this.activate();
         this.initUISortingOptions();
@@ -20,6 +22,17 @@ class SmAddressController extends SupplierMasterController {
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
             self.getSiteDetails();    
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmGeneralViewOnly = false;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            
+            }
         });  
   
    
@@ -534,6 +547,9 @@ class SmAddressController extends SupplierMasterController {
             } */
             this.drawAsterisks();
             this.applyMenuItemAccess();
+            if ( this.isSmAddressViewOnly ) {
+                this.setScreenViewOnly();
+            } 
         });
     }
     

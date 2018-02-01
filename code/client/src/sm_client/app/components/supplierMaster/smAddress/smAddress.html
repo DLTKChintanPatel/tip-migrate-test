@@ -8,33 +8,17 @@
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <!--<div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
-                <b>{{vm.vari[0].QUANTITY}}</b><br/><br/>
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.quantityView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div>-->
-              <!--<div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.standardView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div>-->
         </div>
         <div class="fixed-footer-button">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFields()" ng-disabled="vm.isSmAddressViewOnly">{{vm.vari[0].NEW}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFields()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].NEW}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isSmAddressViewOnly">{{vm.vari[0].SAVE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.getSiteDetails()" ng-disabled="vm.isSmAddressViewOnly">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.getSiteDetails()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].CANCEL}}</button>
             </div>
-            <!-- <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div> -->
         </div>
     </div>
 </div>

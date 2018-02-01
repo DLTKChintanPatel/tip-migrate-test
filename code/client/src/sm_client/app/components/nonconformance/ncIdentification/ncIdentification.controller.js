@@ -1516,6 +1516,7 @@ class NcIdentificationController extends NonconformanceController {
                     $log.info("unloadHandler");
                     super.cleanup();
                     this.saveNcDataToDb(true);
+                    super.unlockNc(this.ncRecord.ncsn);
                     doLogout = false;
                     break;
             }

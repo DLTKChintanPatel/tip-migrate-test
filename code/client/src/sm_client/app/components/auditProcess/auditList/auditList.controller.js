@@ -18,7 +18,22 @@ class AuditListController extends AuditProcessController {
         var self = this;
         this.parentScope = $scope.$parent.$parent.vm;
         this.parent = AuditProcessController;
-        this.auditListGridData = []
+        this.auditListGridData = [];
+        this.firstLoad = true;
+        
+        if(this.domain.getAuditList()){
+            this.mapSource = new DevExpress.data.DataSource({
+                store: this.domain.getAuditList(),
+                paginate: false
+            });
+        }
+        else{
+            this.mapSource = new DevExpress.data.DataSource({
+                store: this.auditListGridData,
+                paginate: false
+            });
+        }
+
         if (this.vari) {
             this.activate(self);
         } else {
@@ -133,6 +148,14 @@ class AuditListController extends AuditProcessController {
          //   filter = ['auditStatus', '<>', 'C'];
           //  dataGrid.dataSource.filter(['auditStatus', '<>', 'C']);
 
+
+            let filter =  dataGrid.getCombinedFilter();
+            $log.info('filter', filter);
+            let sortOptions =  dataGrid.getDataSource().sort();
+            // if(filter){
+            //     this.domain.setSelectedListRow(null);
+            // }
+
             var lastSelectedRow = this.domain.getSelectedListRow();
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && lastSelectedRow == null){
@@ -145,7 +168,30 @@ class AuditListController extends AuditProcessController {
             } else if (lastSelectedRow){
                 e.component.selectRowsByIndexes(e.component.getRowIndexByKey(lastSelectedRow));
                 self.setHeaderInfo(lastSelectedRow, this.parentScope);
-            }
+            } 
+
+
+            this.mapSource.filter(filter ? filter: null);
+            this.mapSource.sort(sortOptions ? sortOptions:null);
+
+            this.domain.setCurrentGridResults(this.mapSource.store()._array);
+
+            let self_ = this
+                if (filter || sortOptions){
+                    this.mapSource.load()
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        self_.domain.setCurrentGridResults(items);
+                        if(!self_.firstLoad){
+                            self_.domain.currentAuditRecordIndex = 0;
+                            self_.setRecord((self_.domain.getCurrentGridResults()[self_.domain.currentAuditRecordIndex]), self_.parentScope);
+                            self.changeSelectedRow();
+                        }
+                        else{
+                            self_.firstLoad = false;
+                        }
+                    });
+                } 
         }   
 
         this.gridConfig['onKeyDown'] = (e) => {
@@ -181,10 +227,14 @@ class AuditListController extends AuditProcessController {
                 this.domain.clearAndInitiate();
                 this.domain.setQuery(params);
                 this.auditListGridData = data.data.auditResponseDTO;
+                this.mapSource = new DevExpress.data.DataSource({
+                    store: this.auditListGridData,
+                    paginate: false
+                });  
                 if (this.auditListGridData) {
                     this.domain.setAuditList(this.auditListGridData);
                     if(this.auditListGridData.length > 0){
-                        this.setRecord(this.auditListGridData[0]);
+                        this.setRecord(this.auditListGridData[0], this.parentScope);
                     }
                     else{this.clearHeaderInfo(this.parentScope);}
                 }

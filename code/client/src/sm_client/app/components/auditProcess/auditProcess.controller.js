@@ -40,6 +40,7 @@ class AuditProcessController extends ComponentController{
     setHeaderInfo(rowData, thisScope){
         if(rowData){
             thisScope.sequenceNumber = rowData.amsn;
+            thisScope.revision = rowData.revision;
             thisScope.auditType = rowData.auditType;
             thisScope.auditStatus = rowData.auditStatus;
             thisScope.businessUnit = rowData.businessUnit;
@@ -51,6 +52,7 @@ class AuditProcessController extends ComponentController{
     clearHeaderInfo(thisScope){
         
         thisScope.sequenceNumber = "";
+        thisScope.revision = "";
         thisScope.auditType = "";
         thisScope.auditStatus = "";
         thisScope.businessUnit = "";
@@ -122,7 +124,7 @@ class AuditProcessController extends ComponentController{
 
     schedulingAllowed(){
         let allowScheduling = false;
-        if(!this.isAmSchedulingDisable && this.domain.getAuditList().length > 0){
+        if(this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && this.domain.getAuditList().length > 0){
             allowScheduling = true;
         }
         return allowScheduling;
@@ -165,10 +167,10 @@ class AuditProcessController extends ComponentController{
         this.domain.setAuditList(data.auditResponseDTO);
         if(data.auditResponseDTO.length > 0 && data.auditResponseDTO.length-1 > this.domain.currentAuditRecordIndex-1){
             this.domain.currentAuditRecordIndex--;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
         }else if(data.length == 1){
             this.domain.currentAuditRecordIndex == 0;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
         }else{
             this.domain.currentAuditRecordIndex = 0;
         }
@@ -237,6 +239,7 @@ class AuditProcessController extends ComponentController{
 
     amTypeSelectOkClick(){
 
+        this.unlockAudit();
         let dataGrid = getGridInstance(this.amTypeListGridContainer);
         let selectedRow = dataGrid.getSelectedRowsData();
 
@@ -286,6 +289,7 @@ class AuditProcessController extends ComponentController{
         
         let header = {
             sequenceNumber: "",
+            revision: "",
             auditType: selectedRow[0].auditTypeCode,
             auditStatus: "W",
             businessUnit: this.userData.businessUnit,
@@ -300,45 +304,58 @@ class AuditProcessController extends ComponentController{
         // this.$state.go('app.auditprocess.auditidentification', newAuditParams);
 
     }
+    //unlockAudit
+    unlockAudit(){
+        let params = {
+            amSn: this.domain.getSelectedListRow().amsn,
+            businessUnit: this.domain.getSelectedListRow().businessUnit,
+            loginId: this.userData.loginId
+        }
+        this.auditProcessService.unlockAudit(params);
+    }
 
     //navigation
     prevRecord(){
-        if(this.domain.auditResults && this.domain.auditResults.length > 1 && this.domain.currentAuditRecordIndex > 0){
+        if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex > 0){
+            this.unlockAudit();
             this.domain.currentAuditRecordIndex--;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
         }
     }
 
     nextRecord(){
-        if(this.domain.auditResults && this.domain.auditResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.auditResults.length-1){
+        if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.currentGridResults.length-1){
+            this.unlockAudit();
             this.domain.currentAuditRecordIndex++;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
         }
 
     }
 
     firstRecord(){
-        if(this.domain.auditResults && this.domain.auditResults.length > 1){
+        if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1){
+            this.unlockAudit();
             this.domain.currentAuditRecordIndex = 0;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');;
         }
 
     }
 
     lastRecord(){
-        if(this.domain.auditResults && this.domain.auditResults.length > 1){
-            this.domain.currentAuditRecordIndex = this.domain.auditResults.length-1;
-            this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+        if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1){
+            this.unlockAudit();
+            this.domain.currentAuditRecordIndex = this.domain.currentGridResults.length-1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
         }
     }
  
 
-    setRecord(record){
-        this.setHeaderInfo(record,this.Scope);
+    setRecord(record, scope){
+        this.setHeaderInfo(record,scope);
         this.domain.setSelectedListRow(record);
         this.domain.setAmType([]);
         this.domain.setAuditIdentificationParams(record);
@@ -463,7 +480,7 @@ class AuditProcessController extends ComponentController{
     }
 
     cancelChanges(){
-        this.setRecord(this.domain.auditResults[this.domain.currentAuditRecordIndex]);
+        this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
         this.scope.$broadcast('AM_RECORD_CHANGED');
     }
 

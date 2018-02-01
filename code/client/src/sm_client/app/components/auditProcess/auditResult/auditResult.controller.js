@@ -219,7 +219,7 @@ class AuditResultController extends AuditProcessController {
                         self1.changeRow(e.selectedRowKeys[0], dataGrid);
                     }
                 });    
-            }else{
+            } else {
                 if (cont){
                     this.changeRow(e.selectedRowKeys[0], dataGrid);
                 }
@@ -252,20 +252,23 @@ class AuditResultController extends AuditProcessController {
                         return skill === rowData.amResult.skillLevel;
                     });
                     if (!hasSkill) {
-                        self1.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.amResult.skillLevel).concat(") or the required Skill Level has expired.");
-                        angular.element('#warningMess').modal('show');
+                        if ( !self1.isFirstLoad ) {
+                            let tmsg = self1.vari[0].NO_REQUIRED_SKILL;
+                            self1.warningMessage = tmsg.replace("%1%", rowData.amResult.skillLevel);
+                            angular.element('#warningMess').modal('show');
+                        }
                         // var dataGrid = getGridInstance(this.gridContainer);
-                        this.hasRequiredSkill = false;
+                        self1.hasRequiredSkill = false;
                         e.cancel = true;
                     }
                 }
-                self1.isFirstLoad = false
+                self1.isFirstLoad = false;
             }
         }
         this.gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             //this.saveCriteriaRow(e.data.amResult, e.key.amResult, e.key);
-            self1.isFirstLoad = false
+            self1.isFirstLoad = false;
         }
         this.gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
