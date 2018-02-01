@@ -42,16 +42,13 @@ class SupplierQueryController extends SupplierMasterController {
         this.parent = SupplierMasterController;
         this.fromState = $stateParams.fromState;
         this.location =  $location;
-        //this.smFilterOperationsLineItem = {};
-        //this.smSupplierInformationLineItem = {};
-        //this.smRelationInformationLineItem = {};
-        //this.smComboLineItem = {};
+        
         this.smDataLabels = {};
         this.counter = 1;
-        //this.bindCounter = 1;
-        //this.isSmSupplierQueryViewOnly = false; 
+       
         this.gridCanEdit = true;
         this.activate();
+
         // query builder component initialization
         this.queryArg = {
             queryType: 'SM', 
@@ -62,15 +59,6 @@ class SupplierQueryController extends SupplierMasterController {
             ctx: this
         };
         
-        // if ( this.internalUser ) {
-        //     this.getUserSavedQueries();
-        // } else {
-        //     //TODO what with supplier?()
-        //     let query = this.getSupplierQuery();
-        //     $log.info("query: " + query);
-        //     this.loadSupplierList(query);
-        //     this.domain.setQuery(query);
-        // }
         this.loadUILayout();     
         this.loadGVendor(); 
         this.initUISortingOptions();
@@ -91,119 +79,6 @@ class SupplierQueryController extends SupplierMasterController {
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
     }
-
-    // getUserSavedQueries() {
-    //     this
-    //         .supplierQueryService
-    //         .getUserSavedQueries({
-    //             loginId: this.userData.loginId
-    //         })
-    //         .then(this.configureSavedQueryData.bind(this));
-    // }
-
-    // configureSavedQueryData(data) {
-    //     let tempQueries = data.savedQueries; //changed from data.data.savedQueries to data.savedQueries
-    //     let self = this;
-
-    //     self.savedQueries = [];
-    //     if (tempQueries && tempQueries.length) {
-    //         $log.info("configureSavedQueryData: " + tempQueries.length);
-    //         for (let i = 0; i < tempQueries.length; i++) {
-    //             let thizQuery = tempQueries[i];
-    //             try {
-    //                 let queryDetails = JSON.parse(thizQuery.queryDetails);
-    //                 queryDetails.isDefault = thizQuery.isDefault;
-    //                 self.savedQueries.push(queryDetails);
-    //             } catch (e) {
-    //                 // do nothing. this catch block is added so that the app doesnt break.
-    //             }
-    //         }
-    //     } else {
-    //         $log.info("configureSavedQueryData: no data!");
-    //     }
-
-    //     // self.isSavedQueryLoaded = false;
-
-    //     let savedQueryCounter = 1;
-    //     self.isDefaultQueryLoaded = false;
-    //     self.markAsDefault = false;
-
-    //     self.savedQueries.forEach(function (query, index) {
-    //         // generate a queryId for each query, which can be used for the select box
-    //         query.queryId = savedQueryCounter++;
-            
-    //        if (query.isDefault) {
-    //             self.currentQueryId = query.queryId;
-    //             self.currentQuery = query;
-
-    //             self.updateDefaultQueryVars(true);
-                
-    //             // self.isSavedQueryLoaded = true;
-    //         }
-
-    //         // if sortOrder for the query is defined, use that. Otherwise define custom sortOrder
-    //         // this will be used to display the queries in the correct order in the dropdown
-    //         // if (!query.sortOrder) {
-    //         //     query.sortOrder = index + 1;
-    //         // }
-    //     });
-    //     // if save query action was completed, find the newly saved query and load it.
-    //     if (self.querySaveComplete && self.savedQueries.length) {
-    //         self.querySaveComplete = false;
-    //         let savedQuery = self.findSavedQueryByName(self.newQueryName);
-    //         self.currentQueryId = savedQuery.queryId;
-    //         self.currentQuery = savedQuery;
-
-    //         if (savedQuery.isDefault) {
-    //             self.updateDefaultQueryVars(true);
-    //         } else {
-    //             self.updateDefaultQueryVars(false);
-    //         }
-    //         // self.isSavedQueryLoaded = true;
-    //     }
-
-    //     if (self.currentQueryId) {
-    //         self.onChangeOfSavedQueryDropdown();
-    //     } else {
-    //         //self.loadSupplierList(" AND  G_VENDOR.V_NUMBER  IN ('')");
-    //         self.clearFilters();
-            
-    //     }
-    // }
-
-    // findSavedQueryById(id) {
-    //     return this.savedQueries.find(function (query) {
-    //         return query.queryId === id;
-    //     });
-    // }
-
-    // findSavedQueryByName(name) {
-    //     return this.savedQueries.find(function (query) {
-    //         return query.queryName === name;
-    //     });
-    // }
-
-    // openDeleteQueryModal() {
-    //     if (!this.currentQueryId || this.isDefaultQueryLoaded) {
-    //         return;
-    //     }
-    //     angular.element('#DeleteQueryModal').modal('show');
-    // }
-
-    // deleteQuery() {
-    //     var self = this;
-    //     this
-    //         .supplierQueryService
-    //         .deleteUserSavedQuery({
-    //             loginId: this.userData.loginId,
-    //             queryName: this.currentQuery.queryName,
-    //             queryDetails: 'na'
-    //         }).then(data => {
-    //             console.log('query deleted successfully');
-    //             self.newQueryName = "";
-    //             self.getUserSavedQueries();
-    //         });
-    // }
 
     getListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
@@ -246,10 +121,12 @@ class SupplierQueryController extends SupplierMasterController {
             this.smRowData = e.data;
             if(this.smRowData){
                 this.domain.setSmRecord(this.smRowData);
+                this.domain.setCurrentSupplier(this.smRowData);
                 this.domain.setSupplierSelected(true);
                 $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
                 this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
                 this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
+                this.domain.setSupplierReadOnly(this.smRowData.businessUnit == this.userData.businessUnit ? false : true);
                 this.navigateToGeneralTab(this.smRowData);
             }
         }
@@ -415,12 +292,9 @@ class SupplierQueryController extends SupplierMasterController {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
-            //this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
             this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
-            //let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            //this.enableDisableField();
             if(this.smRecord){
                 if(this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW'){
                     this.setScreenViewOnly();
@@ -428,6 +302,7 @@ class SupplierQueryController extends SupplierMasterController {
             }
             //this.drawAsterisks();
             this.applyMenuItemAccess();  
+            this.domain.setSupplierReadOnly(this.smRecord.businessUnit == this.userData.businessUnit ? false : true);
             // this.domain.query = this.getDefaultQuery();
             // this.domain.setQuery(this.domain.query);
             // this.loadSupplierList(this.domain.query);
@@ -779,6 +654,12 @@ class SupplierQueryController extends SupplierMasterController {
                 this.smRecord.lastReceipt = data.data.VLastRec;
 
                 super.setHeaderInfo(this.smRecord);
+                if ( this.smRecord.businessUnit == this.userData.businessUnit ) {
+                    this.domain.setSupplierReadOnly(false);
+                } else {
+                    this.domain.setSupplierReadOnly(true);
+                }
+                
             });
     }
 

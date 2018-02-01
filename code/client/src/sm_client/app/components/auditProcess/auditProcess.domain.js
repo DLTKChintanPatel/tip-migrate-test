@@ -23,6 +23,7 @@ class AuditProcessDomain {
 
     clearAndInitiate(){
         this.auditResults = [];
+        this.currentGridResults = [];
         this.auditListGridState = "";
         this.auditTypeListGridState = "";
         this.auditIdentificationTabParams = "";
@@ -32,6 +33,16 @@ class AuditProcessDomain {
         this.locationCodes = []
         this.fracasIdentifierList = []
         this.factoryCodes =[]
+        this.mapSource = []
+
+    }
+
+    setCurrentGridResults(results){
+        this.currentGridResults = results;
+    }
+
+    getCurrentGridResults(){
+        return this.currentGridResults;
     }
     
     setQuery(params){

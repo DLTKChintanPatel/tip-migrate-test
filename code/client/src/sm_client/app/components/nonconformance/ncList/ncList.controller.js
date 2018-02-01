@@ -97,6 +97,12 @@ class NcListController extends NonconformanceController {
                 e.component.selectRowsByIndexes(0);
                 this.ncRowData = e.component.getSelectedRowsData(0)[0];
                 if (this.ncRowData) {
+                    // TODO: lgh - 1/31/2018: Forcing isNcViewOnly to true since we are only fetching the NC data for the header here and this prevents locking. 
+                    // A better way to handle this might be to return the fields needed for the header to display as part of the list data. 
+                    // That way we don't have to call back to the server in getNc() at all.
+                    // Otherwise a specific locking variable would be clearer.
+                    this.ncRowData.isNcViewOnly = true;
+                    
                     let defer = this.getNc(this.ncRowData);
                     defer.then(data => {
                         // if (!data.message) {
@@ -105,6 +111,10 @@ class NcListController extends NonconformanceController {
                         // }
                         this.domain.setNcData(data);
                         super.setHeaderInfo(data.ncRecord, this.parentScope);
+                        
+                        // TODO: lgh - 1/31/2018: Set isNcViewOnly back to false after getting the NC data. 
+                        // The call to getNc() in the onRowClick will set it correctly so locking will happen as needed.
+                        this.ncRowData.isNcViewOnly = false;
                     });
                 }
             }

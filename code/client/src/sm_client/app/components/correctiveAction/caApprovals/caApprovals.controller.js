@@ -535,6 +535,7 @@ cleanup(eventType) {
         case "unloadHandler":
         case "tip:logout":
             super.cleanup();
+            super.unlockCa(this.caRecord.casn);
             doLogout = false;
             break;
     }

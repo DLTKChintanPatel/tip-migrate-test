@@ -15,9 +15,11 @@ class SmGeneralController extends SupplierMasterController {
         this.location =  $location;
         this.smGeneralService = smGeneralService;
         this.smFilterOperationsLineItem = {};
-        this.isSmGeneralViewOnly = false;
+        this.stateName = $state.current.name;
+        $log.info("stateName: " + this.stateName);
+        this.isSmGeneralViewOnly = this.domain.getSupplierReadOnly();
         $log.info("smGeneralService.supplierSelected: " + this.domain.supplierSelected);
-        
+        $log.info("smGeneralService.isSmGeneralViewOnly: " + this.isSmGeneralViewOnly);
        // this.smGeneralData = this.domain.getDomainData();
        // this.smRecord = this.smGeneralData.smResults;
         this.smLineItem = {};
@@ -31,6 +33,7 @@ class SmGeneralController extends SupplierMasterController {
         this.onSupplierTypeChange(null,null);
         this.onSrCategoryChange(null,null);
         this.initAttachmentBars();
+        
         //this.smRecord.isSmUpdating = "T";
         //this.smRecord.isSmCreating = "F";
 
@@ -38,10 +41,19 @@ class SmGeneralController extends SupplierMasterController {
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
                 self.loadGVendor();  
-                self.loadSMGeneralData();  
-           });  
+                self.loadSMGeneralData();
+                if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                    self.domain.setSupplierReadOnly(true);
+                    self.setScreenViewOnly();
+                } else {
+                    self.domain.setSupplierReadOnly(false);
+                    self.isSmGeneralViewOnly = false;
+                    if ( self.domain.rwChange ) {
+                        self.$state.go(self.stateName, {}, {reload: self.stateName});
+                    }
+                }
+            });  
         
-
     }
     
     populateCodes() {
@@ -76,7 +88,6 @@ class SmGeneralController extends SupplierMasterController {
 }
      activate() {
         super.activate();
-        this.userData = this.dataService.getUser().getUserData();
         this.lookUp = {};
         this.smRecord = {};
         this.smGeneralData = this.domain.getDomainData();
@@ -122,14 +133,7 @@ class SmGeneralController extends SupplierMasterController {
             }
         }
     }
-    // loadUILayout() {
-
-    //     this.defaultUiFields();
-    //     let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
-    //     this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-    //     this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);      
-    // }
-
+    
     initAttachmentBars() {
         this.commentsAttachSettings = {
             isViewOnly: false,
@@ -364,7 +368,7 @@ class SmGeneralController extends SupplierMasterController {
     }
 
     loadSMGeneralData() {   
-        this.bindDataToScreen();             
+        this.bindDataToScreen();         
     }
 
     processGeneral( path ) {
@@ -593,6 +597,7 @@ class SmGeneralController extends SupplierMasterController {
             businessUnit: this.userData.businessUnit
         }
         super.loadUILayout(params).then(result =>{
+            $log.info("loadUILayout received: " + result);
             if(result && angular.isString(result.layoutObject)){
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if(uiLayoutObj) {
@@ -631,6 +636,9 @@ class SmGeneralController extends SupplierMasterController {
             }
             this.drawAsterisks();
             this.applyMenuItemAccess();
+            if ( this.isSmGeneralViewOnly ) {
+                this.setScreenViewOnly();
+            } 
         });
         this.updateViews();
        

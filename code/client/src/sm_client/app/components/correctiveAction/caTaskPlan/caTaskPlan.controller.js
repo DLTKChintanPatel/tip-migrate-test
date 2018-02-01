@@ -610,6 +610,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                 case "tip:logout":
                     super.cleanup();
                     this.saveTaskPlans(true, true);
+                    super.unlockCa(this.caRecord.casn);
                     doLogout = false;
                     break;
             }

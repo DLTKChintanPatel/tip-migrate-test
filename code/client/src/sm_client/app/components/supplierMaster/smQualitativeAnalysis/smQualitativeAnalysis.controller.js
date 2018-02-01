@@ -9,8 +9,8 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         super('smQualitativeAnalysis', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.stateParams = $stateParams;
+        this.stateName = $state.current.name;
         this.location =  $location;
-        this.userData = this.dataService.getUser().getUserData();   
         this.smQAService = smQAService;
         this.smQAContainer = 'smQAContainer';
         this.smQAGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
@@ -24,8 +24,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             });
         }
         this.smPwadmin = this.domain.getSmPwadmin();
-        this.suppliermasterSelectedRow = this.domain.getSmRecord();    
-        this.gridCanEdit = true;
+        this.suppliermasterSelectedRow = this.domain.getSmRecord();   
+        this.isSmQualitativeViewOnly = this.domain.getSupplierReadOnly();
+        this.gridCanEdit = !this.isSmQualitativeViewOnly;
         this.screenViewOnly = true;
         this.totalScore = 0; 
         this.smQAGridData=[];
@@ -37,15 +38,23 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         }
         let self = this;                
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
-            //self variable is a workaround to access scope variable in events
-            // if(self.suppliermasterSelectedRow){
-                    self.loadQAData(); 
-            // }
+            self.loadQAData(); 
         }); 
 
-        // $scope.$on('SUPPLIER_CHANGED',function(event,arg){
-        //     self.loadQAData();
-        // }); 
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmQualitativeViewOnly = false;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            
+            self.loadQAData();
+        }); 
 
         this.activate();
         
