@@ -26,7 +26,7 @@
         </tipgrid>
         <div class="fixed-footer-button" ng-show="vm.smPwadmin.allowDocumentCreation == 'T'">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSM()" ng-disabled="vm.isSmAssocViewOnly">{{vm.vari[0].CREATE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSM()" ng-hide="vm.isSmAssocViewOnly">{{vm.vari[0].CREATE}}</button>
             </div>
         </div>
     </div>

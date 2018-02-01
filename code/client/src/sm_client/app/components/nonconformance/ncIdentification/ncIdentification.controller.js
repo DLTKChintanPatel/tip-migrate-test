@@ -119,7 +119,6 @@ class NcIdentificationController extends NonconformanceController {
                 disabled : true
             }
         }
-
     }
     
     saveData() {
@@ -1110,6 +1109,7 @@ class NcIdentificationController extends NonconformanceController {
 
     loadNcIdentificationData() {   
         this.bindDataToScreen();
+        super.lockNc(this.ncRecord.ncsn);
     }
 
      /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */

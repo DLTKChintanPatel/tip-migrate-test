@@ -380,6 +380,7 @@ class ncDispositionController extends NonconformanceController {
 
     loadNCDispositionData() {
         this.bindDataToScreen();
+        super.lockNc(this.ncRecord.ncsn);
     }
 
      /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */

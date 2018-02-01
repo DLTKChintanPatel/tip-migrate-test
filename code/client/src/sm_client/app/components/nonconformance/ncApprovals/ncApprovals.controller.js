@@ -89,8 +89,9 @@ class NcApprovalsController extends NonconformanceController {
             if(this.ncRecord.approvalMtsn){  
                 this.loadCommentMemoText();
             }
-        }
-       
+            
+            super.lockNc(this.ncRecord.ncsn);
+        }  
     }
 
     allowAccess(){

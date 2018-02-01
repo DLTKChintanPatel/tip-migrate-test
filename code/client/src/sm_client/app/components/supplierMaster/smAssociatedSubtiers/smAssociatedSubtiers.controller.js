@@ -11,28 +11,21 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.stateName = $state.current.name;
         this.smAssociatedSubtiersService = smAssociatedSubtiersService;
         this.smAssociatedSubtiersGridContainer = 'smAssociatedSubtiersGridContainer';
         this.smAssociatedSubtiersGenericName = this.enums.SUPPLIER_MASTER_SUBTIERS_GENERIC_NAME;
-        this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
         this.smLineItem = {};
         this.currentIndex = 0;
         this.smDomainData =  {};
         this.smDomainData.smLine =  {};
         this.gridCanEdit = false;
-    
+        
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });   
 
-        let self = this;                
-        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
-            //self variable is a workaround to access scope variable in events
-                self.loadSMAssociatedSubtiersGrid();    
-                //self.domain.currentSupplierNumber = self.smAssociatedSubtiersGridData[0].supplierNumber;           
-           });  
-        
         if (!this.userData.menuAccessMap.SRtsSubtierlist7) {
             this.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Associated Subtiers";
@@ -47,6 +40,9 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         if ( ! this.domain.currentSiteCode ) {
             this.userCanEdit = false;
         }
+        this.isSmAssocSubViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        this.smAssociatedSubtiersgridCanEdit = !this.isSmAssocSubViewOnly;
+    
 
         this.subtAdd = true;
         this.subtDel = false;
@@ -54,10 +50,10 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.subtCancel = false;
         this.checkPrerequisites();
 
+        let self = this;
         if (this.vari) {
             this.smAssociatedSubtiersGridConfig = this.getListGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.smAssociatedSubtiersGridConfig = self.getListGridConfig(self.vari);
@@ -69,7 +65,26 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             
         this.smDomainData.smLine =  this.smAssociatedSubtiersGridData;
         
-}
+        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmAssocSubViewOnly = !self.userCanEdit;
+                self.smAssociatedSubtiersgridCanEdit = !self.isSmAssocSubViewOnly;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            
+            self.loadSMAssociatedSubtiersGrid();
+        });
+    }
     
   getListGridConfig(vari){
     let self = this;
@@ -80,9 +95,9 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         gridConfig['sorting'] = { mode: 'none'};
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',  
-            'editing.allowDeleting': 'vm.gridcanedit', 
-            'editing.allowAdding': 'vm.gridcanedit'
+            'editing.allowUpdating': 'vm.gridCanEdit',  
+            'editing.allowDeleting': 'vm.gridCanEdit', 
+            'editing.allowAdding': 'vm.gridCanEdit'
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
@@ -130,14 +145,14 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
                     this.$state.go('error', { data: data.message });                    
                 }else{
                     this.smAssociatedSubtiersGridData = data.data.subtiers;
-                if (this.isSmViewOnly)
+                if (this.isSmAssocSubViewOnly)
                 {
                     this.setScreenViewOnly();
                 }
             }
             });    
 
-}
+    }
     
     clickAdd() {
         $log.info('clickAdd');
@@ -293,49 +308,6 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         return this.smRecords;
     }
 
-    // rowValidation(){
-        
-    //     if (!this.newRow.commRefNum){
-    //         this.warningMessage = this.vari[0].ENTER_COMM_CODE;
-    //         angular.element('#warningMess').modal('show');
-    //     }
-        
-    //     if (!this.newRow.supplierStatus){
-    //         this.warningMessage = this.vari[0].ENTER_SUUPLIER_STATUS;
-    //         angular.element('#warningMess').modal('show');
-    //     }        
-    //     return true;
-    // }
-
-    // saveData(){
-    //     this.gridInstance.saveEditData();
-
-    //     let obj = this.shadowGrid.find(o => o.commRefNum === this.newRow.commRefNum && o.commDesc );
-     
-    //     if (!this.newRow.commRefNum){
-    //         this.warningMessage = this.vari[0].ENTER_COMM_CODE;
-    //         angular.element('#warningMess').modal('show');
-    //     } else if (obj) {
-    //         this.warningMessage = this.vari[0].DUPLICATE;
-    //         angular.element('#warningMess').modal('show');
-    //     } else if (!this.newRow.supplierStatus){
-    //         this.warningMessage = this.vari[0].ENTER_SUPPLIER_STATUS;
-    //         angular.element('#warningMess').modal('show');
-    //     } else {
-    //         this.smAssociatedSubtiersGridData = this.dataService.saveAssociatedSubtiersStatus(this.newRow)
-    //         .then(data => {
-    //             $log.info('Received: ', data);
-    //             if (data.message) {
-    //                 this.$state.go('error', { data: data.message });                    
-    //                 angular.element('#warnMess').modal('show');
-    //             }   
-    //         this.loadSMAssociatedSubtiersGrid();
-    //         }); 
-            
-    //     }   
-                
-    // }
-
     checkPrerequisites() {
         if (angular.isObject(this.domain.currentSiteCode)) {
             this.subtAdd = true;
@@ -348,20 +320,10 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         }
     }
 
-    // dateToFrmtDate(dateObj) {
-    //     if(dateObj){
-    //         let date = new Date(dateObj);
-    //         let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-    //         return frmtDate;
-    //     }else{
-    //         return null;
-    //     }
-    // }
-
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRtsSubtierlist7.accessType == "V"){
             this.setScreenViewOnly();
         }
     }

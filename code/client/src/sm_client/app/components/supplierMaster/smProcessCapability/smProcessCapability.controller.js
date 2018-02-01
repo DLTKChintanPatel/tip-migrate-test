@@ -10,6 +10,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        this.stateName = $state.current.name;
         this.supplierMasterDomain = suppliermasterdomain;
         this.smProcessCapabilityService = smProcessCapabilityService;
         this.smProcessCapabilityGridContainer = this.enums.PROCESS_CAPABILITY_GRID_CONTAINER;
@@ -27,7 +28,8 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 self.smProcessCapabilityGridConfig = self.getListGridConfig(self.vari);
             });
         }
-        this.gridCanEdit = true;
+        this.isSmProcessViewOnly = this.domain.getSupplierReadOnly();
+        this.gridCanEdit = !this.isSmProcessViewOnly;
         this.initAttachmentBars();
         this.loadCapabilityList();
         this.activate();
@@ -39,6 +41,17 @@ class SmProcessCapabilityController extends SupplierMasterController {
         let self = this;                
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmProcessViewOnly = false;
+                self.gridCanEdit = true;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
             self.loadProcessCapabilities();    
         }); 
 

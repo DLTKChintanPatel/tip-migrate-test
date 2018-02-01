@@ -11,6 +11,7 @@ class SmPartStatusController extends SupplierMasterController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        this.stateName = $state.current.name;
         this.smPartStatusService = smPartStatusService;
         this.smPartStatusGridContainer = 'smPartStatusGridContainer';
         this.smPartStatusGenericName = this.enums.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME;
@@ -32,7 +33,8 @@ class SmPartStatusController extends SupplierMasterController {
         this.currentIndex = 0;
         this.smDomainData = {};
         this.smDomainData.smLine = {};
-        this.gridCanEdit = true;
+        this.isSmPartStatusViewOnly = this.domain.getSupplierReadOnly();
+        this.gridCanEdit = !this.isSmPartStatusViewOnly;
         this.newRow = {};
 
         //this.checkPrerequisites();
@@ -44,6 +46,17 @@ class SmPartStatusController extends SupplierMasterController {
         this.loadSMPartStatusGrid();
         $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
             //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmPartStatusViewOnly = false;
+                self.gridCanEdit = true;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
             self.loadSMPartStatusGrid();
 
         });

@@ -159,7 +159,18 @@ class CorrectiveActionController extends ComponentController{
             lockSN: casn,
             moduleCode: "CA"
         }
+        
         this.dataService.unlockCa(params, cleanup);
+    }
+
+    lockCa(casn){
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            lockSN: casn,
+        }
+        
+        this.dataService.lockCa(params);
     }
 
     printCa() {
