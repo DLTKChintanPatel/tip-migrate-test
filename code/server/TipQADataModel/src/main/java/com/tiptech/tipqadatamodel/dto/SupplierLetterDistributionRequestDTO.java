@@ -9,7 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author mob
  */
-public class SupplierLetterDistributionRequest extends BaseRequestDTO {
+public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
     private String ratingMonth;
     private String ratingYear;
     private Boolean limitRatingPeriodCurrYear;  //to current year
