@@ -71,7 +71,7 @@ public class SiIdentificationResponseDTO extends UserLoginResponseDTO{
     private List<GOperationStatus> gOperationStatusList;
     private RiPwadmin riPwadmin;
     
-       public SiIdentificationResponseDTO() {
+    public SiIdentificationResponseDTO() {
         gOperationStatusList = new ArrayList();
         serialList = new ArrayList();
         siCriteriaDTO = new ArrayList();
