@@ -70,34 +70,36 @@ public class GDashboardChartDAO extends BaseDAO {
         }
         
         sql.append(", dateModified = :dateModified");
-        sql.append(" WHERE chartId = :chartId AND whoModified = :loginId");
+        sql.append(" WHERE gDashboardChartPK = :chartId ");
         Query query = session.createQuery(sql.toString());
         query.setParameter("chartId", chartId);
-        query.setParameter("loginId", loginId);
+//        query.setParameter("loginId", loginId);
         query.setParameter("dateModified",utilDAO.getDBCurrentDate());
-        return query.executeUpdate() > 0;
+        try {
+            return query.executeUpdate() > 0;
+        } catch (Exception e) {
+            LOGGER.error("Exception updating dashboard chart table", e);
+        }
+        return false;
     }
 
     public List<GDashboardChart> getInternalCharts(String loginId) {
         Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDashboardChart.class);
+        cr.add(
+                Restrictions.and(
+                        Restrictions.eq("rStatus", "Y"),
+                        Restrictions.eq("internalDashboard", "Y")));
+        List<GDashboardChart> response = cr.list();
         
-        if (loginId == null) {
-            Criteria cr = session.createCriteria(GDashboardChart.class);
-
-            cr.add(
-                    Restrictions.and(
-                            Restrictions.eq("rStatus", "Y"),
-                            Restrictions.eq("internalDashboard", "Y")));
-            return cr.list();
-        
-        } else {
-            String sql = "select gc from GDashboardChart gc Join UserChart uc on  gc.gDashboardChartPK= uc.chartId "
-                    + "where gc.internalDashboard='Y' or uc.loginId=:loginId";
+        if (loginId != null) {
+            String sql = "SELECT gc FROM GDashboardChart gc JOIN UserChart uc on  gc.gDashboardChartPK= uc.chartId "
+                    + "where gc.internalDashboard='Y' or uc.loginId=:loginId AND gc.rStatus = 'Y'";
             Query query = session.createQuery(sql);
             query.setParameter("loginId", loginId);
-            return query.list();
+            response.addAll(query.list());
         }
-
+        return response;
     }
 
     public List<GDashboardChart> getSupplierCharts() {

@@ -7,6 +7,7 @@ ENTER_REQUIRED_FIELDS = Please enter all required fields.
 CANCEL = Cancel
 INSERT = Insert
 SEQUENCE = Sequence
+ADDITIONAL_INFORMATION = (for additional information, please contact Customer Support.)
 
 #Workflow status
 #AM/SI
@@ -87,6 +88,7 @@ REVISION = Revision
 REVISED_BY = Revised By
 DATE_REVISED = Date Revised
 CUSTOMER = Customer
+CUSTOMER_NUM = Customer Number
 CUSTOMER_NAME = Customer Name
 APPROVED_BY = Approved By
 AUDIT_APPROVED = Audit Approved
@@ -121,6 +123,7 @@ PHANTOM = Phantom
 SAVE_BEFORE_REASSIGN = Please save your record before reassigning.
 RECORD_REASSIGNED = Record has been reassigned to 
 NO_CONTACT_FOR_REASSIGN = No Customer Internal Contacts have been established. The Reassign function will cancel
+SET_AUDIT_PARAMETERS = Set Audit Parameters
 
 #auditResult.html
 INSTRUCTION = Instruction
@@ -151,6 +154,8 @@ INITIATE = Initiate
 WEIGHTED_SCORE = Weighted Score
 CA_REQUIRED = CA Required
 CRITERIA_STATUS = Criteria Status
+ROW_ORDER = Row Order
+NO_REQUIRED_SKILL = You have not been assigned the required Skill Level (%1%) or the required Skill Level has expired.
 
 #AuditScheduling
 DATE_AUDIT_DUE_FROM = Date Audit Due From
@@ -171,6 +176,11 @@ FIND_PROCESS_CODE = Find process code
 REACTIVATE = Reactivate
 PLEASE_SELECT_AM_TYPE = Please Select Am Type
 DELETE_AUDIT = Delete Audit
+REVERSE = Reverse
+CONFIRM_REVERSE_FROM_CLOSED = Do you wish to reverse the current audit from status complete to status started?
+CLEAR_DATA_FROM_THE_REVIEW_APPROVAL = Clear data from the Review / Approval?
+CONFIRM_REVERSE_FROM_STARTED = Warning: Reversing the current audit from status started to status waiting will clear all results previously entered for the audit criteria, as well as audit trail history and Audit Approval(where applicable by AM Type).
+
 
 #SrCategorySetup
 #supplierCategory.html
@@ -305,7 +315,7 @@ CLOSURE_COMMENTS = Closure Comments
 
 
 #ncCreate.html
-SUMMARY = Summary:
+SUMMARY = Summary
 STANDARD_DISPOSITION = Standard Disposition
 ALLOCATE_OR_DEALLOCATE = Allocate / Deallocate
 
@@ -511,7 +521,7 @@ BOTH = Both
 WINDOW = Window
 SCALE = Scale
 SCALE_FACTOR = Scale Factor
-USER_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = User Active or Calendar months when processing Blended Ratings
+USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = Use Active or Calendar months when processing Blended Ratings
 CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
 REVISION = Revision
 VERSION = Version
@@ -1611,6 +1621,7 @@ FIND_PART_NUMBER = Find Part Number
 ALT_MFG_PART_NUMBER = Alternate Manufacturer Part Number
 
 #Dashboard
+DASHBOARD = Dashboard
 ADD_CHART_TITLE = Add chart to dashboard
 ADD_CHART_DESC = Please fill in the below details and hit Add Chart button
 ADD_CHART_TYPE = Chart Type

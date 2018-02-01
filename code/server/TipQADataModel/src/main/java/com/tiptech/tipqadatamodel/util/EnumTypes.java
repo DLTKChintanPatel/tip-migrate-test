@@ -29,6 +29,7 @@ public final class EnumTypes {
         SFS_AUTHENTICATED,
         SQM,
         SQM_AUTHENTICATED,
+        SQM_SUPPLIER
     };
     
     public static enum HANDHELD_ASSET_TRANSACTION_TYPE {
@@ -38,6 +39,14 @@ public final class EnumTypes {
         UPDATE_LOCATION,
         TOOL_USAGE_IP,
         TOOL_USAGE_WO
+    };
+    
+    public enum EMAIL_TYPE {
+        WARN_USER, ASSIGN, APPROVALS, ESCALATION
+    };
+
+    public enum MODULE_NAME {
+        AM, CA, NC, RI, SI
     };
     
     public static enum SUPPLIER_PERFORMANCE_BY_CALC_TYPE {

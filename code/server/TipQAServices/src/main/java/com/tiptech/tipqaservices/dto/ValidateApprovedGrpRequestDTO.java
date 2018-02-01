@@ -1,5 +1,7 @@
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Anand
@@ -9,6 +11,8 @@ public class ValidateApprovedGrpRequestDTO {
     private String responsibleForAppr;
     private String businessUnit;
     private String passwd;
+    private boolean userChanged;
+    private EnumTypes.MODULE_NAME moduleName;
 
     public String getLoginid() {
         return loginid;
@@ -41,5 +45,20 @@ public class ValidateApprovedGrpRequestDTO {
     public void setPasswd(String passwd) {
         this.passwd = passwd;
     }
-    
+
+    public boolean isUserChanged() {
+        return userChanged;
+    }
+
+    public void setUserChanged(boolean userChanged) {
+        this.userChanged = userChanged;
+    }
+
+    public EnumTypes.MODULE_NAME getModuleName() {
+        return moduleName;
+    }
+
+    public void setModuleName(EnumTypes.MODULE_NAME moduleName) {
+        this.moduleName = moduleName;
+    }
 }

@@ -393,8 +393,11 @@ public class DashboardService {
         return schedulerService.executeQuery(gDashboardConfigWebPK + 1, businessUnit, masterBusinessUnit);
     }
 
-    public boolean updateQuery(DashboardQueryDTO query, long getgDashboardConfigWebPk) {
-        return gDashboardConfigWebDAO.updateUserQuery(query, userInfo.getLoginId(), getgDashboardConfigWebPk);
+    public boolean updateQuery(DashboardQueryDTO query, long getgDashboardConfigWebPk, String BU, String MBU) {
+        if(gDashboardConfigWebDAO.updateUserQuery(query, userInfo.getLoginId(), getgDashboardConfigWebPk)){
+            return schedulerService.executeQuery(getgDashboardConfigWebPk, BU, MBU);
+        }
+        return false;
     }
 
     public boolean disableChart(Long chartId) {
@@ -414,12 +417,14 @@ public class DashboardService {
             List<List<Object>> data = new ObjectMapper().readValue(clob, ArrayList.class);
 //            LOGGER.info(data);
             
-            String fieldName = record.getFieldName().split("[.]")[1];
+            QField field = queryDAO.getFieldByDBKey(record.getFieldName());
+
+//            String fieldName = record.getFieldName().split("[.]")[1];
             
             List<Map<String, Object>> entries = Lists.newArrayList();
             for(List<Object> entry : data) {
                 Map<String, Object> dataMap = Maps.newHashMap();
-                dataMap.put(fieldName, entry.get(0));
+                dataMap.put(field.getDisplayKey(), entry.get(0));
                 dataMap.put("Count", entry.get(1));
                 
                 entries.add(dataMap);
@@ -433,8 +438,8 @@ public class DashboardService {
 ////                    .map(entry -> Lists.newArrayList(entry.getKey(), String.valueOf(entry.getValue())))
 //                    .collect(Collectors.toList()));
 //            
-            response.setHeaders(Lists.newArrayList(fieldName, "Count"));
-            response.setDisplayKeys(Lists.newArrayList(fieldName, "Count"));
+            response.setHeaders(Lists.newArrayList(field.getDisplayKey(), "Count"));
+            response.setDisplayKeys(Lists.newArrayList(field.getDisplayKey(), "Count"));
             
         } catch (Exception e) {
             LOGGER.error("Error ", e);

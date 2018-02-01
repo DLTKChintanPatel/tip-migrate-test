@@ -96,7 +96,7 @@ public class DashboardController {
     
     @RequestMapping(value = "/dashboard/updateQuery", method = RequestMethod.PUT)
     public @ResponseBody boolean updateDataset(@RequestBody DashboardQueryDTO query) {
-    	return dashboardService.updateQuery(query, query.getgDashboardConfigWebPk());
+    	return dashboardService.updateQuery(query, query.getgDashboardConfigWebPk(), userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit());
     }
     
     /*

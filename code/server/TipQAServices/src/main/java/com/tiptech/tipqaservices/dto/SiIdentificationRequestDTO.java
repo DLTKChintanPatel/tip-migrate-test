@@ -30,6 +30,7 @@ public class SiIdentificationRequestDTO {
     private Integer lotQty;
     private String allowRiUseCriteriaStatus;
     private List<String> securityGroups;
+    private boolean lockRecord;
 
     public List<String> getSecurityGroups() {
         return securityGroups;
@@ -166,6 +167,13 @@ public class SiIdentificationRequestDTO {
     public void setLotQty(Integer lotQty) {
         this.lotQty = lotQty;
     }
-    
-    
+
+    public boolean isLockRecord() {
+        return lockRecord;
+    }
+
+    public void setLockRecord(boolean lockRecord) {
+        this.lockRecord = lockRecord;
+    }
+
 }
