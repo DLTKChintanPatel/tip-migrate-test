@@ -119,7 +119,6 @@ class NcIdentificationController extends NonconformanceController {
                 disabled : true
             }
         }
-
     }
     
     saveData() {
@@ -1110,6 +1109,7 @@ class NcIdentificationController extends NonconformanceController {
 
     loadNcIdentificationData() {   
         this.bindDataToScreen();
+        super.lockNc(this.ncRecord.ncsn);
     }
 
      /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
@@ -1493,78 +1493,6 @@ class NcIdentificationController extends NonconformanceController {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
         this.ncRecord.ncSupplier = supplierRowData.supplierNumber
     }
-
-    // clearFields(){
-    //     this.findForm ={}
-    //     this.supplierRowData = {}
-    // }
-    
-    // findSuppliers(){
-    //     openTab(event, 'findSupplierQueryResult')
-    //     this.supplierListGridData = [];
-    //     let params ={
-    //         supplier:this.findForm.supplier,
-    //         siteCode:this.findForm.siteCode,
-    //         supplierName: this.findForm.supplierName,
-    //         supplierName2: this.findForm.supplierName2,
-    //         srCategory: this.findForm.srCategory,
-    //         city: this.findForm.city,
-    //         state: this.findForm.state,
-    //         purchasingContact: this.findForm.purchasingContact,
-    //         qualityContact: this.findForm.qualityContact,
-    //         supplierType: this.findForm.supplierType,
-    //         dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
-    //         dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
-    //         certified: this.findForm.certified,
-    //         mrpStatus: this.findForm.mrpStatus,
-    //         mfgOnly: this.findForm.mfgOnly,
-    //         parentSupplierId: this.findForm. parentSupplierId,
-    //         businessUnit: this.userData.businessUnit
-    //     }
-    //     this.ncIdentificationService.findSupplierList(params).then(data =>{
-    //         if(data.message){
-    //             this.warningMessage = data.message;
-    //             angular.element('#warningMess').modal('show');
-    //         }
-    //         else{
-    //             this.supplierListGridData = data.gVendorDataList;
-    //         }
-    //     });
-    // }
-
-    // getSupplierListGridConfig(){
-    //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-    //     gridConfig['columns'] = this.ncIdentificationService.getSupplierListGridColumns(this.vari[0]);
-    //     gridConfig['columnAutoWidth'] = true;
-    //     gridConfig['wordWrapEnabled'] = true;
-    //     gridConfig['bindingOptions'] =  {
-    //         dataSource: 'vm.results'
-    //     }
-    //     gridConfig['height'] = 320
-    //     gridConfig['onContentReady'] = (e) => {    
-    //         $log.info('onContentReady', e);  
-    //         var dataGrid = getGridInstance(this.supplierListGridContainer);
-    //         var keys = dataGrid.getSelectedRowKeys();
-    //         if (keys.length == 0) {
-    //             e.component.selectRowsByIndexes(0);
-    //             this.supplierRowData = e.component.getSelectedRowsData(0)[0];
-    //         }     
-    //     }
-    //     gridConfig['onRowClick'] = (e) => {
-    //         $log.info('onRowClick', e);
-    //         this.supplierRowData = e.data;
-    //     }
-    //     return gridConfig; 
-    // }
-
-    // supplierGridClickOK(){
-    //     this.ncRecord.ncSupplier = this.supplierRowData.supplierNumber
-    //     this.validateSupplierAndGetSiteCodes();
-    // }
-
-    // supplierGridClickCancel(){
-    //     this.clearFields();
-    // }
 
     cleanup(eventType) {  
         $log.info("cleanup eventType =" + eventType);

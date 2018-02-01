@@ -13,6 +13,7 @@ class sourceListService {
             "businessUnit": userData.businessUnit,
             "securityGroups": userData.securityGroups
         }
+        
         return this.dataService.getSIList(request).then(result => result.data);
     }
 
@@ -23,6 +24,7 @@ class sourceListService {
             "businessUnit": userData.businessUnit,
             "securityGroups": userData.securityGroups
         }
+        
         return this.dataService.getSIConfig(request).then(result => result.data);
     }
 
@@ -38,6 +40,7 @@ class sourceListService {
             "siteCode": requestData.siteCode,
             "reqPoLineNumSi": requestData.reqPoLineNumSi
         }
+        
         return this.dataService.getSIRecord(request).then(result => result.data);
     }
 
@@ -60,10 +63,11 @@ class sourceListService {
             "whoResp": params.whoResp,
             "releaseNum": params.releaseNum
         }
+        
         return this.dataService.setSICreate(request).then(result => result.data);
     }
 
-    getSiIdentificationData(params){
+    getSiIdentificationData(params, lockRecord){
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "risn": params.risn,
@@ -76,16 +80,16 @@ class sourceListService {
             "poLine": params.lineNumber,
             "partNumber": params.partNumber,
             //"partRevision": params.partRevision,
-            "manufacturer":params.manufacturer,
+            "manufacturer": params.manufacturer,
             "inspStatus": params.inspStatus,
             "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
             "securityGroups": userData.securityGroups,
-            "lockRecord": params.lockRecord
+            "lockRecord": lockRecord
             //"serials":  ["AK2001","AK2002"] //TODO Need to update
             
         }
-        return this.dataService.getSiIdentiData(request).then(result => result.data);
         
+        return this.dataService.getSiIdentiData(request).then(result => result.data);    
     }
 
     validateSupplier(params){

@@ -448,6 +448,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     loadCADiscrepancyData() {
         this.bindDataToScreen();
+        super.lockCa(this.caRecord.casn); 
     }
 
      /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
