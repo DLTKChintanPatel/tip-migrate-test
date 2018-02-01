@@ -1852,6 +1852,18 @@ public class NonconformanceService {
     }
     
 
+    public Date addDates(Date date, Integer escNotifyNew, String businessUnit) {
+        List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(date, escNotifyNew, businessUnit);
+        Date returnValue = null;
+        if (dueDates != null && !dueDates.isEmpty()) {
+            GWorkDays calanderDate = dueDates.get(dueDates.size() - 1);
+            returnValue = (Date) calanderDate.getCalendarDate();
+        } else {
+			/** Situation where the work days are not configured */
+            returnValue = DateUtils.addOrSubtractBusinessDays(date, escNotifyNew);
+        }
+        return returnValue;
+    }
     
     public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {
         NonconformanceDTO ncResponse = new NonconformanceDTO();
@@ -3315,7 +3327,7 @@ public class NonconformanceService {
             //Set next escalation date
             if(ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() != 0){
                 Date nextEscDate = nextDateInRange.getNextDateInRange(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit());
-                if (nextEscDate.compareTo(dateUtils.getCurrentDBDate()) == 0) {
+                if (nextEscDate != null && nextEscDate.compareTo(dateUtils.getCurrentDBDate()) == 0) {
                     nextEscDate = dateUtils.addDay(nextEscDate, ncType.getEscNotifyNew());
                 }
                 ncRecord.setNextEscDate(nextEscDate);

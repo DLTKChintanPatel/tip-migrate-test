@@ -194,6 +194,19 @@ public class SourceInspectionController {
         return req;
     }
     
+    @RequestMapping(value = "/Si/lock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO lockAudit(@RequestBody SiIdentificationRequestDTO aRequest) {
+        try {
+            return recordLockingService.lockRecord(aRequest.getRisn(), "RI", aRequest.getWhoModified(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }        
+    }
+    
     @RequestMapping(value = "/Si/unlock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO unlockSiInspection(@RequestBody SiIdentificationRequestDTO aRequest) {
         try {

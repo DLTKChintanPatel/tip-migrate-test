@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
@@ -176,6 +178,9 @@ public class AuditService {
     private GVendorDAO gVendorDAO;
     
     @Autowired
+    private CustomerDAO gCustomerDAO;
+    
+    @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
     @Autowired
@@ -245,6 +250,11 @@ public class AuditService {
         AmRecordAndDescriptionDTO mainRecord = null;
         Object[] temp =  auditDAO.getAuditIdentification(req.getAmSn(), req.getBusinessUnit());
         mainRecord = setDataIntoAuditIdentificationDTO(temp);
+        if(!isNullorEmpty(mainRecord.getCustomerNumber())){
+            GCustomer customerRecord =  gCustomerDAO.getCustomerRecord(mainRecord.getCustomerNumber(), businessUnits);
+            mainRecord.setCustomerName(customerRecord.getCustomerName());
+        }
+        
         response.setAmRecord(mainRecord);
         long objCommentMtsn = (long)mainRecord.getObjCommentMtsn();
         MemoRequestDTO memoRequestDTO =  new MemoRequestDTO();

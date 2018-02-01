@@ -385,9 +385,22 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "/ca/unlock", method = RequestMethod.PUT)
-    public @ResponseBody RecordLockingResponseDTO unlockAudit(@RequestBody RecordLockingRequestDTO aRequest) {
+    public @ResponseBody RecordLockingResponseDTO unlockCorrectiveAction(@RequestBody RecordLockingRequestDTO aRequest) {
         try {
             return recordLockingService.unLockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }        
+    }
+   
+    @RequestMapping(value = "/ca/lock", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockingResponseDTO lockCorrectiveAction(@RequestBody RecordLockingRequestDTO aRequest) {
+        try {
+            return recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             RecordLockingResponseDTO response = new RecordLockingResponseDTO();

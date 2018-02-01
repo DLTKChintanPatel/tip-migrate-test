@@ -155,6 +155,7 @@ WEIGHTED_SCORE = Weighted Score
 CA_REQUIRED = CA Required
 CRITERIA_STATUS = Criteria Status
 ROW_ORDER = Row Order
+UNSAVED_DATA_ONSCREEN_DO_YOU_WANT_TO_SAVE = Theere is a unsaved data on the screen.
 NO_REQUIRED_SKILL = You have not been assigned the required Skill Level (%1%) or the required Skill Level has expired.
 
 #AuditScheduling
