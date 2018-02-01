@@ -213,7 +213,7 @@ public class NonconformanceTaskService {
             else{
                 baseDate = dateUtils.getCurrentDBDate();
             }
-            if(!isNull(baseDate)){
+            if(!isNull(baseDate) && ncTypeHist.getTaskEscNotify() != 0){
                 Date nextEscDate = nextDateInRange.getNextDateInRange(baseDate, ncTypeHist.getTaskEscNotify(), businessUnit);
                 if (nextEscDate.compareTo(baseDate) == 0) {
                     nextEscDate = dateUtils.addDay(nextEscDate, ncTypeHist.getTaskEscNotify());

@@ -338,24 +338,25 @@ public class CriteriaDAO extends BaseDAO{
                         "  AM_COMM_CRIT.CRIT_DESC\n" +
                         " FROM AM_COMM_TO_CRIT\n" +
                         " JOIN AM_COMM_CRIT\n" +
-                        " ON AM_COMM_TO_CRIT.CRIT_CODE      = AM_COMM_CRIT.CRIT_CODE\n" +
+                        " ON AM_COMM_TO_CRIT.CRIT_CODE = AM_COMM_CRIT.CRIT_CODE\n" +
                         " AND AM_COMM_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT\n" +
-                        " WHERE AM_COMM_CRIT.R_STATUS        = 'A' AND AM_COMM_TO_CRIT.R_STATUS = :rStatus \n" +
+                        " WHERE AM_COMM_CRIT.R_STATUS = 'A' AND AM_COMM_TO_CRIT.R_STATUS = :rStatus \n" +
                         " AND AM_COMM_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
                         " AND AM_COMM_TO_CRIT.COMM_REF_NUM = :commRef");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("commRef", commRef);
-        if(activatedCriterias){
+        if (activatedCriterias) {
             query.setParameter("rStatus", "A");
-        }
-        else{
+        } else{
             query.setParameter("rStatus", "I");
         }
+        
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<AmCommToCrit> response = new ArrayList<>();
@@ -363,7 +364,11 @@ public class CriteriaDAO extends BaseDAO{
             AmCommToCrit record = new AmCommToCrit();
             record.setCommRefNum((String)element[0]);
             record.setCritCode((String)element[1]);
-            record.setCritCodeOrder(((BigDecimal)element[2]).longValue());
+            
+            if (element[2] != null) {
+                record.setCritCodeOrder(((BigDecimal)element[2]).longValue());
+            }
+            
             record.setBusinessUnit((String)element[3]);
             record.setOrigBusinessUnit((String)element[4]);
             record.setAmCommToCritPk(((BigDecimal)element[5]).longValue());

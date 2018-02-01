@@ -12,7 +12,9 @@ import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.Query;
@@ -22,11 +24,14 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import javax.annotation.PostConstruct;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Scope;
+import org.springframework.context.event.ContextRefreshedEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -64,6 +69,27 @@ public class SchedulerService {
     @Autowired
     ApplicationContext context;
     
+    @Autowired
+    UserDAO userDAO;
+    
+    @PostConstruct
+    public void handleContextRefresh() {
+        List<GDashboardConfigWeb> jobs = gDashboardConfigWebDAO.getScheduledJobs();
+        
+        LOGGER.info (jobs.size() + " jobs found ===================================");
+ 
+        jobs.forEach(job -> {
+            taskScheduler.schedule(
+                    () -> { 
+                        AcIds account = userDAO.getAcIds(job.getWhoModified());
+                        scheduleExecution(job, account.getDfltBusinessUnit(), null); 
+                    }, 
+                    new Date(Calendar.getInstance().getTimeInMillis() + calculateDelay(job) * 1000));
+            
+            LOGGER.debug("Scheduling job at " + new Date(Calendar.getInstance().getTimeInMillis() + calculateDelay(job) * 1000) + " for item id:: " + job.getItemId());
+        });
+    }
+    
     public boolean executeQuery(long getDashboardConfigWebPk, String BU, String MBU){
         LOGGER.info("Executing query with configwebPK id:: " + getDashboardConfigWebPk);
         GDashboardConfigWeb request = gDashboardConfigWebDAO.getDashboardWebQuery(getDashboardConfigWebPk);
@@ -91,6 +117,7 @@ public class SchedulerService {
                     LOGGER.debug("Query formed :: \n" + query);
                     List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
                     gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), column, response);
+                    request.setLastRunTime(utilDAO.getDBCurrentDate());
                 } catch (Exception e) {
                     LOGGER.warn("Exception parsing and executing query", e);                    
                 }
@@ -145,7 +172,34 @@ public class SchedulerService {
     }
     
     private boolean scheduleExecution(GDashboardConfigWeb request, String BU, String MBU) {
-        long delay = 0;
+        long delay = calculateDelay(request);
+
+        Map<String, Object> dataMap = Maps.newHashMap();
+        dataMap.put("itemId", request.getgDashboardConfigWebPk());
+        dataMap.put("BU", BU);
+        dataMap.put("MBU", MBU);
+
+        request.setNextStartTime(new Date(utilDAO.getDBCurrentDate().getTime() + delay * 1000));
+     
+        LOGGER.debug("Scheduling job at " + new Date(Calendar.getInstance().getTimeInMillis() + delay * 1000) + " for item id:: " + request.getItemId());
+        
+        try {
+            taskScheduler.schedule(
+                    (Runnable) () -> {executeQuery(request.getgDashboardConfigWebPk(), BU, MBU);}, 
+                    new Date(Calendar.getInstance().getTimeInMillis() + delay * 1000));
+        } catch (Exception e) {
+            LOGGER.error("Error scheduling job", e);
+        }
+        try {
+            return gDashboardConfigWebDAO.saveOrUpdate(request);
+        } catch (Exception e) {
+            LOGGER.error("Error updating next run time value for scheduled query.", e);
+            return false;
+        }
+    }
+    
+    public long calculateDelay(GDashboardConfigWeb request) {
+    long delay = 0;
 
         switch (request.getScheduleType()) {
             case "hourly":
@@ -176,33 +230,11 @@ public class SchedulerService {
                         delay = Integer.parseInt(request.getScheduleIntervalTime()) * 30 * 24 * 60 * 60;
                         break;
                     default:
-                        return false;
+                        break;
                 }
                 break;
         }
-
-        Map<String, Object> dataMap = Maps.newHashMap();
-        dataMap.put("itemId", request.getgDashboardConfigWebPk());
-        dataMap.put("BU", BU);
-        dataMap.put("MBU", MBU);
-
-        request.setLastRunTime(utilDAO.getDBCurrentDate());
-        request.setNextStartTime(new Date(utilDAO.getDBCurrentDate().getTime() + delay * 1000));
-     
-        LOGGER.debug("Scheduling job at " + new Date(Calendar.getInstance().getTimeInMillis() + delay * 1000) + " for item id:: " + request.getItemId());
         
-        try {
-            taskScheduler.schedule(
-                    (Runnable) () -> {executeQuery(request.getgDashboardConfigWebPk(), BU, MBU);}, 
-                    new Date(Calendar.getInstance().getTimeInMillis() + delay * 1000));
-        } catch (Exception e) {
-            LOGGER.error("Error scheduling job", e);
-        }
-        try {
-            return gDashboardConfigWebDAO.saveOrUpdate(request);
-        } catch (Exception e) {
-            LOGGER.error("Error updating next run time value for scheduled query.", e);
-            return false;
-        }
+        return delay;
     }
 }
