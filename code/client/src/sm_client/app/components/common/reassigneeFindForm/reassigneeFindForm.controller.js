@@ -41,7 +41,7 @@ class ReassigneeFindFormController{
 
     findAssigneeModalClickCancel(){
         angular.element('#findAssigneeModel').modal('hide');
-        if(fromModuleScreen == "AM_IDENTIFICATION"){
+        if((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen =="NC_APPROVALS") || (fromModuleScreen == "CA_APPROVALS")){
             angular.element('#reassignModel').modal('hide');
         }
         else{
@@ -282,21 +282,20 @@ class ReassigneeFindFormController{
                 angular.element('#findAssigneeModel').modal('hide');
             }
             else if(parentScope.isCreateApprovalGroup){
-                if(fromModuleScreen == "CA"){
+                if(fromModuleScreen == "CA_APPROVALS"){
                     parentScope.createCAApprovalGroup(this.newWhoResp);
                 }
-                else if(fromModuleScreen == "NC"){
+                else if(fromModuleScreen == "NC_APPROVALS"){
                     parentScope.createNCApprovalGroup(this.newWhoResp);
                 }
             }else if(parentScope.addApprovalGrp){
-                if(fromModuleScreen == "CA"){
+                if(fromModuleScreen == "CA_APPROVALS"){
                     parentScope.createCAApprovalGroup(this.newWhoResp);
                 }
-                else if(fromModuleScreen == "NC"){
+                else if(fromModuleScreen == "NC_APPROVALS"){
                     parentScope.createNCApprovalGroup(this.newWhoResp);
                 }
             } else {
-                // this.clearFieldsForAssigneeFindForm();
                 if(this.newWhoResp){
                     this.isNewAssigneeValid = true;
                     angular.element('#findAssigneeModel').modal('hide');
@@ -306,6 +305,7 @@ class ReassigneeFindFormController{
                     angular.element('#reassignModel').modal('show');
                 }
             }
+            this.clearFieldsForAssigneeFindForm();
         }
         
         

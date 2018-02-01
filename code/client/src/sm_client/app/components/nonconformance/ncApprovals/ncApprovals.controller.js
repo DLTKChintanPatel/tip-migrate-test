@@ -17,6 +17,7 @@ class NcApprovalsController extends NonconformanceController {
         this.ncPwadmin = this.ncIdentificationData.ncPwadminObject;
         this.ncRecord = this.ncIdentificationData.ncRecord;
         this.ncIdentificationData.descriptionText= "";
+        this.curruntRevision = "";
         this.viewOnly = true;
         this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         this.parentScope = $scope.$parent.$parent.vm;
@@ -57,7 +58,19 @@ class NcApprovalsController extends NonconformanceController {
 
     this.setupAttachBars(this.commentsAttachSettings);
     this.setupAttachBars(this.updatecommentsAttachSettings);
-
+    $scope.$on('tip:logout', (event) => {
+        $log.info("ncApprovals tip:logout");
+        this.removeOrAddListeners(false);
+        var doLogout = this.cleanup("tip:logout");
+        if ( angular.isUndefined(doLogout) ) {
+            doLogout = true;
+        }
+        if (doLogout) {
+            this.logout(true);
+        } else {
+            this.springlogout();
+        }
+    });
     this.activate();
     
     }
@@ -124,7 +137,7 @@ class NcApprovalsController extends NonconformanceController {
                     this.selectedRowData = this.ncRowData;
                 }
             }
-            if(this.ncPwadmin.alwApprGroupAdd === "T"){
+            if((this.ncPwadmin.alwApprGroupAdd == "T") || (this.ncIdentificationData.recordAlreadyLocked)){
                 this.initDragging(e.element, this); 
             }
 
@@ -160,8 +173,19 @@ class NcApprovalsController extends NonconformanceController {
                     this.$state.go('error', { data: data.message });                    
                 }else{
                     this.ncApprovalsGridData = data.approvalsResponseDTO;
+                    this.getCurruntRevision(this.ncApprovalsGridData );
                 }
             });
+    }
+
+    getCurruntRevision(data){
+        let revisions = [];
+        for(let i=0; i < data.length; i++){
+            revisions.push(data[i].revision);
+        }
+        revisions.sort();
+        let result = revisions[revisions.length - 1];
+        this.curruntRevision = result;
     }
 
     loadCommentMemoText(){
@@ -207,7 +231,7 @@ class NcApprovalsController extends NonconformanceController {
     }
     addRequirement(){
         this.addApprovalGrp = true;
-        openPersonApprovalGroupModal(this, "NC");
+        openPersonApprovalGroupModal(this, "NC_APPROVALS");
     }
 
     saveCommentAttachments(attachmentGrp) {
@@ -365,23 +389,26 @@ class NcApprovalsController extends NonconformanceController {
                 let targetRowKey = $(event.target).data("keyValue");
                 let draggingIndex = null;
                 let targetIndex = null;
-                draggingIndex = self.ncApprovalsGridData.indexOf(draggingRowKey);
-                targetIndex = self.ncApprovalsGridData.indexOf(targetRowKey);
-                let draggingSequence = null;
-                let targetSequence = null;
-                draggingSequence = draggingRowKey.asmntOrder;
-                targetSequence = targetRowKey.asmntOrder;
-                var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
-                var moveTo = angular.copy(self.ncApprovalsGridData[targetIndex]);
-                for (var dataIndex = 0; dataIndex < self.ncApprovalsGridData.length; dataIndex++) {
-                    if ((self.ncApprovalsGridData[dataIndex].asmntOrder > Math.min(targetSequence, draggingSequence)) && (self.ncApprovalsGridData[dataIndex].asmntOrder < Math.max(targetSequence, draggingSequence))) {
-                        self.ncApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
+                if((draggingRowKey.revision == self.curruntRevision) && (targetRowKey.revision == self.curruntRevision)){
+                    draggingIndex = self.ncApprovalsGridData.indexOf(draggingRowKey);
+                    targetIndex = self.ncApprovalsGridData.indexOf(targetRowKey);
+                    let draggingSequence = null;
+                    let targetSequence = null;
+                    draggingSequence = draggingRowKey.asmntOrder;
+                    targetSequence = targetRowKey.asmntOrder;
+                    var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
+                    var moveTo = angular.copy(self.ncApprovalsGridData[targetIndex]);
+                    for (var dataIndex = 0; dataIndex < self.ncApprovalsGridData.length; dataIndex++) {
+                        if ((self.ncApprovalsGridData[dataIndex].asmntOrder > Math.min(targetSequence, draggingSequence)) && (self.ncApprovalsGridData[dataIndex].asmntOrder < Math.max(targetSequence, draggingSequence))) {
+                            self.ncApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
+                        }
                     }
+                    self.ncApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+                    self.ncApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+                    $gridElement.dxDataGrid("instance").refresh();
+                    self.sortApprovals();
+
                 }
-                self.ncApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
-                self.ncApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
-                $gridElement.dxDataGrid("instance").refresh();
-                self.sortApprovals();
             }
         });
     }
