@@ -36,6 +36,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.taskPlanHide = false;
         this.isProcessVisible = true;
         this.isFromNcUIConfig = false;
+        this.creatingNC = false;
         this.userClikedOkayForNcDescWarning =[]
         this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         this.defaultContacts = [];
@@ -408,6 +409,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }else{
                 //Create one if no letter exist
                 this.scope.currentNumber = -1;
+                this.creatingNC = true;
                 this.clickAdd();
             }
         }
@@ -1261,6 +1263,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.ncDiscrepancyData.nclines.push(this.ncLineItem);
             this.scope.letterHighest = this.ncLineItem.ncLetter;
             // this.updateViews();
+            this.creatingNc = false;
         });
 
     }
@@ -1396,7 +1399,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     });
             }
         } else {
-            this.ncLineItem.ncDesc = '';
+            if(!this.creatingNC){
+                this.ncLineItem.ncDesc = '';
+            }
         }
     }
 
