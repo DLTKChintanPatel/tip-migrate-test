@@ -10,15 +10,16 @@ class SmListController extends SupplierMasterController {
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
+        this.stateName = $state.current.name;
         this.domain = suppliermasterdomain;
         this.smPartCertificationService = smPartCertificationService;
         this.smPartCertificationGridContainer = 'smPartCertificationGridContainer';
         this.smPartCertificationGenericName = this.enums.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME;
-        this.userData = this.dataService.getUser().getUserData();
-
+        
         let self = this;
         this.suppliermasterSelectedRow = this.domain.getSmRecord(); 
-        this.gridCanEdit = true;
+        this.isSmPartCertiViewOnly = this.domain.getSupplierReadOnly();
+        this.gridCanEdit = !this.isSmPartCertiViewOnly;
         this.isSkipLotEnabled = false;
         this.pnCertParams= {};
         this.smPartCertificationGridData = [];  
@@ -35,12 +36,24 @@ class SmListController extends SupplierMasterController {
         this.initAttachmentBars();
         this.loadHostOrganizationList();
         this.loadSupplierCertification();
-        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
-            self.loadSupplierCertification();                
-        });
-
+        
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmPartCertiViewOnly = false;
+                self.gridCanEdit = true;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            
             if(self.suppliermasterSelectedRow){
                 self.loadSupplierCertification();
             }
@@ -335,11 +348,12 @@ class SmListController extends SupplierMasterController {
             defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
         }
         // TODO manageSupplierBySiteCode should be from supplier BU, not user BU
+        let self = this;
         this.smPartCertificationService.getSMPartCertificationData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { data: self.vari[0][data.message] });
                 }else{
                     this.smPartCertificationGridData = data.pnCertifications;
                     // this.assingViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView);
@@ -460,11 +474,12 @@ class SmListController extends SupplierMasterController {
             manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
             defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
         }
+        let self = this;
         this.smPartCertificationService.getPnCertParams(request)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { data: self.vari[0][data.message] });
                 } else {
                     this.pnCertParams = data;
                     this.isSkipLotEnabled = (this.pnCertParams.useInSkipLot == 'T' && this.pnCertParams.skipLotUseSupplier == 'T')? true : false;
@@ -482,7 +497,7 @@ class SmListController extends SupplierMasterController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { data: self.vari[0][data.message] });
                 } else {
                     this.buRecord = data.data.buRecord;
                     if (this.buRecord.hostOrganizationAslDefault) {
