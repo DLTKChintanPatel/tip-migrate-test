@@ -65,17 +65,20 @@ public class GVendorSurveyDAO {
     }
     
     public GVendorSurvey getGVendorSurvey(String supplier, String siteCode, String businessUnit, boolean manageSupplierBySiteCode){
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(GVendorSurvey.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("supplier", supplier));
-       if(manageSupplierBySiteCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendorSurvey.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("supplier", supplier));
+        if(manageSupplierBySiteCode){
             cr.add(Restrictions.eq("siteCode", siteCode));
-       }
-       GVendorSurvey surveyList = (GVendorSurvey) cr.uniqueResult();
-       
-       logger.debug("GVendorSurvey: " + surveyList.toString());
-       return surveyList;
+        }
+        GVendorSurvey surveyList = (GVendorSurvey) cr.uniqueResult();
+        if ( surveyList == null ) {
+            logger.debug("GVendorSurvey: null");
+        } else {
+            logger.debug("GVendorSurvey: " + surveyList.toString());
+        }
+        return surveyList;
     }
     
     public Boolean createOrUpdateVendorSurvey(GVendorSurvey vendorSurvey){
