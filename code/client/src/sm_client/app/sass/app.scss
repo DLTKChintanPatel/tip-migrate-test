@@ -3452,6 +3452,22 @@ a.refresh-chart-control {
     overflow-y: auto;
     overflow-x: hidden;
 
+    tr {
+      &:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+  
+      &:hover {
+        background-color: #307abb;
+        color: white;
+      }
+  
+      /* &:first-child:hover {
+        background-color: transparent !important;
+        color: #333;
+      } */
+    }
+
     tr:first-child {
       td {
         border-top: none;
@@ -3468,22 +3484,6 @@ a.refresh-chart-control {
     padding-top: 12px;
     padding-bottom: 12px;
     text-align: left;
-  }
-
-  tr {
-    &:nth-child(even) {
-      background-color: #f2f2f2;
-    }
-
-    &:hover {
-      background-color: #307abb;
-      color: white;
-    }
-
-    &:first-child:hover {
-      background-color: transparent !important;
-      color: #333;
-    }
   }
 }
 

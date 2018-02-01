@@ -416,13 +416,13 @@ class WoListController extends ComponentController {
                 type: chartDetails.chartType || "bar",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
-                label: {
-                    visible: true,
-                    format: {
-                        type: "fixedPoint",
-                        precision: 0
-                    }
-                }
+                // label: {
+                //     visible: true,
+                //     format: {
+                //         type: "fixedPoint",
+                //         precision: 0
+                //     }
+                // }
             },
             // series: {
             //     argumentField: "Time",
@@ -441,7 +441,15 @@ class WoListController extends ComponentController {
             argumentAxis: {
                 title: {
                     text: this.vari[0][chartDetails.xAxisLabel] || chartDetails.xAxisLabel ||  ''
-                }
+                },
+                // label: {
+                //     displayMode: 'stagger',
+                //     staggeringSpacing: 8
+                // },
+                label: {
+                    displayMode: 'rotate',
+                    rotationAngle: 45
+                },
             },
             title: chartDetails.chartName || "CHART",
             palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],
@@ -485,6 +493,9 @@ class WoListController extends ComponentController {
                             force: true
                         });
                     });
+            },
+            tooltip: {
+                enabled: true
             }
         };
 
