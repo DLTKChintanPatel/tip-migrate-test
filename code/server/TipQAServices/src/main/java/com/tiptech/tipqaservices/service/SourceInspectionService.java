@@ -315,7 +315,7 @@ public class SourceInspectionService {
         RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
         RiPwadmin riPwAdmin = securityDAO.getPwadmin(request.getSecurityGroups(), request.getBusinessUnit(), RiPwadmin.class);
         
-        if("S".equals(request.getInspStatus()) || "C".equals(request.getInspStatus())){
+        if ("S".equals(request.getInspStatus()) || "C".equals(request.getInspStatus())) {
             
             //don't try to lock completed inspection.  
 //            IpRecord ipRecord = inspectionDAO.getIpRecord(
@@ -330,7 +330,8 @@ public class SourceInspectionService {
             boolean recordLockOk = true;
             String errorMessage = "";
 
-            if (!"C".equals(siRecord.getInspStatus()) || (riPwAdmin != null && "T".equals(riPwAdmin.getEditClosedInsp()) && "C".equals(siRecord.getInspStatus()))) {
+            if (request.isLockRecord() && (!"C".equals(siRecord.getInspStatus()) || 
+                    (riPwAdmin != null && "T".equals(riPwAdmin.getEditClosedInsp()) && "C".equals(siRecord.getInspStatus())))) {
                 RecordLockingResponseDTO recordLockingResponseDTO
                         = recordLockingService.lockRecord(
                                 request.getRisn(),
