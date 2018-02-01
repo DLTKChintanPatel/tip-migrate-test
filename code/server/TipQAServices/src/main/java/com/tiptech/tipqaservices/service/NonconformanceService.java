@@ -766,7 +766,7 @@ public class NonconformanceService {
             if("T".equals(ncTypeHistObj.getMoveCcaToCls())){
                 if(currentStatus == result.SPR){
                     result = currentStatus.WCA;
-            result = result.getNext();
+                    result = result.getNext();
 
                 }else if(currentStatus == result.WCA){
                        result = currentStatus.WA;
@@ -2687,6 +2687,8 @@ public class NonconformanceService {
             response.setMessage("NO_TASKPLAN_ASSOCIATED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }
+        
+        doMrbUploadClose(aNonconformance);
         
         return aNonconformance;
     } 
