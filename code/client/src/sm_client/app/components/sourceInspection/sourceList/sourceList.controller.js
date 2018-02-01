@@ -83,6 +83,8 @@ class SourceListController extends SourceInspectionController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+
+            e.data.lockRecord = true;
             let defer = this.getSiIdentification(e.data);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
@@ -108,7 +110,9 @@ class SourceListController extends SourceInspectionController {
             if(keys.length == 0){
                 e.component.selectRowsByIndexes(0);
                 this.siRowData = e.component.getSelectedRowsData(0)[0];
-                if(this.siRowData){
+                if (this.siRowData) {
+                    this.siRowData.lockRecord = false;
+                    
                     let defer = this.getSiIdentification(this.siRowData);
                     defer.then(data => {
                         $log.info('Received Selected Row Data: ', data);
