@@ -105,7 +105,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.setPartNumberListGridAndData(self.vari);
     }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch(eventType) {
@@ -419,7 +419,7 @@ class AuditIdentificationController extends AuditProcessController {
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
-                bindValue: "customerNumber",
+                bindValue: "customerName",
             },
             {
                 id: 33,
@@ -819,7 +819,7 @@ class AuditIdentificationController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier || this.isRecordLocked ||this.auditIdentificationData.amRecord.rstatus == "I" || (this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) || this.auditIdentificationData.amRecord.auditStatus == "C" ){
+        if(this.userData.restrictSupplier || this.isRecordLocked || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I") || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C") ){
             this.setScreenViewOnly();
         }
         else if(!this.userData.restrictSupplier){
@@ -1697,7 +1697,6 @@ class AuditIdentificationController extends AuditProcessController {
             }
         })
     }
-
 
 
 }

@@ -89,7 +89,7 @@
 <!-- <div class="container"> -->
     
         <!-- <div ng-repeat="item in vm.dashboardLayout" ng-class="{ 'row': $index%2===0 }"> -->
-            <div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout">
+            <div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout"  ng-if="vm.vari && vm.vari.length">
                 <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
                     <icon class="fa fa-refresh"></icon>   
                 </a>

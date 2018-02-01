@@ -166,19 +166,19 @@
             </div>
         </div>
         <div class="fixed-footer-button">
-           <div class="div-display-inline" ng-hide="vm.isAuditReadOnly"> 
+           <div class="div-display-inline" ng-hide="vm.isAuditReadOnly || !vm.auditIdentificationData.amRecord"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickSaveIdentification()">{{vm.vari[0].SAVE}}</button>
             </div>     
             <div class="div-display-inline" ng-show="!vm.userData.restrictSupplier && vm.auditIdentificationData.amRecord.auditStatus == 'W' &&  vm.auditIdentificationData.amRecord.amsn &&  vm.auditIdentificationData.amRecord.amsn > 0 "> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openAuditSetParameters()">{{vm.vari[0].INITIATE}}</button>
             </div>       
-            <div class="div-display-inline" ng-hide="vm.userData.restrictSupplier"> 
+            <div class="div-display-inline" ng-hide="vm.userData.restrictSupplier || !vm.auditIdentificationData.amRecord"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignAmPrompt()">{{vm.vari[0].REASSIGN}}</button>
             </div>
-            <div class="div-display-inline" ng-hide="!vm.viewReverseButton()">
+            <div class="div-display-inline" ng-hide="!vm.viewReverseButton() || !vm.auditIdentificationData.amRecord">
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickReverse()">{{vm.vari[0].REVERSE}}</button>
             </div>
-            <div class="div-display-inline" ng-show="vm.userData.isWebAdmin">
+            <div class="div-display-inline" ng-show="vm.domain.isFromUIConfiguration">
                 <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div>
