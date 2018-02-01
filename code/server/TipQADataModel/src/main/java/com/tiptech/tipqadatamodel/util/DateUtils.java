@@ -186,6 +186,54 @@ public class DateUtils {
         return result;        
     }
     
+        //Add or subtract business days to a Date. Add (+)days, Subtract (-)days
+    public static Date addOrSubtractBusinessDays(Date date, int days) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        Date result = date;
+        if(days > 0) {
+           result =  addBusinessDays(date, days);
+        } else if(days < 0) {
+            result =  subtractBusinessDays(date,  Math.abs(days));
+        }
+        return result;        
+    }
+    
+    private static Date addBusinessDays(Date date, int noOfDaysToAdd) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+         for (int i = 1; i <= noOfDaysToAdd; i++) {
+            // Subtracting 1 day from calendar.
+            cal.add(Calendar.DAY_OF_YEAR, 1);
+            if(!isGivenDayAWeekDay(cal.get(Calendar.DAY_OF_WEEK))) {
+                noOfDaysToAdd++;
+            }
+        }
+        return cal.getTime();
+    }
+    
+    private static Date subtractBusinessDays(Date date, int noOfDaysToSubtract) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(date);
+        for (int i = 1; i <= noOfDaysToSubtract; i++) {
+            // Subtracting 1 day from calendar.
+            cal.add(Calendar.DAY_OF_YEAR, -1);
+            if(!isGivenDayAWeekDay(cal.get(Calendar.DAY_OF_WEEK))) {
+                noOfDaysToSubtract++;
+            }
+        }
+        return cal.getTime();
+
+    }
+    
+    private static boolean isGivenDayAWeekDay(int day) {
+        boolean weekDay = false;
+        if (day != Calendar.SATURDAY && day != Calendar.SUNDAY) {
+            weekDay = true;
+        }
+        return weekDay;
+    }
+    
     public static int getYearFromDate(Date date) {
         int result = -1;
         if (!Objects.isNull(date)) {

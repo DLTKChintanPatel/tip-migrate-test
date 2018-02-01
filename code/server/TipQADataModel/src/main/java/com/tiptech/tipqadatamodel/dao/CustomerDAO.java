@@ -9,9 +9,11 @@ import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.dto.CustomerListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -97,6 +99,15 @@ public class CustomerDAO {
         List<GCustomer> response = query.list();
 
         return response;
+    }
+    
+    public GCustomer getCustomerRecord(String customerNumber, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GCustomer.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("customerNumber", customerNumber));
+        GCustomer customerRecord = (GCustomer) ca.uniqueResult();   
+        return customerRecord;
     }
     
     

@@ -99,6 +99,7 @@ public class AmRecordAndDescriptionDTO {
     private String Add1;
     // Non Db fields
     private String standardObjectiveText;
+    private String customerName;
 
     public long getAmRecordPk() {
         return amRecordPk;
@@ -651,6 +652,14 @@ public class AmRecordAndDescriptionDTO {
 
     public void setStandardObjectiveText(String standardObjectiveText) {
         this.standardObjectiveText = standardObjectiveText;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
     
     
