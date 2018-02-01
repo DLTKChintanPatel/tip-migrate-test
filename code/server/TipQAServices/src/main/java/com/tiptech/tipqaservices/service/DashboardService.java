@@ -393,8 +393,11 @@ public class DashboardService {
         return schedulerService.executeQuery(gDashboardConfigWebPK + 1, businessUnit, masterBusinessUnit);
     }
 
-    public boolean updateQuery(DashboardQueryDTO query, long getgDashboardConfigWebPk) {
-        return gDashboardConfigWebDAO.updateUserQuery(query, userInfo.getLoginId(), getgDashboardConfigWebPk);
+    public boolean updateQuery(DashboardQueryDTO query, long getgDashboardConfigWebPk, String BU, String MBU) {
+        if(gDashboardConfigWebDAO.updateUserQuery(query, userInfo.getLoginId(), getgDashboardConfigWebPk)){
+            return schedulerService.executeQuery(getgDashboardConfigWebPk, BU, MBU);
+        }
+        return false;
     }
 
     public boolean disableChart(Long chartId) {

@@ -949,8 +949,7 @@ public class AuditService {
             if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
                 Date dateToday = dateUtils.getCurrentDBDate();
                 int escNotify = amType.getEscNotify().intValue();
-                Date nextEscDate = nextDateInRange.getNextDateInRange(dateToday, escNotify, amRecord.getBusinessUnit());
-                amRecord.setNextEscDate(nextEscDate);
+                amRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotify, amRecord.getBusinessUnit()));
             }
             
             isSuccess = auditDAO.updateAmRecord(amRecord, false);        
