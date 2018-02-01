@@ -1,32 +1,33 @@
 <div role="tabpanel" class="tab-pane active" id="tab_approvals">
     <div id="ncApprovalsView" class="white-bk">
-        <tipgrid 
-            gridcontainer= "vm.ncApprovalsGridContainer" 
-            gridconfig= "vm.ncApprovalsGridConfig" 
-            results= "vm.ncApprovalsGridData" 
-            gridcanedit= "vm.ncApprovalsgridCanEdit"
-            stategenericname= "vm.ncListConfigGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.ncListGridContainer]" 
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm">
-        </tipgrid>
-        <div class="row"> 
-            <div class="col-sm-12" style="position: fixed; bottom: 8%;">
-                <div class="row">
-                    <div class="col-sm-12" id="approvalsContainer">
-                        <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.ncIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <attachmentbar  settings="vm.commentsAttachSettings"></attachmentbar>
-                    </div>
+        <div>
+            <tipgrid 
+                gridcontainer= "vm.ncApprovalsGridContainer" 
+                gridconfig= "vm.ncApprovalsGridConfig" 
+                results= "vm.ncApprovalsGridData" 
+                gridcanedit= "vm.ncApprovalsgridCanEdit"
+                stategenericname= "vm.ncListConfigGenericName"
+                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.ncListGridContainer]" 
+                lang= "vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate= "vm.saveGridConfigOkClick"
+                deletestate= "vm.onGridConfigDeleteClick"
+                pagescope= "vm">
+            </tipgrid>
+        </div>
+        <br/>
+        <div>
+            <div class="row">
+                <div class="col-sm-12" id="approvalsContainer">
+                    <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.ncIdentificationData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
                 </div>
             </div>
-        </div>    
+            <div class="row">
+                <div class="col-sm-12">
+                    <attachmentbar  settings="vm.commentsAttachSettings"></attachmentbar>
+                </div>
+            </div>
+        </div>  
         <div class="fixed-footer-button">
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.ncPwadmin.alwApprGroupAdd =='F' || vm.viewOnly" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
@@ -61,7 +62,7 @@
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a href="#" class="btn btn-primary" ng-click="vm.apprModelClear()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            <a href="#" class="btn btn-primary" ng-click="vm.clearComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
                             <a href="#" class="btn btn-success" ng-click="vm.saveComments()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>       
                         </div>
                     </div>
