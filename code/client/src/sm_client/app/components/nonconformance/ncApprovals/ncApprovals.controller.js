@@ -519,7 +519,7 @@ class NcApprovalsController extends NonconformanceController {
         this.ApprPassword = null;
     }
 
-    cleanup(eventType) {  
+    cleanup(eventType, event) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch(eventType) {
@@ -527,9 +527,9 @@ class NcApprovalsController extends NonconformanceController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();            
-                if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
-                    super.unlockCa(this.caRecord.casn);
-                }
+                // if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                //     super.unlockCa(this.caRecord.casn);
+                // }
                 doLogout = false;
                 break;
             case "tip:download":

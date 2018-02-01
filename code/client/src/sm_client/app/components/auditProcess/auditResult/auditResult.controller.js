@@ -25,6 +25,8 @@ class AuditResultController extends AuditProcessController {
         this.state = $state
         this.stateParams = $stateParams;
         this.defaultContacts = [];
+        this.unsavedDataIsOk = false
+        this.dataChanged = false
         this.loadDataBasedOnPreviousState()
         if (this.vari) {
             this.activate(self);
@@ -315,7 +317,7 @@ class AuditResultController extends AuditProcessController {
                 dataSourceName: "uiDataSource",
                 bindValue: "instructionText",
                 attachmentSettingsName: "instructionAttachSettings",
-                attachmentSaveEventName: ""
+
             }, {
                 id: 2,
                 elementType: "attachmentbarWithTextarea",
@@ -325,7 +327,9 @@ class AuditResultController extends AuditProcessController {
                 dataSourceName: "uiDataSource",
                 bindValue: "resultText",
                 attachmentSettingsName: "resultAttachSettings",
-                attachmentSaveEventName: "saveResultAttachments"
+                attachmentSaveEventName: "saveResultAttachments",
+                ngChangeEventName: "inputChanged",
+                
             }, {
                 id: 3,
                 elementType: "input",
@@ -466,6 +470,7 @@ class AuditResultController extends AuditProcessController {
                     if(data.isSuccess){
                         angular.merge(key.amResult, data.amResult);
                         key.amResult.isTextRevised = 'F';
+                        this.dataChanged = false
                         this.resultText = this.uiDataSource.resultText;
                         this.uiDataSource.attachmentUpdated = false;
                     }
@@ -537,52 +542,69 @@ class AuditResultController extends AuditProcessController {
     }
     saveAudit(cleanup) {
         //Save grid row
-        let selectedRows = gridGetSelectedRowKeys(this.gridContainer);
-        if(selectedRows.length > 0){
-            let rowData = selectedRows[0];
-            if(rowData){
+        // let selectedRows = gridGetSelectedRowKeys(this.gridContainer);
+        // if(selectedRows.length > 0){
+        //     let rowData = selectedRows[0];
+        //     if(rowData){
+        //         let params = {
+        //             amsn: rowData.amResult.amsn,
+        //             critSn: rowData.amResult.critSn,
+        //             critCode: rowData.amResult.critCode,
+        //             critType: rowData.amResult.critType,
+        //             passFailCode: rowData.amResult.pfCode,
+        //             operationStatus: rowData.amResult.operationStatus,
+        //             caRequired: rowData.amResult.caRequired,
+        //             resultMtsn: rowData.amResult.resultMtsn,
+        //             resultMemoText: this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
+        //             resultAttachmentGrp: this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
+        //             businessUnit: rowData.amResult.businessUnit
+        //         }
+        //         this.doSave(params, rowData, true)            
+        //     }
+        // }
+        let self2 = this;
+        let deferred = gridSaveEditData(this.gridContainer);
+        deferred.done(function (result) {
+            let dataGrid = getGridInstance(self2.gridContainer);
+            let selRowData = dataGrid.getSelectedRowsData();
+            let selRowKey = gridGetSelectedRowKeys(self2.gridContainer)[0];
+            let cont = false
+            if(selRowData &&  selRowData[0] && selRowKey){
+                 cont = self2.saveCriteriaRow(selRowData[0], selRowData[0].amResult, selRowKey);
+            }
+            else{
+                cont = true
+            }
+            if (cont){
+                //Save Auditor's remarks
                 let params = {
-                    amsn: rowData.amResult.amsn,
-                    critSn: rowData.amResult.critSn,
-                    critCode: rowData.amResult.critCode,
-                    critType: rowData.amResult.critType,
-                    passFailCode: rowData.amResult.pfCode,
-                    operationStatus: rowData.amResult.operationStatus,
-                    caRequired: rowData.amResult.caRequired,
-                    resultMtsn: rowData.amResult.resultMtsn,
-                    resultMemoText: this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
-                    resultAttachmentGrp: this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
-                    businessUnit: rowData.amResult.businessUnit
+                    loginId: self2.userData.loginId,
+                    businessUnit: self2.userData.businessUnit,
+                    amSn: self2.uiDataSource.amsn,
+                    inspMtsn: self2.uiDataSource.inspMtsn,
+                    auditRemarksText: '',
+                    attachmentGrp: self2.auditorsRemarksAttachSettings.attachmentGrp
                 }
-                this.doSave(params, rowData, true)            
-            }
-        }
-        
-        //Save Auditor's remarks
-        let params = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            amSn: this.uiDataSource.amsn,
-            inspMtsn: this.uiDataSource.inspMtsn,
-            auditRemarksText: '',
-            attachmentGrp: this.auditorsRemarksAttachSettings.attachmentGrp
-        }
 
-        if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks) {
-            params.auditRemarksText = this.uiDataSource.auditorsRemarks;
-            if (cleanup) {
-                this.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
-            } else {
-                this.auditResultService.saveAuditRecord(params).then(data => {
-                    if (data.message) {
-                        this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');
+                if (self2.auditorsRemarksText != self2.uiDataSource.auditorsRemarks) {
+                    params.auditRemarksText = self2.uiDataSource.auditorsRemarks;
+                    if (cleanup) {
+                        self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
+                    } else {
+                        self2.auditResultService.saveAuditRecord(params).then(data => {
+                            if (data.message) {
+                                self2.warningMessage = data.message;
+                                angular.element('#warningMess').modal('show');
+                            }
+                        });
                     }
-                });
+                } else {
+                    self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
+                }
             }
-        } else {
-            this.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
-        }
+        });
+        
+
     }
 
     getAuditCriteriaPassFailData(critCode){
@@ -625,7 +647,7 @@ class AuditResultController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if ((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V") || this.auditCriteriaAndDetails.auditRecord.auditStatus != "S" || this.auditCriteriaAndDetails.auditRecord.RStatus == "I") {
+        if ((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.auditStatus != "S") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I")) {
             this.setScreenViewOnly();
         }
     }
@@ -785,7 +807,7 @@ class AuditResultController extends AuditProcessController {
 
     }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch(eventType) {
@@ -793,8 +815,13 @@ class AuditResultController extends AuditProcessController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // if (super.getGoingToState() != "app.auditprocess.auditidentification") {
-                if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks) {
-                    this.saveAudit(false);
+                if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks || this.dataChanged) {
+                    // this.saveAudit(false);
+                    if(!this.unsavedDataIsOk){
+                        event.preventDefault();
+                        angular.element('#unsavedDataWarning').modal('show');
+                    }
+                   
                 } 
                 switch (super.getGoingToState()) {
                     case "app.auditprocess.auditidentification":
@@ -1577,6 +1604,19 @@ class AuditResultController extends AuditProcessController {
             angular.element('#warningMess').modal('show');
         }
         
+    }
+
+    inputChanged(){
+        let dataGrid = getGridInstance(this.gridContainer);
+        let selRowData = dataGrid.getSelectedRowsData();
+        if(selRowData && selRowData[0]){
+            this.dataChanged = true
+            this.unsavedDataIsOk = false;
+        }
+    }
+
+    unsavedDataOk(){
+        this.unsavedDataIsOk = true
     }
 
 }

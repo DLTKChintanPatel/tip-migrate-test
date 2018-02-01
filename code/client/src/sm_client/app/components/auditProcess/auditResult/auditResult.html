@@ -145,16 +145,16 @@
             </div>
             <div class="fixed-footer-button">
                 <div class="div-display-inline"> 
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.isAuditReadOnly" ng-click="vm.saveAudit()">{{vm.vari[0].SAVE}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.isAuditReadOnly || vm.domain.isFromUIConfiguration || !vm.auditCriteriaAndDetails" ng-click="vm.saveAudit()">{{vm.vari[0].SAVE}}</button>
                 </div>
                 <div class="div-display-inline" style="margin-left:15px" ng-hide="!vm.checkForCaRequired()"> 
                     <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.generateCA()">{{vm.vari[0].GENERATE_CA}}</button>
                 </div>
-                <div class="div-display-inline" style="margin-left:15px" ng-hide="vm.userData.restrictSupplier">
+                <div class="div-display-inline" style="margin-left:15px" ng-show="vm.domain.isFromUIConfiguration">
                     <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
                 </div>
                 <div class="div-display-inline" style="margin-left:15px">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.isAuditReadOnly" ng-click="vm.reassignAmPrompt()">{{vm.vari[0].REASSIGN}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.isAuditReadOnly || vm.domain.isFromUIConfiguration || !vm.auditCriteriaAndDetails" ng-click="vm.reassignAmPrompt()">{{vm.vari[0].REASSIGN}}</button>
                 </div>
                 <!-- <div class="div-display-inline" style="margin-left:15px">
                     <a>
@@ -263,8 +263,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.caTypeSelectOKClick()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.caTypeSelectOKClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -272,3 +272,17 @@
 
 <!-- Reassign and Find Assignee model -->
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+
+<!-- Unsaved Data Warning -->
+<div class="modal" id="unsavedDataWarning" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.vari[0].UNSAVED_DATA_ONSCREEN_DO_YOU_WANT_TO_SAVE}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.unsavedDataOk()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div> 

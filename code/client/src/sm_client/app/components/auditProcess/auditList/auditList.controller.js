@@ -97,6 +97,7 @@ class AuditListController extends AuditProcessController {
         //self.domain.setAuditIdetificationParams(rowData);
         this.setHeaderInfo(rowData, this.parentScope);
         this.navigateToIdentification(params);
+        this.domain.isFromUIConfiguration = false
         //this.$state.go('app.auditprocess.auditidentification', params);
     }
 

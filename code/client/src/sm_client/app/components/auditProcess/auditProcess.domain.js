@@ -32,6 +32,7 @@ class AuditProcessDomain {
         this.locationCodes = []
         this.fracasIdentifierList = []
         this.factoryCodes =[]
+        this.isFromUIConfiguration = false
     }
     
     setQuery(params){
