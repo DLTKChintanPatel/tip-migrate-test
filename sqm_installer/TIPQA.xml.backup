@@ -1,0 +1,1855 @@
+<project>
+    <shortName>TIPQASM</shortName>
+    <fullName>TIPQA SM</fullName>
+    <version>10.0.0-SM.01</version>
+    <splashImage>sfs_installation_root/tiplogomain.png</splashImage>
+    <componentList>
+        <component>
+            <name>TIPQA</name>
+            <description>TIPQA</description>
+            <canBeEdited>1</canBeEdited>
+            <selected>1</selected>
+            <show>1</show>
+            <desktopShortcutList>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>TipQA SFS Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>https://localhost:${sslPort}/TipQAWeb/views/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <text>443</text>
+                            <value>${sslPort}</value>
+                        </compareText>
+                        <isTrue>
+                            <value>${useHttps}</value>
+                        </isTrue>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>TipQA SFS Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>https://localhost/TipQAWeb/views/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>443</text>
+                            <value>${sslPort}</value>
+                        </compareText>
+                        <isTrue>
+                            <value>${useHttps}</value>
+                        </isTrue>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>TipQA SFS Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost/TipQAWeb/views/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>80</text>
+                            <value>${tomcatPort}</value>
+                        </compareText>
+                        <isFalse>
+                            <value>${useHttps}</value>
+                        </isFalse>
+                    </ruleList>
+                </linkShortcut>
+                <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>TipQA SFS Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost:${tomcatPort}/TipQAWeb/views/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleList>
+                                <compareText>
+                                    <logic>contains</logic>
+                                    <negate>1</negate>
+                                    <text>Unknown variable</text>
+                                    <value>${tomcatPort}</value>
+                                </compareText>
+                                <compareText>
+                                    <logic>equals</logic>
+                                    <negate>1</negate>
+                                    <text>80</text>
+                                    <value>${tomcatPort}</value>
+                                </compareText>
+                                <isFalse>
+                                    <value>${useHttps}</value>
+                                </isFalse>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </linkShortcut>
+            </desktopShortcutList>
+            <folderList>
+                <folder>
+                    <description>Program Files</description>
+                    <destination>${installdir}</destination>
+                    <name>programfiles</name>
+                    <platforms>all</platforms>
+                    <shortcutList>
+                        <shortcut>
+                            <comment>Uninstall</comment>
+                            <exec>${installdir}/${uninstallerName}</exec>
+                            <icon></icon>
+                            <name>Uninstall ${product_fullname}</name>
+                            <path>${installdir}</path>
+                            <platforms>all</platforms>
+                            <runAsAdmin>0</runAsAdmin>
+                            <runInTerminal>0</runInTerminal>
+                            <windowsExec>${installdir}/${uninstallerName}.exe</windowsExec>
+                            <windowsExecArgs></windowsExecArgs>
+                            <windowsIcon>${installdir}/icon/TIPQA.ico</windowsIcon>
+                            <windowsPath>${installdir}</windowsPath>
+                        </shortcut>
+                    </shortcutList>
+                </folder>
+                <folder>
+                    <description>Program Files</description>
+                    <destination>${installdir}</destination>
+                    <name>programfileslinux</name>
+                    <platforms>linux</platforms>
+                </folder>
+                <folder>
+                    <description>Program Files</description>
+                    <destination>${installdir}</destination>
+                    <name>programfileswindows</name>
+                    <platforms>windows</platforms>
+                    <distributionFileList>
+                        <distributionFile>
+                            <origin>sfs_installation_root/apache-tomcat-8.0.26-windows-x64.zip</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>sfs_installation_root/TipQAWeb.war</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>sfs_installation_root/TIPQAWebInstallationGuide.pdf</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>sfs_installation_root/weblogic_users_READ_ME.rtf</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>sfs_installation_root/wildfly_users_READ_ME.rtf</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>sfs_installation_root/security.properties.READ_ME.rtf</origin>
+                        </distributionFile>
+                    </distributionFileList>
+                </folder>
+                <folder>
+                    <description>Program Files</description>
+                    <destination>${installdir}</destination>
+                    <name>programfilesosx</name>
+                    <platforms>osx</platforms>
+                </folder>
+            </folderList>
+            <startMenuShortcutList>
+                <startMenuShortcut>
+                    <comment>Uninstall ${product_fullname}</comment>
+                    <name>Uninstall ${product_fullname}</name>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <windowsExec>${installdir}/${uninstallerName}.exe</windowsExec>
+                    <windowsExecArgs></windowsExecArgs>
+                    <windowsIcon>${installdir}/icon/TIPQA.ico</windowsIcon>
+                    <windowsPath>${installdir}/</windowsPath>
+                </startMenuShortcut>
+            </startMenuShortcutList>
+        </component>
+    </componentList>
+    <initializationActionList>
+        <setInstallerVariable>
+            <name>default_tomcat_directory</name>
+            <value>apache-tomcat-8.0.26</value>
+        </setInstallerVariable>
+    </initializationActionList>
+    <preInstallationActionList>
+        <autodetectJava>
+            <explanation>Java 8 Update 60 or higher is required to be installed.</explanation>
+            <promptUser>0</promptUser>
+            <selectionOrder>newest</selectionOrder>
+            <onErrorActionList>
+                <showWarning>
+                    <text>Java is required to run TIPQA SFS.  An existing installation of Java cannot be found on this system. 
+Please install Java Runtime Environment (JRE) Version - 1.8 update 60 or higher. 
+If you have a 64-bit machine, please install 64-bit version of JRE. </text>
+                </showWarning>
+                <exit>
+                    <exitCode>1</exitCode>
+                </exit>
+            </onErrorActionList>
+            <validVersionList>
+                <validVersion>
+                    <bitness>64</bitness>
+                    <maxVersion>1.8</maxVersion>
+                    <minVersion>1.8.0_60</minVersion>
+                    <requireJDK>0</requireJDK>
+                    <vendor>sun</vendor>
+                </validVersion>
+            </validVersionList>
+        </autodetectJava>
+        <setInstallerVariable>
+            <name>previousInstallDetected</name>
+            <value>No</value>
+        </setInstallerVariable>
+        <registryGet>
+            <key>HKEY_LOCAL_MACHINE\Software\${project.windowsSoftwareRegistryPrefix}</key>
+            <name>Location</name>
+            <variable>pre_installdir</variable>
+            <ruleList>
+                <platformTest type="windows"/>
+            </ruleList>
+        </registryGet>
+        <setInstallerVariable>
+            <name>previousInstallDetected</name>
+            <value>Yes</value>
+            <ruleList>
+                <fileExists>
+                    <path>${pre_installdir}\uninstall.exe</path>
+                </fileExists>
+            </ruleList>
+        </setInstallerVariable>
+        <showQuestion>
+            <default>yes</default>
+            <text>A previous installation of TIPQA SFS has been detected.  It will be uninstalled before installing this version of TIPQA SFS.  Do you wish to continue?  No will abort this installation process.</text>
+            <variable>uninstallPreviousVersion</variable>
+            <ruleList>
+                <isTrue>
+                    <value>${previousInstallDetected}</value>
+                </isTrue>
+            </ruleList>
+        </showQuestion>
+        <runProgram program="${pre_installdir}\uninstall.exe">
+            <programArguments>--mode unattended</programArguments>
+            <ruleList>
+                <isTrue>
+                    <value>${uninstallPreviousVersion}</value>
+                </isTrue>
+            </ruleList>
+        </runProgram>
+        <exit>
+            <exitCode>1</exitCode>
+            <ruleList>
+                <isFalse>
+                    <value>${uninstallPreviousVersion}</value>
+                </isFalse>
+                <isTrue>
+                    <value>${previousInstallDetected}</value>
+                </isTrue>
+            </ruleList>
+        </exit>
+    </preInstallationActionList>
+    <readyToInstallActionList>
+        <setInstallerVariable>
+            <name>tomcatDir</name>
+            <value>${installdir}\${default_tomcat_directory}</value>
+            <ruleList>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>equals</logic>
+                    <text>${tomcatDir}</text>
+                </compareTextLength>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>securityConfigLocation</name>
+            <value>${installdir}</value>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>securityConfigTomcatLocation</name>
+            <value>${tomcatDir}\TipQA</value>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>tomcat</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>catalinaDir</name>
+            <value>${tomcatDir}\conf\Catalina\localhost</value>
+        </setInstallerVariable>
+        <dirName path="${java_executable}" variable="java_bin_dir"/>
+        <dirName path="${java_bin_dir}" variable="java_home"/>
+        <getProcessUsingPort>
+            <port>80</port>
+            <variable>whatison80</variable>
+        </getProcessUsingPort>
+        <setInstallerVariable>
+            <name>tomcatPort</name>
+            <value>80</value>
+            <ruleList>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>greater</logic>
+                    <negate>1</negate>
+                    <text>${tomcatPort2}</text>
+                </compareTextLength>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>tomcatPort</name>
+            <value>8080</value>
+            <ruleList>
+                <portTest>
+                    <condition>cannot_bind</condition>
+                    <port>80</port>
+                </portTest>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>greater</logic>
+                    <text>${whatison80}</text>
+                </compareTextLength>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>tomcatPort</name>
+            <value>${tomcatPort2}</value>
+            <ruleList>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>greater</logic>
+                    <text>${tomcatPort2}</text>
+                </compareTextLength>
+                <isFalse>
+                    <value>${useHttps}</value>
+                </isFalse>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>complete</text>
+                    <value>${autoInstall}</value>
+                </compareText>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>tomcatPort</name>
+            <value>${customTomcatPort}</value>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>tomcat</text>
+                    <value>${autoInstall}</value>
+                </compareText>
+                <compareText>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <text>complete</text>
+                    <value>${autoInstall}</value>
+                </compareText>
+            </ruleList>
+        </setInstallerVariable>
+    </readyToInstallActionList>
+    <postInstallationActionList>
+        <addEnvironmentVariable>
+            <name>JRE_HOME</name>
+            <scope>system</scope>
+            <value>${java_home}</value>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>less_or_equal</logic>
+                    <text>${env(JRE_HOME)}</text>
+                </compareTextLength>
+            </ruleList>
+        </addEnvironmentVariable>
+        <unzip>
+            <destinationDirectory>${installdir}</destinationDirectory>
+            <explanation>Unzipping Tomcat</explanation>
+            <zipFile>${installdir}\apache-tomcat-8.0.26-windows-x64.zip</zipFile>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </unzip>
+        <createDirectory>
+            <path>${securityConfigLocation}</path>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>tip</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </createDirectory>
+        <createDirectory>
+            <path>${securityConfigTomcatLocation}</path>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>tip</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </createDirectory>
+        <writeFile>
+            <path>${securityConfigLocation}\security.properties</path>
+            <text>
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = FALSE
+THIRD_PARTY_AUTHENTICATION = TRUE
+SAML_AUTHENTICATION = FALSE
+
+#Uncomment below line and enter URL if third party authentication is enabled
+THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
+</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>thirdparty</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <writeFile>
+            <path>${securityConfigLocation}\security.properties</path>
+            <text>
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = FALSE
+THIRD_PARTY_AUTHENTICATION = FALSE
+SAML_AUTHENTICATION = TRUE
+
+#Uncomment below line and enter URL if third party authentication is enabled
+#THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
+</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>saml</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <copyFile>
+            <destination>${securityConfigTomcatLocation}\</destination>
+            <origin>${installdir}\security.properties.READ_ME.rtf</origin>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>tip</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </copyFile>
+        <writeFile>
+            <path>${securityConfigTomcatLocation}\security.properties</path>
+            <text>
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = FALSE
+THIRD_PARTY_AUTHENTICATION = FALSE
+SAML_AUTHENTICATION = TRUE
+
+#Uncomment below line and enter URL if third party authentication is enabled
+#THIRD_PARTY_AUTHENTICATION_URL = http://yourdomain.com/login.html
+</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>saml</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <writeFile>
+            <path>${securityConfigTomcatLocation}\security.properties</path>
+            <text>
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = FALSE
+THIRD_PARTY_AUTHENTICATION = TRUE
+SAML_AUTHENTICATION = FALSE
+
+#Uncomment below line and enter URL if third party authentication is enabled
+THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
+</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>thirdparty</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <writeFile>
+            <path>${warFileAndInstructionDumpPath}\security.properties</path>
+            <text>
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = FALSE
+THIRD_PARTY_AUTHENTICATION = TRUE
+SAML_AUTHENTICATION = FALSE
+
+#Uncomment below line and enter URL if third party authentication is enabled
+THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
+</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>thirdparty</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <writeFile>
+            <path>${warFileAndInstructionDumpPath}\security.properties</path>
+            <text>
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = FALSE
+THIRD_PARTY_AUTHENTICATION = FALSE
+SAML_AUTHENTICATION = TRUE
+
+#Uncomment below line and enter URL if third party authentication is enabled
+#THIRD_PARTY_AUTHENTICATION_URL = http://example.com/
+</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>saml</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <writeFile>
+            <path>${warFileDumpPath}\security.properties</path>
+            <text>
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = FALSE
+THIRD_PARTY_AUTHENTICATION = FALSE
+SAML_AUTHENTICATION = TRUE
+
+#Uncomment below line and enter URL if third party authentication is enabled
+#THIRD_PARTY_AUTHENTICATION_URL = http://example.com/
+</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>saml</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <writeFile>
+            <path>${warFileDumpPath}\security.properties</path>
+            <text>
+#Set authentication provider
+#set 'TRUE' to enable
+#set 'FALSE' to disable
+#Use of only one authentication provider is allowed.
+TIP_AUTHENTICATION = FALSE
+THIRD_PARTY_AUTHENTICATION = TRUE
+SAML_AUTHENTICATION = FALSE
+
+#Uncomment below line and enter URL if third party authentication is enabled
+THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
+</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>thirdparty</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </writeFile>
+        <createDirectory>
+            <path>${catalinaDir}</path>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </createDirectory>
+        <deleteFile>
+            <path>${catalinaDir}\TipQAWeb.xml</path>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </deleteFile>
+        <addTextToFile>
+            <file>${catalinaDir}\TipQAWeb.xml</file>
+            <insertAt>beginning</insertAt>
+            <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;Context docBase="${installdir}\TipQAWeb" path="/TipQAWeb"&gt;
+	&lt;Resource name="jdbc/tipqa"
+		auth="Container"
+		type="javax.sql.DataSource"
+		driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+		url="jdbc:${dbType}://${dbServer}:1433;databaseName=${dbName}"
+		username="${dbUsername}"
+		password="${dbPassword}"
+		maxTotal="50"
+		maxIdle="10"
+		maxWaitMillis="10000"
+		logAbandoned="true"
+		removeAbandonedOnBorrow="true"
+		removeAbandonedTimeout="300" 
+		/&gt;
+&lt;/Context&gt;</text>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>${dbType}</value1>
+                    <value2>sqlserver</value2>
+                </compareValues>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </addTextToFile>
+        <addTextToFile>
+            <file>${catalinaDir}\TipQAWeb.xml</file>
+            <insertAt>beginning</insertAt>
+            <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;Context docBase="${installdir}\TipQAWeb" reloadable="true" path="/TipQAWeb"&gt;
+	&lt;Resource name="jdbc/tipqa"
+		auth="Container"
+		type="javax.sql.DataSource"
+		driverClassName="oracle.jdbc.driver.OracleDriver"
+		url="jdbc:${dbType}:thin:@${dbServer}:1521:${dbName}"
+		username="${dbUsername}"
+		password="${dbPassword}"
+		maxTotal="50"
+		maxIdle="10"
+		maxWaitMillis="10000"
+		logAbandoned="true"
+		removeAbandonedOnBorrow="true"
+		removeAbandonedTimeout="300" 
+		/&gt;
+&lt;/Context&gt;
+</text>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>${dbType}</value1>
+                    <value2>oracle</value2>
+                </compareValues>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </addTextToFile>
+        <deleteFile>
+            <path>${installdir}\apache-tomcat-8.0.26-windows-x64.zip</path>
+        </deleteFile>
+        <deleteFile>
+            <path>${installdir}\weblogic_users_READ_ME.rtf</path>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>weblogic</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </deleteFile>
+        <deleteFile>
+            <path>${installdir}\wildfly_users_READ_ME.rtf</path>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>wildfly</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </deleteFile>
+        <deleteFile>
+            <path>${installdir}\security.properties.READ_ME.rtf</path>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>tip</value1>
+                    <value2>${authenticationProvider}</value2>
+                </compareValues>
+            </ruleList>
+        </deleteFile>
+        <showInfo>
+            <text>The security.properties and instruction file has been placed in the ${installdir} folder.</text>
+            <ruleList>
+                <ruleGroup>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>tip</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </showInfo>
+        <showInfo>
+            <text>The security.properties and instruction file has been placed in the ${tomcatDir}\TipQA folder.</text>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>tomcat</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </showInfo>
+        <showInfo>
+            <text>The installer cannot install the TIPQA Tomcat server on Port 80.  The installer will continue, but use Port 8080 instead.   
+Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat Administrator to change the port if requried after installation is completed.</text>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <text>${tomcatPort}</text>
+                    <value>80</value>
+                </compareText>
+                <isFalse>
+                    <value>${useHttps}</value>
+                </isFalse>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>tomcat</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>greater</logic>
+                    <text>${whatison80}</text>
+                </compareTextLength>
+                <compareTextLength>
+                    <length>0</length>
+                    <logic>greater</logic>
+                    <negate>1</negate>
+                    <text>${tomcatPort2}</text>
+                </compareTextLength>
+            </ruleList>
+        </showInfo>
+        <substitute>
+            <explanation>Set Tomcat Port</explanation>
+            <files>${tomcatDir}\conf\server.xml</files>
+            <type>regexp</type>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <isFalse>
+                    <value>${useHttps}</value>
+                </isFalse>
+            </ruleList>
+            <substitutionList>
+                <substitution>
+                    <pattern>port="8080"</pattern>
+                    <value>port="${tomcatPort}"</value>
+                </substitution>
+            </substitutionList>
+        </substitute>
+        <substitute>
+            <explanation>Setup Tomcat for HTTPS/SSL</explanation>
+            <files>${tomcatDir}\conf\server.xml</files>
+            <type>regexp</type>
+            <onErrorActionList>
+                <showInfo>
+                    <text>Error setting up HTTPS on Tomcat.</text>
+                </showInfo>
+            </onErrorActionList>
+            <ruleList>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+            <substitutionList>
+                <substitution>
+                    <pattern>port="8080" protocol="HTTP/1.1"</pattern>
+                    <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="JKS" keystorePass="${keyStorePassword}"</value>
+                </substitution>
+                <substitution>
+                    <pattern>connectionTimeout="20000"</pattern>
+                    <value></value>
+                </substitution>
+                <substitution>
+                    <pattern>redirectPort="8443"</pattern>
+                    <value></value>
+                </substitution>
+            </substitutionList>
+        </substitute>
+        <substitute>
+            <explanation>Setup Tomcat for HSTS</explanation>
+            <files>${tomcatDir}\conf\web.xml</files>
+            <type>regexp</type>
+            <onErrorActionList>
+                <showInfo>
+                    <text>Error setting up HSTS on Tomcat.</text>
+                </showInfo>
+            </onErrorActionList>
+            <ruleList>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+                <isTrue>
+                    <value>${useHsts}</value>
+                </isTrue>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+            <substitutionList>
+                <substitution>
+                    <pattern>&lt;/web-app&gt;</pattern>
+                    <value>
+
+&lt;security-constraint&gt;
+&lt;web-resource-collection&gt;
+&lt;web-resource-name&gt;Entire Application&lt;/web-resource-name&gt;
+&lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+&lt;/web-resource-collection&gt;
+&lt;user-data-constraint&gt;
+&lt;transport-guarantee&gt;CONFIDENTIAL&lt;/transport-guarantee&gt;
+&lt;/user-data-constraint&gt;
+&lt;/security-constraint&gt;
+&lt;/web-app&gt;
+</value>
+                </substitution>
+            </substitutionList>
+        </substitute>
+        <substitute>
+            <explanation>Listen to redirect non secure port to sec</explanation>
+            <files>${tomcatDir}\conf\server.xml</files>
+            <type>regexp</type>
+            <onErrorActionList>
+                <showInfo>
+                    <text>Error setting up non secure port listner on Tomcat.</text>
+                </showInfo>
+            </onErrorActionList>
+            <ruleList>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+                <isTrue>
+                    <value>${useHsts}</value>
+                </isTrue>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+            <substitutionList>
+                <substitution>
+                    <pattern>&lt;Service name="Catalina"&gt;</pattern>
+                    <value>
+&lt;Service name="Catalina"&gt;
+&lt;Connector port="80" maxHttpHeaderSize="8192"
+               maxThreads="150" minSpareThreads="25" maxSpareThreads="75"
+               enableLookups="false" redirectPort="${sslPort}" acceptCount="100"
+               connectionTimeout="20000" disableUploadTimeout="true" /&gt;
+</value>
+                </substitution>
+            </substitutionList>
+        </substitute>
+        <runProgram>
+            <program>${tomcatDir}\bin\service.bat</program>
+            <programArguments>install TIPQASFSAppServer</programArguments>
+            <runAs>administrator</runAs>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </runProgram>
+        <startWindowsService>
+            <delay>15000</delay>
+            <displayName></displayName>
+            <serviceName>TIPQASFSAppServer</serviceName>
+            <onErrorActionList>
+                <showWarning>
+                    <text>The TIPQA SFS windows service could not start.   Please verify the Java 8 installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
+
+Environment Variable JRE_HOME = ${env(JRE_HOME)}
+Environment Variable JAVA_HOME = ${env(JAVA_HOME)}
+The installer found Java at = ${javaw_executable}</text>
+                </showWarning>
+                <exit>
+                    <exitCode>2</exitCode>
+                </exit>
+            </onErrorActionList>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </startWindowsService>
+        <actionGroup>
+            <explanation>Just Dump the War File and Instruction Documents</explanation>
+            <actionList>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\TipQAWeb.war</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileAndInstructionDumpPath}\</destination>
+                    <origin>${installdir}\TipQAWeb.war</origin>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>wildfly</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>weblogic</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileDumpPath}\</destination>
+                    <origin>${installdir}\security.properties.READ_ME.rtf</origin>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>none</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <negate>1</negate>
+                                    <value1>tip</value1>
+                                    <value2>${authenticationProvider}</value2>
+                                </compareValues>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileAndInstructionDumpPath}\</destination>
+                    <origin>${installdir}\security.properties.READ_ME.rtf</origin>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <text>tip</text>
+                            <value>${authenticationProvider}</value>
+                        </compareText>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileAndInstructionDumpPath}\</destination>
+                    <origin>${installdir}\weblogic_users_READ_ME.rtf</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>weblogic</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <copyFile>
+                    <destination>${warFileAndInstructionDumpPath}\</destination>
+                    <origin>${installdir}\wildfly_users_READ_ME.rtf</origin>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>wildfly</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </copyFile>
+                <deleteFile>
+                    <path>${installDir}</path>
+                </deleteFile>
+                <showInfo>
+                    <text>The TipQAWeb.war file has been placed in the ${warFileDumpPath} folder.</text>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </showInfo>
+                <showInfo>
+                    <text>The TipQAWeb.war file and custom installation instructions have been placed in the ${warFileAndInstructionDumpPath} folder.</text>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                            <ruleList>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>wildfly</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                                <compareValues>
+                                    <logic>equals</logic>
+                                    <value1>weblogic</value1>
+                                    <value2>${autoInstall}</value2>
+                                </compareValues>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </showInfo>
+                <exit/>
+            </actionList>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>tomcat</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </actionGroup>
+    </postInstallationActionList>
+    <preUninstallationActionList>
+        <stopWindowsService>
+            <delay>15000</delay>
+            <displayName>TIPQASFSAppServer</displayName>
+            <serviceName>TIPQASFSAppServer</serviceName>
+            <ruleList>
+                <windowsServiceTest>
+                    <condition>exists</condition>
+                    <service>TIPQASFSAppServer</service>
+                </windowsServiceTest>
+            </ruleList>
+        </stopWindowsService>
+        <deleteWindowsService>
+            <displayName>TIPQASFSAppServer</displayName>
+            <serviceName>TIPQASFSAppServer</serviceName>
+            <ruleList>
+                <windowsServiceTest>
+                    <condition>exists</condition>
+                    <service>TIPQASFSAppServer</service>
+                </windowsServiceTest>
+            </ruleList>
+        </deleteWindowsService>
+    </preUninstallationActionList>
+    <postUninstallationActionList>
+        <deleteFile>
+            <path>${catalinaDir}\TipQAWeb.xml</path>
+        </deleteFile>
+        <deleteFile>
+            <path>${tomcatDir}\webapps\TipQAWeb</path>
+        </deleteFile>
+        <deleteFile>
+            <path>${tomcatDir}\TipQA\security.properties.READ_ME.rtf</path>
+        </deleteFile>
+        <deleteFile>
+            <path>${tomcatDir}\TipQA\security.properties</path>
+        </deleteFile>
+        <deleteFile>
+            <path>${installDir}</path>
+        </deleteFile>
+    </postUninstallationActionList>
+    <enableDebugger>1</enableDebugger>
+    <enableRollback>1</enableRollback>
+    <enableTimestamp>1</enableTimestamp>
+    <productDisplayIcon>sfs_installation_root/icon/TIPQA.ico</productDisplayIcon>
+    <requireInstallationByRootUser>1</requireInstallationByRootUser>
+    <saveRelativePaths>1</saveRelativePaths>
+    <vendor>TIP Technologies, Inc.</vendor>
+    <windows64bitMode>1</windows64bitMode>
+    <windowsExecutableIcon>sfs_installation_root/icon/TIPQA.ico</windowsExecutableIcon>
+    <windowsUninstallerExecutableIcon>sfs_installation_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
+    <finalPageActionList>
+        <showText>
+            <progressText>How to Launch TIPQA SFS</progressText>
+            <text>TIPQA SFS has been installed.  To start TIPQA SFS on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html</text>
+            <title>Run TIPQA SFS</title>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <text>443</text>
+                    <value>${sslPort}</value>
+                </compareText>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+            </ruleList>
+        </showText>
+        <showText>
+            <progressText>How to Launch TIPQA SFS</progressText>
+            <text>TIPQA Web has been installed.  To start TIPQA Web on this computer use this URL:  https://localhost/TipQAWeb/views/home.html</text>
+            <title>Run TIPQA SFS</title>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>443</text>
+                    <value>${sslPort}</value>
+                </compareText>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+            </ruleList>
+        </showText>
+        <showText>
+            <progressText>How to Launch TIPQA SFS</progressText>
+            <text>TIPQA SFS has been installed.  To start TIPQA SFS on this computer use this URL:  http://localhost/TipQAWeb/views/home.html</text>
+            <title>Run TIPQA SFS</title>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>80</text>
+                    <value>${tomcatPort}</value>
+                </compareText>
+                <isFalse>
+                    <value>${useHttps}</value>
+                </isFalse>
+            </ruleList>
+        </showText>
+        <showText>
+            <progressText>How to Launch TIPQA SFS</progressText>
+            <text>TIPQA SFS has been installed.  To start TIPQA SFS on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html</text>
+            <title>Run TIPQA SFS</title>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <text>80</text>
+                    <value>${tomcatPort}</value>
+                </compareText>
+                <isFalse>
+                    <value>${useHttps}</value>
+                </isFalse>
+            </ruleList>
+        </showText>
+    </finalPageActionList>
+    <parameterList>
+        <choiceParameter>
+            <name>autoInstall</name>
+            <title>Installation Method</title>
+            <description></description>
+            <explanation></explanation>
+            <value></value>
+            <default>complete</default>
+            <allowEmptyValue>1</allowEmptyValue>
+            <displayType>radiobuttons</displayType>
+            <ordering>default</ordering>
+            <width>40</width>
+            <optionList>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>Complete Installation(Includes Web Server)</text>
+                    <value>complete</value>
+                </option>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>Install onto an existing Apache Tomcat server</text>
+                    <value>tomcat</value>
+                </option>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>Install onto an existing WildFly server</text>
+                    <value>wildfly</value>
+                </option>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>Install onto an existing Oracle WebLogic server</text>
+                    <value>weblogic</value>
+                </option>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>Save the war file to the filesystem</text>
+                    <value>none</value>
+                </option>
+            </optionList>
+        </choiceParameter>
+        <directoryParameter>
+            <name>tomcatDir</name>
+            <title>Choose Tomcat directory</title>
+            <description>Tomcat Directory</description>
+            <explanation>Please choose an existing Tomcat directory.</explanation>
+            <value></value>
+            <default></default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <insertAfter>useExistingTomcat</insertAfter>
+            <mustBeWritable>1</mustBeWritable>
+            <mustExist>1</mustExist>
+            <width>40</width>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>tomcat</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </directoryParameter>
+        <directoryParameter>
+            <name>warFileAndInstructionDumpPath</name>
+            <title>Select a folder</title>
+            <description></description>
+            <explanation>Choose a folder to save the WAR file and TIPQA SFS installation instruction for existing web server</explanation>
+            <value></value>
+            <default>${windows_folder_desktopdirectory}</default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <mustBeWritable>1</mustBeWritable>
+            <mustExist>1</mustExist>
+            <width>40</width>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>wildfly</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>weblogic</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </directoryParameter>
+        <directoryParameter>
+            <name>warFileDumpPath</name>
+            <title>Choose a folder to save the WAR file.</title>
+            <description></description>
+            <explanation></explanation>
+            <value></value>
+            <default>${windows_folder_desktopdirectory}</default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <insertAfter>webServerName</insertAfter>
+            <mustBeWritable>1</mustBeWritable>
+            <mustExist>1</mustExist>
+            <width>40</width>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </directoryParameter>
+        <directoryParameter>
+            <name>installdir</name>
+            <description>Installer.Parameter.installdir.description</description>
+            <explanation>Installer.Parameter.installdir.explanation</explanation>
+            <value></value>
+            <default>${platform_install_prefix}/TIP Technologies, Inc/${product_shortname}</default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <cliOptionName>prefix</cliOptionName>
+            <insertAfter>autoInstall</insertAfter>
+            <mustBeWritable>1</mustBeWritable>
+            <mustExist>0</mustExist>
+            <width>40</width>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </directoryParameter>
+        <parameterGroup>
+            <name>DatabaseSetup</name>
+            <title>Database Options</title>
+            <explanation>Please enter the connection credentials to your TIPQA Database.</explanation>
+            <value></value>
+            <default></default>
+            <parameterList>
+                <choiceParameter>
+                    <name>dbType</name>
+                    <description>Database Type</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <displayType>combobox</displayType>
+                    <ordering>default</ordering>
+                    <width>40</width>
+                    <optionList>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>SQL Server</text>
+                            <value>sqlserver</value>
+                        </option>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>Oracle</text>
+                            <value>oracle</value>
+                        </option>
+                    </optionList>
+                </choiceParameter>
+                <stringParameter>
+                    <name>dbServer</name>
+                    <description>Database Server</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <stringParameter>
+                    <name>dbName</name>
+                    <description>Database Name</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <stringParameter>
+                    <name>dbUsername</name>
+                    <description>Database User</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                </stringParameter>
+                <passwordParameter>
+                    <name>dbPassword</name>
+                    <description>Database Password</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>0</allowEmptyValue>
+                    <askForConfirmation>0</askForConfirmation>
+                    <descriptionRetype></descriptionRetype>
+                    <width>20</width>
+                </passwordParameter>
+            </parameterList>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </parameterGroup>
+        <booleanParameter>
+            <name>useHttps</name>
+            <title>Use HTTPS Access?</title>
+            <description>Please choose if you want to setup HTTPS access</description>
+            <explanation></explanation>
+            <value></value>
+            <default>False</default>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <compareText>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <text>tomcat</text>
+                    <value>${autoInstall}</value>
+                </compareText>
+            </ruleList>
+        </booleanParameter>
+        <parameterGroup>
+            <name>sslSetup</name>
+            <title>HTTPS (SSL) Setup Parameters</title>
+            <explanation></explanation>
+            <value></value>
+            <default></default>
+            <parameterList>
+                <stringParameter>
+                    <name>sslPort</name>
+                    <title>HTTPS Port</title>
+                    <description>HTTPS Port Number</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default>443</default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>20</width>
+                </stringParameter>
+                <passwordParameter>
+                    <name>keyStorePassword</name>
+                    <title>Keystore Password</title>
+                    <description>Password for the SSL Certification Key Store</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>0</allowEmptyValue>
+                    <askForConfirmation>0</askForConfirmation>
+                    <descriptionRetype></descriptionRetype>
+                    <width>20</width>
+                </passwordParameter>
+                <fileParameter>
+                    <name>sslKeyStorePath</name>
+                    <title>Certification Key Store</title>
+                    <description>Location of the Certification Key Store</description>
+                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIPQA SFS</explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>0</allowEmptyValue>
+                    <mustBeWritable>0</mustBeWritable>
+                    <mustExist>1</mustExist>
+                    <width>20</width>
+                </fileParameter>
+            </parameterList>
+            <ruleList>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+            </ruleList>
+        </parameterGroup>
+        <booleanParameter>
+            <name>useHsts</name>
+            <title>Do you want to use HSTS?</title>
+            <description>Please choose if you want to setup HTTP Strict Transport Security</description>
+            <explanation></explanation>
+            <value></value>
+            <default>False</default>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+                <compareText>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <text>tomcat</text>
+                    <value>${autoInstall}</value>
+                </compareText>
+                <isTrue>
+                    <value>${useHttps}</value>
+                </isTrue>
+            </ruleList>
+        </booleanParameter>
+        <stringParameter>
+            <name>tomcatPort2</name>
+            <title>Port Number</title>
+            <description></description>
+            <explanation>Enter Port Number from 1025 through 49151</explanation>
+            <value></value>
+            <default></default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <insertAfter>useHttps</insertAfter>
+            <insertBefore>authenticationProvider</insertBefore>
+            <width>5</width>
+            <ruleList>
+                <isFalse>
+                    <value>${useHttps}</value>
+                </isFalse>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>complete</text>
+                    <value>${autoInstall}</value>
+                </compareText>
+                <portTest>
+                    <condition>cannot_bind</condition>
+                    <port>80</port>
+                </portTest>
+                <portTest>
+                    <condition>cannot_bind</condition>
+                    <port>8080</port>
+                </portTest>
+            </ruleList>
+        </stringParameter>
+        <stringParameter>
+            <name>customTomcatPort</name>
+            <title>Port Number</title>
+            <description></description>
+            <explanation>Which port are you using in existing Tomcat?</explanation>
+            <value></value>
+            <default>8080</default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <width>7</width>
+            <ruleList>
+                <compareText>
+                    <logic>equals</logic>
+                    <text>tomcat</text>
+                    <value>${autoInstall}</value>
+                </compareText>
+                <compareText>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <text>complete</text>
+                    <value>${autoInstall}</value>
+                </compareText>
+            </ruleList>
+        </stringParameter>
+        <choiceParameter>
+            <name>authenticationProvider</name>
+            <title>Choose Authentication Method</title>
+            <description></description>
+            <explanation></explanation>
+            <value></value>
+            <default>tip</default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <displayType>radiobuttons</displayType>
+            <insertBefore>warFileAndInstructionDumpPath</insertBefore>
+            <ordering>default</ordering>
+            <width>40</width>
+            <optionList>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>Tip Authentication</text>
+                    <value>tip</value>
+                </option>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>SAML Authentication</text>
+                    <value>saml</value>
+                </option>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>Third Party Authentication</text>
+                    <value>thirdparty</value>
+                </option>
+            </optionList>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tip</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>saml</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>thirdparty</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>none</value1>
+                            <value2>${authenticationProvider}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+            </ruleList>
+        </choiceParameter>
+        <stringParameter>
+            <name>thirdPartyUrl</name>
+            <title>Enter Third Party Authentication URL</title>
+            <description></description>
+            <explanation>Example: http://yourdomain.com/login.html</explanation>
+            <value></value>
+            <default></default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <insertAfter>authenticationProvider</insertAfter>
+            <width>40</width>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>thirdparty</value1>
+                    <value2>${authenticationProvider}</value2>
+                </compareValues>
+            </ruleList>
+        </stringParameter>
+    </parameterList>
+</project>
+
