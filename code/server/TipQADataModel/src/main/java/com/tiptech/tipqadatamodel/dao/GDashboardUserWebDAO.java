@@ -15,6 +15,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
+import org.hibernate.criterion.Order;
 
 /**
  *
@@ -42,7 +43,7 @@ public class GDashboardUserWebDAO extends BaseDAO {
         } else {
             cr.add(Restrictions.and(Restrictions.eq("itemId", itemId)));
         }
-
+        cr.addOrder(Order.asc("snapshotDatetime"));
         return cr.list();
     }
 

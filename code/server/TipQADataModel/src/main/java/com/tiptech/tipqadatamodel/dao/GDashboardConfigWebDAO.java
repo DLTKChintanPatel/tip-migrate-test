@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -206,8 +207,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         }
 
 	public boolean updateUserQuery(DashboardQueryDTO query, String loginId, long getgDashboardConfigWebPk) {
-            GDashboardConfigWeb gDashboardConfigWeb = new GDashboardConfigWeb();
-            gDashboardConfigWeb.setgDashboardConfigWebPk(getgDashboardConfigWebPk);
+            GDashboardConfigWeb gDashboardConfigWeb = getQuery(getgDashboardConfigWebPk);
             gDashboardConfigWeb.setItemId(query.getQueryId());
 //		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
 //		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
@@ -255,6 +255,20 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             LOGGER.error(e);
         }
         return null;
+    }
+    
+    public List<GDashboardConfigWeb> getScheduledJobs() {
+        Session session = sessionFactory.getCurrentSession();
+        try {
+            
+            LOGGER.info("Getting jobs scheduled later than.. " + Calendar.getInstance().getTime());
+            Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
+                                .add(Restrictions.gt("nextStartTime", Calendar.getInstance().getTime()));
+            return cr.list();
+        } catch (Exception e) {
+            LOGGER.error("Error fetching scheduled jobs", e);
+        }
+        return Lists.newArrayList();
     }
     
 }   

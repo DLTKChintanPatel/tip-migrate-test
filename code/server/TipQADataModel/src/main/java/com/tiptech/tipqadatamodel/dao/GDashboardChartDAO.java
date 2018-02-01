@@ -70,12 +70,17 @@ public class GDashboardChartDAO extends BaseDAO {
         }
         
         sql.append(", dateModified = :dateModified");
-        sql.append(" WHERE chartId = :chartId AND whoModified = :loginId");
+        sql.append(" WHERE gDashboardChartPK = :chartId AND whoModified = :loginId");
         Query query = session.createQuery(sql.toString());
         query.setParameter("chartId", chartId);
         query.setParameter("loginId", loginId);
         query.setParameter("dateModified",utilDAO.getDBCurrentDate());
-        return query.executeUpdate() > 0;
+        try {
+            return query.executeUpdate() > 0;
+        } catch (Exception e) {
+            LOGGER.error("Exception updating dashboard chart table", e);
+        }
+        return false;
     }
 
     public List<GDashboardChart> getInternalCharts(String loginId) {
