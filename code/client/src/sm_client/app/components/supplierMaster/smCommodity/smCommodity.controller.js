@@ -11,6 +11,7 @@ class SmCommodityController extends SupplierMasterController {
         
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.stateName = $state.current.name;
         this.smCommodityService = smCommodityService;
         this.smCommodityGridContainer = 'smCommodityGridContainer';
         this.smCommodityGenericName = this.enums.SUPPLIER_MASTER_COMMODITY_GENERIC_NAME;
@@ -20,8 +21,8 @@ class SmCommodityController extends SupplierMasterController {
         this.currentIndex = 0;
         this.smDomainData =  {};
         this.smDomainData.smLine =  {};
-        this.gridCanEdit = true;
-        this.isSmCommodityViewOnly = false;
+        this.isSmCommodityViewOnly = this.domain.getSupplierReadOnly();
+        this.gridCanEdit = !this.isSmCommodityViewOnly;
         this.comodityCodeList = [];
         this.supplierStatusList1 = [];
         this.smCommodityGridData = []
@@ -32,7 +33,21 @@ class SmCommodityController extends SupplierMasterController {
         let self = this;                
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
-                self.loadSMCommodityGrid();    
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmCommodityViewOnly = false;
+                self.gridCanEdit = true;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            self.loadSMCommodityGrid();    
                 //self.domain.currentSupplierNumber = self.smCommodityGridData[0].supplierNumber;           
            });  
 

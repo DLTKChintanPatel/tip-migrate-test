@@ -23,15 +23,15 @@ class SmListController extends SupplierMasterController {
                 self.smSupplierRecoveryGridConfig = self.getListGridConfig(self.vari);
             });
         }
-        this.smSupplierRecoverygridCanEdit = true;
         this.isSmSuppRecoveryViewOnly = false;
-
+        this.smSupplierRecoverygridCanEdit = true;
+        
         if (this.domain.getSMList().length > 0) {
             this.smSupplierRecoveryGridData = this.domain.getSMList();
         } else {
             this.loadSMListGrid();
         }
-        this.activate();
+        this.activate(); 
     }
 
     activate() {

@@ -523,7 +523,7 @@ class NcApprovalsController extends NonconformanceController {
         this.ApprPassword = null;
     }
 
-    cleanup(eventType) {  
+    cleanup(eventType, event) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch(eventType) {

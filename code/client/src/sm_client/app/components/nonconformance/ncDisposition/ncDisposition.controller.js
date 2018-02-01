@@ -1801,7 +1801,7 @@ class ncDispositionController extends NonconformanceController {
     //     return date;
     // }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.ncRecord) {

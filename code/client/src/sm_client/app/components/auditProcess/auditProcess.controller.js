@@ -124,7 +124,7 @@ class AuditProcessController extends ComponentController{
 
     schedulingAllowed(){
         let allowScheduling = false;
-        if(!this.isAmSchedulingDisable && this.domain.getAuditList().length > 0){
+        if(this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && this.domain.getAuditList().length > 0){
             allowScheduling = true;
         }
         return allowScheduling;
@@ -239,6 +239,7 @@ class AuditProcessController extends ComponentController{
 
     amTypeSelectOkClick(){
 
+        this.unlockAudit();
         let dataGrid = getGridInstance(this.amTypeListGridContainer);
         let selectedRow = dataGrid.getSelectedRowsData();
 
@@ -297,16 +298,26 @@ class AuditProcessController extends ComponentController{
         }
 
         this.setHeaderInfo(header, this.Scope);
-        
+        this.domain.isFromUIConfiguration = false
         this.domain.setAuditIdentificationParams(newAuditParams);
         this.$state.go('app.auditprocess.auditidentification', newAuditParams, {reload:true});
         // this.$state.go('app.auditprocess.auditidentification', newAuditParams);
 
     }
+    //unlockAudit
+    unlockAudit(){
+        let params = {
+            amSn: this.domain.getSelectedListRow().amsn,
+            businessUnit: this.domain.getSelectedListRow().businessUnit,
+            loginId: this.userData.loginId
+        }
+        this.auditProcessService.unlockAudit(params);
+    }
 
     //navigation
     prevRecord(){
         if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex > 0){
+            this.unlockAudit();
             this.domain.currentAuditRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
@@ -315,6 +326,7 @@ class AuditProcessController extends ComponentController{
 
     nextRecord(){
         if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentAuditRecordIndex < this.domain.currentGridResults.length-1){
+            this.unlockAudit();
             this.domain.currentAuditRecordIndex++;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
@@ -324,6 +336,7 @@ class AuditProcessController extends ComponentController{
 
     firstRecord(){
         if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1){
+            this.unlockAudit();
             this.domain.currentAuditRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');;
@@ -333,6 +346,7 @@ class AuditProcessController extends ComponentController{
 
     lastRecord(){
         if(this.domain.currentGridResults && this.domain.currentGridResults.length > 1){
+            this.unlockAudit();
             this.domain.currentAuditRecordIndex = this.domain.currentGridResults.length-1;
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
@@ -466,7 +480,7 @@ class AuditProcessController extends ComponentController{
     }
 
     cancelChanges(){
-        this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex]);
+        this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
         this.scope.$broadcast('AM_RECORD_CHANGED');
     }
 
@@ -487,6 +501,8 @@ class AuditProcessController extends ComponentController{
         let date = new Date(strDate);
         return date;
     }
+
+
 }
 
 export default AuditProcessController;

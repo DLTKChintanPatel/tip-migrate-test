@@ -1494,7 +1494,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncSupplier = supplierRowData.supplierNumber
     }
 
-    cleanup(eventType) {  
+    cleanup(eventType, event) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.ncRecord) {
