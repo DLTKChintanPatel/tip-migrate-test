@@ -94,7 +94,7 @@
                     <icon class="fa fa-refresh"></icon>   
                 </a>
                 <!-- <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin || (this.userData.restrictSupplier == null && !item.isCreatedByAdmin)"> -->
-                <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin || (this.userData.restrictSupplier == null)">
+                <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin || !vm.userData.isSupplier">
                     <icon class="fa fa-times"></icon>   
                 </a>
                 <!-- <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.queryId">
