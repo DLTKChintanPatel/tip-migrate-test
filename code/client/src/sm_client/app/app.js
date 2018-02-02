@@ -9,12 +9,12 @@ import lodash from 'lodash';
 import $log from 'hlog';
 import Grid from './components/grid/grid';
 import domain from './components/woList/wolist.domain';
-//import 'angularjs-dropdown-multiselect';
+import 'angularjs-dropdown-multiselect';
 
 let appModule = angular.module('app', [
 	'ui.router','ngStorage','ui.bootstrap','grid',
 	Common.name,
-//    'angularjs-dropdown-multiselect',
+   'angularjs-dropdown-multiselect',
 	Components.name
 ]).factory('domain', domain.factory)
 // .config(function($urlRouterProvider){
@@ -98,8 +98,8 @@ let appModule = angular.module('app', [
 		/**
 		 * For GE, remove the base URL and leave it blank
 		 */
-        restServiceProvider.setBaseUrl('http://localhost:8080'); 
-        restServiceProvider.setApiPath('/TipQAWeb/');
+        restServiceProvider.setBaseUrl(''); 
+        restServiceProvider.setApiPath('/TipQAWebSQM/');
     })
     .config(['$httpProvider', ConfigureHttpProvider])
 
