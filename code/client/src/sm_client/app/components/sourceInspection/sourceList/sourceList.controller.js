@@ -171,6 +171,7 @@ class SourceListController extends SourceInspectionController {
                     if(this.supplierLength == 1){
                         this.supplier = this.userData.suppliers[0];
                         this.updateSiteCode();
+                        this.siteCode = this.siteCodeList[0];
                     }
                     this.siConfigData = data.riSetup;
                     this.domain.setSiConfig(this.siConfigData);
@@ -207,8 +208,12 @@ class SourceListController extends SourceInspectionController {
     populateFields(){
         if(!this.siPoLineLock && this.poNumber != null  && this.poLineNumber != null){
             this.populateData();
+            // this.countAvailableQty(); 
+            // this.inspQty = this.availableQty;
         }else if(this.siPoLineLock && this.poNumber != null){
-            this.populateData();
+            this.populateData(); 
+            // this.countAvailableQty();
+            // this.inspQty = this.availableQty;
         }
 
     }
@@ -261,7 +266,7 @@ class SourceListController extends SourceInspectionController {
         
     }
 
-    // validateInspQty(inspQty){
+    // countAvailableQty(){    
     //     this.siPoRecord = this.domain.getPORecord();
     //     this.createdQty = 0;
     //     this.invalidInput = false;
@@ -273,8 +278,12 @@ class SourceListController extends SourceInspectionController {
     //         }
         
     //     }     
-    //     this.inspectionQty = "100"; // TODO need to update this.siPoRecord.revision;
+    //     this.inspectionQty = this.siPoRecord.revision;
     //     this.availableQty = this.inspectionQty - this.createdQty;
+    // }
+
+    // validateInspQty(inspQty){
+    //     this.countAvailableQty();
     //     if(this.availableQty < 0){
     //         this.zeroQty = true;
     //         this.invalidInput = true;

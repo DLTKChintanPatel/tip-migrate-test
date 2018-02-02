@@ -70,7 +70,7 @@
                                 </div>
                                 <div class="col-sm-8" ng-if="!vm.internalUser">
                                     <div ng-if="vm.supplierLength == 1">
-                                        <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList"></select> 
+                                        <input  type="text" class="form-control" ng-model="vm.siteCode"> 
                                         <br/>
                                     </div>
                                     <div ng-if="vm.supplierLength > 1">
