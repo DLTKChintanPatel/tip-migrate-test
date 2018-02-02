@@ -40,7 +40,8 @@ public class UserInfo implements Serializable {
     private String deptResp;
     private AcSecurityGroup consolidatedSecurityGroup;
     private List suppliers;
-    
+    private boolean supplierLogin;
+
     final static Logger logger = LogManager.getLogger(UserInfo.class);
     
     public boolean isIsAuthenticated() {
@@ -169,6 +170,14 @@ public class UserInfo implements Serializable {
 
     public void setSuppliers(List suppliers) {
         this.suppliers = suppliers;
+    }
+
+    public boolean isSupplierLogin() {
+        return supplierLogin;
+    }
+
+    public void setIsSupplierLogin(boolean isSupplierLogin) {
+        this.supplierLogin = isSupplierLogin;
     }
 
     @Override

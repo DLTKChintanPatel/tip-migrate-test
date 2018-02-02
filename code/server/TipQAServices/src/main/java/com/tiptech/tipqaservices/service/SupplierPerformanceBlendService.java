@@ -90,57 +90,248 @@ public class SupplierPerformanceBlendService {
         
         return blendRateList;
     }
-
-    private void setBlendRate(SpBlendRate blendRate, SupplierRating vendorBlend) {
-        
+    
+    private void setRIDeliveryBlendRates(SpBlendRate blendRate, SupplierRating vendorBlend) {
         //RiDelivery
         SpDelivery riDelPc = blendRate.getRiDelivery().getDeliveryPieces();
+
+        if (vendorBlend.getPiecesTotal() != null) {
+            if (riDelPc.getQtyTotal() != null) {
+                riDelPc.setQtyTotal(riDelPc.getQtyTotal().add(vendorBlend.getPiecesTotal()));
+            } else {
+                riDelPc.setQtyTotal(vendorBlend.getPiecesTotal());
+            }
+        }
+
+        if (vendorBlend.getPiecesEarly() != null) {
+            if (riDelPc.getQtyEarly() != null) {
+                riDelPc.setQtyEarly(riDelPc.getQtyEarly().add(vendorBlend.getPiecesEarly()));
+            } else {
+                riDelPc.setQtyEarly(vendorBlend.getPiecesEarly());
+            }
+        }
+
+        if (vendorBlend.getPiecesLate() != null) {
+            if (riDelPc.getQtyLate() != null) {
+                riDelPc.setQtyLate(riDelPc.getQtyLate().add(vendorBlend.getPiecesLate()));
+            } else {
+                riDelPc.setQtyLate(vendorBlend.getPiecesLate());
+            }
+        }
+
         SpDelivery riDelLot = blendRate.getRiDelivery().getDeliveryLots();
-        riDelPc.setQtyTotal(riDelPc.getQtyTotal().add(vendorBlend.getPiecesTotal()));
-        riDelPc.setQtyEarly(riDelPc.getQtyEarly().add(vendorBlend.getPiecesEarly()));
-        riDelPc.setQtyLate(riDelPc.getQtyLate().add(vendorBlend.getPiecesLate()));
-        riDelLot.setQtyTotal(riDelLot.getQtyTotal().add(vendorBlend.getLotTotal()));
-        riDelLot.setQtyEarly(riDelLot.getQtyEarly().add(vendorBlend.getLotEarly()));
-        riDelLot.setQtyLate(riDelLot.getQtyLate().add(vendorBlend.getLotLate()));
-        
+
+        if (vendorBlend.getLotTotal() != null) {
+            if (riDelPc.getQtyTotal() != null) {
+                riDelLot.setQtyTotal(riDelLot.getQtyTotal().add(vendorBlend.getLotTotal()));
+            } else {
+                riDelPc.setQtyTotal(vendorBlend.getLotTotal());
+            }
+        }
+
+        if (vendorBlend.getLotEarly() != null) {
+            if (riDelPc.getQtyEarly() != null) {
+                riDelLot.setQtyEarly(riDelLot.getQtyEarly().add(vendorBlend.getLotEarly()));
+            } else {
+                riDelPc.setQtyEarly(vendorBlend.getLotEarly());
+            }
+        }
+
+        if (vendorBlend.getLotLate() != null) {
+            if (riDelPc.getQtyLate() != null) {
+                riDelLot.setQtyLate(riDelLot.getQtyLate().add(vendorBlend.getLotLate()));
+            } else {
+                riDelPc.setQtyLate(vendorBlend.getLotLate());
+            }
+        }
+    }
+
+    private void setRIQualityBlendRate(SpRIQuality riQual, SupplierRating vendorBlend) {
         //RiQuality
-        SpRIQuality riQual = blendRate.getRiQuality();
+
         SpQuality riQualPcs = riQual.getQualityPieces();
+
+        if (vendorBlend.getPiecesAccept() != null) {
+            if (riQualPcs.getQtyAccepted() != null) {
+                riQualPcs.setQtyAccepted(riQualPcs.getQtyAccepted().add(vendorBlend.getPiecesAccept()));
+            } else {
+                riQualPcs.setQtyAccepted(vendorBlend.getPiecesAccept());
+            }
+        }
+
+        if (vendorBlend.getPiecesReject() != null) {
+            if (riQualPcs.getQtyRejected() != null) {
+                riQualPcs.setQtyRejected(riQualPcs.getQtyRejected().add(vendorBlend.getPiecesReject()));
+            } else {
+                riQualPcs.setQtyRejected(vendorBlend.getPiecesReject());
+            }
+        }
         SpQuality riQualLot = riQual.getQualityLots();
-        riQualPcs.setQtyAccepted(riQualPcs.getQtyAccepted().add(vendorBlend.getPiecesAccept()));
-        riQualPcs.setQtyRejected(riQualPcs.getQtyRejected().add(vendorBlend.getPiecesReject()));
-        riQualLot.setQtyAccepted(riQualLot.getQtyAccepted().add(vendorBlend.getLotAccept()));
-        riQualLot.setQtyRejected(riQualLot.getQtyRejected().add(vendorBlend.getLotReject()));
 
+        if (vendorBlend.getLotAccept() != null) {
+            if (riQualLot.getQtyAccepted() != null) {
+                riQualLot.setQtyAccepted(riQualLot.getQtyAccepted().add(vendorBlend.getLotAccept()));
+            } else {
+                riQualLot.setQtyAccepted(vendorBlend.getLotAccept());
+            }
+        }
+
+        if (vendorBlend.getLotReject() != null) {
+            if (riQualLot.getQtyRejected() != null) {
+                riQualLot.setQtyRejected(riQualLot.getQtyRejected().add(vendorBlend.getLotReject()));
+            } else {
+                riQualLot.setQtyRejected(vendorBlend.getLotReject());
+            }
+        }
+    }
+
+    private void setDPMOValues(SpRIQuality riQual, SupplierRating vendorBlend) {
         //DPMO
-        riQual.setTotalDefects(riQual.getTotalDefects().add(vendorBlend.getTotalDefectQty()));
-        riQual.setTotalOpportunityCount(riQual.getTotalOpportunityCount().add(vendorBlend.getTotalOpportunityCount()));
-        riQual.setTotalQty(riQual.getTotalQty().add(vendorBlend.getTotalReceivingQty()));
+        if (vendorBlend.getTotalDefectQty() != null) {
+            if (riQual.getTotalDefects() != null) {
+                riQual.setTotalDefects(riQual.getTotalDefects().add(vendorBlend.getTotalDefectQty()));
+            } else {
+                riQual.setTotalDefects(vendorBlend.getTotalDefectQty());
+            }
+        }
 
+        if (vendorBlend.getTotalOpportunityCount() != null) {
+            if (riQual.getTotalOpportunityCount() != null) {
+                riQual.setTotalOpportunityCount(riQual.getTotalOpportunityCount().add(vendorBlend.getTotalOpportunityCount()));
+            } else {
+                riQual.setTotalOpportunityCount(vendorBlend.getTotalOpportunityCount());
+            }
+        }
+
+        if (vendorBlend.getTotalReceivingQty() != null) {
+            if (riQual.getTotalQty() != null) {
+                riQual.setTotalQty(riQual.getTotalQty().add(vendorBlend.getTotalReceivingQty()));
+            } else {
+                riQual.setTotalQty(vendorBlend.getTotalReceivingQty());
+            }
+        }
+    }
+
+    private void setPODeliveryBlendRate(SpBlendRate blendRate, SupplierRating vendorBlend) {
         //PoDelivery
         SpxDelivery poDel = blendRate.getPoDelivery().getDeliveryPieces();
-        poDel.setQtyOrdered(poDel.getQtyOrdered().add(vendorBlend.getPoQtyOrdered()));
-        poDel.setQtyTotal(poDel.getQtyTotal().add(vendorBlend.getPoQtyReceived()));
-        poDel.setQtyEarly(poDel.getQtyEarly().add(vendorBlend.getPoQtyEarly()));
-        poDel.setQtyLate(poDel.getQtyLate().add(vendorBlend.getPoQtyLate()));
 
+        if (vendorBlend.getPoQtyOrdered() != null) {
+            if (poDel.getQtyOrdered() != null) {
+                poDel.setQtyOrdered(poDel.getQtyOrdered().add(vendorBlend.getPoQtyOrdered()));
+            } else {
+                poDel.setQtyOrdered(vendorBlend.getPoQtyOrdered());
+            }
+        }
+
+        if (vendorBlend.getPoQtyReceived() != null) {
+            if (poDel.getQtyTotal() != null) {
+                poDel.setQtyTotal(poDel.getQtyTotal().add(vendorBlend.getPoQtyReceived()));
+            } else {
+                poDel.setQtyTotal(vendorBlend.getPoQtyReceived());
+            }
+        }
+
+        if (vendorBlend.getPoQtyEarly() != null) {
+            if (poDel.getQtyEarly() != null) {
+                poDel.setQtyEarly(poDel.getQtyEarly().add(vendorBlend.getPoQtyEarly()));
+            } else {
+                poDel.setQtyEarly(vendorBlend.getPoQtyEarly());
+            }
+        }
+
+        if (vendorBlend.getPoQtyLate() != null) {
+            if (poDel.getQtyLate() != null) {
+                poDel.setQtyLate(poDel.getQtyLate().add(vendorBlend.getPoQtyLate()));
+            } else {
+                poDel.setQtyLate(vendorBlend.getPoQtyLate());
+            }
+        }
+    }
+
+    private void setCABlendRate(SpBlendRate blendRate, SupplierRating vendorBlend) {
         //CA
         SpCaDemerit demerit = blendRate.getCaRate().getDemerit();
-        demerit.setLateAction(demerit.getLateAction().add(vendorBlend.getCaLateAction()));
-        demerit.setTaskPlanLateAction(demerit.getTaskPlanLateAction().add(vendorBlend.getCaTaskPlanLateAction()));
-        demerit.setLateResponse(demerit.getLateResponse().add(vendorBlend.getCaLateResponse()));
-        demerit.setTotalQty(demerit.getQtyTotal().add(vendorBlend.getCaTotal()));
 
+        if (vendorBlend.getCaLateAction() != null) {
+            if (demerit.getLateAction() != null) {
+                demerit.setLateAction(demerit.getLateAction().add(vendorBlend.getCaLateAction()));
+            } else {
+                demerit.setLateAction(vendorBlend.getCaLateAction());
+            }
+        }
+
+        if (vendorBlend.getCaTaskPlanLateAction() != null) {
+            if (demerit.getTaskPlanLateAction() != null) {
+                demerit.setTaskPlanLateAction(demerit.getTaskPlanLateAction().add(vendorBlend.getCaTaskPlanLateAction()));
+            } else {
+                demerit.setTaskPlanLateAction(vendorBlend.getCaTaskPlanLateAction());
+            }
+        }
+
+        if (vendorBlend.getCaLateResponse() != null) {
+            if (demerit.getLateResponse() != null) {
+                demerit.setLateResponse(demerit.getLateResponse().add(vendorBlend.getCaLateResponse()));
+            } else {
+                demerit.setLateResponse(vendorBlend.getCaLateResponse());
+            }
+        }
+
+        if (vendorBlend.getCaTotal() != null) {
+            if (demerit.getQtyTotal() != null) {
+                demerit.setTotalQty(demerit.getQtyTotal().add(vendorBlend.getCaTotal()));
+            } else {
+                demerit.setTotalQty(vendorBlend.getCaTotal());
+            }
+        }
+    }
+
+    private void setNCBlendRate(SpBlendRate blendRate, SupplierRating vendorBlend) {
         //NC
         SpNcRate ncRate = blendRate.getNcRate();
-        ncRate.setNcPcsEval(ncRate.getNcPcsEval().add(vendorBlend.getNcOverallPieces()));
-        ncRate.setNcLotsEval(ncRate.getNcLotsEval().add(vendorBlend.getNcOverallLots()));
 
+        if (vendorBlend.getNcOverallPieces() != null) {
+            if (ncRate.getNcPcsEval() != null) {
+                ncRate.setNcPcsEval(ncRate.getNcPcsEval().add(vendorBlend.getNcOverallPieces()));
+            } else {
+                ncRate.setNcPcsEval(vendorBlend.getNcOverallPieces());
+            }
+        }
+
+        if (vendorBlend.getNcOverallLots() != null) {
+            if (ncRate.getNcLotsEval() != null) {
+                ncRate.setNcLotsEval(ncRate.getNcLotsEval().add(vendorBlend.getNcOverallLots()));
+            } else {
+                ncRate.setNcLotsEval(vendorBlend.getNcOverallLots());
+            }
+        }
+    }
+
+    private void setQualitativeBlendRate(SpBlendRate blendRate, SupplierRating vendorBlend) {
         //qualitative
         SpQualitative qualitative = blendRate.getQualitativeRate();
-        qualitative.setTotalScore(qualitative.getTotalScore().add(vendorBlend.getQmiOverall()));
+        if (vendorBlend.getQmiOverall() != null) {
+            if (qualitative.getTotalScore() != null) {
+                qualitative.setTotalScore(qualitative.getTotalScore().add(vendorBlend.getQmiOverall()));
+            } else {
+                qualitative.setTotalScore(vendorBlend.getQmiOverall());
+            }
+        }
+
     }
-    
+
+    private void setBlendRate(SpBlendRate blendRate, SupplierRating vendorBlend) {
+
+        setRIDeliveryBlendRates(blendRate, vendorBlend);
+        SpRIQuality riQual = blendRate.getRiQuality();
+        setRIQualityBlendRate(riQual, vendorBlend);
+        setDPMOValues(riQual, vendorBlend);
+        setPODeliveryBlendRate(blendRate, vendorBlend);
+        setCABlendRate(blendRate, vendorBlend);
+        setNCBlendRate(blendRate, vendorBlend);
+        setQualitativeBlendRate(blendRate, vendorBlend);
+    }
+
     private void calculateRiDeliveryBlendRate(SrSetup srSetup, SpBlendRate blendRate) {
         SpRIDelivery riDel = blendRate.getRiDelivery();
         SpDelivery riDelPc = riDel.getDeliveryPieces();

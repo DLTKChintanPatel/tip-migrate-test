@@ -463,6 +463,7 @@ public class UserService {
         userInfo.setMasterBusinessUnit(userLoginResponseDTO.getMasterBusinessUnit());
         userInfo.setMenuAccessMap(userLoginResponseDTO.getMenuAccessMap());
         userInfo.setRestrictCustomer(userLoginResponseDTO.getRestrictCustomer());
+        userInfo.setIsSupplierLogin(((userLoginResponseDTO.getIsSupplier() != null) ? userLoginResponseDTO.getIsSupplier() : false));
         userInfo.setRestrictSupplier(userLoginResponseDTO.getRestrictSupplier());
         userInfo.setRestrictSupplierSite(userLoginResponseDTO.getRestrictSupplierSite());
         userInfo.setSecurityGroups(userLoginResponseDTO.getSecurityGroups());

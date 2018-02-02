@@ -251,20 +251,21 @@ public class SupplierMasterService {
  
     public SupplierListResponseDTO getSupplierList(QueryRequestDTO req){
         
-         if ((req.getConditions() == null || req.getQueryType() == null) &&
-                (userInfo.getSuppliers() == null || userInfo.getSuppliers().isEmpty())) {
-            
-        }
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
         QueryOptionsDTO qop = queryService.processQuery(req.getQueryType(), req.getConditions());
         List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qop);
         
-        for(SupplierListResultDTO result : temp){
-            if(result.getBusinessUnit().equals(userInfo.getBusinessUnit()))
-            {
-                result.setIsSupplierViewOnly(false);
+        for(SupplierListResultDTO result : temp) {
+            if(userInfo.isSupplierLogin()) {
+                
+                if( (userInfo.getSuppliers() == null) ||
+                        (userInfo.getSuppliers() != null && !userInfo.getSuppliers().contains(result.getSupplier()))) {
+                    throw new IllegalStateException("ERROR: Supplier login setup is incorrect.");
+                }
             }
-            else{
+            if(result.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+                result.setIsSupplierViewOnly(false);
+            } else {
                 result.setIsSupplierViewOnly(true);
             } 
         }

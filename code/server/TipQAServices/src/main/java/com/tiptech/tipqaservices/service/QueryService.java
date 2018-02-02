@@ -121,13 +121,13 @@ public class QueryService {
     
     public QueryOptionsDTO processQuery(String queryType, String conditions) {
         logger.debug("conditions: " + conditions);
-        List<String> joins = new ArrayList();
-        List<String> criteria = new ArrayList();
-        Map<String,List> variables = new HashMap<>();
-        Map<String,Date> dates = new HashMap<>();
+        List<String> joins = null;
+        List<String> criteria = new ArrayList<>();
+        Map<String,List> variables = null;
+        Map<String,Date> dates = null;
         String busUnit = userInfo.getBusinessUnit();
         int varCnt = 0;
-        Set<String> tj = new HashSet();
+        Set<String> tj = null;
         
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
@@ -164,6 +164,9 @@ public class QueryService {
                 String[] parts = colName.split("[.]");
                 String join = queryDAO.getJoin(queryType, parts[0]);
                 if ( !StringUtils.isEmpty(join) ) {
+                    if(tj == null) {
+                        tj = new HashSet<>();
+                    }
                     tj.add(join);
                 }
                 
@@ -173,6 +176,9 @@ public class QueryService {
                     if ( "listtext".equals(op.getValueType()) ) {
                         varCnt++;
                         key = "QB" + Integer.toString(varCnt);
+                        if(variables == null) {
+                            variables = new HashMap<>();
+                        }
                         variables.put(key, value);
                     }
                 }
@@ -205,6 +211,9 @@ public class QueryService {
                                 }
                                 break;
                             case "date":
+                                if(dates == null) {
+                                    dates = new HashMap<>();
+                                }
                                 switch ( op.getValueType() ) {
                                     case "date":
                                         // opGroup: date, valueType: date
@@ -389,8 +398,13 @@ public class QueryService {
             //
             logger.error("QueryService.processQuery", e);
         }
-        for ( String temp : tj ) {
-            joins.add(temp);
+        if (tj != null) {
+            for (String temp : tj) {
+                if (joins == null) {
+                    joins = new ArrayList<>();
+                }
+                joins.add(temp);
+            }
         }
         
         QueryOptionsDTO result = new QueryOptionsDTO(joins, criteria, variables, dates);

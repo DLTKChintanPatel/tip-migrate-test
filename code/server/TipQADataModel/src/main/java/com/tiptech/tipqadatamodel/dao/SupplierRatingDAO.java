@@ -155,7 +155,7 @@ public class SupplierRatingDAO {
         sql.append("AND (VR.V_NUMBER = :SUPPLIER) ");
 
         if ( !StringUtils.isEmpty(request.getSiteCode()) ) { // Only exclude site_code from select if null, empty means it's a rollup value
-            sql.append("AND (VR.SITE_CODE = :SITE_CODE) ");
+            sql.append(" AND (VR.SITE_CODE = :SITE_CODE) ");
         }
 
         if (!StringHelper.isNullorEmpty(request.getRatingMonth())) {
@@ -174,7 +174,7 @@ public class SupplierRatingDAO {
 
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
         query.setParameter("SUPPLIER", request.getSupplier().get(0));
-        if (request.getSiteCode()!=null) { // Only exclude site_code from select if null, empty means it's a rollup value
+        if ( !StringUtils.isEmpty(request.getSiteCode()) ) { // Only exclude site_code from select if null, empty means it's a rollup value
             query.setParameter("SITE_CODE", request.getSiteCode());
         }
 

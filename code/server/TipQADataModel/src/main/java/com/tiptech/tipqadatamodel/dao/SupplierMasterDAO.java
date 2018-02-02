@@ -197,9 +197,11 @@ public class SupplierMasterDAO {
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         
-        for ( String join : opt.getJoins() ) {
-            sql.append(join);
-            sql.append("\n");
+        if (opt.getJoins() != null) {
+            for (String join : opt.getJoins()) {
+                sql.append(join);
+                sql.append("\n");
+            }
         }
 
         sql.append("WHERE G_VENDOR.R_STATUS = 'A' \n");
@@ -209,9 +211,11 @@ public class SupplierMasterDAO {
             sql.append("AND (G_VENDOR.BUSINESS_UNIT = :businessUnit OR G_VENDOR.BUSINESS_UNIT = :parentBU) \n");
         }
         
+        if (opt.getCriteria() != null) {
         for ( String crit : opt.getCriteria() ) {
             sql.append(crit);
             sql.append("\n");
+        }
         }
 
         sql.append("ORDER BY G_VENDOR.V_NUMBER, G_VENDOR_SITES.SITE_CODE \n");
@@ -224,13 +228,17 @@ public class SupplierMasterDAO {
         if ( !StringUtils.isEmpty(buInfo.getParentBU()) ) {
             query.setParameter("parentBU", buInfo.getParentBU());
         }
+        if(opt.getLists() != null && !opt.getLists().isEmpty()) {
         Map<String, List> vars = opt.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
         }
+        }
+        if(opt.getDates() != null && !opt.getDates().isEmpty()) {
         Map<String, Date> dates = opt.getDates();
         for ( String key : dates.keySet() ) {
             query.setParameter(key, dates.get(key));
+        }
         }
         
         List<Object[]> queryResponse = query.list();
