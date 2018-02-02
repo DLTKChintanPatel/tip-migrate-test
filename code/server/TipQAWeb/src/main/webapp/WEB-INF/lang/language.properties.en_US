@@ -8,6 +8,7 @@ CANCEL = Cancel
 INSERT = Insert
 SEQUENCE = Sequence
 ADDITIONAL_INFORMATION = (for additional information, please contact Customer Support.)
+NOT_AUTHORIZED = You are not authorized for this.
 
 #Workflow status
 #AM/SI
