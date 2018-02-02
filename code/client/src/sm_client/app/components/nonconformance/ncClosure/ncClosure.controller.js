@@ -257,6 +257,7 @@ class ncClosureController extends NonconformanceController {
 
     loadNCClosureData() {
         this.bindDataToScreen();
+        super.lockNc(this.ncRecord.ncsn);
     }
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
@@ -1261,7 +1262,7 @@ class ncClosureController extends NonconformanceController {
         }
     }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.ncRecord) {

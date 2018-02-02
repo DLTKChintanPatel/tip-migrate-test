@@ -119,7 +119,6 @@ class NcIdentificationController extends NonconformanceController {
                 disabled : true
             }
         }
-
     }
     
     saveData() {
@@ -720,9 +719,14 @@ class NcIdentificationController extends NonconformanceController {
         if(ncType) {
             this.lookUpUIElementById["ncLotQty"].isReadOnly = ncType.lockNcLotQty === 'T' && !this.isNcCreating? true : false;
             this.lookUpUIElementById["ncPo"].isReadOnly = ncType.lockPoFld === 'T'? true : false;
+            this.lookUpUIElementById["ncPo"].isVisible = ncType.poNumberValidate == 'D'? false : true;
             this.lookUpUIElementById["ncLn"].isReadOnly = ncType.lockPoLineFld === 'T'? true : false;
+            this.lookUpUIElementById["ncLn"].isVisible = ncType.poNumberValidate == 'D'? false : true;
+            this.lookUpUIElementById["releaseNum"].isVisible = ncType.poNumberValidate == 'D'? false : true;
             this.lookUpUIElementById["ncBuyer"].isReadOnly = ncType.lockBuyerFld === 'T'? true : false;
             this.lookUpUIElementById["ncBuyer"].isVisible = ncType.buyerValidate === 'D'? false : true;
+            this.lookUpUIElementById["ncRecNum"].isVisible = ncType.rnmbrValidate === 'D'? false : true;
+            this.lookUpUIElementById["ncPartCriticality"].isVisible = ncType.partCriticalityValidate === 'D'? false : true;
             this.lookUpUIElementById["ncSupplier"].isReadOnly = ncType.lockSupplierFld === 'T'? true : false;
             // this.lookUpUIElementById["ncSupplier"].isVisible = ncType.buyerValidate === 'D'? false : true;
             // this.lookUpUIElementById["customerNumber"].isReadOnly = ncType.lockCustomerNumber == 'T'? true : false;
@@ -733,10 +737,16 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById["mslLevel"].isVisible = ncType.mslLevelValidate == 'D'? false : true;            
             this.lookUpUIElementById["ncSupPn"].isVisible = ncType.supplierPartValidate === 'D'?  false: true;
             this.lookUpUIElementById["mfgPartNumber"].isVisible = ncType.manPartNumValidate === 'D'?  false: true;
+            //All the part number related fields use the same validation field to determine visibility
+            this.lookUpUIElementById["ncPn"].isVisible = ncType.pnValidate === 'D'?  false: true;
+            this.lookUpUIElementById["ncPnDesc"].isVisible = ncType.pnValidate === 'D'?  false: true;
+            this.lookUpUIElementById["ncPnRev"].isVisible = ncType.pnValidate === 'D'?  false: true;
+            this.lookUpUIElementById["ncModelNumber"].isVisible = ncType.pnValidate === 'D'?  false: true;
+            this.lookUpUIElementById["ncCommodity"].isVisible = ncType.pnValidate === 'D'?  false: true;
             if(ncType.lockPoFld == 'T'){
                 this.lookUpUIElementById["releaseNum"].isReadOnly = true 
             }
-            this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == "T"? true: false
+            this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && ncType.siteCodeValidate != 'D' ? true: false
             this.lookUpUIElementById["siteCode"].isReadOnly = this.lookUpUIElementById["ncSupplier"].isReadOnly == true ? true: false
         }
     }
@@ -1110,6 +1120,7 @@ class NcIdentificationController extends NonconformanceController {
 
     loadNcIdentificationData() {   
         this.bindDataToScreen();
+        super.lockNc(this.ncRecord.ncsn);
     }
 
      /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
@@ -1494,79 +1505,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncSupplier = supplierRowData.supplierNumber
     }
 
-    // clearFields(){
-    //     this.findForm ={}
-    //     this.supplierRowData = {}
-    // }
-    
-    // findSuppliers(){
-    //     openTab(event, 'findSupplierQueryResult')
-    //     this.supplierListGridData = [];
-    //     let params ={
-    //         supplier:this.findForm.supplier,
-    //         siteCode:this.findForm.siteCode,
-    //         supplierName: this.findForm.supplierName,
-    //         supplierName2: this.findForm.supplierName2,
-    //         srCategory: this.findForm.srCategory,
-    //         city: this.findForm.city,
-    //         state: this.findForm.state,
-    //         purchasingContact: this.findForm.purchasingContact,
-    //         qualityContact: this.findForm.qualityContact,
-    //         supplierType: this.findForm.supplierType,
-    //         dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
-    //         dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
-    //         certified: this.findForm.certified,
-    //         mrpStatus: this.findForm.mrpStatus,
-    //         mfgOnly: this.findForm.mfgOnly,
-    //         parentSupplierId: this.findForm. parentSupplierId,
-    //         businessUnit: this.userData.businessUnit
-    //     }
-    //     this.ncIdentificationService.findSupplierList(params).then(data =>{
-    //         if(data.message){
-    //             this.warningMessage = data.message;
-    //             angular.element('#warningMess').modal('show');
-    //         }
-    //         else{
-    //             this.supplierListGridData = data.gVendorDataList;
-    //         }
-    //     });
-    // }
-
-    // getSupplierListGridConfig(){
-    //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-    //     gridConfig['columns'] = this.ncIdentificationService.getSupplierListGridColumns(this.vari[0]);
-    //     gridConfig['columnAutoWidth'] = true;
-    //     gridConfig['wordWrapEnabled'] = true;
-    //     gridConfig['bindingOptions'] =  {
-    //         dataSource: 'vm.results'
-    //     }
-    //     gridConfig['height'] = 320
-    //     gridConfig['onContentReady'] = (e) => {    
-    //         $log.info('onContentReady', e);  
-    //         var dataGrid = getGridInstance(this.supplierListGridContainer);
-    //         var keys = dataGrid.getSelectedRowKeys();
-    //         if (keys.length == 0) {
-    //             e.component.selectRowsByIndexes(0);
-    //             this.supplierRowData = e.component.getSelectedRowsData(0)[0];
-    //         }     
-    //     }
-    //     gridConfig['onRowClick'] = (e) => {
-    //         $log.info('onRowClick', e);
-    //         this.supplierRowData = e.data;
-    //     }
-    //     return gridConfig; 
-    // }
-
-    // supplierGridClickOK(){
-    //     this.ncRecord.ncSupplier = this.supplierRowData.supplierNumber
-    //     this.validateSupplierAndGetSiteCodes();
-    // }
-
-    // supplierGridClickCancel(){
-    //     this.clearFields();
-    // }
-
-    cleanup(eventType) {  
+    cleanup(eventType, event) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.ncRecord) {

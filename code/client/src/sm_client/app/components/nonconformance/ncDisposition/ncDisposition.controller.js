@@ -380,6 +380,7 @@ class ncDispositionController extends NonconformanceController {
 
     loadNCDispositionData() {
         this.bindDataToScreen();
+        super.lockNc(this.ncRecord.ncsn);
     }
 
      /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
@@ -465,6 +466,11 @@ class ncDispositionController extends NonconformanceController {
         else{
             this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
         }
+
+        this.lookUpUIElementById["dispPn"].isVisible = this.ncType.dispPnValidate === 'D'? false : true;
+        this.lookUpUIElementById["dispPnSn"].isVisible = this.ncType.dispSnValidate === 'D'? false : true;
+        this.lookUpUIElementById["referenceDesignator"].isVisible = this.ncType.dispRefDesigValidate === 'D'? false : true;
+        this.lookUpUIElementById["subtierSupplier"].isVisible = this.ncType.subtierSupplierValidate === 'D'? false : true;
     }
 
     drawAsterisks() {
@@ -1800,7 +1806,7 @@ class ncDispositionController extends NonconformanceController {
     //     return date;
     // }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.ncRecord) {

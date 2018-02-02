@@ -1137,7 +1137,7 @@ class NcTaskPlanController extends NonconformanceController {
        
     }
 
-    cleanup(eventType) {  
+    cleanup(eventType, event) {  
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {

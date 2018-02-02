@@ -1497,6 +1497,10 @@ class DataService {
         }
     }
 
+    lockCa(params) {
+        return this.doPut('ca/lock', params);
+    }
+
     saveTaskPlans(params, hideLoadPanel, sync){
         if(sync){
             return this.doSyncPut('ca/saveTaskPlans', params, hideLoadPanel);
@@ -1734,6 +1738,19 @@ class DataService {
     getInitiatedCritData(params){
             return this.doPut('Si/criteriaInitiate', params);
     }
+
+    unlockSourceInspection(params, cleanup){
+        if (cleanup) {
+            return this.doSyncPut('Si/unlockLogout', params);
+        } else {
+            return this.doPut('Si/unlock', params);
+        }
+    }
+
+    lockSourceInspection(params){
+        return this.doPut('Si/lock', params);
+    }
+
     
     getProcessMonthlyResultsData(params){
         return this.doPut('SupplierPerformance/calculateSupplierRating', params);
@@ -2200,14 +2217,6 @@ class DataService {
 
     getDataForDashboardChart(params) {
         return this.doPut("dashboard/loadChartData", params);
-    }
-
-    unlockSourceInspection(params, cleanup){
-        if (cleanup) {
-            return this.doSyncPut('Si/unlockLogout', params);
-        } else {
-            return this.doPut('Si/unlock', params);
-        }
     }
 
     getDrillDownData(params) {

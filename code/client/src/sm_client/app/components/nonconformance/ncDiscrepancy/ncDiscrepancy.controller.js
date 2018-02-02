@@ -36,6 +36,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.taskPlanHide = false;
         this.isProcessVisible = true;
         this.isFromNcUIConfig = false;
+        this.creatingNC = false;
         this.userClikedOkayForNcDescWarning =[]
         this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         this.defaultContacts = [];
@@ -388,6 +389,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     loadNCDiscrepancyData() {
         this.bindDataToScreen();
+        super.lockNc(this.ncRecord.ncsn);
     }
 
      /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
@@ -408,6 +410,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }else{
                 //Create one if no letter exist
                 this.scope.currentNumber = -1;
+                this.creatingNC = true;
                 this.clickAdd();
             }
         }
@@ -544,9 +547,6 @@ class ncDiscrepancyController extends NonconformanceController {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         let ncPwdAdmin = this.ncIdentificationData.ncPwadminObject
         if(ncType){
-            if(ncType.processValidate == 'D'){
-                this.lookUpUIElementById["processCode"].isVisible = false;
-            }
             if(ncType.defLocValidate == 'D'){
                 this.lookUpUIElementById["defectLocation"].isVisible = false;
             }
@@ -560,6 +560,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.lookUpUIElementById["detailTaskPlanReq"].isReadOnly = true
                 }
             }
+            this.lookUpUIElementById["dispPn"].isVisible = ncType.dispPnValidate === 'D'? false : true;
+            this.lookUpUIElementById["dispPnSn"].isVisible = ncType.dispSnValidate === 'D'? false : true;
+            this.lookUpUIElementById["referenceDesignator"].isVisible = ncType.dispRefDesigValidate === 'D'? false : true;
         }
         this.isNcNonTraceable = false
         if(this.isFromNcUIConfig == false){
@@ -668,25 +671,23 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             }
 
-            if(ncType.processValidate != 'D'){
-                this.lookUpUIElementById["processCode"].isRequired = false;
-                if(this.ncRecord.ncStatus == "NEW"){
-                    if(ncType.fillPcNew == 'T'){
-                        this.lookUpUIElementById["processCode"].isRequired = true;
-                    }
-                }
-                else if(this.ncRecord.ncStatus == "SPR"){
-                    if(ncType.fillPcSpr == 'T'){
-                        this.lookUpUIElementById["processCode"].isRequired = true;
-                    }
-                }
-                else if(this.ncRecord.ncStatus == "WPD"){
-                    if(ncType.fillPcWpd == 'T'){
-                        this.lookUpUIElementById["processCode"].isRequired = true;
-                    }
+            this.lookUpUIElementById["processCode"].isRequired = false;
+            if(this.ncRecord.ncStatus == "NEW"){
+                if(ncType.fillPcNew == 'T'){
+                    this.lookUpUIElementById["processCode"].isRequired = true;
                 }
             }
-
+            else if(this.ncRecord.ncStatus == "SPR"){
+                if(ncType.fillPcSpr == 'T'){
+                    this.lookUpUIElementById["processCode"].isRequired = true;
+                }
+            }
+            else if(this.ncRecord.ncStatus == "WPD"){
+                if(ncType.fillPcWpd == 'T'){
+                    this.lookUpUIElementById["processCode"].isRequired = true;
+                }
+            }
+            
             if(ncType.defLocValidate != 'D'){
                 this.lookUpUIElementById["defectLocation"].isRequired = false;
                 if(ncType.defLocValidate != 'V'){
@@ -1261,6 +1262,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.ncDiscrepancyData.nclines.push(this.ncLineItem);
             this.scope.letterHighest = this.ncLineItem.ncLetter;
             // this.updateViews();
+            this.creatingNc = false;
         });
 
     }
@@ -1396,7 +1398,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     });
             }
         } else {
-            this.ncLineItem.ncDesc = '';
+            if(!this.creatingNC){
+                this.ncLineItem.ncDesc = '';
+            }
         }
     }
 
@@ -1998,7 +2002,7 @@ class ncDiscrepancyController extends NonconformanceController {
         return date;
     }
 
-    cleanup(eventType) {
+    cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if ( this.ncRecord ) {

@@ -38,7 +38,6 @@ class SourceIdentificationController extends SourceInspectionController {
     }
 
     initUISortingOptions() {
-     
         this.sortableOptionsCriticalView = {
             connectWith: '#SIIdentificationParentId .tipitem',
             'ui-floating': true,
@@ -48,6 +47,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 }).join(', ');
             }
         }
+
          this.sortableOptionsQuantityView = {
             connectWith: '#SIIdentificationParentId .tipitem',
             'ui-floating': true,
@@ -57,7 +57,6 @@ class SourceIdentificationController extends SourceInspectionController {
                 }).join(', ');
             }
         }
-     
     }
 
     defaultUiFields() {
@@ -291,6 +290,7 @@ class SourceIdentificationController extends SourceInspectionController {
     }
 
     loadSIIdentificationData() {   
+        this.lockInspection();
         this.bindDataToScreen();             
     }
 
@@ -316,7 +316,7 @@ class SourceIdentificationController extends SourceInspectionController {
     }
 
     // Initiate Criteria on status of W 
-    InitiateCrit(){
+    initiateCrit(){
         this.siResultData = this.sourceIdentificationService.getInitiatedCritData(this.siIdentificationData.riRecord)
         .then(data => {
                 $log.info('Received Selected Row Data: ', data);
@@ -383,9 +383,7 @@ class SourceIdentificationController extends SourceInspectionController {
             this.siRecord.srcDateInserted = this.siRecord.srcDateInserted? this.frmtDateToDate(this.siRecord.srcDateInserted) : null;
             this.siRecord.dueDate = this.siRecord.dueDate ? this.frmtDateToDate(this.siRecord.dueDate) : null;
             this.siRecord.dateInsp = this.siRecord.dateInsp ? this.frmtDateToDate(this.siRecord.dateInsp) : null;
-            this.siRecord.dateCompleted = this.siRecord.dateCompleted ? this.frmtDateToDate(this.siRecord.dateCompleted) : null;
-            
-            
+            this.siRecord.dateCompleted = this.siRecord.dateCompleted ? this.frmtDateToDate(this.siRecord.dateCompleted) : null; 
         }
     }
 
@@ -418,7 +416,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 if (super.getGoingToState() != "app.sourceinspection.sourceresults") {
-                    this.unlockInspection();
+                    this.unlockInspection(false);
                 }
                 doLogout = false;
                 break;
@@ -436,14 +434,24 @@ class SourceIdentificationController extends SourceInspectionController {
         return doLogout;
     }
 
-    unlockInspection(cleanup) {
+    unlockInspection(isCleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "whoModified": this.userData.loginId,
             "risn": this.siIdentificationData.risn
         };
         $log.info('params: ' + params);
-        this.dataService.unlockSourceInspection(params, cleanup);
+        this.dataService.unlockSourceInspection(params, isCleanup);
+    }
+
+    lockInspection() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "whoModified": this.userData.loginId,
+            "risn": this.siIdentificationData.risn
+        };
+        
+        this.dataService.lockSourceInspection(params);
     }
 }
 

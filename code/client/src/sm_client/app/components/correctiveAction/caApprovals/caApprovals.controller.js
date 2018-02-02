@@ -86,6 +86,7 @@ activate() {
     if(this.caRecord){
         this.allowAccess();
         this.loadCommentMemoText();
+        super.lockCa(this.caRecord.casn);
     }
 }
 

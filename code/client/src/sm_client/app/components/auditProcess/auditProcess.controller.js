@@ -298,7 +298,7 @@ class AuditProcessController extends ComponentController{
         }
 
         this.setHeaderInfo(header, this.Scope);
-        
+        this.domain.isFromUIConfiguration = false
         this.domain.setAuditIdentificationParams(newAuditParams);
         this.$state.go('app.auditprocess.auditidentification', newAuditParams, {reload:true});
         // this.$state.go('app.auditprocess.auditidentification', newAuditParams);
@@ -501,6 +501,8 @@ class AuditProcessController extends ComponentController{
         let date = new Date(strDate);
         return date;
     }
+
+
 }
 
 export default AuditProcessController;

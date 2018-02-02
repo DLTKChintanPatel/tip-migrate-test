@@ -10,11 +10,13 @@
                                 <span class="glyphicon glyphicon-minus"></span>
                             </button>
                 </div>
-                <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-disabled="vm.isSmPartCertiViewOnly" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
+                <span ng-hide="vm.isSmPartCertiViewOnly">
+                <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-hide="vm.isSmPartCertiViewOnly" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
                 <label>
-                    <input type="checkbox" id="multipleSelection" ng-disabled="vm.isSmPartCertiViewOnly" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection">
+                    <input type="checkbox" id="multipleSelection" ng-hide="vm.isSmPartCertiViewOnly" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection">
                     {{vm.vari[0].MULTIPLE_SELECTIONS}}
                 </label>
+                </span>
             </div>
         </div>
         <tipgrid gridcontainer="vm.smPartCertificationGridContainer" gridconfig="vm.smPartCertificationGridConfig" results="vm.smPartCertificationGridData"
@@ -32,7 +34,7 @@
             <div class="col-sm-12">
                 <textarea class="form-control" rows="6" ng-change="vm.updateCommentsText()" ng-model="vm.commentText" ng-disabled="vm.isSmPartCertiViewOnly"></textarea>
                 <attachmentbar class="dropup" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"
-                    ng-disabled="vm.isSmPartCertiViewOnly"></attachmentbar>
+                    ng-hide="vm.isSmPartCertiViewOnly"></attachmentbar>
             </div>
         </div>
     </div>

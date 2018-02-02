@@ -47,6 +47,7 @@ class AuditTypeListController extends AuditProcessController {
         var params = { auditDTO: rowData, fromState: fromState };
         $log.info('navigateToAuditIdentification', params);
         this.navigateToIdentification(params);
+        this.domain.isFromUIConfiguration = true
     }
 
 
