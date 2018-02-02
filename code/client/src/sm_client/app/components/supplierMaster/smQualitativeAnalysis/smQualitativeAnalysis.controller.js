@@ -24,18 +24,22 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             });
         }
         this.smPwadmin = this.domain.getSmPwadmin();
-        this.suppliermasterSelectedRow = this.domain.getSmRecord();   
-        this.isSmQualitativeViewOnly = this.domain.getSupplierReadOnly();
+        this.suppliermasterSelectedRow = this.domain.getSmRecord();  
+        if (!this.domain.accessMap.qic) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.qic == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        } 
+        this.isSmQualitativeViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmQualitativeViewOnly;
-        this.screenViewOnly = true;
         this.totalScore = 0; 
         this.smQAGridData=[];
-        if(!this.userData.menuAccessMap.SRtsCurrentRatings7){
-            this.$state.go('error', { data:"User do not have access to the screen: Qualitative Analysis" }); 
-        }
-        else if(this.userData.menuAccessMap.SRtsCurrentRatings7.accessType == 'V'){
-            this.screenViewOnly = true
-        }
+        
         let self = this;                
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             self.loadQAData(); 
@@ -47,7 +51,12 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmQualitativeViewOnly = false;
+                self.isSmQualitativeViewOnly = !self.userCanEdit;
+                if ( self.isSmQualitativeViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.gridCanEdit = true;
+                }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }
@@ -103,7 +112,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
 
     getListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smQAService.getListGridColumns(this.vari[0], this.screenViewOnly);
+        gridConfig['columns'] = this.smQAService.getListGridColumns(this.vari[0], this.isSmQualitativeViewOnly);
         gridConfig['editing'] =  {
             mode: 'cell'
         }

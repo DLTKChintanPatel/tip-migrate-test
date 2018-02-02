@@ -17,7 +17,17 @@ class SmReportSetupController extends SupplierMasterController {
         this.loadSMReportSetupData();
         this.userData = this.dataService.getUser().getUserData();
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-        this.setReportViewOnly = this.domain.getSupplierReadOnly();
+        if (!this.domain.accessMap.tsReportSetup7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsReportSetup7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.setReportViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.lookupCodes = {};
 
         if (this.vari) {
@@ -63,7 +73,10 @@ class SmReportSetupController extends SupplierMasterController {
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.setReportViewOnly = false;
+                self.setReportViewOnly = !self.userCanEdit;
+                if ( self.setReportViewOnly ) {
+                    self.setScreenViewOnly();
+                }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }
