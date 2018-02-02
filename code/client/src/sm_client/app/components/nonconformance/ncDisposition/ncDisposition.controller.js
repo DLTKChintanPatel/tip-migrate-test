@@ -466,6 +466,11 @@ class ncDispositionController extends NonconformanceController {
         else{
             this.lookUpUIElementById['detailTaskPlanReq'].isReadOnly = true;
         }
+
+        this.lookUpUIElementById["dispPn"].isVisible = this.ncType.dispPnValidate === 'D'? false : true;
+        this.lookUpUIElementById["dispPnSn"].isVisible = this.ncType.dispSnValidate === 'D'? false : true;
+        this.lookUpUIElementById["referenceDesignator"].isVisible = this.ncType.dispRefDesigValidate === 'D'? false : true;
+        this.lookUpUIElementById["subtierSupplier"].isVisible = this.ncType.subtierSupplierValidate === 'D'? false : true;
     }
 
     drawAsterisks() {

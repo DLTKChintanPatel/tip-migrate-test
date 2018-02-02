@@ -719,9 +719,14 @@ class NcIdentificationController extends NonconformanceController {
         if(ncType) {
             this.lookUpUIElementById["ncLotQty"].isReadOnly = ncType.lockNcLotQty === 'T' && !this.isNcCreating? true : false;
             this.lookUpUIElementById["ncPo"].isReadOnly = ncType.lockPoFld === 'T'? true : false;
+            this.lookUpUIElementById["ncPo"].isVisible = ncType.poNumberValidate == 'D'? false : true;
             this.lookUpUIElementById["ncLn"].isReadOnly = ncType.lockPoLineFld === 'T'? true : false;
+            this.lookUpUIElementById["ncLn"].isVisible = ncType.poNumberValidate == 'D'? false : true;
+            this.lookUpUIElementById["releaseNum"].isVisible = ncType.poNumberValidate == 'D'? false : true;
             this.lookUpUIElementById["ncBuyer"].isReadOnly = ncType.lockBuyerFld === 'T'? true : false;
             this.lookUpUIElementById["ncBuyer"].isVisible = ncType.buyerValidate === 'D'? false : true;
+            this.lookUpUIElementById["ncRecNum"].isVisible = ncType.rnmbrValidate === 'D'? false : true;
+            this.lookUpUIElementById["ncPartCriticality"].isVisible = ncType.partCriticalityValidate === 'D'? false : true;
             this.lookUpUIElementById["ncSupplier"].isReadOnly = ncType.lockSupplierFld === 'T'? true : false;
             // this.lookUpUIElementById["ncSupplier"].isVisible = ncType.buyerValidate === 'D'? false : true;
             // this.lookUpUIElementById["customerNumber"].isReadOnly = ncType.lockCustomerNumber == 'T'? true : false;
@@ -732,10 +737,16 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById["mslLevel"].isVisible = ncType.mslLevelValidate == 'D'? false : true;            
             this.lookUpUIElementById["ncSupPn"].isVisible = ncType.supplierPartValidate === 'D'?  false: true;
             this.lookUpUIElementById["mfgPartNumber"].isVisible = ncType.manPartNumValidate === 'D'?  false: true;
+            //All the part number related fields use the same validation field to determine visibility
+            this.lookUpUIElementById["ncPn"].isVisible = ncType.pnValidate === 'D'?  false: true;
+            this.lookUpUIElementById["ncPnDesc"].isVisible = ncType.pnValidate === 'D'?  false: true;
+            this.lookUpUIElementById["ncPnRev"].isVisible = ncType.pnValidate === 'D'?  false: true;
+            this.lookUpUIElementById["ncModelNumber"].isVisible = ncType.pnValidate === 'D'?  false: true;
+            this.lookUpUIElementById["ncCommodity"].isVisible = ncType.pnValidate === 'D'?  false: true;
             if(ncType.lockPoFld == 'T'){
                 this.lookUpUIElementById["releaseNum"].isReadOnly = true 
             }
-            this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == "T"? true: false
+            this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && ncType.siteCodeValidate != 'D' ? true: false
             this.lookUpUIElementById["siteCode"].isReadOnly = this.lookUpUIElementById["ncSupplier"].isReadOnly == true ? true: false
         }
     }
