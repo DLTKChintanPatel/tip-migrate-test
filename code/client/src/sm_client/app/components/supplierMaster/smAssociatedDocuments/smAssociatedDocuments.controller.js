@@ -26,6 +26,16 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smDomainData = {};
         this.smRecord = {};
         var thisScope = $scope;
+        if (!this.domain.accessMap.tsAssocDox7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsAssocDox7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
         this.isSmAssocViewOnly = this.domain.getSupplierReadOnly();
         this.gridCanEdit = !this.isSmAssocViewOnly;
      
@@ -44,8 +54,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                 }
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmAssocViewOnly = false;
-                self.gridCanEdit = true;
+                self.isSmAssocViewOnly = !self.userCanEdit;
+                if ( self.isSmAssocViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.gridCanEdit = true;
+                }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }

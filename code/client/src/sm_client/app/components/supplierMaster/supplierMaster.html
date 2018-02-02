@@ -47,7 +47,7 @@
                     {{vm.vari[0].SM_QUERY}}
             </a>
         </li>
-        <li id="supplierGeneral" role="presentation" ui-sref-active="active" style="max-width:8em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsGeneralInfo7}">
+        <li id="supplierGeneral" role="presentation" ui-sref-active="active" style="max-width:8em" ng-if="vm.domain.accessMap.tsGeneralInfo7">
             <a id="tab_2" ng-attr-title="{{vm.vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smgeneral"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_GENERAL}}
@@ -57,7 +57,7 @@
                     {{vm.vari[0].SM_GENERAL}}
             </a>
         </li>
-        <li id="supplierAddress" role="presentation" ui-sref-active="active" style="max-width:9em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsAddress7}">
+        <li id="supplierAddress" role="presentation" ui-sref-active="active" style="max-width:9em" ng-if="vm.domain.accessMap.tsAddress7">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smaddress"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_ADDRESS}}
@@ -67,7 +67,7 @@
                     {{vm.vari[0].SM_ADDRESS}}
             </a>
         </li>
-        <li id="supplierHistory" role="presentation" ui-sref-active="active" style="max-width:13em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsRatingHistory7}">
+        <li id="supplierHistory" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsRatingHistory7">
             <a id="tab_4" ng-attr-title="{{vm.vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smratinghistory"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_RATINGHISTORY}}
@@ -77,7 +77,7 @@
                     {{vm.vari[0].SM_RATINGHISTORY}}
             </a>
        </li>
-        <li id="supplierSurvey" role="presentation" ui-sref-active="active" style="max-width:13em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsSurveyResults7}">
+        <li id="supplierSurvey" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsSurveyResults7">
             <a id="tab_5" ng-attr-title="{{vm.vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smsurveyresults"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_SURVEY_RESULTS}}
@@ -87,7 +87,7 @@
                     {{vm.vari[0].SM_SURVEY_RESULTS}}
             </a>
         </li>
-        <li id="qualitativeAnalysis" role="presentation" ui-sref-active="active" style="max-width:16em">
+        <li id="qualitativeAnalysis" role="presentation" ui-sref-active="active" style="max-width:16em" ng-if="vm.domain.accessMap.qic">
             <a id="tab_6" ng-attr-title="{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smqualitativeanalysis"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}
@@ -97,7 +97,7 @@
                     {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}
             </a>
         </li>
-        <li id="supplierRecovery" role="presentation" ui-sref-active="active" style="max-width:16em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSupplierRecovery3}">
+        <li id="supplierRecovery" role="presentation" ui-sref-active="active" style="max-width:16em" ng-if="vm.domain.accessMap.tsSupplierRecovery7">
             <a id="tab_7" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smsupplierrecovery"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_SUPPLIER_RECOVERY}}
@@ -107,7 +107,7 @@
                     {{vm.vari[0].SM_SUPPLIER_RECOVERY}}
             </a>
         </li>
-        <li id="supplierProcess" role="presentation" ui-sref-active="active" style="max-width:9em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsProcessCapability7}">
+        <li id="supplierProcess" role="presentation" ui-sref-active="active" style="max-width:9em" ng-if="vm.domain.accessMap.tsProcessCapability7">
             <a id="tab_8" ng-attr-title="{{vm.vari[0].PROCESS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smprocesscapability"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].PROCESS}}
@@ -117,7 +117,7 @@
                     {{vm.vari[0].PROCESS}}
             </a>
         </li>
-        <li id="supplierCurrentRating" role="presentation" ui-sref-active="active" style="max-width:13em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsCurrentRatings7}">
+        <li id="supplierCurrentRating" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsCurrentRatings7">
             <a id="tab_9" ng-attr-title="{{vm.vari[0].CURRENT_RATING}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smcurrentrating"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].CURRENT_RATING}}
@@ -127,7 +127,7 @@
                     {{vm.vari[0].CURRENT_RATING}}
             </a>
         </li>
-        <li id="supplierStatusUpdate" role="presentation" ui-sref-active="active" style="max-width:12em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsStatusUpdates7}">
+        <li id="supplierStatusUpdate" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.accessMap.tsStatusUpdates7">
             <a id="tab_10" ng-attr-title="{{vm.vari[0].SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smstatusupdate"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_STATUS_UPDATE}}
@@ -137,7 +137,7 @@
                     {{vm.vari[0].SM_STATUS_UPDATE}}
             </a>
         </li>
-        <li id="supplierReportSetup" role="presentation" ui-sref-active="active" style="max-width:12em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsReportSetup7}">
+        <li id="supplierReportSetup" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.accessMap.tsReportSetup7">
             <a id="tab_11" ng-attr-title="{{vm.vari[0].SM_REPORT_SETUP}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smreportsetup"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_REPORT_SETUP}}
@@ -147,7 +147,7 @@
                     {{vm.vari[0].SM_REPORT_SETUP}}
             </a>
         </li>
-        <li id="supplierPartStatus" role="presentation" ui-sref-active="active" style="max-width:11em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsPartStatus7}">
+        <li id="supplierPartStatus" role="presentation" ui-sref-active="active" style="max-width:11em" ng-if="vm.domain.accessMap.tsPartStatus7">
             <a id="tab_12" ng-attr-title="{{vm.vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smpartstatus"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_PART_STATUS}}
@@ -157,7 +157,7 @@
                     {{vm.vari[0].SM_PART_STATUS}}
             </a>
         </li>
-        <li id="supplierCommodity" role="presentation" ui-sref-active="active" style="max-width:11em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsCommCodeStatus7}">
+        <li id="supplierCommodity" role="presentation" ui-sref-active="active" style="max-width:11em" ng-if="vm.domain.accessMap.tsCommCodeStatus7">
             <a id="tab_13" ng-attr-title="{{vm.vari[0].SM_COMMODITY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smcommodity"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_COMMODITY}}
@@ -167,7 +167,7 @@
                     {{vm.vari[0].SM_COMMODITY}}
             </a>
         </li>
-        <li id="supplierPartCertification" role="presentation" ui-sref-active="active" style="max-width:15em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsPnCertifications7}">
+        <li id="supplierPartCertification" role="presentation" ui-sref-active="active" style="max-width:15em" ng-if="vm.domain.accessMap.tsPnCertifications7">
             <a id="tab_14" ng-attr-title="{{vm.vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smpartcertification"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].PART_CERTIFICATION}}
@@ -177,7 +177,7 @@
                     {{vm.vari[0].PART_CERTIFICATION}}
             </a>
         </li>
-        <li id="supplierDocuments" role="presentation" ui-sref-active="active" style="max-width:11em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsAssocDox7}">
+        <li id="supplierDocuments" role="presentation" ui-sref-active="active" style="max-width:11em" ng-if="vm.domain.accessMap.tsAssocDox7">
             <a id="tab_15" ng-attr-title="{{vm.vari[0].SM_DOCUMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smassociateddocuments"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_DOCUMENTS}}
@@ -187,7 +187,7 @@
                     {{vm.vari[0].SM_DOCUMENTS}}
              </a>
             </li>
-        <li id="supplierSubtiers" role="presentation" ui-sref-active="active" style="max-width:9em" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRtsSubtierlist7}">
+        <li id="supplierSubtiers" role="presentation" ui-sref-active="active" style="max-width:9em" ng-if="vm.domain.accessMap.tsSubtierlist7">
             <a id="tab_16" ng-attr-title="{{vm.vari[0].SM_SUBTIERS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smassociatedsubtiers"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_SUBTIERS}}

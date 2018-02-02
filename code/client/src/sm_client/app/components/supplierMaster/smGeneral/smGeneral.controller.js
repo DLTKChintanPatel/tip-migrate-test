@@ -16,12 +16,20 @@ class SmGeneralController extends SupplierMasterController {
         this.smGeneralService = smGeneralService;
         this.smFilterOperationsLineItem = {};
         this.stateName = $state.current.name;
-        $log.info("stateName: " + this.stateName);
-        this.isSmGeneralViewOnly = this.domain.getSupplierReadOnly();
-        $log.info("smGeneralService.supplierSelected: " + this.domain.supplierSelected);
-        $log.info("smGeneralService.isSmGeneralViewOnly: " + this.isSmGeneralViewOnly);
-       // this.smGeneralData = this.domain.getDomainData();
-       // this.smRecord = this.smGeneralData.smResults;
+        $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
+        if (!this.domain.accessMap.tsGeneralInfo7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsGeneralInfo7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        // this.smGeneralData = this.domain.getDomainData();
+        // this.smRecord = this.smGeneralData.smResults;
         this.smLineItem = {};
 
         this.activate();
@@ -47,7 +55,10 @@ class SmGeneralController extends SupplierMasterController {
                     self.setScreenViewOnly();
                 } else {
                     self.domain.setSupplierReadOnly(false);
-                    self.isSmGeneralViewOnly = false;
+                    self.isSmGeneralViewOnly = !self.userCanEdit;
+                    if ( self.isSmGeneralViewOnly ) {
+                        self.setScreenViewOnly();
+                    }
                     if ( self.domain.rwChange ) {
                         self.$state.go(self.stateName, {}, {reload: self.stateName});
                     }
