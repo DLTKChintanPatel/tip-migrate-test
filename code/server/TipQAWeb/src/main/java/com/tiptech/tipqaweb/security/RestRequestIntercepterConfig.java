@@ -14,7 +14,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter
  *
  * @author Dhaivat
  */
-@Configuration  
+@Configuration(value = "RestRequestIntercepterConfig")  
 @EnableWebMvc
 public class RestRequestIntercepterConfig extends WebMvcConfigurerAdapter  {
     public void addInterceptors(InterceptorRegistry registry) {
