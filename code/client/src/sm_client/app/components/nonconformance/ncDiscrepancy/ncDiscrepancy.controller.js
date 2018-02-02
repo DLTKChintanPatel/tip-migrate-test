@@ -1676,6 +1676,9 @@ class ncDiscrepancyController extends NonconformanceController {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
         }
+        
+        gridConfig['showBorders'] = true;
+
         return gridConfig;
     }
 
@@ -1705,6 +1708,9 @@ class ncDiscrepancyController extends NonconformanceController {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
         }
+
+        gridConfig['showBorders'] = true;
+
         return gridConfig;
     }
 
