@@ -460,6 +460,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     loadCaDomainData() {
         this.bindDataToScreen();
+        super.lockCa(this.caRecord.casn);
     }
 
      /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */

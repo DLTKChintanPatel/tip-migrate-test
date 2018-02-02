@@ -9,6 +9,7 @@ class SmReportSetupController extends SupplierMasterController {
         super('smReportSetup', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.stateParams = $stateParams;
+        this.stateName = $state.current.name;
         this.location = $location;
         this.smReportSetupService = smReportSetupService;
         this.activate();
@@ -16,7 +17,7 @@ class SmReportSetupController extends SupplierMasterController {
         this.loadSMReportSetupData();
         this.userData = this.dataService.getUser().getUserData();
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-        this.setReportViewOnly = false;
+        this.setReportViewOnly = this.domain.getSupplierReadOnly();
         this.lookupCodes = {};
 
         if (this.vari) {
@@ -54,22 +55,33 @@ class SmReportSetupController extends SupplierMasterController {
             this.setDefaultValues();
         }
 
+        var self = this;
         $scope.$on('SITE_CODE_CHANGED', (event) => {
             $log.info("smReportSetup SITE_CODE_CHANGED");
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.setReportViewOnly = false;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
             let vendorReportSetupRequestDTO = {
-                businessUnit: this.domain.supplierBusinessUnit,
-                siteCode: this.domain.currentSiteCode,
-                supplierNumber: this.domain.currentSupplierNumber,
+                businessUnit: self.domain.supplierBusinessUnit,
+                siteCode: self.domain.currentSiteCode,
+                supplierNumber: self.domain.currentSupplierNumber,
                 rStatus: "A"
             };
-            this.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
+            self.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
                 .then(data => {
-                    this.smRecord = data.data;
-                    this.smRecord.isSmUpdating = "T";
-                    this.smRecord.isSmCreating = "F";
-                    this.smRecord.isCommentsRevised = "F";
-                    this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
-                    this.loadUILayout();
+                    self.smRecord = data.data;
+                    self.smRecord.isSmUpdating = "T";
+                    self.smRecord.isSmCreating = "F";
+                    self.smRecord.isCommentsRevised = "F";
+                    self.lookupCodes.alertUseRate = self.smRecord.alertUseRate;
+                    self.loadUILayout();
                 });
         });
     }
@@ -137,9 +149,7 @@ class SmReportSetupController extends SupplierMasterController {
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [
-
-        ];
+        this.adminDrawerView = [];
         this.criticalView = [
             {
                 id: "vqualFirst",
@@ -254,6 +264,7 @@ class SmReportSetupController extends SupplierMasterController {
                 bindValue: "alertRatingPercnt"
             }
         ];
+        this.standardView = [];
 
     }
 
@@ -302,8 +313,8 @@ class SmReportSetupController extends SupplierMasterController {
 
     /**Set scrren in view only mode */
     setScreenViewOnly() {
-        this.isCaViewOnly = true;
-        let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
+        this.setReportViewOnly = true;
+        let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
@@ -386,6 +397,9 @@ class SmReportSetupController extends SupplierMasterController {
             }
             this.drawAsterisks();
             this.applyMenuItemAccess();
+            if ( this.setReportViewOnly ) {
+                this.setScreenViewOnly();
+            }    
         });
     }
 

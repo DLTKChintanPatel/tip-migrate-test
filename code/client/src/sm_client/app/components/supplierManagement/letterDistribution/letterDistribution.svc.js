@@ -21,8 +21,7 @@ class LetterDistributionService {
     }
 
     getLetterSetupTypes(params) {
-        // TODO make call to correct service.
-        return this.dataService.getSupplierType(params).then(result => result.data);
+        return this.dataService.getLetterSetupList(params).then(result => result.data);
     }
     getSupplierTypeList(params) {
         return this.dataService.getSupplierType(params).then(result => result.data);

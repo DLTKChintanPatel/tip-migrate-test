@@ -27,19 +27,18 @@ class LetterDistributionController extends SupplierManagementController{
         this.applyMenuItemAccess();
     }
 
-
     getSetupData(){
         let params = this.getParamBase();
-     /*   this.letterSetupTypeList = this.letterDistributionService.getLetterSetupTypes(params)
+        this.letterSetupTypeList = this.letterDistributionService.getLetterSetupTypes(params)
            .then(data => {
                $log.info('Received: ', data);
                if (data.message) {
                    this.$state.go('error', { data: data.message });                    
                }
-               this.letterSetupTypeList = data.letterSetupTypeList;
+               this.letterSetupTypeList = data.letterSetupList;
                $log.info('RESULTS: ', this.letterSetupTypeList);
            });
-*/
+
            this.supplierTypeList = this.letterDistributionService.getSupplierTypeList(params)
            .then(data => {
                $log.info('Received: ', data);
@@ -82,16 +81,42 @@ class LetterDistributionController extends SupplierManagementController{
     }
 
     downloadFile(newWindow){
+        let form = this.constructDownloadForm();
+
+        form.submit();
+        document.body.removeChild(form);
+        
+        return;
+    }
+
+    constructDownloadForm() {
         this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + 'SupplierPerformance/getMonthlyReport';
+        var url = this.API_BASE_URL + 'supplierCommunication/getLetterDistribution';
         var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm(form);
+
         document.body.appendChild(form);
-        form.submit();
-        document.body.removeChild(form);
-        return;
+
+        return form;
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+        
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+            
+            form.appendChild(hiddenField);
+        });
     }
 
     clear(){
@@ -154,7 +179,7 @@ class LetterDistributionController extends SupplierManagementController{
         params.overallSixMonth = this.overallSixMonth;
         params.qualTwelveMonth = this.qualTwelveMonth;
         params.delTwelveMonth = this.delTwelveMonth;
-        paramsoverallTwelveMonth = this.overallTwelveMonth;
+        params.overallTwelveMonth = this.overallTwelveMonth;
 
         return params;
     }

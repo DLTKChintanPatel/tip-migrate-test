@@ -178,7 +178,6 @@ class SourceResultsController extends SourceInspectionController {
         this.MAX_MEASUREMENT = 9999999;  //number(13,6)
 
         this.activate();
-
     }
 
     cleanup(eventType) {
@@ -193,7 +192,7 @@ class SourceResultsController extends SourceInspectionController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 if (super.getGoingToState() != "app.sourceinspection.sourceidentification") {
-                    this.unlockInspection();
+                    this.unlockInspection(false);
                 }
                 doLogout = false;
                 break;
@@ -211,14 +210,26 @@ class SourceResultsController extends SourceInspectionController {
         return doLogout;
     }
 
-    unlockInspection(cleanup) {
+    unlockInspection(isCleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "whoModified": this.userData.loginId,
             "risn": this.siResultsData.risn
         };
         $log.info('params: ' + params);
-        this.dataService.unlockSourceInspection(params, cleanup);
+        this.dataService.unlockSourceInspection(params, isCleanup);
+    }
+
+    lockInspection() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "whoModified": this.userData.loginId,
+            "risn": this.siResultsData.risn
+        };
+        
+        if (!this.readOnly) {
+            this.dataService.lockSourceInspection(params);
+        }
     }
 
     saveResultAttachments(attachmentGrp) {
@@ -264,6 +275,7 @@ class SourceResultsController extends SourceInspectionController {
 
             this.getGridAndData();
             this.applyMenuItemAccess(); 
+            this.lockInspection();
             //this.getStandardRemarkGridAndData();
             // this.getCommonCriteriaLookup();
             // this.getIPRecordToolsGridSettings();
@@ -478,23 +490,7 @@ class SourceResultsController extends SourceInspectionController {
                 someCriteriaFailed = true;
             }
         }
-        //Validate the number of tools entered per criteria. 
-        // if (this.data.riSetup && this.data.riSetup.toolNumbersEntered.toUpperCase() != "N") {
-        //     failedCrit = this.ipDetailService.validateNumberOfToolsForAllCriteria(this.specificCriteriaDTOList, this.siToolUsageData, this.data.riSetup, this.operationStatus);
-        //     if (failedCrit.length > 0) {
-        //         validationMessage = validationMessage.concat("Minimum Number of Tools was not Recorded.");
-        //         switch (this.data.siSetup.toolNumbersEntered.toUpperCase()) {
-        //             case "P":
-        //                 someCriteriaFailed = true;
-        //                 break;
-        //             case "M":
-        //                 someCriteriaHasWarning = true;
-        //                 break;
-        //             default:
-        //                 $log.warn("Unknown siSetup.toolNumbersEntered value.");
-        //         }
-        //     }
-        // }
+
         if (someCriteriaFailed || someCriteriaHasWarning) {
             $log.info("One or more criteria failed validation for one or more of the following reasons: ", validationMessage);
             this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: \n".concat(validationMessage);
@@ -928,49 +924,6 @@ class SourceResultsController extends SourceInspectionController {
             });
         }
     }
-    // showHeaderClick() {
-    //     $log.info("showHeaderClick");
-    //     //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
-    //     //this.entryStateParameters.risn = this.ipInspection.risn;
-    //     if (!this.recordIsViewOnly) {   //Don't save a completed inspection.   
-    //         this.saveInspection().then(result => {
-    //             if (!this.StopNav) {
-    //                 this.navToShowHeader();
-    //             } else {
-    //                 this.StopNav = false;
-    //             }
-    //         })
-    //     } else {
-    //         this.navToShowHeader();
-    //     }
-    // }
-    // navToShowHeader() {
-    //     $log.info("navToShowHeader");
-    //     this.$state.go('app.ipinspection.ipshowheader', { data: this.entryStateParameters });
-    // }
-    // navToTCDetail() {
-    //     if (!this.recordIsViewOnly) {
-    //         return this.saveInspection().then(() => {
-    //             this.launchTcDetail();
-    //         });
-    //     } else {
-    //         this.launchTcDetail();
-    //     }
-    // }
-    // launchTcDetail() {
-    //     let serials = [];
-    //     this.serialList.forEach(row => {
-    //         serials.push(row.serialNum);
-    //     });
-    //     let params = {
-    //         ipStateData: this.entryStateParameters,
-    //         serials: serials
-    //     };
-    //     params = this.setQueryParms(params);
-    //     $log.info('navigateToTCList');
-    //     this.$state.go('app.traceableconfiguration.tclist', { data: params });
-
-    // }
 
     NavBack() {
         $log.info("NavBack. to:" + this.fromState);
@@ -993,351 +946,6 @@ class SourceResultsController extends SourceInspectionController {
             }, 250);
         }
     }
-    // setQueryParms(qryParms) {
-    //     return angular.merge({}, this.ipInspection, qryParms);
-    // }
-    // addMeasurement() {
-    //     //Find current row
-    //     let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-    //     let insertCopyRow = rows[0];
-
-    //     //copy the values from the current row.
-    //     $log.info("Insert row.  Previous row is:", insertCopyRow);
-    //     let rowIndex = this.specificCriteriaDTOList.indexOf(insertCopyRow);
-    //     var newRow = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
-    //     this.appendMeasurement(newRow, rowIndex);
-    //     this.saveRow(newRow, true).then(() => {
-    //         this.recalculateRowOrder();
-    //     })
-    // }
-    // appendMeasurement(newRow, rowIndex) {
-    //     //set numResultSN to maximum and set insert flag to make sure server inserts the row in ip_num_result.
-    //     this.specificCriteriaDTOList.forEach(row => {
-    //         if (newRow.numResultSn < row.numResultSn) {
-    //             newRow.numResultSn = row.numResultSn;
-    //         }
-    //     })
-    //     newRow.numResultSn += 1;  //Next unique number. 
-    //     newRow.isNewMeasurement = true;
-    //     newRow.attribute = "";
-    //     newRow.measure = null;
-    //     newRow.measurePassQty = 0;
-    //     newRow.measureFailQty = 0;
-    //     //newRow.serialNumber = ""; 
-    //     //Auto fill serial number if serial count = 1.
-    //     if (this.serialList) {
-    //         if (this.serialList.length === 1 && this.data.riSetup.requireSerialMeasurements === 'T') {
-    //             newRow.serialNumber = this.serialList[0].serialNum;
-    //         }
-    //     }
-    //     this.specificCriteriaDTOList.splice(rowIndex + 1, 0, newRow);  //Insert row into the grid after the selected row.  
-    //     this.recalculateRowOrder();
-    // }
-    // deleteMeasurement() {
-    //     //Calculate the minium number of rows for this currently selected criteria. if serialized skip preload type 1.
-    //     //Find current row
-    //     let dataGrid = $('#gridContainer').dxDataGrid('instance');
-    //     let rows = dataGrid.getSelectedRowsData();
-    //     let selectedRow = rows[0];
-    //     let numRows = this.getMeasurementQtyRows(selectedRow).numRows;
-    //     let measurementRows = 0;
-    //     this.specificCriteriaDTOList.forEach(c => {
-    //         if ((c.critCode === selectedRow.critCode) && (c.critSN === selectedRow.critSN) && (c.critType === selectedRow.critType)) {
-    //             measurementRows++;
-    //         }
-    //     });
-    //     //Allow delete if the number of rows for the criteria is above the minimum requirement. 
-    //     if (measurementRows > numRows) {
-    //         let deleteRequest = {
-    //             deleteCriteria: false,   //Delete row not the entire criteria. 
-    //             businessUnit: this.data.businessUnit,
-    //             risn: this.data.risn,
-    //             numResultSn: selectedRow.numResultSn,
-    //             critCode: selectedRow.critCode,
-    //             critRev: selectedRow.critRev,
-    //             critSn: selectedRow.critSN,
-    //             critType: selectedRow.critType
-    //         };
-    //         this.sourceResultsService.deleteInspectionRow(deleteRequest);
-
-    //         let rowIndex = dataGrid.getRowIndexByKey(selectedRow);
-    //         dataGrid.deleteRow(rowIndex);
-    //         dataGrid.saveEditData();
-    //         let indexes = [];
-    //         indexes.push(rowIndex - 1);
-    //         this.recalculateRowOrder();
-    //         dataGrid.refresh();
-    //         dataGrid.selectRowsByIndexes(indexes);
-
-    //     } else {
-    //         this.warningMessage = "The row cannot be deleted.";
-    //         angular.element('#warningMess').modal('show');
-    //     }
-    // }
-    // setupInsertCriteriaClick() {
-    //     let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-    //     this.changedRow = rows[0];
-    //     this.insertCriteria.editDescription = "";
-    //     this.insertCriteria.newInstructions = "";
-    //     this.insertCriteria.insertDescription = "";
-
-    //     if (this.changedRow.critType === "X") {
-    //         this.insertCriteria.editDescription = this.changedRow.critDesc;
-    //         this.insertCriteria.newInstructions = this.instructions;
-    //     }
-    //     //Show modal?
-    // }
-    // selectCritCode() {
-    //     $log.info("selectCritCode::insertCriteria.selectedCommonCriteria", angular.fromJson(this.insertCriteria.selectedCommonCriteria));
-    //     let tempCode = angular.fromJson(this.insertCriteria.selectedCommonCriteria);
-    //     this.selectedCritCodeDesc = tempCode.critDesc;
-    // }
-    // insertCriteriaOkClick() {
-    //     $log.info("Insert Criteria Selection: ", this.insertCriteria.insertCriteriaSelection);
-    //     switch (this.insertCriteria.insertCriteriaSelection.toLowerCase()) {
-    //         case "insertblank": this.insertBlankCriteria();
-    //             break;
-    //         case "insertcommon": this.insertCommonCriteria();
-    //             break;
-    //         case "edit": this.editInsertedDescription();
-    //             break;
-    //         case "delete": this.deleteInsertedCriteria();
-    //             break;
-    //         default:
-    //             $log.warn("Unknown insert Criteria selection.");
-    //     }
-    // }
-    // insertBlankCriteria() {
-    //     let response = this.getSelectedLastCritRow();
-    //     let newCrit = response.critRow;
-    //     let rowIndex = response.rowIndex;
-
-    //     newCrit.critType = "X";
-    //     this.setNewCriteria(newCrit);
-    //     this.appendMeasurement(newCrit, rowIndex++);
-    //     this.saveRow(newCrit).then(() => {
-    //         this.sortCriteria();
-    //     });
-    // }
-    // insertCommonCriteria() {
-    //     let response = this.getSelectedLastCritRow();
-    //     let newCrit = response.critRow;
-    //     let rowIndex = response.rowIndex + 1;
-
-    //     //Pull common criteria info from server.
-    //     let selectedCrit = angular.fromJson(this.insertCriteria.selectedCommonCriteria);
-    //     let critReq = {
-    //         businessUnit: selectedCrit.businessUnit,  //Business Unit of the criteria selected, could be MBU.
-    //         critCode: selectedCrit.critCode,
-    //         critRev: selectedCrit.critRev,
-    //         lotQty: this.data.lotQty
-    //     };
-    //     return this.sourceResultsService.getSingleCommonCriteriaLookup(critReq).then(data => {
-    //         this.setNewCriteria(newCrit);
-    //         angular.merge(newCrit, data);
-    //         newCrit.critType = "I";
-    //         //this.saveInspectionRowRequestDTO.riCrit = [];  
-    //         //this.saveInspectionRowRequestDTO.riCrit.push(newCrit);
-    //         this.saveInspectionRowRequestDTO.riCrit = newCrit;
-    //         this.saveInspectionRowRequestDTO.serialNumbers = this.serialList;
-    //         this.saveInspectionRowRequestDTO.lotQty = this.data.lotQty;
-    //         this.saveInspectionRowRequestDTO.requireSerialMeasurements = this.data.riSetup.requireSerialMeasurements;
-    //         this.sourceResultsService.setInsertCommonCriteria(this.saveInspectionRowRequestDTO).then(data => {
-    //             data.riCrit.forEach(row => {
-    //                 row.measurePassQty = 0;
-    //                 row.measureFailQty = 0;
-    //                 row.serialAutoPop = this.isCriteriaSerialAutoPop(row);  //JPC 6/2/16 ID#32728 Mark row to grey serial and piece cells.                    
-    //                 this.specificCriteriaDTOList.splice(rowIndex++, 0, row);
-    //             });
-    //             this.sortCriteria();
-    //         });
-    //     });
-    // }
-    // editInsertedDescription() {
-    //     this.changedRow.critDesc = this.insertCriteria.editDescription;
-    //     this.changedRow.blankCritDesc = this.insertCriteria.editDescription;
-    //     this.changedRow.instructions = this.insertCriteria.newInstructions;
-    //     this.changedRow.blankInstructions = this.insertCriteria.newInstructions;
-    //     this.instructions = this.insertCriteria.newInstructions;
-    //     this.changedRow.isBlankInstRevised = this.insertCriteria.newInstructions != "";
-    //     this.saveRow(this.changedRow, true);
-    //     this.insertCriteria.editDescription = "";
-    //     this.insertCriteria.newInstructions = "";
-    // }
-    // deleteInsertedCriteria() {
-    //     //Find current row
-    //     let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-    //     let selectedRow = rows[0];
-    //     if (selectedRow.critType === "X" || selectedRow.critType === "I") {
-    //         let deleteRequest = {
-    //             deleteCriteria: true,   //Delete entire criteria. 
-    //             businessUnit: this.data.businessUnit,
-    //             risn: this.data.risn,
-    //             numResultSn: selectedRow.numResultSn,
-    //             critCode: selectedRow.critCode,
-    //             critRev: selectedRow.critRev,
-    //             critSn: selectedRow.critSN,
-    //             critType: selectedRow.critType
-    //         };
-
-    //         this.sourceResultsService.deleteInspectionRow(deleteRequest);
-    //         let deleteList = [];
-    //         for (let i = 0; i < this.specificCriteriaDTOList.length; i++) {
-    //             if ((this.specificCriteriaDTOList[i].critCode === selectedRow.critCode) && (this.specificCriteriaDTOList[i].critSN === selectedRow.critSN) && (this.specificCriteriaDTOList[i].critType === selectedRow.critType)) {
-    //                 deleteList.push(i);
-    //             }
-    //         };
-    //         for (let i = deleteList.length - 1; i > -1; i--) {
-    //             this.specificCriteriaDTOList.splice(deleteList[i], 1);
-    //         };
-    //         this.sortCriteria();
-    //     } else {
-    //         this.warningMessage = "The row cannot be deleted.  Cannot delete a planned criteria.";
-    //         angular.element('#warningMess').modal('show');
-    //     }
-    // }
-    // getSelectedLastCritRow() {
-    //     //Find current row
-    //     let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-    //     let currentRow = rows[0];
-
-    //     //copy the values from the current row.
-    //     $log.info("Insert row.  Previous row is:", currentRow);
-    //     //Find last row of the criteria. 
-    //     let currCrit = this.specificCriteriaDTOList.filter(c => {
-    //         return (c.critCode === currentRow.critCode) && (c.critSN === currentRow.critSN) && (c.critType === currentRow.critType);
-    //     });
-    //     let lastCritRow = currCrit[currCrit.length - 1];
-    //     let rowIndex = this.specificCriteriaDTOList.indexOf(lastCritRow);
-    //     let critRow = angular.merge({}, this.specificCriteriaDTOList[rowIndex]);  //SHALLOW COPY the row.
-    //     let response = {
-    //         critRow: critRow,
-    //         rowIndex: rowIndex
-    //     };
-    //     return response;
-    // }
-    // setNewCriteria(newCrit) {
-    //     //Get temp new CritSn.
-    //     this.specificCriteriaDTOList.forEach(row => {
-    //         if (newCrit.critSN < row.critSN) {
-    //             newCrit.critSN = row.critSN;
-    //         }
-    //     });
-    //     newCrit.critSN++;
-    //     newCrit.loginID = "";
-    //     newCrit.skillLevel = "";
-    //     newCrit.sampleSize = 0;
-    //     newCrit.passQty = 0;
-    //     newCrit.failQty = 0;
-    //     newCrit.measurePassQty = 0;
-    //     newCrit.measureFailQty = 0;
-    //     newCrit.measurementReq = "F";
-    //     newCrit.internalCritType = "N";
-    //     newCrit.resultAttachmentGrp = 0;
-    //     newCrit.instructions = "";
-    //     newCrit.result = "";
-    //     newCrit.attribute = "";
-    //     newCrit.measure = null;
-    //     newCrit.serialNumber = "";
-    //     newCrit.piece = "";  //Blank for preloadQtyType = 1.
-    //     newCrit.operationStatus = "";
-    //     newCrit.defectCode = "";
-    //     newCrit.resultMtsn = 0;
-    //     newCrit.instructionsMTSN = 0;
-    //     newCrit.blankInstructionsMTSN = 0;
-    //     if (newCrit.critType === "X") {
-    //         newCrit.critDesc = this.insertCriteria.insertDescription ? this.insertCriteria.insertDescription : "INFO";
-    //         newCrit.blankCritDesc = newCrit.critDesc;
-    //         newCrit.blankInstructions = this.insertCriteria.newInstructions;
-    //         newCrit.instructions = newCrit.blankInstructions;
-    //         newCrit.isBlankInstRevised = newCrit.blankInstructions != "";
-    //     }
-    //     newCrit.attachmentGrp = 0;
-    //     newCrit.attachmentGrpViewable = 0;
-    //     newCrit.specMin = null;
-    //     newCrit.specMax = null;
-    //     newCrit.toleranceType = "T";
-    //     newCrit.preloadQtyType = "1";  //Inserted are always 1. 
-    //     newCrit.numberRowsPerPiece = 0;
-    //     newCrit.isNewCriteriaRow = true; //First one is a new criteria row. 
-    //     newCrit.isRecordToolsHidden = true;
-    // }
-    // getMeasurementQtyRows(criteria) {
-    //     let preLoad = "";
-    //     if (criteria.preloadQtyType) {
-    //         preLoad = criteria.preloadQtyType.toUpperCase();
-    //     }
-    //     let sampleSize = criteria.sampleSize < 1 ? 1 : criteria.sampleSize;
-    //     let rowsPerPiece = criteria.numberRowsPerPiece ? criteria.numberRowsPerPiece : 0;
-    //     let numRows = 0;
-    //     let rpp = 1;
-    //     switch (preLoad) {
-    //         case "1":
-    //             numRows = (this.data.isSerialized === 'T') ? sampleSize : 1;
-    //             break;
-    //         case "M":
-    //             numRows = sampleSize;
-    //             break;
-    //         case "S":
-    //             numRows = sampleSize * rowsPerPiece;
-    //             rpp = rowsPerPiece;
-    //             break;
-    //         default:
-    //             $log.warn("Unknown preloadQtyType value when evaluating deletion of measurement row.");
-    //     }
-    //     if (numRows < 1)
-    //         numRows = 1;
-    //     let response = {
-    //         numRows: numRows,
-    //         rowsPerPiece: rpp   //For looping, to count pieces. 
-    //     }
-    //     return response;
-    // }
-    // sortCriteria() {
-    //     this.specificCriteriaDTOList.sort((a, b) => {
-    //         let v1 = a.critGroupOrder - b.critGroupOrder;
-    //         if (v1 === 0) {
-    //             let v2 = a.critCodeOrder - b.critCodeOrder;
-    //             if (v2 === 0) {
-    //                 let v3 = 0;
-    //                 if (a.critCode > b.critCode) {
-    //                     v3 = 1;
-    //                 }
-    //                 if (a.critCode < b.critCode) {
-    //                     v3 = -1;
-    //                 }
-    //                 if (v3 === 0) {
-    //                     let v4 = a.critSN - b.critSN;
-    //                     if (v4 === 0) {
-    //                         const ap = a.piece || "";
-    //                         const bp = b.piece || "";
-    //                         if (ap.toUpperCase() > bp.toUpperCase()) {
-    //                             return 1;
-    //                         }
-    //                         if (ap.toUpperCase() < bp.toUpperCase()) {
-    //                             return -1;
-    //                         }
-    //                         return 0;
-    //                     } else {
-    //                         return v4;
-    //                     }
-    //                 } else {
-    //                     return v3;
-    //                 }
-    //             } else {
-    //                 return v2;
-    //             }
-    //         }
-    //         return v1;
-    //     });
-
-    //     this.recalculateRowOrder();
-    // }
-    // recalculateRowOrder() {
-    //     for (let i = 0; i < this.specificCriteriaDTOList.length; i++) {
-    //         this.specificCriteriaDTOList[i].rowOrder = i + 1;
-    //     }
-    // }
 
     isCriteriaSerialAutoPop(row) {  // Determine if serial was auto populated.
         return (this.isSerialized && this.data.riSetup.requireSerialMeasurements === 'T')
@@ -1511,7 +1119,6 @@ class SourceResultsController extends SourceInspectionController {
     resultsRemarksChanged() {
         this.isRowUpdated = true;
     }
-
 
     RowUpdating(e) {
         this.isRowUpdated = true;
@@ -1884,15 +1491,6 @@ class SourceResultsController extends SourceInspectionController {
             e.newData.defectCode = "";
         }
     }
-    // validateDefectCodeEntry() {
-    //     let dataGrid = $('#gridContainer').dxDataGrid('instance');
-    //     let rows = dataGrid.getSelectedRowsData();
-    //     let selectedRow = rows[0];
-    //     var currentDefectCode = selectedRow.defectCode ? selectedRow.defectCode : "";
-
-    //     $log.info("Validating defect code for Row data", selectedRow);
-    //     return ((selectedRow.measureFailQty > 0 && currentDefectCode.length > 0) || (selectedRow.measureFailQty == 0));
-    // }
 
     setCriteriaFilterByIncomplete(doFilter) {
         if (doFilter === true) {
@@ -2006,88 +1604,13 @@ class SourceResultsController extends SourceInspectionController {
                 qtyAcc = this.saveInspectionRowRequestDTO.qtyAccepted;
                 qtyMrb = this.saveInspectionRowRequestDTO.qtyMrb;
             }
-
-            // //make a unique list of pieces.
-            // let pieceList = []; 
-            // this.specificCriteriaDTOList.forEach(row =>{
-            //     pieceList.push(row.piece);
-            // });
-            // pieceList = lodash.uniq(pieceList);
-            // //loop through the same way as serials. 
-            // pieceList.forEach(row =>{
-            //     critList = this.specificCriteriaDTOList.filter(c =>{
-            //         return (c.piece === row)  
-            //     });                        
-            //     if(critList.length > 0){
-            //         let qty = 1;
-            //         // if (!this.isSerialized && (row.measurementType === 'V' && row.preloadQtyType === '1')) {
-            //         //     qty = row.sampleSize;
-            //         // }
-            //         const oneFailed = critList.some(r => r.measureFailQty > 0);
-            //         if(oneFailed){
-            //             qtyMrb += qty;
-            //         } else {
-            //             const allPassed = critList.every(r => r.measurePassQty > 0);
-            //             if(allPassed) {
-            //                 qtyAcc += qty;
-            //             } 
-            //         }
-            //     }                    
-            // })                
+               
         }
         this.data.qtyAccepted = qtyAcc;
         this.data.qtyMrb = qtyMrb;
         this.siInspection.addSiData(this.data);
     }
 
-    // getIpStandardRemarkMemo(selectedRowData) {
-    //     $log.info('IpInspectionDetailController::getIpStandardRemarkMemo()', angular.toJson(selectedRowData));
-
-    //     this.sourceResultsService.getIpStandardRemarkMemo(selectedRowData)
-    //         .then(data => {
-    //             this.standardRemarkModalValue = (data.text || '');
-    //         });
-
-    //     this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
-    // }
-
-    // appendStandardRemarkModalValue() {
-    //     //this.standardRemark = (this.standardRemark ? this.standardRemark : '') + (this.standardRemarkModalValue ? this.standardRemarkModalValue : '');
-    //     this.resultRemarks = (this.resultRemarks || '') + '\n' + (this.standardRemarkModalValue || '');
-    //     if (this.isRowUpdated === false) {
-    //         this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
-    //     };
-
-    //     if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
-    //         var copyAttachmentsDTO = {
-    //             copyFromAttachmentDTO: {},
-    //             copyToAttachmentDTO: {}
-    //         };
-
-    //         copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardRemarkAttachSettings.moduleType;
-    //         copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
-    //         copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardRemarkAttachSettings.businessUnit;
-    //         copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardRemarkAttachSettings.attachmentGrp;
-
-    //         copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.resultAttachSettings.moduleType;
-    //         copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
-    //         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.resultAttachSettings.businessUnit;
-    //         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.resultAttachSettings.attachmentGrp;
-
-    //         this.dataService.copyAttachments(copyAttachmentsDTO)
-    //             .then(result => {
-    //                 this.saveResultAttachments(result.data);
-    //                 this.resultAttachSettings.attachmentGrp = result.data;
-    //             });
-    //     }
-    // }
-
-    // clearStandardRemarkModalValue() {
-    //     //  this.standardRemarkModalValue=null; //bk 6/10/16 ID#32272
-    // }
-    // setupFirstRowHighlightClick() {
-    //     $("#standardRemarkGridContainer").dxDataGrid('instance').selectRowsByIndexes(0); //bk 6/10/16 ID#32272
-    // }
     createTimeStamp() {
         $log.info('createTimeStamp()');
         let currentTime = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
@@ -2141,47 +1664,7 @@ class SourceResultsController extends SourceInspectionController {
         $log.info(angular.element(input).val());
         this.resultRemarks = input.value || ''
     }
-    // renderStandardRemarkGrid() {
-
-    //     var gridConfig = {
-    //         bindingOptions: {
-    //             dataSource: 'vm.standardRemarkData'
-    //         },
-    //         columns: this.ipDetailService.getIpStandardRemarkColumns(),
-    //         allowColumnReordering: true,
-    //         allowColumnResizing: true,
-    //         columnAutoWidth: true,
-    //         editing: {
-    //             mode: 'cell',
-    //             allowUpdating: false
-    //         },
-    //         onContentReady: (e) => {
-    //             e.component.selectRowsByIndexes(0);
-    //         },
-    //         paging: { pageSize: 3 },
-    //         wordWrapEnabled: true,
-    //         selection: { mode: 'single' },
-    //         stateStoring: {
-    //             enabled: true,
-    //             savingTimeout: 5000,
-    //             type: 'custom',
-    //             customLoad: () => {
-    //                 return this.dataService.getGridLayout(super.getUser(), 'ipinspectionstandardremarks');
-    //             },
-    //             customSave: (e) => {
-    //                 return this.dataService.setGridLayout(super.getUser(), 'ipinspectionstandardremarks', e);
-    //             }
-    //         },
-    //         onSelectionChanged: (e) => {
-    //             if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
-    //                 this.getIpStandardRemarkMemo(e.selectedRowsData[0]);
-    //             }
-    //         }
-    //     };
-    //     return gridConfig;
-    // }
-
-
+ 
     listGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         var self = this;
@@ -2441,23 +1924,6 @@ class SourceResultsController extends SourceInspectionController {
         this.employeeSkills =  this.domain.getResultData().gSkillsToEmpList;
     }
 
-    // rememberSelectedCritRow() {
-    //     //Find selected current row
-    //     let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-    //     let currentRow = rows[0];
-    //     let rowIndex = $('#gridContainer').dxDataGrid('instance').getRowIndexByKey(currentRow);
-    //     return { rowIndex: rowIndex, currentRow: currentRow };
-    // }
-
-    // getGridLayout() {
-    //     this.dataService.getGridLayout(super.getUser(), 'ipinspectiondetail').then(result => {
-    //         this.gridLayout = result;
-    //         if (!result) {
-    //             $log.info("No grid layout data found for this user - IpInspectionDetail grid.");
-    //         }
-    //     });
-    // }
-
     getGridAndData() {
         $log.info('Ri details getData()');
 
@@ -2638,29 +2104,6 @@ class SourceResultsController extends SourceInspectionController {
 
     }
 
-    // getStandardRemarkGridAndData() {
-    //     $log.info('SiInspectionDetailController::getStandardRemarkGridAndData()');
-
-    //     return this.sourceResultsService.getStandardRemarkData()
-    //         .then(data => {
-    //             $log.info('SiInspectionDetailController::getStandardRemarkGridAndData()).then(data => ', data);
-    //             if (angular.isObject(data.standardRemarks)) {
-    //                 this.standardRemarkData = data.standardRemarks;
-    //                 this.standardRemarkGridConfiguration = this.renderStandardRemarkGrid();
-    //             }
-    //             return this.standardRemarkGridConfiguration;
-
-    //         });
-    // }
-    // getCommonCriteriaLookup() {
-    //     $log.info('getCommonCriteriaLookup()');
-    //     return this.ipDetailService.getCommonCriteriaLookup().then(data => {
-    //         $log.info('Received common criteria lookup list');
-    //         if (angular.isObject(data.commonCriteriaList)) {
-    //             this.insertCriteria.commonCriteriaList = data.commonCriteriaList;
-    //         }
-    //     })
-    // }
     //if there are existing open nonconformances associated to the inspection, prompt the user
     //to add the new failed criteria to an existing nonconformance.
     promptForNcCreation(saveMode) {
@@ -2670,35 +2113,7 @@ class SourceResultsController extends SourceInspectionController {
 
         angular.element('#CreateNcPrompt').modal('show');
     }
-    // //mwi 6/6/2016 #31965 - if the user clicks the add to existing button on the promptForNcCreation popup, 
-    // //get the NC data for the selected row and opent the ipnccriteriaselect screen in update mode
-    // addToExistingNc() {
-    //     let rows = $('#CreateNcPromptGridContainer').dxDataGrid('instance').getSelectedRowsData();
-    //     let currentRow = rows[0];
-    //     if (currentRow) {
-    //         angular.element('#CreateNcPrompt').modal('hide');
-    //         setTimeout(() => {
-    //             this.openIpNcCriteriaSelect("update", currentRow.ncStatus, currentRow.ncnumber, this.saveMode);
-    //         }, 250);
-    //     } else {
-    //         this.warningMessage = "Cannot add to existing NC.  A nonconformance record was not selected.";
-    //         angular.element('#warningMess').modal('show');
-    //     }
-    // }
-    // //mwi 6/6/2016 #31965 - if the user clicks cancel on the promptForNcCreation popup, just save the inspection
-    // createNcPromptCancelClick() {
-    //     $log.info("createNcPromptCancelClick");
-    //     angular.element('#CreateNcPrompt').modal('hide');
-    //     setTimeout(() => {
-    //         this.saveInspection().then(result => {
-    //             if (!this.StopNav) {
-    //                 this.NavBack();
-    //             } else {
-    //                 this.StopNav = false;
-    //             }
-    //         })
-    //     }, 250);
-    // }
+
     //#34548 When there are existing NCs give the user a choice to create a standalone instead of adding defects to an existing NC.
     createNewNC() {
         angular.element('#CreateNcQuestion').modal('hide');
@@ -2707,6 +2122,7 @@ class SourceResultsController extends SourceInspectionController {
             this.openIpNcCriteriaSelect("save", null, null, this.saveMode);
         }, 250);        
     }
+
     //if the user is saving the inspection and chooses not to create a nonconformance, just hide the popup window and refresh the inspection
     clickCreateNcQuestionCancel() {
         $log.info("clickCreateNcQuestionCancel");
@@ -2722,6 +2138,7 @@ class SourceResultsController extends SourceInspectionController {
             })
         }, 250);
     }
+
     //ces/jwc 1/4/2017 #34017 - if we have failed criteria and only one serial number, then check for open NCs 
     //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC. 
     // If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.   
@@ -2745,41 +2162,6 @@ class SourceResultsController extends SourceInspectionController {
             }, 250);
         }
     }
-    // //mwi 6/6/2016 #31965 - get the grid setup information for the CreateNcPrompt popup.
-    // renderCreateNcPromptGrid() {
-
-    //     var gridConfig = {
-    //         bindingOptions: {
-    //             dataSource: 'vm.openNcData'
-    //         },
-    //         columns: this.ipDetailService.getCreateNcPromptColumns(),
-    //         allowColumnReordering: true,
-    //         allowColumnResizing: true,
-    //         columnAutoWidth: true,
-    //         editing: {
-    //             mode: 'cell',
-    //             allowUpdating: false
-    //         },
-    //         onContentReady: (e) => {
-    //             e.component.selectRowsByIndexes(0);
-    //         },
-    //         paging: { pageSize: 3 },
-    //         wordWrapEnabled: true,
-    //         stateStoring: {
-    //             enabled: true,
-    //             savingTimeout: 5000,
-    //             type: 'custom',
-    //             customLoad: () => {
-    //                 return this.dataService.getGridLayout(super.getUser(), 'ipinspectionnoprompt');
-    //             },
-    //             customSave: (e) => {
-    //                 return this.dataService.setGridLayout(super.getUser(), 'ipinspectionnoprompt', e);
-    //             }
-    //         },
-    //         selection: { mode: 'single' },
-    //     };
-    //     return gridConfig;
-    // }
 
     //set red-borders on required fields using types/setup parameters and business rules. 
     setupRedborders() {
@@ -2790,111 +2172,6 @@ class SourceResultsController extends SourceInspectionController {
         }
     }
 
-    // doFocus() {
-    //     if (this.focusId) { //JPC 4/11/16 ID#31953 set focus for validation.        
-    //         $('#' + this.focusId).focus();
-    //         this.focusId = "";
-    //     }
-    // }
-    // clickHideWarning() {
-    //     $log.info('clickHideWarning');
-    //     angular.element('#warningMess').modal('hide');
-    //     this.StopNav = false;
-    //     this.criteriaErrorModalAllowsUserToContinue = false;
-    //     this.doFocus();
-    // }
-    // clickHideWarningYesNo() {
-    //     angular.element('#warningMessYesNo').modal('hide');
-    //     this.toolNumEntry.toolNum = "";
-    //     this.toolNumEntry.toolNumDesc = "";
-    //     this.doFocus();
-    // }
-    // modalContinue() {
-    //     angular.element('#warningMessYesNo').modal('hide');
-    //     this.modalYesEvent();
-    //     this.modalYesEvent = null;
-    //     this.doFocus();
-    // }
-    // ipRecordToolsClick() {
-    //     //JPC 8/18/16 ID#31946
-    //     //Filter by current criteria.
-    //     let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-    //     let currRow = rows[0];
-    //     this.criteriaToolUsageData = this.ipToolUsageData.filter(row => {
-    //         return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSN) && (row.critType === currRow.critType);
-    //     });
-    //     $log.info("criteriaToolUsageData", this.criteriaToolUsageData);
-    //     //modal is already launched by button click.
-    // }
-    // getIPRecordToolsGridSettings() {
-    //     $log.info('IpInspectionDetailController.getIPRecordToolsGridSettings()');
-
-    //     this.ipToolUsageGridConfiguration = this.ipDetailService.renderIPRecordToolsGrid(super.getUser());
-    //     //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
-    //     //focus on the window is shown instead of using auto focus in the html
-    //     $('#ipRecordTools').on('shown.bs.modal', function () {
-    //         $('#txtToolNumber').focus();
-    //         $('#ipToolUsageGridContainer').dxDataGrid('instance').option('height', 300);
-    //     });
-    //     //mwi 4/15/2016 #31946 - if we are in the tool number text box, we want to tab (keyCode 9) and enter (keyCode 13)
-    //     //keys to process the tool number entered in the text box
-    //     $(document).delegate('#txtToolNumber', 'keydown', (e) => {
-    //         var keyCode = e.keyCode || e.which;
-    //         if (keyCode == 9 || keyCode == 13) {
-    //             e.preventDefault(); //stops the tab key from moving to the next field
-    //             if(!this.recordIsViewOnly){
-    //                 this.addTool();
-    //             }  
-    //         }
-    //     });
-    // }
-    // addTool() { //Validate entered Tool Number and save.
-    //     if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
-    //         this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
-    //         this.validateAndSaveToolNumberEntry();
-    //     }
-    // }
-    // validateAndSaveToolNumberEntry() {
-    //     //Check for duplicate entry for this criteria.
-    //     this.toolNumEntry.toolBeingValidated = true;
-    //     let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
-    //     this.currentCriteriaRow = rows[0];
-    //     this.ipDetailService.validateToolNumber(this.toolNumEntry.toolNum, this.currentCriteriaRow, this.ipToolUsageData, this.data.gSkillsToEmpList, this.data.riSetup.gageValidate).then(validation => {
-    //         this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
-    //         $('#txtToolNumber').focus();
-    //         this.focusId = "txtToolNumber";
-    //         if (!validation.validated) {
-    //             this.toolNumEntry.toolBeingValidated = false;
-    //             this.warningMessage = validation.message;
-    //             if (validation.askToContinue) {
-    //                 this.modalYesEvent = this.saveToolNumEntered;
-    //                 angular.element('#warningMessYesNo').modal('show');
-    //             } else {
-    //                 angular.element('#warningMess').modal('show');
-    //                 this.toolNumEntry.toolNum = "";
-    //                 this.toolNumEntry.toolNumDesc = "";
-    //             }
-    //         } else {
-    //             this.saveToolNumEntered();
-    //         }
-    //     });
-    // }
-    // saveToolNumEntered() {
-    //     this.ipDetailService.saveToolNumEntered(this.toolNumEntry, this.currentCriteriaRow, this.data.risn, this.data.businessUnit, this.data.loginId, this.ipToolUsageData, this.criteriaToolUsageData).then(() => {
-    //         angular.element('#ipToolUsageGridContainer').dxDataGrid('instance').refresh();
-    //         this.toolNumEntry.toolBeingValidated = false;
-    //         $('#txtToolNumber').focus();
-    //     });
-    //     this.toolNumEntry.toolNum = "";   //clear tool entered so the user can scan another tool.
-    //     this.toolNumEntry.toolNumDesc = "";
-    // }
-    // deleteTool() {
-    //     let rows = angular.element('#ipToolUsageGridContainer').dxDataGrid('instance').getSelectedRowsData();
-    //     let toolRow = rows[0];
-    //     if (toolRow) {
-    //         this.ipDetailService.deleteTool(toolRow.toolNum, this.criteriaToolUsageData, this.ipToolUsageData);
-    //     }
-    // }
     allowCriteriaValidationFromOperationStatus(operationStatus) {
         return this.sourceResultsService.allowCriteriaValidationFromOperationStatus(operationStatus, this.operationStatus)
     }

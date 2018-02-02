@@ -10,6 +10,7 @@ class SmStatusUpdateController extends SupplierMasterController {
         super('smStatusUpdate', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.fromState = $stateParams.fromState;
+        this.stateName = $state.current.name;
         this.supplierMasterDomain = suppliermasterdomain;
         this.smStatusUpdateService = smStatusUpdateService;
         this.smSupplierStatusGridContainer = this.enums.SUPPLIER_STATUS_GRID_CONTAINER;
@@ -24,16 +25,29 @@ class SmStatusUpdateController extends SupplierMasterController {
                 self.smSupplierStatusGridConfig = self.getListGridConfig(self.vari);
             });
         }
-        this.gridCanEdit = true;
+        this.isSmStatusUpdateViewOnly = this.domain.getSupplierReadOnly();
+        this.gridCanEdit = !this.isSmStatusUpdateViewOnly;
         this.loadStatusCodeList();
 
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();   
         if(this.suppliermasterSelectedRow){
             this.loadSupplierStatus();            
         } 
+
         let self = this;
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmStatusUpdateViewOnly = false;
+                this.gridCanEdit = true;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
             if(self.suppliermasterSelectedRow){
                 self.loadSupplierStatus();                
             }

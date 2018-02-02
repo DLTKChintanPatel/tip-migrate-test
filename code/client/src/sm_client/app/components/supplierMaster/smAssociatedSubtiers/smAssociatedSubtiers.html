@@ -2,7 +2,7 @@
     <div id="SMListParentId" class="white-bk">
          <div class="row">
             <div class="col-sm-7">
-                <div class="div-display-inline" ng-show="vm.userCanEdit"> 
+                <div class="div-display-inline"> 
                     <button class="btn btn-default" title="New" ng-disabled="!vm.subtAdd || vm.isSmAssocSubViewOnly" ng-click="vm.clickAdd()">
                         <i class="glyphicon glyphicon-plus"></i>
                     </button>
@@ -28,9 +28,9 @@
             pagescope= "vm">
         </tipgrid>
         
-        <div class="fixed-footer-button" ng-show="vm.userCanEdit">
+        <div class="fixed-footer-button" ng-hide="vm.isSmAssocSubViewOnly">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="saveSubtier" ng-click="vm.clickSave()"  ng-disabled="vm.isSmAssocSubViewOnly">{{vm.vari[0].SAVE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="saveSubtier" ng-click="vm.clickSave()">{{vm.vari[0].SAVE}}</button>
             </div>
         </div>
     </div>
