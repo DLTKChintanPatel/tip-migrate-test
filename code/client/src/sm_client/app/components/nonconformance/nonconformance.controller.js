@@ -168,7 +168,18 @@ class NonconformanceController extends ComponentController {
             ncsn: ncsn,
             moduleCode: "NC"
         }
+        
         this.dataService.unlockNc(params, cleanup);
+    }
+
+    lockNc(ncsn) {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            ncsn: ncsn,
+        }
+
+        this.dataService.nonconformanceLock(params);
     }
 
     saveAndCleanup(request, cleanup) {

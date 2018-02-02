@@ -34,6 +34,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.activate();
         this.initUISortingOptions();
         this.bindDataToScreen();
+        super.lockCa(this.caRecord.casn);
     }
 
     activate() {

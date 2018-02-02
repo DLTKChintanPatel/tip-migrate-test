@@ -72,7 +72,7 @@
                     <label for="setupType">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.setupType" ng-options="temp for temp in vm.letterSetupTypeList"  ng-disabled="vm.isLetterDisViewOnly"></select>
+                    <select type="text" class="form-control input-sm" id="setupType" ng-model="vm.setupType" ng-options="temp.configName for temp in vm.letterSetupTypeList"  ng-disabled="vm.isLetterDisViewOnly"></select>
                 </div>
             </div>
             <div class="col-sm-12">

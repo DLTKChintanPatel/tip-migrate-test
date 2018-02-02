@@ -14,6 +14,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.location = $location;
         this.restService = restService;
         this.fromState = $stateParams.fromState;
+        this.stateName = $state.current.name;
         this.smAssociatedDocumentsService = smAssociatedDocumentsService;
         this.smAssociatedDocumentsGridContainer = 'smAssociatedDocumentsGridContainer';
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
@@ -25,6 +26,8 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smDomainData = {};
         this.smRecord = {};
         var thisScope = $scope;
+        this.isSmAssocViewOnly = this.domain.getSupplierReadOnly();
+        this.gridCanEdit = !this.isSmAssocViewOnly;
      
         $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
@@ -33,6 +36,20 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         let self = this;
         $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
             //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmAssocViewOnly = false;
+                self.gridCanEdit = true;
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
             self.loadSMAssociatedDocumentsGrid();
         });
 

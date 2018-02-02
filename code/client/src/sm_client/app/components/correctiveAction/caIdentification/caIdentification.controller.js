@@ -459,7 +459,8 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     loadCAIdentificationData() {   
-        this.bindDataToScreen();             
+        this.bindDataToScreen();
+        super.lockCa(this.caRecord.casn);             
     }
 
     processIdentification( path ) {

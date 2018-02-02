@@ -51,6 +51,7 @@ class CaClosureController extends CorrectiveActionController {
         this.initAttachmentBars();
         this.initUISortingOptions();
         this.bindDataToScreen();
+        super.lockCa(this.caRecord.casn); 
     }
 
      /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
