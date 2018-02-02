@@ -1800,15 +1800,17 @@ class ncDiscrepancyController extends NonconformanceController {
 
     insertNcSerialCreate(moveData){
         let ncSerailCreateList = [];
-        for(var i =0;i<moveData.length ; i++){
-            let element ={
-                ncsn:moveData[i].ncsn,
-                ncLetter: moveData[i].ncLetter,
-                businessUnit: moveData[i].businessUnit,
-                ncTransactSn: moveData[i].ncTransactSn,
-                quantity: moveData[i].quantity,
+        if (moveData) {
+            for (var i = 0; i < moveData.length; i++) {
+                let element = {
+                    ncsn: moveData[i].ncsn,
+                    ncLetter: moveData[i].ncLetter,
+                    businessUnit: moveData[i].businessUnit,
+                    ncTransactSn: moveData[i].ncTransactSn,
+                    quantity: moveData[i].quantity,
+                }
+                ncSerailCreateList.push(element);
             }
-            ncSerailCreateList.push(element);
         }
         let params ={
             ncSerailCreateList : ncSerailCreateList
