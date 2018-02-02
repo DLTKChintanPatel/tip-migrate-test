@@ -458,7 +458,7 @@ emptySiteInfo(){
         loadMemoText(){
             let userData = this.dataService.getUser().getUserData();
             let memoRequestDto = {
-                moduleType: "SR",
+                moduleType: "G",
                 rStatus: "A",
                 mtsn: this.smRecord.surveyMtsn,
                 businessUnit: this.userData.businessUnit
