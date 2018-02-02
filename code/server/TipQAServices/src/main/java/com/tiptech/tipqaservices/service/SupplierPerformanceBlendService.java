@@ -245,21 +245,42 @@ public class SupplierPerformanceBlendService {
     }
 
     private void setBlendMonthSummary(SpBlendMonthSummary blendMonthSummary, SpBlendMonthMatrix blendMonthMatrix) {
-        blendMonthSummary.setDeliverySummary(blendMonthMatrix.getReceivingDeliveryRate().add(blendMonthMatrix.getPoLineDeliveryRate()));
+        
+        if (blendMonthMatrix == null || blendMonthSummary == null) {
+            throw new IllegalArgumentException("Input arguments to this method are null");
+        }
 
-        blendMonthSummary.setQualitySummary(blendMonthMatrix.getQualitativeAnalysisRate()
-                .add(blendMonthMatrix.getqRiQual()
-                .add(blendMonthMatrix.getFinalNcRate()
-                .add(blendMonthMatrix.getqCaRate())
-                .add(blendMonthMatrix.getDpmoRate()))));
+        BigDecimal receivingDlvyRate = ((blendMonthMatrix.getReceivingDeliveryRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getReceivingDeliveryRate());
+        BigDecimal poLineDlvyRate = ((blendMonthMatrix.getPoLineDeliveryRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getPoLineDeliveryRate());
+        blendMonthSummary.setDeliverySummary(receivingDlvyRate.add(poLineDlvyRate));
 
-        blendMonthSummary.setOverallSummary(blendMonthMatrix.getRRiDelRate()
-                .add(blendMonthMatrix.getPoLineDeliveryRateOverall()
-                .add(blendMonthMatrix.getQualitativeAnalysisRateOverall()
-                .add(blendMonthMatrix.getRRiQualRate()
-                .add(blendMonthMatrix.getFinalNcRatingRateOverall()
-                .add(blendMonthMatrix.getRCaRate())
-                .add(blendMonthMatrix.getDpmoRateOverall()))))));
+        BigDecimal qualitativeAnalysisRate = ((blendMonthMatrix.getQualitativeAnalysisRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getQualitativeAnalysisRate());
+        BigDecimal qRiQual = ((blendMonthMatrix.getqRiQual() == null) ? BigDecimal.ZERO : blendMonthMatrix.getqRiQual());
+        BigDecimal finalNcRate = ((blendMonthMatrix.getFinalNcRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getFinalNcRate());
+        BigDecimal qCaRate = ((blendMonthMatrix.getqCaRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getqCaRate());
+        BigDecimal dpmoRate = ((blendMonthMatrix.getDpmoRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getDpmoRate());
+
+        blendMonthSummary.setQualitySummary(
+                qualitativeAnalysisRate.add(qRiQual)
+                        .add(finalNcRate)
+                        .add(qCaRate)
+                        .add(dpmoRate));
+
+        BigDecimal rRiDelRate = ((blendMonthMatrix.getRRiDelRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getRRiDelRate());
+        BigDecimal poLineDeliveryRateOverall = ((blendMonthMatrix.getPoLineDeliveryRateOverall() == null) ? BigDecimal.ZERO : blendMonthMatrix.getPoLineDeliveryRateOverall());
+        BigDecimal qualitativeAnalysisRateOverall = ((blendMonthMatrix.getQualitativeAnalysisRateOverall() == null) ? BigDecimal.ZERO : blendMonthMatrix.getQualitativeAnalysisRateOverall());
+        BigDecimal rRiQualRate = ((blendMonthMatrix.getRRiQualRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getRRiQualRate());
+        BigDecimal finalNcRatingRateOverall = ((blendMonthMatrix.getFinalNcRatingRateOverall() == null) ? BigDecimal.ZERO : blendMonthMatrix.getFinalNcRatingRateOverall());
+        BigDecimal rCaRate = ((blendMonthMatrix.getRCaRate() == null) ? BigDecimal.ZERO : blendMonthMatrix.getRCaRate());
+        BigDecimal dpmoRateOverall = ((blendMonthMatrix.getDpmoRateOverall() == null) ? BigDecimal.ZERO : blendMonthMatrix.getDpmoRateOverall());
+
+        blendMonthSummary.setOverallSummary(
+                rRiDelRate.add(poLineDeliveryRateOverall)
+                        .add(qualitativeAnalysisRateOverall)
+                        .add(rRiQualRate)
+                        .add(finalNcRatingRateOverall)
+                        .add(rCaRate)
+                        .add(dpmoRateOverall));
     }
             
     private void setBlendMonthMatrix(EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH blendMonth, SrSetup srSetup, SpRatingResult spSupplierRatingResult) {

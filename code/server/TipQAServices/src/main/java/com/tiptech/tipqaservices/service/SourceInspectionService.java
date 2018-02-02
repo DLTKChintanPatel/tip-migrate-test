@@ -293,7 +293,7 @@ public class SourceInspectionService {
         RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(), request.getSupplier(), request.getPoNumber(), 
                                                                     request.getPoLine(), request.getReqPoLineNumSi(), request.getReleaseNum());
         
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(siRecord.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
         if(siRecord.getPartNumber() != null) {
          GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
@@ -392,18 +392,20 @@ public class SourceInspectionService {
     
     private SiIdentificationResponseDTO getInspectionRecord(SiIdentificationResponseDTO response, SiIdentificationRequestDTO request, RiSetup riSetup) throws Exception {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        
+
         if (response.getPartGroup() == null || response.getCommRefNum() == null) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), businessUnits);
-            
-            if (StringUtils.isEmpty(response.getPartGroup())) {
+
+            if (StringUtils.isEmpty(response.getPartGroup()) && gItemMaster != null) {
                 response.setPartGroup(gItemMaster.getPartGroup());
             }
-            
-            if (StringUtils.isEmpty(response.getCommRefNum())) {
+
+            if (StringUtils.isEmpty(response.getCommRefNum()) && gItemMaster != null) {
                 response.setCommRefNum(gItemMaster.getCommRefNum());
             }
-            response.setPartDesc(gItemMaster.getPartDesc());
+            if (gItemMaster != null) {
+                response.setPartDesc(gItemMaster.getPartDesc());
+            }
         }
 
         // loading serial numbers
@@ -414,8 +416,8 @@ public class SourceInspectionService {
             serialDTO.setRiTransactSn(riTransact.getRiTransactSn());
             serialDTO.setMrpStatus(riTransact.getRStatus()); //TODO Need to confirm 
             serialDTO.setSerialNum(riTransact.getBeginningSn());
-            serialDTO.setRiNcsn(riTransact.getRiNcsn()); 
-           response.getSerialList().add(serialDTO);
+            serialDTO.setRiNcsn(riTransact.getRiNcsn());
+            response.getSerialList().add(serialDTO);
         }
 
         // load existing ri criteria
@@ -1715,7 +1717,7 @@ public class SourceInspectionService {
         logger.log(Level.DEBUG, "set gHostTrans data");
         gHostTrans.setTranstat("R");
         gHostTrans.setModuleCode("RI");
-        gHostTrans.setQaOrderNumber(inspectionResponseDTO.getRiRecord().getPoNumber());
+        gHostTrans.setQaOrderNumber(((inspectionResponseDTO != null && inspectionResponseDTO.getRiRecord() != null) ?inspectionResponseDTO.getRiRecord().getPoNumber():null));
        // gHostTrans.setOperationCode(inspectionResponseDTO.getOperation());
        // gHostTrans.setStepOrderSub(inspectionResponseDTO.getSubStepOrder());
         gHostTrans.setOpControlInspection("F");

@@ -240,7 +240,7 @@ public class SupplierPerformanceService {
             
             for (SpSupplierSearch spSupplierSearch : suppliers) {
                 GVendor gVendor = gVendorDAO.getGVendor(spSupplierSearch.getSupplier(), request.getBusinessUnit());
-                logger.debug(String.format("Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor.getSrCategory()));
+                logger.debug(String.format("Supplier: %s; SR Category: %s", spSupplierSearch.getSupplier(), gVendor != null ? gVendor.getSrCategory() : "ERROR : G VENDOR IS NULL"));
 
                 /* Filter to fetch the desired srSetup */
                 SrSetup srSetup = srSetupList.stream().filter(setup ->

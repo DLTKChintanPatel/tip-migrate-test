@@ -145,13 +145,15 @@ public class SupplierMasterController {
     
     @RequestMapping(value = "/supplierMaster/getSupplierList", method = RequestMethod.PUT)
     public @ResponseBody SupplierListResponseDTO getSupplierList(@RequestBody QueryRequestDTO req){
-        SupplierListResponseDTO response = null;
+        SupplierListResponseDTO response = new SupplierListResponseDTO();
+       
         try {
+            
             response = supplierMasterService.getSupplierList(req);
         } catch (Exception e){
             System.out.println(req.toString());
             logger.error(e.getMessage(),e);
-            response = new SupplierListResponseDTO();
+            //response = new SupplierListResponseDTO();
             //response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;

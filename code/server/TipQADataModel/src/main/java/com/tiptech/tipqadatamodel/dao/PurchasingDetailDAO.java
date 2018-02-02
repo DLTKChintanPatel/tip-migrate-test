@@ -462,7 +462,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameterList("businessUnit", businessUnits);
+        query.setParameterList("businessUnits", businessUnits);
 
         List<Object[]> qryResponse = query.list();
 

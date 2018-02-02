@@ -43,6 +43,7 @@ public class UtilDAO extends BaseDAO {
 
         } catch (Throwable th) {
             th.printStackTrace();
+            logger.error("Error encountered while trying to get the DB date", th);
         } finally {
             Timestamp ts = Timestamp.valueOf(tsString);
             Date currentDate = new Date(ts.getTime());

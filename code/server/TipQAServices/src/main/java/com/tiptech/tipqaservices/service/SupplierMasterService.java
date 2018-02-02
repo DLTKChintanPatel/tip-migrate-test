@@ -251,6 +251,10 @@ public class SupplierMasterService {
  
     public SupplierListResponseDTO getSupplierList(QueryRequestDTO req){
         
+         if ((req.getConditions() == null || req.getQueryType() == null) &&
+                (userInfo.getSuppliers() == null || userInfo.getSuppliers().isEmpty())) {
+            
+        }
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
         QueryOptionsDTO qop = queryService.processQuery(req.getQueryType(), req.getConditions());
         List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qop);
@@ -264,7 +268,7 @@ public class SupplierMasterService {
                 result.setIsSupplierViewOnly(true);
             } 
         }
-        
+
         SupplierListResponseDTO response = new SupplierListResponseDTO();
         
         response.setSupplierListResponseDTO(temp);
