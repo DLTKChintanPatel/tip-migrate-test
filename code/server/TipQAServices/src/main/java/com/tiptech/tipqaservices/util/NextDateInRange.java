@@ -36,7 +36,7 @@ public class NextDateInRange {
     public Date calculateNextDate(Date baseDate, int offset, String businessUnit) {
         Date nextDate = this.getNextDateInRange(baseDate, offset, businessUnit);
         if (nextDate.compareTo(baseDate) == 0) {
-            nextDate = dateUtils.addDay(baseDate, offset);
+            nextDate = dateUtils.addOrSubtractBusinessDays(baseDate, offset);
         }
         return nextDate;
     }

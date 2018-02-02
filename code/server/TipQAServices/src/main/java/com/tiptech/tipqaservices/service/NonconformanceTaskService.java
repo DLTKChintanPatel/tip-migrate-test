@@ -214,11 +214,7 @@ public class NonconformanceTaskService {
                 baseDate = dateUtils.getCurrentDBDate();
             }
             if(!isNull(baseDate) && ncTypeHist.getTaskEscNotify() != 0){
-                Date nextEscDate = nextDateInRange.getNextDateInRange(baseDate, ncTypeHist.getTaskEscNotify(), businessUnit);
-                if (nextEscDate.compareTo(baseDate) == 0) {
-                    nextEscDate = dateUtils.addDay(nextEscDate, ncTypeHist.getTaskEscNotify());
-                }
-                ncTaskPlan.setNextEscDate(nextEscDate);
+                ncTaskPlan.setNextEscDate(nextDateInRange.calculateNextDate(baseDate, ncTypeHist.getTaskEscNotify(), businessUnit));
                 ncTaskPlan.setLastEscLoginid(loginId);
             }
         }
