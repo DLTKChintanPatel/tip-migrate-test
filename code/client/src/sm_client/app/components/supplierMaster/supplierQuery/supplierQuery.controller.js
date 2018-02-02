@@ -96,6 +96,7 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['scrolling'] = true;
+        gridConfig['selection'] = { mode: "multiple" };
         
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);

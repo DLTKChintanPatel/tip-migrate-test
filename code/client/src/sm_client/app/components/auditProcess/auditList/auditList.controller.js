@@ -234,7 +234,9 @@ class AuditListController extends AuditProcessController {
                 if (this.auditListGridData) {
                     this.domain.setAuditList(this.auditListGridData);
                     if(this.auditListGridData.length > 0){
-                        this.setRecord(this.auditListGridData[0], this.parentScope);
+                        this.domain.setSelectedListRow(null);
+                        this.domain.currentAuditRecordIndex = 0;
+                        //this.setRecord(this.auditListGridData[0], this.parentScope);
                     }
                     else{this.clearHeaderInfo(this.parentScope);}
                 }
@@ -243,7 +245,7 @@ class AuditListController extends AuditProcessController {
     }
 
     reloadGridData(){
-        this.auditListGridData = this.domain.getAuditList();
+        this.auditListGridData = this.domain.getCurrentGridResults();
         this.changeSelectedRow();
     }
 

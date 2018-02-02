@@ -166,19 +166,19 @@
                 <label for="qualOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualOneMonth" placeholder="" ng-model="vm.qualOneMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="qualOneMonth" placeholder="" ng-model="vm.qualOneMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualOneMonth)">
             </div>
             <div class="col-sm-1">
                 <label for="delOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delOneMonth" placeholder="" ng-model="vm.delOneMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="delOneMonth" placeholder="" ng-model="vm.delOneMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delOneMonth)">
             </div>
             <div class="col-sm-1">
                 <label for="overallOneMonth">{{vm.vari[0].ONE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallOneMonth" placeholder="" ng-model="vm.overallOneMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="overallOneMonth" placeholder="" ng-model="vm.overallOneMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallOneMonth)">
             </div>
         </div>
         <div class="col-sm-12" style="white-space:nowrap">
@@ -186,19 +186,19 @@
                 <label for="qualThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualThreeMonth" placeholder="" ng-model="vm.qualThreeMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="qualThreeMonth" placeholder="" ng-model="vm.qualThreeMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualThreeMonth)">
             </div>
             <div class="col-sm-1">
                 <label for="delThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delThreeMonth" placeholder="" ng-model="vm.delThreeMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="delThreeMonth" placeholder="" ng-model="vm.delThreeMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delThreeMonth)">
             </div>
             <div class="col-sm-1">
                 <label for="overallThreeMonth">{{vm.vari[0].THREE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallThreeMonth" placeholder="" ng-model="vm.overallThreeMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="overallThreeMonth" placeholder="" ng-model="vm.overallThreeMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallThreeMonth)">
             </div>
         </div>
         <div class="col-sm-12" style="white-space:nowrap">
@@ -206,19 +206,19 @@
                 <label for="qualSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualSixMonth" placeholder="" ng-model="vm.qualSixMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="qualSixMonth" placeholder="" ng-model="vm.qualSixMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualSixMonth)">
             </div>
             <div class="col-sm-1">
                 <label for="delSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delSixMonth" placeholder="" ng-model="vm.delSixMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="delSixMonth" placeholder="" ng-model="vm.delSixMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delSixMonth)">
             </div>
             <div class="col-sm-1">
                 <label for="overallSixMonth">{{vm.vari[0].SIX_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallSixMonth" placeholder="" ng-model="vm.overallSixMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="overallSixMonth" placeholder="" ng-model="vm.overallSixMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallSixMonth)">
             </div>
         </div>
         <div class="col-sm-12" style="white-space:nowrap">
@@ -226,19 +226,19 @@
                 <label for="qualTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="qualTwelveMonth" placeholder="" ng-model="vm.qualTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="qualTwelveMonth" placeholder="" ng-model="vm.qualTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.qualTwelveMonth)">
             </div>
             <div class="col-sm-1">
                 <label for="delTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="delTwelveMonth" placeholder="" ng-model="vm.delTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="delTwelveMonth" placeholder="" ng-model="vm.delTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.delTwelveMonth)">
             </div>
             <div class="col-sm-1">
                 <label for="overallTwelveMonth">{{vm.vari[0].TWELVE_MONTH}}</label>
             </div>
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="overallTwelveMonth" placeholder="" ng-model="vm.overallTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="overallTwelveMonth" placeholder="" ng-model="vm.overallTwelveMonth"  ng-disabled="vm.isLetterDisViewOnly" ng-paste="vm.onPaste($event)" ng-keypress="vm.limitKeypress($event, vm.overallTwelveMonth)">
             </div>
         </div>
     </div>

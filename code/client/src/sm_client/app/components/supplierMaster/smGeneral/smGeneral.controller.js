@@ -456,7 +456,6 @@ class SmGeneralController extends SupplierMasterController {
                 smRecordParms.fromHost = this.smRecord.fromHost;
                 this.domain.setCurrentSiteCode(''); 
                }                  
-    
             this.smGeneralService.saveSmGeneral(smRecordParms)
                 .then(data => {
                     $log.info('Received: ', data);
@@ -477,7 +476,7 @@ class SmGeneralController extends SupplierMasterController {
                        // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
                         // this.domain.setSMList(this.caListGridData);
                     }
-                    this.domain.setCurrentSupplier(this.smrecord);
+                    this.domain.setCurrentSupplier(this.smRecord);
                     this.loadGVendor();
                     this.formatDate();
                     this.eraseRedBorders();
