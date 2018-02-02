@@ -594,7 +594,7 @@ class ncDiscrepancyController extends NonconformanceController {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         if(ncType && this.ncRecord){
 
-            if(ncType.pnValidate == "V"){
+            if(ncType.dispPnValidate == "V"){
                 this.lookUpUIElementById["dispPn"].isRequired = true;
             }
             this.lookUpUIElementById["ncDesc"].isRequired = false;
@@ -902,7 +902,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 return false;
             }
             if(this.lookUpUIElementById["dispPn"].isRequired && this.isNullOrEmpty(this.ncDiscrepancyData.nclines[i].dispPn)){
-                this.lookUpUIElementById["defectLocation"].drawRedBorder = true;
+                this.lookUpUIElementById["dispPn"].drawRedBorder = true;
                 this.warningMessage = this.vari[0].PART_NUMBER + ": "+ this.ncDiscrepancyData.nclines[i].ncLetter;
                 angular.element('#warningMess').modal('show');
                 return false;
@@ -1575,16 +1575,16 @@ class ncDiscrepancyController extends NonconformanceController {
     validatePartNum(){
         console.log('ngblur');
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
-        if(ncType.pnValidate == "V"){
+        if(ncType.dispPnValidate == "V"){
             let params ={
                 businessUnit: this.userData.businessUnit,
                 masterBusinessUnit: this.userData.masterBusinessUnit,
                 partNumber: this.ncLineItem.dispPn
             }
-            this.ncDiscrepancyService.validatePn(params)
+            this.ncDiscrepancyService.validatePartNum(params)
                 .then(data =>{
                     if(data.message){
-                        this.warningMessage = this.vari[0][message];
+                        this.warningMessage = this.vari[0][data.message];
                         this.lookUpUIElementById["dispPn"].drawRedBorder = true;
                         angular.element('#warningMess').modal('show');
                     }
