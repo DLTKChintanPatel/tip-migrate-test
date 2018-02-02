@@ -18,7 +18,17 @@ class SmListController extends SupplierMasterController {
         
         let self = this;
         this.suppliermasterSelectedRow = this.domain.getSmRecord(); 
-        this.isSmPartCertiViewOnly = this.domain.getSupplierReadOnly();
+        if (!this.domain.accessMap.tsPnCertifications7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsPnCertifications7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.isSmPartCertiViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmPartCertiViewOnly;
         this.isSkipLotEnabled = false;
         this.pnCertParams= {};
@@ -47,8 +57,12 @@ class SmListController extends SupplierMasterController {
                 }
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmPartCertiViewOnly = false;
-                self.gridCanEdit = true;
+                self.isSmPartCertiViewOnly = !self.userCanEdit;
+                if ( self.isSmPartCertiViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.gridCanEdit = true;
+                }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }

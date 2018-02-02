@@ -25,7 +25,17 @@ class SmStatusUpdateController extends SupplierMasterController {
                 self.smSupplierStatusGridConfig = self.getListGridConfig(self.vari);
             });
         }
-        this.isSmStatusUpdateViewOnly = this.domain.getSupplierReadOnly();
+        if (!this.domain.accessMap.tsPartStatus7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsPartStatus7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.isSmStatusUpdateViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmStatusUpdateViewOnly;
         this.loadStatusCodeList();
 
@@ -42,8 +52,12 @@ class SmStatusUpdateController extends SupplierMasterController {
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmStatusUpdateViewOnly = false;
-                this.gridCanEdit = true;
+                self.isSmStatusUpdateViewOnly = !self.userCanEdit;
+                if ( self.isSmStatusUpdateViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    this.gridCanEdit = true;
+                }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }

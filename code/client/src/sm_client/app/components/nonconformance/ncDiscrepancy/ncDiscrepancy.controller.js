@@ -578,6 +578,15 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.isProcessVisible = false;
             }
         }
+        if(this.ncType.forceCcPre){
+            this.lookUpUIElementById["disposition"].isReadOnly = true;
+        }
+        if(this.ncType.forceDisPre){
+            this.lookUpUIElementById["causeCode"].isReadOnly = true;
+        }
+        if(this.ncType.forceProcessPre){
+            this.lookUpUIElementById["processCode"].isReadOnly = true;
+        }
 
     }
 

@@ -894,7 +894,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 } else {
                     if(data.isCreateApprovalGroup){
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal(this,"CA");
+                        openPersonApprovalGroupModal(this,"CA_APPROVALS");
                     }else{
                     this.caIdentificationData.caResults = data.caRecord;
                     this.$state.go('app.correctiveaction.caapprovals', params)
@@ -906,37 +906,38 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     createCAApprovalGroup(newWhoResp){
-        let params = {
-                nextState: 'WA',
-                currentState: this.caRecord.caStatus,
-                casn: this.caRecord.casn,
-                caType: this.caType.type,
-                enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
-                locateCode: this.caRecord.caLocation,
-                businessUnit: this.userData.businessUnit,
-                loginId: this.userData.loginId,
-                isCreateApprovalGroup: true,
-                groupId: newWhoResp,
-                isInternalUser: true
+        if(newWhoResp){
+            let params = {
+                    nextState: 'WA',
+                    currentState: this.caRecord.caStatus,
+                    casn: this.caRecord.casn,
+                    caType: this.caType.type,
+                    enableApprovalByLocateCode: this.caType.enableApprovalRelation == 'T'? true : false,
+                    locateCode: this.caRecord.caLocation,
+                    businessUnit: this.userData.businessUnit,
+                    loginId: this.userData.loginId,
+                    isCreateApprovalGroup: true,
+                    groupId: newWhoResp,
+                    isInternalUser: true
 
-        }
-        this.processCa(params).then(data => {
-                let message = data.message;
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
+            }
+            this.processCa(params).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
                     } else {
-                        this.warningMessage = this.vari[0][message];
+                        angular.element('#findAssigneeModel').modal('hide');
+                        this.caIdentificationData.caResults = data.caRecord;
+                        super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
+                        this.$state.go('app.correctiveaction.caapprovals', params)
                     }
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    angular.element('#findAssigneeModel').modal('hide');
-                    this.caIdentificationData.caResults = data.caRecord;
-                    super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
-                    this.$state.go('app.correctiveaction.caapprovals', params)
-                }
-        });
-
+            });
+        }
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
