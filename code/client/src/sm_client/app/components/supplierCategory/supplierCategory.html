@@ -742,7 +742,7 @@
             <div class="row">
                 <div class="col-md-7 col-sm-12">
                     <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                    <textarea id="" class="form-control" rows="6" ng-model="vm.comment" placeholder="{{vm.vari[0].ENTER_COMMENTS}}" ng-readonly="vm.isSrSetupReadOnly"></textarea>
+                    <textarea id="" class="form-control" rows="6" ng-model="vm.comment" placeholder="{{vm.vari[0].ENTER_COMMENTS}}" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.commentUpdated()"></textarea>
                     <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -818,8 +818,8 @@
                 {{vm.UpdateWarningMessage}}
             </div>
             <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.donotUpdateSrCat()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.validateAndSaveSrCategory()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.donotUpdateSrCat()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
             </div>
         </div>
     </div>

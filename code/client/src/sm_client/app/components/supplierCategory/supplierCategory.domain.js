@@ -6,6 +6,7 @@ const SC = new WeakMap();
 class SupplierCategoryDomain{
     constructor() {
         SC.set(this, {});
+        this.srCategorySpecificData = null;
     }
 
     dumpToLog() {
