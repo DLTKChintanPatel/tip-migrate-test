@@ -405,6 +405,13 @@ class NcIdentificationController extends NonconformanceController {
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
         }
+        if(isValid){
+            if(!this.ncRecord.ncPo && this.ncRecord.releaseNum && this.ncRecord.releaseNum != 0){
+                isValid = false;
+                this.warningMessage = this.vari[0]['RELEASE_NUM_REQUIRES_PO'];
+                angular.element('#warningMess').modal('show');
+            }
+        }
 
 
         return isValid;
