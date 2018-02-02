@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance } from '../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../grid/grid.controller';
 
 class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $timeout) {
@@ -14,6 +14,8 @@ class SupplierCategoryController extends ComponentController {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
+        this.goingToState = null;
+        this.domain = suppliercategorydomain;
         /*Based on menu item access set following flag*/
         if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
             this.gridCanEdit = false;
@@ -296,11 +298,11 @@ class SupplierCategoryController extends ComponentController {
             'editing.allowAdding': 'vm.gridcanedit',
         }
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+            $log.info('list onContentReady', e);
             e.component.selectRowsByIndexes(0);
         }
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            $log.info('list onSelectionChanged', e);
             var dataGrid = getGridInstance(this.historyGridContainer);
             this.historyGridData = [];
             dataGrid.refresh();
@@ -309,17 +311,17 @@ class SupplierCategoryController extends ComponentController {
             }
         }
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            $log.info('list onRowClick', e);
             openTab(event, 'general');
         }
         gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
+            $log.info('list onRowRemoving', e);
             let defer = $.Deferred();
             this.deleteSrCategory(e.data, defer);
             e.cancel = defer.promise();
         }
         gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
+            $log.info('list onInitNewRow', e);
             this.isCategoryCreating = true;
             this.emptyCategoryInfo();
             openTab(event, 'general')
@@ -364,6 +366,7 @@ class SupplierCategoryController extends ComponentController {
             else {
                 this.srCategorySpecificData = data;
                 $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
+                this.domain.srCategorySpecificData = this.srCategorySpecificData
                 this.updateCategoryInfo();
             }
 
@@ -958,7 +961,13 @@ class SupplierCategoryController extends ComponentController {
                         }
                         angular.element('#warningMess').modal('show');
                     }
-                } else {
+                }
+                else if (this.goingToState){
+                    this.setUpdatingFlagsToFalse()
+                    this.$state.go(this.goingToState);
+                } 
+                else {
+                    this.setUpdatingFlagsToFalse();
                     this.$state.go('app.suppliercategory', {}, { reload: 'app.suppliercategory' });
                 }
             });
@@ -1164,28 +1173,78 @@ class SupplierCategoryController extends ComponentController {
     updateField(toValue) {
         this.isSrCategroyUpdated = true;
     }
-    openListTab() {
+    openListTab(event1) {
         this.UpdateWarningMessage = "";
-        this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating) ? true : this.isSrCategroyUpdated;
+        this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating) ? true : this.isSrCategroyUpdated;
         if (this.isSrCategroyUpdated) {
+            if(event1){
+                event1.preventDefault();
+            }
             this.UpdateWarningMessage = this.vari[0].SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE;
             angular.element('#SrCatUpdateWarningMess').modal('show');
         } else {
             openTab(event, 'list');
         }
     }
+
     donotUpdateSrCat() {
         openTab(event, 'list');
+        this.setUpdatingFlagsToFalse()
+        if (this.goingToState){
+            angular.element('#SrCatUpdateWarningMess').modal('hide');
+            this.$state.go(this.goingToState);
+        }
+        else{
+            this.srCategorySpecificData = this.domain.srCategorySpecificData
+            this.updateCategoryInfo()
+        }
+    }
+
+    setUpdatingFlagsToFalse(){
         this.isSrCategroyUpdated = false;
         this.isRecScaleUpdating = false;
         this.isNcScaleUpdating = false;
         this.isPoScaleUpdating = false;
         this.isQicWeightsUpdating = false;
+        this.isCommentsUpdating = false;
+    }
+
+    commentUpdated(){
+        this.isCommentsUpdating = true
     }
 
     acceptSkiplotWarning() {
         angular.element('#skiplotWarningMess').modal('hide');
         this.$state.go('app.suppliercategory', {}, { reload: 'app.suppliercategory' });
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true; 
+        switch(eventType) {
+            case "stateChange":
+                
+                $log.info("goingtostate=", super.getGoingToState());
+                this.goingToState = super.getGoingToState()
+                this.openListTab(event);
+                doLogout = false;
+                break;
+            // case "tip:download":
+            //     if (this.resultAttachSettings.viewingDoc || this.instructionAttachSettings.viewingDoc || this.auditorsRemarksAttachSettings.viewingDoc) {
+            //         this.resultAttachSettings.viewingDoc = false;
+            //         this.instructionAttachSettings.viewingDoc = false;
+            //         this.auditorsRemarksAttachSettings.viewingDoc = false;
+            //         doLogout = false;
+            //     }
+            //     break;
+            case "unloadHandler":
+            case "tip:logout":
+                this.validateAndSaveSrCategory();
+                doLogout = false;
+                break;
+
+        }
+        return doLogout;
     }
 
 }

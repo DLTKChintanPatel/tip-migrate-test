@@ -59,7 +59,7 @@
             <div style="clear: both;"></div>
         </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPermanentView" ng-model="vm.permanentView" ng-if="vm.caDomainData.caTypes.typeStyle === 'T'">
-            <b><span ng-if="vm.caIdentificationData.caTypes.typeStyle === 'T'">D5 </span>{{vm.vari[0].CORRECTIVE_ACTION_DESCRIPTION}}</b><br/><br/>
+            <b><span ng-if="vm.caIdentificationData.caTypes.typeStyle === 'T'">D5 </span>{{vm.vari[0].CORRECTIVE_ACTION}}</b><br/><br/>
             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.permanentView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
