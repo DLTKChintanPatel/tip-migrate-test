@@ -1044,6 +1044,15 @@
     <property name="lockDispPnFld" type="string">
       <column length="1" name="LOCK_DISP_PN_FLD" not-null="true"/>
     </property>
+    <property name="dispSnValidate" type="string">
+      <column length="1" name="DISP_SN_VALIDATE" not-null="true"/>
+    </property>
+    <property name="dispRefDesigValidate" type="string">
+      <column length="1" name="DISP_REF_DESIG_VALIDATE" not-null="true"/>
+    </property>
+    <property name="subtierSupplierValidate" type="string">
+      <column length="1" name="SUBTIER_SUPPLIER_VALIDATE" not-null="true"/>
+    </property>
     <property name="forceNcSummary" type="string">
       <column length="1" name="FORCE_NC_SUMMARY" not-null="true">
         <comment>Force Nonconformance Summary: When checked (T) True, the user is required to enter text into the NC Summary.</comment>

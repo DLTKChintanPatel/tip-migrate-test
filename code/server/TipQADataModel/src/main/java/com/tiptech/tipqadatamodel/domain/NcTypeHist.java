@@ -362,6 +362,9 @@ public class NcTypeHist  implements java.io.Serializable {
      private String activateOutboundWorkflow;
      private String activateDispositionManager;    
      private String dfltDispMngDispCode;
+     private String dispSnValidate;
+     private String dispRefDesigValidate;
+     private String subtierSupplierValidate;
 
     public NcTypeHist() {
     }
@@ -3457,7 +3460,28 @@ public class NcTypeHist  implements java.io.Serializable {
         this.dfltDispMngDispCode = dfltDispMngDispCode;
     }
     
-    
+    public String getDispSnValidate() {
+        return dispSnValidate;
+    }
+
+    public void setDispSnValidate(String dispSnValidate) {
+        this.dispSnValidate = dispSnValidate;
+    }
+
+    public String getDispRefDesigValidate() {
+        return dispRefDesigValidate;
+    }
+
+    public void setDispRefDesigValidate(String dispRefDesigValidate) {
+        this.dispRefDesigValidate = dispRefDesigValidate;
+    }
+
+    public String getSubtierSupplierValidate() {
+        return subtierSupplierValidate;
+    }
+
+    public void setSubtierSupplierValidate(String subtierSupplierValidate) {
+        this.subtierSupplierValidate = subtierSupplierValidate;
+    }
+      
 }
-
-
