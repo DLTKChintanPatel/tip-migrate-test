@@ -546,9 +546,6 @@ class ncDiscrepancyController extends NonconformanceController {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         let ncPwdAdmin = this.ncIdentificationData.ncPwadminObject
         if(ncType){
-            if(ncType.processValidate == 'D'){
-                this.lookUpUIElementById["processCode"].isVisible = false;
-            }
             if(ncType.defLocValidate == 'D'){
                 this.lookUpUIElementById["defectLocation"].isVisible = false;
             }
@@ -562,6 +559,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.lookUpUIElementById["detailTaskPlanReq"].isReadOnly = true
                 }
             }
+            this.lookUpUIElementById["dispPn"].isVisible = ncType.dispPnValidate === 'D'? false : true;
+            this.lookUpUIElementById["dispPnSn"].isVisible = ncType.dispSnValidate === 'D'? false : true;
+            this.lookUpUIElementById["referenceDesignator"].isVisible = ncType.dispRefDesigValidate === 'D'? false : true;
         }
         this.isNcNonTraceable = false
         if(this.isFromNcUIConfig == false){
@@ -670,25 +670,23 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             }
 
-            if(ncType.processValidate != 'D'){
-                this.lookUpUIElementById["processCode"].isRequired = false;
-                if(this.ncRecord.ncStatus == "NEW"){
-                    if(ncType.fillPcNew == 'T'){
-                        this.lookUpUIElementById["processCode"].isRequired = true;
-                    }
-                }
-                else if(this.ncRecord.ncStatus == "SPR"){
-                    if(ncType.fillPcSpr == 'T'){
-                        this.lookUpUIElementById["processCode"].isRequired = true;
-                    }
-                }
-                else if(this.ncRecord.ncStatus == "WPD"){
-                    if(ncType.fillPcWpd == 'T'){
-                        this.lookUpUIElementById["processCode"].isRequired = true;
-                    }
+            this.lookUpUIElementById["processCode"].isRequired = false;
+            if(this.ncRecord.ncStatus == "NEW"){
+                if(ncType.fillPcNew == 'T'){
+                    this.lookUpUIElementById["processCode"].isRequired = true;
                 }
             }
-
+            else if(this.ncRecord.ncStatus == "SPR"){
+                if(ncType.fillPcSpr == 'T'){
+                    this.lookUpUIElementById["processCode"].isRequired = true;
+                }
+            }
+            else if(this.ncRecord.ncStatus == "WPD"){
+                if(ncType.fillPcWpd == 'T'){
+                    this.lookUpUIElementById["processCode"].isRequired = true;
+                }
+            }
+            
             if(ncType.defLocValidate != 'D'){
                 this.lookUpUIElementById["defectLocation"].isRequired = false;
                 if(ncType.defLocValidate != 'V'){
