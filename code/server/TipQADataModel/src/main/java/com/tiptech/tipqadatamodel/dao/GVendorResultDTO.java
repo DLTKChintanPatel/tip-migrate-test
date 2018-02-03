@@ -74,6 +74,9 @@ public class GVendorResultDTO extends BaseDTO{
      private String toolMfgOnly;
      private String subtierType;
      
+     //Non DB field
+     private boolean isVendorSubtier;
+     
 
     public GVendorResultDTO() {
     }
@@ -453,4 +456,14 @@ public class GVendorResultDTO extends BaseDTO{
     public void setSubtierType(String subtierType) {
         this.subtierType = subtierType;
     }   
+
+    public boolean isIsVendorSubtier() {
+        return isVendorSubtier;
+    }
+
+    public void setIsVendorSubtier(boolean isVendorSubtier) {
+        this.isVendorSubtier = isVendorSubtier;
+    }
+    
+    
 }
