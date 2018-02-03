@@ -184,6 +184,8 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             
             var dmsn = e.data.dmsn;
             if (dmsn===undefined){
+                this.warningMessage = "Invalid DMSN";
+                angular.element('#warningMess').modal('show');
                 e.cancel = true;                                
             } else {
                 this.validateDmsn(dmsn);
@@ -237,7 +239,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             this.loadSMAssociatedDocumentsGrid();
             return;
         }
-
+        
         let associatedDocumentsRequestDTO = {
             businessUnit: this.userData.businessUnit,
             dmsn: dmsn

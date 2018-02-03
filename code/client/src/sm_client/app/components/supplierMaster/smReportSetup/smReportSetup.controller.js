@@ -228,7 +228,8 @@ class SmReportSetupController extends SupplierMasterController {
                 isRequired: false,
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
-                bindValue: "letterGroup"
+                bindValue: "letterGroup",
+                maxlength: "3"
             },
             {
                 id: "useAlertRating",
@@ -334,12 +335,18 @@ class SmReportSetupController extends SupplierMasterController {
     /**Validate required fields */
     validateRequiredField() {
         let isValid = true;
-        if (this.lookUpUIElementById["useAlertRating"].isRequired && !this.smRecord.useAlertRating) {
-            isValid = isValid ? false : isValid;
+        if (this.smRecord.useAlertRating == "T"){
+            if(!this.smRecord.ratingAlertUser || !this.smRecord.alertRatingPercnt){
+                isValid = false;
+            } 
         }
-        if (this.lookUpUIElementById["alertUseRate"].isRequired && !this.smRecord.alertUseRate) {
-            isValid = isValid ? false : isValid;
-        }
+
+        // if (this.lookUpUIElementById["useAlertRating"].isRequired && !this.smRecord.useAlertRating) {
+        //     isValid = isValid ? false : isValid;
+        // }
+        // if (this.lookUpUIElementById["alertUseRate"].isRequired && !this.smRecord.alertUseRate) {
+        //     isValid = isValid ? false : isValid;
+        // }
         if (!isValid) {
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
