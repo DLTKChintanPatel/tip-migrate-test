@@ -82,13 +82,24 @@ class smAssociatedSubtiersService {
             {            
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BU
+                caption: lang.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'toolMfgOnly',
                 caption: lang.SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierNumber',
+                caption: lang.SUPPLIER_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'supplierType',
+                caption: lang.SUPPLIER_TYPE
             }
+
         ];
         return columns;
     }
