@@ -12,7 +12,17 @@ class SmAddressController extends SupplierMasterController {
         this.stateName = $state.current.name;
         this.location =  $location;
         this.smAddressService = smAddressService;
-        this.isSmAddressViewOnly = this.domain.getSupplierReadOnly();
+        if (!this.domain.accessMap.tsAddress7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsAddress7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.isSmAddressViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.loadUILayout();
         this.activate();
         this.initUISortingOptions();
@@ -27,11 +37,13 @@ class SmAddressController extends SupplierMasterController {
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmGeneralViewOnly = false;
+                self.isSmGeneralViewOnly = !self.userCanEdit;
+                if ( self.isSmGeneralViewOnly ) {
+                    self.setScreenViewOnly();
+                }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }
-            
             }
         });  
   

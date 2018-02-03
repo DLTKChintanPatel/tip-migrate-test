@@ -96,6 +96,7 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['scrolling'] = true;
+        gridConfig['selection'] = { mode: "multiple" };
         
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
@@ -107,6 +108,7 @@ class SupplierQueryController extends SupplierMasterController {
                 if(this.smRowData){
                     this.domain.setSmRecord(this.smRowData);
                     super.setHeaderInfo(this.smRowData);
+                    this.domain.setCurrentSupplier(this.smRowData);
                     super.getSupplierSites();
                     this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
                     this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
@@ -185,7 +187,7 @@ class SupplierQueryController extends SupplierMasterController {
 
     navigateToGeneralTab(smRecord) {
         super.setHeaderInfo(smRecord);
-        this.navigateToGeneral(smRecord);
+        this.navigateToFirstAvailable(smRecord);
     }
 
     initUISortingOptions() {

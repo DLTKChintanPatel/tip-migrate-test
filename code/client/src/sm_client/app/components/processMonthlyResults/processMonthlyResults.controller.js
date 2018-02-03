@@ -62,9 +62,9 @@ class ProcessMonthlyResultsController extends ComponentController {
 
     dateChange() {
         //TODO do some future data validation
-        if (this.validateRequestData()) {
+        //if (this.validateRequestData()) {
             this.setToFromDates();
-        }
+       // }
     }
     setToFromDates() {
         this.fromDate = new Date(this.ratingYear, this.ratingMonth, 1);

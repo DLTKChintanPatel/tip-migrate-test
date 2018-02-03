@@ -204,7 +204,42 @@ class LetterDistributionController extends SupplierManagementController{
                 "moduleType" : "SR"
         } 
     }
-    
+
+    onPaste(event) {
+        let value = event.originalEvent.clipboardData.getData('text/plain');
+        let numbers = /^[0-9]+$/
+
+        if (numbers.test(value))  {
+            return;
+        }
+        
+        let symbols = ['<', '>'];
+        let firstChar = String(value).charAt(0);
+        let remaining = String(value).substring(1);
+          
+        if (symbols.indexOf(firstChar) < 0)  {
+            event.preventDefault();
+        } else if (!numbers.test(remaining)) {
+            event.preventDefault();    
+        }
+    }
+
+    limitKeypress(event, value) {
+        let numbers = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57];
+        let symbols = ['<', '>'];
+
+        let characterCode = event.which || event.keyCode;
+        let character = String.fromCharCode(characterCode);
+
+        //limit first key press to < or > or a number
+        if (value != undefined && value.toString().length == 0) {
+            if ((numbers.indexOf(characterCode) < 0) && (symbols.indexOf(character) < 0)) {
+                event.preventDefault();
+            }
+        } else if (numbers.indexOf(characterCode) < 0) {
+            event.preventDefault();
+        }
+    }
 }
 
 export default LetterDistributionController;

@@ -49,8 +49,14 @@
                                     <label>{{vm.vari[0].SUPPLIER}}</label><span class="required">*</span>
                                 </div>
                                 <div class="col-sm-8" ng-if="!vm.internalUser">
-                                    <select class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers"></select>
-                                    <br/>  
+                                    <div ng-if="vm.supplierLength == 1">
+                                        <input  type="text" class="form-control" ng-model="vm.supplier"/>
+                                        <br/>
+                                    </div> 
+                                    <div ng-if="vm.supplierLength > 1">
+                                        <select class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers"></select>
+                                        <br/>
+                                    </div>  
                                 </div>    
                                     <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
                                 <div class="col-sm-8 has-feedback" ng-if="vm.internalUser">
@@ -62,10 +68,15 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].SITE_CODE}}</label>
                                 </div>
-                                <div class="col-sm-8" ng-if="!vm.internalUser">    
-                                    <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]"></select> 
-                                    <!-- <input type="text"  ng-value="vm.userData.restrictSupplierSite" class="form-control" disabled> -->
-                                    <br/>
+                                <div class="col-sm-8" ng-if="!vm.internalUser">
+                                    <div ng-if="vm.supplierLength == 1">
+                                        <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList"></select> 
+                                        <br/>
+                                    </div>
+                                    <div ng-if="vm.supplierLength > 1">
+                                        <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]"></select>
+                                        <br/>
+                                    </div>
                                 </div>
                                 <div class="col-sm-8" ng-if="vm.internalUser">    
                                     <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList"></select> 
@@ -174,7 +185,7 @@
                                     <label>{{vm.vari[0].ASSIGNED_TO}}</label>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.internalContact" class="form-control">
+                                    <input type="text"  ng-model="vm.internalContact" class="form-control" maxlength="8">
                                 </div>
                             </div>
                         </div>

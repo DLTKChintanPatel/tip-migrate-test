@@ -1591,7 +1591,7 @@ class DataService {
     }
 
     validatePartNum(params){
-        return this.doPut('nc/validatePn',params);
+        return this.doPut('validatePn',params);
     }
 
 	saveCaDiscrepancy(params) {

@@ -16,6 +16,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caPwadmin = this.domain.getCaPwadmin();
         this.caRecord = this.caIdentificationData.caResults;
         this.caIdentificationData.descriptionText= "";
+        this.curruntRevision = "";
         this.viewOnly = true;
         this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
         this.parentScope = $scope.$parent.$parent.vm;
@@ -134,7 +135,7 @@ getApprovalsGridConfig(vari){
             	this.selectedRowData = this.caRowData;
             }
         }
-        if((this.caPwadmin.alwApprGroupAdd === "T") || (!this.caIdentificationData.recordAlreadyLocked)){
+        if((this.caPwadmin.alwApprGroupAdd == "T") || (!this.caIdentificationData.recordAlreadyLocked)){
             this.initDragging(e.element, this); 
         }
         if(this.caApprovalsGridData){
@@ -169,13 +170,24 @@ loadCAApprovalsGrid() {
                 this.$state.go('error', { data: data.message });                    
             }else{
                 this.caApprovalsGridData = data.approvalsResponseDTO;
+                this.getCurruntRevision(this.caApprovalsGridData );
             }
         });
 }
 
+getCurruntRevision(data){
+    let revisions = [];
+    for(let i=0; i < data.length; i++){
+        revisions.push(data[i].revision);
+    }
+    revisions.sort();
+    let result = revisions[revisions.length - 1];
+    this.curruntRevision = result;
+}
+
 addRequirement(){
     this.addApprovalGrp = true;
-    openPersonApprovalGroupModal(this,"CA");
+    openPersonApprovalGroupModal(this,"CA_APPROVALS");
 }
 
 createCAApprovalGroup(newWhoResp){
@@ -247,23 +259,25 @@ initDragging($gridElement, self) {
             let targetRowKey = $(event.target).data("keyValue");
             let draggingIndex = null;
             let targetIndex = null;
-            draggingIndex = self.caApprovalsGridData.indexOf(draggingRowKey);
-            targetIndex = self.caApprovalsGridData.indexOf(targetRowKey);
-            let draggingSequence = null;
-            let targetSequence = null;
-            draggingSequence = draggingRowKey.asmntOrder;
-            targetSequence = targetRowKey.asmntOrder;
-            var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
-            var moveTo = angular.copy(self.caApprovalsGridData[targetIndex]);
-            for (var dataIndex = 0; dataIndex < self.caApprovalsGridData.length; dataIndex++) {
-                if ((self.caApprovalsGridData[dataIndex].asmntOrder > Math.min(targetSequence, draggingSequence)) && (self.caApprovalsGridData[dataIndex].asmntOrder < Math.max(targetSequence, draggingSequence))) {
-                    self.caApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
+            if((draggingRowKey.revision == self.curruntRevision) && (targetRowKey.revision == self.curruntRevision)){
+                draggingIndex = self.caApprovalsGridData.indexOf(draggingRowKey);
+                targetIndex = self.caApprovalsGridData.indexOf(targetRowKey);
+                let draggingSequence = null;
+                let targetSequence = null;
+                draggingSequence = draggingRowKey.asmntOrder;
+                targetSequence = targetRowKey.asmntOrder;
+                var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
+                var moveTo = angular.copy(self.caApprovalsGridData[targetIndex]);
+                for (var dataIndex = 0; dataIndex < self.caApprovalsGridData.length; dataIndex++) {
+                    if ((self.caApprovalsGridData[dataIndex].asmntOrder > Math.min(targetSequence, draggingSequence)) && (self.caApprovalsGridData[dataIndex].asmntOrder < Math.max(targetSequence, draggingSequence))) {
+                        self.caApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
+                    }
                 }
+                self.caApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+                self.caApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+                $gridElement.dxDataGrid("instance").refresh();
+                self.sortApprovals();
             }
-            self.caApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
-            self.caApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
-            $gridElement.dxDataGrid("instance").refresh();
-            self.sortApprovals();
         }
     });
 }

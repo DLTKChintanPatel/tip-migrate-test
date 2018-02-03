@@ -166,35 +166,42 @@ class SourceListController extends SourceInspectionController {
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
                 }
-                this.siConfigData = data.riSetup;
-                this.domain.setSiConfig(this.siConfigData);
-                if(this.siConfigData.lockPoLineFld == "T"){
-                    this.siPoLineLock = true;
-                }else{
-                    this.siPoLineLock = false; 
-                }
-                if(this.siConfigData.allowModPartRev == "T"){
-                    this.editPartRev = true;
-                }else{
-                    this.editPartRev = false; 
-                }
-                if(data.gManufacturer.length > 0){
-                    if(this.siConfigData.autofillManWSup == "T"){
-                        this.Gmanufacturer.push("9");
+                else{
+                    this.supplierLength = this.userData.suppliers.length;
+                    if(this.supplierLength == 1){
+                        this.supplier = this.userData.suppliers[0];
+                        this.updateSiteCode();
+                    }
+                    this.siConfigData = data.riSetup;
+                    this.domain.setSiConfig(this.siConfigData);
+                    if(this.siConfigData.lockPoLineFld == "T"){
+                        this.siPoLineLock = true;
                     }else{
-                        this.Gmanufacturer.push("");
+                        this.siPoLineLock = false; 
                     }
-                    for(var i=0; i < data.gManufacturer.length; i++){
-                        this.Gmanufacturer.push(data.gManufacturer[i].manufacturer);
+                    if(this.siConfigData.allowModPartRev == "T"){
+                        this.editPartRev = true;
+                    }else{
+                        this.editPartRev = false; 
                     }
-                    this.siPomfgPartNumber = this.Gmanufacturer[0];
-                }
-                if(this.siConfigData.appliesToSiMan == "F"){
-                    this.disManDropDown = true;
-                }        
-                $log.info('RESULTS: ', this.siConfigData);
-            });
-        angular.element('#siCreate').modal('show');     
+                    if(data.gManufacturer.length > 0){
+                        if(this.siConfigData.autofillManWSup == "T"){
+                            this.Gmanufacturer.push("9");
+                        }else{
+                            this.Gmanufacturer.push("");
+                        }
+                        for(var i=0; i < data.gManufacturer.length; i++){
+                            this.Gmanufacturer.push(data.gManufacturer[i].manufacturer);
+                        }
+                        this.siPomfgPartNumber = this.Gmanufacturer[0];
+                    }
+                    if(this.siConfigData.appliesToSiMan == "F"){
+                        this.disManDropDown = true;
+                    }        
+                    $log.info('RESULTS: ', this.siConfigData);
+                    angular.element('#siCreate').modal('show');   
+                }         
+            });  
     };
     
     populateFields(){
@@ -413,9 +420,9 @@ class SourceListController extends SourceInspectionController {
         openSupplierFindForm(this, this.supplier);
     }
 
-    supplierFindFormGridClickOK(supplierNumber){
+    supplierFindFormGridClickOK(supplier){
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
-        this.supplier = supplierNumber
+        this.supplier = supplier.supplierNumber;
     }
 
     updateSiteCode(){
