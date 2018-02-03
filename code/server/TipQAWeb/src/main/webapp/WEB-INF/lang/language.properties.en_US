@@ -1681,3 +1681,8 @@ AM = Audit Management
 CA = Corrective Action
 SI = Source Inspection
 SM = Supplier Master
+
+## Serial Number Range
+SN_END_MATCH_EXPECTED = Ending Serial Number does not match expected value of %1%
+SN_START_MATCH_PATTERN = Starting Serial does not match pattern
+SN_END_MATCH_PATTERN = Ending Serial does not match pattern

@@ -44,6 +44,9 @@ public class ApprovalGroupService {
     private BusinessUnitService businessUnitService;
     
     @Autowired
+    private UserService userService;
+    
+    @Autowired
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
 
     public ValidateApprovedGrpResponseDTO validateApprovedGrp(ValidateApprovedGrpRequestDTO req) throws Exception{ 
@@ -63,8 +66,7 @@ public class ApprovalGroupService {
                     response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
                     response.setIsValid(false);
                     return response;
-                } else if(!"A".equals(acIds.getRStatus())){   //Uncomment below line once password verification is done
-    //            } else if(!"A".equals(acIds.getRStatus()) || !userService.validate(req.getLoginid(), req.getPasswd(), acIds)){
+                } else if(!"A".equals(acIds.getRStatus()) || !userService.validate(req.getLoginid(), req.getPasswd(), acIds)){
                     response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
                     response.setIsValid(false);
                     businessUnitDAO.setLoginSuccess(req.getLoginid(), false);
