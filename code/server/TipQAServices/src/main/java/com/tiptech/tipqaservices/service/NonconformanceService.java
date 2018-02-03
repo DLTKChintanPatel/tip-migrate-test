@@ -1847,20 +1847,6 @@ public class NonconformanceService {
             ncRecord.setNcDeptResp(userInfo.getDeptResp());
     }
     
-
-    public Date addDates(Date date, Integer escNotifyNew, String businessUnit) {
-        List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(date, escNotifyNew, businessUnit);
-        Date returnValue = null;
-        if (dueDates != null && !dueDates.isEmpty()) {
-            GWorkDays calanderDate = dueDates.get(dueDates.size() - 1);
-            returnValue = (Date) calanderDate.getCalendarDate();
-        } else {
-			/** Situation where the work days are not configured */
-            returnValue = DateUtils.addOrSubtractBusinessDays(date, escNotifyNew);
-        }
-        return returnValue;
-    }
-    
     public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {
         NonconformanceDTO ncResponse = new NonconformanceDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
@@ -2301,7 +2287,7 @@ public class NonconformanceService {
          
          GItemMaster record = itemDAO.getItemMaster(req.getPartNumber(), businessUnits);
          if(isNull(record)){
-             response.setMessage("INVALID_PART_NUMBER");
+             response.setMessage("INVALID_PART_NUM");
              response.setIsValidPartNumber(Boolean.FALSE);
          }
          return response;

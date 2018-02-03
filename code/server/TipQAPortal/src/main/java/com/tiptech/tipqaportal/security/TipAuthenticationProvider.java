@@ -25,7 +25,7 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
-@Component
+@Component(value = "TipAuthenticationProvider")
 public class TipAuthenticationProvider implements AuthenticationProvider { 
     
     @Autowired

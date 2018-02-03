@@ -29,7 +29,7 @@ import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
  *
  * @author Dhaivat
  */
-@Component
+@Component(value = "Test")
 public class Test extends HandlerInterceptorAdapter {
     
     @Autowired

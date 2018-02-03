@@ -1,0 +1,289 @@
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.springframework.stereotype.Service;
+
+/**
+ *
+ * @author rjw
+ */
+@Service(value = "SerialNumberRangeService")
+public class SerialNumberRangeService {
+    private boolean isSuccessful;
+    private String errMessage;
+ 
+    public SerialNumberRangeResponseDTO getSerialNumberRange(SerialNumberRangeRequestDTO requestDTO) {
+        isSuccessful = true;
+        errMessage = "";
+        
+        List<String> serials;
+        SerialNumberRangeResponseDTO responseDTO = new SerialNumberRangeResponseDTO();
+
+        if (requestDTO.getSerialPattern().isEmpty()) {
+            serials = getSerialNoPattern(requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
+        } else {
+            serials = getSerialWithPattern(requestDTO.getSerialPattern(), requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
+        }
+        
+        if (isSuccessful){
+            responseDTO.setSerialNumbers(serials);
+        } else {
+            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            responseDTO.setMessage(errMessage);
+        }
+        
+        return responseDTO;        
+    }
+    
+
+    // Serial Numbers without Pattern
+    //
+    //Examples:
+    //   SAMPLE START and END SN     EXPLANATION
+    //   -----------------------     ---------------------
+    //   ABC100 to ABC120            Totally Alpha prefix with no suffix, 100 TO 120 will increment.
+    //   100ABC to 120ABC            Totally Alpha suffix with no prefix. 100 TO 120 will increment.
+    //   1ABC100 to 1ABC120          Mixed Character Prefix. 100 to 120 will increment.
+    //   1ABC1 to 1ABC20             Mixed Character Prefix.  1 to 20 will increment. As 1ABC1,1ABC2, 1ABC3, 1ABC4 etc.
+    //   1ABC100ABC to 1ABC120ABC    Mixed Character Prefix with Totally Alpha Suffix. 100 TO 120 will increment.
+    //   1ABC1001ABC to 1ABC1201ABC  A Mixed Character Suffix will not work and this example will need a pattern
+    //   100A1 to 120A1              A Mixed Character Suffix will not work and this example will need a pattern
+    //   TIPQAABC                    All Alpha Serial number pattern (with no numeric values)
+    //
+    //Rules:
+    //  If it ends with a number
+    //     - the end down to 1st nonNumeric may be the numeric portion
+    //         - Do these match? if so, continue to the next numeric char, this is the suffix
+    //  If it starts with a number
+    //     - the start up to 1st nonNumeric may be the numeric portion
+    //         - Do these match? if so, continue to the next numeric char, this is the prefix
+    //  Mid numeric portions must have the same length
+
+    private List<String> getSerialNoPattern(String startingSn, String endingSn, Integer quantity) {
+        List<String> serials = new ArrayList<>();
+        StringBuilder patternEnd = new StringBuilder();
+        char s;
+
+        // Only 1 SN and no pattern, ignore qty and return the SN
+        if (!startingSn.isEmpty() && endingSn.isEmpty()) {
+            serials.add(startingSn);
+        } else if (startingSn.isEmpty() && !endingSn.isEmpty()) {
+            serials.add(endingSn);
+        } else {
+            // We need to figure out ending commonality and create a psuedo pattern to increment numeric
+            for (int i = startingSn.length()-1; i > 0; i--) {
+                s = startingSn.charAt(i);
+                if ( s == endingSn.charAt(i) && !Character.isDigit(s)) {
+                    patternEnd.insert(0, s);
+                } else {
+                    break;
+                }
+            }
+
+            if (patternEnd.length() > 0) {
+                startingSn = startingSn.substring(0, (startingSn.length() - patternEnd.length()));
+            }
+
+            serials = getSerialNumbers(startingSn, quantity, "", patternEnd.toString(), false);
+
+            String lastSn = serials.get(serials.size()-1);
+            if (serials.size() != quantity || !lastSn.equals(endingSn)) {
+                serials.clear();
+                isSuccessful = false;
+                errMessage = "Ending Serial Number " + endingSn + " does not match calculated value of " + lastSn;                
+//                serials.add("Ending Serial Number " + endingSn + " does not match calculated value of " + lastSn);
+            }
+        }
+
+        return serials;
+    }
+
+    // Serial Numbers with a Pattern
+    //
+    //For our first phase we need to support:
+    //   # = a numeric position
+    //   ^ = an alpha position
+    //   ? = numeric of 1 or more positions
+    //   A-Z, 0-9, - = literal alpha character
+    //   0-9 = literal numeric character
+    //
+    //Pattern Examples:
+    //  PATTERN FORMAT    SERIAL #s         EXPLANATION
+    //  --------------    ---------------   ---------------
+    //  ^^###             DJ505             Any 2 alpha characters are acceptable in position
+    //  D^###             DJ505             D is forced in position 1 -  the second alpha can vary
+    //  4^^###            4DJ505            4 is forced as the first character followed by any 2 alpha characters
+    //  4^^###4D          4DJ5144D          the serial number DJ514 is surrounded by hard coded numeric and alpha characters.
+    //  ##^^              10AY to 10BC      Pattern Serial Generations always work from right to left  (Alpha) 10AY, 10AZ, 10BA, 10BB, 10BC
+    //  ^^##              AA10 to AA13      Pattern Serial Generations always work from right to left  (Numeric) AA10. AA11, AA12, AA13
+    //  SN?               SN95 to SN105     Sequence of numbers where the ending serial number has more numeric characters than the starting serial number.
+    //                                      SN95 to SN105 will propagate a list as SN95, SN96, SN97, SN98, SN99, SN100, SN101, SN102, SN103, SN104, SN105
+    //  AA-###            AA-101            Example of hard-coded with special characters (dash in-between hard-coded alpha and numbers).
+    //  ^^^^-^^-##        TQA-SN-01         Sequence of alpha numeric characters that are divided by more than one (hard-coded) separator.
+    //  SN?-AA            SN95-AA to SN105-AA   Sequence of numbers where the ending serial number has more numeric characters than the starting serial number.
+    //                                      SN95-AA to SN105-AA will propagate a list as SN95-AA, SN96-AA, SN97-AA, SN98-AA, SN99-AA, SN100-AA, SN101-AA, SN102-AA, SN103-AA, SN104-AA, SN105-AA
+
+    @SuppressWarnings("empty-statement")
+    private List<String> getSerialWithPattern(String snPattern, String startingSn, String endingSn, Integer quantity) {
+        List<String> serials = new ArrayList<>();
+        String prefix;
+        String suffix;
+        String midstr;
+        int s;
+        int e = 0;
+        boolean intRange = false;
+
+        if (!startingSn.isEmpty() && !serialPatternMatch(snPattern, startingSn)) {
+            isSuccessful = false;
+            errMessage = "Starting Serial: " + startingSn + " does not match pattern " + snPattern;
+//            serials.add("Starting Serial: " + startingSn + " does not match pattern " + snPattern);
+            return serials;
+        }
+
+        if (!endingSn.isEmpty() && !serialPatternMatch(snPattern, endingSn)) {
+            isSuccessful = false;
+            errMessage = "Ending Serial: " + endingSn + " does not match pattern " + snPattern;
+//            serials.add("Ending Serial: " + endingSn + " does not match pattern " + snPattern);
+            return serials;
+        }
+
+        // Only 1 SN and pattern passed, ignore qty and return the SN
+        if (!startingSn.isEmpty() && endingSn.isEmpty()) {
+            serials.add(startingSn);
+        } else if (startingSn.isEmpty() && !endingSn.isEmpty()) {
+            serials.add(endingSn);
+        } else {
+            // We need to remove pattern prefix & suffix, and increment remainder
+            //  To do this we need to:
+            //   - find the 1st and last instance of pattern variables,
+            //   - remove the prefix & suffix from the starting serial
+            //   - increment the remaining value
+            //   - add prefix & suffix back to the range of SN's
+            //   - compare # returned to ensure we found the correct quantity
+//            System.out.println(" Search: " + snPattern);
+
+            // need to deal with the ? pattern, which means a range of numbers.. ie. ? = 1 to 999 etc
+            // if found we can exclude other items. using variable length numbers makes the rest of the pattern options useless
+            s = snPattern.indexOf("?");
+            if ( s > -1) {
+                e = (startingSn.length()- snPattern.length()) + (s + 1); // SN could be longer than pattern, need the offset
+                intRange = true;
+            } else {                
+                Matcher matcher = Pattern.compile("[\\^#]").matcher(snPattern);
+                while (matcher.find()) {
+                    s = (s > -1) ? Integer.min(s, matcher.start()) : matcher.start();
+                    e = Integer.max(s, matcher.end());
+                }
+            }
+
+            prefix = startingSn.substring(0, s);
+            suffix = startingSn.substring(e, startingSn.length());
+            midstr = startingSn.substring(s, e);
+            serials = getSerialNumbers(midstr, quantity, prefix, suffix, intRange);
+
+            String lastSn = serials.get(serials.size()-1);
+            if (serials.size() != quantity || !lastSn.equals(endingSn)) {
+                serials.clear();
+                isSuccessful = false;
+                errMessage = "Ending Serial: " + endingSn + " does not match expected value of " + lastSn;                
+//                serials.add("Ending Serial Number " + endingSn + " does not match calculated value of " + lastSn);
+            }
+        }
+
+        return serials;
+    }
+
+    private boolean serialPatternMatch(String snPattern, String serialNumber) {
+        boolean serialPassed = true;
+        int pos = 0;
+        char[] pattern = snPattern.toUpperCase().toCharArray();
+        char[] serial = serialNumber.toUpperCase().toCharArray();
+
+        OUTER:
+        for (int i = 0; i <= pattern.length - 1; i++) {
+            switch (pattern[i]) {
+                case '#': // numeric character expected
+                    if (!Character.isDigit(serial[pos])) {
+                        serialPassed = false;
+                        break OUTER;
+                    }
+                    break;
+                case '^': // alpha character expected
+                    if (!Character.isLetter(serial[pos])) {
+                        serialPassed = false;
+                        break OUTER;
+                    }
+                    break;
+                case '?': // numeric range 1-n expected
+                    if (!Character.isDigit(serial[pos])) {
+                        serialPassed = false;
+                        break OUTER;
+                    } else {
+                        for (int x = pos; x <= serial.length - 1; x++) {
+                            if ((serial.length <= pos+1) || !Character.isDigit(serial[pos+1])) {
+                                break;
+                            }
+                            pos++;
+                        }
+                    }
+                    break;
+                default: // liternal match expected
+                    if (pattern[i] != serial[pos]) {
+                        serialPassed = false;
+                        break OUTER;
+                    }
+                    break;
+            }
+            pos++;
+        }
+
+        return serialPassed;
+    }
+
+    private List<String> getSerialNumbers(String startingSn, Integer quantity, String prefix, String suffix, boolean useIntRange) {
+        List<String> response = new ArrayList<>();
+        String nextSn = startingSn;
+
+        for (int i = 0; i < quantity; i++) {
+            response.add(prefix + nextSn + suffix);
+            nextSn = increment(nextSn, useIntRange);
+        }
+
+        return response;
+    }
+
+    private String increment(String number, boolean useIntRange) {
+        if (useIntRange) {
+            // should be safe to cast as int, we've already verified from pattern that it's a number
+            int s = Integer.parseInt(number);
+            return Integer.toString(s+1);
+        } else {
+            char[] cars = number.toUpperCase().toCharArray();
+            OUTER:
+            for (int i = cars.length - 1; i >= 0; i--) {
+                switch (cars[i]) {
+                    case 'Z':
+                        cars[i] = 'A';
+                        break;
+                    case '9':
+                        cars[i] = '0';
+                        break;
+                    default:
+                        if (Character.isLetterOrDigit(cars[i])) {
+                            cars[i]++;
+                            break OUTER;
+                        }
+                        break;
+                }
+            }
+            return String.valueOf(cars);
+        }
+    }
+    
+}

@@ -20,7 +20,7 @@ import org.springframework.stereotype.Component;
 
 //TODO: lgh This handles the case of a clean logout, however we should also handle the case of an aborted session, see: ApplicationListener<SessionDestroyedEvent>
 
-@Component
+@Component(value = "LogoutHandler")
 public class LogoutHandler extends SimpleUrlLogoutSuccessHandler {
  
     @Override

@@ -348,7 +348,9 @@ SUBMIT = \FR Submit
 #ncSerailNumberList.html
 NONCONFORMANCE_SERIAL_NUMBERS = \FR Nonconformance - Serial Numbers
 
-
+#ncIdentification.html
+NC_MODEL_NUMBER = \FR End Use Part/Model Number
+RELEASE_NUM_REQUIRES_PO = \FR Release Number requires a PO Number to be entered
 
 
 #ncSerialNumbersAssign.html
