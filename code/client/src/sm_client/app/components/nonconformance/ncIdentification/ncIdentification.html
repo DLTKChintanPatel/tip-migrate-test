@@ -20,21 +20,21 @@
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
-            </div> 
-        </div>     
+            </div>
+        </div>
         <div class="fixed-footer-button" ng-show="!vm.isNcViewOnly">
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button id="save" class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-disabled="vm.isSaveDisable">{{vm.vari[0].SAVE}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button id="cancel" class="btn btn-primary btn-md" type="button" name="button" ng-mousedown="vm.cancelData()" >{{vm.vari[0].CANCEL}}</button>
             </div>
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignNcPrompt()" >{{vm.vari[0].REASSIGN}}</button>
-            </div>   
+            </div>
         </div>
         <div class="fixed-footer-button" ng-show="vm.isFromNcUIConfig">
-            <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
         </div>
@@ -65,7 +65,7 @@
                 {{vm.warningMessForSerial}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.warningMessForSerialClickCancel()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>                    
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.warningMessForSerialClickCancel()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>
                 <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForSerialClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
@@ -93,19 +93,19 @@
         <div class="modal-content">
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-12 "> 
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceBySerial" ng-disabled="vm.isTraceBySerialDisabled" ng-change="vm.traceBySerialClick()"><label ng-attr-title="{{vm.vari[0].SERIAL_NUM_TRACE}}" >{{vm.vari[0].SERIAL_NUM_TRACE}}</label> 
+                    <div class="col-sm-12 ">
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceBySerial" ng-disabled="vm.isTraceBySerialDisabled" ng-change="vm.traceBySerialClick()"><label ng-attr-title="{{vm.vari[0].SERIAL_NUM_TRACE}}" >{{vm.vari[0].SERIAL_NUM_TRACE}}</label>
                     </div>
-                    <div class="col-sm-12 "> 
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByLotDateHeat"  ng-disabled="vm.isTraceByLotDateHeatDisabled" ng-change="vm.traceByLotClick()"><label ng-attr-title="{{vm.vari[0].LOT_DATE_HEAT_TRACE}}" >{{vm.vari[0].LOT_DATE_HEAT_TRACE}}</label> 
+                    <div class="col-sm-12 ">
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByLotDateHeat"  ng-disabled="vm.isTraceByLotDateHeatDisabled" ng-change="vm.traceByLotClick()"><label ng-attr-title="{{vm.vari[0].LOT_DATE_HEAT_TRACE}}" >{{vm.vari[0].LOT_DATE_HEAT_TRACE}}</label>
                     </div>
-                    <div class="col-sm-12 "> 
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByNone" ng-disabled="vm.isTraceByNoneDisabled" ng-change="vm.noTrace()"><label ng-attr-title="{{vm.vari[0].NO_TRACE}}" >{{vm.vari[0].NO_TRACE}}</label> 
+                    <div class="col-sm-12 ">
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.isTraceByNone" ng-disabled="vm.isTraceByNoneDisabled" ng-change="vm.noTrace()"><label ng-attr-title="{{vm.vari[0].NO_TRACE}}" >{{vm.vari[0].NO_TRACE}}</label>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>                    
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].SAVE }}" ng-click="vm.clickOkOnTraceModal()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].SAVE }}</div></button>
             </div>
         </div>
@@ -118,7 +118,7 @@
         <div class="modal-content">
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-md-4 col-sm-4"> 
+                    <div class="col-md-4 col-sm-4">
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                                 <label ng-attr-title="{{vm.vari[0].LOT_CODE}}" style="float:left">{{vm.vari[0].LOT_CODE}}</label>
@@ -126,7 +126,7 @@
                             <!-- </div>
                         </div> -->
                     </div>
-                    <div class="col-md-4 col-sm-4"> 
+                    <div class="col-md-4 col-sm-4">
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                                 <label ng-attr-title="{{vm.vari[0].HEAT_CODE}}" style="float:left">{{vm.vari[0].HEAT_CODE}}</label>
@@ -134,7 +134,7 @@
                             <!-- </div>
                         </div> -->
                     </div>
-                    <div class="col-md-4 col-sm-4"> 
+                    <div class="col-md-4 col-sm-4">
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                                 <label ng-attr-title="{{vm.vari[0].DATE_CODE}}" style="float:left">{{vm.vari[0].DATE_CODE}}</label>
@@ -145,17 +145,17 @@
                 </div>
                 <div class="row" style="margin-top: 20px; margin-bottom: 20px">
                     <div class="col-sm-12">
-                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].DEFAULT_ALL }}" ng-click="vm.defaultAll()"><div class="fixed-length" style="width: 75px;">{{vm.vari[0].DEFAULT_ALL}}</div></button> 
+                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].DEFAULT_ALL }}" ng-click="vm.defaultAll()"><div class="fixed-length" style="width: 75px;">{{vm.vari[0].DEFAULT_ALL}}</div></button>
                     </div>
                 </div>
                <div class="row">
                     <div class="col-sm-12">
-                         <tipgrid gridcontainer="vm.traceByLotGridContainer" gridconfig="vm.traceByLotGridConfig" results="vm.traceByLotGridData" gridcanedit="vm.traceByLotGridCanEdit"></tipgrid> 
+                         <tipgrid gridcontainer="vm.traceByLotGridContainer" gridconfig="vm.traceByLotGridConfig" results="vm.traceByLotGridData" gridcanedit="vm.traceByLotGridCanEdit"></tipgrid>
                     </div>
                </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>                    
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.traceByLotOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
@@ -168,21 +168,13 @@
         <div class="modal-content">
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-md-7 col-sm-7">  
+                    <div class="col-md-7 col-sm-7">
                         <div class="row">
                             <div class="col-sm-4">
                                 <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.ncPn" readonly> 
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}" >{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
-                            </div>
-                            <div class="col-sm-8">
-                                <input type="text" class="form-control input-width"  > 
+                                <input type="text" class="form-control input-width" ng-model="vm.ncPn" readonly>
                             </div>
                         </div>
                         <div class="row">
@@ -190,13 +182,21 @@
                                 <label ng-attr-title="{{vm.vari[0].LOT_QTY}}" >{{vm.vari[0].LOT_QTY}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control input-width"  readonly ng-model="vm.ncRecord.ncLotQty"> 
+                                <input type="text" class="form-control input-width"  readonly ng-model="vm.ncRecord.ncLotQty">
                             </div>
                             <div class="col-sm-3">
-                                <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}" >{{vm.vari[0].TOTAL_SNS}}</label> 
+                                <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}" >{{vm.vari[0].TOTAL_SNS}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control input-width"  readonly ng-model="vm.numberOfSn"> 
+                                <input type="text" class="form-control input-width"  readonly ng-model="vm.numberOfSn">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}" >{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control input-width"  ng-model="vm.serialPattern">
                             </div>
                         </div>
                         <div class="row">
@@ -204,33 +204,41 @@
                                 <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" >{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="number" class="form-control input-width"  ng-model="vm.startSerialNum"> 
+                                <input type="text" class="form-control input-width"  ng-model="vm.startSerialNum">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" >{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}" >{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="number" class="form-control input-width"  ng-model="vm.endSerialNum"> 
+                                <input type="text" class="form-control input-width"  ng-model="vm.endSerialNum">
                             </div>
                         </div>
+                        <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
+                            <strong>{{vm.invalidSerialRangeMessage}}</strong>
+                        </div>
+
                         <div class="row">
                             <div class="col-sm-4">
-                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearTraceBySerialFields()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CLEAR }}</div></button>
+                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearTraceBySerialFields()">
+                                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CLEAR }}</div>
+                                </button>
                             </div>
                             <div class="col-sm-4">
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD }}" ng-click="vm.generateSerialNums()"><div class="fixed-length" style="width: 40px;">{{ vm.vari[0].ADD }}</div></button>
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD }}" ng-click="vm.generateSerialNums()">
+                                  <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].ADD }}</div>
+                                </button>
                             </div>
                         </div>
                    </div>
                    <div class="col-md-5 col-sm-5">
-                        <tipgrid gridcontainer="vm.traceBySerialGridContainer" gridconfig="vm.traceBySerialGridConfig" results="vm.traceBySerialGridData" gridcanedit="vm.traceBySerialGridCanEdit"></tipgrid> 
+                        <tipgrid gridcontainer="vm.traceBySerialGridContainer" gridconfig="vm.traceBySerialGridConfig" results="vm.traceBySerialGridData" gridcanedit="vm.traceBySerialGridCanEdit"></tipgrid>
                    </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>                    
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
                 <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.traceBySerialOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
