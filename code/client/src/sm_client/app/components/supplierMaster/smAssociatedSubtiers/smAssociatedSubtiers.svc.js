@@ -47,6 +47,8 @@ class smAssociatedSubtiersService {
             {            
                 alignment: 'center',
                 dataField: 'tier',
+                allowEditing: false,
+                cssClass: 'readonly',
                 caption: lang.TIER
             },
             {
