@@ -61,75 +61,71 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
-                            <div class="col-sm-12">
-                                <div class="col-sm-4">
-                                    <label>{{vm.vari[0].PART_NUMBER}}</label>
-                                </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-value="vm.siRecord.partNumber" class="form-control" disabled>
-                                    <br/>
-                                </div>
+                            <div class="col-sm-4">
+                                <label>{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
-                            <div class="col-sm-12">
-                                <div class="col-sm-4">
-                                    <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
-                                </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-value="" class="form-control" disabled>
-                                    <br/>
-                                </div>
+                            <div class="col-sm-8">
+                                <input type="text"  ng-value="vm.siRecord.partNumber" class="form-control" disabled>
                             </div>
-                            <div class="col-sm-12">
-                                <div class="col-sm-4">
-                                    <label>{{vm.vari[0].LOT_QUANTITY}}</label>
-                                </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-value="vm.siRecord.lotQty" class="form-control" disabled>
-                                    <br/>
-                                </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label>{{vm.vari[0].LOT_QUANTITY}}</label>
                             </div>
-                            <div class="col-sm-12">
-                                <div class="col-sm-4">
-                                    <label>{{vm.vari[0].TOTAL_SN}}</label>
-                                </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-value="" class="form-control" disabled>
-                                    <br/>
-                                </div>
+                            <div class="col-sm-8">
+                                <input type="text"  ng-value="vm.siRecord.lotQty" class="form-control" disabled>
                             </div>
-                            <div class="col-sm-12">
-                                <div class="col-sm-4">
-                                    <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
-                                </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-value="" class="form-control" disabled>
-                                    <br/>
-                                </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label>{{vm.vari[0].TOTAL_SN}}</label>
                             </div>
-                            <div class="col-sm-12">
-                                <div class="col-sm-4">
-                                    <label>{{vm.vari[0].ENDING_SN}}</label>
-                                </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-value="" class="form-control" disabled>
-                                    <br/>
-                                </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control input-width"  readonly ng-model="vm.numberOfSn">
                             </div>
-                             <div class="modal-footer">
-                                <button type="button" class="btn-sm btn-primary" ng-click="">{{vm.vari[0].CLEAR}}</button>
-                                <button type="button" class="btn-sm btn-primary" ng-click="vm.cancleSI()" data-dismiss="modal">{{vm.vari[0].ADD}}</button>
-                                <button type="button" class="btn-sm btn-primary" ng-click="vm.cancleSI()" data-dismiss="modal">{{vm.vari[0].ADD_SN_SIDE}}</button>   
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}" >{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control input-width"  ng-model="vm.serialPattern">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" >{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control input-width"  ng-model="vm.startSerialNum">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}" >{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input type="text" class="form-control input-width"  ng-model="vm.endSerialNum">
+                            </div>
+                        </div>
+                        <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
+                            <strong>{{vm.invalidSerialRangeMessage}}</strong>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn-sm btn-primary" ng-click="vm.clearSerialNums()">{{vm.vari[0].CLEAR}}</button>
+                            <button type="button" class="btn-sm btn-primary" ng-click="vm.generateSerialNums()">{{vm.vari[0].ADD}}</button>
+                            <!-- <button type="button" class="btn-sm btn-primary" ng-click="vm.cancleSI()" data-dismiss="modal">{{vm.vari[0].ADD_SN_SIDE}}</button> -->
                         </div>
                     </div>
                 </div>
             </div>
-        <div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.initiateCrit()" data-dismiss="modal" ng-disabled="vm.invalidInput">{{vm.vari[0].COMPLETE}}</button>
-                <button type="button" class="btn-sm" ng-click="vm.cancleSI()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            <div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.initiateCrit()" data-dismiss="modal" ng-disabled="vm.invalidInput">{{vm.vari[0].COMPLETE}}</button>
+                    <button type="button" class="btn-sm" ng-click="vm.cancleSI()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                </div>
             </div>
         </div>
-        </div>
     </div>
-</div>    
+</div>
