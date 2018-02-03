@@ -30,6 +30,7 @@ import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
@@ -45,6 +46,8 @@ import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -214,9 +217,7 @@ public class UserService {
         }
  
         if (isPortal || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())) { 
-            //ToDo: validate for password when we implement in web
-//            if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
-            if (!"A".equals(acIds.getRStatus())) {
+            if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or password");
                 businessUnitDAO.setLoginSuccess(loginId, false);
@@ -656,10 +657,18 @@ public class UserService {
     }
 
     private String getHash(String string1, String string2) {
-        
-        PasswordEncoder passwordEncoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
-        String encodeInput = ("{sha256}"+ string1 + string2);
-        final String hashedPassword = passwordEncoder.encode(encodeInput).toUpperCase();
+
+        String hashedPassword = "";
+        try {
+            String originalString1 = (string1 + string2);
+            MessageDigest digest1 = MessageDigest.getInstance("SHA-256");
+            byte[] encodedhash1 = digest1.digest(
+                    originalString1.getBytes(StandardCharsets.UTF_8));
+
+            hashedPassword = TipUtils.bytesToHex(encodedhash1).toUpperCase();
+        } catch (Exception ex) {
+            logger.error("Exception occured while validating password.", ex);
+        }
         return hashedPassword;
     }
     
