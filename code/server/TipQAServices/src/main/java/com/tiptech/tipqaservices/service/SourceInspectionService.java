@@ -674,7 +674,7 @@ public class SourceInspectionService {
         SrPnCert srPnCert= srPnCertDAO.getRecordByPN(request.getBusinessUnit(), request.getPartNumber(), request.getSupplier());
         GVendorSurvey supplierRecord = gVendorSurveyDAO.getSupplierRecord(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode());
         
-        if("F".equals(siConfig.getIgnoreCritCert())) {      
+        if("F".equals(siConfig.getIgnoreCritCert()) && !isNull(srPnCert)) {
            this.checkSuppPNCert(siConfig, srPnCert, supplierRecord, request);
         }
 
@@ -768,7 +768,7 @@ public class SourceInspectionService {
         org.springframework.beans.BeanUtils.copyProperties(siInitiateResponseDTO.getRiRecord(), siRecord);        
         siRecord.setInspStatus("S");
         siRecord.setDateModified(dateUtils.getCurrentDBDate());
-        siRecord.setRevision(1L);
+        siRecord.setRevision(siRecord.getRevision() + 1);        
         siRecord.setRStatus("A");
         siRecord.setQtyRejected(BigDecimal.ZERO);
         siRecord.setQtyScrap(BigDecimal.ZERO);
@@ -782,8 +782,8 @@ public class SourceInspectionService {
         siRecord.setStartedBy(siInitiateResponseDTO.getStartedBy());
         siRecord.setWhoModified(siInitiateResponseDTO.getWhoModified());
         siRecord.setIsAttachmentRevised("F");
-        siRecord.setRevision(1L);
         siRecord.setWhoModified(siInitiateResponseDTO.getLoginId());
+        siRecord.setIsSerialized(siInitiateResponseDTO.getIsSerialized());
   
         riRecordDAO.UpdateSIRecord(siRecord);
         org.springframework.beans.BeanUtils.copyProperties(siRecord, siInitiateResponseDTO.getRiRecord());
@@ -1074,26 +1074,25 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setSerializedFrmHst("F");
             siInitiateResponseDTO.setIsLotControlled("F");
             siInitiateResponseDTO.setLotResultMtsn(0L);
-            
-            if (siInitiateRequestDTO.getSerials().length > 0) {
-                siInitiateRequestDTO.setLotQty(siInitiateRequestDTO.getSerials().length);
-            }
-            siInitiateResponseDTO.setLotQty(siInitiateRequestDTO.getLotQty());
-            siInitiateResponseDTO.setQtyAccepted(BigDecimal.ZERO);
-            siInitiateResponseDTO.setQtyMrb(BigDecimal.ZERO);
-            
+
             siInitiateResponseDTO.setIsSerialized("F");
             if (siInitiateRequestDTO.getSerials() != null && siInitiateRequestDTO.getSerials().length > 0) {
+                siInitiateRequestDTO.setLotQty(siInitiateRequestDTO.getSerials().length);
                 siInitiateResponseDTO.setIsSerialized("T");
+                                
+                // TODO : rjw - not sure about this, the Serials should be in riTransact. where is this being used?
+                for (String serialNum : siInitiateRequestDTO.getSerials()) {
+                    SiSerialDTO serialDTO = new SiSerialDTO();
+                    BeanUtils.copyProperties(siInitiateResponseDTO, serialDTO);
+                    serialDTO.setSerialNum(serialNum);
+                    siInitiateResponseDTO.getSerialList().add(serialDTO); //TODO need to check
+                }
             }
 
-            for (String serialNum : siInitiateRequestDTO.getSerials()) {
-                SiSerialDTO serialDTO = new SiSerialDTO();
-                BeanUtils.copyProperties(siInitiateResponseDTO, serialDTO);
-                serialDTO.setSerialNum(serialNum);
-                siInitiateResponseDTO.getSerialList().add(serialDTO); //TODO need to check
-            }
-            
+            siInitiateResponseDTO.setLotQty(siInitiateRequestDTO.getLotQty());
+            siInitiateResponseDTO.setQtyAccepted(BigDecimal.ZERO);
+            siInitiateResponseDTO.setQtyMrb(BigDecimal.ZERO);            
+
             siInitiateResponseDTO.setInspBy(siInitiateRequestDTO.getWhoModified());
             siInitiateResponseDTO.setStartedBy(siInitiateRequestDTO.getWhoModified());
             siInitiateResponseDTO.setWhoModified(siInitiateRequestDTO.getWhoModified());
