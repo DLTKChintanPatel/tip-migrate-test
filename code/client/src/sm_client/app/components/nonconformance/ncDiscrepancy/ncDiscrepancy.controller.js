@@ -1102,7 +1102,10 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncDiscrepancyService.processToNextNcStatus(params)
             .then(data =>{
                 if(data.message){
-                    this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                    this.warningMessage = this.vari[0][data.message];
+                    if(!this.warningMessage){
+                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                    }
                     angular.element('#warningMess').modal('show');
                 }
                 else{
