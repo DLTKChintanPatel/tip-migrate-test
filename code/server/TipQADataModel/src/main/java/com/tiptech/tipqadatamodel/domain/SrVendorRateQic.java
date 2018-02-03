@@ -99,7 +99,7 @@ public class SrVendorRateQic implements java.io.Serializable {
     }
     
     public BigDecimal getQicScore() {
-        return BigDecimal.valueOf((qicRank * qicWeight) / 100L);
+        //return BigDecimal.valueOf((qicRank * qicWeight) / 100L);
+        return BigDecimal.valueOf((100L * qicWeight) / qicRank);
     }
-    
 }
