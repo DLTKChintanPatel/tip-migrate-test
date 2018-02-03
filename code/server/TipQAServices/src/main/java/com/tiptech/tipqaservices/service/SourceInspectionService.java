@@ -300,7 +300,7 @@ public class SourceInspectionService {
           response.setSiPartRecord(siItem);
         }
         
-        GVendorSites vendorDetails = gVendorSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getSiteCode());
+        GVendorSites vendorDetails = gVendorSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getSiteCode(), request.getSupplier());
         response.setVendorDetails(vendorDetails);
         response.setSiRecord(siRecord);
         return response;
