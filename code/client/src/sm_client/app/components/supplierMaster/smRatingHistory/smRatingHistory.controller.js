@@ -17,8 +17,17 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.smRatingHistGenericName = this.enums.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME;
         this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
         this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();
-        this.userData = this.dataService.getUser().getUserData();
-        this.isSmRatingViewOnly = this.domain.getSupplierReadOnly();;
+        if (!this.domain.accessMap.tsRatingHistory7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsRatingHistory7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.isSmRatingViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmRatingViewOnly;
         this.loadRatingHistoryGrid();
         this.showRatingHistoryDetailView = false;
@@ -36,10 +45,14 @@ class SmRatingHistoryController extends SupplierMasterController {
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmRatingViewOnly = false;
-                if ( self.domain.rwChange ) {
+                self.isSmRatingViewOnly = !self.userCanEdit;
+                if ( self.isSmRatingViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
                     self.gridCanEdit = true;
-                    //self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }
             }
             

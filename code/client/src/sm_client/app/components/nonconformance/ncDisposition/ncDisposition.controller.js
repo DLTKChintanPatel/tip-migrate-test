@@ -792,13 +792,16 @@ class ncDispositionController extends NonconformanceController {
         this.ncDispositionService.processToNextNcStatus(params)
             .then(data =>{
                 if(data.message){
-                    this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                    this.warningMessage = this.vari[0][data.message];
+                    if(!this.warningMessage){
+                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                    }
                     angular.element('#warningMess').modal('show');
                 }
                 else{
                     if(data.isCreateApprovalGroup){
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal(this,"NC");
+                        openPersonApprovalGroupModal(this,"NC_APPROVALS");
                     }else{
                     let reqParams = {
                             ncnumber:data.ncRecord.ncnumber,
@@ -830,36 +833,38 @@ class ncDispositionController extends NonconformanceController {
     }
     
     createNCApprovalGroup(newWhoResp){
-        let params = {
-    
-                ncsn: this.ncRecord.ncsn,
-                ncType: this.ncType.typeCode,
-                enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
-                locateCode: this.ncRecord.ncLocation,
-                businessUnit: this.userData.businessUnit,   
-                loginId: this.userData.loginId,
-                groupId: newWhoResp,
-                isInternalUser: this.internalUser,   
-                isCreateApprovalGroup: true,
-       
-        }
-        this.createApproval(params).then(data => {
-                let message = data.message;
-                if (message) {
-                    if (message.indexOf("exception") >= 0) {
-                        this.warningMessage = message;
+        if(newWhoResp){
+            let params = {
+        
+                    ncsn: this.ncRecord.ncsn,
+                    ncType: this.ncType.typeCode,
+                    enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+                    locateCode: this.ncRecord.ncLocation,
+                    businessUnit: this.userData.businessUnit,   
+                    loginId: this.userData.loginId,
+                    groupId: newWhoResp,
+                    isInternalUser: this.internalUser,   
+                    isCreateApprovalGroup: true,
+        
+            }
+            this.createApproval(params).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message];
+                        }
+                        angular.element('#warningMess').modal('show');
                     } else {
-                        this.warningMessage = this.vari[0][message];
-                    }
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    angular.element('#findAssigneeModel').modal('hide'); 
-                    this.ncData.ncRecord = data.ncRecord;
-                    this.ncRecord = data.ncRecord;
-                    super.setHeaderInfo(this.ncRecord, this.parentScope);
-                    this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
-                }    
-        });    
+                        angular.element('#findAssigneeModel').modal('hide'); 
+                        this.ncData.ncRecord = data.ncRecord;
+                        this.ncRecord = data.ncRecord;
+                        super.setHeaderInfo(this.ncRecord, this.parentScope);
+                        this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                    }    
+            });
+        }    
     }
     
     createApproval(params){

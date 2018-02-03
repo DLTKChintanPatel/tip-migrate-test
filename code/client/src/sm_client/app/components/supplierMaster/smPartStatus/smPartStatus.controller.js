@@ -27,13 +27,24 @@ class SmPartStatusController extends SupplierMasterController {
             }
         });
 
-        this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
         this.smLineItem = {};
         this.currentIndex = 0;
         this.smDomainData = {};
         this.smDomainData.smLine = {};
-        this.isSmPartStatusViewOnly = this.domain.getSupplierReadOnly();
+        if (!this.domain.accessMap.tsPartStatus7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsPartStatus7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        $log.info("tsPartStatus7: " + this.domain.accessMap.tsPartStatus7);
+
+        this.isSmPartStatusViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmPartStatusViewOnly;
         this.newRow = {};
 
@@ -51,8 +62,12 @@ class SmPartStatusController extends SupplierMasterController {
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmPartStatusViewOnly = false;
-                self.gridCanEdit = true;
+                self.isSmPartStatusViewOnly = !self.userCanEdit;
+                if ( self.isSmPartStatusViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.gridCanEdit = true;
+                }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }

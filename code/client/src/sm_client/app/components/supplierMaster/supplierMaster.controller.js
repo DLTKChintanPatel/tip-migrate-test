@@ -16,7 +16,8 @@ class SupplierMasterController extends ComponentController{
         }  
         this.userData = this.dataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
-        
+        this.buildAccessMap();
+
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
         });
@@ -119,6 +120,47 @@ class SupplierMasterController extends ComponentController{
    
     }
 
+    buildAccessMap() {
+        if ( !this.domain.accessMap ) {
+            this.domain.accessMap = {};
+            this.domain.accessMap.tsGeneralInfo7 = this.checkUserPermission("tsGeneralInfo7");
+            this.domain.accessMap.tsAddress7 = this.checkUserPermission("tsAddress7");
+            this.domain.accessMap.tsRatingHistory7 = this.checkUserPermission("tsRatingHistory7");
+            this.domain.accessMap.tsSurveyResults7 = this.checkUserPermission("tsSurveyResults7");
+            this.domain.accessMap.tsSupplierRecovery7 = this.checkUserPermission("tsSupplierRecovery7");
+            this.domain.accessMap.tsProcessCapability7 = this.checkUserPermission("tsProcessCapability7");
+            this.domain.accessMap.tsCurrentRatings7 = this.checkUserPermission("tsCurrentRatings7");
+            this.domain.accessMap.tsStatusUpdates7 = this.checkUserPermission("tsStatusUpdates7");
+            this.domain.accessMap.tsReportSetup7 = this.checkUserPermission("tsReportSetup7");
+            this.domain.accessMap.tsPartStatus7 = this.checkUserPermission("tsPartStatus7");
+            this.domain.accessMap.tsCommCodeStatus7 = this.checkUserPermission("tsCommCodeStatus7");
+            this.domain.accessMap.tsPnCertifications7 = this.checkUserPermission("tsPnCertifications7");
+            this.domain.accessMap.tsAssocDox7 = this.checkUserPermission("tsAssocDox7");
+            this.domain.accessMap.tsSubtierlist7 = this.checkUserPermission("tsSubtierlist7");
+            if ( this.userData.restrictSupplier ) {
+                this.domain.accessMap.qic = "V";
+            } else {
+                this.domain.accessMap.qic = "E";
+            }
+        }
+    }
+
+    checkUserPermission(module) {
+        let permName;
+        if ( this.userData.restrictSupplier ) {
+            permName = "PS" + module;
+        } else {
+            permName = "SR" + module;
+        }
+        if ( !this.userData.menuAccessMap[permName] ) {
+            return "";
+        } else if ( this.userData.menuAccessMap[permName].accessType == "V" ) {
+            return "V";
+        } else {
+            return "E";
+        }
+    }
+
     getSupplierCurrentIndex() {
         this.currentSupplier = this.domain.getCurrentSupplier();
         if ( this.currentSupplier === undefined) {
@@ -196,8 +238,20 @@ class SupplierMasterController extends ComponentController{
     }
         
             
-    navigateToGeneral(params) {
-        this.$state.go('app.suppliermaster.smgeneral', params);
+    navigateToFirstAvailable(params) {
+        if ( this.domain.accessMap.tsGeneralInfo7 ) {
+            this.$state.go('app.suppliermaster.smgeneral', params);
+        } else if ( this.domain.accessMap.tsAddress7  ) {
+            this.$state.go('app.suppliermaster.smaddress', params);
+        } else if ( this.domain.accessMap.tsRatingHistory7  ) {
+            this.$state.go('app.suppliermaster.smratinghistory', params);
+        } else if ( this.domain.accessMap.tsSurveyResults7  ) {
+            this.$state.go('app.suppliermaster.smsurveyresults', params);
+        } else {
+            this.$state.go('app.suppliermaster.smqualitativeanalysis', params);
+        }
+        // if a perm is added for qualitative analysis, this will have to be built out for the following 
+        // tabs as well 
     }
 
     /** Convert string date into javascript object */

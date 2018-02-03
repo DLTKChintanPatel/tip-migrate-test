@@ -29,7 +29,17 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 self.smProcessCapabilityGridConfig = self.getListGridConfig(self.vari);
             });
         }
-        this.isSmProcessViewOnly = this.domain.getSupplierReadOnly();
+        if (!this.domain.accessMap.tsProcessCapability7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsProcessCapability7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.isSmProcessViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmProcessViewOnly;
         this.initAttachmentBars();
         this.loadCapabilityList();
@@ -47,8 +57,12 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmProcessViewOnly = false;
-                self.gridCanEdit = true;
+                self.isSmProcessViewOnly = !self.userCanEdit;
+                if ( self.isSmProcessViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.gridCanEdit = true;
+                }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }

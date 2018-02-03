@@ -99,7 +99,7 @@ class ncDiscrepancyService {
                 alignment: 'center',
                 dataField: 'quantity',
                 caption: lang.QUANTITY,
-                width: 125
+                width: 95
             }, 
             {
                 alignment: 'center',
@@ -136,7 +136,7 @@ class ncDiscrepancyService {
                 alignment: 'center',
                 dataField: 'quantity',
                 caption: lang.QUANTITY,
-                width: 125
+                width: 95
             }, 
             {
                 alignment: 'center',

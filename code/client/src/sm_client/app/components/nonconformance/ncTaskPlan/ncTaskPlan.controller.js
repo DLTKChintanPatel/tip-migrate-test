@@ -567,7 +567,9 @@ class NcTaskPlanController extends NonconformanceController {
                     
                 });
         } else {
-            this.resultsText = '';
+            if(!rowData.isResultTextRevised){
+                this.resultsText = '';
+            }
             
         }
         

@@ -13,13 +13,22 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.location =  $location;
         this.smSurveyResultsService = smSurveyResultsService;
         this.initUISortingOptions();
+        if (!this.domain.accessMap.tsSurveyResults7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsSurveyResults7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
         if ( this.userData.restrictSupplier == null ) {
             this.internalUser = true;
-            this.isSmViewOnly = this.domain.getSupplierReadOnly();
         } else {
             this.internalUser = false;
-            this.isSmViewOnly = true;
         }
+        this.isSmViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         
         this.activate();        
         this.loadSurveyResults();
@@ -37,7 +46,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmViewOnly = !self.internalUser;
+                self.isSmViewOnly = !self.userCanEdit;
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }
@@ -449,7 +458,7 @@ emptySiteInfo(){
         loadMemoText(){
             let userData = this.dataService.getUser().getUserData();
             let memoRequestDto = {
-                moduleType: "SR",
+                moduleType: "G",
                 rStatus: "A",
                 mtsn: this.smRecord.surveyMtsn,
                 businessUnit: this.userData.businessUnit

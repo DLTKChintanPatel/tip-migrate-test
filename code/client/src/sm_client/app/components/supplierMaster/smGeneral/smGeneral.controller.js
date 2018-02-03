@@ -16,12 +16,20 @@ class SmGeneralController extends SupplierMasterController {
         this.smGeneralService = smGeneralService;
         this.smFilterOperationsLineItem = {};
         this.stateName = $state.current.name;
-        $log.info("stateName: " + this.stateName);
-        this.isSmGeneralViewOnly = this.domain.getSupplierReadOnly();
-        $log.info("smGeneralService.supplierSelected: " + this.domain.supplierSelected);
-        $log.info("smGeneralService.isSmGeneralViewOnly: " + this.isSmGeneralViewOnly);
-       // this.smGeneralData = this.domain.getDomainData();
-       // this.smRecord = this.smGeneralData.smResults;
+        $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
+        if (!this.domain.accessMap.tsGeneralInfo7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.$state.go('error', { data: this.warningMessage });  
+        } else if (this.domain.accessMap.tsGeneralInfo7 == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        // this.smGeneralData = this.domain.getDomainData();
+        // this.smRecord = this.smGeneralData.smResults;
         this.smLineItem = {};
 
         this.activate();
@@ -47,7 +55,10 @@ class SmGeneralController extends SupplierMasterController {
                     self.setScreenViewOnly();
                 } else {
                     self.domain.setSupplierReadOnly(false);
-                    self.isSmGeneralViewOnly = false;
+                    self.isSmGeneralViewOnly = !self.userCanEdit;
+                    if ( self.isSmGeneralViewOnly ) {
+                        self.setScreenViewOnly();
+                    }
                     if ( self.domain.rwChange ) {
                         self.$state.go(self.stateName, {}, {reload: self.stateName});
                     }
@@ -400,6 +411,7 @@ class SmGeneralController extends SupplierMasterController {
 
     saveData() {
         if(this.validateRequiredField()){
+            if(this.validateSubtierType()){
             this.smRecord.supplierType = this.smLineItem.supplierType;        
             this.smRecord.srCategory = this.smLineItem.srCategory ;  
             this.formatDate();      
@@ -472,15 +484,30 @@ class SmGeneralController extends SupplierMasterController {
                     this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
                     this.setHeaderInfo(this.smRecord);                                            
                 });
+            }
+            else{
+                this.warningMessage = this.vari[0].SUPPLIER_NUMBER + " " + this.smRecord.supplier + " " + this.vari[0].SUPPLIER_SUBTIER_TYPE_WARNING
+                angular.element("#warningMess").modal("show");
+            }
         }else{
             this.drawRedBorders();
         }
+    }
+
+    validateSubtierType(){
+        let response = true
+        if(this.smRecord.isSupplierSubtier && (this.orignalSmRecord.data.subtierType == "B" || this.orignalSmRecord.data.subtierType == "S")){
+            if((this.orignalSmRecord.data.subtierType != this.smRecord.subtierType) && this.smRecord.subtierType =="P"){
+                response = false
+            }
+        }
+        return response;
     }
     
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        if((this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V")){
             this.setScreenViewOnly();
         }
     }
@@ -629,7 +656,7 @@ class SmGeneralController extends SupplierMasterController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
             if(this.smRecord){
-                if(this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW'){
+                if((this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW')){
                     this.setScreenViewOnly();
                 } 
             }
@@ -896,6 +923,7 @@ getSupplierSubtiers(){
         this.smRecord.rstatus = data.data.rstatus;
         this.smRecord.supplierStatus = data.data.supplierStatus;
         this.smRecord.businessUnit = data.data.businessUnit;
+        this.smRecord.isSupplierSubtier = data.data.isVendorSubtier
         
         this.subtierTypeTransform(data.data.subtierType);
         this.smRecord.dateLastLogin = data.data.dateLastLogin ? this.frmtDateToDate(data.data.dateLastLogin) : null;

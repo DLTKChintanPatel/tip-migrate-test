@@ -83,7 +83,7 @@ class smCommodityService {
             {            
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BU,
+                caption: lang.BUSINESS_UNIT,
                 allowEditing: false
             }
         ];

@@ -26,21 +26,16 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             this.vari = this.dataService.returnLanguage();
         });   
 
-        if (!this.userData.menuAccessMap.SRtsSubtierlist7) {
+        if (!this.domain.accessMap.tsSubtierlist7) {
             this.userCanEdit = false;
-            this.warningMessage = "You are not authorized to access Associated Subtiers";
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
             this.$state.go('error', { data: this.warningMessage });  
-        } else if (this.userData.menuAccessMap.SRtsSubtierlist7.accessType == "E") {
+        } else if (this.domain.accessMap.tsSubtierlist7 == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
         }
-        $log.info("SRtsSubtierlist7: " + this.userData.menuAccessMap.SRtsSubtierlist7.accessType);
-        
-        if ( ! this.domain.currentSiteCode ) {
-            this.userCanEdit = false;
-        }
-        this.isSmAssocSubViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        this.isSmAssocSubViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || !this.domain.currentSiteCode);
         this.smAssociatedSubtiersgridCanEdit = !this.isSmAssocSubViewOnly;
     
 
@@ -75,8 +70,12 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
                 }
             } else {
                 self.domain.setSupplierReadOnly(false);
-                self.isSmAssocSubViewOnly = !self.userCanEdit;
-                self.smAssociatedSubtiersgridCanEdit = !self.isSmAssocSubViewOnly;
+                self.isSmAssocSubViewOnly = (!self.userCanEdit || !self.domain.currentSiteCode);
+                if ( self.isSmAssocSubViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.smAssociatedSubtiersgridCanEdit = true;
+                }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
                 }
@@ -323,7 +322,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRtsSubtierlist7.accessType == "V"){
+        if(this.userData.restrictSupplier && this.domain.accessMap.tsSubtierlist7 == "V"){
             this.setScreenViewOnly();
         }
     }
