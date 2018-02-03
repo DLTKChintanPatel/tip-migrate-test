@@ -8,6 +8,7 @@ CANCEL = Cancel
 INSERT = Insert
 SEQUENCE = Sequence
 ADDITIONAL_INFORMATION = (for additional information, please contact Customer Support.)
+NOT_AUTHORIZED = You are not authorized for this.
 
 #Workflow status
 #AM/SI
@@ -353,6 +354,7 @@ CUSTOMER_NC_NUM = Customer NC Number
 
 #ncIdentification.html
 NC_MODEL_NUMBER = End Use Part/Model Number
+RELEASE_NUM_REQUIRES_PO = Release Number requires a PO Number to be entered
 
 
 #ncQtySelect.html
@@ -832,7 +834,6 @@ DATE_RESPONSE_RECEIVED = Date Response Received
 DATE_EXTENDED = Date Extended
 PART_CRITICALITY = Part Criticality
 REASSIGN = Reassign
-PROCESS = Process
 ERA_COMMENTS = ERA Comments
 DATA_ERA_COMPLETE = Date ERA Complete
 ERA_PERFORMED_BY = ERA Performed By

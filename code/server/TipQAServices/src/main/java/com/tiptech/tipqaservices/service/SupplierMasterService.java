@@ -406,7 +406,7 @@ public class SupplierMasterService {
     private void updateVendorSurveyMemoText(VendorSurveyCreateOrUpdateRequestDTO smRecord) {
         if( "T".equalsIgnoreCase(smRecord.getIsCommentsRevised()) ){
             long mtsn = ( smRecord.getSurveyMtsn() == null ? 0 : smRecord.getSurveyMtsn() );
-            smRecord.setSurveyMtsn(memoService.saveMemo("SR", smRecord.getBusinessUnit(), smRecord.getComments(), mtsn));  
+            smRecord.setSurveyMtsn(memoService.saveMemo("G", smRecord.getBusinessUnit(), smRecord.getComments(), mtsn));  
         }
     }
     
