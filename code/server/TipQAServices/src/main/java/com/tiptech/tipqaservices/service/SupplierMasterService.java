@@ -244,6 +244,10 @@ public class SupplierMasterService {
     private SrSetupDAO srSetupDAO;
     
     @Autowired
+    private GVendorSubtiersDAO gVendorSubtiersDAO;
+    
+    
+    @Autowired
     UserInfo userInfo;
     
     @Autowired
@@ -331,23 +335,23 @@ public class SupplierMasterService {
               response.setMessage("VENDOR_NOT_FOUND");
               response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
-            if ( ! smRecord.getSubtierType().equals(request.getSubtierType()) ) {
-                if ( "P".equals(request.getSubtierType()) ) {
-                    // check if it is allowed, i.e., not in use as a subtier
-                    int count = gVendorDAO.getSubtierParentCount(smRecord.getGVendorPk());
-                    if ( count > 0 ) {
-                        response.setMessage("SUBTIER_TYPE_CHILD_WARNING_MESSAGE");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    }
-                }
-                if ( "S".equals(request.getSubtierType()) ) {
-                    int count = gVendorDAO.getSubtierChildCount(smRecord.getVNumber(),smRecord.getBusinessUnit());
-                    if ( count > 0 ) {
-                        response.setMessage("SUBTIER_TYPE_PARENT_WARNING_MESSAGE");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    }
-                }
-            }
+//            if ( ! smRecord.getSubtierType().equals(request.getSubtierType()) ) {
+//                if ( "P".equals(request.getSubtierType()) ) {
+//                    // check if it is allowed, i.e., not in use as a subtier
+//                    int count = gVendorDAO.getSubtierParentCount(smRecord.getGVendorPk());
+//                    if ( count > 0 ) {
+//                        response.setMessage("SUBTIER_TYPE_CHILD_WARNING_MESSAGE");
+//                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//                    }
+//                }
+//                if ( "S".equals(request.getSubtierType()) ) {
+//                    int count = gVendorDAO.getSubtierChildCount(smRecord.getVNumber(),smRecord.getBusinessUnit());
+//                    if ( count > 0 ) {
+//                        response.setMessage("SUBTIER_TYPE_PARENT_WARNING_MESSAGE");
+//                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//                    }
+//                }
+//            }
         }else if("T".equalsIgnoreCase(request.getIsSmCreating())){
             smRecord = new GVendor(); 
             canSave = true;
@@ -402,7 +406,7 @@ public class SupplierMasterService {
     private void updateVendorSurveyMemoText(VendorSurveyCreateOrUpdateRequestDTO smRecord) {
         if( "T".equalsIgnoreCase(smRecord.getIsCommentsRevised()) ){
             long mtsn = ( smRecord.getSurveyMtsn() == null ? 0 : smRecord.getSurveyMtsn() );
-            smRecord.setSurveyMtsn(memoService.saveMemo("SR", smRecord.getBusinessUnit(), smRecord.getComments(), mtsn));  
+            smRecord.setSurveyMtsn(memoService.saveMemo("G", smRecord.getBusinessUnit(), smRecord.getComments(), mtsn));  
         }
     }
     
@@ -921,15 +925,15 @@ public class SupplierMasterService {
         SrPartNumberStatus partStatus = null;
         PartStatusSaveResponseDTO partStatusResponse = null;
         for (PartStatusSaveRequestDTO record : partStatusRecords) {
-                  partStatus = srPartNumberStatusDAO.getPartStatusRecord(record.getSupplierNumber(), 
-                                                                         record.getPartNumber(),
-                                                                         record.getSiteCode(),
-                                                                         record.getHostOrganization());
-                  
-                 record.setSrPartNumberStatusPk(partStatus.getSrPartNumberStatusPk());
-                 partStatusResponse = this.createOrUpdatePartStatus(record); 
-                 
-                 responseRecords.add(partStatusResponse);
+            partStatus = srPartNumberStatusDAO.getPartStatusRecord(record.getSupplierNumber(), 
+                                                                   record.getPartNumber(),
+                                                                   record.getSiteCode(),
+                                                                   record.getHostOrganization());
+
+           record.setSrPartNumberStatusPk(partStatus.getSrPartNumberStatusPk());
+           partStatusResponse = this.createOrUpdatePartStatus(record); 
+
+           responseRecords.add(partStatusResponse);
         }
         response.setPartStatusSaveResponseDTOList(responseRecords);
         return response;
@@ -1007,22 +1011,18 @@ public class SupplierMasterService {
         SrCommodityStatus partStatus = null;
         SrCommodityStatusSaveResponseDTO partStatusResponse = null;
         for (SrCommodityStatusSaveRequestDTO record : commodityRecords) {
-        partStatus = srCommodityStatusDAO.getCommodityStatus( record.getCommRefNum(),
-                                                              record.getSupplierNumber(),
-                                                              record.getSiteCode(),
-                                                              record.getBusinessUnit());
-        
-                 if( partStatus == null ) { 
-                    record.setSrCommodityStatusPk(0L);    
-                 } else {
-                     record.setSrCommodityStatusPk(partStatus.getSrCommodityStatusPk());
-                 }    
-                 SrCommodityStatus commodityStatus = new SrCommodityStatus();
-                 BeanUtils.copyProperties(record, commodityStatus, "");
-                 
-                 boolean success = srCommodityStatusDAO.saveCommodityStatus(commodityStatus); 
-                 
-                 //responseRecords.add(partStatusResponse);
+            partStatus = srCommodityStatusDAO.getCommodityStatus( record.getCommRefNum(), record.getSupplierNumber(), record.getSiteCode(), record.getBusinessUnit());
+            if( partStatus == null ) { 
+               record.setSrCommodityStatusPk(0L);    
+            } else {
+                record.setSrCommodityStatusPk(partStatus.getSrCommodityStatusPk());
+            }    
+            SrCommodityStatus commodityStatus = new SrCommodityStatus();
+            BeanUtils.copyProperties(record, commodityStatus, "");
+
+            boolean success = srCommodityStatusDAO.saveCommodityStatus(commodityStatus); 
+
+            //responseRecords.add(partStatusResponse);
         }
         //response.setSrCommodityStatusSaveResponseDTOList(responseRecords);
         return response;
@@ -1307,6 +1307,7 @@ public class SupplierMasterService {
                     req.getBusinessUnit());
             String[] excludedProperties_ = {};
             BeanUtils.copyProperties(gVendor, response, excludedProperties_);
+            response.setIsVendorSubtier(gVendorSubtiersDAO.checkIfVendorIsSubtier(gVendor.getGVendorPk()));
         }
         return response;
     }

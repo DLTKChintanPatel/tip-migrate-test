@@ -42,7 +42,7 @@ public class SrPartNumberStatusDAO {
         return partNumberStatus;
     }
     
-        public Boolean updateSmRecord(SrPartNumberStatus smRecord) throws Exception{
+    public Boolean updateSmRecord(SrPartNumberStatus smRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;

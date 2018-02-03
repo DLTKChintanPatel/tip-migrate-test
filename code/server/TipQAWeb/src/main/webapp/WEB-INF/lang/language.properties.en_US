@@ -8,6 +8,7 @@ CANCEL = Cancel
 INSERT = Insert
 SEQUENCE = Sequence
 ADDITIONAL_INFORMATION = (for additional information, please contact Customer Support.)
+NOT_AUTHORIZED = You are not authorized for this.
 
 #Workflow status
 #AM/SI
@@ -353,6 +354,7 @@ CUSTOMER_NC_NUM = Customer NC Number
 
 #ncIdentification.html
 NC_MODEL_NUMBER = End Use Part/Model Number
+RELEASE_NUM_REQUIRES_PO = Release Number requires a PO Number to be entered
 
 
 #ncQtySelect.html
@@ -832,7 +834,6 @@ DATE_RESPONSE_RECEIVED = Date Response Received
 DATE_EXTENDED = Date Extended
 PART_CRITICALITY = Part Criticality
 REASSIGN = Reassign
-PROCESS = Process
 ERA_COMMENTS = ERA Comments
 DATA_ERA_COMPLETE = Date ERA Complete
 ERA_PERFORMED_BY = ERA Performed By
@@ -1171,20 +1172,24 @@ SM_CURRENTRATING = Current Rating
 SM_RATINGHISTORY = Rating History
 SM_PN_CERTS = Part Certification
 SM_PART_STATUS = Part Status
+SM_COMMODITY_STATUS = Commodity Status
 SM_COMMODITY = Commodity
+SM_ASSOCIATED_DOCUMENTS = Associated Documents
 SM_DOCUMENTS = Documents
 SM_SUBTIERS = Sub-tiers
+SM_ASSOCIATED_SUBTIERS = Associated Sub-tiers
 SM_SURVEY_RESULTS = Survey Results
 SM_REPORT_SETUP = Report Setup
 SM_PROCESS = Process
 SM_STATUS_UPDATE = Status Update
 SM_SUPPLIER_RECOVERY = Supplier Recovery
-SM_QUALITATIVE_ANALYSIS = QIC
+SM_QUALITATIVE_ANALYSIS = Qualitative Analysis
 DUNS_NUMBER = DUNS Number
 CAGE_CODE = Cage Code
 HOST_ID = Host Id
 CAPABILITY_CODE = Capability Code
 PARENT_SUPPLIER = Parent Supplier
+SUPPLIER_SUBTIER_TYPE_WARNING = is currently associated as a sub-tier to other suppliers. The Assoication(s) must be removed before making this change.
 
 #smReportSetup.html
 REPORT_SETUP_HINT =
@@ -1360,6 +1365,7 @@ ENTER_COMM_CODE = Please enter Comm Code
 ENTER_SUPPLIER_STATUS = Please enter Supplier Status
 DUPLICATE = Row already Exists, Duplicate
 INSERT_MULTIPLE = Insert Multiple
+WARNING_FOR_COMMODITY_CODE_OR_SUPPLIER_STATUS = Warning: Please enter Commodity Code and Supplier Status before continuing.
 
 #smSupplierRecovery.html
 REFERENCE_DOCUMENT = Reference Document
@@ -1648,7 +1654,7 @@ DELETE_DATASET_DESCRIPTION = Are you sure you want to delete the Dataset?
 DELETE = Delete
 EDIT = Edit
 SELECT_DATASOURCE_TO_CONFIGURE_SECTION = Please select a Data Source to configure this section
-DATE_MODIFIED = DATE MODIFIED
+DATE_MODIFIED = Date Modified
 CHART_WIZARD = Chart Wizard
 NEW_CHART = New Chart
 EDIT_CHART = Edit Chart

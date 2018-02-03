@@ -43,4 +43,24 @@ public final class TipUtils {
 
     }
 
+    /**
+     * Utility method to convert the given byte array to a Hexadecimal string
+     * @param hash
+     * @return 
+     */
+    public static String bytesToHex(byte[] hash) {
+        if(hash == null) {
+            throw new IllegalStateException("The given byte array input is null.");
+        }
+        StringBuilder hexString = new StringBuilder();
+        for (int i = 0; i < hash.length; i++) {
+            String hex = Integer.toHexString(0xff & hash[i]);
+            if (hex.length() == 1) {
+                hexString.append('0');
+            }
+            hexString.append(hex);
+        }
+        return hexString.toString();
+    }
+
 }

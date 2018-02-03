@@ -2287,7 +2287,7 @@ public class NonconformanceService {
          
          GItemMaster record = itemDAO.getItemMaster(req.getPartNumber(), businessUnits);
          if(isNull(record)){
-             response.setMessage("INVALID_PART_NUMBER");
+             response.setMessage("INVALID_PART_NUM");
              response.setIsValidPartNumber(Boolean.FALSE);
          }
          return response;
