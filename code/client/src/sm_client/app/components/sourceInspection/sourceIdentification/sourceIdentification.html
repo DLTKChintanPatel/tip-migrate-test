@@ -1,53 +1,58 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-  <div id="SIIdentificationParentId" class="white-bk">
-    <div class="row">
-      <div class="col-sm-7">
-        <button class="btn btn-default" ng-click="">
-            <span class="glyphicon glyphicon-step-backward "></span>
-        </button>
-        <button class="btn btn-default" ng-click="">
-            <span class="glyphicon glyphicon-backward "></span>
-        </button>
-        <button class="btn btn-default" ng-click="">
-            <span class="glyphicon glyphicon-forward "></span>
-        </button>
-        <button class="btn btn-default" ng-click="">
-          <span class="glyphicon glyphicon-step-forward "></span>
-        </button>
-      </div>
-    </div>
-    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-      <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
-        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-      </div>
-      <div style="clear: both;"></div>
-    </div>
-    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
-      <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.quantityView">
-        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-      </div>
-      <div style="clear: both;"></div>
-    </div>
-  </div>
-  <div class="fixed-footer-button">
-    <div class="div-display-inline">
-      <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.recordIsViewOnly" ng-click="vm.initiateSI()">Initiate</button>
-    </div>
-  </div>
-</div>
-<!--UserInput model -->
-<div class="modal" id="userInput" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                   <label>"Assign serial numbers to Source Inspection?"</label>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length"  ng-click="vm.yesInitSi()" style="width: 30px;">Yes</div></button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
-                </div>
+    <div id="SIIdentificationParentId" class="white-bk">
+        <div class="row">
+            <div class="col-sm-7">
+                <button class="btn btn-default" ng-click="">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button class="btn btn-default" ng-click="">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
             </div>
         </div>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
+            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.quantityView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+    </div>
+    <div class="fixed-footer-button">
+        <div class="div-display-inline">
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-show="vm.canInitiateRecord" ng-click="vm.initiateSI()">Initiate</button>
+        </div>
+    </div>
+</div>
+
+<!--UserInput model -->
+<div class="modal" id="userInput" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                <label>"Assign serial numbers to Source Inspection?"</label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}">
+                    <div class="fixed-length" ng-click="vm.yesInitSi()" style="width: 30px;">Yes</div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}">
+                    <div class="fixed-length" ng-click="vm.initiateCrit()" style="width: 30px;">No</div>
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!--Serial Modal-->
@@ -65,7 +70,7 @@
                                 <label>{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text"  ng-value="vm.siRecord.partNumber" class="form-control" disabled>
+                                <input type="text" ng-value="vm.siRecord.partNumber" class="form-control" disabled>
                             </div>
                         </div>
                         <div class="row">
@@ -73,7 +78,7 @@
                                 <label>{{vm.vari[0].LOT_QUANTITY}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text"  ng-value="vm.siRecord.lotQty" class="form-control" disabled>
+                                <input type="text" ng-value="vm.siRecord.lotQty" class="form-control" disabled>
                             </div>
                         </div>
                         <div class="row">
@@ -81,32 +86,32 @@
                                 <label>{{vm.vari[0].TOTAL_SN}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width"  readonly ng-model="vm.numberOfSn">
+                                <input type="text" class="form-control input-width" readonly ng-model="vm.numberOfSn">
                             </div>
                         </div>
                         <br>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}" >{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                                <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width"  ng-model="vm.serialPattern">
+                                <input type="text" class="form-control input-width" ng-model="vm.serialPattern">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" >{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width"  ng-model="vm.startSerialNum">
+                                <input type="text" class="form-control input-width" ng-model="vm.startSerialNum">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}" >{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width"  ng-model="vm.endSerialNum">
+                                <input type="text" class="form-control input-width" ng-model="vm.endSerialNum">
                             </div>
                         </div>
                         <div ng-show="vm.invalidSerialRange" class="alert alert-danger">

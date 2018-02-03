@@ -292,6 +292,7 @@ class SourceIdentificationController extends SourceInspectionController {
     loadSIIdentificationData() {
         this.lockInspection();
         this.bindDataToScreen();
+        this.setCanInitiateRecord();
     }
 
      /** bindDataToScreen binds the SI information to the UI: Fields, grids and the SI Objective attachment bar. */
@@ -307,11 +308,6 @@ class SourceIdentificationController extends SourceInspectionController {
         this.updateReadOnly();
         this.defaultUiFields();
         this.assingViewDataSources(this.criticalView, this.quantityView);
-        if(this.siIdentificationData.siPartRecord != null){
-            if(this.siIdentificationData.riRecord.isSerialized == "T" && this.siIdentificationData.riRecord.inspStatus == "W"){
-                angular.element('#siSerial').modal('show');
-            }
-        }
         this.applyMenuItemAccess();
     }
 
@@ -328,9 +324,12 @@ class SourceIdentificationController extends SourceInspectionController {
                 if (data.message) {
                     this.$state.go('error', { data: data.message });
                 }else{
+                    this.domain.setDomainData(data);
                     this.siResultData = data;
+                    this.siRecord = this.siResultData.riRecord;
                     this.domain.setResultData(this.siResultData);
-
+                    super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
+                    this.setCanInitiateRecord();
                 }
             });
     }
@@ -421,7 +420,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 if (super.getGoingToState() != "app.sourceinspection.sourceresults") {
-                    this.unlockInspection(false);
+                    this.unlockInspection(true);
                 }
                 doLogout = false;
                 break;
@@ -456,7 +455,9 @@ class SourceIdentificationController extends SourceInspectionController {
             "risn": this.siIdentificationData.risn
         };
 
-        this.dataService.lockSourceInspection(params);
+        if (this.siIdentificationData.risn > 0) {
+            this.dataService.lockSourceInspection(params);
+        }
     }
 
     clearSerialNums() {
@@ -501,6 +502,10 @@ class SourceIdentificationController extends SourceInspectionController {
                 this.numberOfSn = this.serialsList.length;
             }
         });
+    }
+
+    setCanInitiateRecord() {
+        this.canInitiateRecord = (this.siRecord.inspStatus == 'W') && (!this.recordIsViewOnly);
     }
 }
 
