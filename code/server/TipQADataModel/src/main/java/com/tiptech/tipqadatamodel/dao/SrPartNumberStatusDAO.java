@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -36,8 +37,12 @@ public class SrPartNumberStatusDAO {
         Criteria cr = session.createCriteria(SrPartNumberStatus.class);
         cr.add(Restrictions.eq("supplierNumber", supplierNumber));
         cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        if(!isNullorEmpty(siteCode)){
+            cr.add(Restrictions.eq("siteCode", siteCode));
+        }
+        if(!isNullorEmpty(hostOrganization)){
+            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        }
         SrPartNumberStatus partNumberStatus = (SrPartNumberStatus) cr.uniqueResult();
         return partNumberStatus;
     }

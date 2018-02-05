@@ -4345,7 +4345,7 @@ $__System.register('31', ['20', '30', 'a', '1b', '1c', '1d', '1e', '1f', '2f'], 
 (function() {
 var define = $__System.amdDefine;
 define("32", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"NCClosureId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickCancel()\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\" sortable-obptions=\"vm.sortableOptionsNCDrawer\" elements-array=\"vm.NCDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-hide=\"vm.isNcNonTraceable\">\r\n                <tipgrid gridcontainer=\"vm.serialAssignGridContainer\" gridconfig=\"vm.serialAssignGridConfig\" results=\"vm.serialAssignGridData\"></tipgrid>\r\n            </div>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isNcViewOnly\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.allocatedDeallocate()\" id=\"allocatedDeallocate\" ng-hide=\"vm.isNcNonTraceable\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" >{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.showStandardClosure()\">{{vm.vari[0].STANDARD_CLOSURE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.openTaskPlanning()\" ng-disabled=\"!vm.isTaskPlanEnable\">{{vm.vari[0].TASK_PLANNING}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignNcPrompt()\" >{{vm.vari[0].REASSIGN}}</button>\r\n            </div>   \r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-show=\"vm.isProcessVisible\">{{vm.vari[0].PROCESS}}</button>\r\n            </div>\r\n        </div> \r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromNcUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>\r\n\r\n<!-- loginIdModal model -->\r\n<div class=\"modal\" id=\"loginIdModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_LOGINID}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <tipgrid gridcontainer=\"vm.loginIdContainer\" gridconfig=\"vm.loginIdGridConfig\" results=\"vm.loginIdGridData\"></tipgrid>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.loginIdModalClickCancel()\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.loginIdModalClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Alllocate/Deallocate Modal  -->\r\n<div class=\"modal\" id=\"allocateDeallocate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].UNASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.traceGridContainer\" gridconfig=\"vm.traceGridConfig\" results=\"vm.traceGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-2\" style=\"padding:50px;text-align: center\">\r\n                        <div class=\"row\" style=\"margin-bottom:35%\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveTraceToAssign()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveAssignToTrace()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].ASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.assignGridContainer\" gridconfig=\"vm.assignGridConfig\" results=\"vm.assignGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.closeAllocateDeallocate()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Standard Closure Modal -->\r\n<div class=\"modal fade\" id=\"standardClosureSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].STANDARD_CLOSURE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.standardClosureGridContainer\" gridconfig=\"vm.standardClosureGridConfig\" results=\"vm.standardClosureGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardClosureModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardClosureAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardClosure()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>  ";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"NCClosureId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickCancel()\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\" sortable-obptions=\"vm.sortableOptionsNCDrawer\" elements-array=\"vm.NCDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-hide=\"vm.isNcNonTraceable\">\r\n                <tipgrid gridcontainer=\"vm.serialAssignGridContainer\" gridconfig=\"vm.serialAssignGridConfig\" results=\"vm.serialAssignGridData\"></tipgrid>\r\n            </div>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isNcViewOnly\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.allocatedDeallocate()\" id=\"allocatedDeallocate\" ng-hide=\"vm.isNcNonTraceable\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" >{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.showStandardClosure()\">{{vm.vari[0].STANDARD_CLOSURE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.openTaskPlanning()\" ng-disabled=\"!vm.isTaskPlanEnable\">{{vm.vari[0].TASK_PLANNING}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignNcPrompt()\" >{{vm.vari[0].REASSIGN}}</button>\r\n            </div>   \r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-show=\"vm.isProcessVisible\">{{vm.vari[0].PROCESS}}</button>\r\n            </div>\r\n        </div> \r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromNcUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>\r\n\r\n<!-- loginIdModal model -->\r\n<div class=\"modal\" id=\"loginIdModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_LOGINID}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <tipgrid gridcontainer=\"vm.loginIdContainer\" gridconfig=\"vm.loginIdGridConfig\" results=\"vm.loginIdGridData\"></tipgrid>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.loginIdModalClickCancel()\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.loginIdModalClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Alllocate/Deallocate Modal  -->\r\n<div class=\"modal\" id=\"allocateDeallocate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].UNASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.traceGridContainer\" gridconfig=\"vm.traceGridConfig\" results=\"vm.traceGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-2\" style=\"padding:40px;text-align: center\">\r\n                        <div class=\"row\" style=\"margin-bottom:40%\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveTraceToAssign()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveAssignToTrace()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].ASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.assignGridContainer\" gridconfig=\"vm.assignGridConfig\" results=\"vm.assignGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.closeAllocateDeallocate()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Standard Closure Modal -->\r\n<div class=\"modal fade\" id=\"standardClosureSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].STANDARD_CLOSURE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.standardClosureGridContainer\" gridconfig=\"vm.standardClosureGridConfig\" results=\"vm.standardClosureGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardClosureModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardClosureAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardClosure()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>  ";
 });
 
 })();
@@ -4409,6 +4409,9 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                     this.isTaskPlanEnable = false;
                     this.isFromNcUIConfig = false;
                     this.defaultContacts = [];
+                    this.traceGridData = [];
+                    this.assignGridData = [];
+
                     if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
                     }
@@ -5283,8 +5286,8 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                     key: 'allocatedDeallocate',
                     value: function allocatedDeallocate() {
                         angular.element("#allocateDeallocate").modal('show');
-                        // this.loadTraceGridWithData();
-                        // this.loadAssignGridWithData();
+                        this.traceGridConfig = this.getTraceGridConfig();
+                        this.assignGridConfig = this.getAssignGridConfig();
                     }
                 }, {
                     key: 'closeAllocateDeallocate',
@@ -5331,9 +5334,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncClosureService.getTraceGridColumns(this.vari[0]);
-                        gridConfig['columnAutoWidth'] = true;
-                        gridConfig['wordWrapEnabled'] = true;
-                        gridConfig['onContentReady'] = function (e) {};
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
@@ -5342,6 +5343,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                         };
                         gridConfig['onRowClick'] = function (e) {
                             $log.info('onRowClickForTrace', e);
+                            _this16.setDataToGlobalVar(e);
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
@@ -5355,12 +5357,6 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                         };
                         return gridConfig;
                     }
-                }, {
-                    key: 'loadTraceGridWithData',
-                    value: function loadTraceGridWithData() {
-                        this.traceGridConfig = this.getTraceGridConfig();
-                        this.traceGridData = [];
-                    }
 
                     /* Assign grid */
                 }, {
@@ -5370,9 +5366,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncClosureService.getAssignGridColumns(this.vari[0]);
-                        gridConfig['columnAutoWidth'] = true;
-                        gridConfig['wordWrapEnabled'] = true;
-                        gridConfig['onContentReady'] = function (e) {};
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
@@ -5381,6 +5375,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                         };
                         gridConfig['onRowClick'] = function (e) {
                             $log.info('onRowClickForAssign', e);
+                            _this17.setDataToGlobalVar(e);
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
@@ -5394,18 +5389,9 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                         };
                         return gridConfig;
                     }
-
-                    /* move Tracebility between two grids */
-                }, {
-                    key: 'loadAssignGridWithData',
-                    value: function loadAssignGridWithData() {
-                        this.assignGridConfig = this.getAssignGridConfig();
-                        this.assignGridData = [];
-                    }
                 }, {
                     key: 'setDataToGlobalVar',
                     value: function setDataToGlobalVar(e) {
-
                         this.moveData = e.component.getSelectedRowsData();
                         this.eventObjFor = e;
                     }
@@ -5422,7 +5408,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                 }, {
                     key: 'loadAllocateDeallocateTrace',
                     value: function loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace) {
-                        this.loadTraceGridWithData();
+                        this.traceGridData = [];
                         if (ncSerialMasterListBasedOnLetterForTrace) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
                                 var element = {
@@ -5443,7 +5429,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                 }, {
                     key: 'loadAllocateDeallocateAssign',
                     value: function loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign) {
-                        this.loadAssignGridWithData();
+                        this.assignGridData = [];
                         if (ncSerialMasterListBasedOnLetterForAssign) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
                                 var element = {
@@ -5911,39 +5897,50 @@ $__System.register('35', ['3', '4', '5'], function (_export) {
                         var columns = [{
                             alignment: 'center',
                             dataField: 'quantity',
-                            caption: lang.QUANTITY
+                            caption: lang.QUANTITY,
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
-                            caption: lang.SERIAL_NUMBER
+                            caption: lang.SERIAL_NUMBER,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
-                            caption: lang.LOT_CODE
+                            caption: lang.LOT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
-                            caption: lang.HEAT_CODE
+                            caption: lang.HEAT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
-                            caption: lang.DATE_CODE
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncTransactSn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncsn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncLetter',
-                            caption: '',
-                            visible: false
-                        }];
+                            caption: lang.DATE_CODE,
+                            width: 110
+                        }
+                        // ,
+                        // {
+                        //     alignment: 'center',
+                        //     dataField: 'ncTransactSn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncsn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncLetter',
+                        //     caption: '',
+                        //     visible: false
+                        // }
+
+                        ];
                         return columns;
                     }
                 }, {
@@ -5952,39 +5949,49 @@ $__System.register('35', ['3', '4', '5'], function (_export) {
                         var columns = [{
                             alignment: 'center',
                             dataField: 'quantity',
-                            caption: lang.QUANTITY
+                            caption: lang.QUANTITY,
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
-                            caption: lang.SERIAL_NUMBER
+                            caption: lang.SERIAL_NUMBER,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
-                            caption: lang.LOT_CODE
+                            caption: lang.LOT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
-                            caption: lang.HEAT_CODE
+                            caption: lang.HEAT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
-                            caption: lang.DATE_CODE
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncTransactSn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncsn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncLetter',
-                            caption: '',
-                            visible: false
-                        }];
+                            caption: lang.DATE_CODE,
+                            width: 110
+                        }
+                        // ,
+                        // {
+                        //     alignment: 'center',
+                        //     dataField: 'ncTransactSn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncsn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncLetter',
+                        //     caption: '',
+                        //     visible: false
+                        // }
+                        ];
                         return columns;
                     }
                 }, {
@@ -6037,7 +6044,7 @@ $__System.register('35', ['3', '4', '5'], function (_export) {
 
                     // getStandardTextGridColumns(lang) {
                     //     let columns = [
-                    //         {           
+                    //         {
                     //             alignment: 'center',
                     //             dataField: 'messagenum',
                     //             caption: lang.STANDARD_TEXT_CODE
@@ -7036,6 +7043,9 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                     this.userClikedOkayForNcDescWarning = [];
                     this.ncType = this.ncIdentificationData.ncTypeObject ? this.ncIdentificationData.ncTypeObject : this.domain.getNcType();
                     this.defaultContacts = [];
+                    this.traceGridData = [];
+                    this.assignGridData = [];
+
                     if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
                     }
@@ -8639,8 +8649,8 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                     key: 'allocatedDeallocate',
                     value: function allocatedDeallocate() {
                         angular.element("#allocateDeallocate").modal('show');
-                        // this.loadTraceGridWithData();
-                        // this.loadAssignGridWithData();
+                        this.traceGridConfig = this.getTraceGridConfig();
+                        this.assignGridConfig = this.getAssignGridConfig();
                     }
                 }, {
                     key: 'closeAllocateDeallocate',
@@ -8684,10 +8694,10 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncDiscrepancyService.getTraceGridColumns(this.vari[0]);
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
-                        gridConfig['height'] = 100;
                         gridConfig['selection'] = {
                             mode: 'multiple'
                         };
@@ -8697,6 +8707,7 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
+                            _this23.setDataToGlobalVar(e);
                             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                             //     this.getStandardTextMemo(e.selectedRowsData[0]);
                             // }
@@ -8705,12 +8716,6 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                         gridConfig['showBorders'] = true;
 
                         return gridConfig;
-                    }
-                }, {
-                    key: 'loadTraceGridWithData',
-                    value: function loadTraceGridWithData() {
-                        this.traceGridConfig = this.getTraceGridConfig();
-                        this.traceGridData = [];
                     }
 
                     /* Assign grid */
@@ -8721,10 +8726,10 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncDiscrepancyService.getAssignGridColumns(this.vari[0]);
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
-                        gridConfig['height'] = 100;
                         gridConfig['selection'] = {
                             mode: 'multiple'
                         };
@@ -8734,6 +8739,7 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
+                            _this24.setDataToGlobalVar(e);
                             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                             //     this.getStandardTextMemo(e.selectedRowsData[0]);
                             // }
@@ -8743,30 +8749,15 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
 
                         return gridConfig;
                     }
-
-                    /* move Tracebility between two grids */
-                }, {
-                    key: 'loadAssignGridWithData',
-                    value: function loadAssignGridWithData() {
-                        this.assignGridConfig = this.getAssignGridConfig();
-                        this.assignGridData = [];
-                    }
                 }, {
                     key: 'setDataToGlobalVar',
                     value: function setDataToGlobalVar(e) {
-
                         this.moveData = e.component.getSelectedRowsData();
                         this.eventObjFor = e;
                     }
                 }, {
                     key: 'moveTraceToAssign',
                     value: function moveTraceToAssign() {
-                        // let rowIndex = gridGetRowIndexByKey(this.traceGridContainer, this.eventObjFor.key);
-                        // removeSelectedRowFromTrace();
-                        // console.log("rowIndex for Trace:", rowIndex);
-                        // this.traceGridData.splice(rowIndex, 1);
-                        // this.assignGridData.push(this.moveData[0]);
-                        // this.assignGridData.push(this.moveData[1]);
                         this.insertNcSerialCreate(this.moveData);
                     }
                 }, {
@@ -8777,7 +8768,7 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                 }, {
                     key: 'loadAllocateDeallocateTrace',
                     value: function loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace) {
-                        this.loadTraceGridWithData();
+                        this.traceGridData = [];
                         if (ncSerialMasterListBasedOnLetterForTrace) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
                                 var element = {
@@ -8798,7 +8789,7 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                 }, {
                     key: 'loadAllocateDeallocateAssign',
                     value: function loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign) {
-                        this.loadAssignGridWithData();
+                        this.assignGridData = [];
                         if (ncSerialMasterListBasedOnLetterForAssign) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
                                 var element = {
@@ -9299,27 +9290,27 @@ $__System.register('40', ['3', '4', '5'], function (_export) {
                             alignment: 'center',
                             dataField: 'quantity',
                             caption: lang.QUANTITY,
-                            width: 95
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
                             caption: lang.SERIAL_NUMBER,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
                             caption: lang.LOT_CODE,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
                             caption: lang.HEAT_CODE,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
                             caption: lang.DATE_CODE,
-                            width: 125
+                            width: 110
                         }];
                         return columns;
                     }
@@ -9330,27 +9321,27 @@ $__System.register('40', ['3', '4', '5'], function (_export) {
                             alignment: 'center',
                             dataField: 'quantity',
                             caption: lang.QUANTITY,
-                            width: 95
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
                             caption: lang.SERIAL_NUMBER,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
                             caption: lang.LOT_CODE,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
                             caption: lang.HEAT_CODE,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
                             caption: lang.DATE_CODE,
-                            width: 125
+                            width: 110
                         }];
                         return columns;
                     }
@@ -9417,7 +9408,7 @@ $__System.register('40', ['3', '4', '5'], function (_export) {
 
                     // getStandardTextGridColumns(lang) {
                     //     let columns = [
-                    //         {           
+                    //         {
                     //             alignment: 'center',
                     //             dataField: 'messagenum',
                     //             caption: lang.STANDARD_TEXT_CODE
@@ -9791,6 +9782,12 @@ $__System.register('43', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                             //         e.component.cancelEditData();
                             //     }
                             // }
+                        };
+                        gridConfig['onEditorPreparing'] = function (e) {
+                            $log.info('onEditorPreparing', e);
+                            if (e.parentType == 'dataRow' && e.dataField == 'assignTo') {
+                                e.editorOptions.maxLength = 8;
+                            }
                         };
                         gridConfig['onEditingStart'] = function (e) {
                             $log.info('onEditingStart', e);
@@ -11122,7 +11119,7 @@ $__System.register('46', ['20', '44', '45', 'a', '1b', '1c', '1d', '1e', '1f'], 
 (function() {
 var define = $__System.amdDefine;
 define("47", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"NCDispositionId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickAdd()\">\r\n                    <span class=\"glyphicon glyphicon-plus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickDelete()\">\r\n                    <span class=\"glyphicon glyphicon-minus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickCancel()\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\" sortable-obptions=\"vm.sortableOptionsNCDrawer\" elements-array=\"vm.NCDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-hide=\"vm.isNcNonTraceable\">\r\n                <tipgrid gridcontainer=\"vm.serialAssignGridContainer\" gridconfig=\"vm.serialAssignGridConfig\" results=\"vm.serialAssignGridData\"></tipgrid>\r\n            </div>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isNcViewOnly\">\r\n        <!-- <div class=\"fixed-footer-button\" > -->\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.allocatedDeallocate()\" id=\"allocatedDeallocate\" ng-hide=\"vm.isNcNonTraceable\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" >{{vm.vari[0].SAVE}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.showStandardDispo()\">{{vm.vari[0].STANDARD_DISPOSITION}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.openTaskPlanning()\" ng-disabled=\"!vm.taskPlanEnable\">{{vm.vari[0].TASK_PLANNING}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignNcPrompt()\" >{{vm.vari[0].REASSIGN}}</button>\r\n                </div> \r\n                <div class=\"div-display-inline\">\r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-disable=\"vm.ncType.activateApp =='F'\" ng-show=\"vm.ncData.ncPwadminObject.allowProcDis == 'T'\">{{vm.vari[0].PROCESS}}</button>\r\n                </div>\r\n        </div> \r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromNcUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang=\"vm.vari[0]\" pagescope=\"vm\"></tipreassigneefindform> \r\n\r\n<!-- loginIdModal model -->\r\n<div class=\"modal\" id=\"loginIdModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_LOGINID}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <tipgrid gridcontainer=\"vm.loginIdContainer\" gridconfig=\"vm.loginIdGridConfig\" results=\"vm.loginIdGridData\"></tipgrid>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.loginIdModalClickCancel()\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.loginIdModalClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Letter Select model -->\r\n<div class=\"modal\" id=\"letterSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-xs-12 col-sm-6 col-md-6\">   \r\n                        <span> Select Letter </span>\r\n                    </div>\r\n                    <div class=\"col-xs-12 col-sm-6 col-md-6\">\r\n                        <select ng-model=\"vm.selectedLetter\" class=\"form-control\" ng-options=\"letter for letter in vm.letterList\">\r\n                        </select>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 50px;\">{{vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.clickAddLetter()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>            \r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Alllocate/Deallocate Modal  -->\r\n<div class=\"modal\" id=\"allocateDeallocate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].UNASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.traceGridContainer\" gridconfig=\"vm.traceGridConfig\" results=\"vm.traceGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-2\" style=\"padding:50px;text-align: center\">\r\n                        <div class=\"row\" style=\"margin-bottom:35%\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveTraceToAssign()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveAssignToTrace()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].ASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.assignGridContainer\" gridconfig=\"vm.assignGridConfig\" results=\"vm.assignGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.closeAllocateDeallocate()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Standard Dispo Modal -->\r\n<div class=\"modal fade\" id=\"standardDispoSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].STANDARD_DISPOSITION}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.standardDispoGridContainer\" gridconfig=\"vm.standardDispoGridConfig\" results=\"vm.standardDispoGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardDispoModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardDispoAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardDispo()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>  ";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"NCDispositionId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickAdd()\">\r\n                    <span class=\"glyphicon glyphicon-plus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickDelete()\">\r\n                    <span class=\"glyphicon glyphicon-minus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickCancel()\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\" sortable-obptions=\"vm.sortableOptionsNCDrawer\" elements-array=\"vm.NCDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-hide=\"vm.isNcNonTraceable\">\r\n                <tipgrid gridcontainer=\"vm.serialAssignGridContainer\" gridconfig=\"vm.serialAssignGridConfig\" results=\"vm.serialAssignGridData\"></tipgrid>\r\n            </div>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isNcViewOnly\">\r\n        <!-- <div class=\"fixed-footer-button\" > -->\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.allocatedDeallocate()\" id=\"allocatedDeallocate\" ng-hide=\"vm.isNcNonTraceable\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" >{{vm.vari[0].SAVE}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.showStandardDispo()\">{{vm.vari[0].STANDARD_DISPOSITION}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.openTaskPlanning()\" ng-disabled=\"!vm.taskPlanEnable\">{{vm.vari[0].TASK_PLANNING}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignNcPrompt()\" >{{vm.vari[0].REASSIGN}}</button>\r\n                </div> \r\n                <div class=\"div-display-inline\">\r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-disable=\"vm.ncType.activateApp =='F'\" ng-show=\"vm.ncData.ncPwadminObject.allowProcDis == 'T'\">{{vm.vari[0].PROCESS}}</button>\r\n                </div>\r\n        </div> \r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromNcUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang=\"vm.vari[0]\" pagescope=\"vm\"></tipreassigneefindform> \r\n\r\n<!-- loginIdModal model -->\r\n<div class=\"modal\" id=\"loginIdModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_LOGINID}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <tipgrid gridcontainer=\"vm.loginIdContainer\" gridconfig=\"vm.loginIdGridConfig\" results=\"vm.loginIdGridData\"></tipgrid>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.loginIdModalClickCancel()\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.loginIdModalClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Letter Select model -->\r\n<div class=\"modal\" id=\"letterSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-xs-12 col-sm-6 col-md-6\">   \r\n                        <span> Select Letter </span>\r\n                    </div>\r\n                    <div class=\"col-xs-12 col-sm-6 col-md-6\">\r\n                        <select ng-model=\"vm.selectedLetter\" class=\"form-control\" ng-options=\"letter for letter in vm.letterList\">\r\n                        </select>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 50px;\">{{vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.clickAddLetter()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>            \r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Alllocate/Deallocate Modal  -->\r\n<div class=\"modal\" id=\"allocateDeallocate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].UNASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.traceGridContainer\" gridconfig=\"vm.traceGridConfig\" results=\"vm.traceGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-2\" style=\"padding:40px;text-align: center\">\r\n                        <div class=\"row\" style=\"margin-bottom:40%\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveTraceToAssign()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveAssignToTrace()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].ASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.assignGridContainer\" gridconfig=\"vm.assignGridConfig\" results=\"vm.assignGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.closeAllocateDeallocate()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Standard Dispo Modal -->\r\n<div class=\"modal fade\" id=\"standardDispoSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].STANDARD_DISPOSITION}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.standardDispoGridContainer\" gridconfig=\"vm.standardDispoGridConfig\" results=\"vm.standardDispoGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardDispoModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardDispoAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardDispo()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>  ";
 });
 
 })();
@@ -11192,6 +11189,9 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                     this.taskPlanEnable = true;
                     this.isFromNcUIConfig = false;
                     this.defaultContacts = [];
+                    this.traceGridData = [];
+                    this.assignGridData = [];
+
                     if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
                     }
@@ -12622,8 +12622,8 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                     key: 'allocatedDeallocate',
                     value: function allocatedDeallocate() {
                         angular.element("#allocateDeallocate").modal('show');
-                        // this.loadTraceGridWithData();
-                        // this.loadAssignGridWithData();
+                        this.traceGridConfig = this.getTraceGridConfig();
+                        this.assignGridConfig = this.getAssignGridConfig();
                     }
                 }, {
                     key: 'closeAllocateDeallocate',
@@ -12635,6 +12635,8 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                     value: function getSerialAssignGridConfig() {
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncDispositionService.getSerialAssignGridColumns(this.vari[0]);
+                        gridConfig['columnAutoWidth'] = true;
+                        gridConfig['wordWrapEnabled'] = true;
                         gridConfig['onContentReady'] = function (e) {
                             $log.info('onContentReady', e);
                             e.component.selectRowsByIndexes(0);
@@ -12668,7 +12670,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncDispositionService.getTraceGridColumns(this.vari[0]);
-                        gridConfig['onContentReady'] = function (e) {};
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
@@ -12681,6 +12683,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
+                            _this20.setDataToGlobalVar(e);
                             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                             //     this.getStandardTextMemo(e.selectedRowsData[0]);
                             // }
@@ -12689,12 +12692,6 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                             enabled: false
                         };
                         return gridConfig;
-                    }
-                }, {
-                    key: 'loadTraceGridWithData',
-                    value: function loadTraceGridWithData() {
-                        this.traceGridConfig = this.getTraceGridConfig();
-                        this.traceGridData = [];
                     }
 
                     /* Assign grid */
@@ -12705,7 +12702,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncDispositionService.getAssignGridColumns(this.vari[0]);
-                        gridConfig['onContentReady'] = function (e) {};
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
@@ -12718,6 +12715,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
+                            _this21.setDataToGlobalVar(e);
                             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                             //     this.getStandardTextMemo(e.selectedRowsData[0]);
                             // }
@@ -12727,18 +12725,9 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                         };
                         return gridConfig;
                     }
-
-                    /* move Tracebility between two grids */
-                }, {
-                    key: 'loadAssignGridWithData',
-                    value: function loadAssignGridWithData() {
-                        this.assignGridConfig = this.getAssignGridConfig();
-                        this.assignGridData = [];
-                    }
                 }, {
                     key: 'setDataToGlobalVar',
                     value: function setDataToGlobalVar(e) {
-
                         this.moveData = e.component.getSelectedRowsData();
                         this.eventObjFor = e;
                     }
@@ -12755,7 +12744,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                 }, {
                     key: 'loadAllocateDeallocateTrace',
                     value: function loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace) {
-                        this.loadTraceGridWithData();
+                        this.traceGridData = [];
                         if (ncSerialMasterListBasedOnLetterForTrace) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
                                 var element = {
@@ -12776,7 +12765,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                 }, {
                     key: 'loadAllocateDeallocateAssign',
                     value: function loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign) {
-                        this.loadAssignGridWithData();
+                        this.assignGridData = [];
                         if (ncSerialMasterListBasedOnLetterForAssign) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
                                 var element = {
@@ -13254,39 +13243,49 @@ $__System.register('4a', ['3', '4', '5'], function (_export) {
                         var columns = [{
                             alignment: 'center',
                             dataField: 'quantity',
-                            caption: lang.QUANTITY
+                            caption: lang.QUANTITY,
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
-                            caption: lang.SERIAL_NUMBER
+                            caption: lang.SERIAL_NUMBER,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
-                            caption: lang.LOT_CODE
+                            caption: lang.LOT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
-                            caption: lang.HEAT_CODE
+                            caption: lang.HEAT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
-                            caption: lang.DATE_CODE
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncTransactSn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncsn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncLetter',
-                            caption: '',
-                            visible: false
-                        }];
+                            caption: lang.DATE_CODE,
+                            width: 110
+                        }
+                        // ,
+                        // {
+                        //     alignment: 'center',
+                        //     dataField: 'ncTransactSn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncsn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        // {
+                        //     alignment: 'center',
+                        //     dataField: 'ncLetter',
+                        //     caption: '',
+                        //     visible: false
+                        // }
+                        ];
                         return columns;
                     }
                 }, {
@@ -13295,39 +13294,49 @@ $__System.register('4a', ['3', '4', '5'], function (_export) {
                         var columns = [{
                             alignment: 'center',
                             dataField: 'quantity',
-                            caption: lang.QUANTITY
+                            caption: lang.QUANTITY,
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
-                            caption: lang.SERIAL_NUMBER
+                            caption: lang.SERIAL_NUMBER,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
-                            caption: lang.LOT_CODE
+                            caption: lang.LOT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
-                            caption: lang.HEAT_CODE
+                            caption: lang.HEAT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
-                            caption: lang.DATE_CODE
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncTransactSn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncsn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncLetter',
-                            caption: '',
-                            visible: false
-                        }];
+                            caption: lang.DATE_CODE,
+                            width: 110
+                        }
+                        // ,
+                        // {
+                        //     alignment: 'center',
+                        //     dataField: 'ncTransactSn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncsn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncLetter',
+                        //     caption: '',
+                        //     visible: false
+                        // }
+                        ];
                         return columns;
                     }
                 }, {
@@ -13396,7 +13405,7 @@ $__System.register('4a', ['3', '4', '5'], function (_export) {
 
                     // getStandardTextGridColumns(lang) {
                     //     let columns = [
-                    //         {           
+                    //         {
                     //             alignment: 'center',
                     //             dataField: 'messagenum',
                     //             caption: lang.STANDARD_TEXT_CODE
@@ -40172,6 +40181,12 @@ $__System.register('122', ['3', '4', '5', '12', '13', '17', 'f8'], function (_ex
                                 _this2.initDragging(e.element, _this2);
                             }
                         };
+                        gridConfig['onEditorPreparing'] = function (e) {
+                            $log.info('onEditorPreparing', e);
+                            if (e.parentType == 'dataRow' && e.dataField == 'assignTo') {
+                                e.editorOptions.maxLength = 8;
+                            }
+                        };
                         gridConfig['onEditingStart'] = function (e) {
                             $log.info('onEditingStart', e);
                             var currentRow = gridGetRowIndexByKey(_this2.caTaskPlanGridContainer, e.key);
@@ -52000,7 +52015,7 @@ $__System.register('181', ['20', '28', '55', '153', '158', '162', '167', '171', 
 (function() {
 var define = $__System.amdDefine;
 define("182", [], function() {
-  return "<div class=\"page-bar\">\r\n    <ul class=\"page-breadcrumb\">\r\n        <li>\r\n            <a ui-sref=\"app.wolist\">{{vm.vari[0].HOME}}</a>\r\n            <i class=\"fa fa-circle\"></i>\r\n        </li>\r\n        <li>\r\n            <a ui-sref=\"app.suppliermaster.query\">{{vm.vari[0].SUPPLIER_MASTER}}</a>\r\n        </li>\r\n    </ul>\r\n</div>\r\n<h4 class=\"page-title\">\r\n    <span>\r\n    <div class=\"page-title\">\r\n        <i class=\"fa fa-truck\"></i>\r\n        <label>{{vm.vari[0].SUPPLIER}}: </label> <div class=\"blue-text\" id=\"headerSupplierMaster\" style=\"width: 400px; display: inline-block;\"></div> \r\n        <span style=\"white-space:nowrap; display:inline-block\">\r\n            <button class=\"btn btn-default btn-xs\" title=\"First Supplier\" ng-click=\"vm.moveToFirstSupplier()\"><i class=\"glyphicon glyphicon-step-backward noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Previous Supplier\" ng-click=\"vm.moveToPrevSupplier()\"><i class=\"glyphicon glyphicon-chevron-left noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Next Supplier\" ng-click=\"vm.moveToNextSupplier()\"><i class=\"glyphicon glyphicon-chevron-right noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Last Supplier\" ng-click=\"vm.moveToLastSupplier()\"><i class=\"glyphicon glyphicon-step-forward noMargin\"></i></button>\r\n        </span>\r\n        <a class=\"open-detail\" data-toggle=\"collapse\" data-target=\".header-menu\"><i class=\"glyphicon glyphicon-th-list\"></i></a> \r\n        <div style=\"padding-left:.74em;\" ng-show=\"vm.activateBySiteCode\">\r\n            {{vm.vari[0].SITE_CODE}}: <span class=\"blue-text\"  style=\"width: 400px; display: inline-block;\">{{vm.domain.currentSiteCode}}</span> \r\n            <span style=\"white-space:nowrap; display:inline-block\">\r\n                <button class=\"btn btn-default btn-xs\" title=\"First Site Code\" ng-click=\"vm.moveToFirstSiteCode()\"><i class=\"glyphicon glyphicon-step-backward noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Previous Site Code\" ng-click=\"vm.moveToPrevSiteCode()\"><i class=\"glyphicon glyphicon-chevron-left noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Next Site Code\" ng-click=\"vm.moveToNextSiteCode()\"><i class=\"glyphicon glyphicon-chevron-right noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Last Site Code\" ng-click=\"vm.moveToLastSiteCode()\"><i class=\"glyphicon glyphicon-step-forward noMargin\"></i></button>\r\n            </span>\r\n        </div>\r\n    </div>\r\n    </span>\r\n    <div class=\"header-menu detail-wrapper collapse\">\r\n        <p>{{vm.vari[0].SM_MRP_STATUS}}: <span id=\"headerMrpStatus\" class=\"blue-text\"></span></p>\r\n        <p>{{vm.vari[0].SM_SUPPLIER_STATUS}}: <span id=\"headerSuppStatus\" class=\"blueext\"></span></p>\r\n        <p>{{vm.vari[0].SM_LAST_RECEIPT}}: <span id=\"headerLastReceipt\" class=\"blue-text\"></span></p>\r\n        <p>{{vm.vari[0].BUSINESS_UNIT}}: <span id=\"headerBusinessUnit\" class=\"blue-text\"></span></p>\r\n    </div>\r\n</h4>\r\n<div class=\"Header-drawable-wrapper\">\r\n    <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n        <li id=\"supplierQuery\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:8em\">\r\n            <a id=\"tab_1\" ng-attr-title=\"{{vm.vari[0].SM_QUERY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.supplierquery\"\r\n                aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUERY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierGeneral\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:8em\" ng-if=\"vm.domain.accessMap.tsGeneralInfo7\">\r\n            <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].SM_GENERAL}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smgeneral\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_GENERAL}}\r\n            </a>\r\n            <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].SM_GENERAL}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_GENERAL}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierAddress\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:9em\" ng-if=\"vm.domain.accessMap.tsAddress7\">\r\n            <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].SM_ADDRESS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smaddress\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ADDRESS}}\r\n            </a>\r\n            <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].SM_ADDRESS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ADDRESS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierHistory\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsRatingHistory7\">\r\n            <a id=\"tab_4\" ng-attr-title=\"{{vm.vari[0].SM_RATINGHISTORY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smratinghistory\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_RATINGHISTORY}}\r\n            </a>\r\n            <a id=\"tab_4\" ng-attr-title=\"{{vm.vari[0].SM_RATINGHISTORY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_RATINGHISTORY}}\r\n            </a>\r\n       </li>\r\n        <li id=\"supplierSurvey\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsSurveyResults7\">\r\n            <a id=\"tab_5\" ng-attr-title=\"{{vm.vari[0].SM_SURVEY_RESULTS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smsurveyresults\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SURVEY_RESULTS}}\r\n            </a>\r\n            <a id=\"tab_5\" ng-attr-title=\"{{vm.vari[0].SM_SURVEY_RESULTS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SURVEY_RESULTS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"qualitativeAnalysis\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:16em\" ng-if=\"vm.domain.accessMap.qic\">\r\n            <a id=\"tab_6\" ng-attr-title=\"{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smqualitativeanalysis\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\r\n            </a>\r\n            <a id=\"tab_6\" ng-attr-title=\"{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierRecovery\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:16em\" ng-if=\"vm.domain.accessMap.tsSupplierRecovery7\">\r\n            <a id=\"tab_7\" ng-attr-title=\"{{vm.vari[0].SM_SUPPLIER_RECOVERY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smsupplierrecovery\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}\r\n            </a>\r\n            <a id=\"tab_7\" ng-attr-title=\"{{vm.vari[0].SM_SUPPLIER_RECOVERY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierProcess\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsProcessCapability7\">\r\n            <a id=\"tab_8\" ng-attr-title=\"{{vm.vari[0].PROCESS_CAPABILITY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smprocesscapability\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PROCESS_CAPABILITY}}\r\n            </a>\r\n            <a id=\"tab_8\" ng-attr-title=\"{{vm.vari[0].PROCESS_CAPABILITY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PROCESS_CAPABILITY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierCurrentRating\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsCurrentRatings7\">\r\n            <a id=\"tab_9\" ng-attr-title=\"{{vm.vari[0].CURRENT_RATING}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smcurrentrating\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].CURRENT_RATING}}\r\n            </a>\r\n            <a id=\"tab_9\" ng-attr-title=\"{{vm.vari[0].CURRENT_RATING}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].CURRENT_RATING}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierStatusUpdate\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsStatusUpdates7\">\r\n            <a id=\"tab_10\" ng-attr-title=\"{{vm.vari[0].SM_STATUS_UPDATE}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smstatusupdate\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_STATUS_UPDATE}}\r\n            </a>\r\n            <a id=\"tab_10\" ng-attr-title=\"{{vm.vari[0].SM_STATUS_UPDATE}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_STATUS_UPDATE}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierReportSetup\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsReportSetup7\">\r\n            <a id=\"tab_11\" ng-attr-title=\"{{vm.vari[0].SM_REPORT_SETUP}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smreportsetup\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_REPORT_SETUP}}\r\n            </a>\r\n            <a id=\"tab_11\" ng-attr-title=\"{{vm.vari[0].SM_REPORT_SETUP}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_REPORT_SETUP}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierPartStatus\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:11em\" ng-if=\"vm.domain.accessMap.tsPartStatus7\">\r\n            <a id=\"tab_12\" ng-attr-title=\"{{vm.vari[0].SM_PART_STATUS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smpartstatus\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_PART_STATUS}}\r\n            </a>\r\n            <a id=\"tab_12\" ng-attr-title=\"{{vm.vari[0].SM_PART_STATUS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_PART_STATUS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierCommodity\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:11em\" ng-if=\"vm.domain.accessMap.tsCommCodeStatus7\">\r\n            <a id=\"tab_13\" ng-attr-title=\"{{vm.vari[0].SM_COMMODITY_STATUS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smcommodity\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_COMMODITY_STATUS}}\r\n            </a>\r\n            <a id=\"tab_13\" ng-attr-title=\"{{vm.vari[0].SM_COMMODITY_STATUS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_COMMODITY_STATUS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierPartCertification\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:15em\" ng-if=\"vm.domain.accessMap.tsPnCertifications7\">\r\n            <a id=\"tab_14\" ng-attr-title=\"{{vm.vari[0].PART_CERTIFICATION}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smpartcertification\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PART_CERTIFICATION}}\r\n            </a>\r\n            <a id=\"tab_14\" ng-attr-title=\"{{vm.vari[0].PART_CERTIFICATION}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PART_CERTIFICATION}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierDocuments\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsAssocDox7\">\r\n            <a id=\"tab_15\" ng-attr-title=\"{{vm.vari[0].SM_DOCUMENTS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smassociateddocuments\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\r\n            </a>\r\n            <a id=\"tab_15\" ng-attr-title=\"{{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\r\n             </a>\r\n            </li>\r\n        <li id=\"supplierSubtiers\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsSubtierlist7\">\r\n            <a id=\"tab_16\" ng-attr-title=\"{{vm.vari[0].SM_SUBTIERS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smassociatedsubtiers\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\r\n            </a>\r\n            <a id=\"tab_16\" ng-attr-title=\"{{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\r\n            </a>\r\n            </li>\r\n    </ul>\r\n    <ui-view></ui-view>\r\n</div>";
+  return "<div class=\"page-bar\">\r\n    <ul class=\"page-breadcrumb\">\r\n        <li>\r\n            <a ui-sref=\"app.wolist\">{{vm.vari[0].HOME}}</a>\r\n            <i class=\"fa fa-circle\"></i>\r\n        </li>\r\n        <li>\r\n            <a ui-sref=\"app.suppliermaster.query\">{{vm.vari[0].SUPPLIER_MASTER}}</a>\r\n        </li>\r\n    </ul>\r\n</div>\r\n<h4 class=\"page-title\">\r\n    <span>\r\n    <div class=\"page-title\">\r\n        <i class=\"fa fa-truck\"></i>\r\n        <label>{{vm.vari[0].SUPPLIER}}: </label> <span class=\"blue-text\"  style=\"width: 400px; display: inline-block;\">{{vm.domain.currentSupplier.supplier}} - {{vm.domain.currentSupplier.supplierName }}</span>  \r\n        <span style=\"white-space:nowrap; display:inline-block\">\r\n            <button class=\"btn btn-default btn-xs\" title=\"First Supplier\" ng-click=\"vm.moveToFirstSupplier()\"><i class=\"glyphicon glyphicon-step-backward noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Previous Supplier\" ng-click=\"vm.moveToPrevSupplier()\"><i class=\"glyphicon glyphicon-chevron-left noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Next Supplier\" ng-click=\"vm.moveToNextSupplier()\"><i class=\"glyphicon glyphicon-chevron-right noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Last Supplier\" ng-click=\"vm.moveToLastSupplier()\"><i class=\"glyphicon glyphicon-step-forward noMargin\"></i></button>\r\n        </span>\r\n        <a class=\"open-detail\" data-toggle=\"collapse\" data-target=\".header-menu\"><i class=\"glyphicon glyphicon-th-list\"></i></a> \r\n        <div style=\"padding-left:.74em;\" ng-show=\"vm.activateBySiteCode\">\r\n            {{vm.vari[0].SITE_CODE}}: <span class=\"blue-text\"  style=\"width: 400px; display: inline-block;\">{{vm.domain.currentSiteCode}}</span> \r\n            <span style=\"white-space:nowrap; display:inline-block\">\r\n                <button class=\"btn btn-default btn-xs\" title=\"First Site Code\" ng-click=\"vm.moveToFirstSiteCode()\"><i class=\"glyphicon glyphicon-step-backward noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Previous Site Code\" ng-click=\"vm.moveToPrevSiteCode()\"><i class=\"glyphicon glyphicon-chevron-left noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Next Site Code\" ng-click=\"vm.moveToNextSiteCode()\"><i class=\"glyphicon glyphicon-chevron-right noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Last Site Code\" ng-click=\"vm.moveToLastSiteCode()\"><i class=\"glyphicon glyphicon-step-forward noMargin\"></i></button>\r\n            </span>\r\n        </div>\r\n    </div>\r\n    </span>\r\n    <div class=\"header-menu detail-wrapper collapse\">\r\n        <p>{{vm.vari[0].SM_MRP_STATUS}}: <span id=\"headerMrpStatus\" class=\"blue-text\"></span></p>\r\n        <p>{{vm.vari[0].SM_SUPPLIER_STATUS}}: <span id=\"headerSuppStatus\" class=\"blueext\"></span></p>\r\n        <p>{{vm.vari[0].SM_LAST_RECEIPT}}: <span id=\"headerLastReceipt\" class=\"blue-text\"></span></p>\r\n        <p>{{vm.vari[0].BUSINESS_UNIT}}: <span id=\"headerBusinessUnit\" class=\"blue-text\"></span></p>\r\n    </div>\r\n</h4>\r\n<div class=\"Header-drawable-wrapper\">\r\n    <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n        <li id=\"supplierQuery\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:8em\">\r\n            <a id=\"tab_1\" ng-attr-title=\"{{vm.vari[0].SM_QUERY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.supplierquery\"\r\n                aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUERY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierGeneral\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:8em\" ng-if=\"vm.domain.accessMap.tsGeneralInfo7\">\r\n            <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].SM_GENERAL}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smgeneral\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_GENERAL}}\r\n            </a>\r\n            <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].SM_GENERAL}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_GENERAL}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierAddress\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:9em\" ng-if=\"vm.domain.accessMap.tsAddress7\">\r\n            <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].SM_ADDRESS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smaddress\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ADDRESS}}\r\n            </a>\r\n            <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].SM_ADDRESS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ADDRESS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierHistory\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsRatingHistory7\">\r\n            <a id=\"tab_4\" ng-attr-title=\"{{vm.vari[0].SM_RATINGHISTORY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smratinghistory\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_RATINGHISTORY}}\r\n            </a>\r\n            <a id=\"tab_4\" ng-attr-title=\"{{vm.vari[0].SM_RATINGHISTORY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_RATINGHISTORY}}\r\n            </a>\r\n       </li>\r\n        <li id=\"supplierSurvey\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsSurveyResults7\">\r\n            <a id=\"tab_5\" ng-attr-title=\"{{vm.vari[0].SM_SURVEY_RESULTS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smsurveyresults\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SURVEY_RESULTS}}\r\n            </a>\r\n            <a id=\"tab_5\" ng-attr-title=\"{{vm.vari[0].SM_SURVEY_RESULTS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SURVEY_RESULTS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"qualitativeAnalysis\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:16em\" ng-if=\"vm.domain.accessMap.qic\">\r\n            <a id=\"tab_6\" ng-attr-title=\"{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smqualitativeanalysis\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\r\n            </a>\r\n            <a id=\"tab_6\" ng-attr-title=\"{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierRecovery\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:16em\" ng-if=\"vm.domain.accessMap.tsSupplierRecovery7\">\r\n            <a id=\"tab_7\" ng-attr-title=\"{{vm.vari[0].SM_SUPPLIER_RECOVERY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smsupplierrecovery\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}\r\n            </a>\r\n            <a id=\"tab_7\" ng-attr-title=\"{{vm.vari[0].SM_SUPPLIER_RECOVERY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierProcess\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsProcessCapability7\">\r\n            <a id=\"tab_8\" ng-attr-title=\"{{vm.vari[0].PROCESS_CAPABILITY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smprocesscapability\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PROCESS_CAPABILITY}}\r\n            </a>\r\n            <a id=\"tab_8\" ng-attr-title=\"{{vm.vari[0].PROCESS_CAPABILITY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PROCESS_CAPABILITY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierCurrentRating\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsCurrentRatings7\">\r\n            <a id=\"tab_9\" ng-attr-title=\"{{vm.vari[0].CURRENT_RATING}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smcurrentrating\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].CURRENT_RATING}}\r\n            </a>\r\n            <a id=\"tab_9\" ng-attr-title=\"{{vm.vari[0].CURRENT_RATING}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].CURRENT_RATING}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierStatusUpdate\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsStatusUpdates7\">\r\n            <a id=\"tab_10\" ng-attr-title=\"{{vm.vari[0].SM_STATUS_UPDATE}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smstatusupdate\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_STATUS_UPDATE}}\r\n            </a>\r\n            <a id=\"tab_10\" ng-attr-title=\"{{vm.vari[0].SM_STATUS_UPDATE}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_STATUS_UPDATE}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierReportSetup\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsReportSetup7\">\r\n            <a id=\"tab_11\" ng-attr-title=\"{{vm.vari[0].SM_REPORT_SETUP}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smreportsetup\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_REPORT_SETUP}}\r\n            </a>\r\n            <a id=\"tab_11\" ng-attr-title=\"{{vm.vari[0].SM_REPORT_SETUP}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_REPORT_SETUP}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierPartStatus\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:11em\" ng-if=\"vm.domain.accessMap.tsPartStatus7\">\r\n            <a id=\"tab_12\" ng-attr-title=\"{{vm.vari[0].SM_PART_STATUS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smpartstatus\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_PART_STATUS}}\r\n            </a>\r\n            <a id=\"tab_12\" ng-attr-title=\"{{vm.vari[0].SM_PART_STATUS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_PART_STATUS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierCommodity\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:11em\" ng-if=\"vm.domain.accessMap.tsCommCodeStatus7\">\r\n            <a id=\"tab_13\" ng-attr-title=\"{{vm.vari[0].SM_COMMODITY_STATUS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smcommodity\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_COMMODITY_STATUS}}\r\n            </a>\r\n            <a id=\"tab_13\" ng-attr-title=\"{{vm.vari[0].SM_COMMODITY_STATUS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_COMMODITY_STATUS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierPartCertification\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:15em\" ng-if=\"vm.domain.accessMap.tsPnCertifications7\">\r\n            <a id=\"tab_14\" ng-attr-title=\"{{vm.vari[0].PART_CERTIFICATION}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smpartcertification\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PART_CERTIFICATION}}\r\n            </a>\r\n            <a id=\"tab_14\" ng-attr-title=\"{{vm.vari[0].PART_CERTIFICATION}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PART_CERTIFICATION}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierDocuments\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsAssocDox7\">\r\n            <a id=\"tab_15\" ng-attr-title=\"{{vm.vari[0].SM_DOCUMENTS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smassociateddocuments\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\r\n            </a>\r\n            <a id=\"tab_15\" ng-attr-title=\"{{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\r\n             </a>\r\n            </li>\r\n        <li id=\"supplierSubtiers\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsSubtierlist7\">\r\n            <a id=\"tab_16\" ng-attr-title=\"{{vm.vari[0].SM_SUBTIERS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smassociatedsubtiers\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\r\n            </a>\r\n            <a id=\"tab_16\" ng-attr-title=\"{{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\r\n            </a>\r\n            </li>\r\n    </ul>\r\n    <ui-view></ui-view>\r\n</div>";
 });
 
 })();
@@ -52781,7 +52796,7 @@ $__System.register('187', ['3', '4', '5', '12', '13', '17', '184', '188', '3e'],
                             _this9.smRecord.dateLastLogin = data.data.dateLastLogin;
                             _this9.smRecord.lastReceipt = data.data.VLastRec;
 
-                            _get(Object.getPrototypeOf(SupplierQueryController.prototype), 'setHeaderInfo', _this9).call(_this9, _this9.smRecord);
+                            // super.setHeaderInfo(this.smRecord);
                             if (_this9.smRecord.businessUnit == _this9.userData.businessUnit) {
                                 _this9.domain.setSupplierReadOnly(false);
                             } else {
@@ -55988,6 +56003,24 @@ $__System.register('197', ['3', '4', '5', '12', '13', '17', '184'], function (_e
                         }
                     });
 
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        self.getSiteDetails();
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmGeneralViewOnly = !self.userCanEdit;
+                            if (self.isSmGeneralViewOnly) {
+                                self.setScreenViewOnly();
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+                    });
+
                     var userData = this.dataService.getUser().getUserData();
 
                     if (this.domain.smRecords.smResults && this.domain.smRecords.smResults.siteCode) {
@@ -56828,7 +56861,7 @@ $__System.register('19a', ['20', '28', '29', '198', '199', 'a', '1b', '1c', '1d'
 (function() {
 var define = $__System.amdDefine;
 define("19b", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMCurrentRatingParentId\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div>\r\n            <div class=\"row\">\r\n                <div class=\"tipitem col-md-10\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                    <div>\r\n                        <label>{{vm.vari[0].RATING_LAST_CALCULATED}}</label>\r\n                    </div>\r\n                    <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                        <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                    </div>\r\n                    <div style=\"clear: both;\"></div>\r\n                </div>\r\n                <div class=\"tipitem col-md-10\" ui-sortable=\"vm.sortableOptionsRatingSummaryView\" ng-model=\"vm.ratingSummary\">\r\n                    <div>\r\n                        <label>{{vm.vari[0].BLENDED_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"form-group col-xs-8 col-sm-6 col-md-4\" ng-repeat=\"element in vm.ratingSummary\">\r\n                        <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                    </div>\r\n                    <div style=\"clear: both;\"></div>\r\n                </div>\r\n            </div>\r\n        </div>     \r\n    </div>\r\n</div>\r\n";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMCurrentRatingParentId\"  class=\"white-bk\">\r\n        <!-- <tipadminuidrawer sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div>\r\n            <div class=\"row\">\r\n                <div class=\"tipitem col-md-10\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                    <div>\r\n                        <label>{{vm.vari[0].RATING_LAST_CALCULATED}}</label>\r\n                    </div>\r\n                    <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                        <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                    </div>\r\n                    <div style=\"clear: both;\"></div>\r\n                </div>\r\n                <div class=\"tipitem col-md-10\" ui-sortable=\"vm.sortableOptionsRatingSummaryView\" ng-model=\"vm.ratingSummary\">\r\n                    <div>\r\n                        <label>{{vm.vari[0].BLENDED_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"form-group col-xs-8 col-sm-6 col-md-4\" ng-repeat=\"element in vm.ratingSummary\">\r\n                        <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                    </div>\r\n                    <div style=\"clear: both;\"></div>\r\n                </div>\r\n            </div>\r\n        </div>     \r\n    </div>\r\n</div>\r\n\r\n<!-- warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n        <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                    {{vm.warningMessage}}\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    \r\n";
 });
 
 })();
@@ -56875,6 +56908,13 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '184'], function (_e
 
                     var self = this;
                     $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        if (self.suppliermasterSelectedRow) {
+                            self.loadCurrentRatings();
+                        }
+                    });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
                         //self variable is a workaround to access scope variable in events
                         if (self.suppliermasterSelectedRow) {
                             self.loadCurrentRatings();
@@ -57144,7 +57184,7 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '184'], function (_e
                         $log.info("loadCurrentRatings: " + this.suppliermasterSelectedRow.activateSupplierBySiteCode);
                         var params = {
                             loginId: this.userData.loginId,
-                            supplierNumber: this.suppliermasterSelectedRow.supplier,
+                            supplierNumber: this.domain.currentSupplierNumber,
                             siteCode: this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
                             businessUnit: this.domain.supplierBusinessUnit,
                             masterBusinessUnit: this.userData.masterBusinessUnit,
@@ -57155,12 +57195,12 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '184'], function (_e
                         this.smCurrentRatingService.getCurrentRating(params).then(function (data) {
                             $log.info('Received: ', data);
                             if (data.message) {
-                                if (message.indexOf("exception") >= 0) {
+                                if (data.message.indexOf("exception") >= 0) {
                                     _this2.warningMessage = data.message;
                                 } else {
                                     _this2.warningMessage = _this2.vari[0][data.message];
                                 }
-                                _this2.$state.go('error', { data: _this2.warningMessage });
+                                angular.element("#warningMess").modal("show");
                             } else {
                                 _this2.currentRating = data;
                                 _this2.assignViewDataSources(_this2.criticalView, _this2.ratingSummary, _this2.adminDrawerView);
@@ -59780,6 +59820,26 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                         }
                         self.loadSMPartStatusGrid();
                     });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmPartStatusViewOnly = !self.userCanEdit;
+                            if (self.isSmPartStatusViewOnly) {
+                                self.setScreenViewOnly();
+                            } else {
+                                self.gridCanEdit = true;
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+                        self.loadSMPartStatusGrid();
+                    });
                     this.applyMenuItemAccess();
                 }
 
@@ -59955,7 +60015,7 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
 
                         gridConfig['onRowInserted'] = function (e) {
                             $log.info('onRowInserted', e);
-                            _this2.loadSMPartStatusGrid();
+                            // this.loadSMPartStatusGrid();
                         };
 
                         gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartStatusGridContainer, this.smPartStatusGenericName);
@@ -60044,7 +60104,7 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                         var _this6 = this;
 
                         var partStatusRequestDTO = {
-                            businessUnit: this.userData.businessUnit,
+                            businessUnit: this.domain.currentSupplier.businessUnit,
                             supplierNumber: this.domain.currentSupplierNumber,
                             siteCode: this.domain.currentSiteCode
                         };
@@ -60126,11 +60186,12 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
 
                         //this.gridInstance.saveEditData();
 
-                        var index = this.smDomainData.smLine.length - 1;
+                        // let index = this.smDomainData.smLine.length - 1;
 
                         /* if (!this.validateRequiredFields(this.newRow)){
                             return;
                         } */
+
                         var saveRequestDTO = {
                             "supplierNumber": this.domain.currentSupplierNumber,
                             "siteCode": this.domain.currentSiteCode,
@@ -60143,14 +60204,15 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                             "effectiveTo": this.newRow.effectiveTo ? this.dateToFrmtDate(this.newRow.effectiveTo) : null,
                             "effectiveFrom": this.newRow.effectiveFrom ? this.dateToFrmtDate(this.newRow.effectiveFrom) : null,
                             "isSmUpdating": this.newRow.srPartNumberStatusPk == 0 ? 'F' : 'T',
-                            "isSmCreating": this.newRow.srPartNumberStatusPk == 0 ? 'T' : 'F'
+                            "isSmCreating": this.newRow.srPartNumberStatusPk == 0 ? 'T' : 'F',
+                            "srPartNumberStatusPk": this.newRow.srPartNumberStatusPk && this.newRow.srPartNumberStatusPk != 0 ? this.newRow.srPartNumberStatusPk : 0
                         };
 
                         this.smPartStatusGridData = this.dataService.savePartStatus(saveRequestDTO).then(function (data) {
                             $log.info('Received: ', data);
                             if (data.message) {
-                                _this8.$state.go('error', { data: data.message });
-                                angular.element('#SmTypeSelect').modal('show');
+                                _this8.warningMessage = data.message;
+                                angular.element('#warningMess').modal('show');
                             } else {
                                 _this8.loadSMPartStatusGrid();
                             }
@@ -60236,7 +60298,8 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                                     "effectiveTo": keys[dataIndex].effectiveTo ? this.dateToFrmtDate(keys[dataIndex].effectiveTo) : null,
                                     "effectiveFrom": keys[dataIndex].effectiveFrom ? this.dateToFrmtDate(keys[dataIndex].effectiveFrom) : null,
                                     "isSmUpdating": 'T',
-                                    "isSmCreating": 'F'
+                                    "isSmCreating": 'F',
+                                    "srPartNumberStatusPk": keys[dataIndex].srPartNumberStatusPk && keys[dataIndex].srPartNumberStatusPk != 0 ? keys[dataIndex].srPartNumberStatusPk : 0
                                 };
                                 this.massUpdateRecords.push(massUpdateRecord);
                             }
@@ -60666,6 +60729,7 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                                 for (var i = 0; i < _this2.comodityCodeList.length; i++) {
                                     if (_this2.comodityCodeList[i].commRefNum == e.newData.commRefNum) {
                                         e.key.commDesc = _this2.comodityCodeList[i].commDesc;
+                                        break;
                                     }
                                 }
                             }
@@ -62638,7 +62702,7 @@ $__System.register('1bd', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1bb', '1bc'
 (function() {
 var define = $__System.amdDefine;
 define("1be", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMSurveyResultsParentId\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div  class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>     \r\n        <div class=\"fixed-footer-button\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-hide=\"vm.isSmViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.loadSurveyResults()\" ng-hide=\"vm.isSmViewOnly\">{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- SurveyResults warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMSurveyResultsParentId\" style=\"margin-bottom: 11%\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div  class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>     \r\n        <div class=\"fixed-footer-button\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-hide=\"vm.isSmViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.loadSurveyResults()\" ng-hide=\"vm.isSmViewOnly\">{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- SurveyResults warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 })();
@@ -65852,9 +65916,10 @@ $__System.register('184', ['3', '4', '5', '12', '13', '4d'], function (_export) 
                         if (this.domain.currentSupplierName != newSup.supplier || this.domain.supplierBusinessUnit != newSup.businessUnit) {
                             this.domain.setCurrentSupplier(newSup);
                             this.domain.setSupplierList(this.deep);
+                            this.domain.setCurrentSiteCode(newSup.siteCode);
                             this.setHeaderInfo(newSup);
                             this.getCurrentSupplierSites(newSup.supplier, newSup.businessUnit).then(function (data) {
-                                _this2.selectSiteCodeByIndex(0, element);
+                                // this.selectSiteCodeByIndex(0, element);
                                 _this2.scope.$broadcast('SUPPLIER_CHANGED');
                             });
                         }
@@ -65902,15 +65967,15 @@ $__System.register('184', ['3', '4', '5', '12', '13', '4d'], function (_export) 
                     value: function setHeaderInfo(smRecord) {
                         var supplierText = '';
 
-                        if (smRecord.supplier != null) {
-                            supplierText = smRecord.supplier + ' - ' + smRecord.supplierName;
-                        }
+                        // if (smRecord.supplier != null) {
+                        //     supplierText = smRecord.supplier + ' - ' + smRecord.supplierName;
+                        // }
 
                         $("#headerMrpStatus").text(smRecord.mrp_Status);
                         $("#headerSuppStatus").text(smRecord.supplierStatus);
                         $("#headerBusinessUnit").text(smRecord.businessUnit);
-                        $("#headerSupplierMaster").text(supplierText);
-                        $("#headerSupplierCode").text(smRecord.siteCode);
+                        // $("#headerSupplierMaster").text(supplierText);
+                        // $("#headerSupplierCode").text(smRecord.siteCode);
                         $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
                     }
                 }, {
@@ -65988,13 +66053,13 @@ $__System.register('184', ['3', '4', '5', '12', '13', '4d'], function (_export) 
                             $log.info('Received: ', data);
                             if (data.data.siteCodeList && data.data.siteCodeList.length > 0) {
                                 _this3.domain.setSiteCodeList(data.data.siteCodeList);
-                                _this3.domain.setCurrentSiteCode(data.data.siteCodeList[0]);
-                                _this3.domain.currentSiteCode = _this3.domain.getCurrentSiteCode();
+                                // this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);
+                                // this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                      
                             } else {
-                                _this3.domain.setSiteCodeList([]);
-                                _this3.domain.setCurrentSiteCode(null);
-                                _this3.domain.currentSiteCode = "";
-                            }
+                                    _this3.domain.setSiteCodeList([]);
+                                    _this3.domain.setCurrentSiteCode(null);
+                                    _this3.domain.currentSiteCode = "";
+                                }
                         });
                     }
                 }, {
