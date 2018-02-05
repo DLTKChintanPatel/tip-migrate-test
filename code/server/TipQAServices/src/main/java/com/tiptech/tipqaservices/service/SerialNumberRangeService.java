@@ -1,6 +1,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import java.util.ArrayList;
@@ -17,30 +18,37 @@ import org.springframework.stereotype.Service;
 public class SerialNumberRangeService {
     private boolean isSuccessful;
     private String errMessage;
- 
+    private Integer messageCode;
+    private String messageText;
+
     public SerialNumberRangeResponseDTO getSerialNumberRange(SerialNumberRangeRequestDTO requestDTO) {
         isSuccessful = true;
         errMessage = "";
-        
+        messageCode = 0;
+        messageText = "";
+
         List<String> serials;
         SerialNumberRangeResponseDTO responseDTO = new SerialNumberRangeResponseDTO();
 
-        if (requestDTO.getSerialPattern().isEmpty()) {
+
+        if (StringHelper.isNullorEmpty(requestDTO.getSerialPattern())) {
             serials = getSerialNoPattern(requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
         } else {
             serials = getSerialWithPattern(requestDTO.getSerialPattern(), requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
         }
-        
+
         if (isSuccessful){
             responseDTO.setSerialNumbers(serials);
         } else {
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             responseDTO.setMessage(errMessage);
+            responseDTO.setMessageCode(messageCode);
+            responseDTO.setMessageText(messageText);
         }
-        
-        return responseDTO;        
+
+        return responseDTO;
     }
-    
+
 
     // Serial Numbers without Pattern
     //
@@ -71,9 +79,10 @@ public class SerialNumberRangeService {
         char s;
 
         // Only 1 SN and no pattern, ignore qty and return the SN
-        if (!startingSn.isEmpty() && endingSn.isEmpty()) {
+//        if (!startingSn.isEmpty() && endingSn.isEmpty()) {
+        if (!StringHelper.isNullorEmpty(startingSn) && StringHelper.isNullorEmpty(endingSn)) {
             serials.add(startingSn);
-        } else if (startingSn.isEmpty() && !endingSn.isEmpty()) {
+        } else if (StringHelper.isNullorEmpty(startingSn) && !StringHelper.isNullorEmpty(endingSn)) {
             serials.add(endingSn);
         } else {
             // We need to figure out ending commonality and create a psuedo pattern to increment numeric
@@ -96,8 +105,9 @@ public class SerialNumberRangeService {
             if (serials.size() != quantity || !lastSn.equals(endingSn)) {
                 serials.clear();
                 isSuccessful = false;
-                errMessage = "Ending Serial Number " + endingSn + " does not match calculated value of " + lastSn;                
-//                serials.add("Ending Serial Number " + endingSn + " does not match calculated value of " + lastSn);
+                messageCode = 1;
+                messageText = lastSn;
+                errMessage = "Ending Serial Number does not match expected value of " + lastSn;
             }
         }
 
@@ -139,24 +149,24 @@ public class SerialNumberRangeService {
         int e = 0;
         boolean intRange = false;
 
-        if (!startingSn.isEmpty() && !serialPatternMatch(snPattern, startingSn)) {
+        if (!StringHelper.isNullorEmpty(startingSn) && !serialPatternMatch(snPattern, startingSn)) {
             isSuccessful = false;
-            errMessage = "Starting Serial: " + startingSn + " does not match pattern " + snPattern;
-//            serials.add("Starting Serial: " + startingSn + " does not match pattern " + snPattern);
+            messageCode = 2;
+            errMessage = "Starting Serial does not match pattern. ";
             return serials;
         }
 
-        if (!endingSn.isEmpty() && !serialPatternMatch(snPattern, endingSn)) {
+        if (!StringHelper.isNullorEmpty(endingSn) && !serialPatternMatch(snPattern, endingSn)) {
             isSuccessful = false;
-            errMessage = "Ending Serial: " + endingSn + " does not match pattern " + snPattern;
-//            serials.add("Ending Serial: " + endingSn + " does not match pattern " + snPattern);
+            messageCode = 3;
+            errMessage = "Ending Serial does not match pattern. ";
             return serials;
         }
 
         // Only 1 SN and pattern passed, ignore qty and return the SN
-        if (!startingSn.isEmpty() && endingSn.isEmpty()) {
+        if (!StringHelper.isNullorEmpty(startingSn) && StringHelper.isNullorEmpty(endingSn)) {
             serials.add(startingSn);
-        } else if (startingSn.isEmpty() && !endingSn.isEmpty()) {
+        } else if (StringHelper.isNullorEmpty(startingSn) && !StringHelper.isNullorEmpty(endingSn)) {
             serials.add(endingSn);
         } else {
             // We need to remove pattern prefix & suffix, and increment remainder
@@ -174,7 +184,7 @@ public class SerialNumberRangeService {
             if ( s > -1) {
                 e = (startingSn.length()- snPattern.length()) + (s + 1); // SN could be longer than pattern, need the offset
                 intRange = true;
-            } else {                
+            } else {
                 Matcher matcher = Pattern.compile("[\\^#]").matcher(snPattern);
                 while (matcher.find()) {
                     s = (s > -1) ? Integer.min(s, matcher.start()) : matcher.start();
@@ -191,8 +201,9 @@ public class SerialNumberRangeService {
             if (serials.size() != quantity || !lastSn.equals(endingSn)) {
                 serials.clear();
                 isSuccessful = false;
-                errMessage = "Ending Serial: " + endingSn + " does not match expected value of " + lastSn;                
-//                serials.add("Ending Serial Number " + endingSn + " does not match calculated value of " + lastSn);
+                messageCode = 1;
+                messageText = lastSn;
+                errMessage = "Ending Serial Number does not match expected value of " + lastSn;
             }
         }
 
@@ -285,5 +296,5 @@ public class SerialNumberRangeService {
             return String.valueOf(cars);
         }
     }
-    
+
 }

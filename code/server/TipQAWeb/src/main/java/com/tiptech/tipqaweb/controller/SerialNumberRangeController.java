@@ -34,6 +34,6 @@ public class SerialNumberRangeController {
             response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
-    }    
-    
+    }
+
 }
