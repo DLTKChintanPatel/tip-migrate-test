@@ -70,6 +70,26 @@ class SmProcessCapabilityController extends SupplierMasterController {
             self.loadProcessCapabilities();    
         }); 
 
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmProcessViewOnly = !self.userCanEdit;
+                if ( self.isSmProcessViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.gridCanEdit = true;
+                }
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            self.loadProcessCapabilities();    
+        }); 
+
     }
 
     activate() {

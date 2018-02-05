@@ -1879,7 +1879,7 @@ class DataService {
     }
 
     getPartNumberList(params){
-        return this.doPut('find/partNumberList', params, true);
+        return this.doPut('find/partNumberList', params);
     }
 
     /**Part Certification---End */

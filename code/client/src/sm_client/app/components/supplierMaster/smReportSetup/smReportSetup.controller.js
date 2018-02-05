@@ -66,6 +66,38 @@ class SmReportSetupController extends SupplierMasterController {
         }
 
         var self = this;
+        $scope.$on('SUPPLIER_CHANGED', (event) => {
+            $log.info("smReportSetup SUPPLIER_CHANGED");
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.setReportViewOnly = !self.userCanEdit;
+                if ( self.setReportViewOnly ) {
+                    self.setScreenViewOnly();
+                }
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            let vendorReportSetupRequestDTO = {
+                businessUnit: self.domain.supplierBusinessUnit,
+                siteCode: self.domain.currentSiteCode,
+                supplierNumber: self.domain.currentSupplierNumber,
+                rStatus: "A"
+            };
+            self.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
+                .then(data => {
+                    self.smRecord = data.data;
+                    self.smRecord.isSmUpdating = "T";
+                    self.smRecord.isSmCreating = "F";
+                    self.smRecord.isCommentsRevised = "F";
+                    self.lookupCodes.alertUseRate = self.smRecord.alertUseRate;
+                    self.loadUILayout();
+                });
+        });
+
         $scope.$on('SITE_CODE_CHANGED', (event) => {
             $log.info("smReportSetup SITE_CODE_CHANGED");
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {

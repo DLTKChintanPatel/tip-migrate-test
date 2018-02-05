@@ -83,6 +83,30 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             
             self.loadSMAssociatedSubtiersGrid();
         });
+
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmAssocSubViewOnly = (!self.userCanEdit || !self.domain.currentSiteCode);
+                if ( self.isSmAssocSubViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.smAssociatedSubtiersgridCanEdit = true;
+                }
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            
+            self.loadSMAssociatedSubtiersGrid();
+        });
     }
     
   getListGridConfig(vari){

@@ -66,6 +66,28 @@ class SmStatusUpdateController extends SupplierMasterController {
                 self.loadSupplierStatus();                
             }
         });
+
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmStatusUpdateViewOnly = !self.userCanEdit;
+                if ( self.isSmStatusUpdateViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    this.gridCanEdit = true;
+                }
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            if(self.suppliermasterSelectedRow){
+                self.loadSupplierStatus();                
+            }
+        });
         this.applyMenuItemAccess();     
     }
     

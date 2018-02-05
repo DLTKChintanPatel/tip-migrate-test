@@ -63,7 +63,26 @@ class SmGeneralController extends SupplierMasterController {
                         self.$state.go(self.stateName, {}, {reload: self.stateName});
                     }
                 }
-            });  
+        });  
+
+        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+                self.loadGVendor();  
+                self.loadSMGeneralData();
+                if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                    self.domain.setSupplierReadOnly(true);
+                    self.setScreenViewOnly();
+                } else {
+                    self.domain.setSupplierReadOnly(false);
+                    self.isSmGeneralViewOnly = !self.userCanEdit;
+                    if ( self.isSmGeneralViewOnly ) {
+                        self.setScreenViewOnly();
+                    }
+                    if ( self.domain.rwChange ) {
+                        self.$state.go(self.stateName, {}, {reload: self.stateName});
+                    }
+                }
+        }); 
         
     }
     

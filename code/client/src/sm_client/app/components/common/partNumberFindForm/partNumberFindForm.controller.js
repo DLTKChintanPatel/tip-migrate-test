@@ -30,7 +30,7 @@ class PartNumberFindFormController{
     }
 
     findPartNumbers(){
-        
+        openTab(event, 'findPartNumberQueryResult')
         this.partNumberQueryListGridData = [];
         let params ={
             partNumber: this.findForm.partNumber ? (this.findForm.partNumber).toUpperCase() : this.findForm.partNumber,
@@ -53,7 +53,7 @@ class PartNumberFindFormController{
                 angular.element('#warningMess').modal('show');
             }
             else{
-                openTab(event, 'findPartNumberQueryResult')
+                
                 this.partNumberQueryListGridData = data.data.gItemMasterList;
             }
         });

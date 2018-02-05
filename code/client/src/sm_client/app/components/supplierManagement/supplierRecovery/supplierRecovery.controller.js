@@ -55,8 +55,17 @@ class SupplierRecoveryController extends SupplierManagementController{
 
         //If user open screen from supplier master then hide header and query fields
         if(this.currentState === "app.suppliermaster.smsupplierrecovery"){
+            let self = this;
             this.isFromSupplierMaster = true;
             this.createParamsAndLoadData();
+            $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+                self.createParamsAndLoadData();
+            });
+
+            $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+                self.createParamsAndLoadData();
+            });
+
         }else{
             this.isFromSupplierMaster = false;
             var params = {

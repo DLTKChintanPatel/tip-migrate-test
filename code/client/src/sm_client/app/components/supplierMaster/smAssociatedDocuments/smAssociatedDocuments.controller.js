@@ -67,6 +67,31 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             self.loadSMAssociatedDocumentsGrid();
         });
 
+        $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+            //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmAssocViewOnly = !self.userCanEdit;
+                if ( self.isSmAssocViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.gridCanEdit = true;
+                }
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            self.loadSMAssociatedDocumentsGrid();
+        });
+
+
+
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
         this.loadSMAssociatedDocumentsGrid();
         this.gridCanEdit = this.userData.allowDenyMap['DMTypesCreate'].includes('DM'); //.contains('DM')?true:false;  

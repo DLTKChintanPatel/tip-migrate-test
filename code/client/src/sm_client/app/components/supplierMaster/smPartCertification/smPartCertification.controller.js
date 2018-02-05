@@ -72,6 +72,32 @@ class SmListController extends SupplierMasterController {
                 self.loadSupplierCertification();
             }
         });
+
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmPartCertiViewOnly = !self.userCanEdit;
+                if ( self.isSmPartCertiViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.gridCanEdit = true;
+                }
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            
+            if(self.suppliermasterSelectedRow){
+                self.loadSupplierCertification();
+            }
+        });
         this.applyMenuItemAccess();
 
     }
