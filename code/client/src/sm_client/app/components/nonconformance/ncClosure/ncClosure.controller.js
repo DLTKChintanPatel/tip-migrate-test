@@ -3,6 +3,7 @@ import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class ncClosureController extends NonconformanceController {
     constructor(ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -776,7 +777,7 @@ class ncClosureController extends NonconformanceController {
     getDefaultContacts() {
         let params = {
             "supplier": this.ncRecord.ncSupplier,
-            "siteCode": this.ncRecord.siteCode,
+            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode)? 'N/A' : this.ncRecord.siteCode,
             "businessUnit": this.ncRecord.businessUnit
         }
         this.dataService.getSupplierDefaultContacts(params).then(data =>{
@@ -801,7 +802,7 @@ class ncClosureController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
             } else if ( this.ncType.reasCmntPrmpt == 'T' ) {
                 angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this);
+                openReassignModal(this.ncType, this, "NC");
             }
          }
          else{

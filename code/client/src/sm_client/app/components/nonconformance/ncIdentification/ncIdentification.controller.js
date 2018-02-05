@@ -271,7 +271,7 @@ class NcIdentificationController extends NonconformanceController {
     getDefaultContacts() {
         let params = {
             "supplier": this.ncRecord.ncSupplier,
-            "siteCode": this.ncRecord.siteCode,
+            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode)? 'N/A' : this.ncRecord.siteCode,
             "businessUnit": this.ncRecord.businessUnit
         }
         this.dataService.getSupplierDefaultContacts(params).then(data =>{

@@ -4,6 +4,7 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class ncDispositionController extends NonconformanceController {
     constructor(ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -590,7 +591,7 @@ class ncDispositionController extends NonconformanceController {
     getDefaultContacts() {
         let params = {
             "supplier": this.ncRecord.ncSupplier,
-            "siteCode": this.ncRecord.siteCode,
+            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode)? 'N/A' : this.ncRecord.siteCode,
             "businessUnit": this.ncRecord.businessUnit
         }
         this.dataService.getSupplierDefaultContacts(params).then(data =>{
@@ -615,7 +616,7 @@ class ncDispositionController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
             } else if ( this.ncType.reasCmntPrmpt == 'T' ) {
                 angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this);
+                openReassignModal(this.ncType, this, "NC");
             }
         }
         else{
