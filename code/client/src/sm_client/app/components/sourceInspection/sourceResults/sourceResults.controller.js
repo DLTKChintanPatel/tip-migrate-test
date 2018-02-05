@@ -1756,7 +1756,7 @@ class SourceResultsController extends SourceInspectionController {
             gridSelectRows(this.sourceResultsGridContainer, e.key, false);
             //e.component.selectRows(e.key, false);
             //e.component.selectRowsByIndexes(e.component.getRowIndexByKey(e.key));
-            self.warningMessage = "";
+            // self.warningMessage = "";
             let rowData = e.data;
             if (rowData.skillLevel) {
                 if (rowData.skillLevel != "") {

@@ -65,7 +65,7 @@
                                 </div>
                                 <div ng-show="vm.invalidSupplier" class="alert alert-danger">
                                     <strong>{{vm.vari[0].SUPPLIER_REQUIRED}}</strong>
-                                </div>
+                            </div>
                             </div>
                             <div class="col-sm-12" ng-show="vm.userData.businessUnitObj.activateSupplierBySiteCode == 'T'">
                                 <div class="col-sm-4">
@@ -73,7 +73,7 @@
                                 </div>
                                 <div class="col-sm-8" ng-if="!vm.internalUser">
                                     <div ng-if="vm.supplierLength == 1">
-                                        <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList" ng-change="vm.getDefaultContacts()"></select> 
+                                        <input  type="text" class="form-control" ng-model="vm.siteCode"> 
                                         <br/>
                                     </div>
                                     <div ng-if="vm.supplierLength > 1">
@@ -88,7 +88,7 @@
                                 </div>
                                 <div ng-show="vm.invalidSiteCode" class="alert alert-danger">
                                     <strong>{{vm.vari[0].SITECODE_REQUIRED}}</strong>
-                                </div>
+                            </div>
                             </div>
                             <div class="col-sm-12">
                                 <div class="col-sm-4">
@@ -197,11 +197,11 @@
                             <div class="col-sm-12" ng-if="vm.invalidContacts">
                                 <div class="alert alert-danger">
                                     <strong>{{vm.vari[0].NO_INTERNAL_CONTACTS}}</strong>
-                                </div>
-                                <div><button type="button" class="btn btn-primary"  ng-attr-title="{{vm.lang.OK }}" ng-click="vm.clearContactsWarning()"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button></div>
-                            </div>
                         </div>
+                                <div><button type="button" class="btn btn-primary"  ng-attr-title="{{vm.lang.OK }}" ng-click="vm.clearContactsWarning()"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button></div>
                     </div>
+                </div>
+            </div>
                 </div>
             </div>
         <div>
@@ -213,7 +213,7 @@
         </div>
         </div>
     </div>
-</div> 
+</div>  
 
 <div class="modal fade" id="modalWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index: 2010;">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
