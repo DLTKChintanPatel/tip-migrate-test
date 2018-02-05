@@ -142,5 +142,5 @@ public class AuditIdentificationResponseDTO extends BaseDTO{
         this.fracasIdentifierList = fracasIdentifierList;
     }
 
-    
+
 }

@@ -18,12 +18,16 @@
 	<parameter name="auditDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="auditRowsDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="auditResultDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="processCodeListDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="commodityCodeListDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="partGroupListDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="partNumberListDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true">
 		<groupHeader>
-			<band height="115">
+			<band height="262">
 				<textField>
 					<reportElement positionType="Float" mode="Opaque" x="0" y="10" width="556" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315">
 						<printWhenExpression><![CDATA[new Boolean($P{auditDataSource} != null)]]></printWhenExpression>
@@ -44,7 +48,7 @@
 					<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
 				</subreport>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="1" y="44" width="555" height="15" backcolor="#A1A1A1" uuid="13ddce11-4549-4654-90a7-2e11d451d8ad">
+					<reportElement positionType="Float" mode="Opaque" x="1" y="180" width="555" height="15" backcolor="#A1A1A1" uuid="13ddce11-4549-4654-90a7-2e11d451d8ad">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[new Boolean($P{auditRowsDataSource} != null)]]></printWhenExpression>
 					</reportElement>
@@ -54,7 +58,7 @@
 					<textFieldExpression><![CDATA["Audit Criteria"]]></textFieldExpression>
 				</textField>
 				<subreport overflowType="Stretch">
-					<reportElement positionType="Float" x="1" y="59" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+					<reportElement positionType="Float" x="0" y="200" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
@@ -74,7 +78,7 @@
 					<subreportExpression><![CDATA["amTabsSubreport.jasper"]]></subreportExpression>
 				</subreport>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="1" y="79" width="555" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
+					<reportElement positionType="Float" mode="Opaque" x="0" y="220" width="555" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[new Boolean($P{auditResultDataSource} != null)]]></printWhenExpression>
@@ -84,15 +88,75 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Audit Results"]]></textFieldExpression>
 				</textField>
-				<subreport>
-					<reportElement positionType="Float" x="1" y="94" width="553" height="19" uuid="69740ce5-2ef9-425b-a553-df34b249708e">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<textField>
+					<reportElement positionType="Float" mode="Opaque" x="0" y="44" width="556" height="15" backcolor="#A1A1A1" uuid="54596af6-88fa-4f8f-b2e5-54a9782e175e">
+						<printWhenExpression><![CDATA[new Boolean($P{processCodeListDataSource} != null)]]></printWhenExpression>
 					</reportElement>
-					<subreportParameter name="auditDataSource">
-						<subreportParameterExpression><![CDATA[$P{auditDataSource}]]></subreportParameterExpression>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Process Code List"]]></textFieldExpression>
+				</textField>
+				<subreport>
+					<reportElement positionType="Float" x="0" y="59" width="556" height="17" uuid="daafda43-c4cb-430a-bfb3-181ae15f2753"/>
+					<dataSourceExpression><![CDATA[$P{processCodeListDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["processCodeGridSubreport.jasper"]]></subreportExpression>
+				</subreport>
+				<textField>
+					<reportElement positionType="Float" mode="Opaque" x="0" y="76" width="556" height="15" backcolor="#A1A1A1" uuid="f815f7de-a414-4469-affe-c33e98e8aa68">
+						<printWhenExpression><![CDATA[new Boolean($P{commodityCodeListDataSource} != null)]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Commodity Code List"]]></textFieldExpression>
+				</textField>
+				<subreport>
+					<reportElement positionType="Float" x="0" y="91" width="556" height="17" uuid="c411e936-ea53-41cb-91aa-c474c229996e"/>
+					<dataSourceExpression><![CDATA[$P{commodityCodeListDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["commodityCodeGridSubreport.jasper"]]></subreportExpression>
+				</subreport>
+				<textField>
+					<reportElement positionType="Float" mode="Opaque" x="0" y="110" width="556" height="15" backcolor="#A1A1A1" uuid="f06d193f-e712-4b96-9896-b8ba4df2078e">
+						<printWhenExpression><![CDATA[new Boolean($P{partGroupListDataSource} != null)]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Part Group"]]></textFieldExpression>
+				</textField>
+				<subreport>
+					<reportElement positionType="Float" x="0" y="125" width="556" height="17" uuid="469d578d-1337-4093-b705-d2312a0d1e9d"/>
+					<dataSourceExpression><![CDATA[$P{partGroupListDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["partGroupGridSubreport.jasper"]]></subreportExpression>
+				</subreport>
+				<textField>
+					<reportElement positionType="Float" mode="Opaque" x="0" y="142" width="556" height="15" backcolor="#A1A1A1" uuid="22363709-e25b-4d01-b4f6-d181cb2e6a94">
+						<printWhenExpression><![CDATA[new Boolean($P{partNumberListDataSource} != null)]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Part Number"]]></textFieldExpression>
+				</textField>
+				<subreport>
+					<reportElement positionType="Float" x="0" y="157" width="556" height="17" uuid="c99351d6-585e-4e81-a458-a750462bca89"/>
+					<dataSourceExpression><![CDATA[$P{partNumberListDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["partNumberListGridSubreport.jasper"]]></subreportExpression>
+				</subreport>
+				<subreport overflowType="Stretch">
+					<reportElement positionType="Float" x="1" y="240" width="555" height="20" uuid="7021698b-1231-440c-93c3-f53124b230fa">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<subreportParameter name="descriptionLabel1">
+						<subreportParameterExpression><![CDATA["Auditor's Remarks"]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="attachmentLabel1">
+						<subreportParameterExpression><![CDATA["Attachments"]]></subreportParameterExpression>
 					</subreportParameter>
 					<dataSourceExpression><![CDATA[$P{auditResultDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
+					<subreportExpression><![CDATA["amTabsSubreport.jasper"]]></subreportExpression>
 				</subreport>
 			</band>
 		</groupHeader>
@@ -133,12 +197,12 @@
 					<textFieldExpression><![CDATA["Audit Type"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="81" y="2" width="49" height="21" uuid="fd99e35e-938c-49cf-a86a-571a4a45aa00"/>
+					<reportElement x="81" y="0" width="69" height="23" uuid="fd99e35e-938c-49cf-a86a-571a4a45aa00"/>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{auditType}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="341" y="3" width="20" height="21" uuid="167f687a-25be-4273-b99b-a4c371c433ec"/>
+					<reportElement x="341" y="1" width="20" height="21" uuid="167f687a-25be-4273-b99b-a4c371c433ec"/>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{status}]]></textFieldExpression>
 				</textField>
@@ -151,7 +215,7 @@
 				</textField>
 				<textField>
 					<reportElement x="470" y="1" width="80" height="21" uuid="49f86f72-21d7-482c-9a0d-4e9cac6dae4e"/>
-					<textElement verticalAlignment="Middle"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{businessUnit}]]></textFieldExpression>
 				</textField>
 				<textField>
@@ -162,14 +226,14 @@
 					<textFieldExpression><![CDATA["Business Unit"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="141" y="1" width="50" height="21" uuid="f6ccf1db-bba1-49f5-8620-1b640f3c496f"/>
+					<reportElement x="161" y="1" width="50" height="21" uuid="f6ccf1db-bba1-49f5-8620-1b640f3c496f"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font isBold="true" pdfFontName="Helvetica-Bold"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Sequence"]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="201" y="2" width="70" height="21" uuid="698712da-29a1-4418-b867-b9cd1bcb878f"/>
+					<reportElement x="221" y="1" width="49" height="21" uuid="698712da-29a1-4418-b867-b9cd1bcb878f"/>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$P{sequence}]]></textFieldExpression>
 				</textField>
