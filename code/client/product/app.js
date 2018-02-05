@@ -60539,7 +60539,6 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                     this.smCommodityService = smCommodityService;
                     this.smCommodityGridContainer = 'smCommodityGridContainer';
                     this.smCommodityGenericName = this.enums.SUPPLIER_MASTER_COMMODITY_GENERIC_NAME;
-                    this.userData = this.dataService.getUser().getUserData();
                     this.scope = {};
                     this.smLineItem = {};
                     this.currentIndex = 0;
@@ -60691,6 +60690,11 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                                         valueExpr: 'commRefNum',
                                         displayExpr: 'commRefNum'
                                     };
+                                    col.validationRules = [{
+                                        type: "custom",
+                                        context: self1,
+                                        validationCallback: self1.checkDupCommCode
+                                    }];
                                 }
                             });
                         };
@@ -60727,6 +60731,25 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                             return getToolBarConfig(e, _this2, _this2.smCommodityGridContainer, _this2.smCommodityGenericName, _this2.gridConfigList, _this2.vari[0]);
                         };
                         return gridConfig;
+                    }
+                }, {
+                    key: 'checkDupCommCode',
+                    value: function checkDupCommCode(params) {
+                        $log.info("checkDupCommCode: " + params.value);
+                        if (!params.value) {
+                            return true;
+                        }
+                        $log.info("smCommodityGridData len = " + params.rule.context.smCommodityGridData.length);
+                        var self = this;
+                        var hasVal = params.rule.context.smCommodityGridData.some(function (element, index, array) {
+                            return element.commRefNum == params.value;
+                        });
+                        if (hasVal) {
+                            params.rule.message = params.rule.context.vari[0].DUPLICATE_COMM_CODE;
+                            return false;
+                        } else {
+                            return true;
+                        }
                     }
                 }, {
                     key: 'loadCommCodeList',
@@ -60796,10 +60819,11 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                         };
                         this.smCommodityGridData = this.dataService.getCommodityStatusList(commodityRequestDTO).then(function (data) {
                             $log.info('Received: ', data);
-                            if (data.message) {
-                                _this6.$state.go('error', { data: data.message });
+                            if (data.data.message) {
+                                _this6.$state.go('error', { data: data.data.message });
                             } else {
                                 _this6.smCommodityGridData = data.data.commodityStatusResponseDTO;
+                                $log.info("smCommodityGridData len = " + _this6.smCommodityGridData.length);
                                 _this6.originalCommodityGridData = angular.copy(_this6.smCommodityGridData);
                             }
                         });
