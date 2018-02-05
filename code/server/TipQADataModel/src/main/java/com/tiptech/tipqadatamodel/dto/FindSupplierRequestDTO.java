@@ -37,6 +37,7 @@ public class FindSupplierRequestDTO {
     private String mfgOnly;
     private String parentSupplierId;
     private String businessUnit;
+    private String subtierType;
 
     public String getSupplier() {
         return supplier;
@@ -172,6 +173,14 @@ public class FindSupplierRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getSubtierType() {
+        return subtierType;
+    }
+
+    public void setSubtierType(String subtierType) {
+        this.subtierType = subtierType;
     }
     
     
