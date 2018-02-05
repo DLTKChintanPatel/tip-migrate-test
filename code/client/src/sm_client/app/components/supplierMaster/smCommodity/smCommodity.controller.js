@@ -15,7 +15,6 @@ class SmCommodityController extends SupplierMasterController {
         this.smCommodityService = smCommodityService;
         this.smCommodityGridContainer = 'smCommodityGridContainer';
         this.smCommodityGenericName = this.enums.SUPPLIER_MASTER_COMMODITY_GENERIC_NAME;
-        this.userData = this.dataService.getUser().getUserData();
         this.scope = {};
         this.smLineItem = {};
         this.currentIndex = 0;
@@ -160,7 +159,12 @@ activate() {
                         dataSource: self1.comodityCodeList,
                         valueExpr: 'commRefNum',
                         displayExpr: 'commRefNum'
-                    }
+                    };
+                    col.validationRules = [{ 
+                            type: "custom", 
+                            context: self1,
+                            validationCallback: self1.checkDupCommCode
+                        }];
                 }
             });
         } 
@@ -197,6 +201,24 @@ activate() {
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smCommodityGridContainer, this.smCommodityGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smCommodityGridContainer, this.smCommodityGenericName, this.gridConfigList, this.vari[0]);        
         return gridConfig;   
+    }
+
+    checkDupCommCode(params) {
+        $log.info("checkDupCommCode: " + params.value);
+        if ( !params.value ) {
+            return true;
+        }
+        $log.info("smCommodityGridData len = " + params.rule.context.smCommodityGridData.length);
+        let self = this;
+        let hasVal = params.rule.context.smCommodityGridData.some(function(element, index, array){
+            return element.commRefNum == params.value
+        });
+        if ( hasVal ) {
+            params.rule.message = params.rule.context.vari[0].DUPLICATE_COMM_CODE;
+            return false;
+        } else {
+            return true;
+        }
     }
 
     loadCommCodeList() {
@@ -256,18 +278,18 @@ activate() {
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
         };
-            this.smCommodityGridData = this.dataService.getCommodityStatusList(commodityRequestDTO)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                }else{
-                    this.smCommodityGridData = data.data.commodityStatusResponseDTO;
-                    this.originalCommodityGridData = angular.copy(this.smCommodityGridData)
+        this.smCommodityGridData = this.dataService.getCommodityStatusList(commodityRequestDTO)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.data.message) {
+                this.$state.go('error', { data: data.data.message });                    
+            }else{
+                this.smCommodityGridData = data.data.commodityStatusResponseDTO;
+                $log.info("smCommodityGridData len = " + this.smCommodityGridData.length);
+                this.originalCommodityGridData = angular.copy(this.smCommodityGridData)
             }
-            });    
-
-}
+        });    
+    }
 
     //**Get all the data to process CA and store into domain for use in another tabs*/
     getSM(rowData){
@@ -401,7 +423,7 @@ activate() {
         this.massUpdateRecords = [];
             let dataGrid = getGridInstance(this.smCommodityGridContainer);
             let keys = this.smCommodityGridData;
-            if (keys.length > 0){
+            if (keys.length > 0) {
                 for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
                     let massUpdateRecord = 
                     {
