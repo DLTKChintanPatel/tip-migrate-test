@@ -33,6 +33,9 @@ class ncClosureController extends NonconformanceController {
         this.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
         this.defaultContacts = [];
+        this.traceGridData = [];
+        this.assignGridData =[];
+
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
@@ -874,8 +877,8 @@ class ncClosureController extends NonconformanceController {
 
     allocatedDeallocate() {
         angular.element("#allocateDeallocate").modal('show');
-        // this.loadTraceGridWithData();
-        // this.loadAssignGridWithData();
+        this.traceGridConfig = this.getTraceGridConfig();
+        this.assignGridConfig = this.getAssignGridConfig();
     }
 
     closeAllocateDeallocate() {
@@ -915,10 +918,7 @@ class ncClosureController extends NonconformanceController {
     getTraceGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncClosureService.getTraceGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {
-        }
+        gridConfig['height'] = 200;
         gridConfig['scrolling'] = {
             mode: 'infinte'
         }
@@ -927,6 +927,7 @@ class ncClosureController extends NonconformanceController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClickForTrace', e);
+            this.setDataToGlobalVar(e)
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
@@ -941,19 +942,11 @@ class ncClosureController extends NonconformanceController {
         return gridConfig;
     }
 
-    loadTraceGridWithData() {
-        this.traceGridConfig = this.getTraceGridConfig();
-        this.traceGridData = [];
-    }
-
     /* Assign grid */
     getAssignGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncClosureService.getAssignGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {
-        }
+        gridConfig['height'] = 200;
         gridConfig['scrolling'] = {
             mode: 'infinte'
         }
@@ -962,6 +955,7 @@ class ncClosureController extends NonconformanceController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClickForAssign', e);
+            this.setDataToGlobalVar(e)
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
@@ -976,14 +970,7 @@ class ncClosureController extends NonconformanceController {
         return gridConfig;
     }
 
-    /* move Tracebility between two grids */
-    loadAssignGridWithData() {
-        this.assignGridConfig = this.getAssignGridConfig();
-        this.assignGridData = [];
-    }
-
     setDataToGlobalVar(e) {
-
         this.moveData = e.component.getSelectedRowsData()
         this.eventObjFor = e
     }
@@ -997,7 +984,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace) {
-        this.loadTraceGridWithData();
+        this.traceGridData = [];
         if (ncSerialMasterListBasedOnLetterForTrace) {
             for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
                 let element = {
@@ -1017,7 +1004,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign) {
-        this.loadAssignGridWithData();
+        this.assignGridData = [];
         if (ncSerialMasterListBasedOnLetterForAssign) {
             for (var i = 0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
                 let element = {

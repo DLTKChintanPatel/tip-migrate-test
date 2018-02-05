@@ -17,6 +17,7 @@ class SourceListController extends SourceInspectionController {
         this.queryButton = false;
         this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.defaultContacts = [];
         if (this.vari) {
             //    $log.info("this.vari", this.vari );
             this.sourceListGridConfig = this.listGridConfig(this.vari);
@@ -28,7 +29,6 @@ class SourceListController extends SourceInspectionController {
             });
         }
         this.sourceListgridCanEdit = this.gridCanEdit;
-        this.userData = this.dataService.getUser().getUserData();
         this.poNumber = null;
         this.poLineNumber = null;
         this.siPoPartNumber = null;       
@@ -55,6 +55,8 @@ class SourceListController extends SourceInspectionController {
             autoLoad: true,
             ctx: this
         };
+
+        this.lang = this.vari[0];
 
         var self = this;
         //this.loadSIListGrid();
@@ -198,7 +200,9 @@ class SourceListController extends SourceInspectionController {
                     }
                     if(this.siConfigData.appliesToSiMan == "F"){
                         this.disManDropDown = true;
-                    }        
+                    }
+                    this.internalContact = this.userData.loginId; 
+
                     $log.info('RESULTS: ', this.siConfigData);
                     angular.element('#siCreate').modal('show');   
                 }         
@@ -260,10 +264,50 @@ class SourceListController extends SourceInspectionController {
 
     }
 
-    getInternalContact(){
-        this.intContact = this.domain.getVendorDetail();
-        this.internalContact = this.intContact.contact1; // TODO Need to changeb the field(Internal Contact)
-        
+    getDefaultContacts() {
+        this.invalidSiteCode = false;
+        let params = {
+            "supplier": this.supplier,
+            "siteCode": this.siteCode,
+            "businessUnit": this.userData.businessUnit
+        }
+        this.dataService.getSupplierDefaultContacts(params).then(data =>{
+            if (data.data.message){
+                //
+            } else {
+                if ( data.data.contactList.length > 0 ) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if ( data.data.contactList[1] ) {
+                        this.defaultContacts[1] = data.data.contactList[1];
+                    }
+                }
+            }
+        });
+    }
+
+    getInternalContact() {
+        this.warningMessage = "";
+        if ( !this.supplier ) {
+            this.invalidSupplier = true;
+        } else if ( !this.siteCode ) {
+            if ( this.supplierLength == 1 && this.siteCodeList.length > 0 ) {
+                this.invalidSiteCode = true;
+            }
+            if ( this.supplierLength > 1 && this.userData.supplierSiteCodeMap[this.supplier].length > 0 ) {
+                this.invalidSiteCode = true;
+            }
+        } else {
+            if ( this.defaultContacts.length == 0 ) {
+                this.warningMessage = this.lang.NO_INTERNAL_CONTACTS;
+                angular.element("#modalWarn").modal('show');
+            } else  {
+                angular.element("#reassignModel").modal('show');
+            }
+        }
+    }
+
+    populateInternalContact() {
+        this.internalContact = this.newWhoResp;
     }
 
     // countAvailableQty(){    
@@ -294,7 +338,7 @@ class SourceListController extends SourceInspectionController {
     //     }
     // }
          
-    cancleSI(){
+    cancelSI(){
        this.clearModelFields();
     }
 
@@ -330,7 +374,7 @@ class SourceListController extends SourceInspectionController {
                         // this.$state.go('error', { data: data.message });              
                 }else {
                     if(data.isSuccess){
-                        angular.element('#siCreate').modal('hide');
+                        angular.element("#siCreate").modal('hide');
                         this.domain.setSIRecord(data);
                         this.clearModelFields();
                         this.identificationOnCreate();
@@ -437,9 +481,11 @@ class SourceListController extends SourceInspectionController {
     updateSiteCode(){
         if(this.userData.restrictSupplier){
             this.siteCodeList = [];
+            this.defaultContacts = [];
             for (var i in this.userData.supplierSiteCodeMap[this.supplier]) {
                 this.siteCodeList.push(this.userData.supplierSiteCodeMap[this.supplier][i]);
             }
+            this.invalidSupplier = false;
         }
         else{
             this.validateSupplierAndGetSiteCodes()

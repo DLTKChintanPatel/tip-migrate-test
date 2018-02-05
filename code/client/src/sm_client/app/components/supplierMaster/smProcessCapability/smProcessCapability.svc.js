@@ -120,13 +120,6 @@ class smProcessCapabilityService {
                 dataField: 'addDate',
                 caption: lang.DATE_REVISED
             },
-            {          
-                allowEditing: false,
-                cssClass: 'readonly',  
-                alignment: 'center',
-                dataField: 'hostOrganization',
-                caption: lang.HOST_ORGANIZATION
-            },
             {            
                 allowEditing: false,
                 cssClass: 'readonly',

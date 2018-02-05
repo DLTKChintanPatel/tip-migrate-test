@@ -54,7 +54,7 @@
                                         <br/>
                                     </div> 
                                     <div ng-if="vm.supplierLength > 1">
-                                        <select class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers"></select>
+                                        <select class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers" ng-change="vm.updateSiteCode()"></select>
                                         <br/>
                                     </div>  
                                 </div>    
@@ -63,6 +63,9 @@
                                     <input type="text" ng-model="vm.supplier" class="form-control" ng-change="vm.updateSiteCode()"/><span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                                     <br/>
                                 </div>
+                                <div ng-show="vm.invalidSupplier" class="alert alert-danger">
+                                    <strong>{{vm.vari[0].SUPPLIER_REQUIRED}}</strong>
+                            </div>
                             </div>
                             <div class="col-sm-12" ng-show="vm.userData.businessUnitObj.activateSupplierBySiteCode == 'T'">
                                 <div class="col-sm-4">
@@ -74,15 +77,18 @@
                                         <br/>
                                     </div>
                                     <div ng-if="vm.supplierLength > 1">
-                                        <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]"></select>
+                                        <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]" ng-change="vm.getDefaultContacts()"></select>
                                         <br/>
                                     </div>
                                 </div>
                                 <div class="col-sm-8" ng-if="vm.internalUser">    
-                                    <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList"></select> 
+                                    <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList" ng-change="vm.getDefaultContacts()"></select> 
                                     <!-- <input type="text"  ng-value="vm.userData.restrictSupplierSite" class="form-control" disabled> -->
                                     <br/>
                                 </div>
+                                <div ng-show="vm.invalidSiteCode" class="alert alert-danger">
+                                    <strong>{{vm.vari[0].SITECODE_REQUIRED}}</strong>
+                            </div>
                             </div>
                             <div class="col-sm-12">
                                 <div class="col-sm-4">
@@ -188,20 +194,65 @@
                                     <input type="text"  ng-model="vm.internalContact" class="form-control" maxlength="8">
                                 </div>
                             </div>
+                            <div class="col-sm-12" ng-if="vm.invalidContacts">
+                                <div class="alert alert-danger">
+                                    <strong>{{vm.vari[0].NO_INTERNAL_CONTACTS}}</strong>
                         </div>
+                                <div><button type="button" class="btn btn-primary"  ng-attr-title="{{vm.lang.OK }}" ng-click="vm.clearContactsWarning()"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button></div>
                     </div>
+                </div>
+            </div>
                 </div>
             </div>
         <div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" ng-click="vm.getInternalContact()">{{vm.vari[0].ASSI_INT_CONT}}</button>
+                <button type="button" class="btn-sm" ng-if="!vm.internalUser" ng-click="vm.getInternalContact()">{{vm.vari[0].ASSI_INT_CONT}}</button>
                 <button type="button" class="btn-sm btn-primary" ng-click="vm.siCreate()" ng-disabled="vm.invalidInput">{{vm.vari[0].CREATE_SI}}</button>
-                <button type="button" class="btn-sm" ng-click="vm.cancleSI()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm" ng-click="vm.cancelSI()" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
         </div>
     </div>
 </div>  
+
+<div class="modal fade" id="modalWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index: 2010;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pick from internal contacts -->
+<div class="modal" id="reassignModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index: 2000;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.DOC_REASSIGNMENTS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="col-sm-4 "> 
+                    <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
+                </div>
+                <div class="col-sm-8 has-feedback"> 
+                    <select ng-model="vm.newWhoResp" class="form-control" ng-options="who.id as who.name for who in vm.defaultContacts"></select>
+                </div>
+            </div>
+            <div>
+                <span><p> </p></span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.lang.CANCEL }}" data-dismiss="modal" style="z-index: 2000;"><div class="fixed-length" style="width: 55px;">{{ vm.lang.CANCEL }}</div></button>                    
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.lang.OK }}" ng-click="vm.populateInternalContact()" data-dismiss="modal" style="z-index: 2000;"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Supplier Find Form -->
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>

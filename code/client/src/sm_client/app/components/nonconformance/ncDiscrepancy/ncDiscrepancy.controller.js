@@ -40,6 +40,9 @@ class ncDiscrepancyController extends NonconformanceController {
         this.userClikedOkayForNcDescWarning =[]
         this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         this.defaultContacts = [];
+        this.traceGridData = [];
+        this.assignGridData = [];
+
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
@@ -72,7 +75,6 @@ class ncDiscrepancyController extends NonconformanceController {
             this.$state.go('app.nonconformance.ncidentification');
         }
     }
-
 
     activate() {
         super.activate();
@@ -696,7 +698,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.lookUpUIElementById["processCode"].isRequired = true;
                 }
             }
-            
+
             if(ncType.defLocValidate != 'D'){
                 this.lookUpUIElementById["defectLocation"].isRequired = false;
                 if(ncType.defLocValidate != 'V'){
@@ -764,7 +766,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         });
     }
-    
+
     reassignNcPrompt(){
          if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
@@ -1102,7 +1104,10 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncDiscrepancyService.processToNextNcStatus(params)
             .then(data =>{
                 if(data.message){
-                    this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                    this.warningMessage = this.vari[0][data.message];
+                    if(!this.warningMessage){
+                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                    }
                     angular.element('#warningMess').modal('show');
                 }
                 else{
@@ -1621,8 +1626,8 @@ class ncDiscrepancyController extends NonconformanceController {
 
     allocatedDeallocate(){
         angular.element("#allocateDeallocate").modal('show');
-        // this.loadTraceGridWithData();
-        // this.loadAssignGridWithData();
+        this.traceGridConfig = this.getTraceGridConfig();
+        this.assignGridConfig = this.getAssignGridConfig();
     }
 
     closeAllocateDeallocate(){
@@ -1659,51 +1664,48 @@ class ncDiscrepancyController extends NonconformanceController {
     getTraceGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDiscrepancyService.getTraceGridColumns(this.vari[0]);
+        gridConfig['height'] = 200;
         gridConfig['scrolling'] = {
             mode: 'infinte'
         }
-        gridConfig['height'] = 100
         gridConfig['selection'] = {
             mode: 'multiple'
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClickForTrace', e);
-            this.setDataToGlobalVar(e)
+            this.setDataToGlobalVar(e);
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
+            this.setDataToGlobalVar(e);
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
         }
-        
+
         gridConfig['showBorders'] = true;
 
         return gridConfig;
-    }
-
-    loadTraceGridWithData(){
-        this.traceGridConfig = this.getTraceGridConfig();
-        this.traceGridData = [];
     }
 
     /* Assign grid */
     getAssignGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDiscrepancyService.getAssignGridColumns(this.vari[0]);
+        gridConfig['height'] = 200;
         gridConfig['scrolling'] = {
             mode: 'infinte'
         }
-        gridConfig['height'] = 100
         gridConfig['selection'] = {
             mode: 'multiple'
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClickForAssign', e);
-            this.setDataToGlobalVar(e)
+            this.setDataToGlobalVar(e);
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
+            this.setDataToGlobalVar(e);
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
@@ -1714,25 +1716,12 @@ class ncDiscrepancyController extends NonconformanceController {
         return gridConfig;
     }
 
-    /* move Tracebility between two grids */
-    loadAssignGridWithData(){
-        this.assignGridConfig = this.getAssignGridConfig();
-        this.assignGridData = [];
-    }
-
     setDataToGlobalVar(e){
-
-        this.moveData = e.component.getSelectedRowsData()
-        this.eventObjFor = e
+        this.moveData = e.component.getSelectedRowsData();
+        this.eventObjFor = e;
     }
 
     moveTraceToAssign(){
-        // let rowIndex = gridGetRowIndexByKey(this.traceGridContainer, this.eventObjFor.key);
-        // removeSelectedRowFromTrace();
-        // console.log("rowIndex for Trace:", rowIndex);
-        // this.traceGridData.splice(rowIndex, 1);
-        // this.assignGridData.push(this.moveData[0]);
-        // this.assignGridData.push(this.moveData[1]);
         this.insertNcSerialCreate(this.moveData)
     }
 
@@ -1741,7 +1730,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace){
-        this.loadTraceGridWithData();
+        this.traceGridData = [];
         if(ncSerialMasterListBasedOnLetterForTrace){
             for(var i=0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++){
                 let element = {
@@ -1761,7 +1750,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign){
-        this.loadAssignGridWithData();
+        this.assignGridData = [];
         if(ncSerialMasterListBasedOnLetterForAssign){
             for(var i=0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++){
                 let element = {
