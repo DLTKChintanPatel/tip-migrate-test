@@ -655,7 +655,7 @@ class SupplierQueryController extends SupplierMasterController {
                 this.smRecord.dateLastLogin = data.data.dateLastLogin;
                 this.smRecord.lastReceipt = data.data.VLastRec;
 
-                super.setHeaderInfo(this.smRecord);
+                // super.setHeaderInfo(this.smRecord);
                 if ( this.smRecord.businessUnit == this.userData.businessUnit ) {
                     this.domain.setSupplierReadOnly(false);
                 } else {

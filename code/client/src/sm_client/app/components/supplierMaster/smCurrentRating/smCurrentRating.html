@@ -1,5 +1,5 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <div id="SMCurrentRatingParentId" class="white-bk">
+    <div id="SMCurrentRatingParentId"  class="white-bk">
         <!-- <tipadminuidrawer sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
         <div>
             <div class="row">
@@ -25,3 +25,18 @@
         </div>     
     </div>
 </div>
+
+<!-- warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    

@@ -24,6 +24,13 @@ class SmCurrentRatingController extends SupplierMasterController {
                 self.loadCurrentRatings();                
             }
         });  
+
+        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            //self variable is a workaround to access scope variable in events
+            if(self.suppliermasterSelectedRow){
+                self.loadCurrentRatings();                
+            }
+        });  
     }
     
      activate() {
@@ -298,7 +305,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         $log.info("loadCurrentRatings: " + this.suppliermasterSelectedRow.activateSupplierBySiteCode);
         let params = {
             loginId : this.userData.loginId,
-            supplierNumber : this.suppliermasterSelectedRow.supplier,
+            supplierNumber : this.domain.currentSupplierNumber,
             siteCode : this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode(): null,            
             businessUnit : this.domain.supplierBusinessUnit,
             masterBusinessUnit : this.userData.masterBusinessUnit,
@@ -310,12 +317,12 @@ class SmCurrentRatingController extends SupplierMasterController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    if (message.indexOf("exception") >= 0) {
+                    if (data.message.indexOf("exception") >= 0) {
                         this.warningMessage = data.message;
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
-                    this.$state.go('error', { data: this.warningMessage });                    
+                    angular.element("#warningMess").modal("show");                   
                 }else{
                     this.currentRating = data;
                     this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView); 

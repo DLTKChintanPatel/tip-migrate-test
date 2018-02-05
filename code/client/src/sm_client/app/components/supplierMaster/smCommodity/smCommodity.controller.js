@@ -136,6 +136,7 @@ activate() {
                     if(this.comodityCodeList[i].commRefNum == e.newData.commRefNum)
                     {
                         e.key.commDesc = this.comodityCodeList[i].commDesc
+                        break;
                     }
                 }
             }

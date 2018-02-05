@@ -75,6 +75,27 @@ class SmPartStatusController extends SupplierMasterController {
             self.loadSMPartStatusGrid();
 
         });
+
+        $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+            //self variable is a workaround to access scope variable in events
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmPartStatusViewOnly = !self.userCanEdit;
+                if ( self.isSmPartStatusViewOnly ) {
+                    self.setScreenViewOnly();
+                } else {
+                    self.gridCanEdit = true;
+                }
+                if ( self.domain.rwChange ) {
+                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                }
+            }
+            self.loadSMPartStatusGrid();
+
+        });
         this.applyMenuItemAccess();
     }
 
@@ -252,7 +273,7 @@ class SmPartStatusController extends SupplierMasterController {
 
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
-            this.loadSMPartStatusGrid();
+            // this.loadSMPartStatusGrid();
         }
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartStatusGridContainer, this.smPartStatusGenericName);
@@ -332,7 +353,7 @@ class SmPartStatusController extends SupplierMasterController {
 
     loadSMPartStatusGrid() {
         let partStatusRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.domain.currentSupplier.businessUnit,
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
         };
@@ -404,11 +425,12 @@ class SmPartStatusController extends SupplierMasterController {
     saveData() {
         //this.gridInstance.saveEditData();
         
-        let index = this.smDomainData.smLine.length - 1;
+        // let index = this.smDomainData.smLine.length - 1;
 
         /* if (!this.validateRequiredFields(this.newRow)){
             return;
         } */
+
         let saveRequestDTO = {
             "supplierNumber": this.domain.currentSupplierNumber,
             "siteCode": this.domain.currentSiteCode,
@@ -421,15 +443,16 @@ class SmPartStatusController extends SupplierMasterController {
             "effectiveTo": this.newRow.effectiveTo ? this.dateToFrmtDate(this.newRow.effectiveTo) : null,
             "effectiveFrom": this.newRow.effectiveFrom ? this.dateToFrmtDate(this.newRow.effectiveFrom) : null,
             "isSmUpdating": this.newRow.srPartNumberStatusPk==0 ? 'F' : 'T',
-            "isSmCreating": this.newRow.srPartNumberStatusPk==0 ? 'T' : 'F'
+            "isSmCreating": this.newRow.srPartNumberStatusPk==0 ? 'T' : 'F',
+            "srPartNumberStatusPk" : this.newRow.srPartNumberStatusPk && this.newRow.srPartNumberStatusPk != 0 ? this.newRow.srPartNumberStatusPk : 0
         };
 
         this.smPartStatusGridData = this.dataService.savePartStatus(saveRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
-                    angular.element('#SmTypeSelect').modal('show');
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.loadSMPartStatusGrid();
                 }
@@ -509,7 +532,8 @@ class SmPartStatusController extends SupplierMasterController {
                         "effectiveTo": keys[dataIndex].effectiveTo ? this.dateToFrmtDate(keys[dataIndex].effectiveTo) : null,
                         "effectiveFrom": keys[dataIndex].effectiveFrom ? this.dateToFrmtDate(keys[dataIndex].effectiveFrom) : null,
                         "isSmUpdating": 'T',
-                        "isSmCreating": 'F'
+                        "isSmCreating": 'F',
+                        "srPartNumberStatusPk" : keys[dataIndex].srPartNumberStatusPk && keys[dataIndex].srPartNumberStatusPk != 0 ? keys[dataIndex].srPartNumberStatusPk : 0
                     }
                 this.massUpdateRecords.push(massUpdateRecord);
             }
