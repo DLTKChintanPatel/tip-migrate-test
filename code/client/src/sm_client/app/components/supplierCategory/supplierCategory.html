@@ -563,7 +563,7 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>
-                        <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:400px;" ng-attr-title="{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}">{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}</label>

@@ -4,6 +4,7 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class ncDispositionController extends NonconformanceController {
     constructor(ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -36,6 +37,9 @@ class ncDispositionController extends NonconformanceController {
         this.taskPlanEnable = true;
         this.isFromNcUIConfig = false;
         this.defaultContacts = [];
+        this.traceGridData = [];
+        this.assignGridData =[];
+
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
@@ -587,7 +591,7 @@ class ncDispositionController extends NonconformanceController {
     getDefaultContacts() {
         let params = {
             "supplier": this.ncRecord.ncSupplier,
-            "siteCode": this.ncRecord.siteCode,
+            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode)? 'N/A' : this.ncRecord.siteCode,
             "businessUnit": this.ncRecord.businessUnit
         }
         this.dataService.getSupplierDefaultContacts(params).then(data =>{
@@ -603,7 +607,7 @@ class ncDispositionController extends NonconformanceController {
                 }
             }
         });
-    }    
+    }
 
     reassignNcPrompt(){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
@@ -612,7 +616,7 @@ class ncDispositionController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
             } else if ( this.ncType.reasCmntPrmpt == 'T' ) {
                 angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this);
+                openReassignModal(this.ncType, this, "NC");
             }
         }
         else{
@@ -785,7 +789,7 @@ class ncDispositionController extends NonconformanceController {
             loginId: this.userData.loginId,
             ncType: this.ncType.typeCode,
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
-            locateCode: this.ncRecord.ncLocation, 
+            locateCode: this.ncRecord.ncLocation,
             isCreateApprovalGroup: false,
             isInternalUser: this.internalUser
         }
@@ -831,21 +835,21 @@ class ncDispositionController extends NonconformanceController {
                 }
             });
     }
-    
+
     createNCApprovalGroup(newWhoResp){
         if(newWhoResp){
             let params = {
-        
+
                     ncsn: this.ncRecord.ncsn,
                     ncType: this.ncType.typeCode,
                     enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
                     locateCode: this.ncRecord.ncLocation,
-                    businessUnit: this.userData.businessUnit,   
+                    businessUnit: this.userData.businessUnit,
                     loginId: this.userData.loginId,
                     groupId: newWhoResp,
-                    isInternalUser: this.internalUser,   
+                    isInternalUser: this.internalUser,
                     isCreateApprovalGroup: true,
-        
+
             }
             this.createApproval(params).then(data => {
                     let message = data.message;
@@ -857,16 +861,16 @@ class ncDispositionController extends NonconformanceController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
-                        angular.element('#findAssigneeModel').modal('hide'); 
+                        angular.element('#findAssigneeModel').modal('hide');
                         this.ncData.ncRecord = data.ncRecord;
                         this.ncRecord = data.ncRecord;
                         super.setHeaderInfo(this.ncRecord, this.parentScope);
                         this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
-                    }    
+                    }
             });
-        }    
+        }
     }
-    
+
     createApproval(params){
         return this.dataService.processToNextNcStatus(params).then(result => result.data);
     }
@@ -877,7 +881,7 @@ class ncDispositionController extends NonconformanceController {
         }
         else if(this.ncRecord.ncStatus == 'WA'){
             this.$state.go('app.nonconformance.ncapprovals');
-        } 
+        }
         else if(this.ncRecord.ncStatus == 'WCA'){
             this.$state.go('app.nonconformance.nccausecorrectiveaction');
         }
@@ -1417,8 +1421,8 @@ class ncDispositionController extends NonconformanceController {
 
     allocatedDeallocate(){
         angular.element("#allocateDeallocate").modal('show');
-        // this.loadTraceGridWithData();
-        // this.loadAssignGridWithData();
+        this.traceGridConfig = this.getTraceGridConfig();
+        this.assignGridConfig = this.getAssignGridConfig();
     }
 
     closeAllocateDeallocate(){
@@ -1428,6 +1432,8 @@ class ncDispositionController extends NonconformanceController {
     getSerialAssignGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDispositionService.getSerialAssignGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes(0);
@@ -1456,8 +1462,7 @@ class ncDispositionController extends NonconformanceController {
     getTraceGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDispositionService.getTraceGridColumns(this.vari[0]);
-        gridConfig['onContentReady'] = (e) => {
-        }
+        gridConfig['height'] = 200;
         gridConfig['scrolling'] = {
             mode: 'infinte'
         }
@@ -1470,6 +1475,7 @@ class ncDispositionController extends NonconformanceController {
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
+            this.setDataToGlobalVar(e)
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
@@ -1480,17 +1486,11 @@ class ncDispositionController extends NonconformanceController {
         return gridConfig;
     }
 
-    loadTraceGridWithData(){
-        this.traceGridConfig = this.getTraceGridConfig();
-        this.traceGridData = [];
-    }
-
     /* Assign grid */
     getAssignGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncDispositionService.getAssignGridColumns(this.vari[0]);
-        gridConfig['onContentReady'] = (e) => {
-        }
+        gridConfig['height'] = 200;
         gridConfig['scrolling'] = {
             mode: 'infinte'
         }
@@ -1503,6 +1503,7 @@ class ncDispositionController extends NonconformanceController {
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
+            this.setDataToGlobalVar(e)
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
@@ -1513,14 +1514,7 @@ class ncDispositionController extends NonconformanceController {
         return gridConfig;
     }
 
-    /* move Tracebility between two grids */
-    loadAssignGridWithData(){
-        this.assignGridConfig = this.getAssignGridConfig();
-        this.assignGridData = [];
-    }
-
     setDataToGlobalVar(e){
-
         this.moveData = e.component.getSelectedRowsData()
         this.eventObjFor = e
     }
@@ -1534,7 +1528,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace){
-        this.loadTraceGridWithData();
+        this.traceGridData = [];
         if(ncSerialMasterListBasedOnLetterForTrace){
             for(var i=0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++){
                 let element = {
@@ -1554,7 +1548,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign){
-        this.loadAssignGridWithData();
+        this.assignGridData = [];
         if(ncSerialMasterListBasedOnLetterForAssign){
             for(var i=0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++){
                 let element = {

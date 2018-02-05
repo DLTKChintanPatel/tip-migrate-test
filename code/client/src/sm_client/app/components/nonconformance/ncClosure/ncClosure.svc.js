@@ -56,11 +56,11 @@ class ncClosureService {
 
     getSerialAssignGridColumns(lang){
         let columns = [
-          {            
+          {
                 alignment: 'center',
                 dataField: 'quantity',
                 caption: lang.QUANTITY
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'serialNumber',
@@ -105,115 +105,127 @@ class ncClosureService {
 
     getTraceGridColumns(lang){
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'quantity',
-                caption: lang.QUANTITY
-            }, 
+                caption: lang.QUANTITY,
+                width: 80
+            },
             {
                 alignment: 'center',
                 dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER
+                caption: lang.SERIAL_NUMBER,
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                caption: lang.LOT_CODE,
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'heatCode',
-                caption: lang.HEAT_CODE
+                caption: lang.HEAT_CODE,
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'dateCode',
-                caption: lang.DATE_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'ncTransactSn',
-                caption: '',
-                visible: false
-            },
-             {
-                alignment: 'center',
-                dataField: 'ncsn',
-                caption: '',
-                visible: false
-            },
-             {
-                alignment: 'center',
-                dataField: 'ncLetter',
-                caption: '',
-                visible: false
+                caption: lang.DATE_CODE,
+                width: 110
             }
-             
+            // ,
+            // {
+            //     alignment: 'center',
+            //     dataField: 'ncTransactSn',
+            //     caption: '',
+            //     visible: false
+            // },
+            //  {
+            //     alignment: 'center',
+            //     dataField: 'ncsn',
+            //     caption: '',
+            //     visible: false
+            // },
+            //  {
+            //     alignment: 'center',
+            //     dataField: 'ncLetter',
+            //     caption: '',
+            //     visible: false
+            // }
+
         ];
         return columns;
     }
 
     getAssignGridColumns(lang){
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'quantity',
-                caption: lang.QUANTITY
-            }, 
+                caption: lang.QUANTITY,
+                width: 80
+            },
             {
                 alignment: 'center',
                 dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER
+                caption: lang.SERIAL_NUMBER,
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                caption: lang.LOT_CODE,
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'heatCode',
-                caption: lang.HEAT_CODE
+                caption: lang.HEAT_CODE,
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'dateCode',
-                caption: lang.DATE_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'ncTransactSn',
-                caption: '',
-                visible: false
-            },
-             {
-                alignment: 'center',
-                dataField: 'ncsn',
-                caption: '',
-                visible: false
-            },
-             {
-                alignment: 'center',
-                dataField: 'ncLetter',
-                caption: '',
-                visible: false
+                caption: lang.DATE_CODE,
+                width: 110
             }
+            // ,
+            // {
+            //     alignment: 'center',
+            //     dataField: 'ncTransactSn',
+            //     caption: '',
+            //     visible: false
+            // },
+            //  {
+            //     alignment: 'center',
+            //     dataField: 'ncsn',
+            //     caption: '',
+            //     visible: false
+            // },
+            //  {
+            //     alignment: 'center',
+            //     dataField: 'ncLetter',
+            //     caption: '',
+            //     visible: false
+            // }
         ];
         return columns;
     }
 
      getStandardClosureGridColumns(lang) {
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'shortDesc',
                 caption: lang.SHORT_DESC
-            },  
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
-            }, 
+            },
 
         ];
         return columns;
@@ -221,21 +233,21 @@ class ncClosureService {
 
     getLoginIdGridColumns(lang){
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'approvalGroup',
                 caption: lang.APPROVAL_GROUP
-            }, 
-            {            
+            },
+            {
                 alignment: 'center',
                 dataField: 'loginid',
                 caption: lang.LOGIN_ID
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
@@ -257,11 +269,11 @@ class ncClosureService {
 
     // getStandardTextGridColumns(lang) {
     //     let columns = [
-    //         {            
+    //         {
     //             alignment: 'center',
     //             dataField: 'messagenum',
     //             caption: lang.STANDARD_TEXT_CODE
-    //         }, 
+    //         },
     //         {
     //             alignment: 'center',
     //             dataField: 'businessUnit',
