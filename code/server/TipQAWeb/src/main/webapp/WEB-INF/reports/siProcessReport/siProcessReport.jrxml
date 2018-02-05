@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="siProcessReport" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<parameter name="companyLogo" class="java.awt.Image"/>
+	<parameter name="companyDetails" class="java.lang.String"/>
+	<parameter name="reportHeader" class="java.lang.String"/>
+	<parameter name="receiverNumber" class="java.lang.String"/>
+	<parameter name="businessUnit" class="java.lang.String"/>
+	<parameter name="status" class="java.lang.String"/>
+	<parameter name="identificationDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="inspectionRowsDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="inspectionResultDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<group name="ReportContents" isReprintHeaderOnEachPage="true">
+		<groupHeader>
+			<band height="115">
+				<textField>
+					<reportElement positionType="Float" mode="Opaque" x="0" y="10" width="556" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315">
+						<printWhenExpression><![CDATA[new Boolean($P{identificationDataSource} != null)]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
+				</textField>
+				<subreport>
+					<reportElement positionType="Float" x="1" y="25" width="552" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<subreportParameter name="identificationDataSource">
+						<subreportParameterExpression><![CDATA[$P{identificationDataSource}]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{identificationDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
+				</subreport>
+				<textField>
+					<reportElement positionType="Float" mode="Opaque" x="1" y="44" width="555" height="15" backcolor="#A1A1A1" uuid="13ddce11-4549-4654-90a7-2e11d451d8ad">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<printWhenExpression><![CDATA[new Boolean($P{inspectionRowsDataSource} != null)]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Source Inspection Criteria"]]></textFieldExpression>
+				</textField>
+				<subreport overflowType="Stretch">
+					<reportElement positionType="Float" x="1" y="59" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<subreportParameter name="descriptionLabel1">
+						<subreportParameterExpression><![CDATA["Instruction Text"]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="descriptionLabel2">
+						<subreportParameterExpression><![CDATA["Result Text"]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="attachmentLabel1">
+						<subreportParameterExpression><![CDATA["Instruction Attachment"]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="attachmentLabel2">
+						<subreportParameterExpression><![CDATA["Result Attachments"]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{inspectionRowsDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["siTabsSubreport.jasper"]]></subreportExpression>
+				</subreport>
+				<textField>
+					<reportElement positionType="Float" mode="Opaque" x="1" y="79" width="555" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<printWhenExpression><![CDATA[new Boolean($P{inspectionResultDataSource} != null)]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Source Inspection Lot Results"]]></textFieldExpression>
+				</textField>
+				<subreport>
+					<reportElement positionType="Float" x="2" y="94" width="552" height="19" uuid="69740ce5-2ef9-425b-a553-df34b249708e">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<subreportParameter name="identificationDataSource">
+						<subreportParameterExpression><![CDATA[$P{identificationDataSource}]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{inspectionResultDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+	</group>
+	<title>
+		<band height="30" splitType="Stretch">
+			<image>
+				<reportElement x="0" y="0" width="180" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement positionType="Float" mode="Transparent" x="180" y="0" width="327" height="20" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="23" splitType="Immediate">
+			<frame>
+				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="aa9b7b94-ae73-425c-8ea3-036c522f2f4e"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textField>
+					<reportElement x="0" y="0" width="90" height="21" uuid="23c41641-1672-4a0d-b1bc-b47e201102d2"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Receiver Number"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="100" y="1" width="100" height="21" uuid="fd99e35e-938c-49cf-a86a-571a4a45aa00"/>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$P{receiverNumber}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="270" y="-1" width="70" height="21" uuid="167f687a-25be-4273-b99b-a4c371c433ec"/>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$P{status}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="210" y="-1" width="50" height="21" uuid="b69d9f40-d944-4214-91e1-6753fde4c49f"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="470" y="1" width="80" height="21" uuid="49f86f72-21d7-482c-9a0d-4e9cac6dae4e"/>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$P{businessUnit}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="370" y="1" width="90" height="21" uuid="e32e45c1-d3c2-4045-b7e6-03d833c127e3"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Business Unit"]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageHeader>
+	<pageFooter>
+		<band height="33">
+			<textField>
+				<reportElement x="450" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="507" y="13" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM dd, yyyy HH:mm">
+				<reportElement x="0" y="13" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
