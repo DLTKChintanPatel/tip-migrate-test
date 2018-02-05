@@ -8,9 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
+import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -54,5 +57,17 @@ public class GVendorSubtiersDAO {
         }
 
         return true;
+    }
+    
+    public boolean checkIfVendorIsSubtier(long GVendorPk){
+        boolean response = false;
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendorSubtiers.class);
+        cr.add(Restrictions.eq("GVendorPk", GVendorPk));
+        List<GVendorSubtiers> gVendorSubtiersList = cr.list();
+        if(gVendorSubtiersList != null){
+            response = (gVendorSubtiersList.size() > 0);
+        }
+        return response;
     }
 }

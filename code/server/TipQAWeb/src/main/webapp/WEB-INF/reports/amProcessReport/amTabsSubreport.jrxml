@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caCreatePredispSubreport4" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="descriptionLabel1" class="java.lang.String"/>
+	<parameter name="descriptionLabel2" class="java.lang.String"/>
+	<parameter name="attachmentLabel1" class="java.lang.String"/>
+	<parameter name="attachmentLabel2" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="descriptionText1" class="java.lang.String"/>
+	<field name="descriptionText2" class="java.lang.String"/>
+	<field name="criteriaDetail" class="java.util.List"/>
+	<field name="attachmentNames1" class="java.util.List"/>
+	<field name="attachmentNames2" class="java.util.List"/>
+	<group name="ReportContents"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="150" splitType="Immediate">
+			<frame>
+				<reportElement mode="Transparent" x="0" y="0" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="a0591fac-938f-412a-b8f0-7cfaf6bae02c"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<subreport>
+					<reportElement positionType="Float" x="1" y="3" width="554" height="18" isRemoveLineWhenBlank="true" uuid="9b0f5983-2d22-4576-aa90-3037b9be5f25">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<subreportParameter name="descriptionText1">
+						<subreportParameterExpression><![CDATA[$F{descriptionText1}]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{criteriaDetail})]]></dataSourceExpression>
+					<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
+				</subreport>
+			</frame>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="1" y="30" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
+					<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{descriptionLabel1}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="1" y="45" width="555" height="15" isRemoveLineWhenBlank="true" uuid="7dd8fc34-402e-409b-9887-e100eb5e4e40">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{descriptionText1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="1" y="60" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="06ecefa6-e9b0-400c-bda6-1ca1becfded5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames1} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{attachmentLabel1}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="1" y="75" width="555" height="15" isRemoveLineWhenBlank="true" uuid="5f59d6b0-cb29-40a7-abc4-86c5f7ef4089"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attachmentNames1})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement positionType="Float" x="1" y="135" width="555" height="15" isRemoveLineWhenBlank="true" uuid="d350baf2-2cde-4811-bf53-aec87fcad1ac"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attachmentNames2})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="1" y="120" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="507f6a15-888f-4409-9471-c04abc6dbbb7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames2} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{attachmentLabel2}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="1" y="105" width="555" height="15" isRemoveLineWhenBlank="true" uuid="98908090-be93-4fd9-bc1e-090e85eb1ac7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{descriptionText2}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="1" y="90" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#F0F0F0" uuid="97c2ee3f-1423-430f-a676-742560886919">
+					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{descriptionLabel2}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

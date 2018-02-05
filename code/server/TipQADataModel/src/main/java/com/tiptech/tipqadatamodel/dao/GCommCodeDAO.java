@@ -34,6 +34,7 @@ public class GCommCodeDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCommCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<GCommCode> commCodes = cr.list();   
         return commCodes;
     }

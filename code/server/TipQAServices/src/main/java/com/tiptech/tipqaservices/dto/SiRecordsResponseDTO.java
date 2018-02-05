@@ -8,7 +8,9 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
 
 /**
  *
@@ -18,6 +20,7 @@ public class SiRecordsResponseDTO extends BaseDTO {
     private RiPoLineItem siRecord;
     private GItemMaster siPartRecord;
     private GVendorSites vendorDetails;
+    private List<RiPoLineShipment> shipmentList;
 
     public GVendorSites getVendorDetails() {
         return vendorDetails;
@@ -43,6 +46,13 @@ public class SiRecordsResponseDTO extends BaseDTO {
         this.siRecord = siRecord;
     }
 
- 
+    public List<RiPoLineShipment> getShipmentList() {
+        return shipmentList;
+    }
+
+    public void setShipmentList(List<RiPoLineShipment> shipmentList) {
+        this.shipmentList = shipmentList;
+    }
+    
     
 }

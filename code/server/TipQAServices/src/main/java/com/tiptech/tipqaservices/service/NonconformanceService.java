@@ -1655,7 +1655,7 @@ public class NonconformanceService {
                 break;
         }   
         
-        if (escDelay > 0) {
+        if (escDelay != null) {
             Date escDate = dateUtils.getCurrentDBDate();
             nonconform.setNextEscDate(nextDateInRange.calculateNextDate(escDate, escDelay, nonconform.getBusinessUnit()));
         } else {
@@ -1819,12 +1819,8 @@ public class NonconformanceService {
             
             
             //Set next escalation date
-            if(ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() != 0){
-                Date nextEscDate = nextDateInRange.getNextDateInRange(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit());
-                if (nextEscDate.compareTo(dateUtils.getCurrentDBDate()) == 0) {
-                    nextEscDate = dateUtils.addDay(nextEscDate, ncType.getEscNotifyNew());
-                }
-                ncRecord.setNextEscDate(nextEscDate);
+            if(ncType.getEscNotifyNew() != null){
+                ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
             }
             //Default Values
             ncRecord.setNcRev("A");
@@ -1849,20 +1845,6 @@ public class NonconformanceService {
             ncRecord.setWhoModified(request.getLoginId());
             ncRecord.setDateModified(dateUtils.getCurrentDBDate());
             ncRecord.setNcDeptResp(userInfo.getDeptResp());
-    }
-    
-
-    public Date addDates(Date date, Integer escNotifyNew, String businessUnit) {
-        List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(date, escNotifyNew, businessUnit);
-        Date returnValue = null;
-        if (dueDates != null && !dueDates.isEmpty()) {
-            GWorkDays calanderDate = dueDates.get(dueDates.size() - 1);
-            returnValue = (Date) calanderDate.getCalendarDate();
-        } else {
-			/** Situation where the work days are not configured */
-            returnValue = DateUtils.addOrSubtractBusinessDays(date, escNotifyNew);
-        }
-        return returnValue;
     }
     
     public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {
@@ -2305,7 +2287,7 @@ public class NonconformanceService {
          
          GItemMaster record = itemDAO.getItemMaster(req.getPartNumber(), businessUnits);
          if(isNull(record)){
-             response.setMessage("INVALID_PART_NUMBER");
+             response.setMessage("INVALID_PART_NUM");
              response.setIsValidPartNumber(Boolean.FALSE);
          }
          return response;
@@ -2429,12 +2411,8 @@ public class NonconformanceService {
             aNonconformance.setNcStatus("SPR");
             aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
             //Set next escalation date
-            if(ncTypeHistObj.getEscNotifySpr()!= null && ncTypeHistObj.getEscNotifySpr()!= 0){
-                Date nextEscDate = nextDateInRange.getNextDateInRange(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifySpr(), aNonconformance.getBusinessUnit());
-                if (nextEscDate.compareTo(aNonconformance.getNcDateCreat()) == 0) {
-                    nextEscDate = dateUtils.addDay(nextEscDate, ncTypeHistObj.getEscNotifySpr());
-                }
-                aNonconformance.setNextEscDate(nextEscDate);
+            if(aNonconformance.getNcDateCreat() != null && ncTypeHistObj.getEscNotifySpr()!= null){
+                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifySpr(), aNonconformance.getBusinessUnit()));           
             }
         }
         else{
@@ -2456,12 +2434,8 @@ public class NonconformanceService {
             }
             aNonconformance.setNcStatus("WCA");
             //Set next escalation date
-            if(ncTypeHistObj.getEscNotifyWca()!= null && ncTypeHistObj.getEscNotifyWca()!= 0){
-                Date nextEscDate = nextDateInRange.getNextDateInRange(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWca(), aNonconformance.getBusinessUnit());
-                if (nextEscDate.compareTo(aNonconformance.getNcDateCreat()) == 0) {
-                    nextEscDate = dateUtils.addDay(nextEscDate, ncTypeHistObj.getEscNotifyWca());
-                }
-                aNonconformance.setNextEscDate(nextEscDate);
+            if(aNonconformance.getNcDateCreat() != null && ncTypeHistObj.getEscNotifyWca()!= null){
+                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWca(), aNonconformance.getBusinessUnit()));
             }
             aNonconformance.setNcDateCca(dateUtils.getCurrentDBDate());
 
@@ -2478,12 +2452,8 @@ public class NonconformanceService {
             aNonconformance.setNcStatus("WPD");
             //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
             //Set next escalation date
-            if(ncTypeHistObj.getEscNotifyWpd()!= null && ncTypeHistObj.getEscNotifyWpd()!= 0){
-                Date nextEscDate = nextDateInRange.getNextDateInRange(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWpd(), aNonconformance.getBusinessUnit());
-                if (nextEscDate.compareTo(aNonconformance.getNcDateCreat()) == 0) {
-                    nextEscDate = dateUtils.addDay(nextEscDate, ncTypeHistObj.getEscNotifyWpd());
-                }
-                aNonconformance.setNextEscDate(nextEscDate);
+            if(aNonconformance.getNcDateCreat() != null && ncTypeHistObj.getEscNotifyWpd()!= null){
+                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWpd(), aNonconformance.getBusinessUnit()));
             }
             aNonconformance.setNcDatePre(dateUtils.getCurrentDBDate());
         }
@@ -2507,12 +2477,8 @@ public class NonconformanceService {
             aNonconformance.setNcStatus("WD");
     //        aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
             //Set next escalation date
-            if(ncTypeHistObj.getEscNotifyWd()!= null && ncTypeHistObj.getEscNotifyWd()!= 0){
-                Date nextEscDate = nextDateInRange.getNextDateInRange(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWd(), aNonconformance.getBusinessUnit());
-                if (nextEscDate.compareTo(aNonconformance.getNcDateCreat()) == 0) {
-                    nextEscDate = dateUtils.addDay(nextEscDate, ncTypeHistObj.getEscNotifyWd());
-                }
-                aNonconformance.setNextEscDate(nextEscDate);
+            if(aNonconformance.getNcDateCreat() != null && ncTypeHistObj.getEscNotifyWd()!= null){
+                aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWd(), aNonconformance.getBusinessUnit()));
             }
             aNonconformance.setNcDateDis(dateUtils.getCurrentDBDate());
         }
@@ -2657,7 +2623,7 @@ public class NonconformanceService {
         }
         aNonconformance.setNcStatus("WCL");
         //Set next escalation date
-        if(ncTypeHistObj.getEscNotifyWcl()!= null && ncTypeHistObj.getEscNotifyWcl() != null){
+        if(aNonconformance.getNcDateCreat() != null && ncTypeHistObj.getEscNotifyWcl()!= null){
             aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWcl(), aNonconformance.getBusinessUnit()));
         }
         //aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
@@ -3325,12 +3291,8 @@ public class NonconformanceService {
             
             
             //Set next escalation date
-            if(ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() != 0){
-                Date nextEscDate = nextDateInRange.getNextDateInRange(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit());
-                if (nextEscDate != null && nextEscDate.compareTo(dateUtils.getCurrentDBDate()) == 0) {
-                    nextEscDate = dateUtils.addDay(nextEscDate, ncType.getEscNotifyNew());
-                }
-                ncRecord.setNextEscDate(nextEscDate);
+            if(ncType.getEscNotifyNew() != null){
+                ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
             }
             //Default Values
             ncRecord.setNcRev("A");

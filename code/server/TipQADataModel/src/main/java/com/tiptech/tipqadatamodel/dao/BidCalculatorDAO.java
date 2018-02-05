@@ -15,7 +15,7 @@ import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository(value = "SupplierManagementDAO")
+@Repository(value = "BidCalculatorDAO")
 @Transactional
 public class BidCalculatorDAO extends BaseDAO{
     

@@ -348,7 +348,9 @@ SUBMIT = \FR Submit
 #ncSerailNumberList.html
 NONCONFORMANCE_SERIAL_NUMBERS = \FR Nonconformance - Serial Numbers
 
-
+#ncIdentification.html
+NC_MODEL_NUMBER = \FR End Use Part/Model Number
+RELEASE_NUM_REQUIRES_PO = \FR Release Number requires a PO Number to be entered
 
 
 #ncSerialNumbersAssign.html
@@ -1579,3 +1581,8 @@ QIC_WEIGHT = \FR QIC Weight
 # CA
 YOU_ARE_NOT_AUTHORIZED_CA = \FR You are not authorized to access Corrective Action at status 'NEW'.
 ERROR_SAVING_UI_LAYOUT = \FR Error saving UI Layout. The layout was not saved. Error is: 
+
+## Serial Number Range
+SN_END_MATCH_EXPECTED = \FR Ending Serial Number does not match expected value of %1%
+SN_START_MATCH_PATTERN = \FR Starting Serial does not match pattern
+SN_END_MATCH_PATTERN = \FR Ending Serial does not match pattern

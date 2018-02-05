@@ -710,8 +710,7 @@ public class CorrectiveActionService {
             
             //Set next escalation date
             if(caType.getEscNotifyNew() != null){
-                Date nextEscDate = this.addDates(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit());
-                caRecord.setNextEscDate(nextEscDate);
+                caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit()));
             }
             caRecord.setBusinessUnit(req.getBusinessUnit());
             caRecord.setIsFollowupTextRevised("F");
@@ -787,12 +786,6 @@ public class CorrectiveActionService {
             return 0;
         }
         return agingDAO.getAgingDelayMinutes(anActionDate, aPrevActionDate, businessUnit);
-    }
-    
-    private Date addDates(Date date, Integer escNotifyNew, String businessUnit) {
-        List<GWorkDays> dueDates = gWorkDaysDAO.getdueDates(date, escNotifyNew, businessUnit);
-        GWorkDays calanderDate = dueDates.get(dueDates.size() - 1);
-        return (Date) calanderDate.getCalendarDate();
     }
     
     public CalineDListDTO saveDiscrepancy(CalineDListDTO req) throws Exception{
@@ -1258,8 +1251,7 @@ public class CorrectiveActionService {
                     correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());
                }else if(caTypeObj.getDfltFollowupDays() != null){
                    Integer DfltFollowupDays = (int) (long) caTypeObj.getDfltFollowupDays();
-                   Date dateActionDue = addDates(dateUtils.getCurrentDBDate(), DfltFollowupDays, req.getBusinessUnit());
-                   correctObj.setCaFlwActionDue(dateActionDue);
+                   correctObj.setCaFlwActionDue(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), DfltFollowupDays, req.getBusinessUnit()));
                }
                 if(approvalGroups.isEmpty()){
                     if("T".equals(caTypeObj.getAutoAssignAuthorWfl())){
