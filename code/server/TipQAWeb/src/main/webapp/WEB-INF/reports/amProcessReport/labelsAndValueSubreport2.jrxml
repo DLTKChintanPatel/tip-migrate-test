@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="labelsAndValueSubreport2" columnCount="2" printOrder="Horizontal" pageWidth="555" pageHeight="842" columnWidth="267" columnSpacing="20" leftMargin="0" rightMargin="0" topMargin="5" bottomMargin="5" uuid="4cef83d8-0641-4eda-aa84-0e5384d85ee7">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="fieldLabel" class="java.lang.String"/>
+	<field name="fieldValue" class="java.lang.String"/>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout"/>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="0" y="0" width="90" height="15" isPrintWhenDetailOverflows="true" uuid="245fa4df-edfd-4114-b482-6f7d931ff802"/>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fieldLabel}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="ContainerBottom" x="90" y="0" width="210" height="15" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c"/>
+				<textElement>
+					<font size="8"/>
+					<paragraph lineSpacing="Single" lineSpacingSize="0.0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fieldValue}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

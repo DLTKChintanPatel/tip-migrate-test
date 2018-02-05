@@ -64,6 +64,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -362,7 +363,7 @@ public class SupplierPerformanceService {
                     spResponse.setPoDeliveries(poDeliveries);
                     spResponse.setCaTransactions(caTransactions);
                     spResponse.setNcLineRecords(nonconformances);
-                    spResponse.setSupplierQualitativeRecords(qualitativeRecords);
+                    spResponse.setSupplierQualitativeRecords(buildAndReturnRolledUpSupplierLevelQICRecords(qualitativeRecords));
                     spResponse.setBlendRates(blendRates);
                     firstResultPopulated = true;
                 }
@@ -371,7 +372,34 @@ public class SupplierPerformanceService {
 
         return spResponse;
     }
-
+    
+    private List<SrVendorRateQic> buildAndReturnRolledUpSupplierLevelQICRecords(List<SrVendorRateQic> siteLevelQICRecords) {
+        List<SrVendorRateQic> supplierLevelQICRecords = new ArrayList<>();
+        if(siteLevelQICRecords != null) {
+            Map<String, SrVendorRateQic> rolledUpQICRecs = new HashMap<>();
+                
+            for(SrVendorRateQic QICRecord: siteLevelQICRecords) {
+                              
+                SrVendorRateQic rolledUpQICRecord = rolledUpQICRecs.get(QICRecord.getQicCode());
+                if(rolledUpQICRecord == null) {
+                    rolledUpQICRecord = new SrVendorRateQic();
+                    rolledUpQICRecord.setBusinessUnit(QICRecord.getBusinessUnit());
+                    rolledUpQICRecord.setSupplierNumber(QICRecord.getSupplierNumber());
+                    rolledUpQICRecord.setQicCode(QICRecord.getQicCode());
+                    rolledUpQICRecord.setQicRank(QICRecord.getQicRank());
+                    rolledUpQICRecord.setQicWeight(QICRecord.getQicWeight());
+                    
+                    rolledUpQICRecs.put(QICRecord.getQicCode(), rolledUpQICRecord);
+                } else {
+                     rolledUpQICRecord.setQicRank((rolledUpQICRecord.getQicRank() + QICRecord.getQicRank())/2);
+                     rolledUpQICRecord.setQicWeight((rolledUpQICRecord.getQicWeight() + QICRecord.getQicWeight())/2);
+                }
+            }
+            supplierLevelQICRecords = new ArrayList<>(rolledUpQICRecs.values());
+        }
+        
+        return supplierLevelQICRecords;
+    }
     private void carryOverPriorMonthRating(SpSupplierSearch spSupplierSearch,
             SupplierPerformanceRequestDTO request, SpRatingResult spRatingResult, String siteCode) {
         

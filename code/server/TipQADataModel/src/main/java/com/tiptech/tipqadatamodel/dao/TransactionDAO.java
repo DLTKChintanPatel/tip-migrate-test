@@ -192,9 +192,10 @@ public class TransactionDAO extends BaseDAO {
                 ipTransact.setIpTransactSn(ipTransactNext.getNextId());
             }
             session.saveOrUpdate(ipTransact);
-            if (!((tx.getStatus()) != TransactionStatus.COMMITTED)) {
-                tx.commit();
-            }
+            tx.commit(); 
+//            if (!((tx.getStatus()) != TransactionStatus.COMMITTED)) {
+//                tx.commit();
+//            }
             session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();
@@ -220,9 +221,10 @@ public class TransactionDAO extends BaseDAO {
             BeanUtils.copyProperties(riTransact, riTransactHist);
             session.save(riTransactHist);
             session.saveOrUpdate(riTransact);
-            if (!((tx.getStatus()) != TransactionStatus.COMMITTED)) {
-                tx.commit();
-            }
+            tx.commit(); 
+//            if (!((tx.getStatus()) != TransactionStatus.COMMITTED)) {
+//                tx.commit();
+//            }
             session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();

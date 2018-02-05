@@ -48,14 +48,14 @@ public class GVendorReportSetupDAO extends BaseDAO {
        }*/
     }
     
-    public Boolean createOrUpdateVendorReportSetup(GVendorReportSetup vendorReportSetup){
+    public Boolean createOrUpdateVendorReportSetup(GVendorReportSetup gVendorReportSetup){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
-            session.saveOrUpdate(vendorReportSetup); 
+            session.saveOrUpdate(gVendorReportSetup); 
             tx.commit(); 
             session.close(); 
             isSuccess = true;
