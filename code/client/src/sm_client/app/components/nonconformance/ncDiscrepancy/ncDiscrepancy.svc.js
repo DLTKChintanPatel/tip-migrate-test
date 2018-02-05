@@ -64,11 +64,11 @@ class ncDiscrepancyService {
 
     getSerialAssignGridColumns(lang){
         let columns = [
-          {            
+          {
                 alignment: 'center',
                 dataField: 'quantity',
                 caption: lang.QUANTITY
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'serialNumber',
@@ -95,72 +95,72 @@ class ncDiscrepancyService {
 
     getTraceGridColumns(lang){
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'quantity',
                 caption: lang.QUANTITY,
-                width: 95
-            }, 
+                width: 80
+            },
             {
                 alignment: 'center',
                 dataField: 'serialNumber',
                 caption: lang.SERIAL_NUMBER,
-                width: 125
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'lotCode',
                 caption: lang.LOT_CODE,
-                width: 125
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'heatCode',
                 caption: lang.HEAT_CODE,
-                width: 125
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'dateCode',
                 caption: lang.DATE_CODE,
-                width: 125
+                width: 110
             }
-             
+
         ];
         return columns;
     }
 
     getAssignGridColumns(lang){
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'quantity',
                 caption: lang.QUANTITY,
-                width: 95
-            }, 
+                width: 80
+            },
             {
                 alignment: 'center',
                 dataField: 'serialNumber',
                 caption: lang.SERIAL_NUMBER,
-                width: 125
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'lotCode',
                 caption: lang.LOT_CODE,
-                width: 125
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'heatCode',
                 caption: lang.HEAT_CODE,
-                width: 125
+                width: 110
             },
             {
                 alignment: 'center',
                 dataField: 'dateCode',
                 caption: lang.DATE_CODE,
-                width: 125
+                width: 110
             }
         ];
         return columns;
@@ -168,21 +168,21 @@ class ncDiscrepancyService {
 
      getStandardDispoGridColumns(lang) {
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'factoryCode',
                 caption: lang.STANDARD_TEXT_CODE
-            }, 
-            {            
+            },
+            {
                 alignment: 'center',
                 dataField: 'shortDesc',
                 caption: lang.STANDARD_TEXT_CODE
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'standardDispMtsn',
@@ -205,21 +205,21 @@ class ncDiscrepancyService {
 
     getLoginIdGridColumns(lang){
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'approvalGroup',
                 caption: lang.APPROVAL_GROUP
-            }, 
-            {            
+            },
+            {
                 alignment: 'center',
                 dataField: 'loginid',
                 caption: lang.LOGIN_ID
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
@@ -240,11 +240,11 @@ class ncDiscrepancyService {
 
     // getStandardTextGridColumns(lang) {
     //     let columns = [
-    //         {            
+    //         {
     //             alignment: 'center',
     //             dataField: 'messagenum',
     //             caption: lang.STANDARD_TEXT_CODE
-    //         }, 
+    //         },
     //         {
     //             alignment: 'center',
     //             dataField: 'businessUnit',
