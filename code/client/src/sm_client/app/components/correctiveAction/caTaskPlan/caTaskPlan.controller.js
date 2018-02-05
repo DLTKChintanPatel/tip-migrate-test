@@ -142,6 +142,12 @@ class CaTaskPlanController extends CorrectiveActionController {
                     this.initDragging(e.element, this); 
                 }        
             }
+            gridConfig['onEditorPreparing'] = (e) => {
+                $log.info('onEditorPreparing',e);
+                if (e.parentType == 'dataRow' && e.dataField == 'assignTo') {
+                    e.editorOptions.maxLength = 8;
+                }
+            }
             gridConfig['onEditingStart'] = (e) => {
                 $log.info('onEditingStart', e);  
                 let currentRow = gridGetRowIndexByKey(this.caTaskPlanGridContainer, e.key);
