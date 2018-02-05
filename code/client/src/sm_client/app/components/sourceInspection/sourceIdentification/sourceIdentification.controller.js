@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.contro
 class SourceIdentificationController extends SourceInspectionController {
     constructor(sourceIdentificationService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sourceIdentification', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
-        
+
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
@@ -34,7 +34,7 @@ class SourceIdentificationController extends SourceInspectionController {
 
     assingViewDataSources(criticalView, quantityView) {
         this.assignUILayoutDataSources(criticalView);
-        this.assignUILayoutDataSources(quantityView);  
+        this.assignUILayoutDataSources(quantityView);
     }
 
     initUISortingOptions() {
@@ -203,7 +203,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 dataSourceName: "siRecord",
                 bindValue: "reinspect",
             },
-        
+
 
         ];
         this.quantityView = [
@@ -229,7 +229,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 dataSourceName: "siRecord",
                 bindValue: "releaseNum",
             },
-            
+
             {
                 id: "lineNumber",
                 elementType: "input",
@@ -240,7 +240,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 drawRedBorder: false,
                 dataSourceName: "siRecord",
                 bindValue: "lineNumber",
-            }, 
+            },
             {
                 id: "partCriticalityCode",
                 elementType: "input",
@@ -251,7 +251,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 drawRedBorder: false,
                 dataSourceName: "siRecord",
                 bindValue: "partCriticalityCode",
-            },        
+            },
             {
                 id: "commRefNum",
                 elementType: "input",
@@ -262,7 +262,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 drawRedBorder: false,
                 dataSourceName: "siRecord",
                 bindValue: "commRefNum",
-            }, 
+            },
             {
                 id: "srcDateInserted",
                 elementType: "date",
@@ -284,14 +284,15 @@ class SourceIdentificationController extends SourceInspectionController {
                 drawRedBorder: false,
                 dataSourceName: "siRecord",
                 bindValue: "dueDate",
-            },        
-           
+            },
+
         ];
     }
 
-    loadSIIdentificationData() {   
+    loadSIIdentificationData() {
         this.lockInspection();
-        this.bindDataToScreen();             
+        this.bindDataToScreen();
+        this.setCanInitiateRecord();
     }
 
      /** bindDataToScreen binds the SI information to the UI: Fields, grids and the SI Objective attachment bar. */
@@ -307,27 +308,30 @@ class SourceIdentificationController extends SourceInspectionController {
         this.updateReadOnly();
         this.defaultUiFields();
         this.assingViewDataSources(this.criticalView, this.quantityView);
-        if(this.siIdentificationData.siPartRecord != null){
-            if(this.siIdentificationData.riRecord.isSerialized == "T" && this.siIdentificationData.riRecord.inspStatus == "W"){
-                angular.element('#siSerial').modal('show'); 
-            }
-        }
-        this.applyMenuItemAccess();                
+        this.applyMenuItemAccess();
     }
 
-    // Initiate Criteria on status of W 
+    // Initiate Criteria on status of W
     initiateCrit(){
-        this.siResultData = this.sourceIdentificationService.getInitiatedCritData(this.siIdentificationData.riRecord)
+        let params ={
+            riRecord: this.siIdentificationData.riRecord,
+            serials: this.serialsList
+        }
+
+        this.siResultData = this.sourceIdentificationService.getInitiatedCritData(params)
         .then(data => {
                 $log.info('Received Selected Row Data: ', data);
-                if (data.message) {                    
-                    this.$state.go('error', { data: data.message }); 
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
                 }else{
+                    this.domain.setDomainData(data);
                     this.siResultData = data;
+                    this.siRecord = this.siResultData.riRecord;
                     this.domain.setResultData(this.siResultData);
-                    
+                    super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
+                    this.setCanInitiateRecord();
                 }
-            }); 
+            });
     }
 
     applyMenuItemAccess() {
@@ -342,10 +346,10 @@ class SourceIdentificationController extends SourceInspectionController {
     setScreenViewOnly() {
         this.recordIsViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.quantityView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);   
+        super.setScreenViewOnly(combinedArrayOfAllSection);
         if(this.siIdentificationData.message){
             this.warningMessage = this.siIdentificationData.message;
-            angular.element('#warningMess').modal('show');  
+            angular.element('#warningMess').modal('show');
         }
     }
 
@@ -353,12 +357,12 @@ class SourceIdentificationController extends SourceInspectionController {
         if(this.siRecord.isSerialized == "F"){
             angular.element('#userInput').modal('show');
         }else{
-            angular.element('#siSerial').modal('show'); 
-        }         
+            angular.element('#siSerial').modal('show');
+        }
     };
 
     yesInitSi(){
-        angular.element('#siSerial').modal('show'); 
+        angular.element('#siSerial').modal('show');
     }
 
     /**set the default isReadOnly status */
@@ -383,7 +387,7 @@ class SourceIdentificationController extends SourceInspectionController {
             this.siRecord.srcDateInserted = this.siRecord.srcDateInserted? this.frmtDateToDate(this.siRecord.srcDateInserted) : null;
             this.siRecord.dueDate = this.siRecord.dueDate ? this.frmtDateToDate(this.siRecord.dueDate) : null;
             this.siRecord.dateInsp = this.siRecord.dateInsp ? this.frmtDateToDate(this.siRecord.dateInsp) : null;
-            this.siRecord.dateCompleted = this.siRecord.dateCompleted ? this.frmtDateToDate(this.siRecord.dateCompleted) : null; 
+            this.siRecord.dateCompleted = this.siRecord.dateCompleted ? this.frmtDateToDate(this.siRecord.dateCompleted) : null;
         }
     }
 
@@ -416,7 +420,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 if (super.getGoingToState() != "app.sourceinspection.sourceresults") {
-                    this.unlockInspection(false);
+                    this.unlockInspection(true);
                 }
                 doLogout = false;
                 break;
@@ -450,8 +454,58 @@ class SourceIdentificationController extends SourceInspectionController {
             "whoModified": this.userData.loginId,
             "risn": this.siIdentificationData.risn
         };
-        
-        this.dataService.lockSourceInspection(params);
+
+        if (this.siIdentificationData.risn > 0) {
+            this.dataService.lockSourceInspection(params);
+        }
+    }
+
+    clearSerialNums() {
+        this.serialPattern = '';
+        this.startSerialNum = '';
+        this.endSerialNum = '';
+        this.invalidSerialRange = false;
+        this.invalidSerialRangeMessage = '';
+    }
+
+    generateSerialNums(){
+        let params = {
+            "serialPattern": this.serialPattern,
+            "startingSerial": this.startSerialNum,
+            "endingSerial": this.endSerialNum,
+            "quantity": this.siRecord.lotQty
+        };
+
+        this.dataService.getSerialNumberRange(params).then(data =>{
+            this.invalidSerialRange = false;
+            this.invalidSerialRangeMessage = '';
+
+            if (data.data.message){
+                this.invalidSerialRange = true;
+                switch (data.data.messageCode) {
+                    case 1:
+                        let msg = this.vari[0].SN_END_MATCH_EXPECTED;
+                        this.invalidSerialRangeMessage = msg.replace("%1%", data.data.messageText);
+                        break;
+                    case 2:
+                        this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
+                        break;
+                    case 3:
+                        this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
+                        break;
+                    default:
+                        this.invalidSerialRangeMessage = data.data.message;
+                }
+
+            } else {
+                this.serialsList = data.data.serialNumbers;
+                this.numberOfSn = this.serialsList.length;
+            }
+        });
+    }
+
+    setCanInitiateRecord() {
+        this.canInitiateRecord = (this.siRecord.inspStatus == 'W') && (!this.recordIsViewOnly);
     }
 }
 

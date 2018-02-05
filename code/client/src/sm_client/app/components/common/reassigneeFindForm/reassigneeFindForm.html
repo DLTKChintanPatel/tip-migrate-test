@@ -1,47 +1,47 @@
 
 <!-- Reassign model -->
 <div class="modal" id="reassignModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document" style="margin-top: 160px;">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title text-center">{{vm.lang.DOC_REASSIGNMENTS}}</h5>
-                </div>
-                <div class="modal-body">
-                    <div ng-if="vm.userData.restrictSupplier && vm.loadContacts()">
-                        <div class="row">
-                            <div class="col-sm-4 "> 
-                                <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
-                            </div>
-                            <div class="col-sm-8 has-feedback"> 
-                                <select ng-model="vm.newWhoResp" class="form-control" ng-options="who.id as who.name for who in vm.defaultContacts"></select>
-                            </div>
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.DOC_REASSIGNMENTS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div ng-if="vm.userData.restrictSupplier && vm.loadContacts()">
+                    <div class="row">
+                        <div class="col-sm-4 "> 
+                            <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
                         </div>
-                    </div>
-                    <div ng-if="!vm.userData.restrictSupplier">
-                        <div class="row">
-                            <div class="col-sm-4 "> 
-                                <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
-                            </div>
-                            <div class="col-sm-8 has-feedback"> 
-                                <input type="text" class="form-control" ng-model="vm.newWhoResp" id="newAssignee" ng-change="vm.validateAssignee()"><span ng-click="vm.findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
-                                <span ng-if="vm.errorShow" style="color:red">{{ vm.lang.INVALID_ASSIGNEE }}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row" id="commentSection">
-                        <div class="col-sm-12 "> 
-                            <div ng-attr-title="{{vm.lang.OK }}" class="fixed-length" style="width: 160px;"> {{ vm.lang.ENTER_REASSIGNMENT_COMMENT }}</div>
-                            <textarea id="reassignCmntTextArea" ng-model="vm.reassignComntText" ng-change="vm.commentTextChanged()" class="form-control"></textarea>
+                        <div class="col-sm-8 has-feedback"> 
+                            <select ng-model="vm.newWhoResp" class="form-control" ng-options="who.id as who.name for who in vm.defaultContacts"></select>
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default"  ng-attr-title="{{vm.lang.CANCEL }}" ng-click="vm.reassignCmntCancelClick()"><div class="fixed-length" style="width: 55px;">{{ vm.lang.CANCEL }}</div></button>                    
-                    <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.lang.OK }}" ng-disabled="!vm.isNewAssigneeValid" ng-click="vm.reassignCmntOkClick()"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button>
+                <div ng-if="!vm.userData.restrictSupplier">
+                    <div class="row">
+                        <div class="col-sm-4 "> 
+                            <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
+                        </div>
+                        <div class="col-sm-8 has-feedback"> 
+                            <input type="text" class="form-control" ng-model="vm.newWhoResp" id="newAssignee" ng-change="vm.validateAssignee()"><span ng-click="vm.findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                            <span ng-if="vm.errorShow" style="color:red">{{ vm.lang.INVALID_ASSIGNEE }}</span>
+                        </div>
+                    </div>
                 </div>
+                <div class="row" id="commentSection">
+                    <div class="col-sm-12 "> 
+                        <div ng-attr-title="{{vm.lang.OK }}" class="fixed-length" style="width: 160px;"> {{ vm.lang.ENTER_REASSIGNMENT_COMMENT }}</div>
+                        <textarea id="reassignCmntTextArea" ng-model="vm.reassignComntText" ng-change="vm.commentTextChanged()" class="form-control"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.lang.CANCEL }}" ng-click="vm.reassignCmntCancelClick()"><div class="fixed-length" style="width: 55px;">{{ vm.lang.CANCEL }}</div></button>                    
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.lang.OK }}" ng-disabled="!vm.isNewAssigneeValid" ng-click="vm.reassignCmntOkClick()"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button>
             </div>
         </div>
     </div>
+</div>
 
 
 <!-- Find Assignee model -->
