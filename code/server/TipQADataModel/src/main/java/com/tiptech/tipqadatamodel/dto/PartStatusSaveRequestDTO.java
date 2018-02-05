@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -40,18 +41,14 @@ public class PartStatusSaveRequestDTO {
     private String isSmCreating;
     private String isSmUpdating;
 
-    public PartStatusSaveRequestDTO() {
+    public long getSrPartNumberStatusPk() {
+        return srPartNumberStatusPk;
     }
 
-    public String getSiteCode() {
-        return siteCode;
+    public void setSrPartNumberStatusPk(long srPartNumberStatusPk) {
+        this.srPartNumberStatusPk = srPartNumberStatusPk;
     }
 
-    public void setSiteCode(String siteCode) {
-        this.siteCode = siteCode;
-    }
-
-    
     public String getSupplierNumber() {
         return supplierNumber;
     }
@@ -82,6 +79,14 @@ public class PartStatusSaveRequestDTO {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
 
     public Date getDateModified() {
@@ -163,14 +168,7 @@ public class PartStatusSaveRequestDTO {
     public void setIsSmUpdating(String isSmUpdating) {
         this.isSmUpdating = isSmUpdating;
     }
-
-    public long getSrPartNumberStatusPk() {
-        return srPartNumberStatusPk;
-    }
-
-    public void setSrPartNumberStatusPk(long srPartNumberStatusPk) {
-        this.srPartNumberStatusPk = srPartNumberStatusPk;
-    }
+    
     
     
 }

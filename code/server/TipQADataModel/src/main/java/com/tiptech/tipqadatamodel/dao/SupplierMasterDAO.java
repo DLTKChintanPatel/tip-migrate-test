@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
@@ -420,13 +421,18 @@ public class SupplierMasterDAO {
         sql.append("     AND S.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT  \n");
         sql.append("WHERE S.BUSINESS_UNIT = :businessUnit  \n");
         sql.append("AND S.SUPPLIER_NUMBER = :supplierNumber  \n");
-        sql.append("AND S.SITE_CODE = :siteCode \n");
+        if(!isNullorEmpty(siteCode)){
+            sql.append("AND S.SITE_CODE = :siteCode \n");
+        }
+        
                                         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("supplierNumber", supplierNumber);
-        query.setParameter("siteCode", siteCode);
+        if(!isNullorEmpty(siteCode)){
+            query.setParameter("siteCode", siteCode);
+        }
         List<Object[]> queryResponse = query.list();
         List<PartStatusResponseDTO> response = new ArrayList();
         Date date;

@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -711,19 +712,21 @@ public class SourceInspectionService {
     }
 
     private void checkSuppPNCert(RiSetup siConfig, SrPnCert srPnCert, GVendorSurvey supplierRecord, SiInitiateRequestDTO request) {
-        if ("B".equals(siConfig.getUseSupOrPnCert())) {
-            if ("T".equals(srPnCert.getCertificationFlag())) {
-                request.setIsCriteriaCert("T");
-            } else if ("T".equals(supplierRecord.getCertificationFlag())) {
-                request.setIsCriteriaCert("T");
-            }
-        } else if ("P".equals(siConfig.getUseSupOrPnCert())) {
-            if ("T".equals(srPnCert.getCertificationFlag())) {
-                request.setIsCriteriaCert("T");
-            }
-        } else if ("S".equals(siConfig.getUseSupOrPnCert())) {
-            if ("T".equals(supplierRecord.getCertificationFlag())) {
-                request.setIsCriteriaCert("T");
+        if (siConfig != null) {
+            if ("B".equals(siConfig.getUseSupOrPnCert())) {
+                if (srPnCert != null && "T".equals(srPnCert.getCertificationFlag())) {
+                    request.setIsCriteriaCert("T");
+                } else if (supplierRecord != null && "T".equals(supplierRecord.getCertificationFlag())) {
+                    request.setIsCriteriaCert("T");
+                }
+            } else if ("P".equals(siConfig.getUseSupOrPnCert())) {
+                if (srPnCert != null && "T".equals(srPnCert.getCertificationFlag())) {
+                    request.setIsCriteriaCert("T");
+                }
+            } else if ("S".equals(siConfig.getUseSupOrPnCert())) {
+                if (supplierRecord != null && "T".equals(supplierRecord.getCertificationFlag())) {
+                    request.setIsCriteriaCert("T");
+                }
             }
         }
     }
@@ -1470,6 +1473,12 @@ public class SourceInspectionService {
                 siRecord.setDateCompleted(currentDBDate);
                 siRecord.setInspStatus("C");
             }
+            if (siRecord.getReceiverNum() == null || siRecord.getRisn() <=0 ) {
+                ZNextId zNextIdSiRecord = riRecordDAO.getNext("RI_RECORD", siRecord.getBusinessUnit(), "RISN");
+                siRecord.setRisn(zNextIdSiRecord.getNextId());
+                siRecord.setReceiverNum("SRC" + siRecord.getRisn());
+            }
+
             inspectionDAO.saveRiRecord(siRecord);
 
             logger.log(Level.DEBUG, "saveInspectionRow UpdateRITransact");
