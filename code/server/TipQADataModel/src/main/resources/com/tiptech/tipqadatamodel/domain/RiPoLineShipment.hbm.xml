@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Sep 12, 2017 3:10:12 PM -->
 <hibernate-mapping>
-  <class name="com.tiptech.tipqadatamodel.domain.RiPoLineItemShipment" optimistic-lock="version" table="RI_PO_LINE_ITEM_SHIPMENT">
+  <class name="com.tiptech.tipqadatamodel.domain.RiPoLineShipment" optimistic-lock="version" table="RI_PO_LINE_SHIPMENT">
     <comment>PO Shipment Table for PO Delivery Rating Calculations</comment>
     <composite-id>
         <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>

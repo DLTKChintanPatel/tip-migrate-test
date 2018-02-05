@@ -12,7 +12,7 @@ import java.util.Date;
  *
  * @author mob
  */
-public class RiPoLineItemShipment implements java.io.Serializable {
+public class RiPoLineShipment implements java.io.Serializable {
     
     private String businessUnit;
     private String poNumber;

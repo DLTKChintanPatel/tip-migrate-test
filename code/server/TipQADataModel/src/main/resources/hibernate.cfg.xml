@@ -210,7 +210,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiResult.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/RiResultAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/PoDelivery.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/RiPoLineItemShipment.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/RiPoLineShipment.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrQicRanks.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/SrVendorRateQic.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NcApprovals.hbm.xml"/>
