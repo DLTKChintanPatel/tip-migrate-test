@@ -238,7 +238,7 @@ public class GVendorDAO {
                         "   LEFT JOIN G_VENDOR_SITES\n" +
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER)\n" +
                         "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT)\n" +
-                        "   WHERE (1 = 1) \n");
+                        "   WHERE G_VENDOR.R_STATUS = 'A' \n");
                         if(!StringHelper.isNullorEmpty(req.getSupplier())){
                             if(req.getSupplier().contains("%")){
                                 query.append(" AND (G_VENDOR.V_NUMBER like :supplier) \n");
@@ -374,7 +374,15 @@ public class GVendorDAO {
                                 query.append(" AND (G_VENDOR.PARENT_V_NUMBER =  :parentSupplierId) \n");
                             }
                         }
-                        query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
+                        if(!StringHelper.isNullorEmpty(req.getSubtierType())){
+                            if(req.getSubtierType().equals("subtier"))
+                                query.append(" AND (G_VENDOR.SUBTIER_TYPE IN ('B','S') ) \n");  
+                        }
+                        else{
+                           query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') "); 
+                        }
+                        
+                        
                         query.append(" AND G_VENDOR.R_STATUS = 'A'\n" +
                         " AND G_VENDOR_SITES.R_STATUS = 'A'\n" +
                         " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME");

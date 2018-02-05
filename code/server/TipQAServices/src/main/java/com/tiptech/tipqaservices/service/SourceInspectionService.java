@@ -206,14 +206,25 @@ public class SourceInspectionService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
+	@Autowired
+    private ExportLicenseService exportLicenseSvc;    
     @Autowired
     private RiPoLineShipmentDAO riPoLineShipmentDAO;
 
     public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        List<RiRecord> siResults = riRecordDAO.querySiRecords(userInfo.getSuppliers(), userInfo.getBusinessUnit(), qOptions);
+        List<RiRecord> tempSiResults = riRecordDAO.querySiRecords(userInfo.getSuppliers(), userInfo.getBusinessUnit(), qOptions);
+        
+        List<RiRecord> siResults = new ArrayList<>();
+        //Filtering with export license
+        for(RiRecord siRecord : tempSiResults){
+            if(!exportLicenseSvc.exportRestricted(siRecord.getPartNumber() , "", Boolean.TRUE)){
+                siResults.add(siRecord);
+            }
+        }
+        
         //Set Pwadmin object for SI in response
         RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
         response.setRiPwadmin(riPwadmin);
@@ -223,7 +234,15 @@ public class SourceInspectionService {
 
     public SiListResponseDTO getSiList(SiListRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
-        List<RiRecord> siResults = riRecordDAO.getSiRecords(userInfo.getBusinessUnit(), userInfo.getSuppliers());
+        List<RiRecord> tempSiResults = riRecordDAO.getSiRecords(userInfo.getBusinessUnit(), userInfo.getSuppliers());
+        
+        List<RiRecord> siResults = new ArrayList<>();
+        //Filtering with export license
+        for(RiRecord siRecord : tempSiResults){
+            if(!exportLicenseSvc.exportRestricted(siRecord.getPartNumber() , "", Boolean.TRUE)){
+                siResults.add(siRecord);
+            }
+        }
         //Set Pwadmin object for SI in response
         RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
         response.setRiPwadmin(riPwadmin);
