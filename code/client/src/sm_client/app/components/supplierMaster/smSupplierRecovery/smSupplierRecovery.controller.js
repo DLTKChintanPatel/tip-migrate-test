@@ -31,6 +31,15 @@ class SmListController extends SupplierMasterController {
         } else {
             this.loadSMListGrid();
         }
+        // let self1= this;
+        // $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+        //     self1.loadSMListGrid();
+        // }
+
+        // $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+        //     self1.loadSMListGrid();
+        // }
+        
         this.activate(); 
     }
 

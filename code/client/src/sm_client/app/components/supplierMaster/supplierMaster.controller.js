@@ -177,9 +177,10 @@ class SupplierMasterController extends ComponentController{
             this.domain.supplierBusinessUnit != newSup.businessUnit ) {
             this.domain.setCurrentSupplier(newSup);  
             this.domain.setSupplierList(this.deep);
+            this.domain.setCurrentSiteCode(newSup.siteCode);
             this.setHeaderInfo(newSup);
             this.getCurrentSupplierSites(newSup.supplier, newSup.businessUnit).then(data => {
-                this.selectSiteCodeByIndex(0, element);
+                // this.selectSiteCodeByIndex(0, element);
                 this.scope.$broadcast('SUPPLIER_CHANGED');
             })
        }
@@ -225,15 +226,15 @@ class SupplierMasterController extends ComponentController{
     setHeaderInfo(smRecord) { 
         var supplierText = '';
         
-        if (smRecord.supplier != null) {
-            supplierText = smRecord.supplier + ' - ' + smRecord.supplierName;
-        }
+        // if (smRecord.supplier != null) {
+        //     supplierText = smRecord.supplier + ' - ' + smRecord.supplierName;
+        // }
         
         $("#headerMrpStatus").text(smRecord.mrp_Status);
         $("#headerSuppStatus").text(smRecord.supplierStatus);
         $("#headerBusinessUnit").text(smRecord.businessUnit);
-        $("#headerSupplierMaster").text(supplierText);
-        $("#headerSupplierCode").text(smRecord.siteCode);
+        // $("#headerSupplierMaster").text(supplierText);
+        // $("#headerSupplierCode").text(smRecord.siteCode);
         $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
     }
         
@@ -300,8 +301,8 @@ class SupplierMasterController extends ComponentController{
                 $log.info('Received: ', data);
                 if(data.data.siteCodeList && data.data.siteCodeList.length > 0){
                     this.domain.setSiteCodeList(data.data.siteCodeList);
-                    this.domain.setCurrentSiteCode(data.data.siteCodeList[0]); 
-                    this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                        
+                    // this.domain.setCurrentSiteCode(data.data.siteCodeList[0]); 
+                    // this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                        
                 }
                 else{
                     this.domain.setSiteCodeList([])
