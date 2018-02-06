@@ -37,7 +37,7 @@ class smPartStatusService {
         return this.dataService.getSmRecord(request).then(result => result.data);
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang, srSetup){
          let columns = [
            {
                 allowEditing: false,
@@ -74,12 +74,14 @@ class smPartStatusService {
                 alignment: 'center',
                 dataField: 'effectiveFrom',
                 dataType: 'date',
+                allowEditing: srSetup.partStatusEffectiveFrom  == "F"? true: false,
                 caption: lang.PART_STATUS_EFFECTIVE_FROM
             },
             {            
                 alignment: 'center',
                 dataField: 'effectiveTo',
                 dataType: 'date',
+                allowEditing: srSetup.partStatusEffectiveTo == "F"? true: false,
                 caption: lang.PART_STATUS_EFFECTIVE_TO
             },
             {            
@@ -91,6 +93,7 @@ class smPartStatusService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType: 'date',
+                allowEditing: false,
                 aption: lang.DATE_REVISED
             },
             {            
@@ -104,6 +107,7 @@ class smPartStatusService {
             {            
                 alignment: 'center',
                 dataField: 'businessUnit',
+                allowEditing: false,
                 caption: lang.BU
             }
         ];

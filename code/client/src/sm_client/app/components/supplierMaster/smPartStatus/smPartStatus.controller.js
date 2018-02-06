@@ -15,17 +15,18 @@ class SmPartStatusController extends SupplierMasterController {
         this.smPartStatusService = smPartStatusService;
         this.smPartStatusGridContainer = 'smPartStatusGridContainer';
         this.smPartStatusGenericName = this.enums.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME;
-        this.loadEffectiveDateFlags().then(data => {
+        this.srSetup = {}
+        this.loadGVendor().then(data =>{
             if (this.vari) {
-                this.smPartStatusGridConfig = this.getListGridConfig(this.vari);
+                this.smPartStatusGridConfig = this.getListGridConfig(this.vari, this.srSetup);
             } else {
                 let self = this;
                 $scope.$on('LANGUAGE_READY', function (event, arg) {
                     self.vari = self.dataService.returnLanguage();
-                    self.smPartStatusGridConfig = self.getListGridConfig(self.vari);
+                    self.smPartStatusGridConfig = self.getListGridConfig(self.vari, this.srSetup);
                 });
             }
-        });
+        })
 
         this.scope = {};
         this.smLineItem = {};
@@ -99,9 +100,9 @@ class SmPartStatusController extends SupplierMasterController {
         this.applyMenuItemAccess();
     }
 
-    getListGridConfig() {
+    getListGridConfig(vari,srSetup) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smPartStatusService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.smPartStatusService.getListGridColumns(this.vari[0], srSetup);
         gridConfig['selection'] = { mode: 'multiple' };
         gridConfig['editing'] =  { mode: 'cell'};
         //gridConfig['editing'] = { mode: 'row', editEnabled: true };
@@ -113,15 +114,9 @@ class SmPartStatusController extends SupplierMasterController {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.smPartStatusGridContainer);
             this.gridInstance = e.component;
-            e.component.selectRowsByIndexes(0);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.smRowData = e.component.getSelectedRowsData(0)[0];
-                if (this.smRowData) {
-                    let rowData = this.smRowData;
-                    super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
-                }
             }
         }
         gridConfig['onSelectionChanged'] = (e) => {
@@ -133,7 +128,15 @@ class SmPartStatusController extends SupplierMasterController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.domain.setDomainData(e.data);
+            // this.domain.setDomainData(e.data);
+        }
+        gridConfig['onCellClick'] = (e) => {
+            $log.info('onCellClick', e);
+            if(e.column.dataField == "partNumber" || e.column.dataField == "supplierStatus" || e.column.dataField == "hostOrganization" || e.column.dataField == "effectiveFrom" || e.column.dataField == "effectiveTo"){
+                let dataGrid = getGridInstance(this.smPartStatusGridContainer);
+                dataGrid.selectRows(e.key);
+            }
+            // this.domain.setDomainData(e.data);
         }
         gridConfig['customizeColumns'] = (columns) => {
             let self1 = this;
@@ -150,20 +153,6 @@ class SmPartStatusController extends SupplierMasterController {
                         dataSource: self1.hostOrganizationList,
                         valueExpr: 'name',
                         displayExpr: 'name'
-                    }
-                }
-                if (col.dataField === 'effectiveTo') {
-                    if (self1.effectiveDateToFlag == 'F') {
-                        col.allowEditing = false;
-                    } else {
-                        col.allowEditing = true;
-                    }
-                }
-                if (col.dataField === 'effectiveFrom') {
-                    if (self1.effectiveDateFromFlag == 'F') {
-                        col.allowEditing = false;
-                    } else {
-                        col.allowEditing = true;
                     }
                 }
             });
@@ -189,6 +178,7 @@ class SmPartStatusController extends SupplierMasterController {
 
         }
         gridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);
             let newRow = {};
             $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
@@ -214,33 +204,18 @@ class SmPartStatusController extends SupplierMasterController {
             this.newRow.effectiveFrom = this.newRow.effectiveFrom ? this.dateToFrmtDate(this.newRow.effectiveFrom) : null;
 
         }
-
-        /*         gridConfig['onEditorPreparing'] = (e) => {
-                    //this.setDropdowns(e, this.businessUnitObject);
-                    if(angular.isArray(self.supplierStatusList)){
-                        if (e.dataField === 'supplierStatus' && self.supplierStatusList.length > 1) {
-                            e.editorElement.dxSelectBox({
-                                dataSource: self.supplierStatusList,
-                                value: e.value,
-                                valueExpr: 'supplierStatus',
-                                displayExpr: 'supplierStatus',
-                                onValueChanged: function (ea) { e.setValue(ea.value); }
-                            });
-                            e.cancel = true;
-                        }
-                }
-            }  */
-        gridConfig['rowUpdating'] = (e) => {
-            $.each(e, function (index, col) {
-                if (col.dataField === 'hostOrganization') {
-                    col.lookup = {
-                        dataSource: this.hostOrganizationList,
-                        valueExpr: 'pfCode',
-                        displayExpr: 'pfCode'
-                    }
-                }
-            }
-            )
+        gridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e);
+            // $.each(e, function (index, col) {
+            //     if (col.dataField === 'hostOrganization') {
+            //         col.lookup = {
+            //             dataSource: this.hostOrganizationList,
+            //             valueExpr: 'pfCode',
+            //             displayExpr: 'pfCode'
+            //         }
+            //     }
+            // }
+            // )
         }
 
         gridConfig['onRowUpdated'] = (e) => {
@@ -281,22 +256,40 @@ class SmPartStatusController extends SupplierMasterController {
         return gridConfig;
     }
 
-    loadEffectiveDateFlags() {
+    // loadEffectiveDateFlags() {
 
-        let codeRequestDTO = {
-            businessUnit: this.userData.businessUnit,
-            supplierNumber: this.domain.currentSupplierNumber
-        }
-        return this.dataService.getEffectiveDateFlags(codeRequestDTO)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
-                } else {
-                    this.effectiveDateToFlag = data.data.effectiveToFlag;
-                    this.effectiveDateFromFlag = data.data.effectiveFromFlag;
-                }
-            });
+    //     let codeRequestDTO = {
+    //         businessUnit: this.userData.businessUnit,
+    //         supplierNumber: this.domain.currentSupplierNumber
+    //     }
+    //     return this.dataService.getEffectiveDateFlags(codeRequestDTO)
+    //         .then(data => {
+    //             $log.info('Received: ', data);
+    //             if (data.message) {
+    //                 this.$state.go('error', { data: data.message });
+    //             } else {
+    //                 this.effectiveDateToFlag = data.data.effectiveToFlag;
+    //                 this.effectiveDateFromFlag = data.data.effectiveFromFlag;
+    //             }
+    //         });
+    // }
+
+    loadGVendor(){
+        let gVendorRequestDto = {
+            vnumber: this.domain.currentSupplierNumber,
+            businessUnit: this.domain.supplierBusinessUnit
+        };
+        return this.dataService.getGVendor(gVendorRequestDto)
+                .then(data => {
+                    //this.smRecord = {};
+                    if(data.data.message){
+                        this.warningMessage = data.data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.srSetup = data.data.srSetup
+                    }
+                });
     }
 
     loadSupplierStatusList() {
@@ -309,8 +302,9 @@ class SmPartStatusController extends SupplierMasterController {
         this.dataService.getSupplierStatusList(codeRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.supplierStatusList = data.data;
                 }
@@ -326,8 +320,9 @@ class SmPartStatusController extends SupplierMasterController {
         this.dataService.getHostOrganizationList(codeRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.buRecord = data.data.buRecord;
                     if (this.buRecord.hostOrganizationAslDefault) {
@@ -353,6 +348,7 @@ class SmPartStatusController extends SupplierMasterController {
 
     loadSMPartStatusGrid() {
         let partStatusRequestDTO = {
+            srCategory: this.domain.currentSupplier.srCategory,
             businessUnit: this.domain.currentSupplier.businessUnit,
             supplierNumber: this.domain.currentSupplierNumber,
             siteCode: this.domain.currentSiteCode
@@ -360,10 +356,12 @@ class SmPartStatusController extends SupplierMasterController {
         this.smPartStatusGridData = this.dataService.getPartStatusList(partStatusRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.smPartStatusGridData = data.data.partStatusResponseDTO;
+                    this.originalGridData = angular.copy(this.smPartStatusGridData);
                     this.smDomainData.smLine = this.smPartStatusGridData;
                 }
             });
@@ -382,24 +380,16 @@ class SmPartStatusController extends SupplierMasterController {
         this.smPartStatusService.getSmTypeList()
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.smTypeListGridData = data.smTypes;
+                    angular.element('#SmTypeSelect').modal('show');
                     // this.domain.setCAList(this.caListGridData);
                 }
             });
-        angular.element('#SmTypeSelect').modal('show');
-        // this.domain.setDomainData([]);
-        // this.navigateToIdentificationTab();  
     };
-
-    navigateToIdentificationTab(rowData) {
-        var params = { auditDTO: rowData, fromState: this.fromState };
-        $log.info('navigateToCaIdentification', params);
-        super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
-        this.navigateToIdentification(params);
-    }
 
     clickAdd() {
         $log.info('clickAdd');
@@ -446,6 +436,12 @@ class SmPartStatusController extends SupplierMasterController {
             "isSmCreating": this.newRow.srPartNumberStatusPk==0 ? 'T' : 'F',
             "srPartNumberStatusPk" : this.newRow.srPartNumberStatusPk && this.newRow.srPartNumberStatusPk != 0 ? this.newRow.srPartNumberStatusPk : 0
         };
+        if(!saveRequestDTO.partNumber || !saveRequestDTO.supplierStatus){
+            this.warningMessage = this.vari[0].WARNING_FOR_PART_NUMBER_OR_SUPPLIER_STATUS
+            angular.element('#massUpdate').modal('hide');
+            angular.element('#warningMess').modal('show');
+            return
+        }
 
         this.smPartStatusGridData = this.dataService.savePartStatus(saveRequestDTO)
             .then(data => {
@@ -551,6 +547,10 @@ class SmPartStatusController extends SupplierMasterController {
             })
         }
         angular.element('#massUpdate').modal('hide');
+    }
+
+    clickCancel(){
+        this.smPartStatusGridData = angular.copy(this.originalGridData)
     }
 
 }

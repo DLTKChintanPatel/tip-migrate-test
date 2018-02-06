@@ -16,6 +16,7 @@ class SmStatusUpdateController extends SupplierMasterController {
         this.smSupplierStatusGridContainer = this.enums.SUPPLIER_STATUS_GRID_CONTAINER;
         this.smSupplierStatusGridGenericName = this.enums.SUPPLIER_STATUS_GRID_GENERIC_NAME;
         this.statusCodes = [];
+        this.smSupplierStatusGridData = []
         if (this.vari) {
             this.smSupplierStatusGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -196,7 +197,6 @@ class SmStatusUpdateController extends SupplierMasterController {
     }
 
     loadSupplierStatus() {
-        this.smSupplierStatusGridData = [];
         let request = {
             loginId : this.userData.loginId,
             supplierNumber : this.suppliermasterSelectedRow.supplier,
