@@ -1,4 +1,6 @@
 ﻿Suppler Management
+  Update 6-Feb-18 by rjw
+    - corrected "Install jspm and gulp modules"
   Update 25-Jan-18 by rjw
     - Corrected User/Pass in context.xml
 
@@ -97,8 +99,7 @@ https://www.microsoft.com/en-us/download/confirmation.aspx?id=40784
 Navigate to the iframe (javascript client) folder.
 	
 Install jspm and gulp modules:
-npm install jspm@0.16.53 -g
-jspm registry config github.  tipqa/Tiptech123
-npm install gulp@3.9.0 -g
-npm install node-sass -g
+------------------------------
+jspm registry config github  (user: tipqa  pass: Tiptech123)
+jspm i
 npm install

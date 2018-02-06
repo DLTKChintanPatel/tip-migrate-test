@@ -114,15 +114,15 @@
                     <div class="col-md-5 col-sm-12">
                         <div class="col-sm-12">
                             <div class="radio">
-                                <label><input type="radio" name="dateTypeRadio" id="useRecDateScheduled" disabled ng-checked="vm.domain.settings.useRecDateScheduled" >{{vm.vari[0].DATE_SCHEDULED}}</label>
+                                <label><input type="radio" name="dateTypeRadio" id="useRecDateScheduled" disabled ng-checked="vm.domain.settings.useRecDateScheduled == 'T'" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                             </div>
                             <br/>
                             <div class="radio">
-                                <label><input type="radio" name="dateTypeRadio" id="useRecDatePromised" disabled ng-checked="vm.domain.settings.useRecDatePromised">{{vm.vari[0].DATE_PROMISED}}</label>
+                                <label><input type="radio" name="dateTypeRadio" id="useRecDatePromised" disabled ng-checked="vm.domain.settings.useRecDatePromised == 'T'">{{vm.vari[0].DATE_PROMISED}}</label>
                             </div>
                             <br/>
                             <div class="radio">
-                                <label><input type="radio" name="dateTypeRadio" id="useRecDateMRP" disabled ng-checked="vm.domain.settings.useRecDateMRP">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                                <label><input type="radio" name="dateTypeRadio" id="useRecDateMRP" disabled ng-checked="vm.domain.settings.useRecDateMRP == 'T'">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                             </div>
                         </div>
                         <div class="col-sm-12">&nbsp;</div>
