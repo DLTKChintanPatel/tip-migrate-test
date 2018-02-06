@@ -23,6 +23,15 @@ public class SupplierCommunicationDAO extends BaseDAO{
         return letterSetup;
     }
     
+    public SrVendorLetter getLetterSetup(String configName, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorLetter.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("configName", configName));
+        SrVendorLetter response = (SrVendorLetter) cr.uniqueResult();
+        return response;
+    }
+    
     public SupplierCommunicationSaveResponseDTO saveLetterSetup(SrVendorLetter letterSetup, SrVendorLetterQm letterSetupQm, String databaseType){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
