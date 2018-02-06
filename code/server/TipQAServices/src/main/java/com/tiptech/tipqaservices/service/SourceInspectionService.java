@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrPnCertDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
@@ -207,21 +208,43 @@ public class SourceInspectionService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
-	@Autowired
+    @Autowired
     private ExportLicenseService exportLicenseSvc;    
+    
     @Autowired
     private RiPoLineShipmentDAO riPoLineShipmentDAO;
 
     public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
-        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());      
         List<RiRecord> tempSiResults = riRecordDAO.querySiRecords(userInfo.getSuppliers(), userInfo.getBusinessUnit(), qOptions);
-        
         List<RiRecord> siResults = new ArrayList<>();
-        //Filtering with export license
-        for(RiRecord siRecord : tempSiResults){
-            if(!exportLicenseSvc.exportRestricted(siRecord.getPartNumber() , "", Boolean.TRUE)){
-                siResults.add(siRecord);
+                
+        List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        if(!acIdSupplierRel.isEmpty()){
+            List<String> acSupp = new ArrayList<>();
+            List<String> acSite = new ArrayList<>();
+            for(AcIdSupplierRel acIdSupp : acIdSupplierRel){
+                acSupp.add(acIdSupp.getSupplierNumber());
+                acSite.add(acIdSupp.getSiteCode());
+            }
+            for(int i=0; i<acSupp.size(); i++){
+                for(RiRecord results : tempSiResults){
+                    if((acSite.get(i).equals(results.getSiteCode())) && (acSupp.get(i).equals(results.getSupplier()))){
+                        //Filtering with export license
+                        if(!exportLicenseSvc.exportRestricted(results.getPartNumber() , "", Boolean.TRUE)){
+                            siResults.add(results); 
+                        }  
+                    }
+                }
+            }
+
+        }else{
+            //Filtering with export license
+            for(RiRecord siRecord : tempSiResults){
+                if(!exportLicenseSvc.exportRestricted(siRecord.getPartNumber() , "", Boolean.TRUE)){
+                    siResults.add(siRecord);
+                }
             }
         }
         
