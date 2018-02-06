@@ -383,18 +383,20 @@ public class SupplierCategoryService {
             response.setMessage("INVALID_CATEGORY_SETUP_WEIGHTS");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
         }
+        
         /**
          * Skip Lot Required Rating should be greater or equal to zero if Skip Lot is activated.
          * Skip Lot Required Rating should be less than or equal to 100 if Skip Lot is activated.
          * Skip Lot Rating Type should not be blank if Skip Lot is activated.
          * Skip Log Frequency should be greater than zero if Skip Lot is activated.
-         */
+         
         
         if(response.getMessage() == null && request.getUseInSkipLot().equals("T") && (request.getSkipLotRequiredRating() == null || request.getSkipLotRequiredRating() < 0 || request.getSkipLotRequiredRating() > 100 || request.getSkipLotUseRating() == null || request.getSkipFrequency() == 0 || request.getSkipFrequency() < 0)){
             //Do not prevent supplier category update if skip lot parameters are incomplete
             response.setMessage("INVALID_SKIP_LOT_PARAMS");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO); 
         }
+        */
         return isSrCategoryValid;
     }
     

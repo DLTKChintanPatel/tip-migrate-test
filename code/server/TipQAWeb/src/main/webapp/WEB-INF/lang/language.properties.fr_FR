@@ -529,7 +529,7 @@ INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED = \
 
 #SRCAT Receiving screen
 RATE_METHOD = \FR Rate Method
-ALLOW_RECEIVERS_WITH_PURCHASE_TYPE = \FR Allow Receivers with Purchase Type(s)
+EXCLUDE_RECEIVERS_WITH_THIS_BUYER = \FR Exclude receivers with this buyer
 BASE_QUALITY_RATINGS_ON_RECEIVED_DATE = \FR Base Quality Ratings on Received Date
 DATE_TYPE = \FR Date Type
 DATE_SCHEDULED = \FR Date Scheduled
