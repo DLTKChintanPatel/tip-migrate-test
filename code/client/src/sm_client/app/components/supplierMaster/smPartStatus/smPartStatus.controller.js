@@ -143,7 +143,7 @@ class SmPartStatusController extends SupplierMasterController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'supplierStatus') {
                     col.lookup = {
-                        dataSource: self1.supplierStatusList.supplierStatusCodes,
+                        dataSource: self1.supplierStatusList,
                         valueExpr: 'supplierStatus',
                         displayExpr: 'supplierStatus'
                     }
@@ -306,7 +306,7 @@ class SmPartStatusController extends SupplierMasterController {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.supplierStatusList = data.data;
+                    this.supplierStatusList = data.data.supplierStatusCodes;
                 }
             });
     }
@@ -507,6 +507,37 @@ class SmPartStatusController extends SupplierMasterController {
     setScreenViewOnly() {
         this.isSmPartStatusViewOnly = true;
         this.gridCanEdit = false;
+    }
+
+    massUpdatePopup(isMassInsert) {
+        // 
+        var dataGrid = getGridInstance(this.smPartStatusGridContainer);
+        var keys = dataGrid.getSelectedRowKeys();
+        if (keys.length > 1) {
+            angular.element('#massUpdate').modal('show');
+        } else {
+            this.warningMessage = this.vari[0].MULTIPLE_REQUIRED;
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    massUpdate() {
+        // TODO update rows values
+        this.massUpdateRecords = [];
+        if ( this.multiStatus ) {
+            var dataGrid = getGridInstance(this.smPartStatusGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length > 0){
+                for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
+                    $log.info("supplierStatus: " + keys[dataIndex].supplierStatus);
+                    keys[dataIndex].supplierStatus = this.multiStatus;
+                }
+            }
+            // save records
+            this.processMassUpdate();
+            this.multipleSelection = false;
+            this.toggleSelection();
+        }    
     }
 
     processMassUpdate() {

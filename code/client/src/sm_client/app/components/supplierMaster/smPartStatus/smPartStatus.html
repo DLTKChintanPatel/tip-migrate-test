@@ -35,7 +35,29 @@
     </div>
 </div>
 
-<!-- Warning modal -->
+<div class="modal" id="massUpdate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="multiStatus">{{vm.vari[0].STATUS}}</label><span class="required">*</span>
+                    </div>
+                    <div class="col-sm-8">
+                        <select class="input-sm" id="multiStatus" ng-model="vm.multiStatus" ng-options="rec.supplierStatus as rec.supplierStatus for rec in vm.supplierStatusList"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.isMassInsert && !vm.selectedHostOrganization"
+                    ng-click="vm.massUpdate()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
