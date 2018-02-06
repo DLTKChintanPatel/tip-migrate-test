@@ -148,7 +148,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-4 col-sm-6 col-xs-12">
+                <!-- div class="col-md-4 col-sm-6 col-xs-12">
                     
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:175px" ng-attr-title="{{vm.vari[0].SKIP_LOT_MANAGEMENT}}">{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>
                     <hr class="sqm-hr">
@@ -204,7 +204,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>-->
             </div>
             <div class="row">
                 <div class="col-md-offset-11 col-md-1 col-sm-12">
@@ -266,7 +266,7 @@
                                     <select  ng-options="key as value for (key, value) in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
-                                    <label ng-attr-title="{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}" class="wrap-lablel" style="width:250px">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>
+                                    <label ng-attr-title="{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}" class="wrap-lablel" style="width:250px">{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.recPurchaseTypes" ng-attr-title="{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                                 </div>
                             </div>
