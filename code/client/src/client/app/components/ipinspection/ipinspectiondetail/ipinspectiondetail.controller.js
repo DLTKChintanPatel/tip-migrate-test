@@ -795,7 +795,8 @@ class IpinspectiondetailController extends IpInspectionController {
 
     saveRow(rowData, hideLoadPanel, sync) {
         $log.info('saveRow');
-
+       // var ipCritArr = [this.saveInspectionRowRequestDTO.ipCrit];
+        
         if (rowData) {
             var saveChecks = {
                 isNewCriteriaRow: false,
@@ -814,12 +815,16 @@ class IpinspectiondetailController extends IpInspectionController {
                 rowData.isBlankInstRevised = false;
             if (!rowData.isSuppressedCriteriaClearing)
                 rowData.isSuppressedCriteriaClearing = false;
-
-            this.processResultsRemarks(rowData);
+ 
+            this.processResultsRemarks(rowData);    
+            this.processInsertedCommonCrit(rowData); 
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
-
             //rowData = angular.merge({}, saveChecks, rowData);  //set some defaults. 
+           // this.saveInspectionRowRequestDTO.ipCrit.push(rowData);
+          //  ipCritArr.push(rowData);
+            this.saveInspectionRowRequestDTO.ipCrit = []; 
             this.saveInspectionRowRequestDTO.ipCrit.push(rowData);
+         //   this.saveInspectionRowRequestDTO.ipCrit = ipCritArr;
         }
         $log.info('this.saveInspectionRowRequestDTO', this.saveInspectionRowRequestDTO);
         //$log.info('this.rowDelta', this.rowDelta); //could be useful
@@ -855,6 +860,14 @@ class IpinspectiondetailController extends IpInspectionController {
             });
         }
     }
+    //bk 35528//
+    processInsertedCommonCrit(rowData) {
+        if (this.critType === "I") {
+                rowData.attribute = this.attribute;
+                rowData.defectCode = this.defectCode;
+	    }               
+    } 
+
     showHeaderClick() {
         $log.info("showHeaderClick");
         //		this.$state.go('app.ipinspection.ipshowheader', {data: this.setQueryParms(super.getUser().getUserData())});
@@ -1308,7 +1321,13 @@ class IpinspectiondetailController extends IpInspectionController {
             // if(userOnDifferentCriteria)){
             //    if(rowData) 
             // }
-
+           //bk 35528// 
+            if (rowData.critType === "I" && this.attribute != rowData.attribute) {
+	            this.attribute = rowData.attribute;
+            }
+            if (rowData.critType === "I" && this.defectCode != rowData.defectCode) {
+	            this.defectCode = rowData.defectCode;
+            } 
             if (this.changedRow != null && this.isRowUpdated) {
                 this.saveRow(this.changedRow, true);
             }
