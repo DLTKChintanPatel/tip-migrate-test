@@ -15,6 +15,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -100,6 +101,8 @@ public class NcTypeDAO extends BaseDAO {
             cr.add(Restrictions.in("typeCode", ncTypesToCreate));
             cr.add(Restrictions.in("businessUnit", businessUnitList));
             cr.add(Restrictions.eq("appliesToPs", "T"));
+            cr.addOrder(Order.asc("typeOrder"));
+            cr.addOrder(Order.asc("typeCode"));
             NcTypesForNc = cr.list();
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);
