@@ -136,10 +136,12 @@ public class SupplierCategoryService {
             BeanUtils.copyProperties(dispositionCode, dispositionCodeRes, PropertyHelper.getNullPropertyNames(dispositionCode));
             dispositionCodes.add(dispositionCodeRes);
         }
-        
-        long commentMtsn = (long)srSetup.getCommentsMtsn();
-        MemoResponseDTO memoResponse = getMemoText(commentMtsn, request.getBusinessUnit()); 
-        response.setSrCategoryComment(memoResponse.getText()); 
+        MemoResponseDTO memoResponse = null;
+        if (srSetup != null && srSetup.getCommentsMtsn() != null) {
+            long commentMtsn = (long) srSetup.getCommentsMtsn();
+            memoResponse = getMemoText(commentMtsn, request.getBusinessUnit());
+        }
+        response.setSrCategoryComment(memoResponse != null ? memoResponse.getText(): ""); 
         response.setSupplierCategory(srSetup);
         response.setDeliveryScale(receivingDelScale);
         response.setNcScale(ncScale);
