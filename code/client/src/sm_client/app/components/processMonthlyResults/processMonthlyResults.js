@@ -19,6 +19,7 @@ import oneMonth from './oneMonth/oneMonth'
 import threeMonth from './threeMonth/threeMonth'
 import sixMonth from './sixMonth/sixMonth'
 import twelveMonth from './twelveMonth/twelveMonth'
+import SupplierFindForm from '../common/supplierFindForm/supplierFindForm';
 import 'angular-ui-sortable';
 
 let processMonthlyResults = angular.module('app.processmonthlyresults', [
@@ -33,7 +34,8 @@ let processMonthlyResults = angular.module('app.processmonthlyresults', [
      oneMonth.name,
      threeMonth.name,
      sixMonth.name,
-     twelveMonth.name
+     twelveMonth.name, 
+     'supplierfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

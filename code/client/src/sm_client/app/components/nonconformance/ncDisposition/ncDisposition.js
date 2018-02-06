@@ -9,9 +9,10 @@ import Grid from '../../grid/grid';
 import ncDispositionComponent from './ncDisposition.component';
 import ncDispositionService from './ncDisposition.svc';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 
 let ncDisposition = angular.module('ncdisposition', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'reassigneefindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'reassigneefindform','partnumberfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

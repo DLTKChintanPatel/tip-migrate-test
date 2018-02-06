@@ -36,9 +36,9 @@
                 </label>
             </div>
         </div>
-        <div class="col-sm-8" ng-show="vm.resultType == 'bySupplier'">
+        <div class="col-sm-8 has-feedback" ng-show="vm.resultType == 'bySupplier'">
             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-            <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplier" ng-model="vm.supplier">
+            <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplier" ng-model="vm.supplier"/><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
             <input type="text" size="30" class="form-control input-sm" id="supplierDescription" readonly ng-model="vm.supplierDescription">
         </div>
         <div class="col-sm-8" ng-show="vm.resultType == 'byPartNumber'">
@@ -157,3 +157,6 @@
         </div>
     </div>
 </div>
+
+<!-- Supplier Find Form -->
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>

@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import { openSupplierFindForm } from '../common/supplierFindForm/supplierFindForm.controller'
 
 class ProcessMonthlyResultsController extends ComponentController {
     constructor(name, dataService, processmonthlyresultsdomain, processmonthlyresultsservice, $state, $stateParams, $q, $scope, $timeout) {
@@ -258,6 +259,20 @@ class ProcessMonthlyResultsController extends ComponentController {
 
     navigateToReceivingDelivery(params) {
         this.$state.go('app.processmonthlyresults.receivingdelivery', params);
+    }
+
+    openAmSupplierFindForm(){
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(supplierRowData){
+        this.supplier = supplierRowData.supplierNumber
+        this.findSupplier();
+    }
+
+    validateSupplierAndGetSiteCodes(){
+        $log.info("validateSupplierAndGetSiteCodes");
     }
 }
 

@@ -3,6 +3,7 @@ import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var singleSelect = false;
 
 class PartNumberFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -12,7 +13,9 @@ class PartNumberFindFormController{
         this.partNumberListGridContainer = 'partNumberListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.partNumberListGridConfig = [];
         this.initialize();
+        
     }
     
     initialize(){
@@ -58,7 +61,7 @@ class PartNumberFindFormController{
             }
         });
     }
-
+ 
     getPartNumberListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getPartNumberListGridColumns(this.vari[0]);
@@ -66,13 +69,19 @@ class PartNumberFindFormController{
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['selection'] = {
             mode: "multiple"
-        }
+        } 
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
         }
         gridConfig['height'] = 320
         gridConfig['onContentReady'] = (e) => {    
-            $log.info('onContentReady', e);  
+            $log.info('onContentReady', e); 
+            if(singleSelect){
+                getGridInstance(this.partNumberListGridContainer).option('selection.mode', 'single');
+            }else{
+                getGridInstance(this.partNumberListGridContainer).option('selection.mode', 'multiple');  
+            } 
+            
             var dataGrid = getGridInstance(this.partNumberListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -220,13 +229,23 @@ class PartNumberFindFormController{
     clearFields(){
         this.findForm ={}
     }
-
+    
 }
 
-export function openPartNumberFindForm(pageScope){
-    
+export function openPartNumberFindForm(pageScope, selectionModeSingle){
     openTab(event, 'findPartNumberQuery')
     parentScope = pageScope;
+    if(selectionModeSingle){
+        if(selectionModeSingle == true){
+            singleSelect = true;
+        } 
+        else{
+            singleSelect = false;
+        }
+    }
+    else{
+        singleSelect = false;
+    }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 
