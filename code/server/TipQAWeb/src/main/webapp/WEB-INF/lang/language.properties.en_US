@@ -1362,6 +1362,7 @@ DUPLICATE_PART_CERTIFICATION = Can not save duplicate Part Number/Manufacturer P
 PART_STATUS_EFFECTIVE_FROM = Part Status Effective From
 PART_STATUS_EFFECTIVE_TO = Part Status Effective To
 BU = BU
+MULTIPLE_REQUIRED = You must select multiple records to do a mass update.
 
 #smCommodity.html
 RECEIVED_BY = Received By
