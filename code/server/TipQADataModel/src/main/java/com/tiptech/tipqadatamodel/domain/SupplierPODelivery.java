@@ -23,6 +23,7 @@ public class SupplierPODelivery {
     
     final static Logger logger = LogManager.getLogger(SupplierPODelivery.class);
     
+    private String supplier;
     private String businessUnit;
     private String poNumber;
     private Long releaseNum;
@@ -88,6 +89,14 @@ public class SupplierPODelivery {
         this.shipmentNum = shipmentNum;
     }
 
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+    
     public String getSiteCode() {
         return siteCode;
     }
