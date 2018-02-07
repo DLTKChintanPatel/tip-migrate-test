@@ -5,6 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller'
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -294,7 +295,7 @@ class NcIdentificationController extends NonconformanceController {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMess').modal('show');
-            } else if ( this.ncType.reasCmntPrmpt == 'T' ) {
+            } else {
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.ncType, this, "NC");
             }
@@ -676,8 +677,18 @@ class NcIdentificationController extends NonconformanceController {
         }
         else if(this.traceBySerialGridData.length < this.ncRecord.ncLotQty){
             angular.element('#warningMessForSerial').modal('hide');
-            this.processNextFromSerialModel();
+            if(this.traceBySerialGridData.length == 0){
+                this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;
+                angular.element('#warningMessForSerialRequired').modal('show');
+            }else{
+                this.processNextFromSerialModel();
+            }
         }
+    }
+
+    warningMessForSerialRequiredClickOk(){
+        angular.element('#warningMessForSerialRequired').modal('hide');
+        angular.element('#traceBySerial').modal('show');
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -855,13 +866,15 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncPn",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PART_NUMBER",
                 isVisible: true,
                 drawRedBorder: false,
                 isReadOnly: true,
                 dataSourceName: "ncRecord",
                 bindValue: "ncPn",
+                ngClickEventName: "insertPartNumber",
+                ngBlurEventName: "lookUpPO"
             },
             {
                 id: "ncPnDesc",
@@ -1566,6 +1579,19 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
         return doLogout;
+    }
+
+    // Part Number tab
+
+    insertPartNumber(){
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this, true);
+        
+    }
+
+    partNumberFindFormGridClickOK(selectedRow){
+        angular.element('#partNumberQuery').modal('hide');
+        this.ncRecord.ncPn = selectedRow[0].partNumber;
     }
 
 }

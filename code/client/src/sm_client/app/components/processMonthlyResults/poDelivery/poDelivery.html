@@ -3,13 +3,13 @@
         <div class="row white-bk form-inline">
             <div class="col-sm-12">
                 <div class="col-sm-12">
-                    <tipgrid 
-                        gridcontainer="vm.gridContainer" 
-                        gridconfig="vm.gridConfig" 
-                        results="vm.domain.poDeliveriesData" 
+                    <tipgrid
+                        gridcontainer="vm.gridContainer"
+                        gridconfig="vm.gridConfig"
+                        results="vm.domain.poDeliveriesData"
                         gridcanedit="vm.gridCanEdit"
                         stategenericname= "vm.poDeliveryGenericName"
-                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]" 
+                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]"
                         lang= "vm.vari[0]"
                         securitygroups= "vm.securityGroups"
                         savestate= "vm.saveGridConfigOkClick"
@@ -101,15 +101,15 @@
                     <div class="col-md-5 col-sm-12">
                         <div class="col-sm-12">
                             <div class="radio">
-                                <label><input type="radio" name="dateTypeRadio" id="useRecDateScheduled" disabled ng-checked="vm.domain.settings.usePoDateScheduled" >{{vm.vari[0].DATE_SCHEDULED}}</label>
+                                <label><input type="radio" name="dateTypeRadio" id="usePoDateScheduled" disabled ng-checked="vm.domain.settings.usePoDateScheduled == 'T'" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                             </div>
                             <br/>
                             <div class="radio">
-                                <label><input type="radio" name="dateTypeRadio" id="useRecDatePromised" disabled ng-checked="vm.domain.settings.usePoDatePromised">{{vm.vari[0].DATE_PROMISED}}</label>
+                                <label><input type="radio" name="dateTypeRadio" id="usePoDatePromised" disabled ng-checked="vm.domain.settings.usePoDatePromised == 'T'">{{vm.vari[0].DATE_PROMISED}}</label>
                             </div>
                             <br/>
                             <div class="radio">
-                                <label><input type="radio" name="dateTypeRadio" id="useRecDateMRP" disabled ng-checked="vm.domain.settings.usePoDateMRP">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                                <label><input type="radio" name="dateTypeRadio" id="usePoDateMRP" disabled ng-checked="vm.domain.settings.usePoDateMRP == 'T'">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                             </div>
                         </div>
                         <div class="col-sm-12">&nbsp;</div>

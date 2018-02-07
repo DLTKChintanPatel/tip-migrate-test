@@ -13,9 +13,10 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 
 let caIdentification = angular.module('caIdentification', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

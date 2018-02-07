@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller'
 
 class LetterDistributionController extends SupplierManagementController{
     constructor(letterDistributionService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $location, $timeout, restService) {
@@ -91,7 +92,7 @@ class LetterDistributionController extends SupplierManagementController{
 
     constructDownloadForm() {
         this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + 'supplierCommunication/getLetterDistribution';
+        var url = this.API_BASE_URL + 'SupplierPerformance/getLetterDistribution';
         var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
@@ -163,6 +164,7 @@ class LetterDistributionController extends SupplierManagementController{
         params.reportOption = this.reportOption;
 
         params.supplier = this.supplier;
+        params.businessUnit = this.userData.businessUnit;
         params.supplierType = this.supplierType;
         params.destGroup = this.destGroup;
         params.mrpStatus = this.mrpStatus;
@@ -239,6 +241,19 @@ class LetterDistributionController extends SupplierManagementController{
         } else if (numbers.indexOf(characterCode) < 0) {
             event.preventDefault();
         }
+    }
+
+    openAmSupplierFindForm(){
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(supplierRowData){
+        this.supplier = supplierRowData.supplierNumber
+    }
+
+    validateSupplierAndGetSiteCodes(){
+        $log.info("validateSupplierAndGetSiteCodes");
     }
 }
 

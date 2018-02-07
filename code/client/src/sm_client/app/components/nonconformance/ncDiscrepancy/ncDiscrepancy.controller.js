@@ -4,6 +4,7 @@ import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
 
 class ncDiscrepancyController extends NonconformanceController {
     constructor(ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -238,13 +239,14 @@ class ncDiscrepancyController extends NonconformanceController {
             },
             {
                 id: "dispPn",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PART_NUMBER",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "ncLineItem",
                 ngBlurEventName: "validatePartNum",
                 bindValue: "dispPn",
+                ngClickEventName: "insertPartNumber"
             },
             {
                 id: "defectLocation",
@@ -773,7 +775,7 @@ class ncDiscrepancyController extends NonconformanceController {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMess').modal('show');
-            } else if ( this.ncType.reasCmntPrmpt == 'T' ) {
+            } else {
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.ncType, this, "NC");
             }
@@ -1100,6 +1102,7 @@ class ncDiscrepancyController extends NonconformanceController {
         let params = {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
+            enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
             loginId: this.userData.loginId
         }
         this.ncDiscrepancyService.processToNextNcStatus(params)
@@ -2052,6 +2055,18 @@ class ncDiscrepancyController extends NonconformanceController {
         // }
 
         return doLogout;
+    }
+
+    // Part Number tab
+
+    insertPartNumber(){
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this, true); 
+    }
+
+    partNumberFindFormGridClickOK(selectedRow){
+        angular.element('#partNumberQuery').modal('hide');
+        this.ncLineItem.dispPn = selectedRow[0].partNumber;
     }
 }
 

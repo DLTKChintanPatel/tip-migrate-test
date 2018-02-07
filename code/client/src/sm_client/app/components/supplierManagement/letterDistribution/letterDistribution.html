@@ -107,7 +107,7 @@
                 <label for="supplier" style="float:right">{{vm.vari[0].SUPPLIER}}</label>
             </div>
             <div class="col-sm-5">
-                <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier"  ng-disabled="vm.isLetterDisViewOnly"><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
             </div>
         </div>
         <div class="col-sm-12">
@@ -243,3 +243,6 @@
         </div>
     </div>
 </div>
+
+<!-- Supplier Find Form -->
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>

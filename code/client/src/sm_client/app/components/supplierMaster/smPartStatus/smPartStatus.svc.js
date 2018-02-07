@@ -16,6 +16,10 @@ class smPartStatusService {
         return this.dataService.getSMPartStatus(request).then(result => result.data);
     }
 
+    validatePartNumber(request){
+        return this.dataService.validatePartNum(request).then(result => result.data);
+    }
+
     getSmTypeList() {
         let userData = this.dataService.getUser().getUserData();
         let request = {

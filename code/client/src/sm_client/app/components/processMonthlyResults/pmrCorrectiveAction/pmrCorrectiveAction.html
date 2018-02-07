@@ -4,13 +4,13 @@
         <div class="white-bk row form-inline">
             <div class="col-sm-12">
                 <div class="col-sm-12">
-                    <tipgrid 
-                        gridcontainer="vm.gridContainer" 
-                        gridconfig="vm.gridConfig" 
-                        results="vm.domain.caTransactionsData" 
+                    <tipgrid
+                        gridcontainer="vm.gridContainer"
+                        gridconfig="vm.gridConfig"
+                        results="vm.domain.caTransactionsData"
                         gridcanedit="vm.gridCanEdit"
                         stategenericname= "vm.pmrCorrectiveActionGenericName"
-                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]" 
+                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]"
                         lang= "vm.vari[0]"
                         securitygroups= "vm.securityGroups"
                         savestate= "vm.saveGridConfigOkClick"
@@ -66,20 +66,20 @@
                     <div class="col-sm-12">
                         <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].PER_CORRECTIVE_ACTION}}</label></div>
                         <div class="col-sm-3">
-                            <input type="text" size="4" class="form-control input-sm" id="perCorrectiveAction" readonly ng-model="vm.domain.spSettings.csPoints">
+                            <input type="text" size="4" class="form-control input-sm" id="perCorrectiveAction" readonly ng-model="vm.domain.settings.caPoints">
                         </div>
                         <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].PER_LATE_ACTION}}</label></div>
                         <div class="col-sm-3">
-                            <input type="text" size="4" class="form-control input-sm" id="perLateAction" readonly ng-model="vm.domain.spSettings.caLatePwPnts">
+                            <input type="text" size="4" class="form-control input-sm" id="perLateAction" readonly ng-model="vm.domain.settings.caLateFlwPnts">
                         </div>
                         <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].PER_LATE_RESPONSE}}</label></div>
                         <div class="col-sm-3">
-                            <input type="text" size="4" class="form-control input-sm" id="perLateResponse" readonly ng-model="vm.domain.spSettings.caLatePoints">
+                            <input type="text" size="4" class="form-control input-sm" id="perLateResponse" readonly ng-model="vm.domain.settings.caLatePoints">
                         </div>
                         <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].INCLUDING_LATE_TASK_PLANNING}}</label></div>
                         <div class="col-sm-3">
                             <label>
-                                <input type="checkbox" id="" disabled ng-checked='vm.domain.spSettings.caIncludeLateTasks = "T"'>
+                                <input type="checkbox" id="" disabled ng-checked='vm.domain.settings.includeLateTasks = "T"'>
                             </label>
                         </div>
                     </div>

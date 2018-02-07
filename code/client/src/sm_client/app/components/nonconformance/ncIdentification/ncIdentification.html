@@ -72,6 +72,20 @@
     </div>
 </div>
 
+<!-- For Serial warning model -->
+<div class="modal" id="warningMessForSerialRequired" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessForSerialRequired}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForSerialRequiredClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- For Lot warning model -->
 <div class="modal" id="warningMessForLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -247,4 +261,7 @@
 
 <!-- Supplier Find Form -->
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+
+<!-- Part Number Find Form -->
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>
 

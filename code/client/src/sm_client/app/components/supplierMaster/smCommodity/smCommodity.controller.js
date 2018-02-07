@@ -127,15 +127,9 @@ activate() {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.smCommodityGridContainer);
             this.gridInstance = e.component;
-            e.component.selectRowsByIndexes(0);
             var keys = this.gridInstance.getSelectedRowKeys();
             if(keys.length == 0){
-                e.component.selectRowsByIndexes(0);
-                this.smRowData = e.component.getSelectedRowsData(0)[0];
-                if(this.smRowData){
-                    let rowData = this.smRowData;
-                    super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
-                } 
+                e.component.selectRowsByIndexes(0); 
             }        
         }
         gridConfig['onSelectionChanged'] = (e) => {    
@@ -146,21 +140,39 @@ activate() {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.domain.setDomainData(e.data);
+            // this.domain.setDomainData(e.data);
         }
-
-        gridConfig['onEditingStart'] = (e) => {
-            $log.info('onEditingStart', e);
+        gridConfig['onCellClick'] = (e) => {
+            $log.info('onCellClick', e);
+            if(e.column.dataField == "commRefNum" || e.column.dataField == "supplierStatus"){
+                let dataGrid = getGridInstance(this.smCommodityGridContainer);
+                dataGrid.selectRows(e.key);
+            }
+            // this.domain.setDomainData(e.data);
         }
 
         gridConfig['onRowUpdating'] = (e) => {
-            $log.info('onRowUpdating', e);
+            $log.info('onRowUpdating: ', e);
+            e.cancel = true;
             if(e.newData && e.newData.commRefNum){
-                for(let i=0;i<this.comodityCodeList.length; i++){
-                    if(this.comodityCodeList[i].commRefNum == e.newData.commRefNum)
-                    {
-                        e.key.commDesc = this.comodityCodeList[i].commDesc
-                        break;
+                let isPartNumExist = false
+                for(let i=0;i<this.smCommodityGridData.length;i++){
+                    if(this.smCommodityGridData[i].commRefNum == e.newData.commRefNum){
+                        e.component.cancelEditData();
+                        this.warningMessage = this.vari[0].COMMODITY_CODE_ALREADY_EXIST
+                        angular.element("#warningMess").modal("show") 
+                        isPartNumExist= true
+                        break
+                    }
+                }
+                if(!isPartNumExist){
+                    for(let i=0;i<this.comodityCodeList.length; i++){
+                        if(this.comodityCodeList[i].commRefNum == e.newData.commRefNum)
+                        {
+                            e.key.commDesc = this.comodityCodeList[i].commDesc
+                            e.cancel = false;
+                            break;
+                        }
                     }
                 }
             }
@@ -177,7 +189,13 @@ activate() {
                         dataSource: self1.supplierStatusList1.supplierStatusCodes,
                         valueExpr: 'supplierStatus',
                         displayExpr: 'supplierStatus'
-                    }
+                    };
+                    col.validationRules = [
+                        {
+                            type: "required",
+                            message: self1.vari[0].SUPPLIER_STATUS_BLANK_WARN
+                        }
+                    ];
                 }
                 if (col.dataField === 'commRefNum') {
                     col.lookup = {
@@ -185,11 +203,27 @@ activate() {
                         valueExpr: 'commRefNum',
                         displayExpr: 'commRefNum'
                     };
-                    col.validationRules = [{ 
+                    col.validationRules = [
+                        {
+                            type: "required",
+                            message: self1.vari[0].ENTER_COMM_CODE
+                        },
+                        { 
                             type: "custom", 
                             context: self1,
                             validationCallback: self1.checkDupCommCode
-                        }];
+                        }
+                    ];
+                }
+                if (col.dataField === 'commDesc') {
+                    col.calculateCellValue = function(rowData) {
+                        for(let i=0;i<self1.comodityCodeList.length; i++){
+                            if(self1.comodityCodeList[i].commRefNum == rowData.commRefNum)
+                            {
+                                return self1.comodityCodeList[i].commDesc;
+                            }
+                        }
+                    }
                 }
             });
         } 
@@ -236,8 +270,7 @@ activate() {
         $log.info("smCommodityGridData len = " + params.rule.context.smCommodityGridData.length);
         let self = this;
         let hasVal = params.rule.context.smCommodityGridData.some(function(element, index, array){
-            return element.commRefNum == params.value
-        });
+            return element.commRefNum == params.value && element.srCommodityStatusPk != params.validator._validationGroup.key.srCommodityStatusPk;        });
         if ( hasVal ) {
             params.rule.message = params.rule.context.vari[0].DUPLICATE_COMM_CODE;
             return false;
@@ -272,8 +305,9 @@ activate() {
         this.dataService.deleteCommodityStatus(commodityDeleteRequestDTO)
         .then(data => {
             $log.info('Received: ', data);
-            if (data.message) {
-                this.$state.go('error', { data: data.message });                    
+            if (data.data.message) {
+                this.warningMessage = data.data.message
+                angular.element("#warningMess").modal("show")                
             }
             $log.info('row deleted');
         });    
@@ -289,8 +323,9 @@ activate() {
         this.dataService.getSupplierStatusList(baseSupplierRequestDTO)
         .then(data => {
             $log.info('Received: ', data);
-            if (data.message) {
-                this.$state.go('error', { data: data.message });                    
+            if (data.data.message) {
+                this.warningMessage = data.data.message
+                angular.element("#warningMess").modal("show")                     
             }else{
                 this.supplierStatusList1 = data.data;
             }
@@ -307,7 +342,8 @@ activate() {
         .then(data => {
             $log.info('Received: ', data);
             if (data.data.message) {
-                this.$state.go('error', { data: data.data.message });                    
+                this.warningMessage = data.data.message
+                angular.element("#warningMess").modal("show")                    
             }else{
                 this.smCommodityGridData = data.data.commodityStatusResponseDTO;
                 $log.info("smCommodityGridData len = " + this.smCommodityGridData.length);
@@ -398,9 +434,9 @@ activate() {
             this.smCommodityGridData = this.dataService.saveCommodityStatus(this.newRow)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });                    
-                    angular.element('#warnMess').modal('show');
+                if (data.data.message) {
+                    this.warningMessage = data.data.message
+                    angular.element("#warningMess").modal("show")   
                 }   
             this.loadSMCommodityGrid();
             }); 

@@ -49,7 +49,7 @@ class AuditListController extends AuditProcessController {
             accessName: '', 
             useDefault: false, 
             loadFunction: this.loadAuditList, 
-            autoLoad: (this.internalUser ? false : true),
+            autoLoad: true,
             ctx: this
         };
 

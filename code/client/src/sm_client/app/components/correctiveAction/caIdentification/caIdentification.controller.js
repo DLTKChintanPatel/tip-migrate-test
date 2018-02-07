@@ -5,6 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller' 
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
 
 class CaIdentificationController extends CorrectiveActionController {
     constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -139,7 +140,7 @@ class CaIdentificationController extends CorrectiveActionController {
             }, 
             {
                 id: "caPn",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PART_NUMBER",
                 isVisible: true,
                 isReadOnly: true,
@@ -147,6 +148,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "caPn",
+                ngClickEventName: "insertPartNumber"
             },          
             {
                 id: "caPo",
@@ -507,7 +509,6 @@ class CaIdentificationController extends CorrectiveActionController {
 
     onSupplierChange() {
         this.updateSiteCode();
-        this.lookUpPO();
     }
 
     updateSiteCode(){
@@ -695,7 +696,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if(this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary){
             isValid = isValid ? false : isValid;
         }
-        if(this.lookUpUIElementById["siteCode"].isRequired && !this.caRecord.siteCode){
+        if(this.lookUpUIElementById["siteCode"].isRequired && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.caRecord.siteCode){
             isValid = isValid ? false : isValid;
         }
         if(this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo){
@@ -743,6 +744,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById["releaseNum"].isRequired = (caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T')? true : false;
         }
             this.lookUpUIElementById["caSupplier"].isRequired = true;
+            this.lookUpUIElementById["siteCode"].isRequired = false;
             if(this.lookUpUIElementById["siteCode"] && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'){
                 this.lookUpUIElementById["siteCode"].isRequired =  true;
             }
@@ -934,7 +936,7 @@ class CaIdentificationController extends CorrectiveActionController {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMess').modal('show');
-            } else if( this.caType.reasCmntPrmpt == 'T' ) {
+            } else {
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.caType, this, "CA");
             }
@@ -1023,6 +1025,20 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         return false
     }
+
+    // Part Number tab
+
+    insertPartNumber(){
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this, true);
+        
+    }
+
+    partNumberFindFormGridClickOK(selectedRow){
+        angular.element('#partNumberQuery').modal('hide');
+        this.caRecord.caPn = selectedRow[0].partNumber;
+    }
+        
 
 }
 
