@@ -9,6 +9,7 @@ INSERT = Insert
 SEQUENCE = Sequence
 ADDITIONAL_INFORMATION = (for additional information, please contact Customer Support.)
 NOT_AUTHORIZED = You are not authorized for this.
+SAVE_FAILED_FOR = Save failed for the following: %1%
 
 #Workflow status
 #AM/SI

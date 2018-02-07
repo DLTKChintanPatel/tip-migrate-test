@@ -922,7 +922,8 @@ public class SupplierMasterService {
     
         List<PartStatusSaveRequestDTO> partStatusRecords = req.getPartStatusRecords();
         List<PartStatusSaveResponseDTO> responseRecords = new ArrayList<PartStatusSaveResponseDTO>();
-            
+        
+        boolean haveFailure = false;
         SrPartNumberStatus partStatus = null;
         PartStatusSaveResponseDTO partStatusResponse = null;
         for (PartStatusSaveRequestDTO record : partStatusRecords) {
@@ -939,10 +940,15 @@ public class SupplierMasterService {
             }
             //
             partStatusResponse = this.createOrUpdatePartStatus(record); 
-
-           responseRecords.add(partStatusResponse);
+            if ( ! partStatusResponse.isIsSuccess() ) {
+                haveFailure = true;
+            }
+            responseRecords.add(partStatusResponse);
         }
         response.setPartStatusSaveResponseDTOList(responseRecords);
+        if ( haveFailure ) {
+            response.setMessage("Something Failed");
+        }
         return response;
     }
     
