@@ -450,10 +450,6 @@ class SmPartStatusController extends SupplierMasterController {
         
         // let index = this.smDomainData.smLine.length - 1;
 
-        if (!this.validateRequiredFields(this.newRow)){
-            return;
-        }
-        
         this.massUpdateRecords = [];
         for ( let i = 0 ; i < this.smPartStatusGridData.length; i++ ) {
             var row = this.smPartStatusGridData[i];
@@ -495,12 +491,11 @@ class SmPartStatusController extends SupplierMasterController {
                 };
             this.dataService.processPartStatusMassUpdate(params).then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.warningMessage = data.message;
+                if (data.data.message) {
+                    this.warningMessage = this.buildFailureMsg(data.data.partStatusSaveResponseDTOList);
                     angular.element('#warningMess').modal('show');
-                } else {
-                    this.loadSMPartStatusGrid();
-                }
+                } 
+                this.loadSMPartStatusGrid();
             });
         }
     }
@@ -556,6 +551,17 @@ class SmPartStatusController extends SupplierMasterController {
     setScreenViewOnly() {
         this.isSmPartStatusViewOnly = true;
         this.gridCanEdit = false;
+    }
+
+    buildFailureMsg(list) {
+        let textList = "";
+        for ( let i = 0; i < list.length; i++ ) {
+            if ( ! list[i].isSuccess ) {
+                textList = textList ? textList + ', ' + list[i].smRecord.partNumber : list[i].smRecord.partNumber;
+            }
+        }
+        let message = this.vari[0].SAVE_FAILED_FOR.replace("%1%", textList);
+        return message;
     }
 
     massUpdatePopup(isMassInsert) {
@@ -623,6 +629,11 @@ class SmPartStatusController extends SupplierMasterController {
                     "loginId": this.userData.loginId
                 }
             this.dataService.processPartStatusMassUpdate(params).then(data => {
+                $log.info('Received: ', data);
+                if (data.data.message) {
+                    this.warningMessage = this.buildFailureMsg(data.data.partStatusSaveResponseDTOList);
+                    angular.element('#warningMess').modal('show');
+                } 
                 this.loadSMPartStatusGrid();
             })
         }
