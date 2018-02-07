@@ -28,8 +28,8 @@
         </tipgrid>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="!vm.gridCanEdit" ng-click="vm.processMassUpdate()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="!vm.gridCanEdit" ng-click="vm.processMassUpdate()">{{vm.vari[0].MASS_UPDATE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="!vm.gridCanEdit" ng-click="vm.processMassUpdate()">{{vm.vari[0].SAVE}}</button>
+                <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="!vm.gridCanEdit" ng-click="vm.processMassUpdate()">{{vm.vari[0].MASS_UPDATE}}</button> -->
                 <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="!vm.gridCanEdit" ng-click="vm.createSM()">{{vm.vari[0].CANCEL}}</button> -->
             </div>
         </div>
@@ -42,7 +42,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">OK</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.clickHideWarning()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

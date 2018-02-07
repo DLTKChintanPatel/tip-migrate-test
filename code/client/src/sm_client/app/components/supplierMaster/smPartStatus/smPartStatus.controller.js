@@ -216,6 +216,35 @@ class SmPartStatusController extends SupplierMasterController {
             //     }
             // }
             // )
+            e.cancel = true;
+            if((e.oldData.partNumber != e.newData.partNumber) && e.newData.partNumber){
+                let params = {
+                    partNumber: e.newData.partNumber,
+                    businessUnit: this.domain.currentSupplier.businessUnit,
+                }
+
+                this.smPartStatusService.validatePartNumber(params).then(data =>{
+                    if(data.message == "INVALID_PART_NUM"){
+                        e.component.cancelEditData();
+                        this.warningMessage = this.vari[0][data.message];
+                        angular.element('#warningMess').modal('show'); 
+                    }
+                    else if(data.message){
+                        e.component.cancelEditData();
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        e.cancel = false;
+                        e.key.partNumber = e.newData.partNumber;
+                        e.key.partDesc = data.gItemMaster.partDesc
+                    }
+                    
+                })
+            }
+            else{
+                e.cancel = false;
+            }
         }
 
         gridConfig['onRowUpdated'] = (e) => {
