@@ -57,6 +57,8 @@
                         <div class="col-sm-5">
                             <input type="text" size="4" class="form-control input-sm" id="weightLots" readonly ng-model="vm.domain.settings.ncWeightLots">
                         </div>
+<!--
+    rjw: Hide this for now, DPMO needs to be redesigned per Jim
                         <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].DPMO_VALUE}}</label></div>
                         <div class="col-sm-5">
                             <input type="text" size="4" class="form-control input-sm" id="dpmoValue" readonly ng-model="vm.domain.riQuality.dpmo">
@@ -65,10 +67,11 @@
                         <div class="col-sm-5">
                             <input type="text" size="4" class="form-control input-sm" id="dpmoYeild" readonly ng-model="vm.domain.riQuality.defectPercent">
                         </div>
+ -->
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label>
-                            <input type="checkbox" id="scaleFacors" disabled ng-checked='vm.domain.settings.qualUsesDateRec = "T"'>
+                            <input type="checkbox" id="scaleFacors" disabled ng-checked="vm.domain.settings.useNcScales == 'T'">
                             {{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}
                         </label>
                         <tipgrid gridcontainer="vm.gridDaysEarlyLate" gridconfig="vm.gridConfigEarlyLate"
