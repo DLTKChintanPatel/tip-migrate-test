@@ -922,7 +922,7 @@ public class SupplierMasterService {
     
         List<PartStatusSaveRequestDTO> partStatusRecords = req.getPartStatusRecords();
         List<PartStatusSaveResponseDTO> responseRecords = new ArrayList<PartStatusSaveResponseDTO>();
-
+            
         SrPartNumberStatus partStatus = null;
         PartStatusSaveResponseDTO partStatusResponse = null;
         for (PartStatusSaveRequestDTO record : partStatusRecords) {
@@ -937,6 +937,7 @@ public class SupplierMasterService {
                     record.setSrPartNumberStatusPk(partStatus.getSrPartNumberStatusPk());
                 }
             }
+            //
             partStatusResponse = this.createOrUpdatePartStatus(record); 
 
            responseRecords.add(partStatusResponse);
@@ -962,7 +963,13 @@ public class SupplierMasterService {
         
         SrPartNumberStatus partStatus = new SrPartNumberStatus(); 
         BeanUtils.copyProperties(req, partStatus, "");
-            
+        
+        String userId = userInfo.getLoginId();
+        Date now = dateUtils.getCurrentDBDate();
+        // set who and date
+        partStatus.setWhoModified(userId);
+        partStatus.setDateModified(now);
+           
         boolean success = srPartNumberStatusDAO.updateSmRecord(partStatus);
         response.setIsSuccess(success);
         response.setSmRecord(partStatus);
