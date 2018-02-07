@@ -470,9 +470,9 @@ class SmPartStatusController extends SupplierMasterController {
                         "supplierStatus": row.supplierStatus,
                         "businessUnit": row.businessUnit,
                         "partNumber": row.partNumber,
-                        "whoModified": this.userData.loginId,
+                        "whoModified": "",
                         "hostOrganization": row.hostOrganization,
-                        "dateModified": this.dateToFrmtDate(new Date()),
+                        "dateModified": null,
                         "effectiveTo": row.effectiveTo ? this.dateToFrmtDate(row.effectiveTo) : null,
                         "effectiveFrom": row.effectiveFrom ? this.dateToFrmtDate(row.effectiveFrom) : null,
                         "isSmUpdating": row.srPartNumberStatusPk==0 ? 'F' : 'T',
@@ -602,9 +602,9 @@ class SmPartStatusController extends SupplierMasterController {
                         "supplierStatus": keys[dataIndex].supplierStatus,
                         "businessUnit": keys[dataIndex].businessUnit,
                         "partNumber": keys[dataIndex].partNumber,
-                        "whoModified": this.userData.loginId,
+                        "whoModified": "",
                         "hostOrganization": keys[dataIndex].hostOrganization,
-                        "dateModified": this.dateToFrmtDate(new Date()),
+                        "dateModified": null,
                         "effectiveTo": keys[dataIndex].effectiveTo ? this.dateToFrmtDate(keys[dataIndex].effectiveTo) : null,
                         "effectiveFrom": keys[dataIndex].effectiveFrom ? this.dateToFrmtDate(keys[dataIndex].effectiveFrom) : null,
                         "isSmUpdating": 'T',
@@ -623,7 +623,7 @@ class SmPartStatusController extends SupplierMasterController {
                     "loginId": this.userData.loginId
                 }
             this.dataService.processPartStatusMassUpdate(params).then(data => {
-                this.gridInstance.refresh();
+                this.loadSMPartStatusGrid();
             })
         }
         angular.element('#massUpdate').modal('hide');
@@ -631,6 +631,15 @@ class SmPartStatusController extends SupplierMasterController {
 
     clickCancel(){
         this.smPartStatusGridData = angular.copy(this.originalGridData)
+    }
+
+    toggleSelection(){
+        if (this.multipleSelection){
+            getGridInstance(this.smPartStatusGridContainer).option('selection.mode', 'multiple');            
+        }
+        else{
+            getGridInstance(this.smPartStatusGridContainer).option('selection.mode', 'single');            
+        }
     }
 
 }
