@@ -38,12 +38,6 @@ public class SpBlendRate {
         this.caRate = new SpCaRate(); 
         this.qualitativeRate = new SpQualitative(); 
     }
-    
-//    public SpBlendRate(SpBlendRate in) {
-//        super();
-//        this.message = in.message;
-//        this.riDelivery = new SpRIDelivery(in.getRiDelivery());
-//    }
 
     public String getMessage() {
         return message;

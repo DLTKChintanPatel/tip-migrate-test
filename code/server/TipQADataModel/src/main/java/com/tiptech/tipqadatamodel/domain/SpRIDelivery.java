@@ -14,7 +14,6 @@ import org.apache.logging.log4j.Logger;
  */
 
 //Supplier Performance: RIDelivery
-//public class SpRIDelivery extends SpRIRate  implements Cloneable {
 public class SpRIDelivery extends SpRIRate {    
     final static Logger logger = LogManager.getLogger(SpRIDelivery.class);
     
@@ -43,10 +42,4 @@ public class SpRIDelivery extends SpRIRate {
         this.deliveryLots = deliveryLots;
     }
 
-//    @Override
-//    protected Object clone() throws CloneNotSupportedException {
-//        SpRIDelivery clone =  (SpRIDelivery)super.clone(); //To change body of generated methods, choose Tools | Templates.
-//        
-//        return clone;
-//    }   
 }
