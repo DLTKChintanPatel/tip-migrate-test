@@ -212,12 +212,8 @@ class SourceListController extends SourceInspectionController {
     populateFields(){
         if(!this.siPoLineLock && this.poNumber != null  && this.poLineNumber != null){
             this.populateData();
-            // this.countAvailableQty(); 
-            // this.inspQty = this.availableQty;
         }else if(this.siPoLineLock && this.poNumber != null){
-            this.populateData(); 
-            // this.countAvailableQty();
-            // this.inspQty = this.availableQty;
+            this.populateData();
         }
 
     }
@@ -252,12 +248,15 @@ class SourceListController extends SourceInspectionController {
                  this.vendorDetail = data.vendorDetails;
                  this.domain.setVendorDetail(this.vendorDetail);
                  this.siPoPartNumber = this.siPoRecord.partNumber;
+                 this.shipmentList = data.shipmentList;
+                 this.domain.setShipmentList(this.shipmentList);
                  //this.siScheduleDate = this.siPoRecord.scheduleDate;
                  this.formatDate();
                  this.siPoPartRevision = this.siPoRecord.partRevision;
                  this.internalContact = this.userData.loginId;
                  this.invalidInput = false;
                  this.invalidPO = false;
+                 this.countAvailableQty(); 
                 }
                 $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord,this.vendorDetail);                
             });
@@ -310,33 +309,48 @@ class SourceListController extends SourceInspectionController {
         this.internalContact = this.newWhoResp;
     }
 
-    // countAvailableQty(){    
-    //     this.siPoRecord = this.domain.getPORecord();
-    //     this.createdQty = 0;
-    //     this.invalidInput = false;
-    //     this.InspQtyError = false;
-    //     this.zeroQty = false;
-    //     for(var i=0; i< this.siListGridData.length; i++){
-    //         if(angular.uppercase(this.poNumber) == this.siListGridData[i].poNumber){
-    //             this.createdQty = this.createdQty + this.siListGridData[i].lotQty;
-    //         }
+    countAvailableQty(){
+        this.countPOQty();
+        this.createdQty = 0;
+        this.invalidInput = false;
+        this.InspQtyError = false;
+        this.zeroQty = false;
+        for(var i=0; i< this.siListGridData.length; i++){
+            if(angular.uppercase(this.poNumber) == this.siListGridData[i].poNumber){
+                this.createdQty = this.createdQty + this.siListGridData[i].lotQty;
+            }
         
-    //     }     
-    //     this.inspectionQty = this.siPoRecord.revision;
-    //     this.availableQty = this.inspectionQty - this.createdQty;
-    // }
+        }     
+        this.inspectionQty = this.shipmentQty;
+        this.availableQty = this.inspectionQty - this.createdQty;
+        if(!this.inspQty){   
+            this.inspQty = this.availableQty;
+        }
+    }
 
-    // validateInspQty(inspQty){
-    //     this.countAvailableQty();
-    //     if(this.availableQty < 0){
-    //         this.zeroQty = true;
-    //         this.invalidInput = true;
-    //     }
-    //     if(inspQty > this.availableQty){
-    //         this.InspQtyError = true;
-    //         this.invalidInput = true;
-    //     }
-    // }
+    validateInspQty(inspQty){
+        this.countAvailableQty();
+        if(this.availableQty < 0){
+            this.zeroQty = true;
+            this.invalidInput = true;
+        }
+        if(inspQty > this.availableQty){
+            this.InspQtyError = true;
+            this.invalidInput = true;
+        }
+    }
+
+    countPOQty(){
+        let poQty = [];
+        for(let i=0; i< this.shipmentList.length; i++){
+            poQty.push(this.shipmentList[i].shipmentQty);
+        }
+        let shipmentQty = 0;
+        for(let j=0; j<poQty.length; j++){
+            shipmentQty = shipmentQty + poQty[j];
+        }
+        this.shipmentQty = shipmentQty;
+    }
          
     cancelSI(){
        this.clearModelFields();

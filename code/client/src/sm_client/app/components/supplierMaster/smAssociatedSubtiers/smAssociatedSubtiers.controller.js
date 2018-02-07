@@ -4,11 +4,12 @@ import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller'
 
 class SmAssociatedSubtiersController extends SupplierMasterController {
     constructor(smAssociatedSubtiersService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('smAssociatedSubtiers', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
-        
+        this.state = $state;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.stateName = $state.current.name;
@@ -179,13 +180,48 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
     
     clickAdd() {
         $log.info('clickAdd');
-        this.shadowGrid = this.smAssociatedSubtiersGridData;
-        this.gridInstance.addRow(this.smAssociatedSubtiersGridContainer);
+        // this.shadowGrid = this.smAssociatedSubtiersGridData;
+        // this.gridInstance.addRow(this.smAssociatedSubtiersGridContainer);
+        // this.subtAdd = false;
+        // this.subtDel = false;
+        // this.subtSave = true;
+        // this.subtCancel = true;
+
+        openSupplierFindForm(this);
+        angular.element('#supplierQuery').modal('show');
+       
+       
+   }
+
+   supplierFindFormGridClickOK(data){
+
+       let supplierRowData = {
+           businessUnit: data.businessUnit,
+           parentNumber: data.parentVNumber,
+           srCategory: data.srCategory,
+           supplierNumber: data.supplierNumber,
+           supplierStatus: data.supplierStatus,
+           supplierName: data.vName,
+           subTierType: data.subtierType,
+           supplierType: data.vType
+       }
+       this.smAssociatedSubtiersGridData.unshift(supplierRowData);
+
+       var dataGrid = getGridInstance(this.smAssociatedSubtiersGridContainer);
+
         this.subtAdd = false;
         this.subtDel = false;
         this.subtSave = true;
         this.subtCancel = true;
     }
+
+    validateSupplierAndGetSiteCodes(){
+        
+    }
+
+    cancelSubtierClick(){
+        this.$state.reload();
+    }        
 
     clickDelete(deleteConfirmed) {
         if (deleteConfirmed) {
@@ -269,6 +305,12 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             this.subtCancel = false;
             return;
         }
+        
+        var tierNumber = dataGrid.cellValue(0,"Tier")
+        if( tierNumber ){
+            return;
+        }
+
         // build dto for create request
         let SubtierSupplierAddDTO = {
             supplierNumber: this.domain.currentSupplierNumber,

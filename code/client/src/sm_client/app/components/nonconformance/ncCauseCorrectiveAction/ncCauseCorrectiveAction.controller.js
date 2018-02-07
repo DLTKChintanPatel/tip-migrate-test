@@ -581,6 +581,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         let params = {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
+            enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
             loginId: this.userData.loginId
         }
         this.ncCaCoService.processToNextNcStatus(params)
@@ -790,7 +791,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMess').modal('show');
-            } else if ( this.ncType.reasCmntPrmpt == 'T' ) {
+            } else{
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.ncType, this, "NC");
             }

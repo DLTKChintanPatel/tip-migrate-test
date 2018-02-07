@@ -230,7 +230,7 @@ class ReassigneeFindFormController{
     }
 
     commentTextChanged(){
-        if((fromModuleScreen == "NC" && pageScope.ncType.reasCmntPrmpt == 'T') || (fromModuleScreen == "CA" && pageScope.caType.reasCmntPrmpt == 'T')){
+        if((fromModuleScreen == "NC" && parentScope.ncType.reasCmntPrmpt == 'T') || (fromModuleScreen == "CA" && parentScope.caType.reasCmntPrmpt == 'T')){
             if(parentScope.userData.restrictSupplier){
                 if(this.reassignComntText){
                     this.isNewAssigneeValid = true;

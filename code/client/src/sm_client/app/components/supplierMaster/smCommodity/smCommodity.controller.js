@@ -152,7 +152,7 @@ activate() {
         }
 
         gridConfig['onRowUpdating'] = (e) => {
-            $log.info('onRowUpdating', e);
+            $log.info('onRowUpdating: ', e);
             e.cancel = true;
             if(e.newData && e.newData.commRefNum){
                 let isPartNumExist = false
@@ -189,7 +189,13 @@ activate() {
                         dataSource: self1.supplierStatusList1.supplierStatusCodes,
                         valueExpr: 'supplierStatus',
                         displayExpr: 'supplierStatus'
-                    }
+                    };
+                    col.validationRules = [
+                        {
+                            type: "required",
+                            message: self1.vari[0].SUPPLIER_STATUS_BLANK_WARN
+                        }
+                    ];
                 }
                 if (col.dataField === 'commRefNum') {
                     col.lookup = {
@@ -197,11 +203,27 @@ activate() {
                         valueExpr: 'commRefNum',
                         displayExpr: 'commRefNum'
                     };
-                    // col.validationRules = [{ 
-                    //         type: "custom", 
-                    //         context: self1,
-                    //         validationCallback: self1.checkDupCommCode
-                    //     }];
+                    col.validationRules = [
+                        {
+                            type: "required",
+                            message: self1.vari[0].ENTER_COMM_CODE
+                        },
+                        { 
+                            type: "custom", 
+                            context: self1,
+                            validationCallback: self1.checkDupCommCode
+                        }
+                    ];
+                }
+                if (col.dataField === 'commDesc') {
+                    col.calculateCellValue = function(rowData) {
+                        for(let i=0;i<self1.comodityCodeList.length; i++){
+                            if(self1.comodityCodeList[i].commRefNum == rowData.commRefNum)
+                            {
+                                return self1.comodityCodeList[i].commDesc;
+                            }
+                        }
+                    }
                 }
             });
         } 
@@ -248,8 +270,7 @@ activate() {
         $log.info("smCommodityGridData len = " + params.rule.context.smCommodityGridData.length);
         let self = this;
         let hasVal = params.rule.context.smCommodityGridData.some(function(element, index, array){
-            return element.commRefNum == params.value
-        });
+            return element.commRefNum == params.value && element.srCommodityStatusPk != params.validator._validationGroup.key.srCommodityStatusPk;        });
         if ( hasVal ) {
             params.rule.message = params.rule.context.vari[0].DUPLICATE_COMM_CODE;
             return false;

@@ -92,7 +92,7 @@ class LetterDistributionController extends SupplierManagementController{
 
     constructDownloadForm() {
         this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + 'supplierCommunication/getLetterDistribution';
+        var url = this.API_BASE_URL + 'SupplierPerformance/getLetterDistribution';
         var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
@@ -164,6 +164,7 @@ class LetterDistributionController extends SupplierManagementController{
         params.reportOption = this.reportOption;
 
         params.supplier = this.supplier;
+        params.businessUnit = this.userData.businessUnit;
         params.supplierType = this.supplierType;
         params.destGroup = this.destGroup;
         params.mrpStatus = this.mrpStatus;
