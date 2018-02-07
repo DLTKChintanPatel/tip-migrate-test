@@ -17,6 +17,7 @@ class SmPartStatusController extends SupplierMasterController {
         this.smPartStatusGenericName = this.enums.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME;
         this.srSetup = {}
         this.loadGVendor().then(data =>{
+            $log.info("constructor GVendor");
             if (this.vari) {
                 this.smPartStatusGridConfig = this.getListGridConfig(this.vari, this.srSetup);
             } else {
@@ -103,7 +104,7 @@ class SmPartStatusController extends SupplierMasterController {
     getListGridConfig(vari,srSetup) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smPartStatusService.getListGridColumns(this.vari[0], srSetup);
-        gridConfig['selection'] = { mode: 'multiple' };
+        gridConfig['selection'] = { mode: 'single' };
         gridConfig['editing'] =  { mode: 'cell'};
         //gridConfig['editing'] = { mode: 'row', editEnabled: true };
         gridConfig['bindingOptions'] = {
@@ -281,13 +282,13 @@ class SmPartStatusController extends SupplierMasterController {
         };
         return this.dataService.getGVendor(gVendorRequestDto)
                 .then(data => {
-                    //this.smRecord = {};
+                    $log.info("loadGVendor received: "+ data)
                     if(data.data.message){
                         this.warningMessage = data.data.message;
                         angular.element('#warningMess').modal('show');
                     }
                     else{
-                        this.srSetup = data.data.srSetup
+                        this.srSetup = data.data
                     }
                 });
     }
@@ -412,39 +413,58 @@ class SmPartStatusController extends SupplierMasterController {
         // this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView);
     }
 
+    
+
     saveData() {
-        //this.gridInstance.saveEditData();
+        var dataGrid = getGridInstance(this.smPartStatusGridContainer);
+        this.gridInstance.saveEditData();
         
         // let index = this.smDomainData.smLine.length - 1;
 
-        /* if (!this.validateRequiredFields(this.newRow)){
+        if (!this.validateRequiredFields(this.newRow)){
             return;
-        } */
-
-        let saveRequestDTO = {
-            "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode": this.domain.currentSiteCode,
-            "supplierStatus": this.newRow.supplierStatus,
-            "businessUnit": this.newRow.businessUnit,
-            "partNumber": this.newRow.partNumber,
-            "whoModified": this.newRow.whoModified,
-            "hostOrganization": this.newRow.hostOrganization,
-            "dateModified": this.newRow.dateModified ? this.dateToFrmtDate(this.newRow.dateModified) : null,
-            "effectiveTo": this.newRow.effectiveTo ? this.dateToFrmtDate(this.newRow.effectiveTo) : null,
-            "effectiveFrom": this.newRow.effectiveFrom ? this.dateToFrmtDate(this.newRow.effectiveFrom) : null,
-            "isSmUpdating": this.newRow.srPartNumberStatusPk==0 ? 'F' : 'T',
-            "isSmCreating": this.newRow.srPartNumberStatusPk==0 ? 'T' : 'F',
-            "srPartNumberStatusPk" : this.newRow.srPartNumberStatusPk && this.newRow.srPartNumberStatusPk != 0 ? this.newRow.srPartNumberStatusPk : 0
-        };
-        if(!saveRequestDTO.partNumber || !saveRequestDTO.supplierStatus){
-            this.warningMessage = this.vari[0].WARNING_FOR_PART_NUMBER_OR_SUPPLIER_STATUS
-            angular.element('#massUpdate').modal('hide');
-            angular.element('#warningMess').modal('show');
-            return
+        }
+        
+        this.massUpdateRecords = [];
+        for ( let i = 0 ; i < this.smPartStatusGridData.length; i++ ) {
+            var row = this.smPartStatusGridData[i];
+            if ( ! this.originalGridData.some(function(orig) {
+                return angular.equals(orig, row);
+            }) ) {
+                if (!this.validateRequiredFields(row)){
+                    return;
+                }
+                var massUpdateRecord =
+                    {
+                        "supplierNumber": this.domain.currentSupplierNumber,
+                        "siteCode": this.domain.currentSiteCode,
+                        "supplierStatus": row.supplierStatus,
+                        "businessUnit": row.businessUnit,
+                        "partNumber": row.partNumber,
+                        "whoModified": this.userData.loginId,
+                        "hostOrganization": row.hostOrganization,
+                        "dateModified": this.dateToFrmtDate(new Date()),
+                        "effectiveTo": row.effectiveTo ? this.dateToFrmtDate(row.effectiveTo) : null,
+                        "effectiveFrom": row.effectiveFrom ? this.dateToFrmtDate(row.effectiveFrom) : null,
+                        "isSmUpdating": row.srPartNumberStatusPk==0 ? 'F' : 'T',
+                        "isSmCreating": row.srPartNumberStatusPk==0 ? 'T' : 'F',
+                        "srPartNumberStatusPk" : (row.srPartNumberStatusPk && row.srPartNumberStatusPk != 0) ? row.srPartNumberStatusPk : 0
+                    }
+                this.massUpdateRecords.push(massUpdateRecord);
+            }
         }
 
-        this.smPartStatusGridData = this.dataService.savePartStatus(saveRequestDTO)
-            .then(data => {
+        if ( this.massUpdateRecords.length > 0 ) {
+
+            var params =
+                {
+                    "partStatusRecords": this.massUpdateRecords,
+                    "businessUnit": this.userData.businessUnit,
+                    "masterBusinessUnit": this.userData.masterBusinessUnit,
+                    "activateOutboundRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
+                    "loginId": this.userData.loginId
+                };
+            this.dataService.processPartStatusMassUpdate(params).then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -453,7 +473,7 @@ class SmPartStatusController extends SupplierMasterController {
                     this.loadSMPartStatusGrid();
                 }
             });
-
+        }
     }
 
     clickDelete(){
@@ -553,9 +573,9 @@ class SmPartStatusController extends SupplierMasterController {
                         "supplierStatus": keys[dataIndex].supplierStatus,
                         "businessUnit": keys[dataIndex].businessUnit,
                         "partNumber": keys[dataIndex].partNumber,
-                        "whoModified": keys[dataIndex].whoModified,
+                        "whoModified": this.userData.loginId,
                         "hostOrganization": keys[dataIndex].hostOrganization,
-                        "dateModified": keys[dataIndex].dateModified ? this.dateToFrmtDate(keys[dataIndex].dateModified) : null,
+                        "dateModified": this.dateToFrmtDate(new Date()),
                         "effectiveTo": keys[dataIndex].effectiveTo ? this.dateToFrmtDate(keys[dataIndex].effectiveTo) : null,
                         "effectiveFrom": keys[dataIndex].effectiveFrom ? this.dateToFrmtDate(keys[dataIndex].effectiveFrom) : null,
                         "isSmUpdating": 'T',
