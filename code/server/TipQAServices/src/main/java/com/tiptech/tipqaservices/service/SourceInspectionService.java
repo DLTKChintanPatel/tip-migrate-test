@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrPnCertDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
@@ -98,6 +99,8 @@ import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
@@ -207,21 +210,43 @@ public class SourceInspectionService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
-	@Autowired
+    @Autowired
     private ExportLicenseService exportLicenseSvc;    
+    
     @Autowired
     private RiPoLineShipmentDAO riPoLineShipmentDAO;
 
     public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
-        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());      
         List<RiRecord> tempSiResults = riRecordDAO.querySiRecords(userInfo.getSuppliers(), userInfo.getBusinessUnit(), qOptions);
-        
         List<RiRecord> siResults = new ArrayList<>();
-        //Filtering with export license
-        for(RiRecord siRecord : tempSiResults){
-            if(!exportLicenseSvc.exportRestricted(siRecord.getPartNumber() , "", Boolean.TRUE)){
-                siResults.add(siRecord);
+                
+        List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        if(!acIdSupplierRel.isEmpty()){
+            List<String> acSupp = new ArrayList<>();
+            List<String> acSite = new ArrayList<>();
+            for(AcIdSupplierRel acIdSupp : acIdSupplierRel){
+                acSupp.add(acIdSupp.getSupplierNumber());
+                acSite.add(acIdSupp.getSiteCode());
+            }
+            for(int i=0; i<acSupp.size(); i++){
+                for(RiRecord results : tempSiResults){
+                    if((acSite.get(i).equals(results.getSiteCode())) && (acSupp.get(i).equals(results.getSupplier()))){
+                        //Filtering with export license
+                        if(!exportLicenseSvc.exportRestricted(results.getPartNumber() , "", Boolean.TRUE)){
+                            siResults.add(results); 
+                        }  
+                    }
+                }
+            }
+
+        }else{
+            //Filtering with export license
+            for(RiRecord siRecord : tempSiResults){
+                if(!exportLicenseSvc.exportRestricted(siRecord.getPartNumber() , "", Boolean.TRUE)){
+                    siResults.add(siRecord);
+                }
             }
         }
         
@@ -405,6 +430,9 @@ public class SourceInspectionService {
 
         String allowRiUseCriteriaStatus = request.getAllowRiUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
+        if(siRecord.getRisn() != 0){  
+            response.setRisn(siRecord.getRisn());
+        }
         response.setgOperationStatusList(gOperationStatusList);
         response.setBusinessUnit(request.getBusinessUnit());
         response.setWhoModified(request.getWhoModified());
@@ -1669,7 +1697,25 @@ public class SourceInspectionService {
         }
         logger.debug("saveInspectionRow End.");
     }
-
+    
+    
+    public ReassignSiResponseDTO reassignSi(ReassignSiRequestDTO req) throws Exception{
+        ReassignSiResponseDTO response = new ReassignSiResponseDTO();
+        RiRecord siRecord = riRecordDAO.getSiRecordByRisn(req.getRisn(), req.getBusinessUnit(), req.getSupplierNumber());
+        siRecord.setWhoResp(req.getNewSiWhoResp());
+        siRecord.setRevision(siRecord.getRevision() + 1);
+        
+        emailService.createEmailRecord(siRecord.getReceiverNum(), "RI", siRecord.getWhoResp(), siRecord.getInspStatus(),
+            siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
+            null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
+            null, null, false, false, "", "", "");
+        
+        riRecordDAO.UpdateSIRecord(siRecord);
+        response.setSiRecords(siRecord);
+        return response;
+    
+    }
+    
     public BaseDTO writeSnTestInspectRecord(RiRecord riRecord, RiTransact riTransact) throws Exception {
         BaseDTO response;
         String businessUnit = riRecord.getBusinessUnit();

@@ -5,12 +5,15 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.microsoft.sqlserver.jdbc.StringUtils;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -28,6 +31,9 @@ public class UtilService {
     
     @Autowired
     private UserDAO userDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public String loginOrGroup(String name, String bu) {
         if ( name == null ) {
@@ -57,6 +63,24 @@ public class UtilService {
             fName.append(name);
         }
         return fName.toString();
+    }
+    
+    public boolean hasSupplierSiteCodeAccess(String supplier, String siteCode) {
+        if ( StringUtils.isEmpty(userInfo.getRestrictSupplier()) ) {
+            return true;
+        }
+        if ( StringUtils.isEmpty(supplier) || StringUtils.isEmpty(siteCode) ) {
+            return false;
+        }
+        Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
+        Set<String> supSites = null;
+        if ( siteCodesBySupplierNum != null ) {
+            supSites = siteCodesBySupplierNum.get(supplier);
+            if ( supSites != null && supSites.contains(siteCode) ) {
+                return true;
+            }
+        }
+        return false;
     }
     
 }

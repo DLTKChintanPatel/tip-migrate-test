@@ -115,6 +115,7 @@ import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
@@ -167,6 +168,9 @@ public class SupplierMasterService {
     
     @Autowired
     private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private SrSetupDAO srSetupDAO;
     
     @Autowired
     private QicRanksDAO qicRanksDAO;
@@ -239,9 +243,6 @@ public class SupplierMasterService {
 
     @Autowired
     QueryService queryService;
-    
-    @Autowired
-    private SrSetupDAO srSetupDAO;
     
     @Autowired
     private GVendorSubtiersDAO gVendorSubtiersDAO;
@@ -777,7 +778,7 @@ public class SupplierMasterService {
         return response;
     }
     
-    public SupplierSiteCodeListDTO getSupplierSiteCodes(SupplierSiteCodeRequestDTO request){
+    public SupplierSiteCodeListDTO getSupplierSiteCodes(SupplierSiteCodeRequestDTO request) {
         SupplierSiteCodeListDTO response = new SupplierSiteCodeListDTO();
         List<GVendorSites> supplierSites = gVendorSitesDAO.getVendorSites(request.getSupplierNumber(), request.getBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
@@ -921,21 +922,33 @@ public class SupplierMasterService {
     
         List<PartStatusSaveRequestDTO> partStatusRecords = req.getPartStatusRecords();
         List<PartStatusSaveResponseDTO> responseRecords = new ArrayList<PartStatusSaveResponseDTO>();
-
+        
+        boolean haveFailure = false;
         SrPartNumberStatus partStatus = null;
         PartStatusSaveResponseDTO partStatusResponse = null;
         for (PartStatusSaveRequestDTO record : partStatusRecords) {
-            partStatus = srPartNumberStatusDAO.getPartStatusRecord(record.getSupplierNumber(), 
+            // if we don't have a PK, see if we can get one
+            if ( record.getSrPartNumberStatusPk() == 0 ) {
+                partStatus = srPartNumberStatusDAO.getPartStatusRecord(record.getSupplierNumber(), 
                                                                    record.getPartNumber(),
                                                                    record.getSiteCode(),
+                                                                   record.getBusinessUnit(),
                                                                    record.getHostOrganization());
-
-           record.setSrPartNumberStatusPk(partStatus.getSrPartNumberStatusPk());
-           partStatusResponse = this.createOrUpdatePartStatus(record); 
-
-           responseRecords.add(partStatusResponse);
+                if ( partStatus != null ) {
+                    record.setSrPartNumberStatusPk(partStatus.getSrPartNumberStatusPk());
+                }
+            }
+            //
+            partStatusResponse = this.createOrUpdatePartStatus(record); 
+            if ( ! partStatusResponse.isIsSuccess() ) {
+                haveFailure = true;
+            }
+            responseRecords.add(partStatusResponse);
         }
         response.setPartStatusSaveResponseDTOList(responseRecords);
+        if ( haveFailure ) {
+            response.setMessage("Something Failed");
+        }
         return response;
     }
     
@@ -956,7 +969,13 @@ public class SupplierMasterService {
         
         SrPartNumberStatus partStatus = new SrPartNumberStatus(); 
         BeanUtils.copyProperties(req, partStatus, "");
-            
+        
+        String userId = userInfo.getLoginId();
+        Date now = dateUtils.getCurrentDBDate();
+        // set who and date
+        partStatus.setWhoModified(userId);
+        partStatus.setDateModified(now);
+           
         boolean success = srPartNumberStatusDAO.updateSmRecord(partStatus);
         response.setIsSuccess(success);
         response.setSmRecord(partStatus);
@@ -969,6 +988,7 @@ public class SupplierMasterService {
         record = srPartNumberStatusDAO.getPartStatusRecord( req.getSupplierNumber(),
                                                               req.getPartNumber(),
                                                               req.getSiteCode(),
+                                                              req.getBusinessUnit(),
                                                               req.getHostOrganization());
         if (record == null){
             return response;
@@ -996,6 +1016,7 @@ public class SupplierMasterService {
             SrPartNumberStatus partStatus = srPartNumberStatusDAO.getPartStatusRecord( req.getSupplierNumber(),
                                                                                        req.getPartNumber(),
                                                                                        req.getSiteCode(),
+                                                                                       req.getBusinessUnit(),
                                                                                        req.getHostOrganization());
             return supplierMasterDAO.deletePartStatus(partStatus.getSrPartNumberStatusPk());
     
@@ -1308,6 +1329,11 @@ public class SupplierMasterService {
             String[] excludedProperties_ = {};
             BeanUtils.copyProperties(gVendor, response, excludedProperties_);
             response.setIsVendorSubtier(gVendorSubtiersDAO.checkIfVendorIsSubtier(gVendor.getGVendorPk()));
+            if(!isNullorEmpty(response.getSrCategory())){
+                SrSetup srSetup = srSetupDAO.getActiveCategory(response.getSrCategory(), response.getBusinessUnit());
+                response.setSrSetup(srSetup);
+            }
+            
         }
         return response;
     }

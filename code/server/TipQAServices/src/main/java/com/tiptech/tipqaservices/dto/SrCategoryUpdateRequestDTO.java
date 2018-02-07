@@ -765,7 +765,7 @@ public class SrCategoryUpdateRequestDTO {
         this.attachmentGrp = attachmentGrp;
     }
 
-    public boolean isIsCategoryCreating() {
+    public boolean getIsCategoryCreating() {
         return isCategoryCreating;
     }
 
@@ -773,7 +773,7 @@ public class SrCategoryUpdateRequestDTO {
         this.isCategoryCreating = isCategoryCreating;
     }
 
-    public boolean isIsCategoryUpdating() {
+    public boolean getIsCategoryUpdating() {
         return isCategoryUpdating;
     }
 

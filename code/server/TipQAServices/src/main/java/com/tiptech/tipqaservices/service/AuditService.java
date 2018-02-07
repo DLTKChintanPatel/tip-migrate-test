@@ -140,6 +140,7 @@ import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.codehaus.plexus.util.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -431,7 +432,9 @@ public class AuditService {
                     }
                 }
             }
-            if(isAllowedToView){
+            boolean hasSite = utilService.hasSupplierSiteCodeAccess(audit.getSupplier(), audit.getSiteCode());
+            
+            if ( isAllowedToView && hasSite ) {
                 resultList.add(audit);
             }
         }
@@ -479,8 +482,9 @@ public class AuditService {
                         isAllowedToView = false;
                     }
                 }
-            }
-            if(isAllowedToView){
+            } 
+            boolean hasSite = utilService.hasSupplierSiteCodeAccess(audit.getSupplier(), audit.getSiteCode());
+            if ( isAllowedToView && hasSite ) {
                 resultList.add(audit);
             }
         }
