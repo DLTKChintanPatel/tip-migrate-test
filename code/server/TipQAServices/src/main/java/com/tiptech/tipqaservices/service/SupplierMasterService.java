@@ -925,14 +925,18 @@ public class SupplierMasterService {
         SrPartNumberStatus partStatus = null;
         PartStatusSaveResponseDTO partStatusResponse = null;
         for (PartStatusSaveRequestDTO record : partStatusRecords) {
-            partStatus = srPartNumberStatusDAO.getPartStatusRecord(record.getSupplierNumber(), 
+            // if we don't have a PK, see if we can get one
+            if ( record.getSrPartNumberStatusPk() == 0 ) {
+                partStatus = srPartNumberStatusDAO.getPartStatusRecord(record.getSupplierNumber(), 
                                                                    record.getPartNumber(),
                                                                    record.getSiteCode(),
                                                                    record.getBusinessUnit(),
                                                                    record.getHostOrganization());
-
-           record.setSrPartNumberStatusPk(partStatus.getSrPartNumberStatusPk());
-           partStatusResponse = this.createOrUpdatePartStatus(record); 
+                if ( partStatus != null ) {
+                    record.setSrPartNumberStatusPk(partStatus.getSrPartNumberStatusPk());
+                }
+            }
+            partStatusResponse = this.createOrUpdatePartStatus(record); 
 
            responseRecords.add(partStatusResponse);
         }
