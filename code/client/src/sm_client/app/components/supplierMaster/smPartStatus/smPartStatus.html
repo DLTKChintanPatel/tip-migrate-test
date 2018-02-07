@@ -11,6 +11,13 @@
                 <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmPartStatusViewOnly">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
+                <span ng-hide="vm.isSmPartStatusViewOnly">
+                    <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-hide="vm.isSmPartStatusViewOnly" ng-disabled="!vm.multipleSelection" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
+                    <label>
+                        <input type="checkbox" id="multipleSelection" ng-hide="vm.isSmPartStatusViewOnly" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection">
+                        {{vm.vari[0].MULTIPLE_SELECTIONS}}
+                    </label>
+				</span>
             </div>
         </div>
         <tipgrid
@@ -29,7 +36,6 @@
         <div class="fixed-footer-button">
            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-hide="!vm.gridCanEdit">{{vm.vari[0].SAVE}}</button>
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.processMassUpdate()" ng-hide="!vm.gridCanEdit">{{vm.vari[0].MASS_UPDATE}}</button>
             </div>
         </div>
     </div>
@@ -50,8 +56,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.isMassInsert && !vm.selectedHostOrganization"
-                    ng-click="vm.massUpdate()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.massUpdate()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
                 <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
             </div>
         </div>

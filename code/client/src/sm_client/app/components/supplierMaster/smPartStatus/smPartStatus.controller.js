@@ -450,10 +450,6 @@ class SmPartStatusController extends SupplierMasterController {
         
         // let index = this.smDomainData.smLine.length - 1;
 
-        if (!this.validateRequiredFields(this.newRow)){
-            return;
-        }
-        
         this.massUpdateRecords = [];
         for ( let i = 0 ; i < this.smPartStatusGridData.length; i++ ) {
             var row = this.smPartStatusGridData[i];
@@ -470,9 +466,9 @@ class SmPartStatusController extends SupplierMasterController {
                         "supplierStatus": row.supplierStatus,
                         "businessUnit": row.businessUnit,
                         "partNumber": row.partNumber,
-                        "whoModified": this.userData.loginId,
+                        "whoModified": "",
                         "hostOrganization": row.hostOrganization,
-                        "dateModified": this.dateToFrmtDate(new Date()),
+                        "dateModified": null,
                         "effectiveTo": row.effectiveTo ? this.dateToFrmtDate(row.effectiveTo) : null,
                         "effectiveFrom": row.effectiveFrom ? this.dateToFrmtDate(row.effectiveFrom) : null,
                         "isSmUpdating": row.srPartNumberStatusPk==0 ? 'F' : 'T',
@@ -495,12 +491,11 @@ class SmPartStatusController extends SupplierMasterController {
                 };
             this.dataService.processPartStatusMassUpdate(params).then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.warningMessage = data.message;
+                if (data.data.message) {
+                    this.warningMessage = this.buildFailureMsg(data.data.partStatusSaveResponseDTOList);
                     angular.element('#warningMess').modal('show');
-                } else {
-                    this.loadSMPartStatusGrid();
-                }
+                } 
+                this.loadSMPartStatusGrid();
             });
         }
     }
@@ -558,6 +553,17 @@ class SmPartStatusController extends SupplierMasterController {
         this.gridCanEdit = false;
     }
 
+    buildFailureMsg(list) {
+        let textList = "";
+        for ( let i = 0; i < list.length; i++ ) {
+            if ( ! list[i].isSuccess ) {
+                textList = textList ? textList + ', ' + list[i].smRecord.partNumber : list[i].smRecord.partNumber;
+            }
+        }
+        let message = this.vari[0].SAVE_FAILED_FOR.replace("%1%", textList);
+        return message;
+    }
+
     massUpdatePopup(isMassInsert) {
         // 
         var dataGrid = getGridInstance(this.smPartStatusGridContainer);
@@ -602,9 +608,9 @@ class SmPartStatusController extends SupplierMasterController {
                         "supplierStatus": keys[dataIndex].supplierStatus,
                         "businessUnit": keys[dataIndex].businessUnit,
                         "partNumber": keys[dataIndex].partNumber,
-                        "whoModified": this.userData.loginId,
+                        "whoModified": "",
                         "hostOrganization": keys[dataIndex].hostOrganization,
-                        "dateModified": this.dateToFrmtDate(new Date()),
+                        "dateModified": null,
                         "effectiveTo": keys[dataIndex].effectiveTo ? this.dateToFrmtDate(keys[dataIndex].effectiveTo) : null,
                         "effectiveFrom": keys[dataIndex].effectiveFrom ? this.dateToFrmtDate(keys[dataIndex].effectiveFrom) : null,
                         "isSmUpdating": 'T',
@@ -623,7 +629,12 @@ class SmPartStatusController extends SupplierMasterController {
                     "loginId": this.userData.loginId
                 }
             this.dataService.processPartStatusMassUpdate(params).then(data => {
-                this.gridInstance.refresh();
+                $log.info('Received: ', data);
+                if (data.data.message) {
+                    this.warningMessage = this.buildFailureMsg(data.data.partStatusSaveResponseDTOList);
+                    angular.element('#warningMess').modal('show');
+                } 
+                this.loadSMPartStatusGrid();
             })
         }
         angular.element('#massUpdate').modal('hide');
@@ -631,6 +642,15 @@ class SmPartStatusController extends SupplierMasterController {
 
     clickCancel(){
         this.smPartStatusGridData = angular.copy(this.originalGridData)
+    }
+
+    toggleSelection(){
+        if (this.multipleSelection){
+            getGridInstance(this.smPartStatusGridContainer).option('selection.mode', 'multiple');            
+        }
+        else{
+            getGridInstance(this.smPartStatusGridContainer).option('selection.mode', 'single');            
+        }
     }
 
 }

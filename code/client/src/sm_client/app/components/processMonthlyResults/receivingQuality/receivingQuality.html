@@ -4,13 +4,13 @@
         <div class="white-bk row form-inline">
             <div class="col-sm-12">
                 <div class="col-sm-12">
-                    <tipgrid 
-                        gridcontainer="vm.gridContainer" 
-                        gridconfig="vm.gridConfig" 
-                        results="vm.domain.receivingQualityData" 
+                    <tipgrid
+                        gridcontainer="vm.gridContainer"
+                        gridconfig="vm.gridConfig"
+                        results="vm.domain.receivingQualityData"
                         gridcanedit="vm.gridCanEdit"
                         stategenericname= "vm.receivingQualityGenericName"
-                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]" 
+                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]"
                         lang= "vm.vari[0]"
                         securitygroups= "vm.securityGroups"
                         savestate= "vm.saveGridConfigOkClick"
@@ -22,11 +22,11 @@
             <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
             <div class="col-sm-12">
                 <div class="col-sm-12">&nbsp;</div>
-                
+
                 <div class="col-md-7 col-sm-12">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" id="bqrDate" disabled ng-checked='vm.domain.spSettings.qualUsesDateRec = "T"'>
+                            <input type="checkbox" id="bqrDate" disabled ng-checked="vm.domain.settings.qualUsesDateRec = 'T'">
                             {{vm.vari[0].BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2}}
                         </label>
                     </div>

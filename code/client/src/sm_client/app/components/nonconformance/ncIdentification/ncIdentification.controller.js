@@ -677,8 +677,18 @@ class NcIdentificationController extends NonconformanceController {
         }
         else if(this.traceBySerialGridData.length < this.ncRecord.ncLotQty){
             angular.element('#warningMessForSerial').modal('hide');
-            this.processNextFromSerialModel();
+            if(this.traceBySerialGridData.length == 0){
+                this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;
+                angular.element('#warningMessForSerialRequired').modal('show');
+            }else{
+                this.processNextFromSerialModel();
+            }
         }
+    }
+
+    warningMessForSerialRequiredClickOk(){
+        angular.element('#warningMessForSerialRequired').modal('hide');
+        angular.element('#traceBySerial').modal('show');
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
