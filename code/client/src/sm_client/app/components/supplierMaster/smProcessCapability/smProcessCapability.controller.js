@@ -459,7 +459,41 @@ class SmProcessCapabilityController extends SupplierMasterController {
             this.warningMessage = this.vari[0].DUPLICATE_PROCESS_CODE_ERROR;
             angular.element('#warningMess').modal('show');
         }
-        this.saveProcessCapability(true);
+        this.saveProcessCapabilityNew(true);
+    }
+
+    saveProcessCapabilityNew(hideLoadPanel) {
+        $log.info('saveTaskPlans');
+        this.fillMemoText();
+        let request = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            supplierNumber: this.suppliermasterSelectedRow.supplier,
+            siteCode: this.suppliermasterSelectedRow.siteCode,
+            processCapabilities: this.smProcessCapabilityGridData
+        }
+        return this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel)
+            .then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                        this.smProcessCapabilityGridData.pop();
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                        this.smProcessCapabilityGridData.pop();
+                    }
+                    angular.element('#warningMess').modal('show');
+                    if (data.messageType == 'INFO' && data.success) { // Refresh grid datasource only if some thing changed
+                        this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                    }
+                } else {
+                    if(data.success){ // Refresh grid datasource only if some thing changed
+                        this.smProcessCapabilityGridData = data.supplierProcessCapabilities;
+                    }
+                }
+            });
     }
 }
 

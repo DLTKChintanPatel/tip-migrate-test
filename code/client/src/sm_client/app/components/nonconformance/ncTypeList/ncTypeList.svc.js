@@ -19,12 +19,12 @@ class NcTypeListService {
            {            
                alignment: 'center',
                dataField: 'typeCode',
-               caption: lang.CA_TYPE
+               caption: lang.NC_TYPE
            }, 
            {
                alignment: 'center',
                dataField: 'typeDesc',
-               caption: lang.CA_TYPE_DESCRIPTION
+               caption: lang.NC_TYPE_DESCRIPTION
            },
            {
                alignment: 'center',
