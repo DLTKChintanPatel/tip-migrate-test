@@ -7,10 +7,15 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierCommunicationDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import java.awt.image.BufferedImage;
@@ -21,6 +26,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,24 +62,30 @@ public class SupplierPerformanceReportService {
     
     @Autowired
     BusinessUnitService businessUnitService;
+    
+    @Autowired
+    SupplierPerformanceBlendDAO supplierPerformanceBlendDAO;
+    
+    @Autowired
+    SupplierRatingService supplierRatingService;
         
-    public JasperPrint fillJasperReport(String compiledReportFilePath) throws IOException{
+    public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req) throws IOException{
         JasperPrint jasperPrint = null;
         //Datasource1
-        ArrayList<SupplierRatingDTO> subReport1Data = new ArrayList<>();
-        fillDummyData(subReport1Data);
+        List<SupplierRatingDTO> subReport1Data =  getLetterDistributionData(req);
+
+//        fillDummyData(subReport1Data);
         JRBeanCollectionDataSource dataSource1 = new JRBeanCollectionDataSource(subReport1Data);
         
         //Datasource2
-        ArrayList<SupplierRatingDTO> subReport2Data = new ArrayList<>();
-        fillDummyData(subReport2Data);
+        List<SupplierRatingDTO> subReport2Data = getLetterDistributionData(req);
+//        fillDummyData(subReport2Data);
         JRBeanCollectionDataSource dataSource2 = new JRBeanCollectionDataSource(subReport2Data);
         
         //Datasource3
-        ArrayList<SupplierRatingDTO> subReport3Data = new ArrayList<>();
-        fillDummyData(subReport3Data);
+        List<SupplierRatingDTO> subReport3Data = getLetterDistributionData(req);
+//        fillDummyData(subReport3Data);
         JRBeanCollectionDataSource dataSource3 = new JRBeanCollectionDataSource(subReport3Data);
-        
         
         Map parameters = new HashMap();
         String generatedFile = null;
@@ -151,13 +163,13 @@ public class SupplierPerformanceReportService {
         
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierPerformance"+File.separator+"compiled" + File.separator + "supplierPerformanceReport.jasper";
         logger.info("Compiled report path: "+compiledReportFilePath);
-//      String compiledReportFilePath = "C:\\Users\\niraj\\JaspersoftWorkspace\\JasperReportsSamples\\supplierPerformanceReport.jasper";
-
-        JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath);
         
-        if(jasperPrint != null){
-            exportToPdf(jasperPrint, response);
-        }
+        
+//        JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath);
+        
+//        if(jasperPrint != null){
+//            exportToPdf(jasperPrint, response);
+//        }
         return response;
     }
     
@@ -183,8 +195,8 @@ public class SupplierPerformanceReportService {
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierPerformance"+File.separator+"compiled" + File.separator + "supplierPerformanceReport.jasper";
         logger.info("Compiled report path: "+compiledReportFilePath);
 //      String compiledReportFilePath = "C:\\Users\\niraj\\JaspersoftWorkspace\\JasperReportsSamples\\supplierPerformanceReport.jasper";
-
-        JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath);
+        
+        JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, req);
         
         if(jasperPrint != null){
             exportToPdf(jasperPrint, response);
@@ -192,15 +204,51 @@ public class SupplierPerformanceReportService {
         return response;
     }
     
-    public void getLetterDistributionData(SupplierLetterDistributionRequestDTO request){
+    public List<SupplierRatingDTO> getLetterDistributionData(SupplierLetterDistributionRequestDTO request){
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);
         
         //Todo: get ACTIVATE_SUPPLIER_BY_SITE_CODE and DEFAULT_SITE_CODE from G_BUSINESS_UNIT and pass into getLetterDistributionData
+        
         //Todo: get a list of sr-categories
 
+//        Build list of vendor and sites from query data.
+        List<SupplierSearchDTO> vendorList = supplierPerformanceReportDAO.getSupplierSiteList(request);
+        
+        
+        int startYear = Integer.parseInt(request.getYear());
+        int startMonth = Integer.parseInt(request.getMonth());
+        long targetMonths = 24; // Todo: value come from report setup parameter "Period to show"
+        
+        Date activityDateLimit = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonths));
+        //endYear and endMonth are in the past
+        int endYear = DateUtils.getYearFromDate(activityDateLimit);
+        int endMonth = DateUtils.getMonthFromDate(activityDateLimit);
         //Todo: create a domain object VendorData and return the List<VendorData> from supplierPerformanceReportDAO
-        List<SupplierRating> letterDistrubitionData = supplierPerformanceReportDAO.getLetterDistributionData(request);
+//        List<SupplierRating> letterDistrubitionData = supplierPerformanceReportDAO.getLetterDistributionData(request, startYear, startMonth, endYear, endMonth);
+        boolean bySiteCode = "supplier".equals(request.getReportOption())? false : true;
+        //Todo: For each vendor and sitecode do following
+        List<SupplierRating> blendRateList = supplierPerformanceBlendDAO.getSupplierRatesForBlendRating(
+            EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, 
+            request.getBusinessUnit(), 
+            "5037", //Todo 
+            "", //sitecode
+            startYear, 
+            startMonth,
+            endYear, 
+            endMonth, 
+            null, //part number not needed  
+            null, //commodity not needed
+            bySiteCode);
+        List<SupplierRatingDTO> ratingList = new ArrayList<>();
+        for(SupplierRating rating : blendRateList){
+            SupplierRatingDTO ratingDTO = new SupplierRatingDTO();
+            PropertyHelper.copyProperties(rating, ratingDTO);
+            supplierRatingService.updateRiPercentages(ratingDTO);
+            ratingList.add(ratingDTO);
+        }
+        
+        return ratingList;
     }
     
 }
