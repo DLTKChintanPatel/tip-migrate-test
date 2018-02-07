@@ -42,8 +42,7 @@ class AuditResultController extends AuditProcessController {
 
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
-        this.uiDataSource = {
-        };
+        this.uiDataSource = {};
 
         this.internalUser = (this.userData.restrictSupplier==null? true:false);    
 

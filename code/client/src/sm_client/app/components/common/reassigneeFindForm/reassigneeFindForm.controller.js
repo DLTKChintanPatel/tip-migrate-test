@@ -230,7 +230,7 @@ class ReassigneeFindFormController{
     }
 
     commentTextChanged(){
-        if((fromModuleScreen == "NC" && pageScope.ncType.reasCmntPrmpt == 'T') || (fromModuleScreen == "CA" && pageScope.caType.reasCmntPrmpt == 'T')){
+        if((fromModuleScreen == "NC" && parentScope.ncType.reasCmntPrmpt == 'T') || (fromModuleScreen == "CA" && parentScope.caType.reasCmntPrmpt == 'T')){
             if(parentScope.userData.restrictSupplier){
                 if(this.reassignComntText){
                     this.isNewAssigneeValid = true;
@@ -322,6 +322,9 @@ class ReassigneeFindFormController{
             case "AM":
                 this.reassignAm();
                 break;
+            case "SI":     			
+                this.reassignSi();
+                break;
         }
     }
 
@@ -383,6 +386,10 @@ class ReassigneeFindFormController{
 
     reassignAm() {
         parentScope.reassignAm(this.newWhoResp);
+    }
+
+    reassignSi() {
+        parentScope.reassignSi(this.newWhoResp);
     }
 
     isSingleCase(value) {
@@ -453,6 +460,9 @@ export function openReassignModal(parentType, pageScope, fromModule) {
             }
             break;
         case "AM":
+            $('#commentSection').hide();
+            break;
+        case "SI":
             $('#commentSection').hide();
             break;
         default:

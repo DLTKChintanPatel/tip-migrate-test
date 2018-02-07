@@ -34,7 +34,9 @@ class CaFollowUpController extends CorrectiveActionController {
         this.activate();
         this.initUISortingOptions();
         this.bindDataToScreen();
-        super.lockCa(this.caRecord.casn);
+        if(this.caRecord && this.caRecord.casn > 0){
+            super.lockCa(this.caRecord.casn);
+        }
     }
 
     activate() {
@@ -823,7 +825,7 @@ class CaFollowUpController extends CorrectiveActionController {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMess').modal('show');
-            } else if ( this.caType.reasCmntPrmpt == 'T' ){
+            } else{
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.caType, this, "CA");
             }
