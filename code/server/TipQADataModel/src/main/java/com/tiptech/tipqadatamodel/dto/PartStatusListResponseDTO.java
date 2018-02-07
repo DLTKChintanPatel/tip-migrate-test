@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.PartStatusResponseDTO;
 import java.util.List;
 /**

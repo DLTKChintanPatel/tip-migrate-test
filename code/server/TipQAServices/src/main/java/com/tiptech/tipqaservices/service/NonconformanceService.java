@@ -2289,6 +2289,11 @@ public class NonconformanceService {
          if(isNull(record)){
              response.setMessage("INVALID_PART_NUM");
              response.setIsValidPartNumber(Boolean.FALSE);
+             
+         }
+         else{
+             response.setIsValidPartNumber(Boolean.TRUE);
+             response.setgItemMaster(record);
          }
          return response;
      }

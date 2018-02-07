@@ -115,6 +115,7 @@ import com.tiptech.tipqadatamodel.dto.UserSavedQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CodeRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCapabilityUpdateResponseDTO;
@@ -167,6 +168,9 @@ public class SupplierMasterService {
     
     @Autowired
     private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private SrSetupDAO srSetupDAO;
     
     @Autowired
     private QicRanksDAO qicRanksDAO;
@@ -239,9 +243,6 @@ public class SupplierMasterService {
 
     @Autowired
     QueryService queryService;
-    
-    @Autowired
-    private SrSetupDAO srSetupDAO;
     
     @Autowired
     private GVendorSubtiersDAO gVendorSubtiersDAO;
@@ -1308,6 +1309,11 @@ public class SupplierMasterService {
             String[] excludedProperties_ = {};
             BeanUtils.copyProperties(gVendor, response, excludedProperties_);
             response.setIsVendorSubtier(gVendorSubtiersDAO.checkIfVendorIsSubtier(gVendor.getGVendorPk()));
+            if(!isNullorEmpty(response.getSrCategory())){
+                SrSetup srSetup = srSetupDAO.getActiveCategory(response.getSrCategory(), response.getBusinessUnit());
+                response.setSrSetup(srSetup);
+            }
+            
         }
         return response;
     }
