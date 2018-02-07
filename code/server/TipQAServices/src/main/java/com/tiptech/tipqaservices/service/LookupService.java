@@ -78,6 +78,7 @@ public class LookupService {
                 item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
                 item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));
                 item.setRiPlanningRequiredBooelan(simpleStringToBoolean(item.getRiPlanningRequired()));
+                //Item Type besides "E" needs to display
                 if(item.getItemType().equals("E")){
                     item.setItemTypeFullName("Enginnering");
                 }

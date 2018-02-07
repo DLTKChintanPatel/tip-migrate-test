@@ -210,7 +210,7 @@ public class SupplierCategoryService {
         boolean isSuccess = false;   
         SrSetup srCategory = null;
         String useInSkipLotOldValue = "";
-        if(request.isIsCategoryUpdating()){
+        if(request.getIsCategoryUpdating()){
             boolean isSrCategoryValid = this.validateSupplierCategoryUpdate(request, response);
             if(isSrCategoryValid){
                 srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
@@ -222,7 +222,7 @@ public class SupplierCategoryService {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 }
             }
-        }else if(request.isIsCategoryCreating()){
+        }else if(request.getIsCategoryCreating()){
             SrSetup existingCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
             if(existingCategory == null){
                 boolean isSrCategoryValid = this.validateNewSupplierCategory(request, response);
@@ -238,7 +238,7 @@ public class SupplierCategoryService {
             }
         }
         
-        if ((request.isIsCategoryUpdating() || request.isIsCategoryCreating()) && srCategory != null) {
+        if ((request.getIsCategoryUpdating() || request.getIsCategoryCreating()) && srCategory != null) {
             srCategory.setRStatus("A");
             srCategory.setSrCategoryRev(srCategory.getSrCategoryRev()+1); 
             srCategory.setRevisedBy(userInfo.getLoginId());
@@ -373,10 +373,12 @@ public class SupplierCategoryService {
         BigDecimal overallSettings = request.getRRiDel().add(request.getPoLineDeliveryWeightOverall()).add(request.getQualitativeAnalysisWeightOverall()).add(request.getRRiQual()).add(request.getFinalNcRatingWeightOverall()).add(request.getRCa()).add(request.getDpmoWeightOverall());
         long poDelWeights = request.getPoDelivLots()+ request.getPoDelivPieces();
         long qualitativeWeightings = 0;
-        if(request.getQicWeights() != null){
+        if(request.getQicWeights() != null && request.getQicWeights().size() > 0){
             for(SrQicWeights qicWeights : request.getQicWeights()){
                 qualitativeWeightings = qualitativeWeightings + qicWeights.getQicWeight();
             }  
+        } else {
+            qualitativeWeightings = 100; // If no QIC weights assigned, then validation is ok
         }
         if(receivingQualityWeights != 100 || receivingDeliveryWeights != 100 || ncWeights != 100 || poDelWeights != 100 || qualitativeWeightings != 100 || qualitySettings.compareTo(new BigDecimal(100)) != 0 || deliverySettings.compareTo(new BigDecimal(100)) != 0 || overallSettings.compareTo(new BigDecimal(100)) != 0){
             isSrCategoryValid = false;

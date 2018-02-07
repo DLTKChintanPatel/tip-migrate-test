@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
@@ -76,6 +77,7 @@ public class GVendorResultDTO extends BaseDTO{
      
      //Non DB field
      private boolean isVendorSubtier;
+     private SrSetup srSetup;
      
 
     public GVendorResultDTO() {
@@ -463,6 +465,14 @@ public class GVendorResultDTO extends BaseDTO{
 
     public void setIsVendorSubtier(boolean isVendorSubtier) {
         this.isVendorSubtier = isVendorSubtier;
+    }
+
+    public SrSetup getSrSetup() {
+        return srSetup;
+    }
+
+    public void setSrSetup(SrSetup srSetup) {
+        this.srSetup = srSetup;
     }
     
     
