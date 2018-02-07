@@ -654,7 +654,7 @@ public class SupplierRatingDTO extends BaseDTO {
     }
 
     public String getMonthYear() {
-        return monthYear;
+        return ratingMonth +"/"+ ratingYear;
     }
 
     public void setMonthYear(String monthYear) {
