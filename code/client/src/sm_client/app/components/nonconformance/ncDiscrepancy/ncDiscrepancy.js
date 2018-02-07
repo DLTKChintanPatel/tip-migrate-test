@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ncDiscrepancyComponent from './ncDiscrepancy.component';
 import ncDiscrepancyService from './ncDiscrepancy.svc';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 
 let ncDiscrepancy = angular.module('ncDiscrepancy', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

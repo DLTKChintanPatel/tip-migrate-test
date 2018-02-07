@@ -11,11 +11,12 @@ import LetterDistributionService from './letterDistribution.svc';
 import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import 'angular-ui-sortable';
 
 let letterDistribution = angular.module('letterdistribution', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
-    'ui.sortable','adminuidrawer','tipqauicomponent'
+    'ui.sortable','adminuidrawer','tipqauicomponent', 'supplierfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

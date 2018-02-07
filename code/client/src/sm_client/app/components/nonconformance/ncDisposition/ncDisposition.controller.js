@@ -5,6 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey} from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
 
 class ncDispositionController extends NonconformanceController {
     constructor(ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -333,13 +334,14 @@ class ncDispositionController extends NonconformanceController {
             },
             {
                 id: "dispPn",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PART_NUMBER",
                 isVisible: true,
                 isReadOnly: false,
                 width:'col-xs-6 col-sm-3 col-md-3',
                 dataSourceName: "ncLineItem",
                 bindValue: "dispPn",
+                ngClickEventName: "insertPartNumber"
             },
             {
                 id: "dispPnSn",
@@ -1838,6 +1840,16 @@ class ncDispositionController extends NonconformanceController {
             }
         }
         return doLogout;
+    }
+
+    insertPartNumber(){
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow){
+        angular.element('#partNumberQuery').modal('hide');
+        this.ncLineItem.dispPn = selectedRow[0].partNumber;
     }
 }
 

@@ -277,15 +277,15 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">                                  
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('dateScheduled')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('datePromised')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}" >{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('dateMRP')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}" >{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <div class="equal-margin">
@@ -623,15 +623,15 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">                              
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateScheduled')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}">{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('datePromised')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateMRP')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <div class="equal-margin">

@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller'
 
 class LetterDistributionController extends SupplierManagementController{
     constructor(letterDistributionService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $location, $timeout, restService) {
@@ -239,6 +240,19 @@ class LetterDistributionController extends SupplierManagementController{
         } else if (numbers.indexOf(characterCode) < 0) {
             event.preventDefault();
         }
+    }
+
+    openAmSupplierFindForm(){
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(supplierRowData){
+        this.supplier = supplierRowData.supplierNumber
+    }
+
+    validateSupplierAndGetSiteCodes(){
+        $log.info("validateSupplierAndGetSiteCodes");
     }
 }
 
