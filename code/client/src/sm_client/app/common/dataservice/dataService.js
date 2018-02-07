@@ -1735,6 +1735,10 @@ class DataService {
         }
     }
 
+    reassignSi(params){
+        return this.doPut('Si/reassigSi', params);
+    }
+
     getInitiatedCritData(params){
             return this.doPut('Si/criteriaInitiate', params);
     }
