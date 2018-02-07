@@ -509,7 +509,6 @@ class CaIdentificationController extends CorrectiveActionController {
 
     onSupplierChange() {
         this.updateSiteCode();
-        this.lookUpPO();
     }
 
     updateSiteCode(){
