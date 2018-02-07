@@ -42,8 +42,6 @@ SELECT_SECURITY_GROUP = Please select at least one security group.
 DELETE_CONFIG_WARN = Do you want to delete this config?
 CAN_NOT_DELETE_WARN = You can not delete this public config.
 
-SUPPLIER_REQUIRED = Supplier required.
-SITECODE_REQUIRED = Site Code required.
 
 #Audit
 #auditProcess
@@ -126,7 +124,6 @@ PHANTOM = Phantom
 SAVE_BEFORE_REASSIGN = Please save your record before reassigning.
 RECORD_REASSIGNED = Record has been reassigned to 
 NO_CONTACT_FOR_REASSIGN = No Customer Internal Contacts have been established. The Reassign function will cancel
-NO_INTERNAL_CONTACTS = No Internal Contacts have been established.
 SET_AUDIT_PARAMETERS = Set Audit Parameters
 
 #auditResult.html
@@ -200,7 +197,7 @@ CONFIRM_SKIPLOT_PROCESSING = Do you want all current Supplier - Part Number comb
 
 #wostatus.html
 IP_INSPECTION = IP Inspection
-NONCONFORMANCE = Non-Conformance
+NONCONFORMANCE = Nonconformance
 TRACEABLE_CONFIGURATION = Traceable Configuration
 VIEW_ALL_OPERATIONS = View All Operations
 VIEW_CURRENT_OPERATIONS = View Current Operations
@@ -528,7 +525,7 @@ WINDOW = Window
 SCALE = Scale
 SCALE_FACTOR = Scale Factor
 USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = Use Active or Calendar months when processing Blended Ratings
-CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
+CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months equals (=)
 REVISION = Revision
 VERSION = Version
 REVISION_BY = Revision By
@@ -576,7 +573,7 @@ INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED = I
 
 #SRCAT Receiving screen
 RATE_METHOD = Rate Method
-ALLOW_RECEIVERS_WITH_PURCHASE_TYPE = Allow Receivers with Purchase Type(s)
+EXCLUDE_RECEIVERS_WITH_THIS_BUYER = Exclude receivers with this buyer
 BASE_QUALITY_RATINGS_ON_RECEIVED_DATE = Base Quality Ratings on Received Date
 DATE_TYPE = Date Type
 DATE_SCHEDULED = Date Scheduled
@@ -1372,7 +1369,7 @@ ENTER_SUPPLIER_STATUS = Please enter Supplier Status
 DUPLICATE = Row already Exists, Duplicate
 INSERT_MULTIPLE = Insert Multiple
 WARNING_FOR_COMMODITY_CODE_OR_SUPPLIER_STATUS = Warning: Please enter Commodity Code and Supplier Status before continuing.
-DUPLICATE_COMM_CODE = Cannot enter duplicate Commodity Code. Please re-enter.
+COMMODITY_CODE_ALREADY_EXIST = Warning: Commodity Code already exist in the database. Please enter different Commodity Code.
 
 #smSupplierRecovery.html
 REFERENCE_DOCUMENT = Reference Document
@@ -1386,6 +1383,7 @@ REASON_STATUS_CHANGED = Reason Status Changed
 SUPPLIER_STATUS_BLANK_WARN = Supplier status can not be left blank.
 REASON_STATUS_CHANGED_BLANK_WARN = Reason Status Change can not be left blank.
 MRP_DESCRIPTION = MRP Description
+WARNING_FOR_PART_NUMBER_OR_SUPPLIER_STATUS = Warning: Please enter Part Number and Supplier Status before continuing.
 
 #smProcessCapability.html
 PROCESS_CAPABILITY = Process Capability
@@ -1680,7 +1678,7 @@ YOU_ARE_NOT_AUTHORIZED_CA = You are not authorized to access Corrective Action a
 ERROR_SAVING_UI_LAYOUT = Error saving UI Layout. The layout was not saved. Error is: 
 
 ##Data Sources
-NC = Non-Conformance
+NC = Nonconformance
 AM = Audit Management
 CA = Corrective Action
 SI = Source Inspection

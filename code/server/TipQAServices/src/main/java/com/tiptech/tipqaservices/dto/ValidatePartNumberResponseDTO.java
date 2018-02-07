@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class ValidatePartNumberResponseDTO extends BaseDTO{
     private Boolean isValidPartNumber;
+    private GItemMaster gItemMaster;
 
     public Boolean getIsValidPartNumber() {
         return isValidPartNumber;
@@ -20,6 +22,14 @@ public class ValidatePartNumberResponseDTO extends BaseDTO{
 
     public void setIsValidPartNumber(Boolean isValidPartNumber) {
         this.isValidPartNumber = isValidPartNumber;
+    }
+
+    public GItemMaster getgItemMaster() {
+        return gItemMaster;
+    }
+
+    public void setgItemMaster(GItemMaster gItemMaster) {
+        this.gItemMaster = gItemMaster;
     }
     
     
