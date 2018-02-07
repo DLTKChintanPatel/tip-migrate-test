@@ -778,7 +778,7 @@ public class SupplierMasterService {
         return response;
     }
     
-    public SupplierSiteCodeListDTO getSupplierSiteCodes(SupplierSiteCodeRequestDTO request){
+    public SupplierSiteCodeListDTO getSupplierSiteCodes(SupplierSiteCodeRequestDTO request) {
         SupplierSiteCodeListDTO response = new SupplierSiteCodeListDTO();
         List<GVendorSites> supplierSites = gVendorSitesDAO.getVendorSites(request.getSupplierNumber(), request.getBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());

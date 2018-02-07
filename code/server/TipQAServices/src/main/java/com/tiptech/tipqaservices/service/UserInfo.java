@@ -10,6 +10,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.Scope;
@@ -41,6 +42,7 @@ public class UserInfo implements Serializable {
     private AcSecurityGroup consolidatedSecurityGroup;
     private List suppliers;
     private boolean supplierLogin;
+    private Map<String, Set<String>> siteCodesBySupplierNum;
 
     final static Logger logger = LogManager.getLogger(UserInfo.class);
     
@@ -180,6 +182,18 @@ public class UserInfo implements Serializable {
         this.supplierLogin = isSupplierLogin;
     }
 
+    public void setSupplierLogin(boolean supplierLogin) {
+        this.supplierLogin = supplierLogin;
+    }
+ 
+    public Map<String, Set<String>> getSiteCodesBySupplierNum() {
+        return siteCodesBySupplierNum;
+    }
+
+    public void setSiteCodesBySupplierNum(Map<String, Set<String>> siteCodesBySupplierNum) {
+        this.siteCodesBySupplierNum = siteCodesBySupplierNum;
+    }
+   
     @Override
     public String toString() {
         return "UserInfo{" + "isAuthenticated=" + isAuthenticated + ", businessUnit=" + businessUnit + ", masterBusinessUnit=" + masterBusinessUnit + ", restrictCustomer=" + restrictCustomer + ", restrictSupplier=" + restrictSupplier + ", restrictSupplierSite=" + restrictSupplierSite + ", activateSupplierBySiteCode=" + activateSupplierBySiteCode + ", loginId=" + loginId + ", lastName=" + lastName + ", firstName=" + firstName + ", securityGroups=" + securityGroups + ", menuAccessMap=" + ", allowDenyMap=" + ", deptResp=" + deptResp + ", consolidatedSecurityGroup=" + ", suppliers=" + suppliers + '}';
