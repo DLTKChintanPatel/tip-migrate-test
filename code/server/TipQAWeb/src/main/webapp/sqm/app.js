@@ -1198,7 +1198,7 @@ $__System.register('1a', ['18', '19', '20', 'a', '1b', '1c', '1d', '1e', '1f'], 
 (function() {
 var define = $__System.amdDefine;
 define("21", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"NCIdentificationParentId\" class=\"white-bk\">\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\" sortable-obptions=\"vm.sortableOptionsNCDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n             <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsQuantityView\" ng-model=\"vm.quantityView\">\r\n                <b>{{vm.vari[0].QUANTITY}}</b><br/><br/>\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-repeat=\"element in vm.quantityView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-repeat=\"element in vm.standardView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isNcViewOnly\">\r\n            <div class=\"div-display-inline\">\r\n                <button id=\"save\" class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-disabled=\"vm.isSaveDisable\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button id=\"cancel\" class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-mousedown=\"vm.cancelData()\" >{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignNcPrompt()\" >{{vm.vari[0].REASSIGN}}</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromNcUIConfig\">\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.warningClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>\r\n\r\n<!-- For Serial warning model -->\r\n<div class=\"modal\" id=\"warningMessForSerial\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessForSerial}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\"  ng-attr-title=\"{{vm.vari[0].CANCEL }}\" ng-click=\"vm.warningMessForSerialClickCancel()\"><div class=\"fixed-length\" style=\"width: 55px;\">{{ vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.warningMessForSerialClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- For Lot warning model -->\r\n<div class=\"modal\" id=\"warningMessForLot\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessForLot}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <!-- <button type=\"button\" class=\"btn btn-default\"  ng-attr-title=\"{{vm.vari[0].CANCEL }}\" ng-click=\"vm.warningMessForLotClickCancel()\"><div class=\"fixed-length\" style=\"width: 55px;\">{{ vm.vari[0].CANCEL }}</div></button>                     -->\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.warningMessForLotClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Tracebility model -->\r\n<div class=\"modal\" id=\"tracebility\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12 \">\r\n                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.isTraceBySerial\" ng-disabled=\"vm.isTraceBySerialDisabled\" ng-change=\"vm.traceBySerialClick()\"><label ng-attr-title=\"{{vm.vari[0].SERIAL_NUM_TRACE}}\" >{{vm.vari[0].SERIAL_NUM_TRACE}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-12 \">\r\n                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.isTraceByLotDateHeat\"  ng-disabled=\"vm.isTraceByLotDateHeatDisabled\" ng-change=\"vm.traceByLotClick()\"><label ng-attr-title=\"{{vm.vari[0].LOT_DATE_HEAT_TRACE}}\" >{{vm.vari[0].LOT_DATE_HEAT_TRACE}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-12 \">\r\n                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.isTraceByNone\" ng-disabled=\"vm.isTraceByNoneDisabled\" ng-change=\"vm.noTrace()\"><label ng-attr-title=\"{{vm.vari[0].NO_TRACE}}\" >{{vm.vari[0].NO_TRACE}}</label>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 50px;\">{{ vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].SAVE }}\" ng-click=\"vm.clickOkOnTraceModal()\"><div class=\"fixed-length\" style=\"width: 50px;\">{{ vm.vari[0].SAVE }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Trace by Lot model -->\r\n<div class=\"modal\" id=\"traceByLot\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-md-4 col-sm-4\">\r\n                        <!-- <div class=\"row\">\r\n                            <div class=\"col-sm-12\"> -->\r\n                                <label ng-attr-title=\"{{vm.vari[0].LOT_CODE}}\" style=\"float:left\">{{vm.vari[0].LOT_CODE}}</label>\r\n                                <input type=\"text\" class=\"form-control\" ng-model=\"vm.defaultLotCode\">\r\n                            <!-- </div>\r\n                        </div> -->\r\n                    </div>\r\n                    <div class=\"col-md-4 col-sm-4\">\r\n                        <!-- <div class=\"row\">\r\n                            <div class=\"col-sm-12\"> -->\r\n                                <label ng-attr-title=\"{{vm.vari[0].HEAT_CODE}}\" style=\"float:left\">{{vm.vari[0].HEAT_CODE}}</label>\r\n                                <input type=\"text\" class=\"form-control input-width\" ng-model=\"vm.defaultHeatCode\">\r\n                            <!-- </div>\r\n                        </div> -->\r\n                    </div>\r\n                    <div class=\"col-md-4 col-sm-4\">\r\n                        <!-- <div class=\"row\">\r\n                            <div class=\"col-sm-12\"> -->\r\n                                <label ng-attr-title=\"{{vm.vari[0].DATE_CODE}}\" style=\"float:left\">{{vm.vari[0].DATE_CODE}}</label>\r\n                                <input type=\"text\" class=\"form-control input-width\" ng-model=\"vm.defaultDateCode\">\r\n                            <!-- </div>\r\n                        </div> -->\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\" style=\"margin-top: 20px; margin-bottom: 20px\">\r\n                    <div class=\"col-sm-12\">\r\n                        <button type=\"button\" class=\"btn btn-default\" ng-attr-title=\"{{vm.vari[0].DEFAULT_ALL }}\" ng-click=\"vm.defaultAll()\"><div class=\"fixed-length\" style=\"width: 75px;\">{{vm.vari[0].DEFAULT_ALL}}</div></button>\r\n                    </div>\r\n                </div>\r\n               <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                         <tipgrid gridcontainer=\"vm.traceByLotGridContainer\" gridconfig=\"vm.traceByLotGridConfig\" results=\"vm.traceByLotGridData\" gridcanedit=\"vm.traceByLotGridCanEdit\"></tipgrid>\r\n                    </div>\r\n               </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 50px;\">{{ vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.traceByLotOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Trace by Serial model -->\r\n<div class=\"modal\" id=\"traceBySerial\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-md-7 col-sm-7\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].PART_NUMBER}}\" >{{vm.vari[0].PART_NUMBER}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\" ng-model=\"vm.ncPn\" readonly>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-3\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].LOT_QTY}}\" >{{vm.vari[0].LOT_QTY}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-3\">\r\n                                <input type=\"text\" class=\"form-control input-width\"  readonly ng-model=\"vm.ncRecord.ncLotQty\">\r\n                            </div>\r\n                            <div class=\"col-sm-3\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].TOTAL_SNS}}\" >{{vm.vari[0].TOTAL_SNS}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-3\">\r\n                                <input type=\"text\" class=\"form-control input-width\"  readonly ng-model=\"vm.numberOfSn\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].SN_PATTERN_FORMAT}}\" >{{vm.vari[0].SN_PATTERN_FORMAT}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\"  ng-model=\"vm.serialPattern\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].STARTING_SERIAL_NUMBER}}\" >{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\"  ng-model=\"vm.startSerialNum\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].ENDING_SERIAL_NUMBER}}\" >{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\"  ng-model=\"vm.endSerialNum\">\r\n                            </div>\r\n                        </div>\r\n                        <div ng-show=\"vm.invalidSerialRange\" class=\"alert alert-danger\">\r\n                            <strong>{{vm.invalidSerialRangeMessage}}</strong>\r\n                        </div>\r\n\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CLEAR }}\" ng-click=\"vm.clearTraceBySerialFields()\">\r\n                                    <div class=\"fixed-length\" style=\"width: 50px;\">{{ vm.vari[0].CLEAR }}</div>\r\n                                </button>\r\n                            </div>\r\n                            <div class=\"col-sm-4\">\r\n                                <button type=\"button\" class=\"btn btn-default\" ng-attr-title=\"{{vm.vari[0].ADD }}\" ng-click=\"vm.generateSerialNums()\">\r\n                                  <div class=\"fixed-length\" style=\"width: 40px;\">{{ vm.vari[0].ADD }}</div>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                   </div>\r\n                   <div class=\"col-md-5 col-sm-5\">\r\n                        <tipgrid gridcontainer=\"vm.traceBySerialGridContainer\" gridconfig=\"vm.traceBySerialGridConfig\" results=\"vm.traceBySerialGridData\" gridcanedit=\"vm.traceBySerialGridCanEdit\"></tipgrid>\r\n                   </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 50px;\">{{ vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.traceBySerialOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Supplier Find Form -->\r\n<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>\r\n\r\n";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"NCIdentificationParentId\" class=\"white-bk\">\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\" sortable-obptions=\"vm.sortableOptionsNCDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n             <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsQuantityView\" ng-model=\"vm.quantityView\">\r\n                <b>{{vm.vari[0].QUANTITY}}</b><br/><br/>\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-repeat=\"element in vm.quantityView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-repeat=\"element in vm.standardView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isNcViewOnly\">\r\n            <div class=\"div-display-inline\">\r\n                <button id=\"save\" class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-disabled=\"vm.isSaveDisable\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button id=\"cancel\" class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-mousedown=\"vm.cancelData()\" >{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignNcPrompt()\" >{{vm.vari[0].REASSIGN}}</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromNcUIConfig\">\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.warningClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>\r\n\r\n<!-- For Serial warning model -->\r\n<div class=\"modal\" id=\"warningMessForSerial\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessForSerial}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\"  ng-attr-title=\"{{vm.vari[0].CANCEL }}\" ng-click=\"vm.warningMessForSerialClickCancel()\"><div class=\"fixed-length\" style=\"width: 55px;\">{{ vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.warningMessForSerialClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- For Serial warning model -->\r\n<div class=\"modal\" id=\"warningMessForSerialRequired\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessForSerialRequired}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.warningMessForSerialRequiredClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- For Lot warning model -->\r\n<div class=\"modal\" id=\"warningMessForLot\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessForLot}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <!-- <button type=\"button\" class=\"btn btn-default\"  ng-attr-title=\"{{vm.vari[0].CANCEL }}\" ng-click=\"vm.warningMessForLotClickCancel()\"><div class=\"fixed-length\" style=\"width: 55px;\">{{ vm.vari[0].CANCEL }}</div></button>                     -->\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.warningMessForLotClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Tracebility model -->\r\n<div class=\"modal\" id=\"tracebility\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12 \">\r\n                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.isTraceBySerial\" ng-disabled=\"vm.isTraceBySerialDisabled\" ng-change=\"vm.traceBySerialClick()\"><label ng-attr-title=\"{{vm.vari[0].SERIAL_NUM_TRACE}}\" >{{vm.vari[0].SERIAL_NUM_TRACE}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-12 \">\r\n                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.isTraceByLotDateHeat\"  ng-disabled=\"vm.isTraceByLotDateHeatDisabled\" ng-change=\"vm.traceByLotClick()\"><label ng-attr-title=\"{{vm.vari[0].LOT_DATE_HEAT_TRACE}}\" >{{vm.vari[0].LOT_DATE_HEAT_TRACE}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-12 \">\r\n                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.isTraceByNone\" ng-disabled=\"vm.isTraceByNoneDisabled\" ng-change=\"vm.noTrace()\"><label ng-attr-title=\"{{vm.vari[0].NO_TRACE}}\" >{{vm.vari[0].NO_TRACE}}</label>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 50px;\">{{ vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].SAVE }}\" ng-click=\"vm.clickOkOnTraceModal()\"><div class=\"fixed-length\" style=\"width: 50px;\">{{ vm.vari[0].SAVE }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Trace by Lot model -->\r\n<div class=\"modal\" id=\"traceByLot\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-md-4 col-sm-4\">\r\n                        <!-- <div class=\"row\">\r\n                            <div class=\"col-sm-12\"> -->\r\n                                <label ng-attr-title=\"{{vm.vari[0].LOT_CODE}}\" style=\"float:left\">{{vm.vari[0].LOT_CODE}}</label>\r\n                                <input type=\"text\" class=\"form-control\" ng-model=\"vm.defaultLotCode\">\r\n                            <!-- </div>\r\n                        </div> -->\r\n                    </div>\r\n                    <div class=\"col-md-4 col-sm-4\">\r\n                        <!-- <div class=\"row\">\r\n                            <div class=\"col-sm-12\"> -->\r\n                                <label ng-attr-title=\"{{vm.vari[0].HEAT_CODE}}\" style=\"float:left\">{{vm.vari[0].HEAT_CODE}}</label>\r\n                                <input type=\"text\" class=\"form-control input-width\" ng-model=\"vm.defaultHeatCode\">\r\n                            <!-- </div>\r\n                        </div> -->\r\n                    </div>\r\n                    <div class=\"col-md-4 col-sm-4\">\r\n                        <!-- <div class=\"row\">\r\n                            <div class=\"col-sm-12\"> -->\r\n                                <label ng-attr-title=\"{{vm.vari[0].DATE_CODE}}\" style=\"float:left\">{{vm.vari[0].DATE_CODE}}</label>\r\n                                <input type=\"text\" class=\"form-control input-width\" ng-model=\"vm.defaultDateCode\">\r\n                            <!-- </div>\r\n                        </div> -->\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\" style=\"margin-top: 20px; margin-bottom: 20px\">\r\n                    <div class=\"col-sm-12\">\r\n                        <button type=\"button\" class=\"btn btn-default\" ng-attr-title=\"{{vm.vari[0].DEFAULT_ALL }}\" ng-click=\"vm.defaultAll()\"><div class=\"fixed-length\" style=\"width: 75px;\">{{vm.vari[0].DEFAULT_ALL}}</div></button>\r\n                    </div>\r\n                </div>\r\n               <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                         <tipgrid gridcontainer=\"vm.traceByLotGridContainer\" gridconfig=\"vm.traceByLotGridConfig\" results=\"vm.traceByLotGridData\" gridcanedit=\"vm.traceByLotGridCanEdit\"></tipgrid>\r\n                    </div>\r\n               </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 50px;\">{{ vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.traceByLotOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Trace by Serial model -->\r\n<div class=\"modal\" id=\"traceBySerial\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-md-7 col-sm-7\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].PART_NUMBER}}\" >{{vm.vari[0].PART_NUMBER}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\" ng-model=\"vm.ncPn\" readonly>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-3\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].LOT_QTY}}\" >{{vm.vari[0].LOT_QTY}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-3\">\r\n                                <input type=\"text\" class=\"form-control input-width\"  readonly ng-model=\"vm.ncRecord.ncLotQty\">\r\n                            </div>\r\n                            <div class=\"col-sm-3\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].TOTAL_SNS}}\" >{{vm.vari[0].TOTAL_SNS}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-3\">\r\n                                <input type=\"text\" class=\"form-control input-width\"  readonly ng-model=\"vm.numberOfSn\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].SN_PATTERN_FORMAT}}\" >{{vm.vari[0].SN_PATTERN_FORMAT}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\"  ng-model=\"vm.serialPattern\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].STARTING_SERIAL_NUMBER}}\" >{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\"  ng-model=\"vm.startSerialNum\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].ENDING_SERIAL_NUMBER}}\" >{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\"  ng-model=\"vm.endSerialNum\">\r\n                            </div>\r\n                        </div>\r\n                        <div ng-show=\"vm.invalidSerialRange\" class=\"alert alert-danger\">\r\n                            <strong>{{vm.invalidSerialRangeMessage}}</strong>\r\n                        </div>\r\n\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CLEAR }}\" ng-click=\"vm.clearTraceBySerialFields()\">\r\n                                    <div class=\"fixed-length\" style=\"width: 50px;\">{{ vm.vari[0].CLEAR }}</div>\r\n                                </button>\r\n                            </div>\r\n                            <div class=\"col-sm-4\">\r\n                                <button type=\"button\" class=\"btn btn-default\" ng-attr-title=\"{{vm.vari[0].ADD }}\" ng-click=\"vm.generateSerialNums()\">\r\n                                  <div class=\"fixed-length\" style=\"width: 40px;\">{{ vm.vari[0].ADD }}</div>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                   </div>\r\n                   <div class=\"col-md-5 col-sm-5\">\r\n                        <tipgrid gridcontainer=\"vm.traceBySerialGridContainer\" gridconfig=\"vm.traceBySerialGridConfig\" results=\"vm.traceBySerialGridData\" gridcanedit=\"vm.traceBySerialGridCanEdit\"></tipgrid>\r\n                   </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 50px;\">{{ vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.traceBySerialOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Supplier Find Form -->\r\n<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>\r\n\r\n";
 });
 
 })();
@@ -1515,7 +1515,7 @@ $__System.register('22', ['3', '4', '5', '11', '12', '13', '17', '23', '24'], fu
 
                         var params = {
                             "supplier": this.ncRecord.ncSupplier,
-                            "siteCode": this.ncRecord.siteCode,
+                            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
                             "businessUnit": this.ncRecord.businessUnit
                         };
                         this.dataService.getSupplierDefaultContacts(params).then(function (data) {
@@ -1933,8 +1933,19 @@ $__System.register('22', ['3', '4', '5', '11', '12', '13', '17', '23', '24'], fu
                             angular.element('#traceBySerial').modal('show');
                         } else if (this.traceBySerialGridData.length < this.ncRecord.ncLotQty) {
                             angular.element('#warningMessForSerial').modal('hide');
-                            this.processNextFromSerialModel();
+                            if (this.traceBySerialGridData.length == 0) {
+                                this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;
+                                angular.element('#warningMessForSerialRequired').modal('show');
+                            } else {
+                                this.processNextFromSerialModel();
+                            }
                         }
+                    }
+                }, {
+                    key: 'warningMessForSerialRequiredClickOk',
+                    value: function warningMessForSerialRequiredClickOk() {
+                        angular.element('#warningMessForSerialRequired').modal('hide');
+                        angular.element('#traceBySerial').modal('show');
                     }
 
                     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -3188,8 +3199,8 @@ define("2d", [], function() {
 });
 
 })();
-$__System.register('2e', ['3', '4', '5', '11', '12', '13', '17'], function (_export) {
-    var $log, _createClass, _classCallCheck, NonconformanceController, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, ncCauseCorrectiveActionController;
+$__System.register('2e', ['3', '4', '5', '11', '12', '13', '17', '23'], function (_export) {
+    var $log, _createClass, _classCallCheck, NonconformanceController, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, openReassignModal, ncCauseCorrectiveActionController;
 
     return {
         setters: [function (_5) {
@@ -3208,6 +3219,8 @@ $__System.register('2e', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
             GridController = _7['default'];
             gridGetSelectedRowKeys = _7.gridGetSelectedRowKeys;
             getGridInstance = _7.getGridInstance;
+        }, function (_8) {
+            openReassignModal = _8.openReassignModal;
         }],
         execute: function () {
             'use strict';
@@ -4009,7 +4022,7 @@ $__System.register('2e', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
 
                         var params = {
                             "supplier": this.ncRecord.ncSupplier,
-                            "siteCode": this.ncRecord.siteCode,
+                            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
                             "businessUnit": this.ncRecord.businessUnit
                         };
                         this.dataService.getSupplierDefaultContacts(params).then(function (data) {
@@ -4035,7 +4048,7 @@ $__System.register('2e', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                                 angular.element('#warningMess').modal('show');
                             } else if (this.ncType.reasCmntPrmpt == 'T') {
                                 angular.element('#reassignModel').modal('show');
-                                openReassignModal(this.ncType, this);
+                                openReassignModal(this.ncType, this, "NC");
                             }
                         } else {
                             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
@@ -4345,12 +4358,12 @@ $__System.register('31', ['20', '30', 'a', '1b', '1c', '1d', '1e', '1f', '2f'], 
 (function() {
 var define = $__System.amdDefine;
 define("32", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"NCClosureId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickCancel()\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\" sortable-obptions=\"vm.sortableOptionsNCDrawer\" elements-array=\"vm.NCDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-hide=\"vm.isNcNonTraceable\">\r\n                <tipgrid gridcontainer=\"vm.serialAssignGridContainer\" gridconfig=\"vm.serialAssignGridConfig\" results=\"vm.serialAssignGridData\"></tipgrid>\r\n            </div>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isNcViewOnly\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.allocatedDeallocate()\" id=\"allocatedDeallocate\" ng-hide=\"vm.isNcNonTraceable\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" >{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.showStandardClosure()\">{{vm.vari[0].STANDARD_CLOSURE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.openTaskPlanning()\" ng-disabled=\"!vm.isTaskPlanEnable\">{{vm.vari[0].TASK_PLANNING}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignNcPrompt()\" >{{vm.vari[0].REASSIGN}}</button>\r\n            </div>   \r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-show=\"vm.isProcessVisible\">{{vm.vari[0].PROCESS}}</button>\r\n            </div>\r\n        </div> \r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromNcUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>\r\n\r\n<!-- loginIdModal model -->\r\n<div class=\"modal\" id=\"loginIdModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_LOGINID}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <tipgrid gridcontainer=\"vm.loginIdContainer\" gridconfig=\"vm.loginIdGridConfig\" results=\"vm.loginIdGridData\"></tipgrid>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.loginIdModalClickCancel()\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.loginIdModalClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Alllocate/Deallocate Modal  -->\r\n<div class=\"modal\" id=\"allocateDeallocate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].UNASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.traceGridContainer\" gridconfig=\"vm.traceGridConfig\" results=\"vm.traceGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-2\" style=\"padding:50px;text-align: center\">\r\n                        <div class=\"row\" style=\"margin-bottom:35%\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveTraceToAssign()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveAssignToTrace()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].ASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.assignGridContainer\" gridconfig=\"vm.assignGridConfig\" results=\"vm.assignGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.closeAllocateDeallocate()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Standard Closure Modal -->\r\n<div class=\"modal fade\" id=\"standardClosureSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].STANDARD_CLOSURE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.standardClosureGridContainer\" gridconfig=\"vm.standardClosureGridConfig\" results=\"vm.standardClosureGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardClosureModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardClosureAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardClosure()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>  ";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"NCClosureId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickCancel()\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\" sortable-obptions=\"vm.sortableOptionsNCDrawer\" elements-array=\"vm.NCDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-hide=\"vm.isNcNonTraceable\">\r\n                <tipgrid gridcontainer=\"vm.serialAssignGridContainer\" gridconfig=\"vm.serialAssignGridConfig\" results=\"vm.serialAssignGridData\"></tipgrid>\r\n            </div>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isNcViewOnly\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.allocatedDeallocate()\" id=\"allocatedDeallocate\" ng-hide=\"vm.isNcNonTraceable\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" >{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.showStandardClosure()\">{{vm.vari[0].STANDARD_CLOSURE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.openTaskPlanning()\" ng-disabled=\"!vm.isTaskPlanEnable\">{{vm.vari[0].TASK_PLANNING}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignNcPrompt()\" >{{vm.vari[0].REASSIGN}}</button>\r\n            </div>   \r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-show=\"vm.isProcessVisible\">{{vm.vari[0].PROCESS}}</button>\r\n            </div>\r\n        </div> \r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromNcUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>\r\n\r\n<!-- loginIdModal model -->\r\n<div class=\"modal\" id=\"loginIdModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_LOGINID}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <tipgrid gridcontainer=\"vm.loginIdContainer\" gridconfig=\"vm.loginIdGridConfig\" results=\"vm.loginIdGridData\"></tipgrid>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.loginIdModalClickCancel()\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.loginIdModalClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Alllocate/Deallocate Modal  -->\r\n<div class=\"modal\" id=\"allocateDeallocate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].UNASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.traceGridContainer\" gridconfig=\"vm.traceGridConfig\" results=\"vm.traceGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-2\" style=\"padding:40px;text-align: center\">\r\n                        <div class=\"row\" style=\"margin-bottom:40%\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveTraceToAssign()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveAssignToTrace()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].ASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.assignGridContainer\" gridconfig=\"vm.assignGridConfig\" results=\"vm.assignGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.closeAllocateDeallocate()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Standard Closure Modal -->\r\n<div class=\"modal fade\" id=\"standardClosureSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].STANDARD_CLOSURE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.standardClosureGridContainer\" gridconfig=\"vm.standardClosureGridConfig\" results=\"vm.standardClosureGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardClosureModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardClosureAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardClosure()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>  ";
 });
 
 })();
-$__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_export) {
-    var $log, _createClass, _classCallCheck, NonconformanceController, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, ncClosureController;
+$__System.register('33', ['3', '4', '5', '11', '12', '13', '17', '23'], function (_export) {
+    var $log, _createClass, _classCallCheck, NonconformanceController, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, openReassignModal, ncClosureController;
 
     return {
         setters: [function (_5) {
@@ -4370,6 +4383,8 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
             gridGetSelectedRowKeys = _7.gridGetSelectedRowKeys;
             getGridInstance = _7.getGridInstance;
             gridGetRowIndexByKey = _7.gridGetRowIndexByKey;
+        }, function (_8) {
+            openReassignModal = _8.openReassignModal;
         }],
         execute: function () {
             'use strict';
@@ -4409,6 +4424,9 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                     this.isTaskPlanEnable = false;
                     this.isFromNcUIConfig = false;
                     this.defaultContacts = [];
+                    this.traceGridData = [];
+                    this.assignGridData = [];
+
                     if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
                     }
@@ -5181,7 +5199,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
 
                         var params = {
                             "supplier": this.ncRecord.ncSupplier,
-                            "siteCode": this.ncRecord.siteCode,
+                            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
                             "businessUnit": this.ncRecord.businessUnit
                         };
                         this.dataService.getSupplierDefaultContacts(params).then(function (data) {
@@ -5207,7 +5225,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                                 angular.element('#warningMess').modal('show');
                             } else if (this.ncType.reasCmntPrmpt == 'T') {
                                 angular.element('#reassignModel').modal('show');
-                                openReassignModal(this.ncType, this);
+                                openReassignModal(this.ncType, this, "NC");
                             }
                         } else {
                             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
@@ -5283,8 +5301,8 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                     key: 'allocatedDeallocate',
                     value: function allocatedDeallocate() {
                         angular.element("#allocateDeallocate").modal('show');
-                        // this.loadTraceGridWithData();
-                        // this.loadAssignGridWithData();
+                        this.traceGridConfig = this.getTraceGridConfig();
+                        this.assignGridConfig = this.getAssignGridConfig();
                     }
                 }, {
                     key: 'closeAllocateDeallocate',
@@ -5331,9 +5349,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncClosureService.getTraceGridColumns(this.vari[0]);
-                        gridConfig['columnAutoWidth'] = true;
-                        gridConfig['wordWrapEnabled'] = true;
-                        gridConfig['onContentReady'] = function (e) {};
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
@@ -5342,6 +5358,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                         };
                         gridConfig['onRowClick'] = function (e) {
                             $log.info('onRowClickForTrace', e);
+                            _this16.setDataToGlobalVar(e);
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
@@ -5355,12 +5372,6 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                         };
                         return gridConfig;
                     }
-                }, {
-                    key: 'loadTraceGridWithData',
-                    value: function loadTraceGridWithData() {
-                        this.traceGridConfig = this.getTraceGridConfig();
-                        this.traceGridData = [];
-                    }
 
                     /* Assign grid */
                 }, {
@@ -5370,9 +5381,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncClosureService.getAssignGridColumns(this.vari[0]);
-                        gridConfig['columnAutoWidth'] = true;
-                        gridConfig['wordWrapEnabled'] = true;
-                        gridConfig['onContentReady'] = function (e) {};
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
@@ -5381,6 +5390,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                         };
                         gridConfig['onRowClick'] = function (e) {
                             $log.info('onRowClickForAssign', e);
+                            _this17.setDataToGlobalVar(e);
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
@@ -5394,18 +5404,9 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                         };
                         return gridConfig;
                     }
-
-                    /* move Tracebility between two grids */
-                }, {
-                    key: 'loadAssignGridWithData',
-                    value: function loadAssignGridWithData() {
-                        this.assignGridConfig = this.getAssignGridConfig();
-                        this.assignGridData = [];
-                    }
                 }, {
                     key: 'setDataToGlobalVar',
                     value: function setDataToGlobalVar(e) {
-
                         this.moveData = e.component.getSelectedRowsData();
                         this.eventObjFor = e;
                     }
@@ -5422,7 +5423,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                 }, {
                     key: 'loadAllocateDeallocateTrace',
                     value: function loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace) {
-                        this.loadTraceGridWithData();
+                        this.traceGridData = [];
                         if (ncSerialMasterListBasedOnLetterForTrace) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
                                 var element = {
@@ -5443,7 +5444,7 @@ $__System.register('33', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                 }, {
                     key: 'loadAllocateDeallocateAssign',
                     value: function loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign) {
-                        this.loadAssignGridWithData();
+                        this.assignGridData = [];
                         if (ncSerialMasterListBasedOnLetterForAssign) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
                                 var element = {
@@ -5911,39 +5912,50 @@ $__System.register('35', ['3', '4', '5'], function (_export) {
                         var columns = [{
                             alignment: 'center',
                             dataField: 'quantity',
-                            caption: lang.QUANTITY
+                            caption: lang.QUANTITY,
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
-                            caption: lang.SERIAL_NUMBER
+                            caption: lang.SERIAL_NUMBER,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
-                            caption: lang.LOT_CODE
+                            caption: lang.LOT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
-                            caption: lang.HEAT_CODE
+                            caption: lang.HEAT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
-                            caption: lang.DATE_CODE
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncTransactSn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncsn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncLetter',
-                            caption: '',
-                            visible: false
-                        }];
+                            caption: lang.DATE_CODE,
+                            width: 110
+                        }
+                        // ,
+                        // {
+                        //     alignment: 'center',
+                        //     dataField: 'ncTransactSn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncsn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncLetter',
+                        //     caption: '',
+                        //     visible: false
+                        // }
+
+                        ];
                         return columns;
                     }
                 }, {
@@ -5952,39 +5964,49 @@ $__System.register('35', ['3', '4', '5'], function (_export) {
                         var columns = [{
                             alignment: 'center',
                             dataField: 'quantity',
-                            caption: lang.QUANTITY
+                            caption: lang.QUANTITY,
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
-                            caption: lang.SERIAL_NUMBER
+                            caption: lang.SERIAL_NUMBER,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
-                            caption: lang.LOT_CODE
+                            caption: lang.LOT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
-                            caption: lang.HEAT_CODE
+                            caption: lang.HEAT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
-                            caption: lang.DATE_CODE
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncTransactSn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncsn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncLetter',
-                            caption: '',
-                            visible: false
-                        }];
+                            caption: lang.DATE_CODE,
+                            width: 110
+                        }
+                        // ,
+                        // {
+                        //     alignment: 'center',
+                        //     dataField: 'ncTransactSn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncsn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncLetter',
+                        //     caption: '',
+                        //     visible: false
+                        // }
+                        ];
                         return columns;
                     }
                 }, {
@@ -6037,7 +6059,7 @@ $__System.register('35', ['3', '4', '5'], function (_export) {
 
                     // getStandardTextGridColumns(lang) {
                     //     let columns = [
-                    //         {           
+                    //         {
                     //             alignment: 'center',
                     //             dataField: 'messagenum',
                     //             caption: lang.STANDARD_TEXT_CODE
@@ -6967,8 +6989,8 @@ define("3c", [], function() {
 });
 
 })();
-$__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function (_export) {
-    var $log, _createClass, _classCallCheck, NonconformanceController, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, _Object$keys, ncDiscrepancyController;
+$__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], function (_export) {
+    var $log, _createClass, _classCallCheck, NonconformanceController, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, openReassignModal, _Object$keys, ncDiscrepancyController;
 
     return {
         setters: [function (_5) {
@@ -6988,6 +7010,8 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
             gridGetSelectedRowKeys = _7.gridGetSelectedRowKeys;
             getGridInstance = _7.getGridInstance;
             gridGetRowIndexByKey = _7.gridGetRowIndexByKey;
+        }, function (_8) {
+            openReassignModal = _8.openReassignModal;
         }, function (_e) {
             _Object$keys = _e['default'];
         }],
@@ -7036,6 +7060,9 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                     this.userClikedOkayForNcDescWarning = [];
                     this.ncType = this.ncIdentificationData.ncTypeObject ? this.ncIdentificationData.ncTypeObject : this.domain.getNcType();
                     this.defaultContacts = [];
+                    this.traceGridData = [];
+                    this.assignGridData = [];
+
                     if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
                     }
@@ -7732,7 +7759,7 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
 
                         var params = {
                             "supplier": this.ncRecord.ncSupplier,
-                            "siteCode": this.ncRecord.siteCode,
+                            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
                             "businessUnit": this.ncRecord.businessUnit
                         };
                         this.dataService.getSupplierDefaultContacts(params).then(function (data) {
@@ -7758,7 +7785,7 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                                 angular.element('#warningMess').modal('show');
                             } else if (this.ncType.reasCmntPrmpt == 'T') {
                                 angular.element('#reassignModel').modal('show');
-                                openReassignModal(this.ncType, this);
+                                openReassignModal(this.ncType, this, "NC");
                             }
                         } else {
                             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
@@ -8639,8 +8666,8 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                     key: 'allocatedDeallocate',
                     value: function allocatedDeallocate() {
                         angular.element("#allocateDeallocate").modal('show');
-                        // this.loadTraceGridWithData();
-                        // this.loadAssignGridWithData();
+                        this.traceGridConfig = this.getTraceGridConfig();
+                        this.assignGridConfig = this.getAssignGridConfig();
                     }
                 }, {
                     key: 'closeAllocateDeallocate',
@@ -8684,10 +8711,10 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncDiscrepancyService.getTraceGridColumns(this.vari[0]);
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
-                        gridConfig['height'] = 100;
                         gridConfig['selection'] = {
                             mode: 'multiple'
                         };
@@ -8697,6 +8724,7 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
+                            _this23.setDataToGlobalVar(e);
                             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                             //     this.getStandardTextMemo(e.selectedRowsData[0]);
                             // }
@@ -8705,12 +8733,6 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                         gridConfig['showBorders'] = true;
 
                         return gridConfig;
-                    }
-                }, {
-                    key: 'loadTraceGridWithData',
-                    value: function loadTraceGridWithData() {
-                        this.traceGridConfig = this.getTraceGridConfig();
-                        this.traceGridData = [];
                     }
 
                     /* Assign grid */
@@ -8721,10 +8743,10 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncDiscrepancyService.getAssignGridColumns(this.vari[0]);
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
-                        gridConfig['height'] = 100;
                         gridConfig['selection'] = {
                             mode: 'multiple'
                         };
@@ -8734,6 +8756,7 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
+                            _this24.setDataToGlobalVar(e);
                             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                             //     this.getStandardTextMemo(e.selectedRowsData[0]);
                             // }
@@ -8743,30 +8766,15 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
 
                         return gridConfig;
                     }
-
-                    /* move Tracebility between two grids */
-                }, {
-                    key: 'loadAssignGridWithData',
-                    value: function loadAssignGridWithData() {
-                        this.assignGridConfig = this.getAssignGridConfig();
-                        this.assignGridData = [];
-                    }
                 }, {
                     key: 'setDataToGlobalVar',
                     value: function setDataToGlobalVar(e) {
-
                         this.moveData = e.component.getSelectedRowsData();
                         this.eventObjFor = e;
                     }
                 }, {
                     key: 'moveTraceToAssign',
                     value: function moveTraceToAssign() {
-                        // let rowIndex = gridGetRowIndexByKey(this.traceGridContainer, this.eventObjFor.key);
-                        // removeSelectedRowFromTrace();
-                        // console.log("rowIndex for Trace:", rowIndex);
-                        // this.traceGridData.splice(rowIndex, 1);
-                        // this.assignGridData.push(this.moveData[0]);
-                        // this.assignGridData.push(this.moveData[1]);
                         this.insertNcSerialCreate(this.moveData);
                     }
                 }, {
@@ -8777,7 +8785,7 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                 }, {
                     key: 'loadAllocateDeallocateTrace',
                     value: function loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace) {
-                        this.loadTraceGridWithData();
+                        this.traceGridData = [];
                         if (ncSerialMasterListBasedOnLetterForTrace) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
                                 var element = {
@@ -8798,7 +8806,7 @@ $__System.register('3d', ['3', '4', '5', '11', '12', '13', '17', '3e'], function
                 }, {
                     key: 'loadAllocateDeallocateAssign',
                     value: function loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign) {
-                        this.loadAssignGridWithData();
+                        this.assignGridData = [];
                         if (ncSerialMasterListBasedOnLetterForAssign) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
                                 var element = {
@@ -9299,27 +9307,27 @@ $__System.register('40', ['3', '4', '5'], function (_export) {
                             alignment: 'center',
                             dataField: 'quantity',
                             caption: lang.QUANTITY,
-                            width: 95
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
                             caption: lang.SERIAL_NUMBER,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
                             caption: lang.LOT_CODE,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
                             caption: lang.HEAT_CODE,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
                             caption: lang.DATE_CODE,
-                            width: 125
+                            width: 110
                         }];
                         return columns;
                     }
@@ -9330,27 +9338,27 @@ $__System.register('40', ['3', '4', '5'], function (_export) {
                             alignment: 'center',
                             dataField: 'quantity',
                             caption: lang.QUANTITY,
-                            width: 95
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
                             caption: lang.SERIAL_NUMBER,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
                             caption: lang.LOT_CODE,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
                             caption: lang.HEAT_CODE,
-                            width: 125
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
                             caption: lang.DATE_CODE,
-                            width: 125
+                            width: 110
                         }];
                         return columns;
                     }
@@ -9417,7 +9425,7 @@ $__System.register('40', ['3', '4', '5'], function (_export) {
 
                     // getStandardTextGridColumns(lang) {
                     //     let columns = [
-                    //         {           
+                    //         {
                     //             alignment: 'center',
                     //             dataField: 'messagenum',
                     //             caption: lang.STANDARD_TEXT_CODE
@@ -9791,6 +9799,12 @@ $__System.register('43', ['3', '4', '5', '11', '12', '13', '17'], function (_exp
                             //         e.component.cancelEditData();
                             //     }
                             // }
+                        };
+                        gridConfig['onEditorPreparing'] = function (e) {
+                            $log.info('onEditorPreparing', e);
+                            if (e.parentType == 'dataRow' && e.dataField == 'assignTo') {
+                                e.editorOptions.maxLength = 8;
+                            }
                         };
                         gridConfig['onEditingStart'] = function (e) {
                             $log.info('onEditingStart', e);
@@ -11122,12 +11136,12 @@ $__System.register('46', ['20', '44', '45', 'a', '1b', '1c', '1d', '1e', '1f'], 
 (function() {
 var define = $__System.amdDefine;
 define("47", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"NCDispositionId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickAdd()\">\r\n                    <span class=\"glyphicon glyphicon-plus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickDelete()\">\r\n                    <span class=\"glyphicon glyphicon-minus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickCancel()\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\" sortable-obptions=\"vm.sortableOptionsNCDrawer\" elements-array=\"vm.NCDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-hide=\"vm.isNcNonTraceable\">\r\n                <tipgrid gridcontainer=\"vm.serialAssignGridContainer\" gridconfig=\"vm.serialAssignGridConfig\" results=\"vm.serialAssignGridData\"></tipgrid>\r\n            </div>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isNcViewOnly\">\r\n        <!-- <div class=\"fixed-footer-button\" > -->\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.allocatedDeallocate()\" id=\"allocatedDeallocate\" ng-hide=\"vm.isNcNonTraceable\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" >{{vm.vari[0].SAVE}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.showStandardDispo()\">{{vm.vari[0].STANDARD_DISPOSITION}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.openTaskPlanning()\" ng-disabled=\"!vm.taskPlanEnable\">{{vm.vari[0].TASK_PLANNING}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignNcPrompt()\" >{{vm.vari[0].REASSIGN}}</button>\r\n                </div> \r\n                <div class=\"div-display-inline\">\r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-disable=\"vm.ncType.activateApp =='F'\" ng-show=\"vm.ncData.ncPwadminObject.allowProcDis == 'T'\">{{vm.vari[0].PROCESS}}</button>\r\n                </div>\r\n        </div> \r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromNcUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang=\"vm.vari[0]\" pagescope=\"vm\"></tipreassigneefindform> \r\n\r\n<!-- loginIdModal model -->\r\n<div class=\"modal\" id=\"loginIdModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_LOGINID}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <tipgrid gridcontainer=\"vm.loginIdContainer\" gridconfig=\"vm.loginIdGridConfig\" results=\"vm.loginIdGridData\"></tipgrid>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.loginIdModalClickCancel()\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.loginIdModalClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Letter Select model -->\r\n<div class=\"modal\" id=\"letterSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-xs-12 col-sm-6 col-md-6\">   \r\n                        <span> Select Letter </span>\r\n                    </div>\r\n                    <div class=\"col-xs-12 col-sm-6 col-md-6\">\r\n                        <select ng-model=\"vm.selectedLetter\" class=\"form-control\" ng-options=\"letter for letter in vm.letterList\">\r\n                        </select>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 50px;\">{{vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.clickAddLetter()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>            \r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Alllocate/Deallocate Modal  -->\r\n<div class=\"modal\" id=\"allocateDeallocate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].UNASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.traceGridContainer\" gridconfig=\"vm.traceGridConfig\" results=\"vm.traceGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-2\" style=\"padding:50px;text-align: center\">\r\n                        <div class=\"row\" style=\"margin-bottom:35%\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveTraceToAssign()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveAssignToTrace()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].ASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.assignGridContainer\" gridconfig=\"vm.assignGridConfig\" results=\"vm.assignGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.closeAllocateDeallocate()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Standard Dispo Modal -->\r\n<div class=\"modal fade\" id=\"standardDispoSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].STANDARD_DISPOSITION}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.standardDispoGridContainer\" gridconfig=\"vm.standardDispoGridConfig\" results=\"vm.standardDispoGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardDispoModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardDispoAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardDispo()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>  ";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"NCDispositionId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickAdd()\">\r\n                    <span class=\"glyphicon glyphicon-plus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickDelete()\">\r\n                    <span class=\"glyphicon glyphicon-minus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isNcViewOnly\"  ng-click=\"vm.clickCancel()\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer ng-show=\"vm.userData.isWebAdmin\" sortable-obptions=\"vm.sortableOptionsNCDrawer\" elements-array=\"vm.NCDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-6\" ng-hide=\"vm.isNcNonTraceable\">\r\n                <tipgrid gridcontainer=\"vm.serialAssignGridContainer\" gridconfig=\"vm.serialAssignGridConfig\" results=\"vm.serialAssignGridData\"></tipgrid>\r\n            </div>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-6': element.width == null}\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isNcViewOnly\">\r\n        <!-- <div class=\"fixed-footer-button\" > -->\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.allocatedDeallocate()\" id=\"allocatedDeallocate\" ng-hide=\"vm.isNcNonTraceable\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" >{{vm.vari[0].SAVE}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.showStandardDispo()\">{{vm.vari[0].STANDARD_DISPOSITION}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.openTaskPlanning()\" ng-disabled=\"!vm.taskPlanEnable\">{{vm.vari[0].TASK_PLANNING}}</button>\r\n                </div>\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignNcPrompt()\" >{{vm.vari[0].REASSIGN}}</button>\r\n                </div> \r\n                <div class=\"div-display-inline\">\r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-disable=\"vm.ncType.activateApp =='F'\" ng-show=\"vm.ncData.ncPwadminObject.allowProcDis == 'T'\">{{vm.vari[0].PROCESS}}</button>\r\n                </div>\r\n        </div> \r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromNcUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang=\"vm.vari[0]\" pagescope=\"vm\"></tipreassigneefindform> \r\n\r\n<!-- loginIdModal model -->\r\n<div class=\"modal\" id=\"loginIdModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].SELECT_LOGINID}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <tipgrid gridcontainer=\"vm.loginIdContainer\" gridconfig=\"vm.loginIdGridConfig\" results=\"vm.loginIdGridData\"></tipgrid>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.loginIdModalClickCancel()\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.loginIdModalClickOk()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Letter Select model -->\r\n<div class=\"modal\" id=\"letterSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-xs-12 col-sm-6 col-md-6\">   \r\n                        <span> Select Letter </span>\r\n                    </div>\r\n                    <div class=\"col-xs-12 col-sm-6 col-md-6\">\r\n                        <select ng-model=\"vm.selectedLetter\" class=\"form-control\" ng-options=\"letter for letter in vm.letterList\">\r\n                        </select>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 50px;\">{{vm.vari[0].CANCEL }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-attr-title=\"{{vm.vari[0].OK }}\" ng-click=\"vm.clickAddLetter()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>            \r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Alllocate/Deallocate Modal  -->\r\n<div class=\"modal\" id=\"allocateDeallocate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].UNASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.traceGridContainer\" gridconfig=\"vm.traceGridConfig\" results=\"vm.traceGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-2\" style=\"padding:40px;text-align: center\">\r\n                        <div class=\"row\" style=\"margin-bottom:40%\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveTraceToAssign()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.moveAssignToTrace()\">\r\n                                    <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-5\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <span>{{vm.vari[0].ASSIGNED}}</span>\r\n                                <tipgrid gridcontainer=\"vm.assignGridContainer\" gridconfig=\"vm.assignGridConfig\" results=\"vm.assignGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.closeAllocateDeallocate()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Standard Dispo Modal -->\r\n<div class=\"modal fade\" id=\"standardDispoSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].STANDARD_DISPOSITION}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.standardDispoGridContainer\" gridconfig=\"vm.standardDispoGridConfig\" results=\"vm.standardDispoGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardDispoModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardDispoAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardDispo()\">{{vm.vari[0].OK}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>  ";
 });
 
 })();
 $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], function (_export) {
-    var $log, _createClass, _classCallCheck, NonconformanceController, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, openPersonApprovalGroupModal, _Object$keys, ncDispositionController;
+    var $log, _createClass, _classCallCheck, NonconformanceController, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, openPersonApprovalGroupModal, openReassignModal, _Object$keys, ncDispositionController;
 
     return {
         setters: [function (_5) {
@@ -11149,6 +11163,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
             gridGetRowIndexByKey = _7.gridGetRowIndexByKey;
         }, function (_8) {
             openPersonApprovalGroupModal = _8.openPersonApprovalGroupModal;
+            openReassignModal = _8.openReassignModal;
         }, function (_e) {
             _Object$keys = _e['default'];
         }],
@@ -11192,6 +11207,9 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                     this.taskPlanEnable = true;
                     this.isFromNcUIConfig = false;
                     this.defaultContacts = [];
+                    this.traceGridData = [];
+                    this.assignGridData = [];
+
                     if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
                     }
@@ -11753,7 +11771,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
 
                         var params = {
                             "supplier": this.ncRecord.ncSupplier,
-                            "siteCode": this.ncRecord.siteCode,
+                            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode) ? 'N/A' : this.ncRecord.siteCode,
                             "businessUnit": this.ncRecord.businessUnit
                         };
                         this.dataService.getSupplierDefaultContacts(params).then(function (data) {
@@ -11779,7 +11797,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                                 angular.element('#warningMess').modal('show');
                             } else if (this.ncType.reasCmntPrmpt == 'T') {
                                 angular.element('#reassignModel').modal('show');
-                                openReassignModal(this.ncType, this);
+                                openReassignModal(this.ncType, this, "NC");
                             }
                         } else {
                             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
@@ -12622,8 +12640,8 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                     key: 'allocatedDeallocate',
                     value: function allocatedDeallocate() {
                         angular.element("#allocateDeallocate").modal('show');
-                        // this.loadTraceGridWithData();
-                        // this.loadAssignGridWithData();
+                        this.traceGridConfig = this.getTraceGridConfig();
+                        this.assignGridConfig = this.getAssignGridConfig();
                     }
                 }, {
                     key: 'closeAllocateDeallocate',
@@ -12635,6 +12653,8 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                     value: function getSerialAssignGridConfig() {
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncDispositionService.getSerialAssignGridColumns(this.vari[0]);
+                        gridConfig['columnAutoWidth'] = true;
+                        gridConfig['wordWrapEnabled'] = true;
                         gridConfig['onContentReady'] = function (e) {
                             $log.info('onContentReady', e);
                             e.component.selectRowsByIndexes(0);
@@ -12668,7 +12688,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncDispositionService.getTraceGridColumns(this.vari[0]);
-                        gridConfig['onContentReady'] = function (e) {};
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
@@ -12681,6 +12701,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
+                            _this20.setDataToGlobalVar(e);
                             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                             //     this.getStandardTextMemo(e.selectedRowsData[0]);
                             // }
@@ -12689,12 +12710,6 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                             enabled: false
                         };
                         return gridConfig;
-                    }
-                }, {
-                    key: 'loadTraceGridWithData',
-                    value: function loadTraceGridWithData() {
-                        this.traceGridConfig = this.getTraceGridConfig();
-                        this.traceGridData = [];
                     }
 
                     /* Assign grid */
@@ -12705,7 +12720,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.ncDispositionService.getAssignGridColumns(this.vari[0]);
-                        gridConfig['onContentReady'] = function (e) {};
+                        gridConfig['height'] = 200;
                         gridConfig['scrolling'] = {
                             mode: 'infinte'
                         };
@@ -12718,6 +12733,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                         };
                         gridConfig['onSelectionChanged'] = function (e) {
                             $log.info('onSelectionChanged', e);
+                            _this21.setDataToGlobalVar(e);
                             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
                             //     this.getStandardTextMemo(e.selectedRowsData[0]);
                             // }
@@ -12727,18 +12743,9 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                         };
                         return gridConfig;
                     }
-
-                    /* move Tracebility between two grids */
-                }, {
-                    key: 'loadAssignGridWithData',
-                    value: function loadAssignGridWithData() {
-                        this.assignGridConfig = this.getAssignGridConfig();
-                        this.assignGridData = [];
-                    }
                 }, {
                     key: 'setDataToGlobalVar',
                     value: function setDataToGlobalVar(e) {
-
                         this.moveData = e.component.getSelectedRowsData();
                         this.eventObjFor = e;
                     }
@@ -12755,7 +12762,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                 }, {
                     key: 'loadAllocateDeallocateTrace',
                     value: function loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace) {
-                        this.loadTraceGridWithData();
+                        this.traceGridData = [];
                         if (ncSerialMasterListBasedOnLetterForTrace) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
                                 var element = {
@@ -12776,7 +12783,7 @@ $__System.register('48', ['3', '4', '5', '11', '12', '13', '17', '23', '3e'], fu
                 }, {
                     key: 'loadAllocateDeallocateAssign',
                     value: function loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign) {
-                        this.loadAssignGridWithData();
+                        this.assignGridData = [];
                         if (ncSerialMasterListBasedOnLetterForAssign) {
                             for (var i = 0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
                                 var element = {
@@ -13254,39 +13261,49 @@ $__System.register('4a', ['3', '4', '5'], function (_export) {
                         var columns = [{
                             alignment: 'center',
                             dataField: 'quantity',
-                            caption: lang.QUANTITY
+                            caption: lang.QUANTITY,
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
-                            caption: lang.SERIAL_NUMBER
+                            caption: lang.SERIAL_NUMBER,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
-                            caption: lang.LOT_CODE
+                            caption: lang.LOT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
-                            caption: lang.HEAT_CODE
+                            caption: lang.HEAT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
-                            caption: lang.DATE_CODE
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncTransactSn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncsn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncLetter',
-                            caption: '',
-                            visible: false
-                        }];
+                            caption: lang.DATE_CODE,
+                            width: 110
+                        }
+                        // ,
+                        // {
+                        //     alignment: 'center',
+                        //     dataField: 'ncTransactSn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncsn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        // {
+                        //     alignment: 'center',
+                        //     dataField: 'ncLetter',
+                        //     caption: '',
+                        //     visible: false
+                        // }
+                        ];
                         return columns;
                     }
                 }, {
@@ -13295,39 +13312,49 @@ $__System.register('4a', ['3', '4', '5'], function (_export) {
                         var columns = [{
                             alignment: 'center',
                             dataField: 'quantity',
-                            caption: lang.QUANTITY
+                            caption: lang.QUANTITY,
+                            width: 80
                         }, {
                             alignment: 'center',
                             dataField: 'serialNumber',
-                            caption: lang.SERIAL_NUMBER
+                            caption: lang.SERIAL_NUMBER,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'lotCode',
-                            caption: lang.LOT_CODE
+                            caption: lang.LOT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'heatCode',
-                            caption: lang.HEAT_CODE
+                            caption: lang.HEAT_CODE,
+                            width: 110
                         }, {
                             alignment: 'center',
                             dataField: 'dateCode',
-                            caption: lang.DATE_CODE
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncTransactSn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncsn',
-                            caption: '',
-                            visible: false
-                        }, {
-                            alignment: 'center',
-                            dataField: 'ncLetter',
-                            caption: '',
-                            visible: false
-                        }];
+                            caption: lang.DATE_CODE,
+                            width: 110
+                        }
+                        // ,
+                        // {
+                        //     alignment: 'center',
+                        //     dataField: 'ncTransactSn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncsn',
+                        //     caption: '',
+                        //     visible: false
+                        // },
+                        //  {
+                        //     alignment: 'center',
+                        //     dataField: 'ncLetter',
+                        //     caption: '',
+                        //     visible: false
+                        // }
+                        ];
                         return columns;
                     }
                 }, {
@@ -13396,7 +13423,7 @@ $__System.register('4a', ['3', '4', '5'], function (_export) {
 
                     // getStandardTextGridColumns(lang) {
                     //     let columns = [
-                    //         {           
+                    //         {
                     //             alignment: 'center',
                     //             dataField: 'messagenum',
                     //             caption: lang.STANDARD_TEXT_CODE
@@ -19049,6 +19076,7 @@ $__System.register('71', ['3', '4', '5', '17'], function (_export) {
                     value: function findPartNumbers() {
                         var _this = this;
 
+                        openTab(event, 'findPartNumberQueryResult');
                         this.partNumberQueryListGridData = [];
                         var params = {
                             partNumber: this.findForm.partNumber ? this.findForm.partNumber.toUpperCase() : this.findForm.partNumber,
@@ -19070,7 +19098,7 @@ $__System.register('71', ['3', '4', '5', '17'], function (_export) {
                                 angular.element('#partNumberQuery').modal('hide');
                                 angular.element('#warningMess').modal('show');
                             } else {
-                                openTab(event, 'findPartNumberQueryResult');
+
                                 _this.partNumberQueryListGridData = data.data.gItemMasterList;
                             }
                         });
@@ -24535,7 +24563,7 @@ $__System.register('a3', ['20', '28', '55', 'a', '1b', '9c', '1c', '1d', '1e', '
 (function() {
 var define = $__System.amdDefine;
 define("a4", [], function() {
-  return "<div id=\"supplierCategory\">\r\n    <h3 class=\"page-title\">\r\n        <span id=\"headerAuditType\" class=\"blue-text\">SR Category:</span>\r\n        <a class=\"open-detail\" data-toggle=\"collapse\" data-target=\".header-menu\"><i class=\"glyphicon glyphicon-th-list\"></i></a><br>\r\n        <div class=\"header-menu detail-wrapper collapse\">\r\n            <p>{{vm.vari[0].DESCRIPTION}}: <span id=\"headerStatus\" class=\"blue-text\">{{vm.srCategoryDescription}}</span></p>\r\n        </div>\r\n    </h3>\r\n    <div class=\"audit-process-wrapper\">\r\n        <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n            <li id=\"generalTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'general')\">\r\n                <a id=\"tab_1\" ng-attr-title=\"{{vm.vari[0].GENERAL}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].GENERAL}}\r\n                    </a>\r\n            </li>\r\n            <li id=\"correctiveActionTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'correctiveAction')\">\r\n                <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].CORRECTIVE_ACTION}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].CORRECTIVE_ACTION}}\r\n                    </a>\r\n            </li>\r\n            <li id=\"receivingTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'receiving')\">\r\n                <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].RECEIVING}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].RECEIVING}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"nonconformanceTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'nonconformance')\">\r\n                <a id=\"tab_4\" ng-attr-title=\"{{vm.vari[0].NONCONFORMANCE}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].NONCONFORMANCE}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"blendedRatingTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'blendedRating')\">\r\n                <a id=\"tab_5\" ng-attr-title=\"{{vm.vari[0].BLENDED_RATING}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].BLENDED_RATING}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"validationTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'validation')\">\r\n                <a id=\"tab_6\" ng-attr-title=\"{{vm.vari[0].VALIDATION}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].VALIDATION}}\r\n                    </a>\r\n            </li>\r\n            <li id=\"reportingTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'reporting')\">\r\n                <a id=\"tab_7\" ng-attr-title=\"{{vm.vari[0].REPORTING}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].REPORTING}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"poTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'po')\">\r\n                <a id=\"tab_8\" ng-attr-title=\"{{vm.vari[0].PO}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].PO}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"qualitativeTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'qualitative')\">\r\n                <a id=\"tab_9\" ng-attr-title=\"{{vm.vari[0].QUALITATIVE}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].QUALITATIVE}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"commentsTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'comments')\">\r\n                <a id=\"tab_10\" ng-attr-title=\"{{vm.vari[0].COMMENTS}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].COMMENTS}}\r\n                    </a>\r\n            </li>\r\n            <li id=\"historyTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'history')\">\r\n                <a id=\"tab_11\" ng-attr-title=\"{{vm.vari[0].HISTORY}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].HISTORY}}\r\n                    </a>\r\n            </li>\r\n            <li id=\"listTab\" role=\"presentation\" class=\"tablinks\" ng-click=\"vm.openListTab()\">\r\n                <a id=\"tab_12\" ng-attr-title=\"{{vm.vari[0].LIST}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].LIST}}\r\n                    </a>\r\n            </li>\r\n        </ul>\r\n        <div id=\"general\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row \">\r\n                <div class=\"col-md-4 col-sm-6 col-xs-12\">\r\n                    <div>\r\n                        <label class=\"sr-cat-header-fontsize\" ng-attr-title=\"{{vm.vari[0].SCALE_FACTOR}}\">{{vm.vari[0].SCALE_FACTOR}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                        <div class=\"equal-margin\" ng-attr-title=\"{{vm.vari[0].SR_CATEGORY}}\">\r\n                            <label class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].SR_CATEGORY}}</label>\r\n                            <input type=\"text\"  id=\"generalSrCategory\" class=\"form-control uppercase\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-model=\"vm.srCategory\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                        <div class=\"equal-margin\" ng-attr-title=\"{{vm.vari[0].DESCRIPTION}}\">\r\n                            <label class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].DESCRIPTION}}</label>\r\n                            <textarea id=\"\" class=\"form-control\" cols=\"30\" rows=\"5\" ng-model=\"vm.srCategoryDescription\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></textarea>\r\n                        </div>\r\n                        <div class=\"equal-margin\" ng-attr-title=\"{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}\">\r\n                            <label>{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>\r\n                            <select ng-options=\"key as value for (key, value) in vm.activeOrCalendarMonths\" class=\"form-control\" ng-model=\"vm.calcActiveOrCal\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}\">{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>\r\n                            <input type=\"number\" class=\"form-control\" ng-model=\"vm.dormantInactiveMonths\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                    </div>\r\n                    <div>\r\n                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:95px\" ng-attr-title=\"{{vm.vari[0].REVISION}}\">{{vm.vari[0].REVISION}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].VERSION}}\" class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].VERSION}}</label>\r\n                            <input type=\"text\" class=\"form-control\" ng-readonly=\"true\" ng-model=\"vm.srCategoryRevision\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].REVISION_BY}}\" class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].REVISION_BY}}</label>\r\n                            <input type=\"text\" class=\"form-control\" ng-readonly=\"true\" ng-model=\"vm.srCategoryRevisionBy\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].DATE_REVISED}}\" class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].DATE_REVISED}}</label>\r\n                            <input type=\"text\" class=\"form-control\" ng-readonly=\"true\" ng-model=\"vm.srCategoryDateRevised\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].INTERNAL_CONTACT}}\" class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].INTERNAL_CONTACT}}</label>\r\n                            <input type=\"text\" class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-model=\"vm.defaultInternalContact1\" ng-change=\"vm.onDefaultContact1Change()\" ng-blur=\"vm.onDefaultContact1Blur()\">\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].INTERNAL_CONTACT2}}\" class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].INTERNAL_CONTACT2}}</label>\r\n                            <input type=\"text\" class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-model=\"vm.defaultInternalContact2\" ng-change=\"vm.onDefaultContact2Change()\" ng-blur=\"vm.onDefaultContact2Blur()\">\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n\r\n                <div class=\"col-md-4 col-sm-6 col-xs-12\">\r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:112px\" ng-attr-title=\"{{vm.vari[0].BID_CALCULATOR}}\">{{vm.vari[0].BID_CALCULATOR}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div class=\"equal-margin\">\r\n                        <label ng-attr-title=\"{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}\">{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>\r\n                        <select ng-options=\"key as value for (key, value) in vm.certValue\" class=\"form-control\" ng-model=\"vm.srCertFromSmPn\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-9\">\r\n                            <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:150px\" ng-attr-title=\"{{vm.vari[0].CREDIT_CERTIFICATION}}\">{{vm.vari[0].CREDIT_CERTIFICATION}}</label>\r\n                            <hr class=\"sqm-hr\">\r\n                            <div class=\"\">\r\n                                <label class=\"wrap-lablel\" style=\"width:100px\" ng-attr-title=\"{{vm.vari[0].DOLLAR_AMOUNT}}\">{{vm.vari[0].DOLLAR_AMOUNT}}</label>\r\n                                <input type=\"number\" class=\"form-control\" ng-model=\"vm.certCreditAmount\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                            </div>\r\n                            <div >\r\n                                <label class=\"wrap-lablel\" style=\"width:95px\" ng-attr-title=\"{{vm.vari[0].PERCENTAGE}}\">{{vm.vari[0].PERCENTAGE}}</label>\r\n                                <input type=\"number\" class=\"form-control\" ng-model=\"vm.certCreditPercnt\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row equal-margin\">\r\n                        <div class=\"col-sm-9\">\r\n                            <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:110px\" ng-attr-title=\"{{vm.vari[0].USE_RATING_OF}}\">{{vm.vari[0].USE_RATING_OF}}</label>\r\n                            <hr class=\"sqm-hr\">\r\n                            <select ng-options=\"key as value for (key, value) in vm.ratingOptions\" class=\"form-control\" ng-model=\"vm.bidcalcUseRate\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n\r\n                <div class=\"col-md-4 col-sm-6 col-xs-12\">\r\n                    \r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:175px\" ng-attr-title=\"{{vm.vari[0].SKIP_LOT_MANAGEMENT}}\">{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <div >\r\n                            <label ng-attr-title=\"{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}\" >{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}</label>\r\n                            <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.useInSkipLot\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" style=\"float:right\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                        <div >\r\n                            <label ng-attr-title=\"{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}\" >{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}</label>\r\n                            <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.setResetCategoryForSkipLot\" ng-disabled=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-true-value=\"'true'\" ng-false-value=\"'false'\" style=\"float:right\" ng-change=\"vm.updateField()\"/>\r\n                        </div >\r\n                        <br/>\r\n                        <label style=\"margin-right:20px; width:95px;\" ng-attr-title=\"{{vm.vari[0].RESET}}\" class=\"wrap-lablel\">\r\n                            <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.setOrResetFlag\" value=\"reset\" ng-disabled=\"vm.isSrSetupReadOnly || vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'\" ng-change=\"vm.updateField()\"> {{vm.vari[0].RESET}}\r\n                        </label>\r\n                        <label ng-attr-title=\"{{vm.vari[0].SET}}\" class=\"wrap-lablel\" style=\"width:95px\">\r\n                            <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.setOrResetFlag\" value=\"set\" ng-disabled=\"vm.isSrSetupReadOnly || vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'\" ng-change=\"vm.updateField()\" checked> {{vm.vari[0].SET}}\r\n                        </label><br/>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}\" >{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>\r\n                            <input type=\"number\" class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-model=\"vm.skipLotRequiredRating\" ng-change=\"vm.updateField()\"/>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row equal-margin\">\r\n                        <div class=\"col-sm-9\">\r\n                            <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:180px\" ng-attr-title=\"{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}\">{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}</label>\r\n                            <hr class=\"sqm-hr\">\r\n                            <select ng-options=\"key as value for (key, value) in vm.SkipLotRatingOptions\" class=\"form-control\" ng-model=\"vm.skipLotUseRating\" ng-disabled=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-9\">\r\n                            <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:117px\" ng-attr-title=\"{{vm.vari[0].USE_RATING_OF}}\">{{vm.vari[0].USE_RATING_OF}}</label>\r\n                            <hr class=\"sqm-hr\">\r\n                            <div>   \r\n                                <label ng-attr-title=\"{{vm.vari[0].SKIP_LOTS}}\" class=\"wrap-lablel\" style=\"width:117px\">{{vm.vari[0].SKIP_LOTS}}</label>\r\n                                <input type=\"number\" class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-model=\"vm.skipFrequency\" ng-click=\"alert(vm.skipLotUseRating)\" ng-change=\"vm.updateField()\">\r\n                            </div>\r\n                            <div class=\"equal-margin\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}\" class=\"wrap-lablel\" style=\"width:190px\">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>\r\n                                <input type=\"number\"  class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-model=\"vm.qualLotsReq\" ng-change=\"vm.updateField()\">\r\n                            </div>\r\n                            <div >\r\n                                <label ng-attr-title=\"{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}\" class=\"wrap-lablel\" style=\"width:170px\">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>\r\n                                <input type=\"number\"  class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-model=\"vm.overrideDays\" ng-change=\"vm.updateField()\">\r\n                            </div>\r\n                            <div class=\"equal-margin\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}\" >{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>\r\n                                <input type=\"checkbox\" ng-model=\"vm.lowRatingDisableSkipLot\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" class=\"sqm-checkbox\" ng-disabled=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-change=\"vm.updateField()\"/><br/>\r\n                                <label ng-attr-title=\"{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}\" >{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}</label>\r\n                                <input type=\"checkbox\" ng-model=\"vm.lowRatingResetQualLots\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" class=\"sqm-checkbox\" style=\"float:right\" ng-disabled=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-change=\"vm.updateField()\"/>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'correctiveAction')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div id=\"correctiveAction\" class=\"tabcontent white-bk\">          \r\n            <div class=\"row\">\r\n                <div class=\"col-sm-6 col-md-6\">\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"sr-cat-header-fontsize wrap-lablel\" ng-attr-title=\"{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}\" style=\"width:205px\">{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label ng-attr-title=\"{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}\" class=\"wrap-lablel\" style=\"width:405px\">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>\r\n                        <input type =\"number\" class=\"form-control\" ng-model=\"vm.caPoints\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label ng-attr-title=\"{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}\" class=\"wrap-lablel\" style=\"width:465px\">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>\r\n                        <input type=\"number\"  class=\"form-control\" ng-model=\"vm.caLatePoints\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label ng-attr-title=\"{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}\" class=\"wrap-lablel\" style=\"width:440px\">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}</label>\r\n                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.caLateFlwPnts\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label ng-attr-title=\"{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}\" class=\"wrap-lablel\" style=\"width:517px\">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>\r\n                        <input type=\"checkbox\" style=\"float:right\" class=\"sqm-checkbox\" ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-model=\"vm.includeLateTasks\" ng-change=\"vm.updateField()\" ng-disabled=\"vm.isSrSetupReadOnly\">\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'general')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'receiving')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div id=\"receiving\" class=\"tabcontent white-bk\">           \r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12 col-md-12\">\r\n                        <div class=\"col-sm-5 col-md-5\">\r\n                            <div class=\"equal-margin\">\r\n                                <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:110px\" ng-attr-title=\"{{vm.vari[0].SCALE_FACTOR}}\" >{{vm.vari[0].SCALE_FACTOR}}</label> \r\n                                <hr class=\"sqm-hr\">\r\n                            </div>\r\n                            <div class=\"row equal-margin\">\r\n                                <div class=\"col-sm-4 col-md-4\">\r\n                                    <label ng-attr-title=\"{{vm.vari[0].RATE_METHOD}}\" class=\"wrap-lablel\" style=\"width:105px\">{{vm.vari[0].RATE_METHOD}}</label>\r\n                                    <select  ng-options=\"key as value for (key, value) in vm.RateMethod\" class=\"form-control\" ng-model=\"vm.winOrScaleDel\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                                </div>\r\n                                <div class=\"col-sm-8 col-md-8\">\r\n                                    <label ng-attr-title=\"{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}\" class=\"wrap-lablel\" style=\"width:250px\">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>\r\n                                    <input type=\"text\" class=\"form-control uppercase\" ng-model=\"vm.recPurchaseTypes\" ng-attr-title=\"{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:180px\" ng-attr-title=\"{{vm.vari[0].DATE_TYPE}}\" >{{vm.vari[0].DATE_TYPE}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.useRecDateScheduled\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">                                  \r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_SCHEDULED}}\" >{{vm.vari[0].DATE_SCHEDULED}}</label>\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.useRecDatePromised\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}\" >{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.useRecDateMRP\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_MRP_NEEDED}}\" >{{vm.vari[0].DATE_MRP_NEEDED}}</label>\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:150px\" ng-attr-title=\"{{vm.vari[0].QUALITY_WEIGHTING}}\">{{vm.vari[0].QUALITY_WEIGHTING}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].PIECES}}\" class=\"wrap-lablel\" style=\"width:50px\">{{vm.vari[0].PIECES}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.riWeightPieces\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].LOTS}}\" class=\"wrap-lablel\" style=\"width:50px\">{{vm.vari[0].LOTS}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.riWeightLots\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:205px\" ng-attr-title=\"{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}\" >{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div> \r\n                                        <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.nullDateOntime\" value=\"F\" ng-attr-title=\"{{vm.vari[0].IGNORE_BLANK_DATES}}\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].IGNORE_BLANK_DATES}}\">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>\r\n                                    </div>\r\n                                    <div>  \r\n                                        <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.nullDateOntime\" value=\"T\" ng-attr-title=\"{{vm.vari[0].IGNORE_BLANK_DATES}}\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}\">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" ng-attr-title=\"{{vm.vari[0].DELIVERY_WEIGHTING}}\" style=\"width:205px\">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].PIECES}}\" class=\"wrap-lablel\" style=\"width:205px\">{{vm.vari[0].PIECES}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.riDelivPieces\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].LOTS}}\" class=\"wrap-lablel\" style=\"width:205px\">{{vm.vari[0].LOTS}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.riDelivLots\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                </div>\r\n                            </div>    \r\n                        </div>\r\n                        <div class=\"col-sm-7 col-md-7\">\r\n                            <div class=\"equal-margin\">\r\n                                <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:160px\" ng-attr-title=\"{{vm.vari[0].DELIVERY_WINDOW}}\">{{vm.vari[0].DELIVERY_WINDOW}}</label>\r\n                                <hr class=\"sqm-hr\">\r\n                            </div>\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div>\r\n                                        <label ng-attr-title=\"{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}\" class=\"wrap-lablel\" style=\"width:145px\">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.earlyShipDays\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                </div> \r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div>\r\n                                        <label ng-attr-title=\"{{vm.vari[0].ALLOWABLE_LATE}}\" class=\"wrap-lablel\" style=\"width:105px\">{{vm.vari[0].ALLOWABLE_LATE}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.lateShipDays\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                            </div> \r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-1 col-md-3\"> </div>\r\n                            <div class=\"col-sm-11 col-md-9\">\r\n                                <div class=\"equal-margin\">\r\n                                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:105px\" ng-attr-title=\"{{vm.vari[0].SCALE_FACTOR}}\">{{vm.vari[0].SCALE_FACTOR}}</label>\r\n                                    <hr class=\"sqm-hr\">\r\n                                </div>\r\n                            <tipgrid gridcontainer=\"vm.recDeliveryGridContainer\" gridconfig=\"vm.recDeliveryScaleGridConfig\" results=\"vm.recDeliveryScaleData\" gridcanedit=\"vm.recDeliveryGridCanEdit\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                        <a href=\"#\" onclick=\"openTab(event, 'correctiveAction')\">\r\n                            <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                        </a>\r\n                        <a href=\"#\" onclick=\"openTab(event, 'nonconformance')\">\r\n                            <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                        </a>\r\n                    </div>\r\n                </div>         \r\n        </div>\r\n        \r\n        <div id=\"nonconformance\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row\">   \r\n                <div class=\"col-md-5 col-sm-12\">  \r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:200px\" ng-attr-title=\"{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}\">{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label ng-attr-title=\"{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}\">{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>\r\n                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.useNcScales\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"/>\r\n                    </div>\r\n                    <tipgrid gridcontainer=\"vm.ncScaleGridContainer\" gridconfig=\"vm.ncScaleGridConfig\" results=\"vm.ncScaleData\" gridcanedit=\"vm.ncScaleGridCanEdit\"></tipgrid>\r\n                </div>\r\n                <div class=\"col-md-7 col-sm-12\">  \r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:200px\" ng-attr-title=\"{{vm.vari[0].NONCONFORMANCE_WEIGHT}}\">{{vm.vari[0].NONCONFORMANCE_WEIGHT}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div class=\"form-inline\" style=\"margin:10px 0\">\r\n                        <label class=\"wrap-lablel\" style=\"width:50px\" ng-attr-title=\"{{vm.vari[0].PIECES}}\">{{vm.vari[0].PIECES}}</label>\r\n                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.ncWeightPieces\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"form-inline\" style=\"margin:10px 0;\">\r\n                        <label class=\"wrap-lablel\" style=\"width:50px\" ng-attr-title=\"{{vm.vari[0].LOTS}}\">{{vm.vari[0].LOTS}}</label>\r\n                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.ncWeightLots\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'receiving')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'blendedRating')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div id=\"blendedRating\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row\">\r\n                <div class=\"col-md-4\">\r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:135px\" ng-attr-title=\"{{vm.vari[0].DELIVERY_SETTINGS}}\">{{vm.vari[0].DELIVERY_SETTINGS}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\" ng-attr-title=\"{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}\">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\"  ng-model=\"vm.receivingDeliveryWeight\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}\">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.poLineDeliveryWeight\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:50px\"  ng-attr-title=\"{{vm.vari[0].TOTAL}}\">{{vm.vari[0].TOTAL}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-readonly=\"true\" ng-model=\"vm.deliveryTotal\" ng-value=\"vm.deliveryTotal= vm.parseFloat(vm.receivingDeliveryWeight) + vm.parseFloat(vm.poLineDeliveryWeight)\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-md-4\">\r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:135px\" ng-attr-title=\"{{vm.vari[0].QUALITY_SETTINGS}}\">{{vm.vari[0].QUALITY_SETTINGS}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label class=\"wrap-lablel\" style=\"width:225px\" ng-attr-title=\"{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}\">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.qualitativeAnalysisWeight\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}\">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.qriQual\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}\">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.finalNcRatingWeight\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}\">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.qca\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:230px\"  ng-attr-title=\"{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}\">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.dpmoWeight\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:50px\"  ng-attr-title=\"{{vm.vari[0].TOTAL}}\">{{vm.vari[0].TOTAL}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-readonly=\"true\" ng-model=\"vm.qualityTotal\" ng-change=\"vm.updateField()\" ng-value=\"vm.qualityTotal = vm.parseFloat(vm.qualitativeAnalysisWeight) + vm.parseFloat(vm.qriQual) + vm.parseFloat(vm.finalNcRatingWeight) + vm.parseFloat(vm.qca) + vm.parseFloat(vm.dpmoWeight)\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-md-4\">\r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:135px\" ng-attr-title=\"{{vm.vari[0].OVERALL_SETTINGS}}\">{{vm.vari[0].OVERALL_SETTINGS}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}\">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.rriDel\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}\">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.poLineDeliveryWeightOverall\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:225px\"  ng-attr-title=\"{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}\">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.qualitativeAnalysisWeightOverall\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}\">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.rriQual\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}\">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.finalNcRatingWeightOverall\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}\">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.rca\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}\">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.dpmoWeightOverall\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:50px\"  ng-attr-title=\"{{vm.vari[0].TOTAL}}\">{{vm.vari[0].TOTAL}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-readonly=\"true\" ng-model=\"vm.overallTotal\" ng-change=\"vm.updateField()\" ng-value=\"vm.overallTotal = vm.parseFloat(vm.rriDel) + vm.parseFloat(vm.poLineDeliveryWeightOverall) + vm.parseFloat(vm.qualitativeAnalysisWeightOverall) + vm.parseFloat(vm.rriQual) + vm.parseFloat(vm.finalNcRatingWeightOverall) + vm.parseFloat(vm.rca) + vm.parseFloat(vm.dpmoWeightOverall)\">\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'nonconformance')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'validation')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div id=\"validation\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-2 col-md-3 col-sm-12\">\r\n                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:140px;\" ng-attr-title=\"{{vm.vari[0].VALIDATION_CODES}}\">{{vm.vari[0].VALIDATION_CODES}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                        <ul class=\"no-bullets\">\r\n                            <li><label ng-attr-title=\"{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}\">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label></li>\r\n                            <li><label ng-attr-title=\"{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}\">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label></li>\r\n                            <li><label ng-attr-title=\"{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}\">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label></li>\r\n                            <li><label ng-attr-title=\"{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES}}\">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES}}</label></li>\r\n                        </ul>\r\n                </div>\r\n                <div class=\"col-md-offset-1 col-md-4 col-sm-12\">\r\n                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:40px;\" ng-attr-title=\"{{vm.vari[0].LOCK}}\">{{vm.vari[0].LOCK}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                        <div>\r\n                            <label class=\"wrap-lablel\" style=\"width:90px;\" ng-attr-title=\"{{vm.vari[0].PART_NUMBER}}\">{{vm.vari[0].PART_NUMBER}}</label>\r\n                            <select ng-model=\"vm.pnValidate\" ng-options=\"code for code in vm.partNumberValidations\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label class=\"wrap-lablel\" style=\"width:70px;\" ng-attr-title=\"{{vm.vari[0].CAPABILITY}}\">{{vm.vari[0].CAPABILITY}}</label>\r\n                            <select ng-model=\"vm.capabilityValidate\" ng-options=\"code for code in vm.capabilityValidations\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label class=\"wrap-lablel\" style=\"width:100px;\" ng-attr-title=\"{{vm.vari[0].SUPPLIER_TYPE}}\">{{vm.vari[0].SUPPLIER_TYPE}}</label>\r\n                            <select ng-model=\"vm.vendorTypeValidate\" ng-options=\"code for code in vm.supplierTypeValidations\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label class=\"wrap-lablel\" style=\"width:120px;\" ng-attr-title=\"{{vm.vari[0].COMMODITY_CODE}}\">{{vm.vari[0].COMMODITY_CODE}}</label>\r\n                            <select ng-model=\"vm.commodityValidate\" ng-options=\"code for code in vm.commodityCodeValidations\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].PART_STATUS_EFFECTIVE_FROM}}\">{{vm.vari[0].PART_STATUS_EFFECTIVE_FROM}}</label>\r\n                            <input class=\"sqm-checkbox\" type=\"checkbox\" ng-model=\"vm.partStatusEffectiveFrom\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"/><br/>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].PART_STATUS_EFFECTIVE_TO}}\">{{vm.vari[0].PART_STATUS_EFFECTIVE_TO}}</label>\r\n                            <input class=\"sqm-checkbox\" type=\"checkbox\" ng-model=\"vm.partStatusEffectiveTo\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"/><br/>\r\n                        </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'blendedRating')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'reporting')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <div id=\"reporting\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row\">   \r\n                <div class=\"col-md-5 col-sm-12\">\r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:265px;\" ng-attr-title=\"{{vm.vari[0].DEFAULT_RATING_ALERT_NOTIFICATION}}\">{{vm.vari[0].DEFAULT_RATING_ALERT_NOTIFICATION}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label class=\"wrap-lablel\" style=\"width:170px;\" ng-attr-title=\"{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}\">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>\r\n                        <input type=\"text\" class=\"form-control\" ng-model=\"vm.ratingAlertUser\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:400px;\" ng-attr-title=\"{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}\">{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}</label>\r\n                        <input type=\"text\" class=\"form-control\" ng-model=\"vm.alertRatingPercnt\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div style=\"margin: 25px 0\">\r\n                        <select ng-model=\"vm.alertUseRate\" ng-options=\"key as value for (key, value) in vm.alertUseRateOptions\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-offset-2 col-md-5 col-sm-12\">  \r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:270px;\" ng-attr-title=\"{{vm.vari[0].SUPPLIER_RATING_SCORECARD_REPORT}}\">{{vm.vari[0].SUPPLIER_RATING_SCORECARD_REPORT}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label class=\"wrap-lablel\" style=\"width:155px;\" ng-attr-title=\"{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}\">{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}</label>\r\n                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.gblDlvrPrfmTrgt\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:190px;\" ng-attr-title=\"{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}\">{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}</label>\r\n                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.gblQltyPrfmTrgt\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'validation')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'po')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n    <div id=\"po\" class=\"tabcontent white-bk\">           \r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12 col-md-12\">\r\n                        <div class=\"col-sm-5 col-md-5\">\r\n                            <div class=\"equal-margin\">\r\n                                <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:100px;\" ng-attr-title=\"{{vm.vari[0].SCALE_FACTOR}}\">{{vm.vari[0].SCALE_FACTOR}}</label> \r\n                                <hr class=\"sqm-hr\">\r\n                            </div>\r\n                            <div class=\"row equal-margin\">\r\n                                <div class=\"col-sm-4 col-md-4\">\r\n                                    <label class=\"wrap-lablel\" style=\"width:100px;\" ng-attr-title=\"{{vm.vari[0].RATE_METHOD }}\">{{vm.vari[0].RATE_METHOD}}</label>\r\n                                    <select ng-model=\"vm.poRateMethod\" ng-options=\"poRate for poRate in vm.RateMethod\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                                </div>\r\n                                <div class=\"col-sm-8 col-md-8\">\r\n                                    <label class=\"wrap-lablel\" style=\"width:256px;\" ng-attr-title=\"{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}\">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>\r\n                                    <input type=\"text\" ng-model=\"vm.poPurchaseTypes\" class=\"form-control uppercase\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:85px;\" ng-attr-title=\"{{vm.vari[0].DATE_TYPE}}\">{{vm.vari[0].DATE_TYPE}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.usePoDateScheduled\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">                              \r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_SCHEDULED}}\">{{vm.vari[0].DATE_SCHEDULED}}</label>\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.usePoDatePromised\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}\">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.usePoDateMRP\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_MRP_NEEDED}}\">{{vm.vari[0].DATE_MRP_NEEDED}}</label>\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:160px;\" ng-attr-title=\"{{vm.vari[0].DELIVERY_WEIGHTING}}\">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"wrap-lablel\" style=\"width:50px;\" ng-attr-title=\"{{vm.vari[0].PIECES}}\">{{vm.vari[0].PIECES}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.poDelivPieces\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"wrap-lablel\" style=\"width:35px;\" ng-attr-title=\"{{vm.vari[0].LOTS}}\">{{vm.vari[0].LOTS}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.poDelivLots\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:200px;\" ng-attr-title=\"{{vm.vari[0].PO_WITH_NO_DATE}}\">{{vm.vari[0].PO_WITH_NO_DATE}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div> \r\n                                        <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.poNullDateOntime\" value=\"F\" ng-attr-title=\"{{vm.vari[0].IGNORE_BLANK_DATES}}\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].IGNORE_BLANK_DATES}}\">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>\r\n                                    </div>\r\n                                    <div>  \r\n                                        <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.poNullDateOntime\" value=\"T\" ng-attr-title=\"{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}\">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>\r\n                                    </div>                                 \r\n                                </div>\r\n                            </div>    \r\n                        </div>\r\n                        <div class=\"col-sm-7 col-md-7\">\r\n                            <div class=\"equal-margin\">\r\n                                <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:140px;\" ng-attr-title=\"{{vm.vari[0].DELIVERY_WINDOW}}\">{{vm.vari[0].DELIVERY_WINDOW}}</label>\r\n                                <hr class=\"sqm-hr\">\r\n                            </div>\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div>\r\n                                        <label class=\"wrap-lablel\" style=\"width:140px;\" ng-attr-title=\"{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}\">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.poEarlyShipDays\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                </div> \r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div>\r\n                                        <label class=\"wrap-lablel\" style=\"width:100px;\" ng-attr-title=\"{{vm.vari[0].ALLOWABLE_LATE}}\">{{vm.vari[0].ALLOWABLE_LATE}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.poLateShipDays\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                            </div> \r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-1 col-md-3\"> </div>\r\n                            <div class=\"col-sm-11 col-md-9\">\r\n                                <div class=\"equal-margin\">\r\n                                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:100px;\" ng-attr-title=\"{{vm.vari[0].SCALE_FACTOR}}\">{{vm.vari[0].SCALE_FACTOR}}</label>\r\n                                    <hr class=\"sqm-hr\">\r\n                                </div>\r\n                            <tipgrid gridcontainer=\"vm.poDeliveryGridContainer\" gridconfig=\"vm.poDeliveryGridConfig\" results=\"vm.poDeliveryScaleData\" gridcanedit=\"vm.poScaleGridCanEdit\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'reporting')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'qualitative')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>         \r\n        </div>\r\n\r\n        <div id=\"qualitative\" class=\"tabcontent white-bk\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-6 col-md-6\">\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:210px;\" ng-attr-title=\"{{vm.vari[0].QUALITATIVE_ANALYSIS_SETUP}}\">{{vm.vari[0].QUALITATIVE_ANALYSIS_SETUP}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-1 col-md-2\"></div>\r\n                        <div class=\"col-sm-11 col-md-10\">\r\n                            <tipgrid gridcontainer=\"vm.qicWeightsGridContainer\" gridconfig=\"vm.qicWeightsGridConfig\" results=\"vm.qicWeightsData\" gridcanedit=\"vm.qicWeightsGridCanEdit\"></tipgrid>\r\n                        </div>\r\n                    </div>\r\n                    <div style=\"float:right\" class=\"equal-margin\">\r\n                            <label class=\"wrap-lablel\" style=\"width:40px;\" ng-attr-title=\"{{vm.vari[0].TOTAL}}\">{{vm.vari[0].TOTAL}}</label>\r\n                            <input type=\"text\" class=\"form-control uppercase\" ng-model=\"vm.qiTotal\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'po')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'comments')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div id=\"comments\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row\">\r\n                <div class=\"col-md-7 col-sm-12\">\r\n                    <label class=\"wrap-lablel\" style=\"width:80px;\" ng-attr-title=\"{{vm.vari[0].COMMENTS}}\">{{vm.vari[0].COMMENTS}}</label>\r\n                    <textarea id=\"\" class=\"form-control\" rows=\"6\" ng-model=\"vm.comment\" placeholder=\"{{vm.vari[0].ENTER_COMMENTS}}\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.commentUpdated()\"></textarea>\r\n                    <attachmentbar class=\"dropdown\" settings=\"vm.commentAttachSettings\" save-parent=\"vm.saveCommentAttachments(attachmentGrp)\"></attachmentbar>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <button class=\"btn btn-primary btn-md\" ng-click=\"vm.isSrSetupReadOnly || vm.validateAndSaveSrCategory()\" ng-attr-title=\"{{vm.vari[0].SAVE}}\">{{vm.vari[0].SAVE}}</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n       \r\n    <div id=\"history\" class=\"tabcontent white-bk\">\r\n        <div class=\"row equal-margin\">   \r\n            <div class=\"col-md-12 col-sm-12\">\r\n                <tipgrid gridcontainer=\"vm.historyGridContainer\" gridconfig=\"vm.historyGridConfig\" results=\"vm.historyGridData\" gridcanedit=\"vm.historyGridCanEdit\"></tipgrid>\r\n            </div>\r\n        </div>\r\n        <div class=\"row equal-margin\">\r\n            <div class=\"col-md-12 col-sm-12\">\r\n                <label class=\"wrap-lablel\" style=\"width:80px;\" ng-attr-title=\"{{vm.vari[0].COMMENTS}}\"> {{vm.vari[0].COMMENTS}}</label>\r\n                <textarea id=\"\" class=\"form-control\" rows=\"6\" ng-model=\"vm.historyCommentsData\" readonly></textarea>\r\n                <attachmentbar class=\"dropdown\" settings=\"vm.historyAttachSettings\" save-parent=\"vm.element.attachmentSaveEvent(attachmentGrp)\"></attachmentbar>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div id=\"list\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n        <button class=\"btn btn-default btn-md\" style=\"float:right;margin: 20px 0\" ng-attr-title=\"{{ vm.vari[0].SAVE_CONFIGURATION}}\">{{ vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n        <div class=\"row equal-margin\">   \r\n            <div class=\"col-md-12 col-sm-12\">\r\n                <tipgrid gridcontainer=\"vm.categoryListGridContainer\" gridconfig=\"vm.categoryListGridConfig\" results=\"vm.categoryListGridData\" gridcanedit=\"vm.categoryListgridCanEdit\"></tipgrid>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n</div>\r\n\r\n<!-- Modal -->\r\n\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Duplicate category warning model -->\r\n<div class=\"modal\" id=\"dupplicateCategotyModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.dupplicateCategotWarningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.loadCategoryInfo()\" ng-attr-title=\"{{vm.vari[0].YES }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].YES }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].NO }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].NO }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Save reminder model -->\r\n<div class=\"modal\" id=\"SrCatUpdateWarningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.UpdateWarningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-click=\"vm.donotUpdateSrCat()\" ng-attr-title=\"{{vm.vari[0].NO }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].NO }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.validateAndSaveSrCategory()\" ng-attr-title=\"{{vm.vari[0].YES }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].YES }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Skiplot update failed warning model -->\r\n<div class=\"modal\" id=\"skiplotWarningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.acceptSkiplotWarning()\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Confirm UpdatePnCertSrSetup on skiplot processing model -->\r\n<div class=\"modal\" id=\"updatePnCertWarning\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.updatePnCertWarning}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.saveSrCategory()\" ng-attr-title=\"{{vm.vari[0].YES }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].YES }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.donotUpdatePnCert()\" ng-attr-title=\"{{vm.vari[0].NO }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].NO }}</div></button>\r\n           </div>\r\n        </div>\r\n    </div>\r\n</div>";
+  return "<div id=\"supplierCategory\">\r\n    <h3 class=\"page-title\">\r\n        <span id=\"headerAuditType\" class=\"blue-text\">SR Category:</span>\r\n        <a class=\"open-detail\" data-toggle=\"collapse\" data-target=\".header-menu\"><i class=\"glyphicon glyphicon-th-list\"></i></a><br>\r\n        <div class=\"header-menu detail-wrapper collapse\">\r\n            <p>{{vm.vari[0].DESCRIPTION}}: <span id=\"headerStatus\" class=\"blue-text\">{{vm.srCategoryDescription}}</span></p>\r\n        </div>\r\n    </h3>\r\n    <div class=\"audit-process-wrapper\">\r\n        <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n            <li id=\"generalTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'general')\">\r\n                <a id=\"tab_1\" ng-attr-title=\"{{vm.vari[0].GENERAL}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].GENERAL}}\r\n                    </a>\r\n            </li>\r\n            <li id=\"correctiveActionTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'correctiveAction')\">\r\n                <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].CORRECTIVE_ACTION}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].CORRECTIVE_ACTION}}\r\n                    </a>\r\n            </li>\r\n            <li id=\"receivingTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'receiving')\">\r\n                <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].RECEIVING}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].RECEIVING}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"nonconformanceTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'nonconformance')\">\r\n                <a id=\"tab_4\" ng-attr-title=\"{{vm.vari[0].NONCONFORMANCE}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].NONCONFORMANCE}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"blendedRatingTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'blendedRating')\">\r\n                <a id=\"tab_5\" ng-attr-title=\"{{vm.vari[0].BLENDED_RATING}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].BLENDED_RATING}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"validationTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'validation')\">\r\n                <a id=\"tab_6\" ng-attr-title=\"{{vm.vari[0].VALIDATION}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].VALIDATION}}\r\n                    </a>\r\n            </li>\r\n            <li id=\"reportingTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'reporting')\">\r\n                <a id=\"tab_7\" ng-attr-title=\"{{vm.vari[0].REPORTING}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].REPORTING}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"poTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'po')\">\r\n                <a id=\"tab_8\" ng-attr-title=\"{{vm.vari[0].PO}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].PO}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"qualitativeTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'qualitative')\">\r\n                <a id=\"tab_9\" ng-attr-title=\"{{vm.vari[0].QUALITATIVE}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].QUALITATIVE}} \r\n                    </a>\r\n            </li>\r\n            <li id=\"commentsTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'comments')\">\r\n                <a id=\"tab_10\" ng-attr-title=\"{{vm.vari[0].COMMENTS}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].COMMENTS}}\r\n                    </a>\r\n            </li>\r\n            <li id=\"historyTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'history')\">\r\n                <a id=\"tab_11\" ng-attr-title=\"{{vm.vari[0].HISTORY}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].HISTORY}}\r\n                    </a>\r\n            </li>\r\n            <li id=\"listTab\" role=\"presentation\" class=\"tablinks\" ng-click=\"vm.openListTab()\">\r\n                <a id=\"tab_12\" ng-attr-title=\"{{vm.vari[0].LIST}}\" class=\"inner_tab wrap-lablel \" style=\"width:150px; height: 40px;\" aria-controls=\"tab_disposition\">\r\n                        {{vm.vari[0].LIST}}\r\n                    </a>\r\n            </li>\r\n        </ul>\r\n        <div id=\"general\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row \">\r\n                <div class=\"col-md-4 col-sm-6 col-xs-12\">\r\n                    <div>\r\n                        <label class=\"sr-cat-header-fontsize\" ng-attr-title=\"{{vm.vari[0].SCALE_FACTOR}}\">{{vm.vari[0].SCALE_FACTOR}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                        <div class=\"equal-margin\" ng-attr-title=\"{{vm.vari[0].SR_CATEGORY}}\">\r\n                            <label class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].SR_CATEGORY}}</label>\r\n                            <input type=\"text\"  id=\"generalSrCategory\" class=\"form-control uppercase\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-model=\"vm.srCategory\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                        <div class=\"equal-margin\" ng-attr-title=\"{{vm.vari[0].DESCRIPTION}}\">\r\n                            <label class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].DESCRIPTION}}</label>\r\n                            <textarea id=\"\" class=\"form-control\" cols=\"30\" rows=\"5\" ng-model=\"vm.srCategoryDescription\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></textarea>\r\n                        </div>\r\n                        <div class=\"equal-margin\" ng-attr-title=\"{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}\">\r\n                            <label>{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>\r\n                            <select ng-options=\"key as value for (key, value) in vm.activeOrCalendarMonths\" class=\"form-control\" ng-model=\"vm.calcActiveOrCal\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}\">{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>\r\n                            <input type=\"number\" class=\"form-control\" ng-model=\"vm.dormantInactiveMonths\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                    </div>\r\n                    <div>\r\n                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:95px\" ng-attr-title=\"{{vm.vari[0].REVISION}}\">{{vm.vari[0].REVISION}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].VERSION}}\" class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].VERSION}}</label>\r\n                            <input type=\"text\" class=\"form-control\" ng-readonly=\"true\" ng-model=\"vm.srCategoryRevision\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].REVISION_BY}}\" class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].REVISION_BY}}</label>\r\n                            <input type=\"text\" class=\"form-control\" ng-readonly=\"true\" ng-model=\"vm.srCategoryRevisionBy\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].DATE_REVISED}}\" class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].DATE_REVISED}}</label>\r\n                            <input type=\"text\" class=\"form-control\" ng-readonly=\"true\" ng-model=\"vm.srCategoryDateRevised\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].INTERNAL_CONTACT}}\" class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].INTERNAL_CONTACT}}</label>\r\n                            <input type=\"text\" class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-model=\"vm.defaultInternalContact1\" ng-change=\"vm.onDefaultContact1Change()\" ng-blur=\"vm.onDefaultContact1Blur()\">\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].INTERNAL_CONTACT2}}\" class=\"wrap-lablel\" style=\"width:95px\">{{vm.vari[0].INTERNAL_CONTACT2}}</label>\r\n                            <input type=\"text\" class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-model=\"vm.defaultInternalContact2\" ng-change=\"vm.onDefaultContact2Change()\" ng-blur=\"vm.onDefaultContact2Blur()\">\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n\r\n                <div class=\"col-md-4 col-sm-6 col-xs-12\">\r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:112px\" ng-attr-title=\"{{vm.vari[0].BID_CALCULATOR}}\">{{vm.vari[0].BID_CALCULATOR}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div class=\"equal-margin\">\r\n                        <label ng-attr-title=\"{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}\">{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>\r\n                        <select ng-options=\"key as value for (key, value) in vm.certValue\" class=\"form-control\" ng-model=\"vm.srCertFromSmPn\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-9\">\r\n                            <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:150px\" ng-attr-title=\"{{vm.vari[0].CREDIT_CERTIFICATION}}\">{{vm.vari[0].CREDIT_CERTIFICATION}}</label>\r\n                            <hr class=\"sqm-hr\">\r\n                            <div class=\"\">\r\n                                <label class=\"wrap-lablel\" style=\"width:100px\" ng-attr-title=\"{{vm.vari[0].DOLLAR_AMOUNT}}\">{{vm.vari[0].DOLLAR_AMOUNT}}</label>\r\n                                <input type=\"number\" class=\"form-control\" ng-model=\"vm.certCreditAmount\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                            </div>\r\n                            <div >\r\n                                <label class=\"wrap-lablel\" style=\"width:95px\" ng-attr-title=\"{{vm.vari[0].PERCENTAGE}}\">{{vm.vari[0].PERCENTAGE}}</label>\r\n                                <input type=\"number\" class=\"form-control\" ng-model=\"vm.certCreditPercnt\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row equal-margin\">\r\n                        <div class=\"col-sm-9\">\r\n                            <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:110px\" ng-attr-title=\"{{vm.vari[0].USE_RATING_OF}}\">{{vm.vari[0].USE_RATING_OF}}</label>\r\n                            <hr class=\"sqm-hr\">\r\n                            <select ng-options=\"key as value for (key, value) in vm.ratingOptions\" class=\"form-control\" ng-model=\"vm.bidcalcUseRate\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n\r\n                <div class=\"col-md-4 col-sm-6 col-xs-12\">\r\n                    \r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:175px\" ng-attr-title=\"{{vm.vari[0].SKIP_LOT_MANAGEMENT}}\">{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <div >\r\n                            <label ng-attr-title=\"{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}\" >{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}</label>\r\n                            <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.useInSkipLot\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" style=\"float:right\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                        </div>\r\n                        <div >\r\n                            <label ng-attr-title=\"{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}\" >{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}</label>\r\n                            <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.setResetCategoryForSkipLot\" ng-disabled=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-true-value=\"'true'\" ng-false-value=\"'false'\" style=\"float:right\" ng-change=\"vm.updateField()\"/>\r\n                        </div >\r\n                        <br/>\r\n                        <label style=\"margin-right:20px; width:95px;\" ng-attr-title=\"{{vm.vari[0].RESET}}\" class=\"wrap-lablel\">\r\n                            <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.setOrResetFlag\" value=\"reset\" ng-disabled=\"vm.isSrSetupReadOnly || vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'\" ng-change=\"vm.updateField()\"> {{vm.vari[0].RESET}}\r\n                        </label>\r\n                        <label ng-attr-title=\"{{vm.vari[0].SET}}\" class=\"wrap-lablel\" style=\"width:95px\">\r\n                            <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.setOrResetFlag\" value=\"set\" ng-disabled=\"vm.isSrSetupReadOnly || vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'\" ng-change=\"vm.updateField()\" checked> {{vm.vari[0].SET}}\r\n                        </label><br/>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}\" >{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>\r\n                            <input type=\"number\" class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-model=\"vm.skipLotRequiredRating\" ng-change=\"vm.updateField()\"/>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row equal-margin\">\r\n                        <div class=\"col-sm-9\">\r\n                            <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:180px\" ng-attr-title=\"{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}\">{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}</label>\r\n                            <hr class=\"sqm-hr\">\r\n                            <select ng-options=\"key as value for (key, value) in vm.SkipLotRatingOptions\" class=\"form-control\" ng-model=\"vm.skipLotUseRating\" ng-disabled=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-9\">\r\n                            <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:117px\" ng-attr-title=\"{{vm.vari[0].USE_RATING_OF}}\">{{vm.vari[0].USE_RATING_OF}}</label>\r\n                            <hr class=\"sqm-hr\">\r\n                            <div>   \r\n                                <label ng-attr-title=\"{{vm.vari[0].SKIP_LOTS}}\" class=\"wrap-lablel\" style=\"width:117px\">{{vm.vari[0].SKIP_LOTS}}</label>\r\n                                <input type=\"number\" class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-model=\"vm.skipFrequency\" ng-click=\"alert(vm.skipLotUseRating)\" ng-change=\"vm.updateField()\">\r\n                            </div>\r\n                            <div class=\"equal-margin\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}\" class=\"wrap-lablel\" style=\"width:190px\">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>\r\n                                <input type=\"number\"  class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-model=\"vm.qualLotsReq\" ng-change=\"vm.updateField()\">\r\n                            </div>\r\n                            <div >\r\n                                <label ng-attr-title=\"{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}\" class=\"wrap-lablel\" style=\"width:170px\">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>\r\n                                <input type=\"number\"  class=\"form-control\" ng-readonly=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-model=\"vm.overrideDays\" ng-change=\"vm.updateField()\">\r\n                            </div>\r\n                            <div class=\"equal-margin\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}\" >{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>\r\n                                <input type=\"checkbox\" ng-model=\"vm.lowRatingDisableSkipLot\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" class=\"sqm-checkbox\" ng-disabled=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-change=\"vm.updateField()\"/><br/>\r\n                                <label ng-attr-title=\"{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}\" >{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}</label>\r\n                                <input type=\"checkbox\" ng-model=\"vm.lowRatingResetQualLots\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" class=\"sqm-checkbox\" style=\"float:right\" ng-disabled=\"vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'\" ng-change=\"vm.updateField()\"/>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'correctiveAction')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div id=\"correctiveAction\" class=\"tabcontent white-bk\">          \r\n            <div class=\"row\">\r\n                <div class=\"col-sm-6 col-md-6\">\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"sr-cat-header-fontsize wrap-lablel\" ng-attr-title=\"{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}\" style=\"width:205px\">{{vm.vari[0].CORRECTIVE_ACTIONS_POINTS}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label ng-attr-title=\"{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}\" class=\"wrap-lablel\" style=\"width:405px\">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>\r\n                        <input type =\"number\" class=\"form-control\" ng-model=\"vm.caPoints\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label ng-attr-title=\"{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}\" class=\"wrap-lablel\" style=\"width:465px\">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>\r\n                        <input type=\"number\"  class=\"form-control\" ng-model=\"vm.caLatePoints\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label ng-attr-title=\"{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}\" class=\"wrap-lablel\" style=\"width:440px\">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}</label>\r\n                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.caLateFlwPnts\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label ng-attr-title=\"{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}\" class=\"wrap-lablel\" style=\"width:517px\">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>\r\n                        <input type=\"checkbox\" style=\"float:right\" class=\"sqm-checkbox\" ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-model=\"vm.includeLateTasks\" ng-change=\"vm.updateField()\" ng-disabled=\"vm.isSrSetupReadOnly\">\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'general')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'receiving')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div id=\"receiving\" class=\"tabcontent white-bk\">           \r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12 col-md-12\">\r\n                        <div class=\"col-sm-5 col-md-5\">\r\n                            <div class=\"equal-margin\">\r\n                                <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:110px\" ng-attr-title=\"{{vm.vari[0].SCALE_FACTOR}}\" >{{vm.vari[0].SCALE_FACTOR}}</label> \r\n                                <hr class=\"sqm-hr\">\r\n                            </div>\r\n                            <div class=\"row equal-margin\">\r\n                                <div class=\"col-sm-4 col-md-4\">\r\n                                    <label ng-attr-title=\"{{vm.vari[0].RATE_METHOD}}\" class=\"wrap-lablel\" style=\"width:105px\">{{vm.vari[0].RATE_METHOD}}</label>\r\n                                    <select  ng-options=\"key as value for (key, value) in vm.RateMethod\" class=\"form-control\" ng-model=\"vm.winOrScaleDel\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                                </div>\r\n                                <div class=\"col-sm-8 col-md-8\">\r\n                                    <label ng-attr-title=\"{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}\" class=\"wrap-lablel\" style=\"width:250px\">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>\r\n                                    <input type=\"text\" class=\"form-control uppercase\" ng-model=\"vm.recPurchaseTypes\" ng-attr-title=\"{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:180px\" ng-attr-title=\"{{vm.vari[0].DATE_TYPE}}\" >{{vm.vari[0].DATE_TYPE}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.useRecDateScheduled\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">                                  \r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_SCHEDULED}}\" >{{vm.vari[0].DATE_SCHEDULED}}</label>\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.useRecDatePromised\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}\" >{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.useRecDateMRP\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_MRP_NEEDED}}\" >{{vm.vari[0].DATE_MRP_NEEDED}}</label>\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:150px\" ng-attr-title=\"{{vm.vari[0].QUALITY_WEIGHTING}}\">{{vm.vari[0].QUALITY_WEIGHTING}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].PIECES}}\" class=\"wrap-lablel\" style=\"width:50px\">{{vm.vari[0].PIECES}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.riWeightPieces\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].LOTS}}\" class=\"wrap-lablel\" style=\"width:50px\">{{vm.vari[0].LOTS}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.riWeightLots\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:205px\" ng-attr-title=\"{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}\" >{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div> \r\n                                        <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.nullDateOntime\" value=\"F\" ng-attr-title=\"{{vm.vari[0].IGNORE_BLANK_DATES}}\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].IGNORE_BLANK_DATES}}\">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>\r\n                                    </div>\r\n                                    <div>  \r\n                                        <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.nullDateOntime\" value=\"T\" ng-attr-title=\"{{vm.vari[0].IGNORE_BLANK_DATES}}\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}\">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" ng-attr-title=\"{{vm.vari[0].DELIVERY_WEIGHTING}}\" style=\"width:205px\">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].PIECES}}\" class=\"wrap-lablel\" style=\"width:205px\">{{vm.vari[0].PIECES}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.riDelivPieces\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].LOTS}}\" class=\"wrap-lablel\" style=\"width:205px\">{{vm.vari[0].LOTS}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.riDelivLots\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                </div>\r\n                            </div>    \r\n                        </div>\r\n                        <div class=\"col-sm-7 col-md-7\">\r\n                            <div class=\"equal-margin\">\r\n                                <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:160px\" ng-attr-title=\"{{vm.vari[0].DELIVERY_WINDOW}}\">{{vm.vari[0].DELIVERY_WINDOW}}</label>\r\n                                <hr class=\"sqm-hr\">\r\n                            </div>\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div>\r\n                                        <label ng-attr-title=\"{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}\" class=\"wrap-lablel\" style=\"width:145px\">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.earlyShipDays\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                </div> \r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div>\r\n                                        <label ng-attr-title=\"{{vm.vari[0].ALLOWABLE_LATE}}\" class=\"wrap-lablel\" style=\"width:105px\">{{vm.vari[0].ALLOWABLE_LATE}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.lateShipDays\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                            </div> \r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-1 col-md-3\"> </div>\r\n                            <div class=\"col-sm-11 col-md-9\">\r\n                                <div class=\"equal-margin\">\r\n                                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:105px\" ng-attr-title=\"{{vm.vari[0].SCALE_FACTOR}}\">{{vm.vari[0].SCALE_FACTOR}}</label>\r\n                                    <hr class=\"sqm-hr\">\r\n                                </div>\r\n                            <tipgrid gridcontainer=\"vm.recDeliveryGridContainer\" gridconfig=\"vm.recDeliveryScaleGridConfig\" results=\"vm.recDeliveryScaleData\" gridcanedit=\"vm.recDeliveryGridCanEdit\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                        <a href=\"#\" onclick=\"openTab(event, 'correctiveAction')\">\r\n                            <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                        </a>\r\n                        <a href=\"#\" onclick=\"openTab(event, 'nonconformance')\">\r\n                            <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                        </a>\r\n                    </div>\r\n                </div>         \r\n        </div>\r\n        \r\n        <div id=\"nonconformance\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row\">   \r\n                <div class=\"col-md-5 col-sm-12\">  \r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:200px\" ng-attr-title=\"{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}\">{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label ng-attr-title=\"{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}\">{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>\r\n                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.useNcScales\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"/>\r\n                    </div>\r\n                    <tipgrid gridcontainer=\"vm.ncScaleGridContainer\" gridconfig=\"vm.ncScaleGridConfig\" results=\"vm.ncScaleData\" gridcanedit=\"vm.ncScaleGridCanEdit\"></tipgrid>\r\n                </div>\r\n                <div class=\"col-md-7 col-sm-12\">  \r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:200px\" ng-attr-title=\"{{vm.vari[0].NONCONFORMANCE_WEIGHT}}\">{{vm.vari[0].NONCONFORMANCE_WEIGHT}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div class=\"form-inline\" style=\"margin:10px 0\">\r\n                        <label class=\"wrap-lablel\" style=\"width:50px\" ng-attr-title=\"{{vm.vari[0].PIECES}}\">{{vm.vari[0].PIECES}}</label>\r\n                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.ncWeightPieces\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"form-inline\" style=\"margin:10px 0;\">\r\n                        <label class=\"wrap-lablel\" style=\"width:50px\" ng-attr-title=\"{{vm.vari[0].LOTS}}\">{{vm.vari[0].LOTS}}</label>\r\n                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.ncWeightLots\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'receiving')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'blendedRating')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div id=\"blendedRating\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row\">\r\n                <div class=\"col-md-4\">\r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:135px\" ng-attr-title=\"{{vm.vari[0].DELIVERY_SETTINGS}}\">{{vm.vari[0].DELIVERY_SETTINGS}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\" ng-attr-title=\"{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}\">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\"  ng-model=\"vm.receivingDeliveryWeight\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}\">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.poLineDeliveryWeight\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:50px\"  ng-attr-title=\"{{vm.vari[0].TOTAL}}\">{{vm.vari[0].TOTAL}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-readonly=\"true\" ng-model=\"vm.deliveryTotal\" ng-value=\"vm.deliveryTotal= vm.parseFloat(vm.receivingDeliveryWeight) + vm.parseFloat(vm.poLineDeliveryWeight)\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-md-4\">\r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:135px\" ng-attr-title=\"{{vm.vari[0].QUALITY_SETTINGS}}\">{{vm.vari[0].QUALITY_SETTINGS}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label class=\"wrap-lablel\" style=\"width:225px\" ng-attr-title=\"{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}\">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.qualitativeAnalysisWeight\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}\">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.qriQual\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}\">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.finalNcRatingWeight\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}\">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.qca\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:230px\"  ng-attr-title=\"{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}\">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.dpmoWeight\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:50px\"  ng-attr-title=\"{{vm.vari[0].TOTAL}}\">{{vm.vari[0].TOTAL}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-readonly=\"true\" ng-model=\"vm.qualityTotal\" ng-change=\"vm.updateField()\" ng-value=\"vm.qualityTotal = vm.parseFloat(vm.qualitativeAnalysisWeight) + vm.parseFloat(vm.qriQual) + vm.parseFloat(vm.finalNcRatingWeight) + vm.parseFloat(vm.qca) + vm.parseFloat(vm.dpmoWeight)\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-md-4\">\r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:135px\" ng-attr-title=\"{{vm.vari[0].OVERALL_SETTINGS}}\">{{vm.vari[0].OVERALL_SETTINGS}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}\">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.rriDel\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}\">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.poLineDeliveryWeightOverall\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:225px\"  ng-attr-title=\"{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}\">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.qualitativeAnalysisWeightOverall\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}\">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.rriQual\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}\">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.finalNcRatingWeightOverall\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}\">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.rca\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:220px\"  ng-attr-title=\"{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}\">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-model=\"vm.dpmoWeightOverall\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:50px\"  ng-attr-title=\"{{vm.vari[0].TOTAL}}\">{{vm.vari[0].TOTAL}}</label>\r\n                        <input type=\"number\" class=\"form-control custom-input-size\" ng-readonly=\"true\" ng-model=\"vm.overallTotal\" ng-change=\"vm.updateField()\" ng-value=\"vm.overallTotal = vm.parseFloat(vm.rriDel) + vm.parseFloat(vm.poLineDeliveryWeightOverall) + vm.parseFloat(vm.qualitativeAnalysisWeightOverall) + vm.parseFloat(vm.rriQual) + vm.parseFloat(vm.finalNcRatingWeightOverall) + vm.parseFloat(vm.rca) + vm.parseFloat(vm.dpmoWeightOverall)\">\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'nonconformance')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'validation')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div id=\"validation\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-2 col-md-3 col-sm-12\">\r\n                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:140px;\" ng-attr-title=\"{{vm.vari[0].VALIDATION_CODES}}\">{{vm.vari[0].VALIDATION_CODES}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                        <ul class=\"no-bullets\">\r\n                            <li><label ng-attr-title=\"{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}\">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label></li>\r\n                            <li><label ng-attr-title=\"{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}\">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label></li>\r\n                            <li><label ng-attr-title=\"{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}\">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label></li>\r\n                            <li><label ng-attr-title=\"{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES}}\">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES}}</label></li>\r\n                        </ul>\r\n                </div>\r\n                <div class=\"col-md-offset-1 col-md-4 col-sm-12\">\r\n                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:40px;\" ng-attr-title=\"{{vm.vari[0].LOCK}}\">{{vm.vari[0].LOCK}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                        <div>\r\n                            <label class=\"wrap-lablel\" style=\"width:90px;\" ng-attr-title=\"{{vm.vari[0].PART_NUMBER}}\">{{vm.vari[0].PART_NUMBER}}</label>\r\n                            <select ng-model=\"vm.pnValidate\" ng-options=\"code for code in vm.partNumberValidations\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label class=\"wrap-lablel\" style=\"width:70px;\" ng-attr-title=\"{{vm.vari[0].CAPABILITY}}\">{{vm.vari[0].CAPABILITY}}</label>\r\n                            <select ng-model=\"vm.capabilityValidate\" ng-options=\"code for code in vm.capabilityValidations\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label class=\"wrap-lablel\" style=\"width:100px;\" ng-attr-title=\"{{vm.vari[0].SUPPLIER_TYPE}}\">{{vm.vari[0].SUPPLIER_TYPE}}</label>\r\n                            <select ng-model=\"vm.vendorTypeValidate\" ng-options=\"code for code in vm.supplierTypeValidations\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label class=\"wrap-lablel\" style=\"width:120px;\" ng-attr-title=\"{{vm.vari[0].COMMODITY_CODE}}\">{{vm.vari[0].COMMODITY_CODE}}</label>\r\n                            <select ng-model=\"vm.commodityValidate\" ng-options=\"code for code in vm.commodityCodeValidations\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].PART_STATUS_EFFECTIVE_FROM}}\">{{vm.vari[0].PART_STATUS_EFFECTIVE_FROM}}</label>\r\n                            <input class=\"sqm-checkbox\" type=\"checkbox\" ng-model=\"vm.partStatusEffectiveFrom\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"/><br/>\r\n                        </div>\r\n                        <div class=\"equal-margin\">\r\n                            <label ng-attr-title=\"{{vm.vari[0].PART_STATUS_EFFECTIVE_TO}}\">{{vm.vari[0].PART_STATUS_EFFECTIVE_TO}}</label>\r\n                            <input class=\"sqm-checkbox\" type=\"checkbox\" ng-model=\"vm.partStatusEffectiveTo\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"/><br/>\r\n                        </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'blendedRating')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'reporting')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <div id=\"reporting\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row\">   \r\n                <div class=\"col-md-5 col-sm-12\">\r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:265px;\" ng-attr-title=\"{{vm.vari[0].DEFAULT_RATING_ALERT_NOTIFICATION}}\">{{vm.vari[0].DEFAULT_RATING_ALERT_NOTIFICATION}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label class=\"wrap-lablel\" style=\"width:170px;\" ng-attr-title=\"{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}\">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>\r\n                        <input type=\"text\" class=\"form-control\" ng-model=\"vm.ratingAlertUser\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\" maxlength=\"8\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:400px;\" ng-attr-title=\"{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}\">{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}</label>\r\n                        <input type=\"text\" class=\"form-control\" ng-model=\"vm.alertRatingPercnt\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div style=\"margin: 25px 0\">\r\n                        <select ng-model=\"vm.alertUseRate\" ng-options=\"key as value for (key, value) in vm.alertUseRateOptions\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-offset-2 col-md-5 col-sm-12\">  \r\n                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:270px;\" ng-attr-title=\"{{vm.vari[0].SUPPLIER_RATING_SCORECARD_REPORT}}\">{{vm.vari[0].SUPPLIER_RATING_SCORECARD_REPORT}}</label>\r\n                    <hr class=\"sqm-hr\">\r\n                    <div>\r\n                        <label class=\"wrap-lablel\" style=\"width:155px;\" ng-attr-title=\"{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}\">{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}</label>\r\n                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.gblDlvrPrfmTrgt\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"wrap-lablel\" style=\"width:190px;\" ng-attr-title=\"{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}\">{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}</label>\r\n                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.gblQltyPrfmTrgt\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'validation')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'po')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n    <div id=\"po\" class=\"tabcontent white-bk\">           \r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12 col-md-12\">\r\n                        <div class=\"col-sm-5 col-md-5\">\r\n                            <div class=\"equal-margin\">\r\n                                <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:100px;\" ng-attr-title=\"{{vm.vari[0].SCALE_FACTOR}}\">{{vm.vari[0].SCALE_FACTOR}}</label> \r\n                                <hr class=\"sqm-hr\">\r\n                            </div>\r\n                            <div class=\"row equal-margin\">\r\n                                <div class=\"col-sm-4 col-md-4\">\r\n                                    <label class=\"wrap-lablel\" style=\"width:100px;\" ng-attr-title=\"{{vm.vari[0].RATE_METHOD }}\">{{vm.vari[0].RATE_METHOD}}</label>\r\n                                    <select ng-model=\"vm.poRateMethod\" ng-options=\"poRate for poRate in vm.RateMethod\" class=\"form-control\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\"></select>\r\n                                </div>\r\n                                <div class=\"col-sm-8 col-md-8\">\r\n                                    <label class=\"wrap-lablel\" style=\"width:256px;\" ng-attr-title=\"{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}\">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>\r\n                                    <input type=\"text\" ng-model=\"vm.poPurchaseTypes\" class=\"form-control uppercase\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:85px;\" ng-attr-title=\"{{vm.vari[0].DATE_TYPE}}\">{{vm.vari[0].DATE_TYPE}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.usePoDateScheduled\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">                              \r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_SCHEDULED}}\">{{vm.vari[0].DATE_SCHEDULED}}</label>\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.usePoDatePromised\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}\">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>\r\n                                    </div>\r\n                                    <div>\r\n                                        <input type=\"checkbox\" class=\"sqm-checkbox\" ng-model=\"vm.usePoDateMRP\"  ng-true-value=\"'T'\" ng-false-value=\"'F'\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].DATE_MRP_NEEDED}}\">{{vm.vari[0].DATE_MRP_NEEDED}}</label>\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:160px;\" ng-attr-title=\"{{vm.vari[0].DELIVERY_WEIGHTING}}\">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"wrap-lablel\" style=\"width:50px;\" ng-attr-title=\"{{vm.vari[0].PIECES}}\">{{vm.vari[0].PIECES}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.poDelivPieces\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"wrap-lablel\" style=\"width:35px;\" ng-attr-title=\"{{vm.vari[0].LOTS}}\">{{vm.vari[0].LOTS}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.poDelivLots\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div class=\"equal-margin\">\r\n                                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:200px;\" ng-attr-title=\"{{vm.vari[0].PO_WITH_NO_DATE}}\">{{vm.vari[0].PO_WITH_NO_DATE}}</label> \r\n                                        <hr class=\"sqm-hr\">\r\n                                    </div>\r\n                                    <div> \r\n                                        <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.poNullDateOntime\" value=\"F\" ng-attr-title=\"{{vm.vari[0].IGNORE_BLANK_DATES}}\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].IGNORE_BLANK_DATES}}\">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>\r\n                                    </div>\r\n                                    <div>  \r\n                                        <input type=\"radio\" class=\"sqm-radio\" ng-model=\"vm.poNullDateOntime\" value=\"T\" ng-attr-title=\"{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}\" ng-disabled=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                        <label ng-attr-title=\"{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}\">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>\r\n                                    </div>                                 \r\n                                </div>\r\n                            </div>    \r\n                        </div>\r\n                        <div class=\"col-sm-7 col-md-7\">\r\n                            <div class=\"equal-margin\">\r\n                                <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:140px;\" ng-attr-title=\"{{vm.vari[0].DELIVERY_WINDOW}}\">{{vm.vari[0].DELIVERY_WINDOW}}</label>\r\n                                <hr class=\"sqm-hr\">\r\n                            </div>\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div>\r\n                                        <label class=\"wrap-lablel\" style=\"width:140px;\" ng-attr-title=\"{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}\">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.poEarlyShipDays\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                                </div> \r\n                                <div class=\"col-sm-6 col-md-6\">\r\n                                    <div>\r\n                                        <label class=\"wrap-lablel\" style=\"width:100px;\" ng-attr-title=\"{{vm.vari[0].ALLOWABLE_LATE}}\">{{vm.vari[0].ALLOWABLE_LATE}}</label>\r\n                                        <input type=\"number\" class=\"form-control\" ng-model=\"vm.poLateShipDays\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                                    </div>\r\n                            </div> \r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-1 col-md-3\"> </div>\r\n                            <div class=\"col-sm-11 col-md-9\">\r\n                                <div class=\"equal-margin\">\r\n                                    <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:100px;\" ng-attr-title=\"{{vm.vari[0].SCALE_FACTOR}}\">{{vm.vari[0].SCALE_FACTOR}}</label>\r\n                                    <hr class=\"sqm-hr\">\r\n                                </div>\r\n                            <tipgrid gridcontainer=\"vm.poDeliveryGridContainer\" gridconfig=\"vm.poDeliveryGridConfig\" results=\"vm.poDeliveryScaleData\" gridcanedit=\"vm.poScaleGridCanEdit\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'reporting')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'qualitative')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>         \r\n        </div>\r\n\r\n        <div id=\"qualitative\" class=\"tabcontent white-bk\">\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-6 col-md-6\">\r\n                    <div class=\"equal-margin\">\r\n                        <label class=\"sr-cat-header-fontsize wrap-lablel\" style=\"width:210px;\" ng-attr-title=\"{{vm.vari[0].QUALITATIVE_ANALYSIS_SETUP}}\">{{vm.vari[0].QUALITATIVE_ANALYSIS_SETUP}}</label>\r\n                        <hr class=\"sqm-hr\">\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-1 col-md-2\"></div>\r\n                        <div class=\"col-sm-11 col-md-10\">\r\n                            <tipgrid gridcontainer=\"vm.qicWeightsGridContainer\" gridconfig=\"vm.qicWeightsGridConfig\" results=\"vm.qicWeightsData\" gridcanedit=\"vm.qicWeightsGridCanEdit\"></tipgrid>\r\n                        </div>\r\n                    </div>\r\n                    <div style=\"float:right\" class=\"equal-margin\">\r\n                            <label class=\"wrap-lablel\" style=\"width:40px;\" ng-attr-title=\"{{vm.vari[0].TOTAL}}\">{{vm.vari[0].TOTAL}}</label>\r\n                            <input type=\"text\" class=\"form-control uppercase\" ng-model=\"vm.qiTotal\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.updateField()\">\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <a href=\"#\" onclick=\"openTab(event, 'po')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-left\"></span>\r\n                    </a>\r\n                    <a href=\"#\" onclick=\"openTab(event, 'comments')\">\r\n                        <span class=\"glyphicon glyphicon-chevron-right\"></span>\r\n                    </a>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div id=\"comments\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n            <div class=\"row\">\r\n                <div class=\"col-md-7 col-sm-12\">\r\n                    <label class=\"wrap-lablel\" style=\"width:80px;\" ng-attr-title=\"{{vm.vari[0].COMMENTS}}\">{{vm.vari[0].COMMENTS}}</label>\r\n                    <textarea id=\"\" class=\"form-control\" rows=\"6\" ng-model=\"vm.comment\" placeholder=\"{{vm.vari[0].ENTER_COMMENTS}}\" ng-readonly=\"vm.isSrSetupReadOnly\" ng-change=\"vm.commentUpdated()\"></textarea>\r\n                    <attachmentbar class=\"dropdown\" settings=\"vm.commentAttachSettings\" save-parent=\"vm.saveCommentAttachments(attachmentGrp)\"></attachmentbar>\r\n                </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-md-offset-11 col-md-1 col-sm-12\">\r\n                    <button class=\"btn btn-primary btn-md\" ng-click=\"vm.isSrSetupReadOnly || vm.validateAndSaveSrCategory()\" ng-attr-title=\"{{vm.vari[0].SAVE}}\">{{vm.vari[0].SAVE}}</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n       \r\n    <div id=\"history\" class=\"tabcontent white-bk\">\r\n        <div class=\"row equal-margin\">   \r\n            <div class=\"col-md-12 col-sm-12\">\r\n                <tipgrid gridcontainer=\"vm.historyGridContainer\" gridconfig=\"vm.historyGridConfig\" results=\"vm.historyGridData\" gridcanedit=\"vm.historyGridCanEdit\"></tipgrid>\r\n            </div>\r\n        </div>\r\n        <div class=\"row equal-margin\">\r\n            <div class=\"col-md-12 col-sm-12\">\r\n                <label class=\"wrap-lablel\" style=\"width:80px;\" ng-attr-title=\"{{vm.vari[0].COMMENTS}}\"> {{vm.vari[0].COMMENTS}}</label>\r\n                <textarea id=\"\" class=\"form-control\" rows=\"6\" ng-model=\"vm.historyCommentsData\" readonly></textarea>\r\n                <attachmentbar class=\"dropdown\" settings=\"vm.historyAttachSettings\" save-parent=\"vm.element.attachmentSaveEvent(attachmentGrp)\"></attachmentbar>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <div id=\"list\" class=\"tabcontent white-bk\" style=\"padding:20px\">\r\n        <button class=\"btn btn-default btn-md\" style=\"float:right;margin: 20px 0\" ng-attr-title=\"{{ vm.vari[0].SAVE_CONFIGURATION}}\">{{ vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n        <div class=\"row equal-margin\">   \r\n            <div class=\"col-md-12 col-sm-12\">\r\n                <tipgrid gridcontainer=\"vm.categoryListGridContainer\" gridconfig=\"vm.categoryListGridConfig\" results=\"vm.categoryListGridData\" gridcanedit=\"vm.categoryListgridCanEdit\"></tipgrid>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n</div>\r\n\r\n<!-- Modal -->\r\n\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Duplicate category warning model -->\r\n<div class=\"modal\" id=\"dupplicateCategotyModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.dupplicateCategotWarningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.loadCategoryInfo()\" ng-attr-title=\"{{vm.vari[0].YES }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].YES }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].NO }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].NO }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Save reminder model -->\r\n<div class=\"modal\" id=\"SrCatUpdateWarningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.UpdateWarningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-click=\"vm.donotUpdateSrCat()\" ng-attr-title=\"{{vm.vari[0].NO }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].NO }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.validateAndSaveSrCategory()\" ng-attr-title=\"{{vm.vari[0].YES }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].YES }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Skiplot update failed warning model -->\r\n<div class=\"modal\" id=\"skiplotWarningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.acceptSkiplotWarning()\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Confirm UpdatePnCertSrSetup on skiplot processing model -->\r\n<div class=\"modal\" id=\"updatePnCertWarning\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.updatePnCertWarning}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.saveSrCategory()\" ng-attr-title=\"{{vm.vari[0].YES }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].YES }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.donotUpdatePnCert()\" ng-attr-title=\"{{vm.vari[0].NO }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].NO }}</div></button>\r\n           </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
@@ -33602,7 +33630,7 @@ $__System.register('100', ['3', '4', '5', '12', '13', '17', '23', '24', 'f8'], f
                         if (this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary) {
                             isValid = isValid ? false : isValid;
                         }
-                        if (this.lookUpUIElementById["siteCode"].isRequired && !this.caRecord.siteCode) {
+                        if (this.lookUpUIElementById["siteCode"].isRequired && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.caRecord.siteCode) {
                             isValid = isValid ? false : isValid;
                         }
                         if (this.lookUpUIElementById["caPo"].isRequired && !this.caRecord.caPo) {
@@ -33656,6 +33684,7 @@ $__System.register('100', ['3', '4', '5', '12', '13', '17', '23', '24', 'f8'], f
                             this.lookUpUIElementById["releaseNum"].isRequired = caType.poNumberValidate === 'V' && caType.lockPoFld !== 'T' ? true : false;
                         }
                         this.lookUpUIElementById["caSupplier"].isRequired = true;
+                        this.lookUpUIElementById["siteCode"].isRequired = false;
                         if (this.lookUpUIElementById["siteCode"] && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
                             this.lookUpUIElementById["siteCode"].isRequired = true;
                         }
@@ -34048,75 +34077,7 @@ $__System.register('102', ['3', '4', '5'], function (_export) {
     };
 });
 
-(function() {
-var define = $__System.amdDefine;
-define("103", [], function() {
-  return "<!-- Supplier Find Form -->\r\n<div class=\"modal\" id=\"supplierQuery\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 90px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.lang.FIND_SUPPLIER_NUMBER}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n                    <li id=\"findSupplierQueryTab\" role=\"presentation\" class=\"tablinks active\" onclick=\"openTab(event, 'findSupplierQuery')\">\r\n                        <a id=\"tab_1\" ng-attr-title=\"{{vm.lang.GENERAL}}\" class=\"inner_tab wrap-lablel \" aria-controls=\"\">\r\n                            {{vm.lang.QUERY}}\r\n                        </a>\r\n                    </li>\r\n                    <li id=\"findSupplierQueryResultTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'findSupplierQueryResult')\">\r\n                        <a id=\"tab_2\" ng-attr-title=\"{{vm.lang.GENERAL}}\" class=\"inner_tab wrap-lablel \" aria-controls=\"\">\r\n                            {{vm.lang.LIST}}\r\n                        </a>\r\n                    </li>\r\n                </ul>\r\n                <div id=\"findSupplierQuery\" class=\"tabcontent white-bk\" style=\"display: block;\">\r\n                    <div class=\"row\">\r\n                        <div class=\"pull-right\">\r\n                            <button type=\"button\" class=\"btn btn-default\" ng-attr-title=\"{{vm.lang.CLEAR}}\" ng-click=\"vm.clearFields()\" >{{vm.lang.CLEAR }}</button>\r\n                            <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.lang.CANCEL}}\">{{vm.lang.CANCEL }}</button>\r\n                            <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.findSuppliers()\" ng-attr-title=\"{{vm.lang.QUERY}}\">{{vm.lang.QUERY }}</button>\r\n                        </div>\r\n                    </div>\r\n                    </br>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SM_SUPPLIER}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.supplier\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SITE_CODE}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.siteCode\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SUPPLIER_NAME }}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.supplierName\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SUPPLIER_NAME_2 }}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.supplierName2\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SR_CATEGORY}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.srCategory\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.CITY}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.city\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.STATE}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.state\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.PURCHASING_CONTACT}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.purchasingContact\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.QUALITY_CONTACT}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.qualityContact\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SM_SUPPLIER_TYPE}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.supplierType\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.DATE_LAST_SURVEYED_FROM }}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"date\" class=\"form-control input-sm \" ng-model=\"vm.findForm.dateLastSurvayedFrom\" />\r\n                        </div>\r\n                        <div class=\"col-sm-1\">\r\n                            <label for=\"routeCode\">{{vm.lang.DATE_LAST_SURVEYED_TO }}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"date\" class=\"form-control input-sm \" ng-model=\"vm.findForm.dateLastSurvayedTo\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.CERTIFIED}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"checkbox\" class=\"input-sm \" ng-model=\"vm.findForm.certified\" ng-true-value=\"'T'\" ng-false-value=\"'F'\"/>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.MRP_STATUS}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.mrpStatus\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY }}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"checkbox\" class=\" input-sm \" ng-model=\"vm.findForm.mfgOnly\" ng-true-value=\"'T'\" ng-false-value=\"'F'\"/>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.PARENT_SUPPLIER_ID}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.parentSupplierId\" />\r\n                        </div>\r\n                    </div>                    \r\n                </div>\r\n                <div id=\"findSupplierQueryResult\" class=\"tabcontent white-bk\">\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-offset-8 col-sm-4\">\r\n                            <button class=\"btn btn-default \" type=\"button\" data-dismiss=\"modal\" ng-click=\"vm.supplierGridClickCancel()\" ng-attr-title=\"{{vm.lang.CANCEL }}\"><div class=\"fixed-length\" style=\"width: 60px;\">{{vm.lang.CANCEL }} </div></button>                \r\n                            <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.supplierGridClickOK()\" ng-attr-title=\"{{vm.lang.OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.lang.OK }}</div></button>                            \r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-12\">\r\n                            <tipgrid gridcontainer=\"vm.supplierListGridContainer\" gridconfig=\"vm.supplierListGridConfig\" results=\"vm.supplierListGridData\"></tipgrid>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n";
-});
-
-})();
-$__System.register('104', ['20', '24', '28', '55', '103', 'a', '1b', '1c', '1d'], function (_export) {
-	'use strict';
-	var controller, template, angular, jQuery, Globalize, supplierFindFormComponent;
-	return {
-		setters: [function (_2) {}, function (_5) {
-			controller = _5['default'];
-		}, function (_) {}, function (_3) {}, function (_4) {
-			template = _4['default'];
-		}, function (_a) {
-			angular = _a['default'];
-		}, function (_b) {}, function (_c) {
-			jQuery = _c;
-		}, function (_d) {
-			Globalize = _d;
-		}],
-		execute: function () {
-			supplierFindFormComponent = function supplierFindFormComponent() {
-				return {
-					template: template,
-					controller: controller,
-					restrict: 'E',
-					controllerAs: 'vm',
-					scope: {
-						lang: '=',
-						fieldname: '=',
-						pagescope: '='
-					},
-					bindToController: true
-				};
-			};
-
-			_export('default', supplierFindFormComponent);
-		}
-	};
-});
-
-$__System.register('2c', ['20', '104', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
-    'use strict';
-    var supplierFindFormComponent, angular, jQuery, Globalize, dx, Grid, supplierFindFormModule;
-    return {
-        setters: [function (_) {}, function (_2) {
-            supplierFindFormComponent = _2['default'];
-        }, function (_a) {
-            angular = _a['default'];
-        }, function (_b) {}, function (_c) {
-            jQuery = _c;
-        }, function (_d) {
-            Globalize = _d;
-        }, function (_e) {
-            dx = _e;
-        }, function (_f) {
-            Grid = _f['default'];
-        }],
-        execute: function () {
-            supplierFindFormModule = angular.module('supplierfindform', ['ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar']).directive('tipsupplierfindform', supplierFindFormComponent);
-
-            _export('default', supplierFindFormModule);
-        }
-    };
-});
-
-$__System.register('105', ['20', '28', '29', '101', '102', 'a', '1b', '1c', '1d', '1e', '1f', '2b', '2a', '2c'], function (_export) {
+$__System.register('103', ['20', '28', '29', '101', '102', 'a', '1b', '1c', '1d', '1e', '1f', '2b', '2a', '2c'], function (_export) {
     'use strict';
     var TipAdminUIDrawer, caIdentificationComponent, caIdentificationService, angular, jQuery, Globalize, dx, Grid, ReassigneeFindForm, TipqaUi, SupplierFindForm, caIdentification;
     return {
@@ -34165,12 +34126,12 @@ $__System.register('105', ['20', '28', '29', '101', '102', 'a', '1b', '1c', '1d'
 
 (function() {
 var define = $__System.amdDefine;
-define("106", [], function() {
+define("104", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"CACauseParentId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickCancel()\" ng-disabled=\"vm.isCaViewOnly\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsAdminDrawerView\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsSubTierSupplierView\" ng-model=\"vm.subTierSupplierView\">\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.subTierSupplierView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCauseDescriptionView\" ng-model=\"vm.causeDescriptionView\">\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.causeDescriptionView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCorrectiveActionDescView\" ng-model=\"vm.correctiveActionDescView\">\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.correctiveActionDescView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsPreventiveActionDescView\" ng-model=\"vm.preventiveActionDescView\">\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.preventiveActionDescView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsRootCauseView\" ng-model=\"vm.rootCauseView\" ng-if=\"vm.caDomainData.caTypes.typeStyle === 'T'\">\r\n            <b><span ng-if=\"vm.caIdentificationData.caTypes.typeStyle === 'T'\">D4 </span>{{vm.vari[0].ROOT_CAUSE_ANALYSIS}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.rootCauseView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsPermanentView\" ng-model=\"vm.permanentView\" ng-if=\"vm.caDomainData.caTypes.typeStyle === 'T'\">\r\n            <b><span ng-if=\"vm.caIdentificationData.caTypes.typeStyle === 'T'\">D5 </span>{{vm.vari[0].CORRECTIVE_ACTION}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.permanentView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n          <div class=\"fixed-footer-button\" ng-show=\"!vm.isCaViewOnly\">\r\n           <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-if=\"!vm.isCaViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignCaPrompt()\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>   \r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.openTaskPlanning()\" ng-if=\"vm.caType.disableTaskPlan == 'F' && !vm.isCaViewOnly\" ng-disabled=\"vm.caLineItem.detailTaskPlanReq == 'F'\">{{vm.vari[0].TASK_PLANNING}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-if=\"vm.caPwadmin.allowProcWca == 'T' && !vm.isCaViewOnly\">{{vm.vari[0].PROCESS}}</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isCaViewOnly && !vm.isFromCaUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignCaPrompt()\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromCaUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Supplier Find Form -->\r\n<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>";
 });
 
 })();
-$__System.register('107', ['3', '4', '5', '12', '13', '17', '23', '3e', 'f8'], function (_export) {
+$__System.register('105', ['3', '4', '5', '12', '13', '17', '23', '3e', 'f8'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, openReassignModal, openPersonApprovalGroupModal, _Object$keys, CorrectiveActionController, caCauseCorrectiveActionController;
 
     return {
@@ -35412,7 +35373,7 @@ $__System.register('107', ['3', '4', '5', '12', '13', '17', '23', '3e', 'f8'], f
     };
 });
 
-$__System.register('108', ['106', '107'], function (_export) {
+$__System.register('106', ['104', '105'], function (_export) {
 	'use strict';
 	var template, controller, caCauseCorrectiveActionComponent;
 	return {
@@ -35438,7 +35399,7 @@ $__System.register('108', ['106', '107'], function (_export) {
 	};
 });
 
-$__System.register('109', ['3', '4', '5'], function (_export) {
+$__System.register('107', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, caCauseCorrectiveActionService;
 
     return {
@@ -35490,7 +35451,7 @@ $__System.register('109', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('10a', ['20', '108', '109', 'a', '1b', '1c', '1d', '1e', '1f', '2b'], function (_export) {
+$__System.register('108', ['20', '106', '107', 'a', '1b', '1c', '1d', '1e', '1f', '2b'], function (_export) {
     'use strict';
     var caCauseCorrectiveActionComponent, caCauseCorrectiveActionService, angular, jQuery, Globalize, dx, Grid, ReassigneeFindForm, caCauseCorrectiveAction;
     return {
@@ -35528,12 +35489,12 @@ $__System.register('10a', ['20', '108', '109', 'a', '1b', '1c', '1d', '1e', '1f'
 
 (function() {
 var define = $__System.amdDefine;
-define("10b", [], function() {
+define("109", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"CAClosureParentId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickCancel()\" ng-disabled=\"vm.isCaViewOnly\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsAdminDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsTeamRecognitionView\" ng-model=\"vm.teamRecognitionView\" ng-if=\"vm.caType.typeStyle === 'T'\">\r\n             <b>{{vm.vari[0].D8_TEAM_RECOGNITION}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.teamRecognitionView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isCaViewOnly\">\r\n            <div class=\"div-display-inline\" ng-if=\"!vm.isCaViewOnly\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-if=\"!vm.isCaViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignCaPrompt()\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\" ng-if=\"!vm.isCaViewOnly\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-if=\"vm.caPwadmin.allowProcWcl == 'T' && !vm.isCaViewOnly\">{{vm.vari[0].PROCESS}}</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isCaViewOnly && !vm.isFromCaUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignCaPrompt()\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromCaUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>";
 });
 
 })();
-$__System.register('10c', ['3', '4', '5', '12', '13', '17', '23', '3e', 'f8'], function (_export) {
+$__System.register('10a', ['3', '4', '5', '12', '13', '17', '23', '3e', 'f8'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, openReassignModal, _Object$keys, CorrectiveActionController, CaClosureController;
 
     return {
@@ -36274,14 +36235,14 @@ $__System.register('10c', ['3', '4', '5', '12', '13', '17', '23', '3e', 'f8'], f
     };
 });
 
-$__System.register('10d', ['10b', '10c'], function (_export) {
+$__System.register('10b', ['109', '10a'], function (_export) {
 	'use strict';
 	var template, controller, caClosureComponent;
 	return {
-		setters: [function (_b) {
-			template = _b['default'];
-		}, function (_c) {
-			controller = _c['default'];
+		setters: [function (_) {
+			template = _['default'];
+		}, function (_a) {
+			controller = _a['default'];
 		}],
 		execute: function () {
 			caClosureComponent = function caClosureComponent() {
@@ -36300,7 +36261,7 @@ $__System.register('10d', ['10b', '10c'], function (_export) {
 	};
 });
 
-$__System.register('10e', ['3', '4', '5'], function (_export) {
+$__System.register('10c', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, caClosureService;
 
     return {
@@ -36352,7 +36313,7 @@ $__System.register('10e', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('10f', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '10d', '10e', '2b'], function (_export) {
+$__System.register('10d', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '10b', '10c', '2b'], function (_export) {
     'use strict';
     var angular, jQuery, Globalize, dx, Grid, caClosureComponent, caClosureService, ReassigneeFindForm, caClosure;
     return {
@@ -36366,12 +36327,12 @@ $__System.register('10f', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '10d', '10e'
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_d2) {
-            caClosureComponent = _d2['default'];
-        }, function (_e2) {
-            caClosureService = _e2['default'];
         }, function (_b2) {
-            ReassigneeFindForm = _b2['default'];
+            caClosureComponent = _b2['default'];
+        }, function (_c2) {
+            caClosureService = _c2['default'];
+        }, function (_b3) {
+            ReassigneeFindForm = _b3['default'];
         }],
         execute: function () {
             caClosure = angular.module('caClosure', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform']).config(function ($stateProvider, $urlRouterProvider) {
@@ -36390,12 +36351,12 @@ $__System.register('10f', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '10d', '10e'
 
 (function() {
 var define = $__System.amdDefine;
-define("110", [], function() {
+define("10e", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"CADiscrepancyParentId\" class=\"white-bk\">\r\n         <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isCaViewOnly\" ng-click=\"vm.clickAdd()\">\r\n                    <span class=\"glyphicon glyphicon-plus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isCaViewOnly\" ng-click=\"vm.clickDelete()\">\r\n                    <span class=\"glyphicon glyphicon-minus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickCancel()\" ng-disabled=\"vm.isCaViewOnly\"> \r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsAdminDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsGeneralView\" ng-model=\"vm.generalView\">\r\n            <b>{{vm.vari[0].GENERAL}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.generalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsResponseActionView\" ng-model=\"vm.responseActionView\" ng-if=\"vm.caIdentificationData.caTypes.emergencyResponse == 'T'\" >\r\n             <b><span ng-if=\"vm.caIdentificationData.caTypes.typeStyle === 'T'\">D0 </span>{{vm.vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.responseActionView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsContainmentActionView\" ng-model=\"vm.containmentActionView\" ng-if=\"vm.caIdentificationData.caTypes.containment == 'T'\">\r\n            <b><span ng-if=\"vm.caIdentificationData.caTypes.typeStyle === 'T'\">D3 </span>{{vm.vari[0].CONTAINMENT_ACTION}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.containmentActionView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsRiskAssessmentView\" ng-model=\"vm.riskAssessmentView\" ng-if=\"vm.caIdentificationData.caTypes.useRiskAssessment == 'T'\">\r\n            <b>{{vm.vari[0].RISK_ASSESSMENT}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.riskAssessmentView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isCaViewOnly\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-if=\"!vm.isCaViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.showStandardText()\" ng-if=\"!vm.isCaViewOnly\">{{vm.vari[0].STANDARD_TEXT}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignCaPrompt()\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>   \r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-if=\"vm.caPwadmin.allowProcNew == 'T' && !vm.isCaViewOnly\">{{vm.vari[0].PROCESS}}</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isCaViewOnly && !vm.isFromCaUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignCaPrompt()\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromCaUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Standard Text Modal -->\r\n<div class=\"modal fade\" id=\"standardTextSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" >\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].STANDARD_TEXT}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.standardTextGridContainer\" gridconfig=\"vm.standardTextGridConfig\" results=\"vm.standardTextGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n \r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <textarea class=\"form-control form-control-static\" resize=\"none\" rows=\"4\" readonly ng-model=\"vm.standardTextModalValue\"></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar class=\"dropup\" settings=\"vm.standardTextAttachSettings\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">Cancel</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.appendStandardText()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>";
 });
 
 })();
-$__System.register('111', ['3', '4', '5', '12', '13', '17', '23', '3e', 'f8'], function (_export) {
+$__System.register('10f', ['3', '4', '5', '12', '13', '17', '23', '3e', 'f8'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, openReassignModal, _Object$keys, CorrectiveActionController, caDiscrepancyController;
 
     return {
@@ -37866,14 +37827,14 @@ $__System.register('111', ['3', '4', '5', '12', '13', '17', '23', '3e', 'f8'], f
     };
 });
 
-$__System.register('112', ['110', '111'], function (_export) {
+$__System.register('110', ['10e', '10f'], function (_export) {
 	'use strict';
 	var template, controller, caDiscrepancyComponent;
 	return {
-		setters: [function (_) {
-			template = _['default'];
-		}, function (_2) {
-			controller = _2['default'];
+		setters: [function (_e) {
+			template = _e['default'];
+		}, function (_f) {
+			controller = _f['default'];
 		}],
 		execute: function () {
 			caDiscrepancyComponent = function caDiscrepancyComponent() {
@@ -37892,7 +37853,7 @@ $__System.register('112', ['110', '111'], function (_export) {
 	};
 });
 
-$__System.register('113', ['3', '4', '5'], function (_export) {
+$__System.register('111', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, caDiscrepancyService;
 
     return {
@@ -37972,7 +37933,7 @@ $__System.register('113', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('114', ['20', '112', '113', 'a', '1b', '1c', '1d', '1e', '1f', '2b'], function (_export) {
+$__System.register('112', ['20', '110', '111', 'a', '1b', '1c', '1d', '1e', '1f', '2b'], function (_export) {
     'use strict';
     var caDiscrepancyComponent, caDiscrepancyService, angular, jQuery, Globalize, dx, Grid, ReassigneeFindForm, caDiscrepancy;
     return {
@@ -38010,12 +37971,12 @@ $__System.register('114', ['20', '112', '113', 'a', '1b', '1c', '1d', '1e', '1f'
 
 (function() {
 var define = $__System.amdDefine;
-define("115", [], function() {
+define("113", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_approvals\">\r\n    <div id=\"\" class=\"white-bk\">\r\n        <div>\r\n            <tipgrid \r\n                gridcontainer= \"vm.caApprovalsGridContainer\" \r\n                gridconfig= \"vm.caApprovalsGridConfig\" \r\n                results= \"vm.caApprovalsGridData\" \r\n                gridcanedit= \"vm.caApprovalsgridCanEdit\"\r\n                stategenericname= \"vm.caListConfigGenericName\"\r\n                selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.caListGridContainer]\" \r\n                lang= \"vm.vari[0]\"\r\n                securitygroups= \"vm.securityGroups\"\r\n                savestate= \"vm.saveGridConfigOkClick\"\r\n                deletestate= \"vm.onGridConfigDeleteClick\"\r\n                pagescope= \"vm\">\r\n            </tipgrid>\r\n        </div>\r\n        <br/>\r\n        <div>\r\n            <div class=\"row\">\r\n                    <div class=\"col-sm-12\" id=\"approvalsContainer\">\r\n                        <textarea id=\"instructionsMemo\" class=\"form-control textarea-smaller\" rows=\"3\" ng-model=\"vm.caIdentificationData.descriptionText\" ng-attr-title=\"{{vm.validations.resultRemarks.tooltip}}\" readonly></textarea>\r\n                    </div>\r\n            </div>\r\n            <div class=\"row\">\r\n                <div class=\"col-sm-12\">\r\n                    <attachmentbar  settings=\"vm.commentsAttachSettings\"></attachmentbar>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\">\r\n           <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-disabled=\"vm.caPwadmin.alwApprGroupAdd =='F' || vm.viewOnly\" ng-click=\"vm.addRequirement()\">{{vm.vari[0].ADD_REQUIREMENT}}</button>\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-disabled=\"vm.viewOnly || vm.caPwadmin.apprOverride == 'F'\" ng-click=\"vm.markNotAppli()\">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-disabled=\"vm.viewOnly\" ng-click=\"vm.markAsApprove()\">{{vm.vari[0].MARK_AS_APPROVED}}</button>\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-disabled=\"vm.viewOnly\" ng-click=\"vm.addMemoText()\">{{vm.vari[0].COMMENTS}}</button>         \r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Info model -->\r\n<div class=\"modal\" id=\"infoMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n        <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                    {{vm.infoMessage}}\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].YES }}\"><div class=\"fixed-length\"  ng-click=\"vm.yesMarkNotAppli()\" style=\"width: 30px;\">Yes</div></button>\r\n                    <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].NO }}\"><div class=\"fixed-length\" style=\"width: 30px;\">No</div></button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n</div>\r\n<!-- Change Approval model -->\r\n<div class=\"modal\" id=\"changeApprovalModel\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"container\" role=\"document\" style=\"margin-top: 160px;\">    \r\n        <div style=\"margin-top:50px;\" class=\"mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2\">                    \r\n            <div class=\"panel panel-info\" >\r\n                <div class=\"modal-header\" style=\"background-color:#3f4f62;\">\r\n                    <div class=\"modal-title text-center\" style=\"color:white;\">{{vm.vari[0].CHANGE_APPR}}</div>\r\n                </div>     \r\n                <div style=\"padding-top:30px\" class=\"panel-body\" >\r\n                    <div style=\"display:none\" class=\"alert alert-danger col-sm-12\"></div> \r\n                    <div>\r\n                        <label>You have not been authorized to mark approvals for this Login ID / Group. Mark as another user?</label>\r\n                    </div>     \r\n                <form  class=\"form-horizontal\" role=\"form\">       \r\n                    <div style=\"margin-bottom: 25px\" class=\"input-group\">\r\n                        <span class=\"input-group-addon\"><i class=\"glyphicon glyphicon-user\"></i></span>\r\n                        <input  type=\"text\" class=\"form-control\" ng-model=\"vm.ApprUserName\" name=\"username\" value=\"\" placeholder=\"username\">                                        \r\n                    </div>  \r\n                    <div style=\"margin-bottom: 25px\" class=\"input-group\">\r\n                        <span class=\"input-group-addon\"><i class=\"glyphicon glyphicon-lock\"></i></span>\r\n                        <input type=\"password\" class=\"form-control\" ng-model=\"vm.ApprPassword\" name=\"password\" placeholder=\"password\">\r\n                    </div> \r\n                    <div style=\"margin-top:10px\" class=\"form-group\">\r\n                        <!-- Button -->\r\n                        <div class=\"col-sm-12 controls\">\r\n                            <a href=\"#\" class=\"btn btn-success\" ng-click=\"vm.changeAppr()\" ng-attr-title=\"{{vm.vari[0].OK }}\">{{vm.vari[0].OK}}</a>\r\n                            <a href=\"#\" class=\"btn btn-primary\" ng-click=\"vm.apprModelClear()\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL}}\">{{vm.vari[0].CANCEL}}</a>\r\n                        </div>\r\n                    </div>\r\n                </form>     \r\n                </div>                     \r\n            </div>  \r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Approval model -->\r\n<div class=\"modal\" id=\"markAsApproval\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n        <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                        {{vm.markAsApprovalMsg}}\r\n                   <label></label>\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].YES }}\"><div class=\"fixed-length\"  ng-click=\"vm.yesMarkAsApproved()\" style=\"width: 30px;\">Yes</div></button>\r\n                    <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].NO }}\"><div class=\"fixed-length\" style=\"width: 30px;\">No</div></button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n</div>\r\n<!-- Warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n        <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                    {{vm.warningMessage}}\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK}}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK}}</div></button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n</div>\r\n<!-- ApprovalComments model -->\r\n<div class=\"modal\" id=\"approvalCommentsModel\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"container\" role=\"document\" style=\"margin-top: 160px;\">    \r\n        <div style=\"margin-top:50px;\" class=\"mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2\">                    \r\n            <div class=\"panel panel-info\" >\r\n                <div class=\"modal-header\" style=\"background-color:#3f4f62;\">\r\n                    <div class=\"modal-title text-center\" style=\"color:white;\">Approval Comments</div>\r\n                </div>     \r\n                <div style=\"padding-top:30px\" class=\"panel-body\" >\r\n                    <div style=\"display:none\" class=\"alert alert-danger col-sm-12\"></div>   \r\n                <form  class=\"form-horizontal\" role=\"form\">       \r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-12\">\r\n                            <textarea class=\"form-control textarea-smaller\" rows=\"3\" ng-model=\"vm.caIdentificationData.descriptionText\" ng-attr-title=\"{{vm.validations.resultRemarks.tooltip}}\"></textarea>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-12\">\r\n                            <attachmentbar  settings=\"vm.updatecommentsAttachSettings\" save-parent=\"vm.saveCommentAttachments(attachmentGrp)\"></attachmentbar>\r\n                        </div>\r\n                    </div>\r\n                    <div style=\"margin-top:10px\" class=\"form-group\">\r\n                        <!-- Button -->\r\n                        <div class=\"col-sm-12 controls\">\r\n                            <a href=\"#\" class=\"btn btn-primary\" ng-click=\"vm.clearComments()\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL}}\">{{vm.vari[0].CANCEL}}</a>\r\n                            <a href=\"#\" class=\"btn btn-success\" ng-click=\"vm.saveComments()\" ng-attr-title=\"{{vm.vari[0].OK }}\">{{vm.vari[0].OK}}</a>       \r\n                        </div>\r\n                    </div>\r\n                </form>     \r\n                </div>                     \r\n            </div>  \r\n        </div>\r\n    </div>\r\n</div>   \r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>";
 });
 
 })();
-$__System.register('116', ['3', '4', '5', '12', '13', '17', '23', 'f8'], function (_export) {
+$__System.register('114', ['3', '4', '5', '12', '13', '17', '23', 'f8'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, openPersonApprovalGroupModal, CorrectiveActionController, CaApprovalsController;
 
     return {
@@ -38636,7 +38597,7 @@ $__System.register('116', ['3', '4', '5', '12', '13', '17', '23', 'f8'], functio
     };
 });
 
-$__System.register('117', ['115', '116'], function (_export) {
+$__System.register('115', ['113', '114'], function (_export) {
 	'use strict';
 	var template, controller, caApprovalsComponent;
 	return {
@@ -38662,7 +38623,7 @@ $__System.register('117', ['115', '116'], function (_export) {
 	};
 });
 
-$__System.register('118', ['3', '4', '5'], function (_export) {
+$__System.register('116', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, caApprovalsService;
 
     return {
@@ -38784,7 +38745,7 @@ $__System.register('118', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('119', ['20', '117', '118', 'a', '1b', '1c', '1d', '1e', '1f', '2b'], function (_export) {
+$__System.register('117', ['20', '115', '116', 'a', '1b', '1c', '1d', '1e', '1f', '2b'], function (_export) {
     'use strict';
     var caApprovalsComponent, caApprovalsService, angular, jQuery, Globalize, dx, Grid, ReassigneeFindForm, caApprovals;
     return {
@@ -38822,12 +38783,12 @@ $__System.register('119', ['20', '117', '118', 'a', '1b', '1c', '1d', '1e', '1f'
 
 (function() {
 var define = $__System.amdDefine;
-define("11a", [], function() {
+define("118", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"CAFollowUpParentId\" class=\"white-bk\">\r\n        <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsAdminDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsFollowUpView\" ng-model=\"vm.followUpView\">\r\n            <b><span ng-if=\"vm.caType.typeStyle === 'T'\">D7 </span>{{vm.vari[0].FOLLOW_UP}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.followUpView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsReinspectionResultView\" ng-model=\"vm.reinspectionResultView\">\r\n             <b>{{vm.vari[0].REINSPECTION_RESULTS}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.reinspectionResultView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsEffectivityView\" ng-model=\"vm.effectivityView\">\r\n            <b>{{vm.vari[0].EFFECTIVITY}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.effectivityView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsD6PermanentCorrectiveView\" ng-model=\"vm.d6PermanentCorrectiveView\" ng-if=\"vm.caType.typeStyle === 'T' && vm.caType.effectiveness === 'T'\">\r\n            <b><span ng-if=\"vm.caType.typeStyle === 'T'\">D6 </span>{{vm.vari[0].CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.d6PermanentCorrectiveView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsD7EffectivenessView\" ng-model=\"vm.d7EffectivenessView\" ng-if=\"vm.caType.effectiveness === 'T'\">\r\n            <b><span ng-if=\"vm.caType.typeStyle === 'T'\">D7 </span>{{vm.vari[0].EFFECTIVENESS}}</b><br/><br/>\r\n            <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.d7EffectivenessView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"!vm.isCaViewOnly\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-if=\"!vm.isCaViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.clickCancel()\" ng-if=\"!vm.isCaViewOnly\">{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignCaPrompt()\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>   \r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.openTaskPlanning()\" ng-if=\"vm.caType.disableTaskPlan == 'F' && !vm.isCaViewOnly\" ng-disabled=\"!vm.hasTaskPlans\">{{vm.vari[0].TASK_PLANNING}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.process()\" ng-if=\"!vm.isCaViewOnly\">{{vm.vari[0].PROCESS}}</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isCaViewOnly && !vm.isFromCaUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.reassignCaPrompt()\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.isFromCaUIConfig\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\" >{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Reassign and Find Assignee model -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>";
 });
 
 })();
-$__System.register('11b', ['3', '4', '5', '12', '13', '17', '23', 'f8'], function (_export) {
+$__System.register('119', ['3', '4', '5', '12', '13', '17', '23', 'f8'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, openReassignModal, CorrectiveActionController, CaFollowUpController;
 
     return {
@@ -39809,14 +39770,14 @@ $__System.register('11b', ['3', '4', '5', '12', '13', '17', '23', 'f8'], functio
     };
 });
 
-$__System.register('11c', ['11a', '11b'], function (_export) {
+$__System.register('11a', ['118', '119'], function (_export) {
 	'use strict';
 	var template, controller, caFollowUpComponent;
 	return {
-		setters: [function (_a) {
-			template = _a['default'];
-		}, function (_b) {
-			controller = _b['default'];
+		setters: [function (_) {
+			template = _['default'];
+		}, function (_2) {
+			controller = _2['default'];
 		}],
 		execute: function () {
 			caFollowUpComponent = function caFollowUpComponent() {
@@ -39835,7 +39796,7 @@ $__System.register('11c', ['11a', '11b'], function (_export) {
 	};
 });
 
-$__System.register('11d', ['3', '4', '5'], function (_export) {
+$__System.register('11b', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, caFollowUpService;
 
     return {
@@ -39889,12 +39850,12 @@ $__System.register('11d', ['3', '4', '5'], function (_export) {
 
 (function() {
 var define = $__System.amdDefine;
-define("11e", [], function() {
+define("11c", [], function() {
   return "\r\n<!-- Reassign model -->\r\n<div class=\"modal\" id=\"reassignModel\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.lang.DOC_REASSIGNMENTS}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div ng-if=\"vm.userData.restrictSupplier && vm.loadContacts()\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-4 \"> \r\n                            <label ng-attr-title=\"{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}\"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-8 has-feedback\"> \r\n                            <select ng-model=\"vm.newWhoResp\" class=\"form-control\" ng-options=\"who.id as who.name for who in vm.defaultContacts\"></select>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div ng-if=\"!vm.userData.restrictSupplier\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-4 \"> \r\n                            <label ng-attr-title=\"{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}\"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-8 has-feedback\"> \r\n                            <input type=\"text\" class=\"form-control\" ng-model=\"vm.newWhoResp\" id=\"newAssignee\" ng-change=\"vm.validateAssignee()\"><span ng-click=\"vm.findAssignee()\" style=\"pointer-events: auto;cursor:pointer;left: calc(100% - 46px)\" class=\"form-control-feedback glyphicon glyphicon-search\"></span>\r\n                            <span ng-if=\"vm.errorShow\" style=\"color:red\">{{ vm.lang.INVALID_ASSIGNEE }}</span>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\" id=\"commentSection\">\r\n                    <div class=\"col-sm-12 \"> \r\n                        <div ng-attr-title=\"{{vm.lang.OK }}\" class=\"fixed-length\" style=\"width: 160px;\"> {{ vm.lang.ENTER_REASSIGNMENT_COMMENT }}</div>\r\n                        <textarea id=\"reassignCmntTextArea\" ng-model=\"vm.reassignComntText\" ng-change=\"vm.commentTextChanged()\" class=\"form-control\"></textarea>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\"  ng-attr-title=\"{{vm.lang.CANCEL }}\" ng-click=\"vm.reassignCmntCancelClick()\"><div class=\"fixed-length\" style=\"width: 55px;\">{{ vm.lang.CANCEL }}</div></button>                    \r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.lang.OK }}\" ng-disabled=\"!vm.isNewAssigneeValid\" ng-click=\"vm.reassignCmntOkClick()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.lang.OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n\r\n<!-- Find Assignee model -->\r\n<div class=\"modal\" id=\"findAssigneeModel\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\" style=\"height:605px\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.lang.VIEW_PERSON_APPR_GRP}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n                    <li id=\"findAssigneeQueryTab\" role=\"presentation\" class=\"tablinks active\" onclick=\"openTab(event, 'findAssigneeQuery')\">\r\n                        <a id=\"tab_1\" ng-attr-title=\"{{vm.lang.GENERAL}}\" class=\"inner_tab wrap-lablel \" aria-controls=\"\">\r\n                            {{vm.lang.QUERY}}\r\n                        </a>\r\n                    </li>\r\n                    <li id=\"findAssigneeQueryResultTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'findAssigneeQueryResult')\">\r\n                        <a id=\"tab_2\" ng-attr-title=\"{{vm.lang.GENERAL}}\" class=\"inner_tab wrap-lablel \" aria-controls=\"\">\r\n                            {{vm.lang.LIST}}\r\n                        </a>\r\n                    </li>\r\n                </ul>\r\n                <div id=\"findAssigneeQuery\" class=\"tabcontent white-bk\" style=\"display: block !important\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-4\">\r\n                            <label for=\"\">Search On :</label>\r\n                        </div>\r\n                        <div class=\"col-sm-offset-3 col-sm-5\" >\r\n                            <button type=\"button\" class=\"btn btn-default\" ng-attr-title=\"{{vm.lang.CLEAR}}\" ng-click=\"vm.clearFieldsForAssigneeFindForm()\" >{{vm.lang.CLEAR }}</button>\r\n                            <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.findAssigneeModalClickCancel()\" ng-attr-title=\"{{vm.lang.CANCEL}}\">{{vm.lang.CANCEL }}</button>                            \r\n                            <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.queryToFindAssignee()\" ng-attr-title=\"{{vm.lang.QUERY}}\">{{vm.lang.QUERY }}</button>    \r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-12\">\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-5 \"> \r\n                                    <label ng-attr-title=\"{{vm.lang.PERSON_APPR_GRP }}\" class=\"fixed-length\">\r\n                                        <input type=\"radio\"  ng-model=\"vm.searchBy\" value=\"personOrApprGroup\"> {{ vm.lang.PERSON_APPR_GRP }}\r\n                                    </label>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row \">\r\n                                <div class=\"col-sm-5 \"> \r\n                                    <label ng-attr-title=\"{{vm.lang.COMMODITY_CODE }}\" class=\"fixed-length\">\r\n                                        <input type=\"radio\"  ng-model=\"vm.searchBy\" value=\"commCode\"> {{ vm.lang.COMMODITY_CODE }}\r\n                                    </label>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-5 \"> \r\n                                    <label ng-attr-title=\"{{vm.lang.END_USE_PART_MODEL_NUM }}\" class=\"fixed-length\">\r\n                                        <input type=\"radio\"  ng-model=\"vm.searchBy\" value=\"endUsePartOrModelNum\"> {{ vm.lang.END_USE_PART_MODEL_NUM }}\r\n                                    </label>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-12 \" ng-if=\"vm.searchBy == 'personOrApprGroup'\"> \r\n                            <div class=\"row margin-btn-rows\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label ng-attr-title=\"{{vm.lang.LOGIN_ID }}\" class=\"fixed-length\">{{vm.lang.LOGIN_ID }}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">\r\n                                    <input type=\"text\" class=\"form-control\" ng-model=\"vm.assigneeFindForm.loginId\" >                                    \r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row margin-btn-rows \">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label ng-attr-title=\"{{vm.lang.APPROVAL_GROUP }}\" class=\"fixed-length\">{{vm.lang.APPROVAL_GROUP }}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">\r\n                                    <input type=\"text\" class=\"form-control uppercase\" ng-model=\"vm.assigneeFindForm.apprGrp\" >                                    \r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row margin-btn-rows\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label ng-attr-title=\"{{vm.lang.DESCRIPTION }}\" class=\"fixed-length\">{{vm.lang.DESCRIPTION }}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">\r\n                                    <input type=\"text\" class=\"form-control\" ng-model=\"vm.assigneeFindForm.description\" >                                    \r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row margin-btn-rows\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label ng-attr-title=\"{{vm.lang.DEPARTMENT_NUMBER }}\" class=\"fixed-length\">{{vm.lang.DEPARTMENT_NUMBER }}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">\r\n                                    <input type=\"text\" class=\"form-control\" ng-model=\"vm.assigneeFindForm.departmentNumber\" >                                    \r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row margin-btn-rows\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label ng-attr-title=\"{{vm.lang.FIRST_NAME }}\" class=\"fixed-length\">{{vm.lang.FIRST_NAME }}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">\r\n                                    <input type=\"text\" class=\"form-control\" ng-model=\"vm.assigneeFindForm.firstName\">                                    \r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row margin-btn-rows\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label ng-attr-title=\"{{vm.lang.LAST_NAME }}\" class=\"fixed-length\">{{vm.lang.LAST_NAME }}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">\r\n                                    <input type=\"text\" class=\"form-control\" ng-model=\"vm.assigneeFindForm.lastName\">                                    \r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row margin-btn-rows\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label ng-attr-title=\"{{vm.lang.EMAIL }}\" class=\"fixed-length\">{{vm.lang.EMAIL }}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">\r\n                                    <input type=\"text\" class=\"form-control\" ng-model=\"vm.assigneeFindForm.email\">                                    \r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"col-sm-12 \" ng-if=\"vm.searchBy == 'commCode'\"> \r\n                            <div class=\"row margin-btn-rows\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label ng-attr-title=\"{{vm.lang.COMMODITY_CODE }}\" class=\"fixed-length\">{{vm.lang.COMMODITY_CODE }}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">\r\n                                    <input type=\"text\" class=\"form-control\" ng-model=\"vm.assigneeFindForm.commodityCode\" >                                    \r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"col-sm-12 \" ng-if=\"vm.searchBy == 'endUsePartOrModelNum'\"> \r\n                            <div class=\"row margin-btn-rows\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label ng-attr-title=\"{{vm.lang.END_USE_PART_MODEL_NUM }}\" class=\"fixed-length\">{{vm.lang.END_USE_PART_MODEL_NUM }}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">\r\n                                    <input type=\"text\" class=\"form-control\" ng-model=\"vm.assigneeFindForm.endUsePartNum\" >                                    \r\n                                </div>\r\n                            </div>\r\n                            <div class=\"row margin-btn-rows\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label ng-attr-title=\"{{vm.lang.TITLE }}\" class=\"fixed-length\">{{vm.lang.TITLE }}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">\r\n                                    <input type=\"text\" class=\"form-control\" ng-model=\"vm.assigneeFindForm.title\" >                                    \r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div id=\"findAssigneeQueryResult\" class=\"tabcontent white-bk\">\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-offset-8 col-sm-4\">\r\n                            <button class=\"btn btn-default \" type=\"button\" ng-click=\"vm.findAssigneeModalClickCancel()\" ng-attr-title=\"{{vm.lang.CANCEL }}\"><div class=\"fixed-length\" style=\"width: 60px;\">{{vm.lang.CANCEL }} </div></button>                \r\n                            <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.assigneeGridClickOK()\" ng-attr-title=\"{{vm.lang.OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.lang.OK }}</div></button>                            \r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-12\">\r\n                            <tipgrid gridcontainer=\"vm.assigneeListGridContainer\" gridconfig=\"vm.assigneeListGridConfig\" results=\"vm.assigneeListGridData\"></tipgrid>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<div class=\"modal\" id=\"reassignWarn\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.lang.VIEW_PERSON_APPR_GRP}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n";
 });
 
 })();
-$__System.register('11f', ['20', '23', '28', '55', 'a', '1b', '1c', '1d', '11e'], function (_export) {
+$__System.register('11d', ['20', '23', '28', '55', 'a', '1b', '1c', '1d', '11c'], function (_export) {
 	'use strict';
 	var controller, angular, jQuery, Globalize, template, reassigneeFindFormComponent;
 	return {
@@ -39906,8 +39867,8 @@ $__System.register('11f', ['20', '23', '28', '55', 'a', '1b', '1c', '1d', '11e']
 			jQuery = _c;
 		}, function (_d) {
 			Globalize = _d;
-		}, function (_e) {
-			template = _e['default'];
+		}, function (_c2) {
+			template = _c2['default'];
 		}],
 		execute: function () {
 			reassigneeFindFormComponent = function reassigneeFindFormComponent() {
@@ -39929,7 +39890,7 @@ $__System.register('11f', ['20', '23', '28', '55', 'a', '1b', '1c', '1d', '11e']
 	};
 });
 
-$__System.register('2b', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '11f'], function (_export) {
+$__System.register('2b', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '11d'], function (_export) {
     'use strict';
     var angular, jQuery, Globalize, dx, Grid, reassigneeFindFormComponent, reassigneeFindFormModule;
     return {
@@ -39943,8 +39904,8 @@ $__System.register('2b', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '11f'], funct
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_f2) {
-            reassigneeFindFormComponent = _f2['default'];
+        }, function (_d2) {
+            reassigneeFindFormComponent = _d2['default'];
         }],
         execute: function () {
             reassigneeFindFormModule = angular.module('reassigneefindform', ['ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar']).directive('tipreassigneefindform', reassigneeFindFormComponent);
@@ -39954,7 +39915,7 @@ $__System.register('2b', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '11f'], funct
     };
 });
 
-$__System.register('120', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '11c', '11d', '2b'], function (_export) {
+$__System.register('11e', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '11a', '11b', '2b'], function (_export) {
     'use strict';
     var angular, jQuery, Globalize, dx, Grid, caFollowUpComponent, caFollowUpService, ReassigneeFindForm, caFollowUp;
     return {
@@ -39968,12 +39929,12 @@ $__System.register('120', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '11c', '11d'
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_c2) {
-            caFollowUpComponent = _c2['default'];
-        }, function (_d2) {
-            caFollowUpService = _d2['default'];
+        }, function (_a2) {
+            caFollowUpComponent = _a2['default'];
         }, function (_b2) {
-            ReassigneeFindForm = _b2['default'];
+            caFollowUpService = _b2['default'];
+        }, function (_b3) {
+            ReassigneeFindForm = _b3['default'];
         }],
         execute: function () {
             caFollowUp = angular.module('caFollowUp', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform']).config(function ($stateProvider, $urlRouterProvider) {
@@ -39992,12 +39953,12 @@ $__System.register('120', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '11c', '11d'
 
 (function() {
 var define = $__System.amdDefine;
-define("121", [], function() {
+define("11f", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"CAFollowUpParentId\" class=\"white-bk\">\r\n        <div class=\"tipitem margin-betn-divs\">\r\n            <tipgrid gridcontainer=\"vm.caTaskPlanGridContainer\" gridconfig=\"vm.caTaskPlanGridConfig\" results=\"vm.caTaskPlanGridData\" gridcanedit=\"vm.gridCanEdit\"></tipgrid>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\">\r\n            <div class=\"row\">\r\n                <div class=\"slimAttachmentBar col-md-6 col-sm-12\">\r\n                    <label class=\"wrap-lablel\" style=\"width:80px;\" ng-attr-title=\"{{vm.vari[0].CA_PA_DESCRIPTION}}\">{{vm.vari[0].CA_PA_DESCRIPTION}}</label>\r\n                    <textarea id=\"\" class=\"form-control\" rows=\"6\" ng-model=\"vm.taskPlanText\" ng-change=\"vm.updateTaskPlanText()\" ng-readonly=\"vm.caRecord.caStatus !== 'WCA'\"></textarea>\r\n                    <attachmentbar class=\"dropdown\" settings=\"vm.capaAttachSettings\" save-parent=\"vm.saveCapaAttachments(attachmentGrp)\"></attachmentbar>\r\n                </div>\r\n                <div class=\"slimAttachmentBar col-md-6 col-sm-12\">\r\n                    <label class=\"wrap-lablel\" style=\"width:80px;\" ng-attr-title=\"{{vm.vari[0].FOLLOW_UP_COMMENTS}}\">{{vm.vari[0].FOLLOW_UP_COMMENTS}}</label>\r\n                    <textarea id=\"\" class=\"form-control\" rows=\"6\" ng-model=\"vm.followupText\" ng-change=\"vm.updateFollowupText()\" ng-readonly=\"vm.caRecord.caStatus !== 'WFL' || !vm.canAddFollowupComments\"></textarea>\r\n                    <attachmentbar class=\"dropdown\" settings=\"vm.followUpAttachSettings\" save-parent=\"vm.saveFollowUpAttachments(attachmentGrp)\"></attachmentbar>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\">\r\n           <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveAndNavBack()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.cancelAndNavBack()\">{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-disabled=\"this.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit\" ng-click=\"vm.openCorrectiveActionCodeGrid()\">{{vm.vari[0].INSERT_TASK}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-disabled=\"this.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit\" ng-click=\"vm.openTaskPlanTemplatesGrid()\">{{vm.vari[0].TASK_PLAN_TEMPLATE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-disabled=\"this.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit\" ng-click=\"vm.deleteTasks()\">{{vm.vari[0].DELETE_TASKS}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.clickComplete()\" ng-disabled=\"!vm.canCompleteReopen\">Complete/Reopen</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Insert Task Model -->\r\n<div class=\"modal\" id=\"CategoryCodeSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">Please Select one or multiple Corrective Action Code</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.caCodesGridContainer\" gridconfig=\"vm.caCodesGridConfig\" results=\"vm.caCodesGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">Cancel</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.insertTaskByCaCodes()\">Insert</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div> \r\n<!-- Task plan templates model -->\r\n<div class=\"modal\" id=\"TaskPlanTemplateSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">Please Select task plan template</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.taskPlanTemplateUpperGridContainer\" gridconfig=\"vm.taskPlanTemplateUpperGridConfig\" results=\"vm.taskPlanTemplates\"></tipgrid>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.taskPlanTemplateLowerGridContainer\" gridconfig=\"vm.taskPlanTemplateLowerGridConfig\" results=\"vm.taskPlanTemplateLower\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">Cancel</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.insertTasksUsingTemplate()\">Insert</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div> \r\n";
 });
 
 })();
-$__System.register('122', ['3', '4', '5', '12', '13', '17', 'f8'], function (_export) {
+$__System.register('120', ['3', '4', '5', '12', '13', '17', 'f8'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, CorrectiveActionController, CaTaskPlanController;
 
     return {
@@ -40170,6 +40131,12 @@ $__System.register('122', ['3', '4', '5', '12', '13', '17', 'f8'], function (_ex
                             }
                             if (_this2.caPwadmin.allowTaskPlanSequence === "T") {
                                 _this2.initDragging(e.element, _this2);
+                            }
+                        };
+                        gridConfig['onEditorPreparing'] = function (e) {
+                            $log.info('onEditorPreparing', e);
+                            if (e.parentType == 'dataRow' && e.dataField == 'assignTo') {
+                                e.editorOptions.maxLength = 8;
                             }
                         };
                         gridConfig['onEditingStart'] = function (e) {
@@ -40687,14 +40654,14 @@ $__System.register('122', ['3', '4', '5', '12', '13', '17', 'f8'], function (_ex
     };
 });
 
-$__System.register('123', ['121', '122'], function (_export) {
+$__System.register('121', ['120', '11f'], function (_export) {
 	'use strict';
-	var template, controller, caTaskPlanComponent;
+	var controller, template, caTaskPlanComponent;
 	return {
 		setters: [function (_) {
-			template = _['default'];
-		}, function (_2) {
-			controller = _2['default'];
+			controller = _['default'];
+		}, function (_f) {
+			template = _f['default'];
 		}],
 		execute: function () {
 			caTaskPlanComponent = function caTaskPlanComponent() {
@@ -40713,7 +40680,7 @@ $__System.register('123', ['121', '122'], function (_export) {
 	};
 });
 
-$__System.register('124', ['3', '4', '5'], function (_export) {
+$__System.register('122', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, caTaskPlanService;
 
     return {
@@ -40903,7 +40870,7 @@ $__System.register('124', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('125', ['20', '123', '124', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('123', ['20', '121', '122', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var caTaskPlanComponent, caTaskPlanService, angular, jQuery, Globalize, dx, Grid, caTaskPlan;
     return {
@@ -40943,7 +40910,7 @@ $__System.register('125', ['20', '123', '124', 'a', '1b', '1c', '1d', '1e', '1f'
 
 (function() {
 var define = $__System.amdDefine;
-define("126", [], function() {
+define("124", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"\" class=\"white-bk\">\r\n         <tipgrid gridcontainer=\"vm.caTypeListGridContainerUI\" gridconfig=\"vm.caTypeListGridConfig\" results=\"vm.caTypeListGridData\"></tipgrid> \r\n    </div>\r\n</div>  ";
 });
 
@@ -41194,7 +41161,7 @@ $__System.register('f8', ['3', '4', '5', '12', '13', '4d'], function (_export) {
     };
 });
 
-$__System.register('127', ['3', '4', '5', '12', '13', '17', 'f8'], function (_export) {
+$__System.register('125', ['3', '4', '5', '12', '13', '17', 'f8'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, CorrectiveActionController, CaTypeListController;
 
     return {
@@ -41314,7 +41281,7 @@ $__System.register('127', ['3', '4', '5', '12', '13', '17', 'f8'], function (_ex
     };
 });
 
-$__System.register('128', ['126', '127'], function (_export) {
+$__System.register('126', ['124', '125'], function (_export) {
 	'use strict';
 	var template, controller, caTypeListComponent;
 	return {
@@ -41340,7 +41307,7 @@ $__System.register('128', ['126', '127'], function (_export) {
 	};
 });
 
-$__System.register('129', ['3', '4', '5'], function (_export) {
+$__System.register('127', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, CaTypeListService;
 
     return {
@@ -41411,7 +41378,7 @@ $__System.register('129', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('12a', ['20', '128', '129', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('128', ['20', '126', '127', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var caTypeListComponent, caTypeListService, angular, jQuery, Globalize, dx, Grid, caTypeList;
     return {
@@ -41445,7 +41412,7 @@ $__System.register('12a', ['20', '128', '129', 'a', '1b', '1c', '1d', '1e', '1f'
     };
 });
 
-$__System.register('12b', ['3', '4', '5', '6', '53'], function (_export) {
+$__System.register('129', ['3', '4', '5', '6', '53'], function (_export) {
     var $log, _createClass, _classCallCheck, _WeakMap, _Map, AP, CorrectiveActionDomain;
 
     return {
@@ -41584,24 +41551,27 @@ $__System.register('12b', ['3', '4', '5', '6', '53'], function (_export) {
     };
 });
 
-$__System.register('12c', ['20', '28', '55', '105', '114', '119', '120', '125', 'a', '1b', 'f9', '1c', '1d', '1e', 'fe', '10a', '10f', '12a', '12b'], function (_export) {
+$__System.register('12a', ['20', '28', '55', '103', '108', '112', '117', '123', '128', '129', 'a', '1b', 'f9', '1c', '1d', '1e', 'fe', '10d', '11e'], function (_export) {
+    /// import auditResult from './auditResult/auditResult';
     'use strict';
 
-    /// import auditResult from './auditResult/auditResult';
-
     /// import auditProcessService from './auditProcess.svc';
-    var caIdentification, caDiscrepancy, caApprovals, caFollowUp, caTaskPlan, angular, correctiveActionComponent, jQuery, Globalize, dx, caList, caCauseCorrectiveAction, caClosure, caTypeList, correctiveActionDomain, correctiveAction;
+    var caIdentification, caCauseCorrectiveAction, caDiscrepancy, caApprovals, caTaskPlan, caTypeList, correctiveActionDomain, angular, correctiveActionComponent, jQuery, Globalize, dx, caList, caClosure, caFollowUp, correctiveAction;
     return {
-        setters: [function (_2) {}, function (_) {}, function (_8) {}, function (_3) {
+        setters: [function (_2) {}, function (_) {}, function (_10) {}, function (_3) {
             caIdentification = _3['default'];
         }, function (_4) {
-            caDiscrepancy = _4['default'];
+            caCauseCorrectiveAction = _4['default'];
         }, function (_5) {
-            caApprovals = _5['default'];
+            caDiscrepancy = _5['default'];
         }, function (_6) {
-            caFollowUp = _6['default'];
+            caApprovals = _6['default'];
         }, function (_7) {
             caTaskPlan = _7['default'];
+        }, function (_8) {
+            caTypeList = _8['default'];
+        }, function (_9) {
+            correctiveActionDomain = _9['default'];
         }, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_f9) {
@@ -41614,14 +41584,10 @@ $__System.register('12c', ['20', '28', '55', '105', '114', '119', '120', '125', 
             dx = _e;
         }, function (_fe) {
             caList = _fe['default'];
-        }, function (_a2) {
-            caCauseCorrectiveAction = _a2['default'];
-        }, function (_f) {
-            caClosure = _f['default'];
-        }, function (_a3) {
-            caTypeList = _a3['default'];
-        }, function (_b2) {
-            correctiveActionDomain = _b2['default'];
+        }, function (_d2) {
+            caClosure = _d2['default'];
+        }, function (_e2) {
+            caFollowUp = _e2['default'];
         }],
         execute: function () {
             correctiveAction = angular.module('app.correctiveaction', ['ui.router', 'ui.bootstrap', caList.name, caIdentification.name, caCauseCorrectiveAction.name, caClosure.name, caDiscrepancy.name, caApprovals.name, caFollowUp.name, caTaskPlan.name, caTypeList.name]).config(function ($stateProvider, $urlRouterProvider) {
@@ -41643,12 +41609,12 @@ $__System.register('12c', ['20', '28', '55', '105', '114', '119', '120', '125', 
 
 (function() {
 var define = $__System.amdDefine;
-define("12d", [], function() {
+define("12b", [], function() {
   return "<div class=\"page-bar\">\r\n    <ul class=\"page-breadcrumb\">\r\n        <li>\r\n            <a ui-sref=\"app.wolist\">{{vm.vari[0].HOME}}</a>\r\n            <i class=\"fa fa-circle\"></i>\r\n        </li>\r\n        <li>\r\n            <a ui-sref=\"app.sourceinspection.sourcelist\">{{vm.vari[0].SOURCE_INSPECTION}}</a>\r\n        </li>\r\n    </ul>\r\n</div>\r\n\r\n<h4 class=\"header-contents\" style=\"margin: 0px;\">\r\n    <div class=\"hidden-xs\" style=\"display: inline-block;\">\r\n        <span><i class=\"glyphicon glyphicon-check\"></i></span>\r\n    </div>\r\n    <div class=\"hidden-xs\" style=\"display: inline-block;\" ng-attr-title=\"{{vm.vari[0].SEQENCE}}\">{{vm.vari[0].SEQENCE}} : &nbsp;</div>\r\n    <div class=\"blue-text\" style=\"max-width: 8em; display: inline-block;\" ng-attr-title=\"{{vm.receiverNum}}\">{{vm.receiverNum}}</div>\r\n    <div class=\"header-contents fixed-length\" style=\"display: inline-block;\">&ensp;|&ensp;</div>\r\n    <div class=\"hidden-xs\" style=\"display: inline-block;\" ng-attr-title=\"{{vm.vari[0].STATUS}}\">{{vm.vari[0].STATUS}} : &nbsp;</div>\r\n    <div class=\"blue-text\" style=\"max-width: 4em; display: inline-block;\" ng-attr-title=\"{{vm.vari[0][vm.inspStatus]}}\">{{vm.inspStatus}}</div>\r\n    <div class=\"header-contents fixed-length\" style=\"display: inline-block;\">&ensp;|&ensp;</div>\r\n    <div class=\"hidden-xs\" style=\"display: inline-block;\" ng-attr-title=\"{{vm.vari[0].ASSIGNED_TO}}\">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>\r\n    <div class=\"blue-text\" style=\"max-width: 8em; display: inline-block;\" ng-attr-title=\"{{vm.whoResp}}\">{{vm.whoResp}}</div>\r\n    <div class=\"hidden-xs\" style=\"display: inline-block;\">\r\n        <a class=\"open-detail\" data-toggle=\"collapse\" data-target=\".header-menu\"><i class=\"glyphicon glyphicon-th-list\"></i></a>\r\n    </div>\r\n</h4>\r\n<div class=\"header-menu detail-wrapper collapse\" style=\"margin-bottom: 10px;\">\r\n    <p>{{vm.vari[0].SEQENCE}} <span class=\"blue-text\">{{vm.receiverNum}}</span></p>\r\n    <p>{{vm.vari[0].STATUS}} <span class=\"blue-text\">{{vm.inspStatus}}</span></p>\r\n    <p>{{vm.vari[0].REVISED_BY}} <span class=\"blue-text\">{{vm.whoModified}}</span></p>\r\n    <p>{{vm.vari[0].INSPECTION_QTY}} <span class=\"blue-text\">{{vm.lotQty}}</span></p>\r\n</div>\r\n<div class=\"audit-process-wrapper\">\r\n    <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n        <li id=\"auditList\" role=\"presentation\"  ui-sref-active=\"active\" style=\"max-width:7em\">\r\n            <a id=\"tab_1\" ng-attr-title=\"{{vm.vari[0].LIST}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.sourceinspection.sourcelist\"\r\n                aria-controls=\"tab_disposition\" role=\"tab\">\r\n                {{vm.vari[0].LIST}}\r\n                </a>\r\n        </li>\r\n        <li id=\"auditIdentification\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\">\r\n            <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].AUDIT_IDENTIFICATION}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.sourceinspection.sourceidentification\"\r\n                aria-controls=\"tab_disposition\" role=\"tab\">\r\n                {{vm.vari[0].IDENTIFICATION}}\r\n                </a>\r\n        </li>\r\n        <li id=\"auditResults\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:8em\">\r\n            <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].AUDIT_RESULTS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.sourceinspection.sourceresults\"\r\n                aria-controls=\"tab_disposition\" role=\"tab\">\r\n                {{vm.vari[0].RESULTS}}\r\n                </a>\r\n        </li>\r\n    </ul>\r\n    <ui-view></ui-view>\r\n</div>";
 });
 
 })();
-$__System.register('12e', ['3', '4', '5', '12', '13', '12f'], function (_export) {
+$__System.register('12c', ['3', '4', '5', '12', '13', '12d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, SourceInspectionController, SourceInspectionStateController;
 
     return {
@@ -41662,8 +41628,8 @@ $__System.register('12e', ['3', '4', '5', '12', '13', '12f'], function (_export)
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_f) {
-            SourceInspectionController = _f['default'];
+        }, function (_d) {
+            SourceInspectionController = _d['default'];
         }],
         execute: function () {
 
@@ -41698,14 +41664,14 @@ $__System.register('12e', ['3', '4', '5', '12', '13', '12f'], function (_export)
     };
 });
 
-$__System.register('130', ['12d', '12e'], function (_export) {
+$__System.register('12e', ['12b', '12c'], function (_export) {
 	'use strict';
 	var template, controller, sourceInspectionComponent;
 	return {
-		setters: [function (_d) {
-			template = _d['default'];
-		}, function (_e) {
-			controller = _e['default'];
+		setters: [function (_b) {
+			template = _b['default'];
+		}, function (_c) {
+			controller = _c['default'];
 		}],
 		execute: function () {
 			sourceInspectionComponent = function sourceInspectionComponent() {
@@ -41726,215 +41692,12 @@ $__System.register('130', ['12d', '12e'], function (_export) {
 
 (function() {
 var define = $__System.amdDefine;
-define("131", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_list\">\r\n    <div id=\"\" class=\"white-bk\">\r\n        <div id=\"QueryParentId\" class=\"white-bk\">\r\n            <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n            <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>\r\n        </div>\r\n        <div id=\"SISurveyResultsParentId\" class=\"white-bk\"></div>\r\n        <div class=\"tipitem margin-betn-divs-no-border\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n    </div>    \r\n    <div id=\"\" class=\"white-bk\">\r\n        <tipgrid \r\n            gridcontainer=\"vm.sourceListGridContainer\" \r\n            gridconfig=\"vm.sourceListGridConfig\" \r\n            results=\"vm.siListGridData\" \r\n            gridcanedit=\"vm.sourceListgridCanEdit\"\r\n            stategenericname= \"vm.sourceListGenericName\"\r\n            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.sourceListGridContainer]\" \r\n            lang= \"vm.vari[0]\"\r\n            securitygroups= \"vm.securityGroups\"\r\n            savestate= \"vm.saveGridConfigOkClick\"\r\n            deletestate= \"vm.onGridConfigDeleteClick\"\r\n            pagescope= \"vm\">\r\n        </tipgrid>\r\n        <div class=\"fixed-footer-button\">\r\n           <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.createSI()\" ng-show=\"vm.siUserAuth.recordSourceInsp == 'T' || vm.siUserAuth.allowDocumentCreation == 'T'\">{{vm.vari[0].CREATE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>    \r\n<!-- SI Type Select -->\r\n<div class=\"modal\" id=\"siCreate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\" style=\"background-color:#3f4f62;\">\r\n                <h5 class=\"modal-title text-center\" style=\"color:white;\">{{vm.vari[0].CREATE_SOURCE_INSP}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].SUPPLIER}}</label><span class=\"required\">*</span>\r\n                                </div>\r\n                                <div class=\"col-sm-8\" ng-if=\"!vm.internalUser\">\r\n                                    <div ng-if=\"vm.supplierLength == 1\">\r\n                                        <input  type=\"text\" class=\"form-control\" ng-model=\"vm.supplier\"/>\r\n                                        <br/>\r\n                                    </div> \r\n                                    <div ng-if=\"vm.supplierLength > 1\">\r\n                                        <select class=\"form-control\" ng-model=\"vm.supplier\" ng-options=\"suppList for suppList in vm.userData.suppliers\" ng-change=\"vm.updateSiteCode()\"></select>\r\n                                        <br/>\r\n                                    </div>  \r\n                                </div>    \r\n                                    <!-- <input type=\"text\"  ng-value=\"vm.userData.restrictSupplier\" class=\"form-control\" disabled> -->\r\n                                <div class=\"col-sm-8 has-feedback\" ng-if=\"vm.internalUser\">\r\n                                    <input type=\"text\" ng-model=\"vm.supplier\" class=\"form-control\" ng-change=\"vm.updateSiteCode()\"/><span ng-click=\"vm.openNcSupplierFindForm()\" style=\"pointer-events: auto;cursor:pointer;left: calc(100% - 46px)\" class=\"form-control-feedback glyphicon glyphicon-search\"></span>\r\n                                    <br/>\r\n                                </div>\r\n                                <div ng-show=\"vm.invalidSupplier\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].SUPPLIER_REQUIRED}}</strong>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\" ng-show=\"vm.userData.businessUnitObj.activateSupplierBySiteCode == 'T'\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].SITE_CODE}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\" ng-if=\"!vm.internalUser\">\r\n                                    <div ng-if=\"vm.supplierLength == 1\">\r\n                                        <select class=\"form-control\" ng-model=\"vm.siteCode\" ng-options=\"siteCode for siteCode in vm.siteCodeList\" ng-change=\"vm.getDefaultContacts()\"></select> \r\n                                        <br/>\r\n                                    </div>\r\n                                    <div ng-if=\"vm.supplierLength > 1\">\r\n                                        <select class=\"form-control\" ng-model=\"vm.siteCode\" ng-options=\"siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]\" ng-change=\"vm.getDefaultContacts()\"></select>\r\n                                        <br/>\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"col-sm-8\" ng-if=\"vm.internalUser\">    \r\n                                    <select class=\"form-control\" ng-model=\"vm.siteCode\" ng-options=\"siteCode for siteCode in vm.siteCodeList\" ng-change=\"vm.getDefaultContacts()\"></select> \r\n                                    <!-- <input type=\"text\"  ng-value=\"vm.userData.restrictSupplierSite\" class=\"form-control\" disabled> -->\r\n                                    <br/>\r\n                                </div>\r\n                                <div ng-show=\"vm.invalidSiteCode\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].SITECODE_REQUIRED}}</strong>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].PO_NUMBER}}</label><span class=\"required\">*</span>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"text\"  ng-model=\"vm.poNumber\" ng-blur=\"vm.populateFields()\" class=\"form-control uppercase\">\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                    <div class=\"col-sm-4\">\r\n                                        <label>{{vm.vari[0].RELEASE_NUM}}</label><span ng-show=\"!vm.siPoLineLock\" class=\"required\">*</span>\r\n                                    </div>\r\n                                    <div class=\"col-sm-8\">    \r\n                                        <input type=\"number\"  ng-model=\"vm.releaseNum\" ng-blur=\"vm.populateFields()\" class=\"form-control uppercase\" ng-disabled=\"vm.siPoLineLock\">\r\n                                        <br/>\r\n                                    </div>\r\n                                </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].PO_LINE_NUMBER}}</label><span ng-show=\"!vm.siPoLineLock\" class=\"required\">*</span>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"text\"  ng-model=\"vm.poLineNumber\" ng-blur=\"vm.populateFields()\" class=\"form-control uppercase\" ng-disabled=\"vm.siPoLineLock\">\r\n                                <div ng-show=\"vm.invalidPO\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].ENTER_VALID_PO_POLINE}}</strong>\r\n                                </div>\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].PART_NUMBER}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"text\"  ng-model=\"vm.siPoPartNumber\" class=\"form-control uppercase\" disabled>\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].PART_REVISION}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"text\"  ng-model=\"vm.siPoPartRevision\" class=\"form-control uppercase\" ng-disabled=\"!vm.editPartRev\">\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].INSPQTY}}</label><span class=\"required\">*</span>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"number\" class=\"form-control\"  ng-model=\"vm.inspQty\" ng-blur=\"vm.validateInspQty(vm.inspQty)\">\r\n                                    <div ng-show=\"vm.InspQtyError\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].INSPQTY_NOT_GT}} {{vm.availableQty}}.</strong>\r\n                                    </div>\r\n                                    <div ng-show=\"vm.zeroQty\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].QTY_NOT_AVAILABLE_FOR_INSP}}.</strong>\r\n                                    </div>\r\n                                    <div ng-show=\"vm.requiredInspQty\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].INSP_QTY_REQ}}.</strong>\r\n                                    </div>                                    \r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].DATE_SCHEDULING}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"date\" class=\"form-control\" ng-model=\"vm.siScheduleDate\">\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].MANUFACTURER}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <select type=\"text\" class=\"form-control\" ng-model=\"vm.siPomfgPartNumber\" ng-options=\"temp for temp in vm.Gmanufacturer\" ng-disabled=\"vm.disManDropDown\"></select>\r\n                                    <div ng-show=\"vm.manufactureReq\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].MANUFACTURER_REQ}}.</strong>\r\n                                    </div>\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].SERIALIZED_REC}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"checkbox\" ng-model=\"vm.siPartTraceBySerialNumber\" ng-true-value=\"'T'\" ng-false-value=\"'F'\" class=\"sqm-checkbox\">\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].ASSIGNED_TO}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"text\"  ng-model=\"vm.internalContact\" class=\"form-control\" maxlength=\"8\">\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\" ng-if=\"vm.invalidContacts\">\r\n                                <div class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].NO_INTERNAL_CONTACTS}}</strong>\r\n                                </div>\r\n                                <div><button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.lang.OK }}\" ng-click=\"vm.clearContactsWarning()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.lang.OK }}</div></button></div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        <div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" ng-if=\"!vm.internalUser\" ng-click=\"vm.getInternalContact()\">{{vm.vari[0].ASSI_INT_CONT}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" ng-click=\"vm.siCreate()\" ng-disabled=\"vm.invalidInput\">{{vm.vari[0].CREATE_SI}}</button>\r\n                <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.cancelSI()\" data-dismiss=\"modal\" >{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n        </div>\r\n        </div>\r\n    </div>\r\n</div> \r\n\r\n<div class=\"modal fade\" id=\"modalWarn\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\" style=\"z-index: 2010;\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.lang.OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK}}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Pick from internal contacts -->\r\n<div class=\"modal\" id=\"reassignModel\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\" style=\"z-index: 2000;\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.lang.DOC_REASSIGNMENTS}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"col-sm-4 \"> \r\n                    <label ng-attr-title=\"{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}\"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>\r\n                </div>\r\n                <div class=\"col-sm-8 has-feedback\"> \r\n                    <select ng-model=\"vm.newWhoResp\" class=\"form-control\" ng-options=\"who.id as who.name for who in vm.defaultContacts\"></select>\r\n                </div>\r\n            </div>\r\n            <div>\r\n                <span><p> </p></span>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\"  ng-attr-title=\"{{vm.lang.CANCEL }}\" data-dismiss=\"modal\" style=\"z-index: 2000;\"><div class=\"fixed-length\" style=\"width: 55px;\">{{ vm.lang.CANCEL }}</div></button>                    \r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.lang.OK }}\" ng-click=\"vm.populateInternalContact()\" data-dismiss=\"modal\" style=\"z-index: 2000;\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.lang.OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Supplier Find Form -->\r\n<tipsupplierfindform lang=\"vm.vari[0]\" pagescope=\"vm\"></tipsupplierfindform>\r\n";
+define("12f", [], function() {
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_list\">\r\n    <div id=\"\" class=\"white-bk\">\r\n        <div id=\"QueryParentId\" class=\"white-bk\">\r\n            <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n            <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>\r\n        </div>\r\n        <div id=\"SISurveyResultsParentId\" class=\"white-bk\"></div>\r\n        <div class=\"tipitem margin-betn-divs-no-border\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n    </div>    \r\n    <div id=\"\" class=\"white-bk\">\r\n        <tipgrid \r\n            gridcontainer=\"vm.sourceListGridContainer\" \r\n            gridconfig=\"vm.sourceListGridConfig\" \r\n            results=\"vm.siListGridData\" \r\n            gridcanedit=\"vm.sourceListgridCanEdit\"\r\n            stategenericname= \"vm.sourceListGenericName\"\r\n            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.sourceListGridContainer]\" \r\n            lang= \"vm.vari[0]\"\r\n            securitygroups= \"vm.securityGroups\"\r\n            savestate= \"vm.saveGridConfigOkClick\"\r\n            deletestate= \"vm.onGridConfigDeleteClick\"\r\n            pagescope= \"vm\">\r\n        </tipgrid>\r\n        <div class=\"fixed-footer-button\">\r\n           <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.createSI()\" ng-show=\"vm.siUserAuth.recordSourceInsp == 'T' || vm.siUserAuth.allowDocumentCreation == 'T'\">{{vm.vari[0].CREATE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>    \r\n<!-- SI Type Select -->\r\n<div class=\"modal\" id=\"siCreate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\" style=\"background-color:#3f4f62;\">\r\n                <h5 class=\"modal-title text-center\" style=\"color:white;\">{{vm.vari[0].CREATE_SOURCE_INSP}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].SUPPLIER}}</label><span class=\"required\">*</span>\r\n                                </div>\r\n                                <div class=\"col-sm-8\" ng-if=\"!vm.internalUser\">\r\n                                    <div ng-if=\"vm.supplierLength == 1\">\r\n                                        <input  type=\"text\" class=\"form-control\" ng-model=\"vm.supplier\"/>\r\n                                        <br/>\r\n                                    </div> \r\n                                    <div ng-if=\"vm.supplierLength > 1\">\r\n                                        <select class=\"form-control\" ng-model=\"vm.supplier\" ng-options=\"suppList for suppList in vm.userData.suppliers\" ng-change=\"vm.updateSiteCode()\"></select>\r\n                                        <br/>\r\n                                    </div>  \r\n                                </div>    \r\n                                    <!-- <input type=\"text\"  ng-value=\"vm.userData.restrictSupplier\" class=\"form-control\" disabled> -->\r\n                                <div class=\"col-sm-8 has-feedback\" ng-if=\"vm.internalUser\">\r\n                                    <input type=\"text\" ng-model=\"vm.supplier\" class=\"form-control\" ng-change=\"vm.updateSiteCode()\"/><span ng-click=\"vm.openNcSupplierFindForm()\" style=\"pointer-events: auto;cursor:pointer;left: calc(100% - 46px)\" class=\"form-control-feedback glyphicon glyphicon-search\"></span>\r\n                                    <br/>\r\n                                </div>\r\n                                <div ng-show=\"vm.invalidSupplier\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].SUPPLIER_REQUIRED}}</strong>\r\n                            </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\" ng-show=\"vm.userData.businessUnitObj.activateSupplierBySiteCode == 'T'\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].SITE_CODE}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\" ng-if=\"!vm.internalUser\">\r\n                                    <div ng-if=\"vm.supplierLength == 1\">\r\n                                        <input  type=\"text\" class=\"form-control\" ng-model=\"vm.siteCode\"> \r\n                                        <br/>\r\n                                    </div>\r\n                                    <div ng-if=\"vm.supplierLength > 1\">\r\n                                        <select class=\"form-control\" ng-model=\"vm.siteCode\" ng-options=\"siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]\" ng-change=\"vm.getDefaultContacts()\"></select>\r\n                                        <br/>\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"col-sm-8\" ng-if=\"vm.internalUser\">    \r\n                                    <select class=\"form-control\" ng-model=\"vm.siteCode\" ng-options=\"siteCode for siteCode in vm.siteCodeList\" ng-change=\"vm.getDefaultContacts()\"></select> \r\n                                    <!-- <input type=\"text\"  ng-value=\"vm.userData.restrictSupplierSite\" class=\"form-control\" disabled> -->\r\n                                    <br/>\r\n                                </div>\r\n                                <div ng-show=\"vm.invalidSiteCode\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].SITECODE_REQUIRED}}</strong>\r\n                            </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].PO_NUMBER}}</label><span class=\"required\">*</span>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"text\"  ng-model=\"vm.poNumber\" ng-blur=\"vm.populateFields()\" class=\"form-control uppercase\">\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                    <div class=\"col-sm-4\">\r\n                                        <label>{{vm.vari[0].RELEASE_NUM}}</label><span ng-show=\"!vm.siPoLineLock\" class=\"required\">*</span>\r\n                                    </div>\r\n                                    <div class=\"col-sm-8\">    \r\n                                        <input type=\"number\"  ng-model=\"vm.releaseNum\" ng-blur=\"vm.populateFields()\" class=\"form-control uppercase\" ng-disabled=\"vm.siPoLineLock\">\r\n                                        <br/>\r\n                                    </div>\r\n                                </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].PO_LINE_NUMBER}}</label><span ng-show=\"!vm.siPoLineLock\" class=\"required\">*</span>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"text\"  ng-model=\"vm.poLineNumber\" ng-blur=\"vm.populateFields()\" class=\"form-control uppercase\" ng-disabled=\"vm.siPoLineLock\">\r\n                                <div ng-show=\"vm.invalidPO\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].ENTER_VALID_PO_POLINE}}</strong>\r\n                                </div>\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].PART_NUMBER}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"text\"  ng-model=\"vm.siPoPartNumber\" class=\"form-control uppercase\" disabled>\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].PART_REVISION}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"text\"  ng-model=\"vm.siPoPartRevision\" class=\"form-control uppercase\" ng-disabled=\"!vm.editPartRev\">\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].INSPQTY}}</label><span class=\"required\">*</span>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"number\" class=\"form-control\"  ng-model=\"vm.inspQty\" ng-blur=\"vm.validateInspQty(vm.inspQty)\">\r\n                                    <div ng-show=\"vm.InspQtyError\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].INSPQTY_NOT_GT}} {{vm.availableQty}}.</strong>\r\n                                    </div>\r\n                                    <div ng-show=\"vm.zeroQty\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].QTY_NOT_AVAILABLE_FOR_INSP}}.</strong>\r\n                                    </div>\r\n                                    <div ng-show=\"vm.requiredInspQty\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].INSP_QTY_REQ}}.</strong>\r\n                                    </div>                                    \r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].DATE_SCHEDULING}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"date\" class=\"form-control\" ng-model=\"vm.siScheduleDate\">\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].MANUFACTURER}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <select type=\"text\" class=\"form-control\" ng-model=\"vm.siPomfgPartNumber\" ng-options=\"temp for temp in vm.Gmanufacturer\" ng-disabled=\"vm.disManDropDown\"></select>\r\n                                    <div ng-show=\"vm.manufactureReq\" class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].MANUFACTURER_REQ}}.</strong>\r\n                                    </div>\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].SERIALIZED_REC}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"checkbox\" ng-model=\"vm.siPartTraceBySerialNumber\" ng-true-value=\"'T'\" ng-false-value=\"'F'\" class=\"sqm-checkbox\">\r\n                                    <br/>\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\">\r\n                                <div class=\"col-sm-4\">\r\n                                    <label>{{vm.vari[0].ASSIGNED_TO}}</label>\r\n                                </div>\r\n                                <div class=\"col-sm-8\">    \r\n                                    <input type=\"text\"  ng-model=\"vm.internalContact\" class=\"form-control\" maxlength=\"8\">\r\n                                </div>\r\n                            </div>\r\n                            <div class=\"col-sm-12\" ng-if=\"vm.invalidContacts\">\r\n                                <div class=\"alert alert-danger\">\r\n                                    <strong>{{vm.vari[0].NO_INTERNAL_CONTACTS}}</strong>\r\n                        </div>\r\n                                <div><button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.lang.OK }}\" ng-click=\"vm.clearContactsWarning()\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.lang.OK }}</div></button></div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n                </div>\r\n            </div>\r\n        <div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" ng-if=\"!vm.internalUser\" ng-click=\"vm.getInternalContact()\">{{vm.vari[0].ASSI_INT_CONT}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" ng-click=\"vm.siCreate()\" ng-disabled=\"vm.invalidInput\">{{vm.vari[0].CREATE_SI}}</button>\r\n                <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.cancelSI()\" data-dismiss=\"modal\" >{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n        </div>\r\n        </div>\r\n    </div>\r\n</div>  \r\n\r\n<div class=\"modal fade\" id=\"modalWarn\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\" style=\"z-index: 2010;\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.lang.OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK}}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Pick from internal contacts -->\r\n<div class=\"modal\" id=\"reassignModel\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\" style=\"z-index: 2000;\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.lang.DOC_REASSIGNMENTS}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"col-sm-4 \"> \r\n                    <label ng-attr-title=\"{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}\"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>\r\n                </div>\r\n                <div class=\"col-sm-8 has-feedback\"> \r\n                    <select ng-model=\"vm.newWhoResp\" class=\"form-control\" ng-options=\"who.id as who.name for who in vm.defaultContacts\"></select>\r\n                </div>\r\n            </div>\r\n            <div>\r\n                <span><p> </p></span>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-default\"  ng-attr-title=\"{{vm.lang.CANCEL }}\" data-dismiss=\"modal\" style=\"z-index: 2000;\"><div class=\"fixed-length\" style=\"width: 55px;\">{{ vm.lang.CANCEL }}</div></button>                    \r\n                <button type=\"button\" class=\"btn btn-primary\"  ng-attr-title=\"{{vm.lang.OK }}\" ng-click=\"vm.populateInternalContact()\" data-dismiss=\"modal\" style=\"z-index: 2000;\"><div class=\"fixed-length\" style=\"width: 30px;\">{{ vm.lang.OK }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Supplier Find Form -->\r\n<tipsupplierfindform lang=\"vm.vari[0]\" pagescope=\"vm\"></tipsupplierfindform>\r\n";
 });
 
 })();
-$__System.register('24', ['3', '4', '5', '17'], function (_export) {
-    var $log, _createClass, _classCallCheck, GridController, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, parentScope, SupplierFindFormController;
-
-    function openSupplierFindForm(pageScope) {
-        openTab(event, 'findSupplierQuery');
-        parentScope = pageScope;
-        // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
-    }
-
-    return {
-        setters: [function (_3) {
-            $log = _3['default'];
-        }, function (_) {
-            _createClass = _['default'];
-        }, function (_2) {
-            _classCallCheck = _2['default'];
-        }, function (_4) {
-            GridController = _4['default'];
-            gridGetSelectedRowKeys = _4.gridGetSelectedRowKeys;
-            getGridInstance = _4.getGridInstance;
-            gridGetRowIndexByKey = _4.gridGetRowIndexByKey;
-        }],
-        execute: function () {
-            'use strict';
-
-            _export('openSupplierFindForm', openSupplierFindForm);
-
-            parentScope = {};
-
-            SupplierFindFormController = (function () {
-                function SupplierFindFormController($stateParams, $state, $q, $scope, dataService) {
-                    _classCallCheck(this, SupplierFindFormController);
-
-                    this.name = 'supplierFindForm';
-                    this.dataService = dataService;
-                    this.supplierListGridContainer = 'supplierListGridContainer';
-                    this.userData = this.dataService.getUser().getUserData();
-                    this.vari = this.dataService.returnLanguage();
-                    this.initialize();
-                }
-
-                _createClass(SupplierFindFormController, [{
-                    key: 'initialize',
-                    value: function initialize() {
-                        this.supplierListGridConfig = this.getSupplierListGridConfig();
-                        this.supplierListGridData = [];
-                        this.findForm = {};
-                        this.findForm.certified = 'F';
-                        this.findForm.mfgOnly = 'F';
-                    }
-                }, {
-                    key: 'isNullOrEmpty',
-                    value: function isNullOrEmpty(field) {
-                        if (field == '' || field == null || field == 0) {
-                            return true;
-                        }
-                        return false;
-                    }
-                }, {
-                    key: 'findSuppliers',
-                    value: function findSuppliers() {
-                        var _this = this;
-
-                        openTab(event, 'findSupplierQueryResult');
-                        if (this.findForm.dateLastSurvayedFrom && !this.findForm.dateLastSurvayedTo) {
-                            this.findForm.dateLastSurvayedTo = this.findForm.dateLastSurvayedFrom;
-                        }
-                        this.supplierListGridData = [];
-                        var params = {
-                            supplier: this.findForm.supplier,
-                            siteCode: this.findForm.siteCode,
-                            supplierName: this.findForm.supplierName,
-                            supplierName2: this.findForm.supplierName2,
-                            srCategory: this.findForm.srCategory,
-                            city: this.findForm.city,
-                            state: this.findForm.state,
-                            purchasingContact: this.findForm.purchasingContact,
-                            qualityContact: this.findForm.qualityContact,
-                            supplierType: this.findForm.supplierType,
-                            dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ? this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
-                            dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
-                            certified: this.findForm.certified,
-                            mrpStatus: this.findForm.mrpStatus,
-                            mfgOnly: this.findForm.mfgOnly,
-                            parentSupplierId: this.findForm.parentSupplierId,
-                            businessUnit: this.userData.businessUnit
-                        };
-                        this.dataService.findSupplierList(params).then(function (data) {
-                            if (data.data.message) {
-                                _this.warningMessage = data.data.message;
-                                angular.element('#warningMess').modal('show');
-                            } else {
-                                _this.supplierListGridData = data.data.gVendorDataList;
-                            }
-                        });
-                    }
-                }, {
-                    key: 'getSupplierListGridConfig',
-                    value: function getSupplierListGridConfig() {
-                        var _this2 = this;
-
-                        var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-                        gridConfig['columns'] = this.getSupplierListGridColumns(this.vari[0]);
-                        gridConfig['columnAutoWidth'] = true;
-                        gridConfig['wordWrapEnabled'] = true;
-                        gridConfig['bindingOptions'] = {
-                            dataSource: 'vm.results'
-                        };
-                        gridConfig['height'] = 320;
-                        gridConfig['onContentReady'] = function (e) {
-                            $log.info('onContentReady', e);
-                            var dataGrid = getGridInstance(_this2.supplierListGridContainer);
-                            var keys = dataGrid.getSelectedRowKeys();
-                            if (keys.length == 0) {
-                                e.component.selectRowsByIndexes(0);
-                                _this2.supplierRowData = e.component.getSelectedRowsData(0)[0];
-                            }
-                        };
-                        gridConfig['onRowClick'] = function (e) {
-                            $log.info('onRowClick', e);
-                            _this2.supplierRowData = e.data;
-                        };
-                        return gridConfig;
-                    }
-                }, {
-                    key: 'getSupplierListGridColumns',
-                    value: function getSupplierListGridColumns(lang) {
-                        var columns = [{
-                            alignment: 'center',
-                            dataField: 'supplierNumber',
-                            caption: lang.NUMBER
-                        }, {
-                            alignment: 'center',
-                            dataField: 'vName',
-                            caption: lang.NAME
-                        }, {
-                            alignment: 'center',
-                            dataField: 'subtierType',
-                            caption: lang.SM_SUPPLIER_TYPE
-                        }, {
-                            alignment: 'center',
-                            dataField: 'vStatus',
-                            caption: lang.MRP_STATUS
-                        }, {
-                            alignment: 'center',
-                            dataField: 'parentVNumber',
-                            caption: lang.PARENT_SUPPLIER_ID
-                        }, {
-                            alignment: 'center',
-                            dataField: 'toolMfgOnly',
-                            caption: lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY
-                        }, {
-                            alignment: 'center',
-                            dataField: 'issuingAgencyCode',
-                            caption: lang.ISSUING_AGENCY_CODE
-                        }, {
-                            alignment: 'center',
-                            dataField: 'enterprizeIdentifier',
-                            caption: lang.ENTERPRISE_IDENTIFIER
-                        }, {
-                            alignment: 'center',
-                            dataField: 'businessUnit',
-                            caption: lang.BUSINESS_UNIT
-                        }];
-
-                        return columns;
-                    }
-                }, {
-                    key: 'supplierGridClickOK',
-                    value: function supplierGridClickOK() {
-                        parentScope.supplierFindFormGridClickOK(this.supplierRowData);
-                        parentScope.validateSupplierAndGetSiteCodes();
-                    }
-                }, {
-                    key: 'supplierGridClickCancel',
-                    value: function supplierGridClickCancel() {
-                        this.clearFields();
-                    }
-                }, {
-                    key: 'clearFields',
-                    value: function clearFields() {
-                        this.findForm = {};
-                        this.supplierRowData = {};
-                    }
-
-                    /** Convert date object into mm/dd/yyyy format */
-                }, {
-                    key: 'dateToFrmtDate',
-                    value: function dateToFrmtDate(dateObj) {
-                        var date = new Date(dateObj);
-                        var frmtDate = date.getMonth() + 1 + '/' + date.getDate() + '/' + date.getFullYear();
-                        return frmtDate;
-                    }
-                }]);
-
-                return SupplierFindFormController;
-            })();
-
-            _export('default', SupplierFindFormController);
-        }
-    };
-});
-
-$__System.register('132', ['3', '4', '5', '12', '13', '17', '24', '12f'], function (_export) {
+$__System.register('130', ['3', '4', '5', '12', '13', '17', '24', '12d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, getQueryConfig, openSupplierFindForm, SourceInspectionController, SourceListController;
 
     return {
@@ -41957,8 +41720,8 @@ $__System.register('132', ['3', '4', '5', '12', '13', '17', '24', '12f'], functi
             getQueryConfig = _6.getQueryConfig;
         }, function (_7) {
             openSupplierFindForm = _7.openSupplierFindForm;
-        }, function (_f) {
-            SourceInspectionController = _f['default'];
+        }, function (_d) {
+            SourceInspectionController = _d['default'];
         }],
         execute: function () {
             'use strict';
@@ -42149,6 +41912,7 @@ $__System.register('132', ['3', '4', '5', '12', '13', '17', '24', '12f'], functi
                                 if (_this4.supplierLength == 1) {
                                     _this4.supplier = _this4.userData.suppliers[0];
                                     _this4.updateSiteCode();
+                                    _this4.siteCode = _this4.siteCodeList[0];
                                 }
                                 _this4.siConfigData = data.riSetup;
                                 _this4.domain.setSiConfig(_this4.siConfigData);
@@ -42226,12 +41990,15 @@ $__System.register('132', ['3', '4', '5', '12', '13', '17', '24', '12f'], functi
                                 _this5.vendorDetail = data.vendorDetails;
                                 _this5.domain.setVendorDetail(_this5.vendorDetail);
                                 _this5.siPoPartNumber = _this5.siPoRecord.partNumber;
+                                _this5.shipmentList = data.shipmentList;
+                                _this5.domain.setShipmentList(_this5.shipmentList);
                                 //this.siScheduleDate = this.siPoRecord.scheduleDate;
                                 _this5.formatDate();
                                 _this5.siPoPartRevision = _this5.siPoRecord.partRevision;
                                 _this5.internalContact = _this5.userData.loginId;
                                 _this5.invalidInput = false;
                                 _this5.invalidPO = false;
+                                _this5.countAvailableQty();
                             }
                             $log.info('RESULTS: ', _this5.siPoRecord, _this5.siPartRecord, _this5.vendorDetail);
                         });
@@ -42287,31 +42054,51 @@ $__System.register('132', ['3', '4', '5', '12', '13', '17', '24', '12f'], functi
                     value: function populateInternalContact() {
                         this.internalContact = this.newWhoResp;
                     }
-
-                    // validateInspQty(inspQty){
-                    //     this.siPoRecord = this.domain.getPORecord();
-                    //     this.createdQty = 0;
-                    //     this.invalidInput = false;
-                    //     this.InspQtyError = false;
-                    //     this.zeroQty = false;
-                    //     for(var i=0; i< this.siListGridData.length; i++){
-                    //         if(angular.uppercase(this.poNumber) == this.siListGridData[i].poNumber){
-                    //             this.createdQty = this.createdQty + this.siListGridData[i].lotQty;
-                    //         }
-
-                    //     }    
-                    //     this.inspectionQty = "100"; // TODO need to update this.siPoRecord.revision;
-                    //     this.availableQty = this.inspectionQty - this.createdQty;
-                    //     if(this.availableQty < 0){
-                    //         this.zeroQty = true;
-                    //         this.invalidInput = true;
-                    //     }
-                    //     if(inspQty > this.availableQty){
-                    //         this.InspQtyError = true;
-                    //         this.invalidInput = true;
-                    //     }
-                    // }
-
+                }, {
+                    key: 'countAvailableQty',
+                    value: function countAvailableQty() {
+                        this.countPOQty();
+                        this.createdQty = 0;
+                        this.invalidInput = false;
+                        this.InspQtyError = false;
+                        this.zeroQty = false;
+                        for (var i = 0; i < this.siListGridData.length; i++) {
+                            if (angular.uppercase(this.poNumber) == this.siListGridData[i].poNumber) {
+                                this.createdQty = this.createdQty + this.siListGridData[i].lotQty;
+                            }
+                        }
+                        this.inspectionQty = this.shipmentQty;
+                        this.availableQty = this.inspectionQty - this.createdQty;
+                        if (!this.inspQty) {
+                            this.inspQty = this.availableQty;
+                        }
+                    }
+                }, {
+                    key: 'validateInspQty',
+                    value: function validateInspQty(inspQty) {
+                        this.countAvailableQty();
+                        if (this.availableQty < 0) {
+                            this.zeroQty = true;
+                            this.invalidInput = true;
+                        }
+                        if (inspQty > this.availableQty) {
+                            this.InspQtyError = true;
+                            this.invalidInput = true;
+                        }
+                    }
+                }, {
+                    key: 'countPOQty',
+                    value: function countPOQty() {
+                        var poQty = [];
+                        for (var i = 0; i < this.shipmentList.length; i++) {
+                            poQty.push(this.shipmentList[i].shipmentQty);
+                        }
+                        var shipmentQty = 0;
+                        for (var j = 0; j < poQty.length; j++) {
+                            shipmentQty = shipmentQty + poQty[j];
+                        }
+                        this.shipmentQty = shipmentQty;
+                    }
                 }, {
                     key: 'cancelSI',
                     value: function cancelSI() {
@@ -42516,14 +42303,14 @@ $__System.register('132', ['3', '4', '5', '12', '13', '17', '24', '12f'], functi
     };
 });
 
-$__System.register('133', ['131', '132'], function (_export) {
+$__System.register('131', ['130', '12f'], function (_export) {
 	'use strict';
-	var template, controller, sourceListComponent;
+	var controller, template, sourceListComponent;
 	return {
 		setters: [function (_) {
-			template = _['default'];
-		}, function (_2) {
-			controller = _2['default'];
+			controller = _['default'];
+		}, function (_f) {
+			template = _f['default'];
 		}],
 		execute: function () {
 			sourceListComponent = function sourceListComponent() {
@@ -42542,7 +42329,7 @@ $__System.register('133', ['131', '132'], function (_export) {
 	};
 });
 
-$__System.register('134', ['3', '4', '5'], function (_export) {
+$__System.register('132', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, sourceListService;
 
     return {
@@ -42806,7 +42593,7 @@ $__System.register('134', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('135', ['20', '133', '134', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('133', ['20', '131', '132', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var sourceListComponent, sourceListService, angular, jQuery, Globalize, dx, Grid, sourceList;
     return {
@@ -42842,12 +42629,12 @@ $__System.register('135', ['20', '133', '134', 'a', '1b', '1c', '1d', '1e', '1f'
 
 (function() {
 var define = $__System.amdDefine;
-define("136", [], function() {
+define("134", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SIIdentificationParentId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-click=\"\">\r\n                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"\">\r\n                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"\">\r\n                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"\">\r\n                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsQuantityView\" ng-model=\"vm.quantityView\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.quantityView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n    </div>\r\n    <div class=\"fixed-footer-button\">\r\n        <div class=\"div-display-inline\">\r\n            <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-show=\"vm.canInitiateRecord\" ng-click=\"vm.initiateSI()\">Initiate</button>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--UserInput model -->\r\n<div class=\"modal\" id=\"userInput\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                <label>\"Assign serial numbers to Source Inspection?\"</label>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].YES }}\">\r\n                    <div class=\"fixed-length\" ng-click=\"vm.yesInitSi()\" style=\"width: 30px;\">Yes</div>\r\n                </button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].NO }}\">\r\n                    <div class=\"fixed-length\" ng-click=\"vm.initiateCrit()\" style=\"width: 30px;\">No</div>\r\n                </button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--Serial Modal-->\r\n<div class=\"modal\" id=\"siSerial\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\" style=\"background-color:#3f4f62;\">\r\n                <h5 class=\"modal-title text-center\" style=\"color:white;\">{{vm.vari[0].ADD_SERIAL_NUMBERS}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label>{{vm.vari[0].PART_NUMBER}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" ng-value=\"vm.siRecord.partNumber\" class=\"form-control\" disabled>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label>{{vm.vari[0].LOT_QUANTITY}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" ng-value=\"vm.siRecord.lotQty\" class=\"form-control\" disabled>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label>{{vm.vari[0].TOTAL_SN}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\" readonly ng-model=\"vm.numberOfSn\">\r\n                            </div>\r\n                        </div>\r\n                        <br>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].SN_PATTERN_FORMAT}}\">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\" ng-model=\"vm.serialPattern\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].STARTING_SERIAL_NUMBER}}\">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\" ng-model=\"vm.startSerialNum\">\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-4\">\r\n                                <label ng-attr-title=\"{{vm.vari[0].ENDING_SERIAL_NUMBER}}\">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>\r\n                            </div>\r\n                            <div class=\"col-sm-8\">\r\n                                <input type=\"text\" class=\"form-control input-width\" ng-model=\"vm.endSerialNum\">\r\n                            </div>\r\n                        </div>\r\n                        <div ng-show=\"vm.invalidSerialRange\" class=\"alert alert-danger\">\r\n                            <strong>{{vm.invalidSerialRangeMessage}}</strong>\r\n                        </div>\r\n                        <div class=\"modal-footer\">\r\n                            <button type=\"button\" class=\"btn-sm btn-primary\" ng-click=\"vm.clearSerialNums()\">{{vm.vari[0].CLEAR}}</button>\r\n                            <button type=\"button\" class=\"btn-sm btn-primary\" ng-click=\"vm.generateSerialNums()\">{{vm.vari[0].ADD}}</button>\r\n                            <!-- <button type=\"button\" class=\"btn-sm btn-primary\" ng-click=\"vm.cancleSI()\" data-dismiss=\"modal\">{{vm.vari[0].ADD_SN_SIDE}}</button> -->\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm btn-primary\" ng-click=\"vm.initiateCrit()\" data-dismiss=\"modal\" ng-disabled=\"vm.invalidInput\">{{vm.vari[0].COMPLETE}}</button>\r\n                    <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.cancleSI()\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('137', ['3', '4', '5', '12', '13', '17', '12f'], function (_export) {
+$__System.register('135', ['3', '4', '5', '12', '13', '17', '12d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, SourceInspectionController, SourceIdentificationController;
 
     return {
@@ -42865,8 +42652,8 @@ $__System.register('137', ['3', '4', '5', '12', '13', '17', '12f'], function (_e
             GridController = _6['default'];
             gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
             getGridInstance = _6.getGridInstance;
-        }, function (_f) {
-            SourceInspectionController = _f['default'];
+        }, function (_d) {
+            SourceInspectionController = _d['default'];
         }],
         execute: function () {
             'use strict';
@@ -43398,7 +43185,7 @@ $__System.register('137', ['3', '4', '5', '12', '13', '17', '12f'], function (_e
     };
 });
 
-$__System.register('138', ['136', '137'], function (_export) {
+$__System.register('136', ['134', '135'], function (_export) {
 	'use strict';
 	var template, controller, sourceIdentificationComponent;
 	return {
@@ -43424,7 +43211,7 @@ $__System.register('138', ['136', '137'], function (_export) {
 	};
 });
 
-$__System.register('139', ['3', '4', '5'], function (_export) {
+$__System.register('137', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, sourceIdentificationService;
 
     return {
@@ -43491,7 +43278,7 @@ $__System.register('139', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('13a', ['20', '138', '139', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('138', ['20', '136', '137', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var sourceIdentificationComponent, sourceIdentificationService, angular, jQuery, Globalize, dx, Grid, sourceIdentification;
     return {
@@ -43527,7 +43314,7 @@ $__System.register('13a', ['20', '138', '139', 'a', '1b', '1c', '1d', '1e', '1f'
 
 (function() {
 var define = $__System.amdDefine;
-define("13b", [], function() {
+define("139", [], function() {
   return "<div class=\"container-fluid white-bk\" id=\"ip-inspection-container\">\r\n    <!--inspection status -->\r\n    <div ng-hide=\"vm.upper\">\r\n        <div class=\"row\" style=\"margin-bottom:50px\">\r\n            <div ng-hide=\"vm.upper\">\r\n                    <div class=\"col-sm-3\">\r\n                    <div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n                              <div class=\"row\">\r\n                                <div class=\"col-sm-7\">\r\n                                  <button class=\"btn btn-default\" ng-click=\"\">\r\n                                      <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                                  </button>\r\n                                  <button class=\"btn btn-default\" ng-click=\"\">\r\n                                      <span class=\"glyphicon glyphicon-backward \"></span>\r\n                                  </button>\r\n                                  <button class=\"btn btn-default\" ng-click=\"\">\r\n                                      <span class=\"glyphicon glyphicon-forward \"></span>\r\n                                  </button>\r\n                                  <button class=\"btn btn-default\" ng-click=\"\">\r\n                                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                                  </button>\r\n                                </div>\r\n                            </div>\r\n                        </div> \r\n                    </div>               \r\n                    <div class=\"col-sm-3\">\r\n                        <form class=\"criteriaFilterRow form-inline padLeft\">\r\n                            <div>\r\n                                {{vm.vari[0].PASS}}:\r\n                                <input type=\"text\" readonly class=\"form-control input-sm\" id=\"passQty\" style=\"width: 35px\" ng-model=\"vm.changedRow.passQty\">\r\n                                &nbsp {{vm.vari[0].FAIL}}:\r\n                                <input type=\"text\" readonly class=\"form-control input-sm\" id=\"failQty\" style=\"width: 35px\" ng-model=\"vm.changedRow.failQty\">\r\n                                <!--<button class=\"btn btn-default btn-sm\" type=\"button\" style=\"margin-left: 25px\" ng-click=\"vm.upper=true; vm.setGridSize(vm.upper)\"><span class=\"glyphicon glyphicon-arrow-up\"></span></button>-->\r\n                            </div>\r\n                        </form>\r\n                    </div>\r\n            </div>\r\n            <div class=\"col-sm-6\">\r\n                <div class=\"dropdown pull-right\">\r\n                    <button id=\"dLabel\" type=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\" class=\"btn\">\r\n                        {{vm.siInspection.inspStatus}}\r\n                        <span class=\"caret\"></span>\r\n                    </button>\r\n                    <ul class=\"dropdown-menu\" aria-labelledby=\"dLabel\">\r\n                        <li>\r\n                            <form class=\"form-horizontal\" id=\"ISDropDown\">\r\n                                <div class=\"form-group form-group-sm\">\r\n                                    <label class=\"col-sm-6 control-label\" for=\"ISDropDown_InspectionStatus\">{{vm.vari[0].INSPECTION_STATUS}}</label>\r\n                                    <div class=\"col-sm-6\">\r\n                                        <input class=\"form-control\" type=\"text\" id=\"ISDropDown_InspectionStatus\" placeholder=\"Inspection Status\" ng-model=\"vm.siInspection.inspStatus\"\r\n                                            readonly>\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"form-group form-group-sm\">\r\n                                    <label class=\"col-sm-6 control-label\" for=\"ISDropDown_OpenQuantity\">{{vm.vari[0].OPEN_QTY}}</label>\r\n                                    <div class=\"col-sm-6\">\r\n                                        <input class=\"form-control\" type=\"text\" id=\"ISDropDown_OpenQuantity\" placeholder=\"Open Qty\" ng-model=\"vm.siInspection.openQty\"\r\n                                            readonly>\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"form-group form-group-sm\">\r\n                                    <label class=\"col-sm-6 control-label\" for=\"ISDropDown_AcceptQuantity\">{{vm.vari[0].ACCEPT_QTY}}</label>\r\n                                    <div class=\"col-sm-6\">\r\n                                        <input class=\"form-control\" type=\"text\" id=\"ISDropDown_AcceptQuantity\" placeholder=\"Accept Qty\" ng-model=\"vm.siInspection.qtyAccepted\"\r\n                                            readonly>\r\n                                    </div>\r\n                                </div>\r\n                                <div class=\"form-group form-group-sm\">\r\n                                    <label class=\"col-sm-6 control-label\" for=\"ISDropDown_NCRQuantity\">{{vm.vari[0].NCR_QTY}}</label>\r\n                                    <div class=\"col-sm-6\">\r\n                                        <input class=\"form-control\" type=\"text\" id=\"ISDropDown_NCRQuantity\" placeholder=\"NCR Qty\" ng-model=\"vm.siInspection.qtyMrb\"\r\n                                            readonly>\r\n                                    </div>\r\n                                </div>\r\n                            </form>\r\n                        </li>\r\n                    </ul>\r\n                </div>\r\n                <h5 class=\"pull-right\">{{vm.vari[0].INSPECTION_STATUS}}</h5>\r\n            </div>\r\n        </div>\r\n\r\n        <!--image and text boxes-->\r\n        <div class=\"row\">\r\n            <!-- left column-->\r\n            <div class=\"col-xs-12 col-sm-12 col-md-6\">\r\n                <img ng-src=\"data:image/*;base64,{{vm.inpsectionImage}}\" id=\"ip-inspection-image\" style=\"height:350px;\"/>\r\n            </div>\r\n            <!-- right column-->\r\n            <div class=\"col-xs-12  col-sm-12 col-md-6\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <label>{{vm.vari[0].INSTRUCTIONS}}</label>\r\n                    </div>\r\n                </div>\r\n                <!-- <div class=\"row\"> -->\r\n                    <!-- <div class=\"col-sm-12\"> -->\r\n                        <!--<textarea  class=\"textarea-smaller form-control form-control-static\" rows=\"3\" ></textarea>-->\r\n                        <!-- <div id=\"instructionsMemo\" contenteditable=\"false\" style=\"overflow-y:auto;background-color:#EEEEEE;resize:both\"></div>\r\n                    </div> -->\r\n                <!-- </div> -->\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\" id=\"resultInstructionsContainer\">\r\n                        <textarea id=\"instructionsMemo\" ng-click=\"vm.getCursorPosition()\" class=\"form-control textarea-smaller\" rows=\"3\"\r\n                            ng-class=\"{'required-field': vm.validations.resultRemarks.required}\" ng-disabled=\"vm.recordIsViewOnly\" ng-attr-title=\"{{vm.validations.resultRemarks.tooltip}}\" readonly></textarea>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <attachmentbar  settings=\"vm.instructionAttachSettings\" save-parent=\"vm.saveInstructionAttachments(attachmentGrp)\"></attachmentbar>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\" ng-class=\"{'invalid-label': vm.validations.resultRemarks.invalid}\">\r\n                        <label>{{vm.vari[0].RESULT_REMARKS}}</label>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-9\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\" id=\"resultRemarksContainer\">\r\n                                <textarea id=\"resultsMemo\" ng-click=\"vm.getCursorPosition()\" class=\"form-control textarea-smaller\" rows=\"3\" ng-model=\"vm.resultRemarks\"\r\n                                    ng-class=\"{'required-field': vm.validations.resultRemarks.required}\" ng-disabled=\"vm.recordIsViewOnly\"\r\n                                    ng-change=\"vm.resultsRemarksChanged()\" ng-readonly=\"vm.currentRowIsReadOnly || vm.suppressCriteria\"\r\n                                    ng-attr-title=\"{{vm.validations.resultRemarks.tooltip}}\"></textarea>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12 zeroRightPadding\">\r\n                                <attachmentbar style=\"width:361px\" settings=\"vm.resultAttachSettings\" save-parent=\"vm.saveResultAttachments(attachmentGrp)\" ng-disabled=\"\"></attachmentbar>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-3\">\r\n                        <div class=\"row text-right\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default btn-sm\" data-toggle=\"modal\" data-target=\"#standardRemark\" style=\"width:87px\" ng-click=\"vm.setupFirstRowHighlightClick()\"\r\n                                    ng-disabled=\"vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria\"> Std Remark</button>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row text-right\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default btn-sm\" style=\"margin-top:2px; margin-bottom:2px;width:87px\" ng-click=\"vm.createTimeStamp()\"\r\n                                    ng-disabled=\"vm.currentRowIsReadOnly || vm.recordIsViewOnly || vm.suppressCriteria\"> Timestamp</button>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"row text-right\">\r\n                            <div class=\"col-sm-12\">\r\n                                <button class=\"btn btn-default btn-sm\" data-toggle=\"modal\" data-target=\"#ipRecordTools\" style=\"width:87px\" ng-click=\"vm.ipRecordToolsClick()\"\r\n                                    ng-disabled=\"vm.currentRowIsReadOnly\" ng-hide=\"vm.isRecordToolsHidden\">RecordTools</button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    <!--grid container-->\r\n    <div class=\"row\">\r\n        <div class=\"col-sm-12\">\r\n            <!--<div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div>-->\r\n            <tipgrid \r\n                gridcontainer=\"vm.sourceResultsGridContainer\" \r\n                gridconfig=\"vm.sourceResultsGridConfig\" \r\n                results=\"vm.siCritGridData\" \r\n                gridcanedit=\"vm.sourceResultsgridCanEdit\"\r\n                stategenericname= \"vm.sourceResultsGenericName\"\r\n                selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.sourceResultsGridContainer]\" \r\n                lang= \"vm.vari[0]\"\r\n                securitygroups= \"vm.securityGroups\"\r\n                savestate= \"vm.saveGridConfigOkClick\"\r\n                deletestate= \"vm.onGridConfigDeleteClick\"\r\n                pagescope= \"vm\">\r\n            </tipgrid>\r\n        </div>\r\n    </div>\r\n    <div class=\"row\" ng-show=\"vm.upper\">\r\n        <div class=\"col-sm-12\">\r\n            <button class=\"btn btn-default btn-sm\" type=\"button\" style=\"margin-top: 2px;margin-left: 406px\" ng-click=\"vm.upper=false; vm.setGridSize(vm.upper)\"><span class=\"glyphicon glyphicon-arrow-down\"></span></button>\r\n        </div>\r\n    </div>\r\n    <div class=\"fixed-footer-button\">\r\n        <div class=\"div-display-inline\">\r\n            <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveButtonClick()\" ng-hide=\"vm.recordIsViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n        </div>\r\n        <div class=\"div-display-inline\">\r\n                <!-- ng-disabled=\"vm.siInspection.isIpClosed() || vm.recordIsViewOnly || vm.data.siPwadmin.allowCompleteInspection != 'T'\" -->\r\n            <button class=\"btn btn-primary btn-md\" type=\"submit\" name=\"button\" ng-click=\"vm.inspectionCompleteClick()\" ng-hide=\"vm.recordIsViewOnly\">{{vm.vari[0].COMPLETE}}</button>\r\n        </div>\r\n        <div class=\"div-display-inline\">\r\n            <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"\">{{vm.vari[0].REASSIGN}}</button>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Modal -->\r\n\r\n<!-- Reassign and Find Assignee  -->\r\n<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>\r\n\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK}}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"InspectionCompleteConfirm\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n        <div class=\"modal-dialog\" role=\"document\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                    {{vm.warningMessage}}\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickInspectionCompleteConfirmCancel()\">Cancel</button>\r\n                    <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickInspectionCompleteConfirmOk()\">OK</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n<div class=\"modal fade\" id=\"warnAndGoToList\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n        <div class=\"modal-dialog\" role=\"document\" data-backdrop=\"static\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                    {{vm.warningMessage}}\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.WarnAndNavToList()\">OK</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n<div class=\"modal fade\" id=\"CreateNcQuestion\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n        <div class=\"modal-dialog\" role=\"document\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-body\">\r\n                    There are available defect criteria, would you like to create a Nonconformance?\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-default\" ng-click=\"vm.clickCreateNcQuestionCancel()\">No</button>\r\n                    <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.createNewNC()\">Yes</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n<!-- Create NC Prompt -->\r\n<div class=\"modal fade\" id=\"CreateNcPrompt\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" >\r\n        <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 5px; margin-bottom: 5px\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-header\">\r\n                    <h5 class=\"modal-title text-center\">Existing Nonconformances</h5>\r\n                </div>\r\n                <div class=\"modal-body\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-12\">\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-12\">\r\n                                    <div id=\"CreateNcPromptGridContainer\" dx-data-grid=\"vm.createNcPromptGridConfiguration\"></div>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.createNcPromptCancelClick()\">Cancel</button>\r\n                    <button type=\"button\" class=\"btn-sm\" ng-click=\"vm.addToExistingNc()\">Add to Existing</button>\r\n                    <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\" ng-click=\"vm.createNewNC()\">Create New NC</button> \r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n";
 });
 
@@ -43536,7 +43323,7 @@ define("13b", [], function() {
 var define = $__System.amdDefine;
 "format amd";
 (function(global, factory) {
-  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() : typeof define === 'function' && define.amd ? define("13c", [], factory) : global.moment = factory();
+  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() : typeof define === 'function' && define.amd ? define("13a", [], factory) : global.moment = factory();
 }(this, function() {
   'use strict';
   var hookCallback;
@@ -45853,7 +45640,7 @@ var define = $__System.amdDefine;
 })();
 (function() {
 var define = $__System.amdDefine;
-define("5a", ["13c"], function(main) {
+define("5a", ["13a"], function(main) {
   return main;
 });
 
@@ -46343,7 +46130,7 @@ $__System.register('23', ['3', '4', '5', '17'], function (_export) {
     };
 });
 
-$__System.register('13d',['3','4','5','12','13','17','23','59','5a','12f'],function(_export){var $log,_createClass,_classCallCheck,_get,_inherits,GridController,gridGetSelectedRowKeys,getGridInstance,gridCloseEditCell,gridSaveEditData,gridGetSelectedRowsDataAll,gridSelectRows,gridFilter,gridSelectRowsByIndexes,gridClearFilter,getToolBarConfig,initGridStateStoring,openReassignModal,lodash,moment,SourceInspectionController,TRANSPARENT_IMAGE,SourceResultsController;return {setters:[function(_5){$log = _5['default'];},function(_3){_createClass = _3['default'];},function(_4){_classCallCheck = _4['default'];},function(_){_get = _['default'];},function(_2){_inherits = _2['default'];},function(_7){GridController = _7['default'];gridGetSelectedRowKeys = _7.gridGetSelectedRowKeys;getGridInstance = _7.getGridInstance;gridCloseEditCell = _7.gridCloseEditCell;gridSaveEditData = _7.gridSaveEditData;gridGetSelectedRowsDataAll = _7.gridGetSelectedRowsDataAll;gridSelectRows = _7.gridSelectRows;gridFilter = _7.gridFilter;gridSelectRowsByIndexes = _7.gridSelectRowsByIndexes;gridClearFilter = _7.gridClearFilter;getToolBarConfig = _7.getToolBarConfig;initGridStateStoring = _7.initGridStateStoring;},function(_8){openReassignModal = _8.openReassignModal;},function(_6){lodash = _6['default'];},function(_a){moment = _a['default'];},function(_f){SourceInspectionController = _f['default'];}],execute:function(){'use strict';TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";SourceResultsController = (function(_SourceInspectionController){_inherits(SourceResultsController,_SourceInspectionController);function SourceResultsController(sourceResultsService,dataService,$state,sourceinspectiondomain,$stateParams,$q,$scope,$location,$timeout){var _this=this;_classCallCheck(this,SourceResultsController);_get(Object.getPrototypeOf(SourceResultsController.prototype),'constructor',this).call(this,'sourceResults',dataService,sourceinspectiondomain,$state,$stateParams,$q,$scope,$timeout,$location);this.userData = _get(Object.getPrototypeOf(SourceResultsController.prototype),'getUser',this).call(this).getUserData();this.siResultsData = this.domain.getDomainData();this.instructions = "";this.inpsectionImage = TRANSPARENT_IMAGE;this.sourceResultsGenericName = this.enums.SOURCE_INSPECTION_RESULT_GENERIC_NAME; //    CKEDITOR.inline( 'instructionsMemo' );
+$__System.register('13b',['3','4','5','12','13','17','23','59','5a','12d'],function(_export){var $log,_createClass,_classCallCheck,_get,_inherits,GridController,gridGetSelectedRowKeys,getGridInstance,gridCloseEditCell,gridSaveEditData,gridGetSelectedRowsDataAll,gridSelectRows,gridFilter,gridSelectRowsByIndexes,gridClearFilter,getToolBarConfig,initGridStateStoring,openReassignModal,lodash,moment,SourceInspectionController,TRANSPARENT_IMAGE,SourceResultsController;return {setters:[function(_5){$log = _5['default'];},function(_3){_createClass = _3['default'];},function(_4){_classCallCheck = _4['default'];},function(_){_get = _['default'];},function(_2){_inherits = _2['default'];},function(_7){GridController = _7['default'];gridGetSelectedRowKeys = _7.gridGetSelectedRowKeys;getGridInstance = _7.getGridInstance;gridCloseEditCell = _7.gridCloseEditCell;gridSaveEditData = _7.gridSaveEditData;gridGetSelectedRowsDataAll = _7.gridGetSelectedRowsDataAll;gridSelectRows = _7.gridSelectRows;gridFilter = _7.gridFilter;gridSelectRowsByIndexes = _7.gridSelectRowsByIndexes;gridClearFilter = _7.gridClearFilter;getToolBarConfig = _7.getToolBarConfig;initGridStateStoring = _7.initGridStateStoring;},function(_8){openReassignModal = _8.openReassignModal;},function(_6){lodash = _6['default'];},function(_a){moment = _a['default'];},function(_d){SourceInspectionController = _d['default'];}],execute:function(){'use strict';TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";SourceResultsController = (function(_SourceInspectionController){_inherits(SourceResultsController,_SourceInspectionController);function SourceResultsController(sourceResultsService,dataService,$state,sourceinspectiondomain,$stateParams,$q,$scope,$location,$timeout){var _this=this;_classCallCheck(this,SourceResultsController);_get(Object.getPrototypeOf(SourceResultsController.prototype),'constructor',this).call(this,'sourceResults',dataService,sourceinspectiondomain,$state,$stateParams,$q,$scope,$timeout,$location);this.userData = _get(Object.getPrototypeOf(SourceResultsController.prototype),'getUser',this).call(this).getUserData();this.siResultsData = this.domain.getDomainData();this.instructions = "";this.inpsectionImage = TRANSPARENT_IMAGE;this.sourceResultsGenericName = this.enums.SOURCE_INSPECTION_RESULT_GENERIC_NAME; //    CKEDITOR.inline( 'instructionsMemo' );
 this.instructionAttachSettings = {isViewOnly:true,moduleType:"RI",canInsertAttachment:false,maxAttachmentSize:0,allowProprietary:false,canShowProprietary:false,businessUnit:"",attachmentGrp:0,viewingDoc:false};this.resultRemarks = "";this.initialRemarks = "";this.resultAttachSettings = {isViewOnly:false,moduleType:"RI",canInsertAttachment:false,maxAttachmentSize:0,allowProprietary:false,canShowProprietary:false,businessUnit:"",attachmentGrp:0,viewingDoc:false}; // this.standardRemarkAttachSettings = {
 //     isViewOnly: true,
 //     moduleType: "G",
@@ -46665,7 +46452,8 @@ if(self.gridLayout && self.gridLayout.columns){var matchingCol=self.gridLayout.c
 col.visibleIndex = matchingCol.visibleIndex;col.width = matchingCol.width || col.width;col.sortIndex = matchingCol.sortIndex || col.sortIndex;col.sortOrder = matchingCol.sortOrder || col.sortOrder;}}});};gridConfig['onEditingStart'] = function(e){$log.info('onEditingStart',e);e.cancel = false; //$("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
 gridSelectRows(_this18.sourceResultsGridContainer,e.key,false); //e.component.selectRows(e.key, false);
 //e.component.selectRowsByIndexes(e.component.getRowIndexByKey(e.key));
-self.warningMessage = "";var rowData=e.data;if(rowData.skillLevel){if(rowData.skillLevel != ""){var hasSkill=_this18.employeeSkills.some(function(skill){return skill.skillLevel === rowData.skillLevel;});if(!hasSkill){_this18.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.skillLevel).concat(") or the required Skill Level has expired.");angular.element('#warningMess').modal('show');var dataGrid=getGridInstance(_this18.gridContainer);e.cancel = true;}}}var osCode=_this18.sourceResultsService.getOperationStatusRecordFromCode(e.key.operationStatus,_this18.operationStatus);var osCodeIpComplete=false;if(osCode){osCodeIpComplete = osCode.ipComplete === 'T' || false;}if(osCodeIpComplete && _this18.siInspection.isSiClosed() && _this18.data.riPwadmin.allowEditClsInspCrit.toUpperCase() == "F"){e.cancel = true;_this18.currentRowIsReadOnly = true;_this18.resultAttachSettings.isViewOnly = true; //TODO: Work around until Attachment bar uses ng-disable.                                             
+// self.warningMessage = "";
+var rowData=e.data;if(rowData.skillLevel){if(rowData.skillLevel != ""){var hasSkill=_this18.employeeSkills.some(function(skill){return skill.skillLevel === rowData.skillLevel;});if(!hasSkill){_this18.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.skillLevel).concat(") or the required Skill Level has expired.");angular.element('#warningMess').modal('show');var dataGrid=getGridInstance(_this18.gridContainer);e.cancel = true;}}}var osCode=_this18.sourceResultsService.getOperationStatusRecordFromCode(e.key.operationStatus,_this18.operationStatus);var osCodeIpComplete=false;if(osCode){osCodeIpComplete = osCode.ipComplete === 'T' || false;}if(osCodeIpComplete && _this18.siInspection.isSiClosed() && _this18.data.riPwadmin.allowEditClsInspCrit.toUpperCase() == "F"){e.cancel = true;_this18.currentRowIsReadOnly = true;_this18.resultAttachSettings.isViewOnly = true; //TODO: Work around until Attachment bar uses ng-disable.                                             
 $log.info('You do not have the security authorization to edit inspection lines with a Criteria Status considered Complete');_this18.warningMessage = 'You do not have the security authorization to edit inspection lines with a Criteria Status considered Complete. Please contact your System Administrator.';angular.element('#warningMess').modal('show');}else {if(_this18.currentRowIsReadOnly){var crit={critCode:e.key.critCode,critSN:e.key.critSN,critType:e.key.critType};var diff=!angular.equals(crit,_this18.currentCriteria);if(!diff){e.cancel = true;}}else { //Read only cells.
 if(_this18.allowCriteriaValidationFromOperationStatus(e.data.operationStatus)){if(e.column.dataField === 'attribute'){if(e.data.measurementType === 'V'){e.cancel = true;}}if(e.column.dataField === 'measure'){if(e.data.measurementType === 'A'){e.cancel = true;}}if(e.column.dataField === 'measurePassQty' || e.column.dataField === 'measureFailQty'){ //pass/fail only editable on non-serialized preload type 1.
 if(_this18.isSerialized || e.data.preloadQtyType != "1"){e.cancel = true;}}if(e.column.dataField === 'serialNumber' || e.column.dataField === 'piece'){if(_this18.isSerialized && e.data.sampleSize == _this18.data.lotQty){e.cancel = true;}}if(e.column.dataField === 'operationStatus'){(function(){ //Don't allow edit if the measurement was not taken.
@@ -46719,14 +46507,14 @@ setTimeout(function(){_this20.openIpNcCriteriaSelect("save",null,null,_this20.sa
 },{key:'setupRedborders',value:function setupRedborders(){var canEdit=this.gridCanEdit;if(this.data.riSetup){var r=this.data.riSetup.reqResultText != "N";this.validations.resultRemarks.required = r && canEdit;}}},{key:'allowCriteriaValidationFromOperationStatus',value:function allowCriteriaValidationFromOperationStatus(operationStatus){return this.sourceResultsService.allowCriteriaValidationFromOperationStatus(operationStatus,this.operationStatus);}},{key:'applyMenuItemAccess',value:function applyMenuItemAccess(){ /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V"){this.setScreenViewOnly();}} /**Set screen in view only mode */},{key:'setScreenViewOnly',value:function setScreenViewOnly(){if(this.data.message){this.warningMessage = this.data.message;angular.element('#warningMess').modal('show');}else {this.recordIsViewOnly = true;this.sourceResultsgridCanEdit = false;}}},{key:'stripMetaTitleTag',value:function stripMetaTitleTag(textHTML){var htmlText=textHTML;var wrapped=$("<div>" + htmlText + "</div>");wrapped.find("meta").remove();wrapped.find("title").remove();return wrapped.html();}}]);return SourceResultsController;})(SourceInspectionController);_export('default',SourceResultsController);}};});
 
-$__System.register('13e', ['13b', '13d'], function (_export) {
+$__System.register('13c', ['139', '13b'], function (_export) {
 	'use strict';
 	var template, controller, sourceResultsComponent;
 	return {
-		setters: [function (_b) {
-			template = _b['default'];
-		}, function (_d) {
-			controller = _d['default'];
+		setters: [function (_) {
+			template = _['default'];
+		}, function (_b) {
+			controller = _b['default'];
 		}],
 		execute: function () {
 			sourceResultsComponent = function sourceResultsComponent() {
@@ -46745,7 +46533,7 @@ $__System.register('13e', ['13b', '13d'], function (_export) {
 	};
 });
 
-$__System.register('13f', ['3', '4', '5'], function (_export) {
+$__System.register('13d', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, sourceResultsService;
 
     return {
@@ -47246,13 +47034,11 @@ $__System.register('13f', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('140', ['20', '141', 'a', '1b', '1c', '1d', '1e', '1f', '13e', '13f'], function (_export) {
+$__System.register('13e', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '13c', '13d', '13f'], function (_export) {
     'use strict';
-    var attachmentBarModule, angular, jQuery, Globalize, dx, Grid, sourceResultsComponent, sourceResultsService, sourceResults;
+    var angular, jQuery, Globalize, dx, Grid, sourceResultsComponent, sourceResultsService, attachmentBarModule, sourceResults;
     return {
-        setters: [function (_) {}, function (_2) {
-            attachmentBarModule = _2['default'];
-        }, function (_a) {
+        setters: [function (_) {}, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_c) {
             jQuery = _c;
@@ -47262,10 +47048,12 @@ $__System.register('140', ['20', '141', 'a', '1b', '1c', '1d', '1e', '1f', '13e'
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_e2) {
-            sourceResultsComponent = _e2['default'];
+        }, function (_c2) {
+            sourceResultsComponent = _c2['default'];
+        }, function (_d2) {
+            sourceResultsService = _d2['default'];
         }, function (_f2) {
-            sourceResultsService = _f2['default'];
+            attachmentBarModule = _f2['default'];
         }],
         execute: function () {
             sourceResults = angular.module('sourceResults', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'attachmentBar']).config(function ($stateProvider, $urlRouterProvider) {
@@ -47285,12 +47073,12 @@ $__System.register('140', ['20', '141', 'a', '1b', '1c', '1d', '1e', '1f', '13e'
 
 (function() {
 var define = $__System.amdDefine;
-define("142", [], function() {
+define("140", [], function() {
   return "<div class=\"container-fluid white-bk\">\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 h1 margin2 text-center\">Select Transactions to Assign to NC</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12 margin2 text-center\">Select the unassigned transactions that should be included in the Nonconformance you are about to create</div>\r\n    </div>\r\n    <div class=\"row\">\r\n        <div class=\"col-xs-12\">\r\n                <tipgrid \r\n                gridcontainer=\"vm.sourceNcGridContainer\" \r\n                gridconfig=\"vm.gridConfiguration\" \r\n                results=\"vm.failedCriteria\" \r\n                gridcanedit=\"vm.sourceNcgridCanEdit\"\r\n                stategenericname= \"vm.sourceNCGenericName\"\r\n                selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.sourceNcGridContainer]\" \r\n                lang= \"vm.vari[0]\"\r\n                securitygroups= \"vm.securityGroups\"\r\n                savestate= \"vm.saveGridConfigOkClick\"\r\n                deletestate= \"vm.onGridConfigDeleteClick\"\r\n                pagescope= \"vm\">\r\n            </tipgrid>\r\n            <!-- <div id=\"gridContainer\" dx-data-grid=\"vm.gridConfiguration\"></div> -->\r\n        </div>\r\n    </div>\r\n    <div class=\"row\">        \r\n        <div class=\"col-xs-4 col-xs-offset-8\">\r\n            <button class=\"btn btn-default\" ng-click=\"vm.onclickCancel()\">Cancel</button>\r\n            <button id=\"createOrUpdateNc\" class=\"btn btn-primary\" ng-click=\"vm.onclickCreateNC()\" ng-disabled=\"!vm.hasSelected\">Create NC</button>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideWarning()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- NC Type Select -->\r\n<div class=\"modal\" id=\"NcTypeSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n        <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-header\">\r\n                    <h5 class=\"modal-title text-center\">{{vm.vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>\r\n                </div>\r\n                <div class=\"modal-body\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-12\">\r\n                            <div class=\"row\">\r\n                                <div class=\"col-sm-12\">\r\n                                    <tipgrid gridcontainer=\"vm.ncTypeListGridContainer\" gridconfig=\"vm.ncTypeListGridConfig\" results=\"vm.ncTypeListGridData\"></tipgrid>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.vari[0].CANCEL}}</button>\r\n                    <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-hide=\"vm.ncPwAdmin.allowDocumentCreation =='F'\" ng-click=\"vm.ncTypeSelectOkClick()\">{{vm.vari[0].OK}}</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>    ";
 });
 
 })();
-$__System.register('12f', ['3', '4', '5', '12', '13', '4d'], function (_export) {
+$__System.register('12d', ['3', '4', '5', '12', '13', '4d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, ComponentController, SourceInspectionController;
 
     return {
@@ -47374,7 +47162,7 @@ $__System.register('12f', ['3', '4', '5', '12', '13', '4d'], function (_export) 
     };
 });
 
-$__System.register('143', ['3', '4', '5', '12', '13', '17', '59', '12f'], function (_export) {
+$__System.register('141', ['3', '4', '5', '12', '13', '17', '59', '12d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridSelectAll, gridSelectRows, gridGetSelectedRowKeys, getToolBarConfig, getGridInstance, gridDoubleClick, lodash, SourceInspectionController, SourceNcCriteriaSelectController;
 
     return {
@@ -47398,8 +47186,8 @@ $__System.register('143', ['3', '4', '5', '12', '13', '17', '59', '12f'], functi
             gridDoubleClick = _7.gridDoubleClick;
         }, function (_6) {
             lodash = _6['default'];
-        }, function (_f) {
-            SourceInspectionController = _f['default'];
+        }, function (_d) {
+            SourceInspectionController = _d['default'];
         }],
         execute: function () {
             /* global critCode */
@@ -48282,7 +48070,7 @@ $__System.register('143', ['3', '4', '5', '12', '13', '17', '59', '12f'], functi
     };
 });
 
-$__System.register('144', ['142', '143'], function (_export) {
+$__System.register('142', ['140', '141'], function (_export) {
 	'use strict';
 
 	var template, controller, sourceNcCriteriaSelectComponent;
@@ -48309,7 +48097,7 @@ $__System.register('144', ['142', '143'], function (_export) {
 	};
 });
 
-$__System.register('145', ['3', '4', '5'], function (_export) {
+$__System.register('143', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, sourceNcCriteriaSelectService;
 
     return {
@@ -48402,7 +48190,7 @@ $__System.register('145', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('146', ['20', '144', '145', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
+$__System.register('144', ['20', '142', '143', 'a', '1b', '1c', '1d', '1e', '1f'], function (_export) {
     'use strict';
     var sourceNcCriteriaSelectComponent, sourceNcCriteriaSelectService, angular, jQuery, Globalize, dx, Grid, sourceNcCriteriaSelectModule;
     return {
@@ -48437,7 +48225,7 @@ $__System.register('146', ['20', '144', '145', 'a', '1b', '1c', '1d', '1e', '1f'
     };
 });
 
-$__System.register('147', ['3', '4', '5', '6'], function (_export) {
+$__System.register('145', ['3', '4', '5', '6'], function (_export) {
     var $log, _createClass, _classCallCheck, _WeakMap, AP, SourceInspectionDomain;
 
     return {
@@ -48462,6 +48250,7 @@ $__System.register('147', ['3', '4', '5', '6'], function (_export) {
                     this.siResults = [];
                     this.siAuth = {};
                     this.vendorDetail = {};
+                    this.shipmentList = {};
                     this.siPoRecord = {};
                     this.siPartRecord = {};
                     this.siConfig = {};
@@ -48558,6 +48347,16 @@ $__System.register('147', ['3', '4', '5', '6'], function (_export) {
                     key: 'getVendorDetail',
                     value: function getVendorDetail() {
                         return this.vendorDetail;
+                    }
+                }, {
+                    key: 'setShipmentList',
+                    value: function setShipmentList(shipment) {
+                        this.shipmentList = shipment;
+                    }
+                }, {
+                    key: 'getShipmentList',
+                    value: function getShipmentList() {
+                        return this.shipmentList;
                     }
                 }, {
                     key: 'setPORecord',
@@ -48802,32 +48601,32 @@ $__System.register('147', ['3', '4', '5', '6'], function (_export) {
     };
 });
 
-$__System.register('148', ['20', '28', '55', '130', '135', '140', '146', '147', 'a', '1b', '1c', '1d', '1e', '13a'], function (_export) {
+$__System.register('146', ['20', '28', '55', '133', '138', '144', '145', 'a', '1b', '12e', '1c', '1d', '1e', '13e'], function (_export) {
     'use strict';
 
     // import auditProcessService from './auditProcess.svc';
-    var sourceInspectionComponent, sourceList, sourceResult, sourceNcCriteriaSelect, sourceInspectionDomain, angular, jQuery, Globalize, dx, sourceIdentification, sourceInspection;
+    var sourceList, sourceIdentification, sourceNcCriteriaSelect, sourceInspectionDomain, angular, sourceInspectionComponent, jQuery, Globalize, dx, sourceResult, sourceInspection;
     return {
-        setters: [function (_3) {}, function (_) {}, function (_8) {}, function (_2) {
-            sourceInspectionComponent = _2['default'];
+        setters: [function (_2) {}, function (_) {}, function (_7) {}, function (_3) {
+            sourceList = _3['default'];
         }, function (_4) {
-            sourceList = _4['default'];
+            sourceIdentification = _4['default'];
         }, function (_5) {
-            sourceResult = _5['default'];
+            sourceNcCriteriaSelect = _5['default'];
         }, function (_6) {
-            sourceNcCriteriaSelect = _6['default'];
-        }, function (_7) {
-            sourceInspectionDomain = _7['default'];
+            sourceInspectionDomain = _6['default'];
         }, function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_c) {
+        }, function (_b) {}, function (_e) {
+            sourceInspectionComponent = _e['default'];
+        }, function (_c) {
             jQuery = _c;
         }, function (_d) {
             Globalize = _d;
-        }, function (_e) {
-            dx = _e;
-        }, function (_a2) {
-            sourceIdentification = _a2['default'];
+        }, function (_e2) {
+            dx = _e2;
+        }, function (_e3) {
+            sourceResult = _e3['default'];
         }],
         execute: function () {
             sourceInspection = angular.module('app.sourceinspection', ['ui.router', 'ui.bootstrap', sourceList.name, sourceIdentification.name, sourceResult.name, sourceNcCriteriaSelect.name]).config(function ($stateProvider, $urlRouterProvider) {
@@ -48849,12 +48648,12 @@ $__System.register('148', ['20', '28', '55', '130', '135', '140', '146', '147', 
 
 (function() {
 var define = $__System.amdDefine;
-define("149", [], function() {
+define("147", [], function() {
   return "<div class=\"page-bar\">\r\n    <ul class=\"page-breadcrumb\">\r\n        <li>\r\n            <a ui-sref=\"app.wolist\">{{vm.vari[0].HOME}}</a>\r\n            <i class=\"fa fa-circle\"></i>\r\n        </li>\r\n        <li>\r\n            <a ui-sref=\"app.processmonthlyresults.receivingDelivery\">{{vm.vari[0].PROCESS_MONTHLY_RESULTS}}</a>\r\n        </li>\r\n    </ul>\r\n</div>\r\n<h4 class=\"page-title\">\r\n    <span class=\"page-title\"><i class=\"fa fa-search-plus\"></i></span>\r\n    {{vm.vari[0].PROCESS_MONTHLY_RESULTS}}\r\n    <span id=\"headerCANumber\" class=\"blue-text\"></span>\r\n</h4>\r\n<div class=\"white-bk\">\r\n    <div class=\"row form-inline\">\r\n        <div class=\"col-sm-4\">\r\n            <div class=\"col-sm-12\">\r\n                <label class=\"radio-inline\">\r\n                    <input type=\"radio\" name=\"processType\" ng-model=\"vm.resultType\" id=\"bySupplier\" value=\"bySupplier\" checked=\"checked\" > \r\n                    {{vm.vari[0].BY_SUPPLIER}}\r\n                </label>\r\n            </div>\r\n            <div class=\"col-sm-12\">\r\n                <label class=\"radio-inline\">\r\n                    <input type=\"radio\" name=\"processType\" ng-model=\"vm.resultType\" id=\"byPartNumber\" value=\"byPartNumber\"> \r\n                    {{vm.vari[0].BY_PART_NUMBER}}\r\n                </label>\r\n            </div>\r\n            <div class=\"col-sm-12\">\r\n                <label class=\"radio-inline\">\r\n                    <input type=\"radio\" name=\"processType\" ng-model=\"vm.resultType\" id=\"byCommodityCode\" value=\"byCommodityCode\">\r\n                    {{vm.vari[0].BY_COMMODITY_CODE}}\r\n                </label>\r\n            </div>\r\n        </div>\r\n        <div class=\"col-sm-8\" ng-show=\"vm.resultType == 'bySupplier'\">\r\n            <label for=\"supplier\">{{vm.vari[0].SUPPLIER}}</label>\r\n            <input type=\"text\" placeholder=\"{{vm.vari[0].SUPPLIER}}\" ng-change=\"vm.findSupplier()\" size=\"15\" class=\"form-control input-sm\" id=\"supplier\" ng-model=\"vm.supplier\">\r\n            <input type=\"text\" size=\"30\" class=\"form-control input-sm\" id=\"supplierDescription\" readonly ng-model=\"vm.supplierDescription\">\r\n        </div>\r\n        <div class=\"col-sm-8\" ng-show=\"vm.resultType == 'byPartNumber'\">\r\n             <label for=\"supplier\">{{vm.vari[0].SUPPLIER}}</label>\r\n            <input type=\"text\" placeholder=\"{{vm.vari[0].SUPPLIER}}\" ng-change=\"vm.findSupplier()\" size=\"15\" class=\"form-control input-sm\" id=\"supplier\" ng-model=\"vm.supplier\">\r\n            <input type=\"text\" size=\"30\" class=\"form-control input-sm\" id=\"supplierDescription\" readonly ng-model=\"vm.supplierDescription\">\r\n            <label for=\"partNumber\">{{vm.vari[0].PART_NUMBER}}</label>\r\n            <input type=\"text\" size=\"30\" class=\"form-control input-sm\" id=\"partNumber\" placeholder=\"{{vm.vari[0].PART_NUMBER}}\" ng-model=\"vm.partNumber\">\r\n        </div>\r\n        <div class=\"col-sm-8\" ng-show=\"vm.resultType == 'byCommodityCode'\">\r\n            <label for=\"supplier\">{{vm.vari[0].SUPPLIER}}</label>\r\n            <input type=\"text\" placeholder=\"{{vm.vari[0].SUPPLIER}}\" ng-change=\"vm.findSupplier()\" size=\"15\" class=\"form-control input-sm\" id=\"supplier\" ng-model=\"vm.supplier\">\r\n            <input type=\"text\" size=\"30\" class=\"form-control input-sm\" id=\"supplierDescription\" readonly ng-model=\"vm.supplierDescription\">\r\n            <label for=\"commodityCode\">{{vm.vari[0].COMMODITY_CODE}}</label>\r\n            <input type=\"text\" size=\"30\" class=\"form-control input-sm\" id=\"commodityCode\" placeholder=\"{{vm.vari[0].COMMODITY_CODE}}\"\r\n                ng-model=\"vm.commodityCode\">\r\n        </div>\r\n        <div class=\"col-sm-6\">\r\n            <label for=\"distributionGroup\">{{vm.vari[0].DISTRIBUTION_GROUP}}</label>\r\n            <input type=\"text\" size=\"3\" class=\"form-control input-sm\" id=\"distributionGroup\" ng-model=\"vm.distributionGroup\">\r\n        </div>\r\n        <div class=\"col-sm-10\">\r\n            <div class=\"col-sm-5\">\r\n                <label for=\"ratingMonth\">{{vm.vari[0].MONTH}}</label>\r\n                <input type=\"number\" size=\"2\" min=\"1\" max=\"12\" class=\"form-control input-sm\" ng-change=\"vm.dateChange()\" id=\"ratingMonth\" ng-model=\"vm.ratingMonth\">\r\n                <label for=\"ratingYear\">{{vm.vari[0].YEAR}}</label>\r\n                <input type=\"number\" size=\"2\" min=\"1\" max=\"2100\" class=\"form-control input-sm\" ng-change=\"vm.dateChange()\" id=\"ratingYear\" ng-model=\"vm.ratingYear\">\r\n            </div>\r\n            <div class=\"col-sm-7\">\r\n                <label for=\"\">{{vm.vari[0].DATE}} =></label>\r\n                <input type=\"text\" size=\"10\" class=\"form-control input-sm\" id=\"fromDate\" readonly ng-model=\"vm.fromDateFormat\">\r\n                <label for=\"\">&lt;</label>\r\n                <input type=\"text\" size=\"10\" class=\"form-control input-sm\" id=\"toDate\" readonly ng-model=\"vm.toDateFormat\">\r\n            </div>\r\n        </div>\r\n        <div class=\"col-sm-2\">               \r\n            <button class=\"btn\" ng-click=\"vm.clickCalculate()\">{{vm.vari[0].CALCULATE}}</button>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"Header-drawable-wrapper\">\r\n    <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n        <li id=\"receivingDelivery\" role=\"presentation\" ui-sref-active=\"active\">\r\n            <a id=\"receivingDeliveryTab\" ng-attr-title=\"{{vm.vari[0].RECEIVING_DELIVERY}}\" class=\"inner_tab wrap-lablel\" style=\"width:160px;height:40px;\"\r\n                ui-sref=\"app.processmonthlyresults.receivingdelivery\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].RECEIVING_DELIVERY}}\r\n                </a>\r\n        </li>\r\n        <li id=\"receivingQuality\" role=\"presentation\" ui-sref-active=\"active\">\r\n            <a id=\"receivingQualityTab\" ng-attr-title=\"{{vm.vari[0].RECEIVING_QUALITY}}\" class=\"inner_tab wrap-lablel\" style=\"width:160px;height:40px;\"\r\n                ui-sref=\"app.processmonthlyresults.receivingquality\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].RECEIVING_QUALITY}}\r\n                </a>\r\n        </li>\r\n        <li id=\"poDelivery\" role=\"presentation\" ui-sref-active=\"active\">\r\n            <a id=\"poDeliveryTab\" ng-attr-title=\"{{vm.vari[0].PO_DELIVERY}}\" class=\"inner_tab wrap-lablel\" style=\"width:160px;height:40px;\"\r\n                ui-sref=\"app.processmonthlyresults.podelivery\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PO_DELIVERY}}\r\n                </a>\r\n        </li>\r\n        <li id=\"correctiveAction\" role=\"presentation\" ui-sref-active=\"active\">\r\n            <a id=\"correctiveActionTab\" ng-attr-title=\"{{vm.vari[0].CORRECTIVE_ACTION}}\" class=\"inner_tab wrap-lablel\" style=\"width:160px;height:40px;\"\r\n                ui-sref=\"app.processmonthlyresults.pmrcorrectiveaction\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].CORRECTIVE_ACTION}}\r\n                </a>\r\n        </li>\r\n        <li id=\"nonconformance\" role=\"presentation\" ui-sref-active=\"active\">\r\n            <a id=\"nonconformanceTab\" ng-attr-title=\"{{vm.vari[0].NONCONFORMANCE}}\" class=\"inner_tab wrap-lablel\" style=\"width:160px;height:40px;\"\r\n                ui-sref=\"app.processmonthlyresults.pmrnonconformance\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].NONCONFORMANCE}}\r\n                </a>\r\n        </li>\r\n        <li id=\"qualitative\" role=\"presentation\" ui-sref-active=\"active\">\r\n            <a id=\"qualitativeTab\" ng-attr-title=\"{{vm.vari[0].QUALITATIVE}}\" class=\"inner_tab wrap-lablel\" style=\"width:160px;height:40px;\"\r\n                ui-sref=\"app.processmonthlyresults.qualitative\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].QUALITATIVE}}\r\n                </a>\r\n        </li>\r\n        <li id=\"oneMonth\" role=\"presentation\" ui-sref-active=\"active\">\r\n            <a id=\"oneMonthTab\" ng-attr-title=\"{{vm.vari[0].ONE_MONTH}}\" class=\"inner_tab wrap-lablel\" style=\"width:160px;height:40px;\"\r\n                ui-sref=\"app.processmonthlyresults.onemonth\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].ONE_MONTH}}\r\n                </a>\r\n        </li>\r\n        <li id=\"threeMonth\" role=\"presentation\" ui-sref-active=\"active\">\r\n            <a id=\"threeMonthTab\" ng-attr-title=\"{{vm.vari[0].THREE_MONTH}}\" class=\"inner_tab wrap-lablel\" style=\"width:160px;height:40px;\"\r\n                ui-sref=\"app.processmonthlyresults.threemonth\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].THREE_MONTH}}\r\n                </a>\r\n        </li>\r\n        <li id=\"sixMonth\" role=\"presentation\" ui-sref-active=\"active\">\r\n            <a id=\"sixMonthTab\" ng-attr-title=\"{{vm.vari[0].SIX_MONTH}}\" class=\"inner_tab wrap-lablel\" style=\"width:160px;height:40px;\"\r\n                ui-sref=\"app.processmonthlyresults.sixmonth\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SIX_MONTH}}\r\n                </a>\r\n        </li>\r\n        <li id=\"twelveMonth\" role=\"presentation\" ui-sref-active=\"active\">\r\n            <a id=\"twelveMonthTab\" ng-attr-title=\"{{vm.vari[0].TWELVE_MONTH}}\" class=\"inner_tab wrap-lablel\" style=\"width:160px;height:40px;\"\r\n                ui-sref=\"app.processmonthlyresults.twelvemonth\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].TWELVE_MONTH}}\r\n                </a>\r\n        </li>\r\n    </ul>\r\n    <ui-view></ui-view>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('14a', ['3', '4', '5', '12', '13', '14b'], function (_export) {
+$__System.register('148', ['3', '4', '5', '12', '13', '149'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, ProcessMonthlyResultsController, ProcessMonthlyResultsStateController;
 
     return {
@@ -48868,8 +48667,8 @@ $__System.register('14a', ['3', '4', '5', '12', '13', '14b'], function (_export)
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+        }, function (_6) {
+            ProcessMonthlyResultsController = _6['default'];
         }],
         execute: function () {
 
@@ -48903,14 +48702,14 @@ $__System.register('14a', ['3', '4', '5', '12', '13', '14b'], function (_export)
     };
 });
 
-$__System.register('14c', ['149', '14a'], function (_export) {
+$__System.register('14a', ['147', '148'], function (_export) {
 	'use strict';
 	var template, controller, processMonthlyResultsComponent;
 	return {
 		setters: [function (_) {
 			template = _['default'];
-		}, function (_a) {
-			controller = _a['default'];
+		}, function (_2) {
+			controller = _2['default'];
 		}],
 		execute: function () {
 			processMonthlyResultsComponent = function processMonthlyResultsComponent() {
@@ -48929,7 +48728,7 @@ $__System.register('14c', ['149', '14a'], function (_export) {
 	};
 });
 
-$__System.register('14d', ['3', '4', '5', '59'], function (_export) {
+$__System.register('14b', ['3', '4', '5', '59'], function (_export) {
     var $log, _createClass, _classCallCheck, lodash, ProcessMonthlyResultsService;
 
     return {
@@ -48991,7 +48790,7 @@ $__System.register('14d', ['3', '4', '5', '59'], function (_export) {
     };
 });
 
-$__System.register('14e', ['3', '4', '5', '6'], function (_export) {
+$__System.register('14c', ['3', '4', '5', '6'], function (_export) {
     var $log, _createClass, _classCallCheck, _WeakMap, PMR, ProcessMonthlyResultsDomain;
 
     return {
@@ -49072,12 +48871,12 @@ $__System.register('14e', ['3', '4', '5', '6'], function (_export) {
 
 (function() {
 var define = $__System.amdDefine;
-define("14f", [], function() {
+define("14d", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n        <div class=\"row white-bk form-inline\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">\r\n                    <tipgrid \r\n                        gridcontainer=\"vm.gridContainer\" \r\n                        gridconfig=\"vm.gridConfig\" \r\n                        results=\"vm.domain.receivingDeliveryGridData\" \r\n                        gridcanedit=\"vm.gridCanEdit\"\r\n                        stategenericname= \"vm.receivingDeliveryGenericName\"\r\n                        selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainer]\" \r\n                        lang= \"vm.vari[0]\"\r\n                        securitygroups= \"vm.securityGroups\"\r\n                        savestate= \"vm.saveGridConfigOkClick\"\r\n                        deletestate= \"vm.onGridConfigDeleteClick\"\r\n                        pagescope= \"vm\">\r\n                    </tipgrid>\r\n                </div>\r\n            </div>\r\n            <tipadminuidrawer sortable-obptions=\"vm.sortableOptions\" elements-array=\"vm.adminDrawerElements\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-md-4 col-sm-12\">\r\n                    <label for=\"\">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>\r\n                    <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"allowableDaysEarly\" readonly ng-model=\"vm.domain.settings.earlyShipDays\">\r\n                </div>\r\n                <div class=\"col-md-4 col-sm-12\">\r\n                    <label for=\"\">{{vm.vari[0].ALLOWABLE_LATE}}</label>\r\n                    <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"allowableDaysLate\" readonly ng-model=\"vm.domain.settings.lateShipDays\">\r\n                </div>\r\n                <div class=\"col-md-4 col-sm-12\">\r\n                    <label for=\"\">{{vm.vari[0].RECEIVING_ACTIVITY}}</label>\r\n                    <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"activityItem\" readonly ng-model=\"vm.domain.riDelivery.activeAbbr\">\r\n                </div>\r\n                <hr class=\"sqm-hr\">\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n                <div class=\"col-md-7 col-sm-12\">\r\n                    <div class=\"col-sm-12\"><label>{{vm.vari[0].DELIVERY}}</label></div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-md-2 col-sm-4\"></div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <label for=\"\">{{vm.vari[0].PIECES}}</label>\r\n                        </div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <label for=\"\">{{vm.vari[0].LOTS}}</label>\r\n                        </div>\r\n                        <div class=\"col-md-2 hidden-sm\"></div>\r\n                        <div class=\"col-md-2 hidden-sm\">\r\n                            <label for=\"\">{{vm.vari[0].PIECES}}</label>\r\n                        </div>\r\n                        <div class=\"col-md-2 hidden-sm\">\r\n                            <label for=\"\">{{vm.vari[0].LOTS}}</label>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-md-2 col-sm-4\"><label  style=\"float:right\">{{vm.vari[0].RECEIVED}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"receivePieces\" readonly ng-model=\"vm.domain.riDelivery.deliveryPieces.qtyTotal\">\r\n                        </div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"receivedLots\" readonly ng-model=\"vm.domain.riDelivery.deliveryLots.qtyTotal\">\r\n                        </div>\r\n                        <div class=\"col-md-2 col-sm-4\"><label style=\"float:right\">%&nbsp;{{vm.vari[0].ON_TIME}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"onTimePieces\" readonly ng-model=\"vm.domain.riDelivery.deliveryPieces.resultOnTime\">\r\n                        </div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"onTimeLots\" readonly ng-model=\"vm.domain.riDelivery.deliveryLots.resultOnTime\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-md-2 col-sm-4\"><label style=\"float:right\">{{vm.vari[0].EARLY}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"earlyPieces\" readonly ng-model=\"vm.domain.riDelivery.deliveryPieces.qtyEarly\">\r\n                        </div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"earlyLots\" readonly ng-model=\"vm.domain.riDelivery.deliveryLots.qtyEarly\">\r\n                        </div>\r\n                        <div class=\"col-md-2 col-sm-4\"><label style=\"float:right\">%&nbsp;{{vm.vari[0].EARLY}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"percentEarlyPieces\" readonly ng-model=\"vm.domain.riDelivery.deliveryPieces.resultEarly\">\r\n                        </div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"percentEarlyLots\" readonly ng-model=\"vm.domain.riDelivery.deliveryLots.resultEarly\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-md-2 col-sm-4\"><label style=\"float:right\">{{vm.vari[0].LATE}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"latePieces\" readonly ng-model=\"vm.domain.riDelivery.deliveryPieces.qtyLate\">\r\n                        </div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"lateLots\" readonly ng-model=\"vm.domain.riDelivery.deliveryLots.qtyLate\">\r\n                        </div>\r\n                        <div class=\"col-md-2 col-sm-4\"><label style=\"float:right\">%&nbsp;{{vm.vari[0].LATE}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"percentLatePieces\" readonly ng-model=\"vm.domain.riDelivery.deliveryPieces.resultLate\">\r\n                        </div>\r\n                        <div class=\"col-md-2 col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"percentLateLots\" readonly ng-model=\"vm.domain.riDelivery.deliveryLots.resultLate\">\r\n                        </div>\r\n                        <div class=\"col-sm-12\">\r\n                            <div class=\"col-sm-5\"></div>\r\n                            <div class=\"col-sm-5\"><label style=\"float:right\">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>\r\n                            <div class=\"col-sm-2\">\r\n                                <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riDeliveryRating\" readonly ng-model=\"vm.domain.riDelivery.result\">\r\n                            </div>\r\n                            \r\n                        </div>\r\n                        <div class=\"col-sm-12\">&nbsp;</div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-md-5 col-sm-12\">         \r\n                    <div class=\"col-md-5 col-sm-12\">\r\n                        <div class=\"col-sm-12\">\r\n                            <div class=\"radio\">\r\n                                <label><input type=\"radio\" name=\"dateTypeRadio\" id=\"useRecDateScheduled\" disabled ng-checked=\"vm.domain.settings.useRecDateScheduled\" >{{vm.vari[0].DATE_SCHEDULED}}</label>\r\n                            </div>\r\n                            <br/>\r\n                            <div class=\"radio\">\r\n                                <label><input type=\"radio\" name=\"dateTypeRadio\" id=\"useRecDatePromised\" disabled ng-checked=\"vm.domain.settings.useRecDatePromised\">{{vm.vari[0].DATE_PROMISED}}</label>\r\n                            </div>\r\n                            <br/>\r\n                            <div class=\"radio\">\r\n                                <label><input type=\"radio\" name=\"dateTypeRadio\" id=\"useRecDateMRP\" disabled ng-checked=\"vm.domain.settings.useRecDateMRP\">{{vm.vari[0].DATE_MRP_NEEDED}}</label>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"col-sm-12\">&nbsp;</div>\r\n                        <div class=\"col-sm-12\">{{vm.vari[0].DATE_RANGE}}</div>\r\n                        <div class=\"col-sm-12\">\r\n                            <div class=\"radio\">\r\n                                <label><input type=\"radio\" ng-checked=\"vm.domain.settings.winOrScaleDel != 'Scale'\" disabled name=\"dateRangeRadio\">{{vm.vari[0].WINDOW}}</label>\r\n                            </div>\r\n                            <div class=\"radio\">\r\n                                <label><input type=\"radio\" ng-checked=\"vm.domain.settings.winOrScaleDel == 'Scale'\" disabled name=\"dateRangeRadio\">{{vm.vari[0].SCALE}}</label>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-md-7 col-sm-12\">\r\n                        <tipgrid gridcontainer=\"vm.gridDaysEarlyLate\" gridconfig=\"vm.gridConfigEarlyLate\" results=\"vm.domain.settings.srRiScales\"\r\n                            gridcanedit='false'></tipgrid>\r\n                    </div>\r\n                </div>\r\n\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n</div>";
 });
 
 })();
-$__System.register('150', ['3', '4', '5', '12', '13', '17', '89', '14b'], function (_export) {
+$__System.register('14e', ['3', '4', '5', '12', '13', '17', '89', '149'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, AdminUIDrawerController, ProcessMonthlyResultsController, ReceivingDeliveryController;
 
     return {
@@ -49091,16 +48890,16 @@ $__System.register('150', ['3', '4', '5', '12', '13', '17', '89', '14b'], functi
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_6) {
-            GridController = _6['default'];
-            gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
-            getGridInstance = _6.getGridInstance;
-            getToolBarConfig = _6.getToolBarConfig;
-            initGridStateStoring = _6.initGridStateStoring;
         }, function (_7) {
-            AdminUIDrawerController = _7['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+            GridController = _7['default'];
+            gridGetSelectedRowKeys = _7.gridGetSelectedRowKeys;
+            getGridInstance = _7.getGridInstance;
+            getToolBarConfig = _7.getToolBarConfig;
+            initGridStateStoring = _7.initGridStateStoring;
+        }, function (_8) {
+            AdminUIDrawerController = _8['default'];
+        }, function (_6) {
+            ProcessMonthlyResultsController = _6['default'];
         }],
         execute: function () {
             'use strict';
@@ -49207,15 +49006,15 @@ $__System.register('150', ['3', '4', '5', '12', '13', '17', '89', '14b'], functi
     };
 });
 
-$__System.register('151', ['150', '14f'], function (_export) {
+$__System.register('14f', ['14d', '14e'], function (_export) {
 	'use strict';
 
-	var controller, template, receivingDeliveryComponent;
+	var template, controller, receivingDeliveryComponent;
 	return {
-		setters: [function (_) {
-			controller = _['default'];
-		}, function (_f) {
-			template = _f['default'];
+		setters: [function (_d) {
+			template = _d['default'];
+		}, function (_e) {
+			controller = _e['default'];
 		}],
 		execute: function () {
 			receivingDeliveryComponent = function receivingDeliveryComponent() {
@@ -49234,7 +49033,7 @@ $__System.register('151', ['150', '14f'], function (_export) {
 	};
 });
 
-$__System.register('152', ['3', '4', '5'], function (_export) {
+$__System.register('150', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, ReceivingDeliveryService;
 
     return {
@@ -49424,26 +49223,26 @@ $__System.register('152', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('153', ['20', '28', '29', '55', '151', '152', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
+$__System.register('151', ['20', '28', '29', '55', '150', 'a', '1b', '14f', '1c', '1d', '1e', '1f', '2a'], function (_export) {
     'use strict';
-    var TipAdminUIDrawer, receivingDeliveryComponent, receivingDeliveryService, angular, jQuery, Globalize, dx, Grid, TipqaUi, receivingDelivery;
+    var TipAdminUIDrawer, receivingDeliveryService, angular, receivingDeliveryComponent, jQuery, Globalize, dx, Grid, TipqaUi, receivingDelivery;
     return {
-        setters: [function (_3) {}, function (_) {}, function (_6) {
-            TipAdminUIDrawer = _6['default'];
-        }, function (_5) {}, function (_2) {
-            receivingDeliveryComponent = _2['default'];
-        }, function (_4) {
-            receivingDeliveryService = _4['default'];
+        setters: [function (_2) {}, function (_) {}, function (_5) {
+            TipAdminUIDrawer = _5['default'];
+        }, function (_4) {}, function (_3) {
+            receivingDeliveryService = _3['default'];
         }, function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_c) {
+        }, function (_b) {}, function (_f) {
+            receivingDeliveryComponent = _f['default'];
+        }, function (_c) {
             jQuery = _c;
         }, function (_d) {
             Globalize = _d;
         }, function (_e) {
             dx = _e;
-        }, function (_f) {
-            Grid = _f['default'];
+        }, function (_f2) {
+            Grid = _f2['default'];
         }, function (_a2) {
             TipqaUi = _a2['default'];
         }],
@@ -49464,12 +49263,12 @@ $__System.register('153', ['20', '28', '29', '55', '151', '152', 'a', '1b', '1c'
 
 (function() {
 var define = $__System.amdDefine;
-define("154", [], function() {
+define("152", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n\r\n        <div class=\"white-bk row form-inline\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">\r\n                    <tipgrid \r\n                        gridcontainer=\"vm.gridContainer\" \r\n                        gridconfig=\"vm.gridConfig\" \r\n                        results=\"vm.domain.receivingQualityData\" \r\n                        gridcanedit=\"vm.gridCanEdit\"\r\n                        stategenericname= \"vm.receivingQualityGenericName\"\r\n                        selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainer]\" \r\n                        lang= \"vm.vari[0]\"\r\n                        securitygroups= \"vm.securityGroups\"\r\n                        savestate= \"vm.saveGridConfigOkClick\"\r\n                        deletestate= \"vm.onGridConfigDeleteClick\"\r\n                        pagescope= \"vm\">\r\n                    </tipgrid>\r\n                </div>\r\n            </div>\r\n            <tipadminuidrawer sortable-obptions=\"vm.sortableOptions\" elements-array=\"vm.adminDrawerElements\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n                \r\n                <div class=\"col-md-7 col-sm-12\">\r\n                    <div class=\"col-sm-12\">\r\n                        <label>\r\n                            <input type=\"checkbox\" id=\"bqrDate\" disabled ng-checked='vm.domain.spSettings.qualUsesDateRec = \"T\"'>\r\n                            {{vm.vari[0].BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2}}\r\n                        </label>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <label for=\"\">{{vm.vari[0].RECEIVING_ACTIVITY}}</label>\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"activityItem\" readonly ng-model=\"vm.domain.riQuality.activeAbbr\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-md-5 col-sm-12\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-sm-4\"></div>\r\n                        <div class=\"col-sm-4\">\r\n                            <label for=\"\">{{vm.vari[0].PIECES}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-4\">\r\n                            <label for=\"\">{{vm.vari[0].LOTS}}</label>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-sm-4\"><label style=\"float:right\">{{vm.vari[0].ACCEPTED}}</label></div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"accetedPieces\" readonly ng-model=\"vm.domain.riQuality.qualityPieces.qtyAccepted\">\r\n                        </div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"acceptedLots\" readonly ng-model=\"vm.domain.riQuality.qualityLots.qtyAccepted\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-sm-4\"><label style=\"float:right\">{{vm.vari[0].REJECTED}}</label></div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"rejectedPieces\" readonly ng-model=\"vm.domain.riQuality.qualityPieces.qtyRejected\">\r\n                        </div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"rejectedLots\" readonly ng-model=\"vm.domain.riQuality.qualityLots.qtyRejected\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-sm-4\"><label  style=\"float:right\">% {{vm.vari[0].ACCEPTED}}</label></div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"percentAcceptedPieces\" readonly ng-model=\"vm.domain.riQuality.qualityPieces.result\">\r\n                        </div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"percentAcceptedLots\" readonly ng-model=\"vm.domain.riQuality.qualityLots.result\">\r\n                        </div>\r\n                        <div class=\"col-sm-8\"><label style=\"float:right\">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riQualityRating\" readonly ng-model=\"vm.domain.riQuality.result\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">&nbsp;</div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n</div>";
 });
 
 })();
-$__System.register('155', ['3', '4', '5', '12', '13', '17', '89', '14b'], function (_export) {
+$__System.register('153', ['3', '4', '5', '12', '13', '17', '89', '149'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, AdminUIDrawerController, ProcessMonthlyResultsController, ReceivingQualityController;
 
     return {
@@ -49483,16 +49282,16 @@ $__System.register('155', ['3', '4', '5', '12', '13', '17', '89', '14b'], functi
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_6) {
-            GridController = _6['default'];
-            gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
-            getGridInstance = _6.getGridInstance;
-            getToolBarConfig = _6.getToolBarConfig;
-            initGridStateStoring = _6.initGridStateStoring;
         }, function (_7) {
-            AdminUIDrawerController = _7['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+            GridController = _7['default'];
+            gridGetSelectedRowKeys = _7.gridGetSelectedRowKeys;
+            getGridInstance = _7.getGridInstance;
+            getToolBarConfig = _7.getToolBarConfig;
+            initGridStateStoring = _7.initGridStateStoring;
+        }, function (_8) {
+            AdminUIDrawerController = _8['default'];
+        }, function (_6) {
+            ProcessMonthlyResultsController = _6['default'];
         }],
         execute: function () {
             'use strict';
@@ -49574,7 +49373,7 @@ $__System.register('155', ['3', '4', '5', '12', '13', '17', '89', '14b'], functi
     };
 });
 
-$__System.register('156', ['154', '155'], function (_export) {
+$__System.register('154', ['152', '153'], function (_export) {
 	'use strict';
 
 	var template, controller, receivingQualityComponent;
@@ -49601,7 +49400,7 @@ $__System.register('156', ['154', '155'], function (_export) {
 	};
 });
 
-$__System.register('157', ['3', '4', '5'], function (_export) {
+$__System.register('155', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, ReceivingQualityService;
 
     return {
@@ -49729,7 +49528,7 @@ $__System.register('157', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('158', ['20', '28', '29', '55', '156', '157', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
+$__System.register('156', ['20', '28', '29', '55', '154', '155', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
     'use strict';
     var TipAdminUIDrawer, receivingQualityComponent, receivingQualityService, angular, jQuery, Globalize, dx, Grid, TipqaUi, receivingQuality;
     return {
@@ -49769,12 +49568,12 @@ $__System.register('158', ['20', '28', '29', '55', '156', '157', 'a', '1b', '1c'
 
 (function() {
 var define = $__System.amdDefine;
-define("159", [], function() {
+define("157", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n        <div class=\"row white-bk form-inline\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">\r\n                    <tipgrid \r\n                        gridcontainer=\"vm.gridContainer\" \r\n                        gridconfig=\"vm.gridConfig\" \r\n                        results=\"vm.domain.poDeliveriesData\" \r\n                        gridcanedit=\"vm.gridCanEdit\"\r\n                        stategenericname= \"vm.poDeliveryGenericName\"\r\n                        selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainer]\" \r\n                        lang= \"vm.vari[0]\"\r\n                        securitygroups= \"vm.securityGroups\"\r\n                        savestate= \"vm.saveGridConfigOkClick\"\r\n                        deletestate= \"vm.onGridConfigDeleteClick\"\r\n                        pagescope= \"vm\">\r\n                    </tipgrid>\r\n                </div>\r\n            </div>\r\n            <tipadminuidrawer sortable-obptions=\"vm.sortableOptions\" elements-array=\"vm.adminDrawerElements\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-md-4 col-sm-12\">\r\n                    <label for=\"\">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>\r\n                    <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"allowableDaysEarly\" readonly ng-model=\"vm.domain.settings.poEarlyShipDays\">\r\n                </div>\r\n                <div class=\"col-md-4 col-sm-12\">\r\n                    <label for=\"\">{{vm.vari[0].ALLOWABLE_LATE}}</label>\r\n                    <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"allowableDaysLate\" readonly ng-model=\"vm.domain.settings.poLateShipDays\">\r\n                </div>\r\n                <div class=\"col-md-4 col-sm-12\">\r\n                    <label for=\"\">{{vm.vari[0].PURCHASING_ACTIVITY}}</label>\r\n                    <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"activityItem\" readonly ng-model=\"vm.domain.poDelivery.activeAbbr\">\r\n                </div>\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n                <div class=\"col-md-6 col-sm-6\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-md-4 col-sm-6\"></div>\r\n                        <div class=\"col-md-2 col-sm-6\">\r\n                            <label for=\"\">{{vm.vari[0].PIECES}}</label>\r\n                        </div>\r\n                        <div class=\"col-md-4 hidden-sm\"></div>\r\n                        <div class=\"col-md-2 hidden-sm\">\r\n                            <label for=\"\">{{vm.vari[0].PIECES}}</label>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-md-4 col-sm-6\"><label for=\"\" style=\"float:right\">{{vm.vari[0].ORDERED}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-6\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"orderedPieces\" readonly ng-model=\"vm.domain.poDelivery.deliveryPieces.qtyOrdered\">\r\n                        </div>\r\n                        <div class=\"col-md-6 hidden-sm\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-md-4 col-sm-6\"><label for=\"\" style=\"float:right\">{{vm.vari[0].ONTIME}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-6\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"onTimePieces\" readonly ng-model=\"vm.domain.poDelivery.deliveryPieces.qtyOnTime\">\r\n                        </div>\r\n                        <div class=\"col-md-4 col-sm-6\"><label for=\"\" style=\"float:right\">% {{vm.vari[0].ONTIME}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-6\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"percentonTimePieces\" readonly ng-model=\"vm.domain.poDelivery.deliveryPieces.resultOnTime\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-md-4 col-sm-6\"><label for=\"\" style=\"float:right\">{{vm.vari[0].OUTSTANDING}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-6\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"outstandingPieces\" readonly ng-model=\"vm.domain.poDelivery.deliveryPieces.qtyOutstanding\">\r\n                        </div>\r\n                        <div class=\"col-md-4 col-sm-6\"><label for=\"\" style=\"float:right\">% {{vm.vari[0].OUTSTANDING}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-6\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"outstandingPieces\" readonly ng-model=\"vm.domain.poDelivery.deliveryPieces.resultOutstanding\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-md-4 col-sm-6\"><label for=\"\" style=\"float:right\">{{vm.vari[0].EARLY}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-6\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"earlyPieces\" readonly ng-model=\"vm.domain.poDelivery.deliveryPieces.qtyEarly\">\r\n                        </div>\r\n                        <div class=\"col-md-4 col-sm-6\"><label for=\"\" style=\"float:right\">% {{vm.vari[0].EARLY}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-6\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"percentEarlyPieces\" readonly ng-model=\"vm.domain.poDelivery.deliveryPieces.resultEarly\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-md-4 col-sm-6\"><label for=\"\" style=\"float:right\">{{vm.vari[0].LATE}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-6\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"latePieces\" readonly ng-model=\"vm.domain.poDelivery.deliveryPieces.qtyLate\">\r\n                        </div>\r\n                        <div class=\"col-md-4 col-sm-6\"><label for=\"\" style=\"float:right\">% {{vm.vari[0].LATE}}</label></div>\r\n                        <div class=\"col-md-2 col-sm-6\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"percentLatePieces\" readonly ng-model=\"vm.domain.poDelivery.deliveryPieces.resultLate\">\r\n                        </div>\r\n                        <div class=\"col-sm-10\"><label for=\"\" style=\"float:right\">{{vm.vari[0].PO_LINE_RATING}}</label></div>\r\n                        <div class=\"col-sm-2\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"poLineRating\" readonly ng-model=\"vm.domain.poDelivery.result\">\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-md-6 col-sm-6\">\r\n                    <div class=\"col-md-5 col-sm-12\">\r\n                        <div class=\"col-sm-12\">\r\n                            <div class=\"radio\">\r\n                                <label><input type=\"radio\" name=\"dateTypeRadio\" id=\"useRecDateScheduled\" disabled ng-checked=\"vm.domain.settings.usePoDateScheduled\" >{{vm.vari[0].DATE_SCHEDULED}}</label>\r\n                            </div>\r\n                            <br/>\r\n                            <div class=\"radio\">\r\n                                <label><input type=\"radio\" name=\"dateTypeRadio\" id=\"useRecDatePromised\" disabled ng-checked=\"vm.domain.settings.usePoDatePromised\">{{vm.vari[0].DATE_PROMISED}}</label>\r\n                            </div>\r\n                            <br/>\r\n                            <div class=\"radio\">\r\n                                <label><input type=\"radio\" name=\"dateTypeRadio\" id=\"useRecDateMRP\" disabled ng-checked=\"vm.domain.settings.usePoDateMRP\">{{vm.vari[0].DATE_MRP_NEEDED}}</label>\r\n                            </div>\r\n                        </div>\r\n                        <div class=\"col-sm-12\">&nbsp;</div>\r\n                        <div class=\"col-sm-12\">{{vm.vari[0].DATE_RANGE}}</div>\r\n                        <div class=\"col-sm-12\">\r\n                            <div class=\"radio\">\r\n                                <label><input type=\"radio\" ng-checked=\"vm.domain.settings.poRateMethod != 'Scale'\" disabled name=\"dateRangeRadio\">{{vm.vari[0].WINDOW}}</label>\r\n                            </div>\r\n                            <div class=\"radio\">\r\n                                <label><input type=\"radio\" ng-checked=\"vm.domain.settings.poRateMethod == 'Scale'\" disabled name=\"dateRangeRadio\">{{vm.vari[0].SCALE}}</label>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-md-7 col-sm-12\">\r\n                        <tipgrid gridcontainer=\"vm.gridDaysEarlyLate\" gridconfig=\"vm.gridConfigEarlyLate\" results=\"vm.domain.settings.srPoScales\"\r\n                            gridcanedit='false'></tipgrid>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n</div>";
 });
 
 })();
-$__System.register('15a', ['3', '4', '5', '12', '13', '17', '89', '14b'], function (_export) {
+$__System.register('158', ['3', '4', '5', '12', '13', '17', '89', '149'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, AdminUIDrawerController, ProcessMonthlyResultsController, PODeliveryController;
 
     return {
@@ -49788,16 +49587,16 @@ $__System.register('15a', ['3', '4', '5', '12', '13', '17', '89', '14b'], functi
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_6) {
-            GridController = _6['default'];
-            gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
-            getGridInstance = _6.getGridInstance;
-            getToolBarConfig = _6.getToolBarConfig;
-            initGridStateStoring = _6.initGridStateStoring;
         }, function (_7) {
-            AdminUIDrawerController = _7['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+            GridController = _7['default'];
+            gridGetSelectedRowKeys = _7.gridGetSelectedRowKeys;
+            getGridInstance = _7.getGridInstance;
+            getToolBarConfig = _7.getToolBarConfig;
+            initGridStateStoring = _7.initGridStateStoring;
+        }, function (_8) {
+            AdminUIDrawerController = _8['default'];
+        }, function (_6) {
+            ProcessMonthlyResultsController = _6['default'];
         }],
         execute: function () {
             'use strict';
@@ -49905,15 +49704,15 @@ $__System.register('15a', ['3', '4', '5', '12', '13', '17', '89', '14b'], functi
     };
 });
 
-$__System.register('15b', ['159', '15a'], function (_export) {
+$__System.register('159', ['157', '158'], function (_export) {
 	'use strict';
 
 	var template, controller, poDeliveryComponent;
 	return {
 		setters: [function (_) {
 			template = _['default'];
-		}, function (_a) {
-			controller = _a['default'];
+		}, function (_2) {
+			controller = _2['default'];
 		}],
 		execute: function () {
 			poDeliveryComponent = function poDeliveryComponent() {
@@ -49932,7 +49731,7 @@ $__System.register('15b', ['159', '15a'], function (_export) {
 	};
 });
 
-$__System.register('15c', ['3', '4', '5'], function (_export) {
+$__System.register('15a', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, PODeliveryService;
 
     return {
@@ -50104,28 +49903,28 @@ $__System.register('15c', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('15d', ['20', '28', '29', '55', 'a', '1b', '15b', '1c', '1d', '1e', '15c', '1f', '2a'], function (_export) {
+$__System.register('15b', ['20', '28', '29', '55', '159', 'a', '1b', '1c', '1d', '1e', '15a', '1f', '2a'], function (_export) {
     'use strict';
-    var TipAdminUIDrawer, angular, poDeliveryComponent, jQuery, Globalize, dx, poDeliveryService, Grid, TipqaUi, poDelivery;
+    var TipAdminUIDrawer, poDeliveryComponent, angular, jQuery, Globalize, dx, poDeliveryService, Grid, TipqaUi, poDelivery;
     return {
-        setters: [function (_2) {}, function (_) {}, function (_4) {
-            TipAdminUIDrawer = _4['default'];
-        }, function (_3) {}, function (_a) {
+        setters: [function (_3) {}, function (_) {}, function (_5) {
+            TipAdminUIDrawer = _5['default'];
+        }, function (_4) {}, function (_2) {
+            poDeliveryComponent = _2['default'];
+        }, function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_b2) {
-            poDeliveryComponent = _b2['default'];
-        }, function (_c) {
+        }, function (_b) {}, function (_c) {
             jQuery = _c;
         }, function (_d) {
             Globalize = _d;
         }, function (_e) {
             dx = _e;
-        }, function (_c2) {
-            poDeliveryService = _c2['default'];
+        }, function (_a2) {
+            poDeliveryService = _a2['default'];
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_a2) {
-            TipqaUi = _a2['default'];
+        }, function (_a3) {
+            TipqaUi = _a3['default'];
         }],
         execute: function () {
             poDelivery = angular.module('poDelivery', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'adminuidrawer', 'tipqauicomponent']).config(function ($stateProvider, $urlRouterProvider) {
@@ -50144,12 +49943,12 @@ $__System.register('15d', ['20', '28', '29', '55', 'a', '1b', '15b', '1c', '1d',
 
 (function() {
 var define = $__System.amdDefine;
-define("15e", [], function() {
+define("15c", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n\r\n        <div class=\"white-bk row form-inline\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">\r\n                    <tipgrid \r\n                        gridcontainer=\"vm.gridContainer\" \r\n                        gridconfig=\"vm.gridConfig\" \r\n                        results=\"vm.domain.caTransactionsData\" \r\n                        gridcanedit=\"vm.gridCanEdit\"\r\n                        stategenericname= \"vm.pmrCorrectiveActionGenericName\"\r\n                        selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainer]\" \r\n                        lang= \"vm.vari[0]\"\r\n                        securitygroups= \"vm.securityGroups\"\r\n                        savestate= \"vm.saveGridConfigOkClick\"\r\n                        deletestate= \"vm.onGridConfigDeleteClick\"\r\n                        pagescope= \"vm\">\r\n                    </tipgrid>\r\n                </div>\r\n            </div>\r\n            <tipadminuidrawer sortable-obptions=\"vm.sortableOptions\" elements-array=\"vm.adminDrawerElements\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n            <div class=\"col-sm-12\">\r\n\r\n                <div class=\"col-md-6 col-sm-12\">\r\n                    <div class=\"col-sm-12\">&nbsp;</div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].CORRECTIVE_ACTIONS}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"correctiveActions\" readonly ng-model=\"vm.domain.caRate.demerit.qtyTotal\">\r\n                        </div>\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].LATE_ACTIONS}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"lateActions\" readonly ng-model=\"vm.domain.caRate.demerit.lateAction\">\r\n                        </div>\r\n\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].LATE_RESPONSES}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"lateResponses\" readonly ng-model=\"vm.domain.caRate.demerit.lateResponse\">\r\n                        </div>\r\n\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].LATE_TASKS}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"lateTasks\" readonly ng-model=\"vm.domain.caRate.demerit.taskPlanLateAction\">\r\n                        </div>\r\n\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].TOTAL_CA_PENALTY}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"totalCARating\" readonly ng-model=\"vm.domain.caRate.demerit.result\">\r\n                        </div>\r\n\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].TRUE_CA_RATING}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"trueCARating\" readonly ng-model=\"vm.domain.caRate.result\">\r\n                        </div>\r\n\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].FINAL_CA_RATING}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"finalCARating\" readonly ng-model=\"vm.domain.caRate.result\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">&nbsp;</div>\r\n                </div>\r\n                <div class=\"col-md-6 col-sm-12\">\r\n                    <div class=\"col-sm-12\">&nbsp;</div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].PER_CORRECTIVE_ACTION}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"perCorrectiveAction\" readonly ng-model=\"vm.domain.spSettings.csPoints\">\r\n                        </div>\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].PER_LATE_ACTION}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"perLateAction\" readonly ng-model=\"vm.domain.spSettings.caLatePwPnts\">\r\n                        </div>\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].PER_LATE_RESPONSE}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"perLateResponse\" readonly ng-model=\"vm.domain.spSettings.caLatePoints\">\r\n                        </div>\r\n                        <div class=\"col-sm-9\"><label for=\"\" style=\"float:right\">{{vm.vari[0].INCLUDING_LATE_TASK_PLANNING}}</label></div>\r\n                        <div class=\"col-sm-3\">\r\n                            <label>\r\n                                <input type=\"checkbox\" id=\"\" disabled ng-checked='vm.domain.spSettings.caIncludeLateTasks = \"T\"'>\r\n                            </label>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('15f', ['3', '4', '5', '12', '13', '17', '89', '14b'], function (_export) {
+$__System.register('15d', ['3', '4', '5', '12', '13', '17', '89', '149'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, AdminUIDrawerController, ProcessMonthlyResultsController, PmrCorrectiveActionController;
 
     return {
@@ -50163,16 +49962,16 @@ $__System.register('15f', ['3', '4', '5', '12', '13', '17', '89', '14b'], functi
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_6) {
-            GridController = _6['default'];
-            gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
-            getGridInstance = _6.getGridInstance;
-            getToolBarConfig = _6.getToolBarConfig;
-            initGridStateStoring = _6.initGridStateStoring;
         }, function (_7) {
-            AdminUIDrawerController = _7['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+            GridController = _7['default'];
+            gridGetSelectedRowKeys = _7.gridGetSelectedRowKeys;
+            getGridInstance = _7.getGridInstance;
+            getToolBarConfig = _7.getToolBarConfig;
+            initGridStateStoring = _7.initGridStateStoring;
+        }, function (_8) {
+            AdminUIDrawerController = _8['default'];
+        }, function (_6) {
+            ProcessMonthlyResultsController = _6['default'];
         }],
         execute: function () {
             'use strict';
@@ -50254,15 +50053,15 @@ $__System.register('15f', ['3', '4', '5', '12', '13', '17', '89', '14b'], functi
     };
 });
 
-$__System.register('160', ['15e', '15f'], function (_export) {
+$__System.register('15e', ['15c', '15d'], function (_export) {
 	'use strict';
 
 	var template, controller, pmrCorrectiveActionComponent;
 	return {
-		setters: [function (_e) {
-			template = _e['default'];
-		}, function (_f) {
-			controller = _f['default'];
+		setters: [function (_c) {
+			template = _c['default'];
+		}, function (_d) {
+			controller = _d['default'];
 		}],
 		execute: function () {
 			pmrCorrectiveActionComponent = function pmrCorrectiveActionComponent() {
@@ -50281,7 +50080,7 @@ $__System.register('160', ['15e', '15f'], function (_export) {
 	};
 });
 
-$__System.register('161', ['3', '4', '5'], function (_export) {
+$__System.register('15f', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, PmrCorrectiveActionService;
 
     return {
@@ -50397,26 +50196,26 @@ $__System.register('161', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('162', ['20', '28', '29', '55', '160', '161', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
+$__System.register('160', ['20', '28', '29', '55', 'a', '1b', '15e', '1c', '1d', '1e', '15f', '1f', '2a'], function (_export) {
     'use strict';
-    var TipAdminUIDrawer, pmrCorrectiveActionComponent, pmrCorrectiveActionService, angular, jQuery, Globalize, dx, Grid, TipqaUi, pmrCorrectiveAction;
+    var TipAdminUIDrawer, angular, pmrCorrectiveActionComponent, jQuery, Globalize, dx, pmrCorrectiveActionService, Grid, TipqaUi, pmrCorrectiveAction;
     return {
-        setters: [function (_3) {}, function (_) {}, function (_6) {
-            TipAdminUIDrawer = _6['default'];
-        }, function (_5) {}, function (_2) {
-            pmrCorrectiveActionComponent = _2['default'];
-        }, function (_4) {
-            pmrCorrectiveActionService = _4['default'];
-        }, function (_a) {
+        setters: [function (_2) {}, function (_) {}, function (_4) {
+            TipAdminUIDrawer = _4['default'];
+        }, function (_3) {}, function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_c) {
+        }, function (_b) {}, function (_e) {
+            pmrCorrectiveActionComponent = _e['default'];
+        }, function (_c) {
             jQuery = _c;
         }, function (_d) {
             Globalize = _d;
-        }, function (_e) {
-            dx = _e;
+        }, function (_e2) {
+            dx = _e2;
         }, function (_f) {
-            Grid = _f['default'];
+            pmrCorrectiveActionService = _f['default'];
+        }, function (_f2) {
+            Grid = _f2['default'];
         }, function (_a2) {
             TipqaUi = _a2['default'];
         }],
@@ -50437,12 +50236,12 @@ $__System.register('162', ['20', '28', '29', '55', '160', '161', 'a', '1b', '1c'
 
 (function() {
 var define = $__System.amdDefine;
-define("163", [], function() {
+define("161", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n        <div class=\"row white-bk form-inline\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">\r\n                    <tipgrid \r\n                        gridcontainer=\"vm.gridContainer\" \r\n                        gridconfig=\"vm.gridConfig\" \r\n                        results=\"vm.domain.ncLineRecordsData\" \r\n                        gridcanedit=\"vm.gridCanEdit\"\r\n                        stategenericname= \"vm.pmrNonconformanceGenericName\"\r\n                        selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.gridContainer]\" \r\n                        lang= \"vm.vari[0]\"\r\n                        securitygroups= \"vm.securityGroups\"\r\n                        savestate= \"vm.saveGridConfigOkClick\"\r\n                        deletestate= \"vm.onGridConfigDeleteClick\"\r\n                        pagescope= \"vm\">\r\n                    </tipgrid>\r\n                </div>\r\n            </div>\r\n            <tipadminuidrawer sortable-obptions=\"vm.sortableOptions\" elements-array=\"vm.adminDrawerElements\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer>\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n                <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>\r\n                <div class=\"col-sm-7\">\r\n                    <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"activityItem\" readonly ng-model=\"vm.domain.ncRate.activeAbbr\">\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                     <div class=\"col-md-4 col-sm-12\">\r\n                        <div class=\"col-sm-2\"></div>\r\n                        <div class=\"col-sm-10\"><label>{{vm.vari[0].NONCONFORMANCE}}</label></div>\r\n                           <div class=\"col-sm-7\"><label for=\"\" style=\"float:right\">{{vm.vari[0].PIECES_RATED}}</label></div>\r\n                        <div class=\"col-sm-5\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"piecesRated\" readonly ng-model=\"vm.domain.ncRate.ncPcsEval\">\r\n                        </div>\r\n                        <div class=\"col-sm-7\"><label for=\"\" style=\"float:right\">{{vm.vari[0].LOTS_RATED}}</label></div>\r\n                        <div class=\"col-sm-5\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"lotsRated\" readonly ng-model=\"vm.domain.ncRate.ncLotsEval\">\r\n                        </div>\r\n                        <div class=\"col-sm-7\"><label for=\"\" style=\"float:right\">{{vm.vari[0].TRUE_NC_RATING}}</label></div>\r\n                        <div class=\"col-sm-5\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"trueNCRating\" readonly ng-model=\"vm.domain.ncRate.trueRating\">\r\n                        </div>\r\n                        <div class=\"col-sm-7\"><label for=\"\" style=\"float:right\">{{vm.vari[0].FINAL_NC_RATING}}</label></div>\r\n                        <div class=\"col-sm-5\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"finalNCRating\" readonly ng-model=\"vm.domain.ncRate.finalRating\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-md-4 col-sm-12\">\r\n                        <div class=\"col-sm-5\"></div>\r\n                        <div class=\"col-sm-7\"><label>{{vm.vari[0].WEIGHT}}</label></div>\r\n                        <div class=\"col-sm-7\"><label for=\"\" style=\"float:right\">{{vm.vari[0].PIECES}}</label></div>\r\n                        <div class=\"col-sm-5\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"weightPieces\" readonly ng-model=\"vm.domain.ncRate.spSettings.ncWeightPieces\">\r\n                        </div>\r\n                        <div class=\"col-sm-7\"><label for=\"\" style=\"float:right\">{{vm.vari[0].LOTS}}</label></div>\r\n                        <div class=\"col-sm-5\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"weightLots\" readonly ng-model=\"vm.domain.ncRate.spSettings.ncWeightLots\">\r\n                        </div>\r\n                        <div class=\"col-sm-7\"><label for=\"\" style=\"float:right\">{{vm.vari[0].DPMO_VALUE}}</label></div>\r\n                        <div class=\"col-sm-5\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoValue\" readonly ng-model=\"vm.domain.riQuality.dpmo\">\r\n                        </div>\r\n                        <div class=\"col-sm-7\"><label for=\"\" style=\"float:right\">{{vm.vari[0].DPMO_YIELD_PERCENT}}</label></div>\r\n                        <div class=\"col-sm-5\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoYeild\" readonly ng-model=\"vm.domain.riQuality.defectPercent\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-md-4 col-sm-12\">\r\n                        <label>\r\n                            <input type=\"checkbox\" id=\"scaleFacors\" disabled ng-checked='vm.domain.spSettings.qualUsesDateRec = \"T\"'>\r\n                            {{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}\r\n                        </label>\r\n                        <tipgrid gridcontainer=\"vm.gridDaysEarlyLate\" gridconfig=\"vm.gridConfigEarlyLate\"\r\n                            results=\"vm.domain.settings.srNcScales\" gridcanedit='false'></tipgrid>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">&nbsp;</div>\r\n\r\n                </div>\r\n\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n</div>";
 });
 
 })();
-$__System.register('164', ['3', '4', '5', '12', '13', '17', '89', '14b'], function (_export) {
+$__System.register('162', ['3', '4', '5', '12', '13', '17', '89', '149'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, AdminUIDrawerController, ProcessMonthlyResultsController, PmrNonconformanceController;
 
     return {
@@ -50456,16 +50255,16 @@ $__System.register('164', ['3', '4', '5', '12', '13', '17', '89', '14b'], functi
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_6) {
-            GridController = _6['default'];
-            gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
-            getGridInstance = _6.getGridInstance;
-            getToolBarConfig = _6.getToolBarConfig;
-            initGridStateStoring = _6.initGridStateStoring;
         }, function (_7) {
-            AdminUIDrawerController = _7['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+            GridController = _7['default'];
+            gridGetSelectedRowKeys = _7.gridGetSelectedRowKeys;
+            getGridInstance = _7.getGridInstance;
+            getToolBarConfig = _7.getToolBarConfig;
+            initGridStateStoring = _7.initGridStateStoring;
+        }, function (_8) {
+            AdminUIDrawerController = _8['default'];
+        }, function (_6) {
+            ProcessMonthlyResultsController = _6['default'];
         }],
         execute: function () {
             'use strict';
@@ -50573,7 +50372,7 @@ $__System.register('164', ['3', '4', '5', '12', '13', '17', '89', '14b'], functi
     };
 });
 
-$__System.register('165', ['163', '164'], function (_export) {
+$__System.register('163', ['161', '162'], function (_export) {
 	'use strict';
 
 	var template, controller, pmrNonconformanceComponent;
@@ -50600,7 +50399,7 @@ $__System.register('165', ['163', '164'], function (_export) {
 	};
 });
 
-$__System.register('166', ['3', '4', '5'], function (_export) {
+$__System.register('164', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, PmrNonconformanceService;
 
     return {
@@ -50784,7 +50583,7 @@ $__System.register('166', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('167', ['20', '28', '29', '55', '165', '166', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
+$__System.register('165', ['20', '28', '29', '55', '163', '164', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
     'use strict';
     var TipAdminUIDrawer, pmrNonconformanceComponent, pmrNonconformanceService, angular, jQuery, Globalize, dx, Grid, TipqaUi, pmrNonconformance;
     return {
@@ -50824,12 +50623,12 @@ $__System.register('167', ['20', '28', '29', '55', '165', '166', 'a', '1b', '1c'
 
 (function() {
 var define = $__System.amdDefine;
-define("168", [], function() {
+define("166", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n        <div class=\"white-bk row form-inline\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-md-8 col-sm-12\">\r\n                    <div class=\"col-sm-12\">&nbsp;</div>\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-sm-6\">\r\n                            <label for=\"\" style=\"float:right\">{{vm.vari[0].Qualitative_Indicator_Code}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-2\">\r\n                            <label for=\"\">{{vm.vari[0].WEIGHT}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-2\">\r\n                            <label for=\"\">{{vm.vari[0].RANK}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-2\">\r\n                            <label for=\"\">{{vm.vari[0].SCORE}}</label>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\" ng-repeat=\"rec in vm.domain.supplierQualitativeRecords\">\r\n                        <div class=\"col-sm-6\"><label for=\"\" style=\"float:right\">{{rec.qicCode}}</label></div>\r\n                        <div class=\"col-sm-2\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"rrWeight\" readonly ng-model=\"rec.qicWeight\">\r\n                        </div>\r\n                        <div class=\"col-sm-2\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"rrRank\" readonly ng-model=\"rec.qicRank\">\r\n                        </div>\r\n                        <div class=\"col-sm-2\">\r\n                            <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"rrScore\" readonly ng-model=\"rec.qicScore\">\r\n                        </div>\r\n                    </div>\r\n\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"col-sm-12\">\r\n                            <hr class=\"sqm-hr\">\r\n                        </div>\r\n                        <div class=\"col-sm-10\"><label for=\"\" style=\"float:right\">{{vm.vari[0].QUALITATIVE_RATING}}</label></div>\r\n                        <div class=\"col-sm-2\">\r\n                            <input type=\"text\" size=\"6\" class=\"form-control input-sm\" id=\"qualitativeRating\" readonly ng-model=\"vm.domain.qualitativeRate.totalScore\">\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"col-sm-12\">&nbsp;</div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 })();
-$__System.register('169', ['3', '5', '12', '13', '17', '89', '14b'], function (_export) {
+$__System.register('167', ['3', '5', '12', '13', '17', '89', '149'], function (_export) {
     var $log, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, AdminUIDrawerController, ProcessMonthlyResultsController, QualitativeController;
 
     return {
@@ -50841,14 +50640,14 @@ $__System.register('169', ['3', '5', '12', '13', '17', '89', '14b'], function (_
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_5) {
-            GridController = _5['default'];
-            gridGetSelectedRowKeys = _5.gridGetSelectedRowKeys;
-            getGridInstance = _5.getGridInstance;
         }, function (_6) {
-            AdminUIDrawerController = _6['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+            GridController = _6['default'];
+            gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
+            getGridInstance = _6.getGridInstance;
+        }, function (_7) {
+            AdminUIDrawerController = _7['default'];
+        }, function (_5) {
+            ProcessMonthlyResultsController = _5['default'];
         }],
         execute: function () {
             'use strict';
@@ -50882,7 +50681,7 @@ $__System.register('169', ['3', '5', '12', '13', '17', '89', '14b'], function (_
     };
 });
 
-$__System.register('16a', ['168', '169'], function (_export) {
+$__System.register('168', ['166', '167'], function (_export) {
 	'use strict';
 
 	var template, controller, qualitativeComponent;
@@ -50909,7 +50708,7 @@ $__System.register('16a', ['168', '169'], function (_export) {
 	};
 });
 
-$__System.register('16b', ['3', '4', '5'], function (_export) {
+$__System.register('169', ['3', '4', '5'], function (_export) {
   var $log, _createClass, _classCallCheck, QualitativeService;
 
   return {
@@ -50947,28 +50746,28 @@ $__System.register('16b', ['3', '4', '5'], function (_export) {
   };
 });
 
-$__System.register('16c', ['20', '28', '29', '55', 'a', '1b', '16a', '1c', '1d', '1e', '16b', '1f', '2a'], function (_export) {
+$__System.register('16a', ['20', '28', '29', '55', '168', '169', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
     'use strict';
-    var TipAdminUIDrawer, angular, qualitativeComponent, jQuery, Globalize, dx, qualitativeService, Grid, TipqaUi, qualitative;
+    var TipAdminUIDrawer, qualitativeComponent, qualitativeService, angular, jQuery, Globalize, dx, Grid, TipqaUi, qualitative;
     return {
-        setters: [function (_2) {}, function (_) {}, function (_4) {
-            TipAdminUIDrawer = _4['default'];
-        }, function (_3) {}, function (_a) {
+        setters: [function (_3) {}, function (_) {}, function (_6) {
+            TipAdminUIDrawer = _6['default'];
+        }, function (_5) {}, function (_2) {
+            qualitativeComponent = _2['default'];
+        }, function (_4) {
+            qualitativeService = _4['default'];
+        }, function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_a2) {
-            qualitativeComponent = _a2['default'];
-        }, function (_c) {
+        }, function (_b) {}, function (_c) {
             jQuery = _c;
         }, function (_d) {
             Globalize = _d;
         }, function (_e) {
             dx = _e;
-        }, function (_b2) {
-            qualitativeService = _b2['default'];
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_a3) {
-            TipqaUi = _a3['default'];
+        }, function (_a2) {
+            TipqaUi = _a2['default'];
         }],
         execute: function () {
             qualitative = angular.module('qualitative', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'adminuidrawer', 'tipqauicomponent']).config(function ($stateProvider, $urlRouterProvider) {
@@ -50987,12 +50786,12 @@ $__System.register('16c', ['20', '28', '29', '55', 'a', '1b', '16a', '1c', '1d',
 
 (function() {
 var define = $__System.amdDefine;
-define("16d", [], function() {
+define("16b", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n        <div class=\"white-bk row form-inline\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n                <div class=\"col-sm-3\"></div>\r\n                <div class=\"col-sm-9\">\r\n                    <label for=\"\">{{vm.vari[0].BLENDED_RATING}}</label>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].RESULT}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].QUALITY_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].QUALITY_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].DELIVERY_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].DELIVERY_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].OVERALL_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].OVERALL_RATING}}</label>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].RI_QUALITY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqResult\" readonly ng-model=\"vm.domain.month1Matrix.riQualityResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqQualSetting\" readonly ng-model=\"vm.domain.month1Matrix.qRiQual\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqQualRating\" readonly ng-model=\"vm.domain.month1Matrix.qRiQualRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqOverSetting\" readonly ng-model=\"vm.domain.month1Matrix.rRiQual\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqOverRating\" readonly ng-model=\"vm.domain.month1Matrix.rRiQualRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridResult\" readonly ng-model=\"vm.domain.month1Matrix.riDeliveryResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridQualSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridQualRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridDelSetting\" readonly ng-model=\"vm.domain.month1Matrix.receivingDeliveryWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridDelRating\" readonly ng-model=\"vm.domain.month1Matrix.receivingDeliveryRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridOverSetting\" readonly ng-model=\"vm.domain.month1Matrix.rRiDel\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridOverRating\" readonly ng-model=\"vm.domain.month1Matrix.rRiDelRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].PO_DELIVERY}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podResult\" readonly ng-model=\"vm.domain.month1Matrix.poDeliveryResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podQualSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podQualRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podDelSetting\" readonly ng-model=\"vm.domain.month1Matrix.poLineDeliveryWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podDelRating\" readonly ng-model=\"vm.domain.month1Matrix.poLineDeliveryRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podOverSetting\" readonly ng-model=\"vm.domain.month1Matrix.poLineDeliveryWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podOverRating\" readonly ng-model=\"vm.domain.month1Matrix.poLineDeliveryRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].DIRECT_PER_MILLION_OPPORTUNITY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoResult\" readonly ng-model=\"vm.domain.month1Matrix.dpmoResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoQualSetting\" readonly ng-model=\"vm.domain.month1Matrix.dpmoWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoQualRating\" readonly ng-model=\"vm.domain.month1Matrix.dpmoRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoOverSetting\" readonly ng-model=\"vm.domain.month1Matrix.dpmoWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoOverRating\" readonly ng-model=\"vm.domain.month1Matrix.dpmoRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].FINAL_NC_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncResult\" readonly ng-model=\"vm.domain.month1Matrix.ncResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncQualSetting\" readonly ng-model=\"vm.domain.month1Matrix.finalNcRatingWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncQualRating\" readonly ng-model=\"vm.domain.month1Matrix.finalNcRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncOverSetting\" readonly ng-model=\"vm.domain.month1Matrix.finalNcRatingWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncOverRating\" readonly ng-model=\"vm.domain.month1Matrix.finalNcRatingRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].FINAL_CA_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fcaResult\" readonly ng-model=\"vm.domain.month1Matrix.caResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaQualSetting\" readonly ng-model=\"vm.domain.month1Matrix.qCa\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaQualRating\" readonly ng-model=\"vm.domain.month1Matrix.qCaRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaOverSetting\" readonly ng-model=\"vm.domain.month1Matrix.rCa\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaOverRating\" readonly ng-model=\"vm.domain.month1Matrix.rCaRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarResult\" readonly ng-model=\"vm.domain.month1Matrix.qualitativeResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarQualSetting\" readonly ng-model=\"vm.domain.month1Matrix.qualitativeAnalysisWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarQualRating\" readonly ng-model=\"vm.domain.month1Matrix.qualitativeAnalysisRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarOverSetting\" readonly ng-model=\"vm.domain.month1Matrix.qualitativeAnalysisWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarOverRating\" readonly ng-model=\"vm.domain.month1Matrix.qualitativeAnalysisRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-5\">\r\n                </div>\r\n                <div class=\"col-sm-7\">\r\n                    <hr class=\"sqm-hr\">\r\n                </div>\r\n                <div class=\"col-sm-4\">\r\n                </div>\r\n                <div class=\"col-sm-8\">\r\n                    <div class=\"col-sm-3\"><label for=\"qual1Month\" style=\"float:right\">{{vm.vari[0].QUALITY_1_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qual1Month\" readonly ng-model=\"vm.domain.month1Matrix.summary.qualitySummary\">\r\n                    </div>\r\n                    <div class=\"col-sm-3\"><label for=\"del2Month\" style=\"float:right\">{{vm.vari[0].DELIVERY_1_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"del2Month\" readonly ng-model=\"vm.domain.month1Matrix.summary.deliverySummary\">\r\n                    </div>\r\n                    <div class=\"col-sm-3\"><label for=\"over1Month\" style=\"float:right\">{{vm.vari[0].OVERALL_1_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"over1Month\" readonly ng-model=\"vm.domain.month1Matrix.summary.overallSummary\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-5\">\r\n                    <div class=\"col-sm-3\"></div>\r\n                    <div class=\"col-sm-9\">\r\n                        <label for=\"\">{{vm.vari[0].CURRENT_MONTHLY_ACTIVITY}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-7\"><label for=\"poActivity\" style=\"float:right\">{{vm.vari[0].PURCHASING_ACTIVITY}}</label></div>\r\n                    <div class=\"col-sm-5\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"poActivity\" readonly ng-model=\"vm.domain.poDelivery.activeAbbr\">\r\n                    </div>\r\n                    <div class=\"col-sm-7\"><label for=\"deliveryActivity\" style=\"float:right\">{{vm.vari[0].RECEIVING_ACTIVITY}}</label></div>\r\n                    <div class=\"col-sm-5\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"deliveryActivity\" readonly ng-model=\"vm.domain.riDelivery.activeAbbr\">\r\n                    </div>\r\n                    <div class=\"col-sm-7\"><label for=\"ncActivity\" style=\"float:right\">{{vm.vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>\r\n                    <div class=\"col-sm-5\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ncActivity\" readonly ng-model=\"vm.domain.ncRate.activeAbbr\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('16e', ['3', '5', '12', '13', '17', '89', '14b'], function (_export) {
+$__System.register('16c', ['3', '5', '12', '13', '17', '89', '149'], function (_export) {
     var $log, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, AdminUIDrawerController, ProcessMonthlyResultsController, OneMonthController;
 
     return {
@@ -51004,14 +50803,14 @@ $__System.register('16e', ['3', '5', '12', '13', '17', '89', '14b'], function (_
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_5) {
-            GridController = _5['default'];
-            gridGetSelectedRowKeys = _5.gridGetSelectedRowKeys;
-            getGridInstance = _5.getGridInstance;
         }, function (_6) {
-            AdminUIDrawerController = _6['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+            GridController = _6['default'];
+            gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
+            getGridInstance = _6.getGridInstance;
+        }, function (_7) {
+            AdminUIDrawerController = _7['default'];
+        }, function (_5) {
+            ProcessMonthlyResultsController = _5['default'];
         }],
         execute: function () {
             'use strict';
@@ -51045,15 +50844,15 @@ $__System.register('16e', ['3', '5', '12', '13', '17', '89', '14b'], function (_
     };
 });
 
-$__System.register('16f', ['16d', '16e'], function (_export) {
+$__System.register('16d', ['16b', '16c'], function (_export) {
 	'use strict';
 
 	var template, controller, oneMonthComponent;
 	return {
-		setters: [function (_d) {
-			template = _d['default'];
-		}, function (_e) {
-			controller = _e['default'];
+		setters: [function (_b) {
+			template = _b['default'];
+		}, function (_c) {
+			controller = _c['default'];
 		}],
 		execute: function () {
 			oneMonthComponent = function oneMonthComponent() {
@@ -51072,7 +50871,7 @@ $__System.register('16f', ['16d', '16e'], function (_export) {
 	};
 });
 
-$__System.register('170', ['3', '4', '5'], function (_export) {
+$__System.register('16e', ['3', '4', '5'], function (_export) {
   var $log, _createClass, _classCallCheck, OneMonthService;
 
   return {
@@ -51110,26 +50909,26 @@ $__System.register('170', ['3', '4', '5'], function (_export) {
   };
 });
 
-$__System.register('171', ['20', '28', '29', '55', '170', 'a', '1b', '16f', '1c', '1d', '1e', '1f', '2a'], function (_export) {
+$__System.register('16f', ['20', '28', '29', '55', 'a', '1b', '16d', '1c', '1d', '1e', '16e', '1f', '2a'], function (_export) {
     'use strict';
-    var TipAdminUIDrawer, oneMonthService, angular, oneMonthComponent, jQuery, Globalize, dx, Grid, TipqaUi, oneMonth;
+    var TipAdminUIDrawer, angular, oneMonthComponent, jQuery, Globalize, dx, oneMonthService, Grid, TipqaUi, oneMonth;
     return {
-        setters: [function (_2) {}, function (_) {}, function (_5) {
-            TipAdminUIDrawer = _5['default'];
-        }, function (_4) {}, function (_3) {
-            oneMonthService = _3['default'];
-        }, function (_a) {
+        setters: [function (_2) {}, function (_) {}, function (_4) {
+            TipAdminUIDrawer = _4['default'];
+        }, function (_3) {}, function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_f) {
-            oneMonthComponent = _f['default'];
+        }, function (_b) {}, function (_d) {
+            oneMonthComponent = _d['default'];
         }, function (_c) {
             jQuery = _c;
-        }, function (_d) {
-            Globalize = _d;
+        }, function (_d2) {
+            Globalize = _d2;
         }, function (_e) {
             dx = _e;
-        }, function (_f2) {
-            Grid = _f2['default'];
+        }, function (_e2) {
+            oneMonthService = _e2['default'];
+        }, function (_f) {
+            Grid = _f['default'];
         }, function (_a2) {
             TipqaUi = _a2['default'];
         }],
@@ -51150,12 +50949,12 @@ $__System.register('171', ['20', '28', '29', '55', '170', 'a', '1b', '16f', '1c'
 
 (function() {
 var define = $__System.amdDefine;
-define("172", [], function() {
+define("170", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n        <div class=\"white-bk row form-inline\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n                <div class=\"col-sm-3\"></div>\r\n                <div class=\"col-sm-9\">\r\n                    <label for=\"\">{{vm.vari[0].BLENDED_RATING}}</label>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].RESULT}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].QUALITY_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].QUALITY_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].DELIVERY_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].DELIVERY_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].OVERALL_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].OVERALL_RATING}}</label>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].RI_QUALITY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqResult\" readonly ng-model=\"vm.domain.month3Matrix.riQualityResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqQualSetting\" readonly ng-model=\"vm.domain.month3Matrix.qRiQual\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqQualRating\" readonly ng-model=\"vm.domain.month3Matrix.qRiQualRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqOverSetting\" readonly ng-model=\"vm.domain.month3Matrix.rRiQual\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqOverRating\" readonly ng-model=\"vm.domain.month3Matrix.rRiQualRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridResult\" readonly ng-model=\"vm.domain.month3Matrix.riDeliveryResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridQualSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridQualRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridDelSetting\" readonly ng-model=\"vm.domain.month3Matrix.receivingDeliveryWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridDelRating\" readonly ng-model=\"vm.domain.month3Matrix.receivingDeliveryRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridOverSetting\" readonly ng-model=\"vm.domain.month3Matrix.rRiDel\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridOverRating\" readonly ng-model=\"vm.domain.month3Matrix.rRiDelRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].PO_DELIVERY}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podResult\" readonly ng-model=\"vm.domain.month3Matrix.poDeliveryResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podQualSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podQualRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podDelSetting\" readonly ng-model=\"vm.domain.month3Matrix.poLineDeliveryWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podDelRating\" readonly ng-model=\"vm.domain.month3Matrix.poLineDeliveryRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podOverSetting\" readonly ng-model=\"vm.domain.month3Matrix.poLineDeliveryWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podOverRating\" readonly ng-model=\"vm.domain.month3Matrix.poLineDeliveryRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].DIRECT_PER_MILLION_OPPORTUNITY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoResult\" readonly ng-model=\"vm.domain.month3Matrix.dpmoResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoQualSetting\" readonly ng-model=\"vm.domain.month3Matrix.dpmoWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoQualRating\" readonly ng-model=\"vm.domain.month3Matrix.dpmoRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoOverSetting\" readonly ng-model=\"vm.domain.month3Matrix.dpmoWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoOverRating\" readonly ng-model=\"vm.domain.month3Matrix.dpmoRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].FINAL_NC_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncResult\" readonly ng-model=\"vm.domain.month3Matrix.ncResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncQualSetting\" readonly ng-model=\"vm.domain.month3Matrix.finalNcRatingWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncQualRating\" readonly ng-model=\"vm.domain.month3Matrix.finalNcRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncOverSetting\" readonly ng-model=\"vm.domain.month3Matrix.finalNcRatingWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncOverRating\" readonly ng-model=\"vm.domain.month3Matrix.finalNcRatingRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].FINAL_CA_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fcaResult\" readonly ng-model=\"vm.domain.month3Matrix.caResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaQualSetting\" readonly ng-model=\"vm.domain.month3Matrix.qCa\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaQualRating\" readonly ng-model=\"vm.domain.month3Matrix.qCaRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaOverSetting\" readonly ng-model=\"vm.domain.month3Matrix.rCa\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaOverRating\" readonly ng-model=\"vm.domain.month3Matrix.rCaRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarResult\" readonly ng-model=\"vm.domain.month3Matrix.qualitativeResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarQualSetting\" readonly ng-model=\"vm.domain.month3Matrix.qualitativeAnalysisWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarQualRating\" readonly ng-model=\"vm.domain.month3Matrix.qualitativeAnalysisRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarOverSetting\" readonly ng-model=\"vm.domain.month3Matrix.qualitativeAnalysisWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarOverRating\" readonly ng-model=\"vm.domain.month3Matrix.qualitativeAnalysisRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-5\">\r\n                </div>\r\n                <div class=\"col-sm-7\">\r\n                    <hr class=\"sqm-hr\">\r\n                </div>\r\n                <div class=\"col-sm-4\">\r\n                </div>\r\n                <div class=\"col-sm-8\">\r\n                    <div class=\"col-sm-3\"><label for=\"qual1Month\" style=\"float:right\">{{vm.vari[0].QUALITY_3_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qual1Month\" readonly ng-model=\"vm.domain.month3Matrix.summary.qualitySummary\">\r\n                    </div>\r\n                    <div class=\"col-sm-3\"><label for=\"del2Month\" style=\"float:right\">{{vm.vari[0].DELIVERY_3_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"del2Month\" readonly ng-model=\"vm.domain.month3Matrix.summary.deliverySummary\">\r\n                    </div>\r\n                    <div class=\"col-sm-3\"><label for=\"over1Month\" style=\"float:right\">{{vm.vari[0].OVERALL_3_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"over1Month\" readonly ng-model=\"vm.domain.month3Matrix.summary.overallSummary\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('173', ['3', '5', '12', '13', '17', '89', '14b'], function (_export) {
+$__System.register('171', ['3', '5', '12', '13', '17', '89', '149'], function (_export) {
     var $log, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, AdminUIDrawerController, ProcessMonthlyResultsController, ThreeMonthController;
 
     return {
@@ -51167,14 +50966,14 @@ $__System.register('173', ['3', '5', '12', '13', '17', '89', '14b'], function (_
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_5) {
-            GridController = _5['default'];
-            gridGetSelectedRowKeys = _5.gridGetSelectedRowKeys;
-            getGridInstance = _5.getGridInstance;
         }, function (_6) {
-            AdminUIDrawerController = _6['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+            GridController = _6['default'];
+            gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
+            getGridInstance = _6.getGridInstance;
+        }, function (_7) {
+            AdminUIDrawerController = _7['default'];
+        }, function (_5) {
+            ProcessMonthlyResultsController = _5['default'];
         }],
         execute: function () {
             'use strict';
@@ -51208,7 +51007,7 @@ $__System.register('173', ['3', '5', '12', '13', '17', '89', '14b'], function (_
     };
 });
 
-$__System.register('174', ['172', '173'], function (_export) {
+$__System.register('172', ['170', '171'], function (_export) {
 	'use strict';
 
 	var template, controller, threeMonthComponent;
@@ -51235,7 +51034,7 @@ $__System.register('174', ['172', '173'], function (_export) {
 	};
 });
 
-$__System.register('175', ['3', '4', '5'], function (_export) {
+$__System.register('173', ['3', '4', '5'], function (_export) {
   var $log, _createClass, _classCallCheck, ThreeMonthService;
 
   return {
@@ -51273,7 +51072,7 @@ $__System.register('175', ['3', '4', '5'], function (_export) {
   };
 });
 
-$__System.register('176', ['20', '28', '29', '55', '174', '175', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
+$__System.register('174', ['20', '28', '29', '55', '172', '173', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
     'use strict';
     var TipAdminUIDrawer, threeMonthComponent, threeMonthService, angular, jQuery, Globalize, dx, Grid, TipqaUi, threeMonth;
     return {
@@ -51313,12 +51112,12 @@ $__System.register('176', ['20', '28', '29', '55', '174', '175', 'a', '1b', '1c'
 
 (function() {
 var define = $__System.amdDefine;
-define("177", [], function() {
+define("175", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n        <div class=\"white-bk row form-inline\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n                <div class=\"col-sm-3\"></div>\r\n                <div class=\"col-sm-9\">\r\n                    <label for=\"\">{{vm.vari[0].BLENDED_RATING}}</label>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].RESULT}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].QUALITY_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].QUALITY_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].DELIVERY_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].DELIVERY_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].OVERALL_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].OVERALL_RATING}}</label>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].RI_QUALITY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqResult\" readonly ng-model=\"vm.domain.month6Matrix.riQualityResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqQualSetting\" readonly ng-model=\"vm.domain.month6Matrix.qRiQual\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqQualRating\" readonly ng-model=\"vm.domain.month6Matrix.qRiQualRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqOverSetting\" readonly ng-model=\"vm.domain.month6Matrix.rRiQual\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqOverRating\" readonly ng-model=\"vm.domain.month6Matrix.rRiQualRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridResult\" readonly ng-model=\"vm.domain.month6Matrix.riDeliveryResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridQualSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridQualRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridDelSetting\" readonly ng-model=\"vm.domain.month6Matrix.receivingDeliveryWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridDelRating\" readonly ng-model=\"vm.domain.month6Matrix.receivingDeliveryRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridOverSetting\" readonly ng-model=\"vm.domain.month6Matrix.rRiDel\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridOverRating\" readonly ng-model=\"vm.domain.month6Matrix.rRiDelRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].PO_DELIVERY}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podResult\" readonly ng-model=\"vm.domain.month6Matrix.poDeliveryResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podQualSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podQualRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podDelSetting\" readonly ng-model=\"vm.domain.month6Matrix.poLineDeliveryWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podDelRating\" readonly ng-model=\"vm.domain.month6Matrix.poLineDeliveryRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podOverSetting\" readonly ng-model=\"vm.domain.month6Matrix.poLineDeliveryWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podOverRating\" readonly ng-model=\"vm.domain.month6Matrix.poLineDeliveryRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].DIRECT_PER_MILLION_OPPORTUNITY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoResult\" readonly ng-model=\"vm.domain.month6Matrix.dpmoResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoQualSetting\" readonly ng-model=\"vm.domain.month6Matrix.dpmoWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoQualRating\" readonly ng-model=\"vm.domain.month6Matrix.dpmoRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoOverSetting\" readonly ng-model=\"vm.domain.month6Matrix.dpmoWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoOverRating\" readonly ng-model=\"vm.domain.month6Matrix.dpmoRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].FINAL_NC_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncResult\" readonly ng-model=\"vm.domain.month6Matrix.ncResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncQualSetting\" readonly ng-model=\"vm.domain.month6Matrix.finalNcRatingWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncQualRating\" readonly ng-model=\"vm.domain.month6Matrix.finalNcRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncOverSetting\" readonly ng-model=\"vm.domain.month6Matrix.finalNcRatingWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncOverRating\" readonly ng-model=\"vm.domain.month6Matrix.finalNcRatingRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].FINAL_CA_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fcaResult\" readonly ng-model=\"vm.domain.month6Matrix.caResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaQualSetting\" readonly ng-model=\"vm.domain.month6Matrix.qCa\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaQualRating\" readonly ng-model=\"vm.domain.month6Matrix.qCaRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaOverSetting\" readonly ng-model=\"vm.domain.month6Matrix.rCa\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaOverRating\" readonly ng-model=\"vm.domain.month6Matrix.rCaRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarResult\" readonly ng-model=\"vm.domain.month6Matrix.qualitativeResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarQualSetting\" readonly ng-model=\"vm.domain.month6Matrix.qualitativeAnalysisWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarQualRating\" readonly ng-model=\"vm.domain.month6Matrix.qualitativeAnalysisRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarOverSetting\" readonly ng-model=\"vm.domain.month6Matrix.qualitativeAnalysisWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarOverRating\" readonly ng-model=\"vm.domain.month6Matrix.qualitativeAnalysisRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-5\">\r\n                </div>\r\n                <div class=\"col-sm-7\">\r\n                    <hr class=\"sqm-hr\">\r\n                </div>\r\n                <div class=\"col-sm-4\">\r\n                </div>\r\n                <div class=\"col-sm-8\">\r\n                    <div class=\"col-sm-3\"><label for=\"qual1Month\" style=\"float:right\">{{vm.vari[0].QUALITY_6_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qual1Month\" readonly ng-model=\"vm.domain.month6Matrix.summary.qualitySummary\">\r\n                    </div>\r\n                    <div class=\"col-sm-3\"><label for=\"del2Month\" style=\"float:right\">{{vm.vari[0].DELIVERY_6_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"del2Month\" readonly ng-model=\"vm.domain.month6Matrix.summary.deliverySummary\">\r\n                    </div>\r\n                    <div class=\"col-sm-3\"><label for=\"over1Month\" style=\"float:right\">{{vm.vari[0].OVERALL_6_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"over1Month\" readonly ng-model=\"vm.domain.month6Matrix.summary.overallSummary\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('178', ['3', '5', '12', '13', '17', '89', '14b'], function (_export) {
+$__System.register('176', ['3', '5', '12', '13', '17', '89', '149'], function (_export) {
     var $log, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, AdminUIDrawerController, ProcessMonthlyResultsController, SixMonthController;
 
     return {
@@ -51330,14 +51129,14 @@ $__System.register('178', ['3', '5', '12', '13', '17', '89', '14b'], function (_
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_5) {
-            GridController = _5['default'];
-            gridGetSelectedRowKeys = _5.gridGetSelectedRowKeys;
-            getGridInstance = _5.getGridInstance;
         }, function (_6) {
-            AdminUIDrawerController = _6['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+            GridController = _6['default'];
+            gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
+            getGridInstance = _6.getGridInstance;
+        }, function (_7) {
+            AdminUIDrawerController = _7['default'];
+        }, function (_5) {
+            ProcessMonthlyResultsController = _5['default'];
         }],
         execute: function () {
             'use strict';
@@ -51371,7 +51170,7 @@ $__System.register('178', ['3', '5', '12', '13', '17', '89', '14b'], function (_
     };
 });
 
-$__System.register('179', ['177', '178'], function (_export) {
+$__System.register('177', ['175', '176'], function (_export) {
 	'use strict';
 
 	var template, controller, sixMonthComponent;
@@ -51398,7 +51197,7 @@ $__System.register('179', ['177', '178'], function (_export) {
 	};
 });
 
-$__System.register('17a', ['3', '4', '5'], function (_export) {
+$__System.register('178', ['3', '4', '5'], function (_export) {
   var $log, _createClass, _classCallCheck, SixMonthService;
 
   return {
@@ -51436,14 +51235,16 @@ $__System.register('17a', ['3', '4', '5'], function (_export) {
   };
 });
 
-$__System.register('17b', ['20', '28', '29', '55', '179', 'a', '1b', '1c', '1d', '1e', '17a', '1f', '2a'], function (_export) {
+$__System.register('179', ['20', '28', '29', '55', '177', '178', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
     'use strict';
-    var TipAdminUIDrawer, sixMonthComponent, angular, jQuery, Globalize, dx, sixMonthService, Grid, TipqaUi, sixMonth;
+    var TipAdminUIDrawer, sixMonthComponent, sixMonthService, angular, jQuery, Globalize, dx, Grid, TipqaUi, sixMonth;
     return {
-        setters: [function (_3) {}, function (_) {}, function (_5) {
-            TipAdminUIDrawer = _5['default'];
-        }, function (_4) {}, function (_2) {
+        setters: [function (_3) {}, function (_) {}, function (_6) {
+            TipAdminUIDrawer = _6['default'];
+        }, function (_5) {}, function (_2) {
             sixMonthComponent = _2['default'];
+        }, function (_4) {
+            sixMonthService = _4['default'];
         }, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_c) {
@@ -51452,12 +51253,10 @@ $__System.register('17b', ['20', '28', '29', '55', '179', 'a', '1b', '1c', '1d',
             Globalize = _d;
         }, function (_e) {
             dx = _e;
-        }, function (_a2) {
-            sixMonthService = _a2['default'];
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_a3) {
-            TipqaUi = _a3['default'];
+        }, function (_a2) {
+            TipqaUi = _a2['default'];
         }],
         execute: function () {
             sixMonth = angular.module('sixMonth', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'adminuidrawer', 'tipqauicomponent']).config(function ($stateProvider, $urlRouterProvider) {
@@ -51476,12 +51275,12 @@ $__System.register('17b', ['20', '28', '29', '55', '179', 'a', '1b', '1c', '1d',
 
 (function() {
 var define = $__System.amdDefine;
-define("17c", [], function() {
+define("17a", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"parentId\">\r\n        <div class=\"white-bk row form-inline\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n                <div class=\"col-sm-3\"></div>\r\n                <div class=\"col-sm-9\">\r\n                    <label for=\"\">{{vm.vari[0].BLENDED_RATING}}</label>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].RESULT}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].QUALITY_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].QUALITY_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].DELIVERY_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].DELIVERY_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].OVERALL_SETTINGS}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <label for=\"\">{{vm.vari[0].OVERALL_RATING}}</label>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].RI_QUALITY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqResult\" readonly ng-model=\"vm.domain.month12Matrix.riQualityResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqQualSetting\" readonly ng-model=\"vm.domain.month12Matrix.qRiQual\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqQualRating\" readonly ng-model=\"vm.domain.month12Matrix.qRiQualRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqOverSetting\" readonly ng-model=\"vm.domain.month12Matrix.rRiQual\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"riqOverRating\" readonly ng-model=\"vm.domain.month12Matrix.rRiQualRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridResult\" readonly ng-model=\"vm.domain.month12Matrix.riDeliveryResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridQualSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridQualRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridDelSetting\" readonly ng-model=\"vm.domain.month12Matrix.receivingDeliveryWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridDelRating\" readonly ng-model=\"vm.domain.month12Matrix.receivingDeliveryRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridOverSetting\" readonly ng-model=\"vm.domain.month12Matrix.rRiDel\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"ridOverRating\" readonly ng-model=\"vm.domain.month12Matrix.rRiDelRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].PO_DELIVERY}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podResult\" readonly ng-model=\"vm.domain.month12Matrix.poDeliveryResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podQualSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podQualRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podDelSetting\" readonly ng-model=\"vm.domain.month12Matrix.poLineDeliveryWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podDelRating\" readonly ng-model=\"vm.domain.month12Matrix.poLineDeliveryRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podOverSetting\" readonly ng-model=\"vm.domain.month12Matrix.poLineDeliveryWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"podOverRating\" readonly ng-model=\"vm.domain.month12Matrix.poLineDeliveryRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].DIRECT_PER_MILLION_OPPORTUNITY_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoResult\" readonly ng-model=\"vm.domain.month12Matrix.dpmoResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoQualSetting\" readonly ng-model=\"vm.domain.month12Matrix.dpmoWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoQualRating\" readonly ng-model=\"vm.domain.month12Matrix.dpmoRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoOverSetting\" readonly ng-model=\"vm.domain.month12Matrix.dpmoWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"dpmoOverRating\" readonly ng-model=\"vm.domain.month12Matrix.dpmoRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].FINAL_NC_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncResult\" readonly ng-model=\"vm.domain.month12Matrix.ncResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncQualSetting\" readonly ng-model=\"vm.domain.month12Matrix.finalNcRatingWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncQualRating\" readonly ng-model=\"vm.domain.month12Matrix.finalNcRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncOverSetting\" readonly ng-model=\"vm.domain.month12Matrix.finalNcRatingWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fncOverRating\" readonly ng-model=\"vm.domain.month12Matrix.finalNcRatingRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].FINAL_CA_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fcaResult\" readonly ng-model=\"vm.domain.month12Matrix.caResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaQualSetting\" readonly ng-model=\"vm.domain.month12Matrix.qCa\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaQualRating\" readonly ng-model=\"vm.domain.month12Matrix.qCaRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaOverSetting\" readonly ng-model=\"vm.domain.month12Matrix.rCa\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"fnaOverRating\" readonly ng-model=\"vm.domain.month12Matrix.rCaRate\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"col-sm-5\"><label for=\"\" style=\"float:right\">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarResult\" readonly ng-model=\"vm.domain.month12Matrix.qualitativeResult\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarQualSetting\" readonly ng-model=\"vm.domain.month12Matrix.qualitativeAnalysisWeight\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarQualRating\" readonly ng-model=\"vm.domain.month12Matrix.qualitativeAnalysisRate\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarDelSetting\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarDelRating\" readonly value=\"--\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarOverSetting\" readonly ng-model=\"vm.domain.month12Matrix.qualitativeAnalysisWeightOverall\">\r\n                    </div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qarOverRating\" readonly ng-model=\"vm.domain.month12Matrix.qualitativeAnalysisRateOverall\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-5\">\r\n                </div>\r\n                <div class=\"col-sm-7\">\r\n                    <hr class=\"sqm-hr\">\r\n                </div>\r\n                <div class=\"col-sm-4\">\r\n                </div>\r\n                <div class=\"col-sm-8\">\r\n                    <div class=\"col-sm-3\"><label for=\"qual1Month\" style=\"float:right\">{{vm.vari[0].QUALITY_12_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"qual1Month\" readonly ng-model=\"vm.domain.month12Matrix.summary.qualitySummary\">\r\n                    </div>\r\n                    <div class=\"col-sm-3\"><label for=\"del2Month\" style=\"float:right\">{{vm.vari[0].DELIVERY_12_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"del2Month\" readonly ng-model=\"vm.domain.month12Matrix.summary.deliverySummary\">\r\n                    </div>\r\n                    <div class=\"col-sm-3\"><label for=\"over1Month\" style=\"float:right\">{{vm.vari[0].OVERALL_12_MONTH}}</label></div>\r\n                    <div class=\"col-sm-1\">\r\n                        <input type=\"text\" size=\"4\" class=\"form-control input-sm\" id=\"over1Month\" readonly ng-model=\"vm.domain.month12Matrix.summary.overallSummary\">\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-sm-12\">&nbsp;</div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('14b', ['3', '4', '5', '12', '13', '4d'], function (_export) {
+$__System.register('149', ['3', '4', '5', '12', '13', '4d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, ComponentController, ProcessMonthlyResultsController;
 
     return {
@@ -51786,7 +51585,7 @@ $__System.register('14b', ['3', '4', '5', '12', '13', '4d'], function (_export) 
     };
 });
 
-$__System.register('17d', ['3', '5', '12', '13', '17', '89', '14b'], function (_export) {
+$__System.register('17b', ['3', '5', '12', '13', '17', '89', '149'], function (_export) {
     var $log, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, AdminUIDrawerController, ProcessMonthlyResultsController, TwelveMonthController;
 
     return {
@@ -51798,14 +51597,14 @@ $__System.register('17d', ['3', '5', '12', '13', '17', '89', '14b'], function (_
             _get = _['default'];
         }, function (_2) {
             _inherits = _2['default'];
-        }, function (_5) {
-            GridController = _5['default'];
-            gridGetSelectedRowKeys = _5.gridGetSelectedRowKeys;
-            getGridInstance = _5.getGridInstance;
         }, function (_6) {
-            AdminUIDrawerController = _6['default'];
-        }, function (_b) {
-            ProcessMonthlyResultsController = _b['default'];
+            GridController = _6['default'];
+            gridGetSelectedRowKeys = _6.gridGetSelectedRowKeys;
+            getGridInstance = _6.getGridInstance;
+        }, function (_7) {
+            AdminUIDrawerController = _7['default'];
+        }, function (_5) {
+            ProcessMonthlyResultsController = _5['default'];
         }],
         execute: function () {
             'use strict';
@@ -51839,15 +51638,15 @@ $__System.register('17d', ['3', '5', '12', '13', '17', '89', '14b'], function (_
     };
 });
 
-$__System.register('17e', ['17c', '17d'], function (_export) {
+$__System.register('17c', ['17a', '17b'], function (_export) {
 	'use strict';
 
 	var template, controller, twelveMonthComponent;
 	return {
-		setters: [function (_c) {
-			template = _c['default'];
-		}, function (_d) {
-			controller = _d['default'];
+		setters: [function (_a) {
+			template = _a['default'];
+		}, function (_b) {
+			controller = _b['default'];
 		}],
 		execute: function () {
 			twelveMonthComponent = function twelveMonthComponent() {
@@ -51866,7 +51665,7 @@ $__System.register('17e', ['17c', '17d'], function (_export) {
 	};
 });
 
-$__System.register('17f', ['3', '4', '5'], function (_export) {
+$__System.register('17d', ['3', '4', '5'], function (_export) {
   var $log, _createClass, _classCallCheck, TwelveMonthService;
 
   return {
@@ -51904,7 +51703,7 @@ $__System.register('17f', ['3', '4', '5'], function (_export) {
   };
 });
 
-$__System.register('180', ['20', '28', '29', '55', 'a', '1b', '17e', '1c', '1d', '1e', '17f', '1f', '2a'], function (_export) {
+$__System.register('17e', ['20', '28', '29', '55', 'a', '1b', '17c', '1c', '1d', '1e', '17d', '1f', '2a'], function (_export) {
     'use strict';
     var TipAdminUIDrawer, angular, twelveMonthComponent, jQuery, Globalize, dx, twelveMonthService, Grid, TipqaUi, twelveMonth;
     return {
@@ -51912,18 +51711,18 @@ $__System.register('180', ['20', '28', '29', '55', 'a', '1b', '17e', '1c', '1d',
             TipAdminUIDrawer = _4['default'];
         }, function (_3) {}, function (_a) {
             angular = _a['default'];
-        }, function (_b) {}, function (_e) {
-            twelveMonthComponent = _e['default'];
-        }, function (_c) {
-            jQuery = _c;
+        }, function (_b) {}, function (_c) {
+            twelveMonthComponent = _c['default'];
+        }, function (_c2) {
+            jQuery = _c2;
         }, function (_d) {
             Globalize = _d;
-        }, function (_e2) {
-            dx = _e2;
+        }, function (_e) {
+            dx = _e;
+        }, function (_d2) {
+            twelveMonthService = _d2['default'];
         }, function (_f) {
-            twelveMonthService = _f['default'];
-        }, function (_f2) {
-            Grid = _f2['default'];
+            Grid = _f['default'];
         }, function (_a2) {
             TipqaUi = _a2['default'];
         }],
@@ -51942,11 +51741,11 @@ $__System.register('180', ['20', '28', '29', '55', 'a', '1b', '17e', '1c', '1d',
     };
 });
 
-$__System.register('181', ['20', '28', '55', '153', '158', '162', '167', '171', '176', '180', 'a', '1b', '1c', '1d', '1e', '14c', '14d', '14e', '15d', '16c', '17b'], function (_export) {
+$__System.register('17f', ['20', '28', '55', '151', '156', '160', '165', '174', '179', 'a', '1b', '1c', '1d', '1e', '14a', '14b', '14c', '15b', '16a', '16f', '17e'], function (_export) {
     'use strict';
-    var receivingDelivery, receivingQuality, pmrCorrectiveAction, pmrNonconformance, oneMonth, threeMonth, twelveMonth, angular, jQuery, Globalize, dx, processMonthlyResultsComponent, porcessMonthlyResultsService, processMonthlyResultsDomain, poDelivery, qualitative, sixMonth, processMonthlyResults;
+    var receivingDelivery, receivingQuality, pmrCorrectiveAction, pmrNonconformance, threeMonth, sixMonth, angular, jQuery, Globalize, dx, processMonthlyResultsComponent, porcessMonthlyResultsService, processMonthlyResultsDomain, poDelivery, qualitative, oneMonth, twelveMonth, processMonthlyResults;
     return {
-        setters: [function (_2) {}, function (_) {}, function (_10) {}, function (_3) {
+        setters: [function (_2) {}, function (_) {}, function (_9) {}, function (_3) {
             receivingDelivery = _3['default'];
         }, function (_4) {
             receivingQuality = _4['default'];
@@ -51955,11 +51754,9 @@ $__System.register('181', ['20', '28', '55', '153', '158', '162', '167', '171', 
         }, function (_6) {
             pmrNonconformance = _6['default'];
         }, function (_7) {
-            oneMonth = _7['default'];
+            threeMonth = _7['default'];
         }, function (_8) {
-            threeMonth = _8['default'];
-        }, function (_9) {
-            twelveMonth = _9['default'];
+            sixMonth = _8['default'];
         }, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_c) {
@@ -51968,18 +51765,20 @@ $__System.register('181', ['20', '28', '55', '153', '158', '162', '167', '171', 
             Globalize = _d;
         }, function (_e) {
             dx = _e;
-        }, function (_c2) {
-            processMonthlyResultsComponent = _c2['default'];
-        }, function (_d2) {
-            porcessMonthlyResultsService = _d2['default'];
-        }, function (_e2) {
-            processMonthlyResultsDomain = _e2['default'];
-        }, function (_d3) {
-            poDelivery = _d3['default'];
-        }, function (_c3) {
-            qualitative = _c3['default'];
+        }, function (_a2) {
+            processMonthlyResultsComponent = _a2['default'];
         }, function (_b2) {
-            sixMonth = _b2['default'];
+            porcessMonthlyResultsService = _b2['default'];
+        }, function (_c2) {
+            processMonthlyResultsDomain = _c2['default'];
+        }, function (_b3) {
+            poDelivery = _b3['default'];
+        }, function (_a3) {
+            qualitative = _a3['default'];
+        }, function (_f) {
+            oneMonth = _f['default'];
+        }, function (_e2) {
+            twelveMonth = _e2['default'];
         }],
         execute: function () {
             processMonthlyResults = angular.module('app.processmonthlyresults', ['ui.router', 'ui.bootstrap', receivingDelivery.name, receivingQuality.name, poDelivery.name, pmrCorrectiveAction.name, pmrNonconformance.name, qualitative.name, oneMonth.name, threeMonth.name, sixMonth.name, twelveMonth.name]).config(function ($stateProvider, $urlRouterProvider) {
@@ -51999,12 +51798,12 @@ $__System.register('181', ['20', '28', '55', '153', '158', '162', '167', '171', 
 
 (function() {
 var define = $__System.amdDefine;
-define("182", [], function() {
-  return "<div class=\"page-bar\">\r\n    <ul class=\"page-breadcrumb\">\r\n        <li>\r\n            <a ui-sref=\"app.wolist\">{{vm.vari[0].HOME}}</a>\r\n            <i class=\"fa fa-circle\"></i>\r\n        </li>\r\n        <li>\r\n            <a ui-sref=\"app.suppliermaster.query\">{{vm.vari[0].SUPPLIER_MASTER}}</a>\r\n        </li>\r\n    </ul>\r\n</div>\r\n<h4 class=\"page-title\">\r\n    <span>\r\n    <div class=\"page-title\">\r\n        <i class=\"fa fa-truck\"></i>\r\n        <label>{{vm.vari[0].SUPPLIER}}: </label> <div class=\"blue-text\" id=\"headerSupplierMaster\" style=\"width: 400px; display: inline-block;\"></div> \r\n        <span style=\"white-space:nowrap; display:inline-block\">\r\n            <button class=\"btn btn-default btn-xs\" title=\"First Supplier\" ng-click=\"vm.moveToFirstSupplier()\"><i class=\"glyphicon glyphicon-step-backward noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Previous Supplier\" ng-click=\"vm.moveToPrevSupplier()\"><i class=\"glyphicon glyphicon-chevron-left noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Next Supplier\" ng-click=\"vm.moveToNextSupplier()\"><i class=\"glyphicon glyphicon-chevron-right noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Last Supplier\" ng-click=\"vm.moveToLastSupplier()\"><i class=\"glyphicon glyphicon-step-forward noMargin\"></i></button>\r\n        </span>\r\n        <a class=\"open-detail\" data-toggle=\"collapse\" data-target=\".header-menu\"><i class=\"glyphicon glyphicon-th-list\"></i></a> \r\n        <div style=\"padding-left:.74em;\" ng-show=\"vm.activateBySiteCode\">\r\n            {{vm.vari[0].SITE_CODE}}: <span class=\"blue-text\"  style=\"width: 400px; display: inline-block;\">{{vm.domain.currentSiteCode}}</span> \r\n            <span style=\"white-space:nowrap; display:inline-block\">\r\n                <button class=\"btn btn-default btn-xs\" title=\"First Site Code\" ng-click=\"vm.moveToFirstSiteCode()\"><i class=\"glyphicon glyphicon-step-backward noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Previous Site Code\" ng-click=\"vm.moveToPrevSiteCode()\"><i class=\"glyphicon glyphicon-chevron-left noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Next Site Code\" ng-click=\"vm.moveToNextSiteCode()\"><i class=\"glyphicon glyphicon-chevron-right noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Last Site Code\" ng-click=\"vm.moveToLastSiteCode()\"><i class=\"glyphicon glyphicon-step-forward noMargin\"></i></button>\r\n            </span>\r\n        </div>\r\n    </div>\r\n    </span>\r\n    <div class=\"header-menu detail-wrapper collapse\">\r\n        <p>{{vm.vari[0].SM_MRP_STATUS}}: <span id=\"headerMrpStatus\" class=\"blue-text\"></span></p>\r\n        <p>{{vm.vari[0].SM_SUPPLIER_STATUS}}: <span id=\"headerSuppStatus\" class=\"blueext\"></span></p>\r\n        <p>{{vm.vari[0].SM_LAST_RECEIPT}}: <span id=\"headerLastReceipt\" class=\"blue-text\"></span></p>\r\n        <p>{{vm.vari[0].BUSINESS_UNIT}}: <span id=\"headerBusinessUnit\" class=\"blue-text\"></span></p>\r\n    </div>\r\n</h4>\r\n<div class=\"Header-drawable-wrapper\">\r\n    <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n        <li id=\"supplierQuery\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:8em\">\r\n            <a id=\"tab_1\" ng-attr-title=\"{{vm.vari[0].SM_QUERY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.supplierquery\"\r\n                aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUERY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierGeneral\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:8em\" ng-if=\"vm.domain.accessMap.tsGeneralInfo7\">\r\n            <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].SM_GENERAL}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smgeneral\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_GENERAL}}\r\n            </a>\r\n            <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].SM_GENERAL}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_GENERAL}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierAddress\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:9em\" ng-if=\"vm.domain.accessMap.tsAddress7\">\r\n            <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].SM_ADDRESS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smaddress\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ADDRESS}}\r\n            </a>\r\n            <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].SM_ADDRESS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ADDRESS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierHistory\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsRatingHistory7\">\r\n            <a id=\"tab_4\" ng-attr-title=\"{{vm.vari[0].SM_RATINGHISTORY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smratinghistory\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_RATINGHISTORY}}\r\n            </a>\r\n            <a id=\"tab_4\" ng-attr-title=\"{{vm.vari[0].SM_RATINGHISTORY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_RATINGHISTORY}}\r\n            </a>\r\n       </li>\r\n        <li id=\"supplierSurvey\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsSurveyResults7\">\r\n            <a id=\"tab_5\" ng-attr-title=\"{{vm.vari[0].SM_SURVEY_RESULTS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smsurveyresults\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SURVEY_RESULTS}}\r\n            </a>\r\n            <a id=\"tab_5\" ng-attr-title=\"{{vm.vari[0].SM_SURVEY_RESULTS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SURVEY_RESULTS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"qualitativeAnalysis\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:16em\" ng-if=\"vm.domain.accessMap.qic\">\r\n            <a id=\"tab_6\" ng-attr-title=\"{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smqualitativeanalysis\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\r\n            </a>\r\n            <a id=\"tab_6\" ng-attr-title=\"{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierRecovery\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:16em\" ng-if=\"vm.domain.accessMap.tsSupplierRecovery7\">\r\n            <a id=\"tab_7\" ng-attr-title=\"{{vm.vari[0].SM_SUPPLIER_RECOVERY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smsupplierrecovery\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}\r\n            </a>\r\n            <a id=\"tab_7\" ng-attr-title=\"{{vm.vari[0].SM_SUPPLIER_RECOVERY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierProcess\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsProcessCapability7\">\r\n            <a id=\"tab_8\" ng-attr-title=\"{{vm.vari[0].PROCESS_CAPABILITY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smprocesscapability\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PROCESS_CAPABILITY}}\r\n            </a>\r\n            <a id=\"tab_8\" ng-attr-title=\"{{vm.vari[0].PROCESS_CAPABILITY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PROCESS_CAPABILITY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierCurrentRating\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsCurrentRatings7\">\r\n            <a id=\"tab_9\" ng-attr-title=\"{{vm.vari[0].CURRENT_RATING}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smcurrentrating\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].CURRENT_RATING}}\r\n            </a>\r\n            <a id=\"tab_9\" ng-attr-title=\"{{vm.vari[0].CURRENT_RATING}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].CURRENT_RATING}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierStatusUpdate\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsStatusUpdates7\">\r\n            <a id=\"tab_10\" ng-attr-title=\"{{vm.vari[0].SM_STATUS_UPDATE}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smstatusupdate\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_STATUS_UPDATE}}\r\n            </a>\r\n            <a id=\"tab_10\" ng-attr-title=\"{{vm.vari[0].SM_STATUS_UPDATE}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_STATUS_UPDATE}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierReportSetup\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsReportSetup7\">\r\n            <a id=\"tab_11\" ng-attr-title=\"{{vm.vari[0].SM_REPORT_SETUP}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smreportsetup\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_REPORT_SETUP}}\r\n            </a>\r\n            <a id=\"tab_11\" ng-attr-title=\"{{vm.vari[0].SM_REPORT_SETUP}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_REPORT_SETUP}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierPartStatus\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:11em\" ng-if=\"vm.domain.accessMap.tsPartStatus7\">\r\n            <a id=\"tab_12\" ng-attr-title=\"{{vm.vari[0].SM_PART_STATUS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smpartstatus\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_PART_STATUS}}\r\n            </a>\r\n            <a id=\"tab_12\" ng-attr-title=\"{{vm.vari[0].SM_PART_STATUS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_PART_STATUS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierCommodity\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:11em\" ng-if=\"vm.domain.accessMap.tsCommCodeStatus7\">\r\n            <a id=\"tab_13\" ng-attr-title=\"{{vm.vari[0].SM_COMMODITY_STATUS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smcommodity\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_COMMODITY_STATUS}}\r\n            </a>\r\n            <a id=\"tab_13\" ng-attr-title=\"{{vm.vari[0].SM_COMMODITY_STATUS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_COMMODITY_STATUS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierPartCertification\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:15em\" ng-if=\"vm.domain.accessMap.tsPnCertifications7\">\r\n            <a id=\"tab_14\" ng-attr-title=\"{{vm.vari[0].PART_CERTIFICATION}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smpartcertification\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PART_CERTIFICATION}}\r\n            </a>\r\n            <a id=\"tab_14\" ng-attr-title=\"{{vm.vari[0].PART_CERTIFICATION}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PART_CERTIFICATION}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierDocuments\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsAssocDox7\">\r\n            <a id=\"tab_15\" ng-attr-title=\"{{vm.vari[0].SM_DOCUMENTS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smassociateddocuments\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\r\n            </a>\r\n            <a id=\"tab_15\" ng-attr-title=\"{{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\r\n             </a>\r\n            </li>\r\n        <li id=\"supplierSubtiers\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsSubtierlist7\">\r\n            <a id=\"tab_16\" ng-attr-title=\"{{vm.vari[0].SM_SUBTIERS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smassociatedsubtiers\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\r\n            </a>\r\n            <a id=\"tab_16\" ng-attr-title=\"{{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\r\n            </a>\r\n            </li>\r\n    </ul>\r\n    <ui-view></ui-view>\r\n</div>";
+define("180", [], function() {
+  return "<div class=\"page-bar\">\r\n    <ul class=\"page-breadcrumb\">\r\n        <li>\r\n            <a ui-sref=\"app.wolist\">{{vm.vari[0].HOME}}</a>\r\n            <i class=\"fa fa-circle\"></i>\r\n        </li>\r\n        <li>\r\n            <a ui-sref=\"app.suppliermaster.query\">{{vm.vari[0].SUPPLIER_MASTER}}</a>\r\n        </li>\r\n    </ul>\r\n</div>\r\n<h4 class=\"page-title\">\r\n    <span>\r\n    <div class=\"page-title\">\r\n        <i class=\"fa fa-truck\"></i>\r\n        <label>{{vm.vari[0].SUPPLIER}}: </label> <span class=\"blue-text\"  style=\"width: 400px; display: inline-block;\">{{vm.domain.currentSupplier.supplier}} - {{vm.domain.currentSupplier.supplierName }}</span>  \r\n        <span style=\"white-space:nowrap; display:inline-block\">\r\n            <button class=\"btn btn-default btn-xs\" title=\"First Supplier\" ng-click=\"vm.moveToFirstSupplier()\"><i class=\"glyphicon glyphicon-step-backward noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Previous Supplier\" ng-click=\"vm.moveToPrevSupplier()\"><i class=\"glyphicon glyphicon-chevron-left noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Next Supplier\" ng-click=\"vm.moveToNextSupplier()\"><i class=\"glyphicon glyphicon-chevron-right noMargin\"></i></button>\r\n            <button class=\"btn btn-default btn-xs\" title=\"Last Supplier\" ng-click=\"vm.moveToLastSupplier()\"><i class=\"glyphicon glyphicon-step-forward noMargin\"></i></button>\r\n        </span>\r\n        <a class=\"open-detail\" data-toggle=\"collapse\" data-target=\".header-menu\"><i class=\"glyphicon glyphicon-th-list\"></i></a> \r\n        <div style=\"padding-left:.74em;\" ng-show=\"vm.activateBySiteCode\">\r\n            {{vm.vari[0].SITE_CODE}}: <span class=\"blue-text\"  style=\"width: 400px; display: inline-block;\">{{vm.domain.currentSiteCode}}</span> \r\n            <span style=\"white-space:nowrap; display:inline-block\">\r\n                <button class=\"btn btn-default btn-xs\" title=\"First Site Code\" ng-click=\"vm.moveToFirstSiteCode()\"><i class=\"glyphicon glyphicon-step-backward noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Previous Site Code\" ng-click=\"vm.moveToPrevSiteCode()\"><i class=\"glyphicon glyphicon-chevron-left noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Next Site Code\" ng-click=\"vm.moveToNextSiteCode()\"><i class=\"glyphicon glyphicon-chevron-right noMargin\"></i></button>\r\n                <button class=\"btn btn-default btn-xs\" title=\"Last Site Code\" ng-click=\"vm.moveToLastSiteCode()\"><i class=\"glyphicon glyphicon-step-forward noMargin\"></i></button>\r\n            </span>\r\n        </div>\r\n    </div>\r\n    </span>\r\n    <div class=\"header-menu detail-wrapper collapse\">\r\n        <p>{{vm.vari[0].SM_MRP_STATUS}}: <span id=\"headerMrpStatus\" class=\"blue-text\"></span></p>\r\n        <p>{{vm.vari[0].SM_SUPPLIER_STATUS}}: <span id=\"headerSuppStatus\" class=\"blueext\"></span></p>\r\n        <p>{{vm.vari[0].SM_LAST_RECEIPT}}: <span id=\"headerLastReceipt\" class=\"blue-text\"></span></p>\r\n        <p>{{vm.vari[0].BUSINESS_UNIT}}: <span id=\"headerBusinessUnit\" class=\"blue-text\"></span></p>\r\n    </div>\r\n</h4>\r\n<div class=\"Header-drawable-wrapper\">\r\n    <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n        <li id=\"supplierquery\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:8em\">\r\n            <a id=\"tab_1\" ng-attr-title=\"{{vm.vari[0].SM_QUERY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.supplierquery\"\r\n                aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUERY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierGeneral\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:8em\" ng-if=\"vm.domain.accessMap.tsGeneralInfo7\">\r\n            <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].SM_GENERAL}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smgeneral\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_GENERAL}}\r\n            </a>\r\n            <a id=\"tab_2\" ng-attr-title=\"{{vm.vari[0].SM_GENERAL}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_GENERAL}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierAddress\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:9em\" ng-if=\"vm.domain.accessMap.tsAddress7\">\r\n            <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].SM_ADDRESS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smaddress\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ADDRESS}}\r\n            </a>\r\n            <a id=\"tab_3\" ng-attr-title=\"{{vm.vari[0].SM_ADDRESS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ADDRESS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierHistory\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsRatingHistory7\">\r\n            <a id=\"tab_4\" ng-attr-title=\"{{vm.vari[0].SM_RATINGHISTORY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smratinghistory\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_RATINGHISTORY}}\r\n            </a>\r\n            <a id=\"tab_4\" ng-attr-title=\"{{vm.vari[0].SM_RATINGHISTORY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_RATINGHISTORY}}\r\n            </a>\r\n       </li>\r\n        <li id=\"supplierSurvey\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsSurveyResults7\">\r\n            <a id=\"tab_5\" ng-attr-title=\"{{vm.vari[0].SM_SURVEY_RESULTS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smsurveyresults\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SURVEY_RESULTS}}\r\n            </a>\r\n            <a id=\"tab_5\" ng-attr-title=\"{{vm.vari[0].SM_SURVEY_RESULTS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SURVEY_RESULTS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"qualitativeAnalysis\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:16em\" ng-if=\"vm.domain.accessMap.qic\">\r\n            <a id=\"tab_6\" ng-attr-title=\"{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smqualitativeanalysis\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\r\n            </a>\r\n            <a id=\"tab_6\" ng-attr-title=\"{{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierRecovery\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:16em\" ng-if=\"vm.domain.accessMap.tsSupplierRecovery7\">\r\n            <a id=\"tab_7\" ng-attr-title=\"{{vm.vari[0].SM_SUPPLIER_RECOVERY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smsupplierrecovery\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}\r\n            </a>\r\n            <a id=\"tab_7\" ng-attr-title=\"{{vm.vari[0].SM_SUPPLIER_RECOVERY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_SUPPLIER_RECOVERY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierProcess\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsProcessCapability7\">\r\n            <a id=\"tab_8\" ng-attr-title=\"{{vm.vari[0].PROCESS_CAPABILITY}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smprocesscapability\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PROCESS_CAPABILITY}}\r\n            </a>\r\n            <a id=\"tab_8\" ng-attr-title=\"{{vm.vari[0].PROCESS_CAPABILITY}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PROCESS_CAPABILITY}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierCurrentRating\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsCurrentRatings7\">\r\n            <a id=\"tab_9\" ng-attr-title=\"{{vm.vari[0].CURRENT_RATING}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smcurrentrating\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].CURRENT_RATING}}\r\n            </a>\r\n            <a id=\"tab_9\" ng-attr-title=\"{{vm.vari[0].CURRENT_RATING}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].CURRENT_RATING}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierStatusUpdate\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsStatusUpdates7\">\r\n            <a id=\"tab_10\" ng-attr-title=\"{{vm.vari[0].SM_STATUS_UPDATE}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smstatusupdate\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_STATUS_UPDATE}}\r\n            </a>\r\n            <a id=\"tab_10\" ng-attr-title=\"{{vm.vari[0].SM_STATUS_UPDATE}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_STATUS_UPDATE}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierReportSetup\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsReportSetup7\">\r\n            <a id=\"tab_11\" ng-attr-title=\"{{vm.vari[0].SM_REPORT_SETUP}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smreportsetup\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_REPORT_SETUP}}\r\n            </a>\r\n            <a id=\"tab_11\" ng-attr-title=\"{{vm.vari[0].SM_REPORT_SETUP}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_REPORT_SETUP}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierPartStatus\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:11em\" ng-if=\"vm.domain.accessMap.tsPartStatus7\">\r\n            <a id=\"tab_12\" ng-attr-title=\"{{vm.vari[0].SM_PART_STATUS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smpartstatus\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_PART_STATUS}}\r\n            </a>\r\n            <a id=\"tab_12\" ng-attr-title=\"{{vm.vari[0].SM_PART_STATUS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_PART_STATUS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierCommodity\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:11em\" ng-if=\"vm.domain.accessMap.tsCommCodeStatus7\">\r\n            <a id=\"tab_13\" ng-attr-title=\"{{vm.vari[0].SM_COMMODITY_STATUS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smcommodity\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_COMMODITY_STATUS}}\r\n            </a>\r\n            <a id=\"tab_13\" ng-attr-title=\"{{vm.vari[0].SM_COMMODITY_STATUS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_COMMODITY_STATUS}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierPartCertification\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:15em\" ng-if=\"vm.domain.accessMap.tsPnCertifications7\">\r\n            <a id=\"tab_14\" ng-attr-title=\"{{vm.vari[0].PART_CERTIFICATION}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smpartcertification\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PART_CERTIFICATION}}\r\n            </a>\r\n            <a id=\"tab_14\" ng-attr-title=\"{{vm.vari[0].PART_CERTIFICATION}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].PART_CERTIFICATION}}\r\n            </a>\r\n        </li>\r\n        <li id=\"supplierDocuments\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:13em\" ng-if=\"vm.domain.accessMap.tsAssocDox7\">\r\n            <a id=\"tab_15\" ng-attr-title=\"{{vm.vari[0].SM_DOCUMENTS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smassociateddocuments\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\r\n            </a>\r\n            <a id=\"tab_15\" ng-attr-title=\"{{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_DOCUMENTS}}\r\n             </a>\r\n            </li>\r\n        <li id=\"supplierSubtiers\" role=\"presentation\" ui-sref-active=\"active\" style=\"max-width:12em\" ng-if=\"vm.domain.accessMap.tsSubtierlist7\">\r\n            <a id=\"tab_16\" ng-attr-title=\"{{vm.vari[0].SM_SUBTIERS}}\" class=\"inner_tab wrap-lablel\" ui-sref=\"app.suppliermaster.smassociatedsubtiers\"\r\n                ng-if=\"vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\r\n            </a>\r\n            <a id=\"tab_16\" ng-attr-title=\"{{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\" class=\"inner_tab wrap-lablel\"\r\n                ng-if=\"!vm.domain.supplierSelected\" aria-controls=\"tab_disposition\" role=\"tab\">\r\n                    {{vm.vari[0].SM_ASSOCIATED_SUBTIERS}}\r\n            </a>\r\n            </li>\r\n    </ul>\r\n    <ui-view></ui-view>\r\n</div>";
 });
 
 })();
-$__System.register('183', ['3', '4', '5', '12', '13', '184'], function (_export) {
+$__System.register('181', ['3', '4', '5', '12', '13', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, SupplierMasterController, SupplierMasterStateController;
 
     return {
@@ -52053,7 +51852,7 @@ $__System.register('183', ['3', '4', '5', '12', '13', '184'], function (_export)
     };
 });
 
-$__System.register('185', ['182', '183'], function (_export) {
+$__System.register('183', ['180', '181'], function (_export) {
 	'use strict';
 	var template, controller, supplierMasterComponent;
 	return {
@@ -52081,12 +51880,12 @@ $__System.register('185', ['182', '183'], function (_export) {
 
 (function() {
 var define = $__System.amdDefine;
-define("186", [], function() {
+define("184", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"\" class=\"white-bk\">\r\n        <!-- <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.applyQuery()\">{{vm.vari[0].APPLY}}</button>\r\n    </div> -->\r\n    <div id=\"QueryParentId\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>\r\n    </div>\r\n    <div id=\"SMSurveyResultsParentId\" class=\"white-bk\"></div>\r\n        <div class=\"tipitem margin-betn-divs-no-border\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n            <div class=\"form-group col-xs-12\" ng-repeat=\"element in vm.standardView\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n    </div>     \r\n    <div>  \r\n        <tipgrid \r\n            gridcontainer=\"vm.smListGridContainer\" \r\n            gridconfig=\"vm.smListGridConfig\" \r\n            results=\"vm.smListGridData\" \r\n            gridcanedit=\"vm.gridCanEdit\"\r\n            stategenericname= \"vm.smListGenericName\"\r\n            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.smListGridContainer]\" \r\n            lang= \"vm.vari[0]\"\r\n            securitygroups= \"vm.securityGroups\"\r\n            savestate= \"vm.saveGridConfigOkClick\"\r\n            deletestate= \"vm.onGridConfigDeleteClick\"\r\n            pagescope= \"vm\">\r\n        </tipgrid>  \r\n    </div>\r\n    </div>\r\n</div>\r\n<!-- SurveyResults warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 })();
-$__System.register('187', ['3', '4', '5', '12', '13', '17', '184', '188', '3e'], function (_export) {
+$__System.register('185', ['3', '4', '5', '12', '13', '17', '182', '186', '3e'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, SupplierMasterController, QueryBuilderController, _Object$keys, SupplierQueryController;
 
     return {
@@ -52781,7 +52580,7 @@ $__System.register('187', ['3', '4', '5', '12', '13', '17', '184', '188', '3e'],
                             _this9.smRecord.dateLastLogin = data.data.dateLastLogin;
                             _this9.smRecord.lastReceipt = data.data.VLastRec;
 
-                            _get(Object.getPrototypeOf(SupplierQueryController.prototype), 'setHeaderInfo', _this9).call(_this9, _this9.smRecord);
+                            // super.setHeaderInfo(this.smRecord);
                             if (_this9.smRecord.businessUnit == _this9.userData.businessUnit) {
                                 _this9.domain.setSupplierReadOnly(false);
                             } else {
@@ -52816,7 +52615,7 @@ $__System.register('187', ['3', '4', '5', '12', '13', '17', '184', '188', '3e'],
     };
 });
 
-$__System.register('189', ['186', '187'], function (_export) {
+$__System.register('187', ['184', '185'], function (_export) {
 	'use strict';
 	var template, controller, supplierQueryComponent;
 	return {
@@ -52842,7 +52641,7 @@ $__System.register('189', ['186', '187'], function (_export) {
 	};
 });
 
-$__System.register('18a', ['3', '4', '5'], function (_export) {
+$__System.register('188', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, supplierQueryService;
 
     return {
@@ -53257,12 +53056,12 @@ $__System.register('18a', ['3', '4', '5'], function (_export) {
 
 (function() {
 var define = $__System.amdDefine;
-define("18b", [], function() {
+define("189", [], function() {
   return "    <div class=\"panel-group margin-from-upperlower-divs\" id=\"accordion\" ng-if=\"vm.internalUser\">\r\n        <div class=\"col-sm-12 \">\r\n            <div class=\"panel panel-default panel-border\" id=\"panel1\">\r\n                <div class=\"panel-heading\">\r\n                    <h4 class=\"panel-title\">\r\n                        <a data-toggle=\"collapse\" data-target=\"#collapseOne\" class=\"collapsed\" ng-click=\"vm.isQueryBuilderExpanded = !vm.isQueryBuilderExpanded;\" ng-disabled=\"vm.SupplierQueryViewOnly\">{{vm.lang.QUERY_BUILDER}}</a>\r\n                        <div class=\"query-builder-action-controls\" ng-if=\"vm.isQueryBuilderExpanded\">\r\n                            <button type=\"button\" class=\"btn btn-md\" ng-click=\"vm.openSaveQueryModal();\">\r\n                                <i class=\"fa fa-save\"></i>\r\n                            </button>\r\n                            <button type=\"button\" class=\"btn btn-md\" ng-click=\"vm.openDeleteQueryModal();\" ng-disabled=\"vm.isDefault\" ng-class=\"{ 'disable-cursor': vm.isDefault }\">\r\n                                <i class=\"fa fa-trash-o\"></i>\r\n                            </button>\r\n                            <select ng-model=\"vm.selectQueryId\" ng-change=\"vm.onChangeOfSavedQueryDropdown();\" class=\"form-control current-query\" ng-options=\"query.id as query.name for query in vm.savedQueries\"></select>\r\n                            <span ng-if=\"vm.qbContext.useDefault\">\r\n                                <input type=\"checkbox\" class=\"mark-as-default-checkbox\" ng-model=\"vm.isDefault\" id=\"defaultQueryInQueryBuilder\" disabled/>\r\n                                <label for=\"defaultQueryInQueryBuilder\" class=\"mark-as-default-label\"> {{ vm.lang.DEFAULT_QUERY }} </label>\r\n                            </span>\r\n                            <div ng-hide=\"!vm.showActive\" class=\"pull-right\" >\r\n                                Active\r\n                                <input type=\"checkbox\" class=\"form-check-input\" ng-model=\"vm.isStatusActive\" ng-init=\"vm.isStatusActive='A'\" ng-true-value=\"'A'\" ng-false-value=\"'I'\">\r\n                            </div>\r\n                        </div>\r\n                    </h4>\r\n                    \r\n                </div>\r\n                <div id=\"collapseOne\" class=\"panel-collapse collapse\">\r\n                    <div class=\"tipitem margin-betn-divs-no-border margin-top-left-twentypx\" ui-sortable=\"vm.sortableOptionsQueryView\" ng-model=\"vm.queryView\">\r\n                        <b>{{vm.lang.NEW_QUERY}}</b>\r\n                        <button style=\"margin-left: 5px;\" class=\"btn btn-default\" ng-disabled=\"vm.isQueryViewOnly\" ng-click=\"vm.addCondition()\">\r\n                            <span class=\"glyphicon glyphicon-plus\"></span>\r\n                        </button>\r\n                    </div>\r\n                    <div class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.queryView\">\r\n                        <tipqaui element=\"element\" lang=\"vm.lang\"></tipqaui>\r\n                    </div>\r\n                    <div style=\"clear: both;\"></div>\r\n                    <div class=\"query-builder-buttons-bottom\">\r\n                            <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.clearFilters()\" ng-disabled=\"vm.isQueryViewOnly\">{{vm.lang.CLEAR_FILTERS}}</button>\r\n                            <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.applyQuery()\" ng-disabled=\"vm.isQueryViewOnly\">{{vm.lang.APPLY}}</button>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal\" id=\"SaveQueryModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title\">{{ vm.lang.SAVE_QUERY_MODAL_TITLE }}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"padding-sevenpx\">\r\n                        {{ vm.lang.SAVE_QUERY_MODAL_DESC }}\r\n                </div>\r\n                <div class=\"padding-sevenpx\">\r\n                        <input type=\"text\" ng-model=\"vm.newQueryName\" class=\"form-control\"/>\r\n                </div>\r\n                <div>\r\n                    <span ng-if=\"vm.qbContext.useDefault\">\r\n                        <input type=\"checkbox\" class=\"mark-as-default-checkbox\" ng-model=\"vm.markDefault\" id=\"defaultQueryInQueryBuilder2\" />\r\n                        <label for=\"defaultQueryInQueryBuilder2\" class=\"mark-as-default-label\"> {{ vm.lang.MARK_AS_DEFAULT }} </label>\r\n                    </span>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.lang.CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.saveQuery();\" ng-disabled=\"!vm.newQueryName\">{{ vm.lang.SAVE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal\" id=\"DeleteQueryModal\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title\">{{ vm.lang.DELETE_QUERY_MODAL_TITLE}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"padding-sevenpx\">\r\n                        {{ vm.lang.DELETE_QUERY_MODAL_DESC }}\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">{{vm.lang.CANCEL}}</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.deleteQuery();\">{{ vm.lang.DELETE_QUERY_MODAL_TITLE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('188', ['3', '4', '5', '12', '13', '53', '18c', '4d'], function (_export) {
+$__System.register('186', ['3', '4', '5', '12', '13', '53', '18a', '4d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, _Map, _getIterator, ComponentController, QueryBuilderController;
 
     return {
@@ -53278,8 +53077,8 @@ $__System.register('188', ['3', '4', '5', '12', '13', '53', '18c', '4d'], functi
             _inherits = _2['default'];
         }, function (_5) {
             _Map = _5['default'];
-        }, function (_c) {
-            _getIterator = _c['default'];
+        }, function (_a) {
+            _getIterator = _a['default'];
         }, function (_d) {
             ComponentController = _d['default'];
         }],
@@ -54389,20 +54188,20 @@ $__System.register('188', ['3', '4', '5', '12', '13', '53', '18c', '4d'], functi
     };
 });
 
-$__System.register('18d', ['20', '28', '55', '188', 'a', '1b', '1c', '1d', '18b'], function (_export) {
+$__System.register('18b', ['20', '28', '55', '186', '189', 'a', '1b', '1c', '1d'], function (_export) {
 	'use strict';
-	var controller, angular, jQuery, Globalize, template, queryBuilderComponent;
+	var controller, template, angular, jQuery, Globalize, queryBuilderComponent;
 	return {
-		setters: [function (_2) {}, function (_) {}, function (_3) {}, function (_4) {
-			controller = _4['default'];
+		setters: [function (_2) {}, function (_) {}, function (_3) {}, function (_5) {
+			controller = _5['default'];
+		}, function (_4) {
+			template = _4['default'];
 		}, function (_a) {
 			angular = _a['default'];
 		}, function (_b) {}, function (_c) {
 			jQuery = _c;
 		}, function (_d) {
 			Globalize = _d;
-		}, function (_b2) {
-			template = _b2['default'];
 		}],
 		execute: function () {
 			queryBuilderComponent = function queryBuilderComponent() {
@@ -54428,7 +54227,7 @@ $__System.register('18d', ['20', '28', '55', '188', 'a', '1b', '1c', '1d', '18b'
 	};
 });
 
-$__System.register('18e', ['20', 'a', '1b', '1c', '1d', '18d'], function (_export) {
+$__System.register('18c', ['20', 'a', '1b', '1c', '1d', '18b'], function (_export) {
     'use strict';
     var angular, jQuery, Globalize, queryBuilderComponent, queryBuilderModule;
     return {
@@ -54438,8 +54237,8 @@ $__System.register('18e', ['20', 'a', '1b', '1c', '1d', '18d'], function (_expor
             jQuery = _c;
         }, function (_d) {
             Globalize = _d;
-        }, function (_d2) {
-            queryBuilderComponent = _d2['default'];
+        }, function (_b2) {
+            queryBuilderComponent = _b2['default'];
         }],
         execute: function () {
             queryBuilderModule = angular.module('querybuilder', ['ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar']).directive('tipquery', queryBuilderComponent);
@@ -54449,12 +54248,14 @@ $__System.register('18e', ['20', 'a', '1b', '1c', '1d', '18d'], function (_expor
     };
 });
 
-$__System.register('18f', ['20', '189', 'a', '1b', '1c', '1d', '1e', '1f', '18a', '18e'], function (_export) {
+$__System.register('18d', ['20', '187', '188', 'a', '1b', '1c', '1d', '1e', '1f', '18c'], function (_export) {
     'use strict';
-    var supplierQueryComponent, angular, jQuery, Globalize, dx, Grid, supplierQueryService, queryBuilder, supplierQuery;
+    var supplierQueryComponent, supplierQueryService, angular, jQuery, Globalize, dx, Grid, queryBuilder, supplierQuery;
     return {
         setters: [function (_) {}, function (_2) {
             supplierQueryComponent = _2['default'];
+        }, function (_3) {
+            supplierQueryService = _3['default'];
         }, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_c) {
@@ -54465,10 +54266,8 @@ $__System.register('18f', ['20', '189', 'a', '1b', '1c', '1d', '1e', '1f', '18a'
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_a2) {
-            supplierQueryService = _a2['default'];
-        }, function (_e2) {
-            queryBuilder = _e2['default'];
+        }, function (_c2) {
+            queryBuilder = _c2['default'];
         }],
         execute: function () {
             supplierQuery = angular.module('supplierquery', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'querybuilder']).config(function ($stateProvider, $urlRouterProvider) {
@@ -54485,7 +54284,7 @@ $__System.register('18f', ['20', '189', 'a', '1b', '1c', '1d', '1e', '1f', '18a'
     };
 });
 
-$__System.register('190', ['3', '4', '5', '6'], function (_export) {
+$__System.register('18e', ['3', '4', '5', '6'], function (_export) {
     var $log, _createClass, _classCallCheck, _WeakMap, AP, SupplierMasterDomain;
 
     return {
@@ -54713,12 +54512,12 @@ $__System.register('190', ['3', '4', '5', '6'], function (_export) {
 
 (function() {
 var define = $__System.amdDefine;
-define("191", [], function() {
+define("18f", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n        <div class=\"col-sm-7\">\r\n                <!--                 <button class=\"btn btn-default\" ng-click=\"vm.clickFirst()\">\r\n                                    <span class=\"glyphicon glyphicon-step-backward \"></span>\r\n                                </button>\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.clickPrevious()\">\r\n                                    <span class=\"glyphicon glyphicon-backward \"></span>\r\n                                </button>\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.clickNext()\">\r\n                                    <span class=\"glyphicon glyphicon-forward \"></span>\r\n                                </button>\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.clickLast()\">\r\n                                    <span class=\"glyphicon glyphicon-step-forward \"></span>\r\n                                </button> -->\r\n                                <button class=\"btn btn-default\" ng-disabled=\"vm.isSmGeneralViewOnly\" ng-click=\"vm.clickAdd()\">\r\n                                    <span class=\"glyphicon glyphicon-plus\"></span>\r\n                                </button>\r\n                               <!--  <button class=\"btn btn-default\" ng-disabled=\"vm.isSmViewOnly\" ng-click=\"vm.clickDelete()\">\r\n                                    <span class=\"glyphicon glyphicon-minus\"></span>\r\n                                </button>\r\n                                <button class=\"btn btn-default\" ng-click=\"vm.clickCancel()\" ng-disabled=\"vm.isSmViewOnly\">\r\n                                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                                </button> -->\r\n                            </div>\r\n    <div id=\"SMIdentificationParentId\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsQuantityView\" ng-model=\"vm.quantityView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.quantityView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n              <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.standardView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\">\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-hide=\"vm.isSmGeneralViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.cancelClick()\" ng-hide=\"vm.isSmGeneralViewOnly\">{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n            <!-- <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"\">{{vm.vari[0].REASSIGN}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.processToWCA()\" ng-show=\"vm.smPwadmin.allowProcNew == 'T'\" ng-disabled=\"vm.isSmGeneralViewOnly\">{{vm.vari[0].PROCESS}}</button>\r\n            </div> -->\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 })();
-$__System.register('192', ['3', '4', '5', '12', '13', '17', '184'], function (_export) {
+$__System.register('190', ['3', '4', '5', '12', '13', '17', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, SupplierMasterController, SmGeneralController;
 
     return {
@@ -54789,6 +54588,25 @@ $__System.register('192', ['3', '4', '5', '12', '13', '17', '184'], function (_e
 
                     var self = this;
                     $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        self.loadGVendor();
+                        self.loadSMGeneralData();
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmGeneralViewOnly = !self.userCanEdit;
+                            if (self.isSmGeneralViewOnly) {
+                                self.setScreenViewOnly();
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+                    });
+
+                    $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
                         //self variable is a workaround to access scope variable in events
                         self.loadGVendor();
                         self.loadSMGeneralData();
@@ -55784,14 +55602,14 @@ $__System.register('192', ['3', '4', '5', '12', '13', '17', '184'], function (_e
     };
 });
 
-$__System.register('193', ['191', '192'], function (_export) {
+$__System.register('191', ['190', '18f'], function (_export) {
 	'use strict';
-	var template, controller, smGeneralComponent;
+	var controller, template, smGeneralComponent;
 	return {
 		setters: [function (_) {
-			template = _['default'];
-		}, function (_2) {
-			controller = _2['default'];
+			controller = _['default'];
+		}, function (_f) {
+			template = _f['default'];
 		}],
 		execute: function () {
 			smGeneralComponent = function smGeneralComponent() {
@@ -55810,7 +55628,7 @@ $__System.register('193', ['191', '192'], function (_export) {
 	};
 });
 
-$__System.register('194', ['3', '4', '5'], function (_export) {
+$__System.register('192', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, smGeneralService;
 
     return {
@@ -55869,7 +55687,7 @@ $__System.register('194', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('195', ['20', '28', '29', '193', '194', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
+$__System.register('193', ['20', '28', '29', '191', '192', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
     'use strict';
     var TipAdminUIDrawer, smGeneralComponent, smGeneralService, angular, jQuery, Globalize, dx, Grid, TipqaUi, smGeneral;
     return {
@@ -55912,12 +55730,12 @@ $__System.register('195', ['20', '28', '29', '193', '194', 'a', '1b', '1c', '1d'
 
 (function() {
 var define = $__System.amdDefine;
-define("196", [], function() {
+define("194", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMAddressParentId\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\">\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.clearFields()\" ng-hide=\"vm.isSmAddressViewOnly\">{{vm.vari[0].NEW}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-hide=\"vm.isSmAddressViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.getSiteDetails()\" ng-hide=\"vm.isSmAddressViewOnly\">{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Address warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 })();
-$__System.register('197', ['3', '4', '5', '12', '13', '17', '184'], function (_export) {
+$__System.register('195', ['3', '4', '5', '12', '13', '17', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, SupplierMasterController, SmAddressController;
 
     return {
@@ -55971,6 +55789,24 @@ $__System.register('197', ['3', '4', '5', '12', '13', '17', '184'], function (_e
 
                     var self = this;
                     $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        self.getSiteDetails();
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmGeneralViewOnly = !self.userCanEdit;
+                            if (self.isSmGeneralViewOnly) {
+                                self.setScreenViewOnly();
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+                    });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
                         //self variable is a workaround to access scope variable in events
                         self.getSiteDetails();
                         if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
@@ -56699,7 +56535,7 @@ $__System.register('197', ['3', '4', '5', '12', '13', '17', '184'], function (_e
     };
 });
 
-$__System.register('198', ['196', '197'], function (_export) {
+$__System.register('196', ['194', '195'], function (_export) {
 	'use strict';
 	var template, controller, smAddressComponent;
 	return {
@@ -56725,7 +56561,7 @@ $__System.register('198', ['196', '197'], function (_export) {
 	};
 });
 
-$__System.register('199', ['3', '4', '5'], function (_export) {
+$__System.register('197', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, smAddressService;
 
     return {
@@ -56784,7 +56620,7 @@ $__System.register('199', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('19a', ['20', '28', '29', '198', '199', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
+$__System.register('198', ['20', '28', '29', '196', '197', 'a', '1b', '1c', '1d', '1e', '1f', '2a'], function (_export) {
     'use strict';
     var TipAdminUIDrawer, smAddressComponent, smAddressService, angular, jQuery, Globalize, dx, Grid, TipqaUi, smAddress;
     return {
@@ -56827,12 +56663,12 @@ $__System.register('19a', ['20', '28', '29', '198', '199', 'a', '1b', '1c', '1d'
 
 (function() {
 var define = $__System.amdDefine;
-define("19b", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMCurrentRatingParentId\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div>\r\n            <div class=\"row\">\r\n                <div class=\"tipitem col-md-10\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                    <div>\r\n                        <label>{{vm.vari[0].RATING_LAST_CALCULATED}}</label>\r\n                    </div>\r\n                    <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                        <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                    </div>\r\n                    <div style=\"clear: both;\"></div>\r\n                </div>\r\n                <div class=\"tipitem col-md-10\" ui-sortable=\"vm.sortableOptionsRatingSummaryView\" ng-model=\"vm.ratingSummary\">\r\n                    <div>\r\n                        <label>{{vm.vari[0].BLENDED_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"form-group col-xs-8 col-sm-6 col-md-4\" ng-repeat=\"element in vm.ratingSummary\">\r\n                        <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                    </div>\r\n                    <div style=\"clear: both;\"></div>\r\n                </div>\r\n            </div>\r\n        </div>     \r\n    </div>\r\n</div>\r\n";
+define("199", [], function() {
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMCurrentRatingParentId\"  class=\"white-bk\">\r\n        <!-- <tipadminuidrawer sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div>\r\n            <div class=\"row\">\r\n                <div class=\"tipitem col-md-10\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                    <div>\r\n                        <label>{{vm.vari[0].RATING_LAST_CALCULATED}}</label>\r\n                    </div>\r\n                    <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                        <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                    </div>\r\n                    <div style=\"clear: both;\"></div>\r\n                </div>\r\n                <div class=\"tipitem col-md-10\" ui-sortable=\"vm.sortableOptionsRatingSummaryView\" ng-model=\"vm.ratingSummary\">\r\n                    <div>\r\n                        <label>{{vm.vari[0].BLENDED_RATING}}</label>\r\n                    </div>\r\n                    <div class=\"form-group col-xs-8 col-sm-6 col-md-4\" ng-repeat=\"element in vm.ratingSummary\">\r\n                        <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                    </div>\r\n                    <div style=\"clear: both;\"></div>\r\n                </div>\r\n            </div>\r\n        </div>     \r\n    </div>\r\n</div>\r\n\r\n<!-- warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n        <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                    {{vm.warningMessage}}\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n    \r\n";
 });
 
 })();
-$__System.register('19c', ['3', '4', '5', '12', '13', '17', '184'], function (_export) {
+$__System.register('19a', ['3', '4', '5', '12', '13', '17', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, SupplierMasterController, SmCurrentRatingController;
 
     return {
@@ -56875,6 +56711,13 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '184'], function (_e
 
                     var self = this;
                     $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        if (self.suppliermasterSelectedRow) {
+                            self.loadCurrentRatings();
+                        }
+                    });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
                         //self variable is a workaround to access scope variable in events
                         if (self.suppliermasterSelectedRow) {
                             self.loadCurrentRatings();
@@ -57144,7 +56987,7 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '184'], function (_e
                         $log.info("loadCurrentRatings: " + this.suppliermasterSelectedRow.activateSupplierBySiteCode);
                         var params = {
                             loginId: this.userData.loginId,
-                            supplierNumber: this.suppliermasterSelectedRow.supplier,
+                            supplierNumber: this.domain.currentSupplierNumber,
                             siteCode: this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
                             businessUnit: this.domain.supplierBusinessUnit,
                             masterBusinessUnit: this.userData.masterBusinessUnit,
@@ -57155,12 +56998,12 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '184'], function (_e
                         this.smCurrentRatingService.getCurrentRating(params).then(function (data) {
                             $log.info('Received: ', data);
                             if (data.message) {
-                                if (message.indexOf("exception") >= 0) {
+                                if (data.message.indexOf("exception") >= 0) {
                                     _this2.warningMessage = data.message;
                                 } else {
                                     _this2.warningMessage = _this2.vari[0][data.message];
                                 }
-                                _this2.$state.go('error', { data: _this2.warningMessage });
+                                angular.element("#warningMess").modal("show");
                             } else {
                                 _this2.currentRating = data;
                                 _this2.assignViewDataSources(_this2.criticalView, _this2.ratingSummary, _this2.adminDrawerView);
@@ -57195,14 +57038,14 @@ $__System.register('19c', ['3', '4', '5', '12', '13', '17', '184'], function (_e
     };
 });
 
-$__System.register('19d', ['19b', '19c'], function (_export) {
+$__System.register('19b', ['199', '19a'], function (_export) {
 	'use strict';
 	var template, controller, smCurrentRatingComponent;
 	return {
-		setters: [function (_b) {
-			template = _b['default'];
-		}, function (_c) {
-			controller = _c['default'];
+		setters: [function (_) {
+			template = _['default'];
+		}, function (_a) {
+			controller = _a['default'];
 		}],
 		execute: function () {
 			smCurrentRatingComponent = function smCurrentRatingComponent() {
@@ -57221,7 +57064,7 @@ $__System.register('19d', ['19b', '19c'], function (_export) {
 	};
 });
 
-$__System.register('19e', ['3', '4', '5'], function (_export) {
+$__System.register('19c', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, smCurrentRatingService;
 
     return {
@@ -57266,7 +57109,7 @@ $__System.register('19e', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('19f', ['20', '28', '29', 'a', '1b', '1c', '1d', '1e', '1f', '19d', '19e', '2a'], function (_export) {
+$__System.register('19d', ['20', '28', '29', 'a', '1b', '1c', '1d', '1e', '1f', '19b', '19c', '2a'], function (_export) {
     'use strict';
     var TipAdminUIDrawer, angular, jQuery, Globalize, dx, Grid, smCurrentRatingComponent, smCurrentRatingService, TipqaUi, smCurrentRating;
     return {
@@ -57282,10 +57125,10 @@ $__System.register('19f', ['20', '28', '29', 'a', '1b', '1c', '1d', '1e', '1f', 
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_d2) {
-            smCurrentRatingComponent = _d2['default'];
-        }, function (_e2) {
-            smCurrentRatingService = _e2['default'];
+        }, function (_b2) {
+            smCurrentRatingComponent = _b2['default'];
+        }, function (_c2) {
+            smCurrentRatingService = _c2['default'];
         }, function (_a2) {
             TipqaUi = _a2['default'];
         }],
@@ -57309,12 +57152,12 @@ $__System.register('19f', ['20', '28', '29', 'a', '1b', '1c', '1d', '1e', '1f', 
 
 (function() {
 var define = $__System.amdDefine;
-define("1a0", [], function() {
+define("19e", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_ratingHistory\">\r\n    <div id=\"SMRatingHistoryParentId\" class=\"white-bk\" ng-show=\"!vm.showRatingHistoryDetailView\">\r\n        <div class=\"row\">\r\n        </div>\r\n        <tipgrid \r\n            gridcontainer=\"vm.smRatingHistoryGridContainer\" \r\n            gridconfig=\"vm.smRatingHistoryGridConfig\" \r\n            results=\"vm.smRatingHistoryGridData\" \r\n            gridcanedit=\"vm.gridCanEdit\"\r\n            stategenericname= \"vm.smRatingHistGenericName\"\r\n            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.smRatingHistoryGridContainer]\" \r\n            lang= \"vm.vari[0]\"\r\n            securitygroups= \"vm.securityGroups\"\r\n            savestate= \"vm.saveGridConfigOkClick\"\r\n            deletestate= \"vm.onGridConfigDeleteClick\"\r\n            pagescope= \"vm\">\r\n        </tipgrid>\r\n        <div style=\"clear: both;\"></div>\r\n        <div class=\"margin-betn-panels\">\r\n            <div class=\"fixed-footer-button\">\r\n                <div class=\"div-display-inline\">\r\n                    <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.switchDetailView()\" ng-disabled=\"vm.isSmRatingViewOnly\"><!--{{vm.vari[0].Apply}}-->Detail</button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n\r\n    <!-- <tipadminuidrawer sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n\r\n    <div id=\"SMRatingHistoryDetailParentId\" class=\"white-bk\" ng-show=\"vm.showRatingHistoryDetailView\">\r\n        <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.showRatingHistoryDetailView\" ng-model=\"vm.historyHeader\">\r\n            <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.historyHeader\">\r\n                <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n            </div>\r\n            <div style=\"clear: both;\"></div>\r\n        </div>\r\n\r\n        <div class=\"panel-group\" id=\"accordionReceiver\">\r\n            <div class=\"row margin-betn-panels\">\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panelReceiving\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseReceiving\" class=\"collapsed\">{{vm.vari[0].RECEIVING}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseReceiving\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row\">\r\n                                    <div class=\"tipitem col-md-2\" ui-sortable=\"vm.sortableOptionsRiDeliveryPiecesView\" ng-model=\"vm.riDeliveryPieces\">\r\n                                        <div>\r\n                                            <label>{{vm.vari[0].DELIVERY}}</label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.riDeliveryPieces\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                        <div style=\"clear: both;\"></div>\r\n                                    </div>\r\n                                    <div class=\"tipitem col-md-2\" ui-sortable=\"vm.sortableOptionsRiDeliveryLotsView\" ng-model=\"vm.riDeliveryLots\">\r\n                                        <div>\r\n                                            <label></label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.riDeliveryLots\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                    </div>\r\n                                    <div class=\"tipitem col-md-2\" ui-sortable=\"vm.sortableOptionsRiQualityPiecesView\" ng-model=\"vm.riQualityPieces\">\r\n                                        <div>\r\n                                            <label>{{vm.vari[0].QUALITY}}</label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.riQualityPieces\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                    </div>\r\n                                    <div class=\"tipitem col-md-2\" ui-sortable=\"vm.sortableOptionsRiQualityLotsView\" ng-model=\"vm.riQualityLots\">\r\n                                        <div>\r\n                                            <label></label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.riQualityLots\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                    </div>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <div class=\"panel-group\" id=\"accordionNCCA\">\r\n            <div class=\"row margin-betn-panels\">\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panelNCCA\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseNCCA\" class=\"collapsed\">{{vm.vari[0].NCCA}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseNCCA\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row\">\r\n                                    <div class=\"tipitem col-md-2\" ui-sortable=\"vm.sortableOptionsNcRatingView\" ng-model=\"vm.ncRating\">\r\n                                        <div>\r\n                                            <label>{{vm.vari[0].NONCONFORMANCE}}</label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.ncRating\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                        <div style=\"clear: both;\"></div>\r\n                                    </div>\r\n                                    <div class=\"tipitem col-md-2\" ui-sortable=\"vm.sortableOptionsCaRatingView\" ng-model=\"vm.caRating\">\r\n                                        <div>\r\n                                            <label>{{vm.vari[0].CORRECTIVE_ACTION}}\r\n                                            </label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.caRating\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                    </div>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div class=\"panel-group\" id=\"accordionPO\">\r\n            <div class=\"row margin-betn-panels\">\r\n                <div class=\"col-sm-12\">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panelPO\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapsePO\" class=\"collapsed\">{{vm.vari[0].PO}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapsePO\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row\">\r\n                                    <div class=\"tipitem col-md-4\" ui-sortable=\"vm.sortableOptionsPoQuantityView\" ng-model=\"vm.poRatingQty\">\r\n                                        <div>\r\n                                            <label>{{vm.vari[0].PO_DELIVERY}}</label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.poRatingQty\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                    </div>\r\n                                    <div class=\"tipitem col-md-4\" ui-sortable=\"vm.sortableOptionsPoPercentageView\" ng-model=\"vm.poRatingPct\">\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.poRatingPct\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                    </div>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n\r\n        <div class=\"panel-group\" id=\"accordionBlended\">\r\n            <div class=\"row margin-betn-panels\">\r\n                <div class=\"col-sm-12 \">\r\n                    <div class=\"panel panel-default panel-border\" id=\"panelBlended\">\r\n                        <div class=\"panel-heading\">\r\n                            <h4 class=\"panel-title\">\r\n                                <a data-toggle=\"collapse\" data-target=\"#collapseBlended\" class=\"collapsed\">{{vm.vari[0].BLENDED_RATING}}</a>\r\n                            </h4>\r\n                        </div>\r\n                        <div id=\"collapseBlended\" class=\"panel-collapse collapse\">\r\n                            <div class=\"panel-body\">\r\n                                <div class=\"row\">\r\n                                    <div class=\"tipitem col-md-12\" ui-sortable=\"vm.sortableOptionsIndividualView\" ng-model=\"vm.individualView\">\r\n                                        <div>\r\n                                            <label>{{vm.vari[0].RATING_LAST_CALCULATED}}</label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-6 col-md-3\" ng-repeat=\"element in vm.individualView\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                        <div style=\"clear: both;\"></div>\r\n                                    </div>\r\n                                    <div class=\"tipitem col-md-4\" ui-sortable=\"vm.sortableOptionsRatingOverallView\" ng-model=\"vm.ratingOverall\">\r\n                                        <div>\r\n                                            <label>{{vm.vari[0].BLENDED_RATING}}</label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.ratingOverall\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                    </div>\r\n                                    <div class=\"tipitem col-md-4\" ui-sortable=\"vm.sortableOptionsRatingDeliveryView\" ng-model=\"vm.ratingDelivery\">\r\n                                        <div>\r\n                                            <label></label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.ratingDelivery\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                    </div>\r\n                                    <div class=\"tipitem col-md-4\" ui-sortable=\"vm.sortableOptionsRatingQualityView\" ng-model=\"vm.ratingQuality\">\r\n                                        <div>\r\n                                            <label></label>\r\n                                        </div>\r\n                                        <div class=\"form-group col-xs-12 col-sm-12 col-md-12\" ng-repeat=\"element in vm.ratingQuality\">\r\n                                            <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                                        </div>\r\n                                    </div>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <div class=\"fixed-footer-button\">\r\n            <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.switchDetailView()\"  ng-disabled=\"vm.isSmRatingViewOnly\"><!--{{vm.vari[0].Apply}}-->Close</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('1a1', ['3', '4', '5', '12', '13', '17', '184'], function (_export) {
+$__System.register('19f', ['3', '4', '5', '12', '13', '17', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, SupplierMasterController, SmRatingHistoryController;
 
     return {
@@ -58351,14 +58194,14 @@ $__System.register('1a1', ['3', '4', '5', '12', '13', '17', '184'], function (_e
     };
 });
 
-$__System.register('1a2', ['1a0', '1a1'], function (_export) {
+$__System.register('1a0', ['19e', '19f'], function (_export) {
 	'use strict';
 	var template, controller, smRatingHistoryComponent;
 	return {
-		setters: [function (_a0) {
-			template = _a0['default'];
-		}, function (_a1) {
-			controller = _a1['default'];
+		setters: [function (_e) {
+			template = _e['default'];
+		}, function (_f) {
+			controller = _f['default'];
 		}],
 		execute: function () {
 			smRatingHistoryComponent = function smRatingHistoryComponent() {
@@ -58377,7 +58220,7 @@ $__System.register('1a2', ['1a0', '1a1'], function (_export) {
 	};
 });
 
-$__System.register('1a3', ['3', '4', '5'], function (_export) {
+$__System.register('1a1', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, smRatingHistoryService;
 
     return {
@@ -58517,7 +58360,7 @@ $__System.register('1a3', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('1a4', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1a2', '1a3'], function (_export) {
+$__System.register('1a2', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1a0', '1a1'], function (_export) {
     'use strict';
     var angular, jQuery, Globalize, dx, Grid, smRatingHistoryComponent, smRatingHistoryService, smRatingHistory;
     return {
@@ -58531,10 +58374,10 @@ $__System.register('1a4', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1a2', '1a3'
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_a2) {
-            smRatingHistoryComponent = _a2['default'];
-        }, function (_a3) {
-            smRatingHistoryService = _a3['default'];
+        }, function (_a0) {
+            smRatingHistoryComponent = _a0['default'];
+        }, function (_a1) {
+            smRatingHistoryService = _a1['default'];
         }],
         execute: function () {
             smRatingHistory = angular.module('smRatingHistory', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'grid']).config(function ($stateProvider, $urlRouterProvider) {
@@ -58553,12 +58396,12 @@ $__System.register('1a4', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1a2', '1a3'
 
 (function() {
 var define = $__System.amdDefine;
-define("1a5", [], function() {
+define("1a3", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMListParentId\" class=\"white-bk\">\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-12\">\r\n                <div class=\"col-sm-5\">\r\n                    <button class=\"btn btn-default\" ng-disabled=\"vm.isSmPartCertiViewOnly\" ng-click=\"vm.insertRow()\">\r\n                                <span class=\"glyphicon glyphicon-plus\"></span>\r\n                            </button>\r\n                    <button class=\"btn btn-default\" ng-disabled=\"vm.isSmPartCertiViewOnly\" ng-click=\"vm.clickDelete()\">\r\n                                <span class=\"glyphicon glyphicon-minus\"></span>\r\n                            </button>\r\n                </div>\r\n                <span ng-hide=\"vm.isSmPartCertiViewOnly\">\r\n                <button class=\"btn btn-default\" title=\"{{vm.vari[0].MASS_UPDATE }}\" ng-attr-title=\"{{vm.vari[0].MASS_UPDATE }}\" ng-hide=\"vm.isSmPartCertiViewOnly\" ng-click=\"vm.massUpdatePopup()\"><div class=\"fixed-length\" style=\"width: 90px;\">{{vm.vari[0].MASS_UPDATE }}</div></button>\r\n                <label>\r\n                    <input type=\"checkbox\" id=\"multipleSelection\" ng-hide=\"vm.isSmPartCertiViewOnly\" ng-click=\"vm.toggleSelection()\" ng-model=\"vm.multipleSelection\">\r\n                    {{vm.vari[0].MULTIPLE_SELECTIONS}}\r\n                </label>\r\n                </span>\r\n            </div>\r\n        </div>\r\n        <tipgrid gridcontainer=\"vm.smPartCertificationGridContainer\" gridconfig=\"vm.smPartCertificationGridConfig\" results=\"vm.smPartCertificationGridData\"\r\n            gridcanedit=\"vm.gridCanEdit\" stategenericname=\"vm.smPartCertificationGenericName\" selectedgridlayoutconfig=\"vm.selectedGridLayoutConfig[vm.smPartCertificationGridContainer]\"\r\n            lang=\"vm.vari[0]\" securitygroups=\"vm.securityGroups\" savestate=\"vm.saveGridConfigOkClick\" deletestate=\"vm.onGridConfigDeleteClick\"\r\n            pagescope=\"vm\">\r\n        </tipgrid>\r\n        <div style=\"clear: both;\"></div>\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-12\">\r\n                {{vm.vari[0].COMMENTS}}\r\n            </div>\r\n        </div>\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-12\">\r\n                <textarea class=\"form-control\" rows=\"6\" ng-change=\"vm.updateCommentsText()\" ng-model=\"vm.commentText\" ng-disabled=\"vm.isSmPartCertiViewOnly\"></textarea>\r\n                <attachmentbar class=\"dropup\" settings=\"vm.commentAttachSettings\" save-parent=\"vm.saveCommentAttachments(attachmentGrp)\"\r\n                    ng-hide=\"vm.isSmPartCertiViewOnly\"></attachmentbar>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- General warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Part Certification Mass Update box modal -->\r\n<div class=\"modal\" id=\"massUpdate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\" ng-if=\"vm.isMassInsert\">\r\n                    <div class=\"col-sm-4\">\r\n                        <label for=\"hostOrganization\">{{vm.vari[0].HOST_ORGANIZATION}}</label><span class=\"required\">*</span>\r\n                    </div>\r\n                    <div class=\"col-sm-8\">\r\n                        <select class=\"input-sm\" id=\"hostOrganization\" ng-model=\"vm.selectedHostOrganization\" ng-options=\"option.name for option in vm.hostOrganizationList\"></select>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-4\">\r\n                        <label for=\"routeCode\">{{vm.vari[0].CERTIFIED}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-8\">\r\n                        <select class=\"input-sm\" id=\"routeCode\" ng-model=\"vm.selectedCertFlag\" ng-options=\"option.key for option in vm.certificationFlagOptions\"></select>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-4\">\r\n                        <label for=\"routeCode\">{{vm.vari[0].CERT_REV_CODE}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-8\">\r\n                        <input type=\"text\" class=\"input-sm\" ng-model=\"vm.certRevCode\" />\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-4\">\r\n                        <label for=\"routeCode\">{{vm.vari[0].CLEAR_EXISTING_CERT_CODE}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-8\">\r\n                        <input type=\"checkbox\" class=\"input-sm\" ng-model=\"vm.clearExistingCertRev\" />\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-disabled=\"vm.isMassInsert && !vm.selectedHostOrganization\"\r\n                    ng-click=\"vm.massUpdate()\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n                <button class=\"btn btn-default\" type=\"button\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 60px;\">{{vm.vari[0].CANCEL }} </div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Part Number Find Form -->\r\n<div class=\"modal\" id=\"partNumberFindForm\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.vari[0].FIND_PART_NUMBER}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n                    <li id=\"findPartQueryTab\" role=\"presentation\" class=\"tablinks active\" onclick=\"openTab(event, 'findPartQuery')\">\r\n                        <a id=\"tab_1\" ng-attr-title=\"{{vm.vari[0].GENERAL}}\" class=\"inner_tab wrap-lablel \" aria-controls=\"tab_disposition\">\r\n                            {{vm.vari[0].QUERY}}\r\n                        </a>\r\n                    </li>\r\n                    <li id=\"findPartQueryTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'findPartQueryResult')\">\r\n                        <a id=\"tab_1\" ng-attr-title=\"{{vm.vari[0].GENERAL}}\" class=\"inner_tab wrap-lablel \" aria-controls=\"tab_disposition\">\r\n                            {{vm.vari[0].LIST}}\r\n                        </a>\r\n                    </li>\r\n                </ul>\r\n                <div id=\"findPartQuery\" class=\"tabcontent white-bk\" style=\"display: block;\">\r\n                    <div class=\"row\">\r\n                        <div class=\"pull-right\">\r\n                            <button type=\"button\" class=\"btn btn-default\" ng-attr-title=\"{{vm.vari[0].CLEAR}}\">{{vm.vari[0].CLEAR }}</button>\r\n                            <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.findPartNumber()\" ng-attr-title=\"{{vm.vari[0].QUERY}}\">{{vm.vari[0].QUERY }}</button>\r\n                        </div>\r\n                    </div>\r\n                    </br>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-4\">\r\n                            <label for=\"routeCode\">{{vm.vari[0].PART_NUMBER}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-8\">\r\n                            <input type=\"text\" class=\"form-control input-sm uppercase\" ng-model=\"vm.partNumberToFind\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-4\">\r\n                            <label for=\"routeCode\">{{vm.vari[0].PART_GROUP}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-8\">\r\n                            <input type=\"text\" class=\"form-control input-sm uppercase\" ng-model=\"vm.partGroupToFind\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-4\">\r\n                            <label for=\"routeCode\">{{vm.vari[0].COMMODITY_CODE}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-8\">\r\n                            <input type=\"text\" class=\"form-control input-sm uppercase\" ng-model=\"vm.commodityCodeToFind\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-4\">\r\n                            <label for=\"routeCode\">{{vm.vari[0].ROUTE_CODE}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-8\">\r\n                            <input type=\"text\" class=\"form-control input-sm uppercase\" ng-model=\"vm.routeCodeToFind\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-4\">\r\n                            <label for=\"routeCode\">{{vm.vari[0].ALT_MFG_PART_NUMBER}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-8\">\r\n                            <input type=\"text\" class=\"form-control input-sm uppercase\" ng-model=\"vm.altMfgPartToFind\" />\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n                <div id=\"findPartQueryResult\" class=\"tabcontent white-bk\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-12\">\r\n                            <tipgrid gridcontainer=\"vm.partListGridContainer\" gridconfig=\"vm.partListGridConfig\" results=\"vm.partListGridData\">\r\n                            </tipgrid>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.massUpdatePopup(true)\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n                <button class=\"btn btn-default \" type=\"button\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 60px;\">{{vm.vari[0].CANCEL }} </div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('1a6', ['3', '4', '5', '12', '13', '17', '184'], function (_export) {
+$__System.register('1a4', ['3', '4', '5', '12', '13', '17', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridAddRow, gridGetSelectedRowKeys, getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig, gridGetSelectedRowsDataAll, SupplierMasterController, SmListController;
 
     return {
@@ -58638,6 +58481,32 @@ $__System.register('1a6', ['3', '4', '5', '12', '13', '17', '184'], function (_e
                     this.loadSupplierCertification();
 
                     $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmPartCertiViewOnly = !self.userCanEdit;
+                            if (self.isSmPartCertiViewOnly) {
+                                self.setScreenViewOnly();
+                            } else {
+                                self.gridCanEdit = true;
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+
+                        if (self.suppliermasterSelectedRow) {
+                            self.loadSupplierCertification();
+                        }
+                    });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
                         //self variable is a workaround to access scope variable in events
                         if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
                             self.domain.setSupplierReadOnly(true);
@@ -59376,14 +59245,14 @@ $__System.register('1a6', ['3', '4', '5', '12', '13', '17', '184'], function (_e
     };
 });
 
-$__System.register('1a7', ['1a5', '1a6'], function (_export) {
+$__System.register('1a5', ['1a3', '1a4'], function (_export) {
 	'use strict';
 	var template, controller, smPartCertification;
 	return {
-		setters: [function (_a5) {
-			template = _a5['default'];
-		}, function (_a6) {
-			controller = _a6['default'];
+		setters: [function (_a3) {
+			template = _a3['default'];
+		}, function (_a4) {
+			controller = _a4['default'];
 		}],
 		execute: function () {
 			smPartCertification = function smPartCertification() {
@@ -59402,7 +59271,7 @@ $__System.register('1a7', ['1a5', '1a6'], function (_export) {
 	};
 });
 
-$__System.register('1a8', ['3', '4', '5'], function (_export) {
+$__System.register('1a6', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, smPartCertificationService;
 
     return {
@@ -59632,7 +59501,7 @@ $__System.register('1a8', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('1a9', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1a7', '1a8'], function (_export) {
+$__System.register('1a7', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1a5', '1a6'], function (_export) {
     'use strict';
     var angular, jQuery, Globalize, dx, Grid, smPartCertificationComponent, smPartCertificationService, smPartCertification;
     return {
@@ -59646,10 +59515,10 @@ $__System.register('1a9', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1a7', '1a8'
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_a7) {
-            smPartCertificationComponent = _a7['default'];
-        }, function (_a8) {
-            smPartCertificationService = _a8['default'];
+        }, function (_a5) {
+            smPartCertificationComponent = _a5['default'];
+        }, function (_a6) {
+            smPartCertificationService = _a6['default'];
         }],
         execute: function () {
             smPartCertification = angular.module('smPartCertification', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'grid']).config(function ($stateProvider, $urlRouterProvider) {
@@ -59668,12 +59537,12 @@ $__System.register('1a9', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1a7', '1a8'
 
 (function() {
 var define = $__System.amdDefine;
-define("1aa", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMPartStatusParentId\" class=\"white-bk\">\r\n         <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isSmPartStatusViewOnly\" ng-click=\"vm.clickAdd()\">\r\n                    <span class=\"glyphicon glyphicon-plus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isSmPartStatusViewOnly\" ng-click=\"vm.clickDelete()\">\r\n                    <span class=\"glyphicon glyphicon-minus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.createSM()\" ng-disabled=\"vm.isSmPartStatusViewOnly\">\r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipgrid\r\n            gridcontainer=\"vm.smPartStatusGridContainer\"\r\n            gridconfig=\"vm.smPartStatusGridConfig\"\r\n            results=\"vm.smPartStatusGridData\"\r\n            gridcanedit=\"vm.gridCanEdit\"\r\n            stategenericname= \"vm.smPartStatusGenericName\"\r\n            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.smPartStatusGridContainer]\"\r\n            lang= \"vm.vari[0]\"\r\n            securitygroups= \"vm.securityGroups\"\r\n            savestate= \"vm.saveGridConfigOkClick\"\r\n            deletestate= \"vm.onGridConfigDeleteClick\"\r\n            pagescope= \"vm\">>\r\n        </tipgrid>\r\n        <div class=\"fixed-footer-button\">\r\n           <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-hide=\"!vm.gridCanEdit\">{{vm.vari[0].SAVE}}</button>\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.processMassUpdate()\" ng-hide=\"!vm.gridCanEdit\">{{vm.vari[0].MASS_UPDATE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n        <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                    {{vm.warningMessage}}\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n</div>";
+define("1a8", [], function() {
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMPartStatusParentId\" class=\"white-bk\">\r\n         <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isSmPartStatusViewOnly\" ng-click=\"vm.clickAdd()\">\r\n                    <span class=\"glyphicon glyphicon-plus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isSmPartStatusViewOnly\" ng-click=\"vm.clickDelete()\">\r\n                    <span class=\"glyphicon glyphicon-minus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.createSM()\" ng-disabled=\"vm.isSmPartStatusViewOnly\">\r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n                <span ng-hide=\"vm.isSmPartStatusViewOnly\">\r\n                    <button class=\"btn btn-default\" title=\"{{vm.vari[0].MASS_UPDATE }}\" ng-attr-title=\"{{vm.vari[0].MASS_UPDATE }}\" ng-hide=\"vm.isSmPartStatusViewOnly\" ng-disabled=\"!vm.multipleSelection\" ng-click=\"vm.massUpdatePopup()\"><div class=\"fixed-length\" style=\"width: 90px;\">{{vm.vari[0].MASS_UPDATE }}</div></button>\r\n                    <label>\r\n                        <input type=\"checkbox\" id=\"multipleSelection\" ng-hide=\"vm.isSmPartStatusViewOnly\" ng-click=\"vm.toggleSelection()\" ng-model=\"vm.multipleSelection\">\r\n                        {{vm.vari[0].MULTIPLE_SELECTIONS}}\r\n                    </label>\r\n                    </span>\r\n            </div>\r\n        </div>\r\n        <tipgrid\r\n            gridcontainer=\"vm.smPartStatusGridContainer\"\r\n            gridconfig=\"vm.smPartStatusGridConfig\"\r\n            results=\"vm.smPartStatusGridData\"\r\n            gridcanedit=\"vm.gridCanEdit\"\r\n            stategenericname= \"vm.smPartStatusGenericName\"\r\n            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.smPartStatusGridContainer]\"\r\n            lang= \"vm.vari[0]\"\r\n            securitygroups= \"vm.securityGroups\"\r\n            savestate= \"vm.saveGridConfigOkClick\"\r\n            deletestate= \"vm.onGridConfigDeleteClick\"\r\n            pagescope= \"vm\">>\r\n        </tipgrid>\r\n        <div class=\"fixed-footer-button\">\r\n           <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-hide=\"!vm.gridCanEdit\">{{vm.vari[0].SAVE}}</button>\r\n                <!--<button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.processMassUpdate()\" ng-hide=\"!vm.gridCanEdit\">{{vm.vari[0].MASS_UPDATE}}</button> -->\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<div class=\"modal\" id=\"massUpdate\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\">\r\n                <!-- <div class=\"row\" ng-if=\"vm.isMassInsert\">\r\n                    <div class=\"col-sm-4\">\r\n                        <label for=\"hostOrganization\">{{vm.vari[0].HOST_ORGANIZATION}}</label><span class=\"required\">*</span>\r\n                    </div>\r\n                    <div class=\"col-sm-8\">\r\n                        <select class=\"input-sm\" id=\"hostOrganization\" ng-model=\"vm.selectedHostOrganization\" ng-options=\"option.name for option in vm.hostOrganizationList\"></select>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-4\">\r\n                        <label for=\"routeCode\">{{vm.vari[0].CERTIFIED}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-8\">\r\n                        <select class=\"input-sm\" id=\"routeCode\" ng-model=\"vm.selectedCertFlag\" ng-options=\"option.key for option in vm.certificationFlagOptions\"></select>\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-4\">\r\n                        <label for=\"routeCode\">{{vm.vari[0].CERT_REV_CODE}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-8\">\r\n                        <input type=\"text\" class=\"input-sm\" ng-model=\"vm.certRevCode\" />\r\n                    </div>\r\n                </div>\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-4\">\r\n                        <label for=\"routeCode\">{{vm.vari[0].CLEAR_EXISTING_CERT_CODE}}</label>\r\n                    </div>\r\n                    <div class=\"col-sm-8\">\r\n                        <input type=\"checkbox\" class=\"input-sm\" ng-model=\"vm.clearExistingCertRev\" />\r\n                    </div>\r\n                </div> -->\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-disabled=\"vm.isMassInsert && !vm.selectedHostOrganization\"\r\n                    ng-click=\"vm.massUpdate()\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n                <button class=\"btn btn-default\" type=\"button\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 60px;\">{{vm.vari[0].CANCEL }} </div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n        <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                    {{vm.warningMessage}}\r\n                </div>\r\n                <div class=\"modal-footer\">\r\n                    <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n                </div>\r\n            </div>\r\n        </div>\r\n</div>";
 });
 
 })();
-$__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], function (_export) {
+$__System.register('1a9', ['3', '4', '5', '12', '13', '17', '182', '4d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow, SupplierMasterController, ComponentController, SmPartStatusController;
 
     return {
@@ -59780,6 +59649,26 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                         }
                         self.loadSMPartStatusGrid();
                     });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmPartStatusViewOnly = !self.userCanEdit;
+                            if (self.isSmPartStatusViewOnly) {
+                                self.setScreenViewOnly();
+                            } else {
+                                self.gridCanEdit = true;
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+                        self.loadSMPartStatusGrid();
+                    });
                     this.applyMenuItemAccess();
                 }
 
@@ -59790,7 +59679,7 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
 
                         var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
                         gridConfig['columns'] = this.smPartStatusService.getListGridColumns(this.vari[0]);
-                        gridConfig['selection'] = { mode: 'multiple' };
+                        gridConfig['selection'] = { mode: 'single' };
                         gridConfig['editing'] = { mode: 'cell' };
                         //gridConfig['editing'] = { mode: 'row', editEnabled: true };
                         gridConfig['bindingOptions'] = {
@@ -59955,7 +59844,7 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
 
                         gridConfig['onRowInserted'] = function (e) {
                             $log.info('onRowInserted', e);
-                            _this2.loadSMPartStatusGrid();
+                            // this.loadSMPartStatusGrid();
                         };
 
                         gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartStatusGridContainer, this.smPartStatusGenericName);
@@ -60044,7 +59933,7 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                         var _this6 = this;
 
                         var partStatusRequestDTO = {
-                            businessUnit: this.userData.businessUnit,
+                            businessUnit: this.domain.currentSupplier.businessUnit,
                             supplierNumber: this.domain.currentSupplierNumber,
                             siteCode: this.domain.currentSiteCode
                         };
@@ -60126,11 +60015,12 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
 
                         //this.gridInstance.saveEditData();
 
-                        var index = this.smDomainData.smLine.length - 1;
+                        // let index = this.smDomainData.smLine.length - 1;
 
                         /* if (!this.validateRequiredFields(this.newRow)){
                             return;
                         } */
+
                         var saveRequestDTO = {
                             "supplierNumber": this.domain.currentSupplierNumber,
                             "siteCode": this.domain.currentSiteCode,
@@ -60143,14 +60033,15 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                             "effectiveTo": this.newRow.effectiveTo ? this.dateToFrmtDate(this.newRow.effectiveTo) : null,
                             "effectiveFrom": this.newRow.effectiveFrom ? this.dateToFrmtDate(this.newRow.effectiveFrom) : null,
                             "isSmUpdating": this.newRow.srPartNumberStatusPk == 0 ? 'F' : 'T',
-                            "isSmCreating": this.newRow.srPartNumberStatusPk == 0 ? 'T' : 'F'
+                            "isSmCreating": this.newRow.srPartNumberStatusPk == 0 ? 'T' : 'F',
+                            "srPartNumberStatusPk": this.newRow.srPartNumberStatusPk && this.newRow.srPartNumberStatusPk != 0 ? this.newRow.srPartNumberStatusPk : 0
                         };
 
                         this.smPartStatusGridData = this.dataService.savePartStatus(saveRequestDTO).then(function (data) {
                             $log.info('Received: ', data);
                             if (data.message) {
-                                _this8.$state.go('error', { data: data.message });
-                                angular.element('#SmTypeSelect').modal('show');
+                                _this8.warningMessage = data.message;
+                                angular.element('#warningMess').modal('show');
                             } else {
                                 _this8.loadSMPartStatusGrid();
                             }
@@ -60215,6 +60106,20 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                         this.gridCanEdit = false;
                     }
                 }, {
+                    key: 'massUpdatePopup',
+                    value: function massUpdatePopup(isMassInsert) {
+                        // TODO any setup needed for the screen
+                        angular.element('#massUpdate').modal('show');
+                    }
+                }, {
+                    key: 'massUpdate',
+                    value: function massUpdate() {
+                        // TODO update rows values
+
+                        // save records
+                        this.processMassUpdate();
+                    }
+                }, {
                     key: 'processMassUpdate',
                     value: function processMassUpdate() {
                         var _this9 = this;
@@ -60236,7 +60141,8 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                                     "effectiveTo": keys[dataIndex].effectiveTo ? this.dateToFrmtDate(keys[dataIndex].effectiveTo) : null,
                                     "effectiveFrom": keys[dataIndex].effectiveFrom ? this.dateToFrmtDate(keys[dataIndex].effectiveFrom) : null,
                                     "isSmUpdating": 'T',
-                                    "isSmCreating": 'F'
+                                    "isSmCreating": 'F',
+                                    "srPartNumberStatusPk": keys[dataIndex].srPartNumberStatusPk && keys[dataIndex].srPartNumberStatusPk != 0 ? keys[dataIndex].srPartNumberStatusPk : 0
                                 };
                                 this.massUpdateRecords.push(massUpdateRecord);
                             }
@@ -60254,6 +60160,15 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                         }
                         angular.element('#massUpdate').modal('hide');
                     }
+                }, {
+                    key: 'toggleSelection',
+                    value: function toggleSelection() {
+                        if (this.multipleSelection) {
+                            getGridInstance(this.smPartStatusGridContainer).option('selection.mode', 'multiple');
+                        } else {
+                            getGridInstance(this.smPartStatusGridContainer).option('selection.mode', 'single');
+                        }
+                    }
                 }]);
 
                 return SmPartStatusController;
@@ -60264,14 +60179,14 @@ $__System.register('1ab', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
     };
 });
 
-$__System.register('1ac', ['1aa', '1ab'], function (_export) {
+$__System.register('1aa', ['1a8', '1a9'], function (_export) {
 	'use strict';
 	var template, controller, smPartStatusComponent;
 	return {
-		setters: [function (_aa) {
-			template = _aa['default'];
-		}, function (_ab) {
-			controller = _ab['default'];
+		setters: [function (_a8) {
+			template = _a8['default'];
+		}, function (_a9) {
+			controller = _a9['default'];
 		}],
 		execute: function () {
 			smPartStatusComponent = function smPartStatusComponent() {
@@ -60290,7 +60205,7 @@ $__System.register('1ac', ['1aa', '1ab'], function (_export) {
 	};
 });
 
-$__System.register('1ad', ['3', '4', '5'], function (_export) {
+$__System.register('1ab', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, smPartStatusService;
 
     return {
@@ -60452,7 +60367,7 @@ $__System.register('1ad', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('1ae', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1ac', '1ad'], function (_export) {
+$__System.register('1ac', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1aa', '1ab'], function (_export) {
     'use strict';
     var angular, jQuery, Globalize, dx, Grid, smPartStatusComponent, smPartStatusService, smPartStatus;
     return {
@@ -60466,10 +60381,10 @@ $__System.register('1ae', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1ac', '1ad'
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_ac) {
-            smPartStatusComponent = _ac['default'];
-        }, function (_ad) {
-            smPartStatusService = _ad['default'];
+        }, function (_aa) {
+            smPartStatusComponent = _aa['default'];
+        }, function (_ab) {
+            smPartStatusService = _ab['default'];
         }],
         execute: function () {
             smPartStatus = angular.module('smPartStatus', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'grid']).config(function ($stateProvider, $urlRouterProvider) {
@@ -60488,12 +60403,12 @@ $__System.register('1ae', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1ac', '1ad'
 
 (function() {
 var define = $__System.amdDefine;
-define("1af", [], function() {
+define("1ad", [], function() {
   return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMListParentId\" class=\"white-bk\">\r\n         <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isSmCommodityViewOnly\" ng-click=\"vm.clickAdd()\">\r\n                    <span class=\"glyphicon glyphicon-plus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isSmCommodityViewOnly\" ng-click=\"vm.clickDelete()\">\r\n                    <span class=\"glyphicon glyphicon-minus\"></span>\r\n                </button>\r\n                <button class=\"btn btn-default\" ng-click=\"vm.clickCancel()\" ng-disabled=\"vm.isSmCommodityViewOnly\">\r\n                    <span class=\"glyphicon glyphicon-remove\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipgrid\r\n            gridcontainer=\"vm.smCommodityGridContainer\"\r\n            gridconfig=\"vm.smCommodityGridConfig\"\r\n            results=\"vm.smCommodityGridData\"\r\n            gridcanedit=\"vm.gridCanEdit\"\r\n            stategenericname= \"vm.smCommodityGenericName\"\r\n            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.smCommodityGridContainer]\"\r\n            lang= \"vm.vari[0]\"\r\n            securitygroups= \"vm.securityGroups\"\r\n            savestate= \"vm.saveGridConfigOkClick\"\r\n            deletestate= \"vm.onGridConfigDeleteClick\"\r\n            pagescope= \"vm\">\r\n        </tipgrid>\r\n        <div class=\"fixed-footer-button\">\r\n           <div class=\"div-display-inline\">\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-hide=\"!vm.gridCanEdit\" ng-click=\"vm.processMassUpdate()\">{{vm.vari[0].INSERT_MULTIPLE}}</button>\r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-hide=\"!vm.gridCanEdit\" ng-click=\"vm.processMassUpdate()\">{{vm.vari[0].MASS_UPDATE}}</button>\r\n                <!-- <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-hide=\"!vm.gridCanEdit\" ng-click=\"vm.createSM()\">{{vm.vari[0].CANCEL}}</button> -->\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal fade\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickHideWarning()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], function (_export) {
+$__System.register('1ae', ['3', '4', '5', '12', '13', '17', '182', '4d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow, SupplierMasterController, ComponentController, SmCommodityController;
 
     return {
@@ -60565,6 +60480,30 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
 
                     var self = this;
                     $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmCommodityViewOnly = !self.userCanEdit;
+                            if (self.isSmCommodityViewOnly) {
+                                self.setScreenViewOnly();
+                            } else {
+                                self.gridCanEdit = true;
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+                        self.loadSMCommodityGrid();
+                        //self.domain.currentSupplierNumber = self.smCommodityGridData[0].supplierNumber;         
+                    });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
                         //self variable is a workaround to access scope variable in events
                         if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
                             self.domain.setSupplierReadOnly(true);
@@ -60661,11 +60600,12 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                         };
 
                         gridConfig['onRowUpdating'] = function (e) {
-                            $log.info('onRowUpdating', e);
+                            $log.info('onRowUpdating: ', e);
                             if (e.newData && e.newData.commRefNum) {
                                 for (var i = 0; i < _this2.comodityCodeList.length; i++) {
                                     if (_this2.comodityCodeList[i].commRefNum == e.newData.commRefNum) {
                                         e.key.commDesc = _this2.comodityCodeList[i].commDesc;
+                                        break;
                                     }
                                 }
                             }
@@ -60683,6 +60623,10 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                                         valueExpr: 'supplierStatus',
                                         displayExpr: 'supplierStatus'
                                     };
+                                    col.validationRules = [{
+                                        type: "required",
+                                        message: self1.vari[0].SUPPLIER_STATUS_BLANK_WARN
+                                    }];
                                 }
                                 if (col.dataField === 'commRefNum') {
                                     col.lookup = {
@@ -60691,10 +60635,22 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                                         displayExpr: 'commRefNum'
                                     };
                                     col.validationRules = [{
+                                        type: "required",
+                                        message: self1.vari[0].ENTER_COMM_CODE
+                                    }, {
                                         type: "custom",
                                         context: self1,
                                         validationCallback: self1.checkDupCommCode
                                     }];
+                                }
+                                if (col.dataField === 'commDesc') {
+                                    col.calculateCellValue = function (rowData) {
+                                        for (var i = 0; i < self1.comodityCodeList.length; i++) {
+                                            if (self1.comodityCodeList[i].commRefNum == rowData.commRefNum) {
+                                                return self1.comodityCodeList[i].commDesc;
+                                            }
+                                        }
+                                    };
                                 }
                             });
                         };
@@ -60742,7 +60698,7 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                         $log.info("smCommodityGridData len = " + params.rule.context.smCommodityGridData.length);
                         var self = this;
                         var hasVal = params.rule.context.smCommodityGridData.some(function (element, index, array) {
-                            return element.commRefNum == params.value;
+                            return element.commRefNum == params.value && element.srCommodityStatusPk != params.validator._validationGroup.key.srCommodityStatusPk;
                         });
                         if (hasVal) {
                             params.rule.message = params.rule.context.vari[0].DUPLICATE_COMM_CODE;
@@ -61051,14 +61007,14 @@ $__System.register('1b0', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
     };
 });
 
-$__System.register('1b1', ['1af', '1b0'], function (_export) {
+$__System.register('1af', ['1ad', '1ae'], function (_export) {
 	'use strict';
 	var template, controller, smCommodityComponent;
 	return {
-		setters: [function (_af) {
-			template = _af['default'];
-		}, function (_b0) {
-			controller = _b0['default'];
+		setters: [function (_ad) {
+			template = _ad['default'];
+		}, function (_ae) {
+			controller = _ae['default'];
 		}],
 		execute: function () {
 			smCommodityComponent = function smCommodityComponent() {
@@ -61077,7 +61033,7 @@ $__System.register('1b1', ['1af', '1b0'], function (_export) {
 	};
 });
 
-$__System.register('1b2', ['3', '4', '5'], function (_export) {
+$__System.register('1b0', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, smCommodityService;
 
     return {
@@ -61203,7 +61159,7 @@ $__System.register('1b2', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('1b3', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1b1', '1b2'], function (_export) {
+$__System.register('1b1', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1af', '1b0'], function (_export) {
     'use strict';
     var angular, jQuery, Globalize, dx, Grid, smCommodityComponent, smCommodityService, smCommodity;
     return {
@@ -61217,10 +61173,10 @@ $__System.register('1b3', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1b1', '1b2'
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_b1) {
-            smCommodityComponent = _b1['default'];
-        }, function (_b2) {
-            smCommodityService = _b2['default'];
+        }, function (_af) {
+            smCommodityComponent = _af['default'];
+        }, function (_b0) {
+            smCommodityService = _b0['default'];
         }],
         execute: function () {
             smCommodity = angular.module('smCommodity', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'grid']).config(function ($stateProvider, $urlRouterProvider) {
@@ -61239,12 +61195,12 @@ $__System.register('1b3', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1b1', '1b2'
 
 (function() {
 var define = $__System.amdDefine;
-define("1b4", [], function() {
+define("1b2", [], function() {
   return "\r\n<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMListParentId\" class=\"white-bk\">\r\n         <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <button class=\"btn btn-default\" ng-disabled=\"vm.isSmAssocViewOnly\" ng-click=\"vm.clickAdd()\">\r\n                    <span class=\"glyphicon glyphicon-plus\"></span>\r\n                </button>\r\n               <button class=\"btn btn-default\" ng-disabled=\"vm.isSmAssocViewOnly\" ng-click=\"vm.clickDelete()\">\r\n                    <span class=\"glyphicon glyphicon-minus\"></span>\r\n                </button>\r\n            </div>\r\n        </div>\r\n        <tipgrid \r\n            gridcontainer=\"vm.smAssociatedDocumentsGridContainer\" \r\n            gridconfig=\"vm.smAssociatedDocumentsGridConfig\" \r\n            results=\"vm.smAssociatedDocumentsGridData\" \r\n            gridcanedit=\"vm.gridCanEdit\"\r\n            stategenericname= \"vm.smAssociatedDocumentsGenericName\"\r\n            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.smAssociatedDocumentsGridContainer]\" \r\n            lang= \"vm.vari[0]\"\r\n            securitygroups= \"vm.securityGroups\"\r\n            savestate= \"vm.saveGridConfigOkClick\"\r\n            deletestate= \"vm.onGridConfigDeleteClick\"\r\n            pagescope= \"vm\">\r\n        </tipgrid>\r\n        <div class=\"fixed-footer-button\" ng-show=\"vm.smPwadmin.allowDocumentCreation == 'T'\">\r\n           <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.createSM()\" ng-hide=\"vm.isSmAssocViewOnly\">{{vm.vari[0].CREATE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>";
 });
 
 })();
-$__System.register('1b5', ['3', '4', '5', '12', '13', '17', '28', '184', '4d', '2a'], function (_export) {
+$__System.register('1b3', ['3', '4', '5', '12', '13', '17', '28', '182', '4d', '2a'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, gridGetRowIndexByKey, gridDeleteRow, getGridInstance, getToolBarConfig, initGridStateStoring, SupplierMasterController, ComponentController, TipqaUi, SmAssociatedDocumentsController;
 
     return {
@@ -61318,6 +61274,29 @@ $__System.register('1b5', ['3', '4', '5', '12', '13', '17', '28', '184', '4d', '
 
                     var self = this;
                     $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmAssocViewOnly = !self.userCanEdit;
+                            if (self.isSmAssocViewOnly) {
+                                self.setScreenViewOnly();
+                            } else {
+                                self.gridCanEdit = true;
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+                        self.loadSMAssociatedDocumentsGrid();
+                    });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
                         //self variable is a workaround to access scope variable in events
                         if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
                             self.domain.setSupplierReadOnly(true);
@@ -61829,14 +61808,14 @@ $__System.register('1b5', ['3', '4', '5', '12', '13', '17', '28', '184', '4d', '
     };
 });
 
-$__System.register('1b6', ['1b4', '1b5'], function (_export) {
+$__System.register('1b4', ['1b2', '1b3'], function (_export) {
 	'use strict';
 	var template, controller, smAssociatedDocumentsComponent;
 	return {
-		setters: [function (_b4) {
-			template = _b4['default'];
-		}, function (_b5) {
-			controller = _b5['default'];
+		setters: [function (_b2) {
+			template = _b2['default'];
+		}, function (_b3) {
+			controller = _b3['default'];
 		}],
 		execute: function () {
 			smAssociatedDocumentsComponent = function smAssociatedDocumentsComponent() {
@@ -61855,7 +61834,7 @@ $__System.register('1b6', ['1b4', '1b5'], function (_export) {
 	};
 });
 
-$__System.register('1b7', ['3', '4', '5'], function (_export) {
+$__System.register('1b5', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, smAssociatedDocumentsService;
 
     return {
@@ -61981,7 +61960,7 @@ $__System.register('1b7', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('1b8', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1b6', '1b7', '2a'], function (_export) {
+$__System.register('1b6', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1b4', '1b5', '2a'], function (_export) {
     'use strict';
     var angular, jQuery, Globalize, dx, Grid, smAssociatedDocumentsComponent, smAssociatedDocumentsService, TipqaUi, smAssociatedDocuments;
     return {
@@ -61995,10 +61974,10 @@ $__System.register('1b8', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1b6', '1b7'
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_b6) {
-            smAssociatedDocumentsComponent = _b6['default'];
-        }, function (_b7) {
-            smAssociatedDocumentsService = _b7['default'];
+        }, function (_b4) {
+            smAssociatedDocumentsComponent = _b4['default'];
+        }, function (_b5) {
+            smAssociatedDocumentsService = _b5['default'];
         }, function (_a2) {
             TipqaUi = _a2['default'];
         }],
@@ -62019,13 +61998,13 @@ $__System.register('1b8', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1b6', '1b7'
 
 (function() {
 var define = $__System.amdDefine;
-define("1b9", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMListParentId\" class=\"white-bk\">\r\n         <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-default\" title=\"New\" ng-disabled=\"!vm.subtAdd || vm.isSmAssocSubViewOnly\" ng-click=\"vm.clickAdd()\">\r\n                        <i class=\"glyphicon glyphicon-plus\"></i>\r\n                    </button>\r\n                    <button class=\"btn btn-default\" title=\"Delete\" ng-disabled=\"!vm.subtDel || vm.isSmAssocSubViewOnly\" ng-click=\"vm.clickDelete(false)\">\r\n                        <i class=\"glyphicon glyphicon-minus\"></i>\r\n                    </button>\r\n                </div>\r\n\r\n            </div>\r\n        </div>\r\n\r\n        <tipgrid \r\n            gridcontainer=\"vm.smAssociatedSubtiersGridContainer\" \r\n            gridconfig=\"vm.smAssociatedSubtiersGridConfig\" \r\n            results=\"vm.smAssociatedSubtiersGridData\" \r\n            gridcanedit=\"vm.smAssociatedSubtiersgridCanEdit\"\r\n            stategenericname= \"vm.smAssociatedSubtiersGenericName\"\r\n            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.smAssociatedSubtiersGridContainer]\" \r\n            lang= \"vm.vari[0]\"\r\n            securitygroups= \"vm.securityGroups\"\r\n            savestate= \"vm.saveGridConfigOkClick\"\r\n            deletestate= \"vm.onGridConfigDeleteClick\"\r\n            pagescope= \"vm\">\r\n        </tipgrid>\r\n        \r\n        <div class=\"fixed-footer-button\" ng-hide=\"vm.isSmAssocSubViewOnly\">\r\n           <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"saveSubtier\" ng-click=\"vm.clickSave()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Subtier warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Subtier delete confirm model -->\r\n<div class=\"modal\" id=\"confirmMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.confirmMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickDelete(true)\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 45px;\">{{vm.vari[0].CANCEL }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- CA Type Select -->\r\n<!-- <div class=\"modal\" id=\"SmTypeSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">Please Select a SM Type</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.smTypeListGridContainer\" gridconfig=\"vm.smTypeListGridConfig\" results=\"vm.smTypeListGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">Cancel</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.smTypeSelectOKClick()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>     -->\r\n";
+define("1b7", [], function() {
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMListParentId\" class=\"white-bk\">\r\n         <div class=\"row\">\r\n            <div class=\"col-sm-7\">\r\n                <div class=\"div-display-inline\"> \r\n                    <button class=\"btn btn-default\" title=\"New\" ng-disabled=\"!vm.subtAdd || vm.isSmAssocSubViewOnly\" ng-click=\"vm.clickAdd()\">\r\n                        <i class=\"glyphicon glyphicon-plus\"></i>\r\n                    </button>\r\n                    <button class=\"btn btn-default\" title=\"Delete\" ng-disabled=\"!vm.subtDel || vm.isSmAssocSubViewOnly\" ng-click=\"vm.clickDelete(false)\">\r\n                        <i class=\"glyphicon glyphicon-minus\"></i>\r\n                    </button>\r\n                </div>\r\n\r\n            </div>\r\n        </div>\r\n\r\n        <tipgrid \r\n            gridcontainer=\"vm.smAssociatedSubtiersGridContainer\" \r\n            gridconfig=\"vm.smAssociatedSubtiersGridConfig\" \r\n            results=\"vm.smAssociatedSubtiersGridData\" \r\n            gridcanedit=\"vm.smAssociatedSubtiersgridCanEdit\"\r\n            stategenericname= \"vm.smAssociatedSubtiersGenericName\"\r\n            selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.smAssociatedSubtiersGridContainer]\" \r\n            lang= \"vm.vari[0]\"\r\n            securitygroups= \"vm.securityGroups\"\r\n            savestate= \"vm.saveGridConfigOkClick\"\r\n            deletestate= \"vm.onGridConfigDeleteClick\"\r\n            pagescope= \"vm\">\r\n        </tipgrid>\r\n        \r\n        <div class=\"fixed-footer-button\" ng-hide=\"vm.isSmAssocSubViewOnly\">\r\n           <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"saveSubtier\" ng-click=\"vm.clickSave()\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\"  ng-click=\"vm.cancelSubtierClick()\">{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Subtier warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- Subtier delete confirm model -->\r\n<div class=\"modal\" id=\"confirmMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.confirmMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.clickDelete(true)\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.vari[0].OK }}</div></button>\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].CANCEL }}\"><div class=\"fixed-length\" style=\"width: 45px;\">{{vm.vari[0].CANCEL }}</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!-- Supplier Find Form -->\r\n<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>\r\n\r\n<!-- CA Type Select -->\r\n<!-- <div class=\"modal\" id=\"SmTypeSelect\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px; margin-bottom: 5px\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">Please Select a SM Type</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <div class=\"row\">\r\n                    <div class=\"col-sm-12\">\r\n                        <div class=\"row\">\r\n                            <div class=\"col-sm-12\">\r\n                                <tipgrid gridcontainer=\"vm.smTypeListGridContainer\" gridconfig=\"vm.smTypeListGridConfig\" results=\"vm.smTypeListGridData\"></tipgrid>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn-sm\" data-dismiss=\"modal\">Cancel</button>\r\n                <button type=\"button\" class=\"btn-sm btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.smTypeSelectOKClick()\">OK</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>     -->\r\n";
 });
 
 })();
-$__System.register('1ba', ['3', '4', '5', '12', '13', '17', '184', '4d'], function (_export) {
-    var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, SupplierMasterController, ComponentController, SmAssociatedSubtiersController;
+$__System.register('1b8', ['3', '4', '5', '12', '13', '17', '24', '182', '4d'], function (_export) {
+    var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, openSupplierFindForm, SupplierMasterController, ComponentController, SmAssociatedSubtiersController;
 
     return {
         setters: [function (_5) {
@@ -62044,6 +62023,8 @@ $__System.register('1ba', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
             getGridInstance = _7.getGridInstance;
             getToolBarConfig = _7.getToolBarConfig;
             initGridStateStoring = _7.initGridStateStoring;
+        }, function (_8) {
+            openSupplierFindForm = _8.openSupplierFindForm;
         }, function (_6) {
             SupplierMasterController = _6['default'];
         }, function (_d) {
@@ -62059,7 +62040,7 @@ $__System.register('1ba', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                     _classCallCheck(this, SmAssociatedSubtiersController);
 
                     _get(Object.getPrototypeOf(SmAssociatedSubtiersController.prototype), 'constructor', this).call(this, 'smAssociatedSubtiers', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
-
+                    this.state = $state;
                     this.location = $location;
                     this.fromState = $stateParams.fromState;
                     this.stateName = $state.current.name;
@@ -62111,6 +62092,30 @@ $__System.register('1ba', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                     this.smDomainData.smLine = this.smAssociatedSubtiersGridData;
 
                     $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmAssocSubViewOnly = !self.userCanEdit || !self.domain.currentSiteCode;
+                            if (self.isSmAssocSubViewOnly) {
+                                self.setScreenViewOnly();
+                            } else {
+                                self.smAssociatedSubtiersgridCanEdit = true;
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+
+                        self.loadSMAssociatedSubtiersGrid();
+                    });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
                         //self variable is a workaround to access scope variable in events
                         if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
                             self.domain.setSupplierReadOnly(true);
@@ -62211,12 +62216,46 @@ $__System.register('1ba', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                     key: 'clickAdd',
                     value: function clickAdd() {
                         $log.info('clickAdd');
-                        this.shadowGrid = this.smAssociatedSubtiersGridData;
-                        this.gridInstance.addRow(this.smAssociatedSubtiersGridContainer);
+                        // this.shadowGrid = this.smAssociatedSubtiersGridData;
+                        // this.gridInstance.addRow(this.smAssociatedSubtiersGridContainer);
+                        // this.subtAdd = false;
+                        // this.subtDel = false;
+                        // this.subtSave = true;
+                        // this.subtCancel = true;
+
+                        openSupplierFindForm(this);
+                        angular.element('#supplierQuery').modal('show');
+                    }
+                }, {
+                    key: 'supplierFindFormGridClickOK',
+                    value: function supplierFindFormGridClickOK(data) {
+
+                        var supplierRowData = {
+                            businessUnit: data.businessUnit,
+                            parentNumber: data.parentVNumber,
+                            srCategory: data.srCategory,
+                            supplierNumber: data.supplierNumber,
+                            supplierStatus: data.supplierStatus,
+                            supplierName: data.vName,
+                            subTierType: data.subtierType,
+                            supplierType: data.vType
+                        };
+                        this.smAssociatedSubtiersGridData.unshift(supplierRowData);
+
+                        var dataGrid = getGridInstance(this.smAssociatedSubtiersGridContainer);
+
                         this.subtAdd = false;
                         this.subtDel = false;
                         this.subtSave = true;
                         this.subtCancel = true;
+                    }
+                }, {
+                    key: 'validateSupplierAndGetSiteCodes',
+                    value: function validateSupplierAndGetSiteCodes() {}
+                }, {
+                    key: 'cancelSubtierClick',
+                    value: function cancelSubtierClick() {
+                        this.$state.reload();
                     }
                 }, {
                     key: 'clickDelete',
@@ -62303,6 +62342,11 @@ $__System.register('1ba', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
                             this.subtDel = false;
                             this.subtSave = false;
                             this.subtCancel = false;
+                            return;
+                        }
+
+                        var tierNumber = dataGrid.cellValue(0, "Tier");
+                        if (tierNumber) {
                             return;
                         }
                         // build dto for create request
@@ -62419,14 +62463,14 @@ $__System.register('1ba', ['3', '4', '5', '12', '13', '17', '184', '4d'], functi
     };
 });
 
-$__System.register('1bb', ['1b9', '1ba'], function (_export) {
+$__System.register('1b9', ['1b7', '1b8'], function (_export) {
 	'use strict';
 	var template, controller, smAssociatedSubtiersComponent;
 	return {
-		setters: [function (_b9) {
-			template = _b9['default'];
-		}, function (_ba) {
-			controller = _ba['default'];
+		setters: [function (_b7) {
+			template = _b7['default'];
+		}, function (_b8) {
+			controller = _b8['default'];
 		}],
 		execute: function () {
 			smAssociatedSubtiersComponent = function smAssociatedSubtiersComponent() {
@@ -62445,7 +62489,7 @@ $__System.register('1bb', ['1b9', '1ba'], function (_export) {
 	};
 });
 
-$__System.register('1bc', ['3', '4', '5'], function (_export) {
+$__System.register('1ba', ['3', '4', '5'], function (_export) {
     var $log, _createClass, _classCallCheck, smAssociatedSubtiersService;
 
     return {
@@ -62503,6 +62547,13 @@ $__System.register('1bc', ['3', '4', '5'], function (_export) {
                             smType: data.smType
                         };
                         return this.dataService.getSmRecord(request).then(function (result) {
+                            return result.data;
+                        });
+                    }
+                }, {
+                    key: 'validateSupplier',
+                    value: function validateSupplier(params) {
+                        return this.dataService.getSupplierName(params).then(function (result) {
                             return result.data;
                         });
                     }
@@ -62601,11 +62652,269 @@ $__System.register('1bc', ['3', '4', '5'], function (_export) {
     };
 });
 
-$__System.register('1bd', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1bb', '1bc'], function (_export) {
-    'use strict';
-    var angular, jQuery, Globalize, dx, Grid, smAssociatedSubtiersComponent, smAssociatedSubtiersService, smAssociatedSubtiers;
+(function() {
+var define = $__System.amdDefine;
+define("1bb", [], function() {
+  return "<!-- Supplier Find Form -->\r\n<div class=\"modal\" id=\"supplierQuery\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 90px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-header\">\r\n                <h5 class=\"modal-title text-center\">{{vm.lang.FIND_SUPPLIER_NUMBER}}</h5>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n                <ul class=\"nav nav-tabs\" role=\"tablist\">\r\n                    <li id=\"findSupplierQueryTab\" role=\"presentation\" class=\"tablinks active\" onclick=\"openTab(event, 'findSupplierQuery')\">\r\n                        <a id=\"tab_1\" ng-attr-title=\"{{vm.lang.GENERAL}}\" class=\"inner_tab wrap-lablel \" aria-controls=\"\">\r\n                            {{vm.lang.QUERY}}\r\n                        </a>\r\n                    </li>\r\n                    <li id=\"findSupplierQueryResultTab\" role=\"presentation\" class=\"tablinks\" onclick=\"openTab(event, 'findSupplierQueryResult')\">\r\n                        <a id=\"tab_2\" ng-attr-title=\"{{vm.lang.GENERAL}}\" class=\"inner_tab wrap-lablel \" aria-controls=\"\">\r\n                            {{vm.lang.LIST}}\r\n                        </a>\r\n                    </li>\r\n                </ul>\r\n                <div id=\"findSupplierQuery\" class=\"tabcontent white-bk\" style=\"display: block;\">\r\n                    <div class=\"row\">\r\n                        <div class=\"pull-right\">\r\n                            <button type=\"button\" class=\"btn btn-default\" ng-attr-title=\"{{vm.lang.CLEAR}}\" ng-click=\"vm.clearFields()\" >{{vm.lang.CLEAR }}</button>\r\n                            <button type=\"button\" class=\"btn btn-default\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.lang.CANCEL}}\">{{vm.lang.CANCEL }}</button>\r\n                            <button type=\"button\" class=\"btn btn-primary\" ng-click=\"vm.findSuppliers()\" ng-attr-title=\"{{vm.lang.QUERY}}\">{{vm.lang.QUERY }}</button>\r\n                        </div>\r\n                    </div>\r\n                    </br>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SM_SUPPLIER}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.supplier\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SITE_CODE}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.siteCode\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SUPPLIER_NAME }}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.supplierName\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SUPPLIER_NAME_2 }}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.supplierName2\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SR_CATEGORY}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.srCategory\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.CITY}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.city\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.STATE}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.state\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.PURCHASING_CONTACT}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.purchasingContact\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.QUALITY_CONTACT}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.qualityContact\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SM_SUPPLIER_TYPE}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.supplierType\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.DATE_LAST_SURVEYED_FROM }}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"date\" class=\"form-control input-sm \" ng-model=\"vm.findForm.dateLastSurvayedFrom\" />\r\n                        </div>\r\n                        <div class=\"col-sm-1\">\r\n                            <label for=\"routeCode\">{{vm.lang.DATE_LAST_SURVEYED_TO }}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-4\">\r\n                            <input type=\"date\" class=\"form-control input-sm \" ng-model=\"vm.findForm.dateLastSurvayedTo\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.CERTIFIED}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"checkbox\" class=\"input-sm \" ng-model=\"vm.findForm.certified\" ng-true-value=\"'T'\" ng-false-value=\"'F'\"/>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.MRP_STATUS}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.mrpStatus\" />\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY }}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"checkbox\" class=\" input-sm \" ng-model=\"vm.findForm.mfgOnly\" ng-true-value=\"'T'\" ng-false-value=\"'F'\"/>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-3\">\r\n                            <label for=\"routeCode\">{{vm.lang.PARENT_SUPPLIER_ID}}</label>\r\n                        </div>\r\n                        <div class=\"col-sm-9\">\r\n                            <input type=\"text\" class=\"form-control input-sm \" ng-model=\"vm.findForm.parentSupplierId\" />\r\n                        </div>\r\n                    </div>                    \r\n                </div>\r\n                <div id=\"findSupplierQueryResult\" class=\"tabcontent white-bk\">\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-offset-8 col-sm-4\">\r\n                            <button class=\"btn btn-default \" type=\"button\" data-dismiss=\"modal\" ng-click=\"vm.supplierGridClickCancel()\" ng-attr-title=\"{{vm.lang.CANCEL }}\"><div class=\"fixed-length\" style=\"width: 60px;\">{{vm.lang.CANCEL }} </div></button>                \r\n                            <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-click=\"vm.supplierGridClickOK()\" ng-attr-title=\"{{vm.lang.OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">{{vm.lang.OK }}</div></button>                            \r\n                        </div>\r\n                    </div>\r\n                    <div class=\"row margin-btn-rows\">\r\n                        <div class=\"col-sm-12\">\r\n                            <tipgrid gridcontainer=\"vm.supplierListGridContainer\" gridconfig=\"vm.supplierListGridConfig\" results=\"vm.supplierListGridData\"></tipgrid>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n";
+});
+
+})();
+$__System.register('24', ['3', '4', '5', '17'], function (_export) {
+    var $log, _createClass, _classCallCheck, GridController, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, parentScope, SupplierFindFormController;
+
+    function openSupplierFindForm(pageScope) {
+        openTab(event, 'findSupplierQuery');
+        parentScope = pageScope;
+
+        // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
+    }
+
     return {
-        setters: [function (_) {}, function (_a) {
+        setters: [function (_3) {
+            $log = _3['default'];
+        }, function (_) {
+            _createClass = _['default'];
+        }, function (_2) {
+            _classCallCheck = _2['default'];
+        }, function (_4) {
+            GridController = _4['default'];
+            gridGetSelectedRowKeys = _4.gridGetSelectedRowKeys;
+            getGridInstance = _4.getGridInstance;
+            gridGetRowIndexByKey = _4.gridGetRowIndexByKey;
+        }],
+        execute: function () {
+            'use strict';
+
+            _export('openSupplierFindForm', openSupplierFindForm);
+
+            parentScope = {};
+
+            SupplierFindFormController = (function () {
+                function SupplierFindFormController($stateParams, $state, $q, $scope, dataService) {
+                    _classCallCheck(this, SupplierFindFormController);
+
+                    this.name = 'supplierFindForm';
+                    this.dataService = dataService;
+                    this.supplierListGridContainer = 'supplierListGridContainer';
+                    this.userData = this.dataService.getUser().getUserData();
+                    this.vari = this.dataService.returnLanguage();
+                    this.initialize();
+                }
+
+                _createClass(SupplierFindFormController, [{
+                    key: 'initialize',
+                    value: function initialize() {
+                        this.supplierListGridConfig = this.getSupplierListGridConfig();
+                        this.supplierListGridData = [];
+                        this.findForm = {};
+                        this.findForm.certified = 'F';
+                        this.findForm.mfgOnly = 'F';
+                    }
+                }, {
+                    key: 'isNullOrEmpty',
+                    value: function isNullOrEmpty(field) {
+                        if (field == '' || field == null || field == 0) {
+                            return true;
+                        }
+                        return false;
+                    }
+                }, {
+                    key: 'findSuppliers',
+                    value: function findSuppliers() {
+                        var _this = this;
+
+                        openTab(event, 'findSupplierQueryResult');
+                        if (this.findForm.dateLastSurvayedFrom && !this.findForm.dateLastSurvayedTo) {
+                            this.findForm.dateLastSurvayedTo = this.findForm.dateLastSurvayedFrom;
+                        }
+                        this.supplierListGridData = [];
+                        var params = {
+                            supplier: this.findForm.supplier,
+                            siteCode: this.findForm.siteCode,
+                            supplierName: this.findForm.supplierName,
+                            supplierName2: this.findForm.supplierName2,
+                            srCategory: this.findForm.srCategory,
+                            city: this.findForm.city,
+                            state: this.findForm.state,
+                            purchasingContact: this.findForm.purchasingContact,
+                            qualityContact: this.findForm.qualityContact,
+                            supplierType: this.findForm.supplierType,
+                            dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ? this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
+                            dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
+                            certified: this.findForm.certified,
+                            mrpStatus: this.findForm.mrpStatus,
+                            mfgOnly: this.findForm.mfgOnly,
+                            parentSupplierId: this.findForm.parentSupplierId,
+                            businessUnit: this.userData.businessUnit,
+                            subtierType: null
+                        };
+
+                        if (parentScope.name == "smAssociatedSubtiers") {
+                            params.subtierType = "subtier";
+                            params.mfgOnly = null;
+                            params.certified = null;
+                        }
+
+                        this.dataService.findSupplierList(params).then(function (data) {
+                            if (data.data.message) {
+                                _this.warningMessage = data.data.message;
+                                angular.element('#warningMess').modal('show');
+                            } else {
+                                _this.supplierListGridData = data.data.gVendorDataList;
+                            }
+                        });
+                    }
+                }, {
+                    key: 'getSupplierListGridConfig',
+                    value: function getSupplierListGridConfig() {
+                        var _this2 = this;
+
+                        var gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+                        gridConfig['columns'] = this.getSupplierListGridColumns(this.vari[0]);
+                        gridConfig['columnAutoWidth'] = true;
+                        gridConfig['wordWrapEnabled'] = true;
+                        gridConfig['bindingOptions'] = {
+                            dataSource: 'vm.results'
+                        };
+                        gridConfig['height'] = 320;
+                        gridConfig['onContentReady'] = function (e) {
+                            $log.info('onContentReady', e);
+                            var dataGrid = getGridInstance(_this2.supplierListGridContainer);
+                            var keys = dataGrid.getSelectedRowKeys();
+                            if (keys.length == 0) {
+                                e.component.selectRowsByIndexes(0);
+                                _this2.supplierRowData = e.component.getSelectedRowsData(0)[0];
+                            }
+                        };
+                        gridConfig['onRowClick'] = function (e) {
+                            $log.info('onRowClick', e);
+                            _this2.supplierRowData = e.data;
+                        };
+                        return gridConfig;
+                    }
+                }, {
+                    key: 'getSupplierListGridColumns',
+                    value: function getSupplierListGridColumns(lang) {
+                        this.columns = [{
+                            alignment: 'center',
+                            dataField: 'supplierNumber',
+                            caption: lang.NUMBER
+                        }, {
+                            alignment: 'center',
+                            dataField: 'vName',
+                            caption: lang.NAME
+                        }, {
+                            id: "subtierType",
+                            alignment: 'center',
+                            dataField: 'subtierType',
+                            caption: lang.SM_SUPPLIER_TYPE
+                        }, {
+                            alignment: 'center',
+                            dataField: 'vStatus',
+                            caption: lang.MRP_STATUS
+                        }, {
+                            alignment: 'center',
+                            dataField: 'parentVNumber',
+                            caption: lang.PARENT_SUPPLIER_ID
+                        }, {
+                            alignment: 'center',
+                            dataField: 'toolMfgOnly',
+                            caption: lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY
+                        }, {
+                            alignment: 'center',
+                            dataField: 'issuingAgencyCode',
+                            caption: lang.ISSUING_AGENCY_CODE
+                        }, {
+                            alignment: 'center',
+                            dataField: 'enterprizeIdentifier',
+                            caption: lang.ENTERPRISE_IDENTIFIER
+                        }, {
+                            alignment: 'center',
+                            dataField: 'businessUnit',
+                            caption: lang.BUSINESS_UNIT
+                        }];
+
+                        return this.columns;
+                    }
+                }, {
+                    key: 'supplierGridClickOK',
+                    value: function supplierGridClickOK() {
+                        parentScope.supplierFindFormGridClickOK(this.supplierRowData);
+                        parentScope.validateSupplierAndGetSiteCodes();
+                    }
+                }, {
+                    key: 'supplierGridClickCancel',
+                    value: function supplierGridClickCancel() {
+                        this.clearFields();
+                    }
+                }, {
+                    key: 'clearFields',
+                    value: function clearFields() {
+                        this.findForm = {};
+                        this.supplierRowData = {};
+                    }
+
+                    /** Convert date object into mm/dd/yyyy format */
+                }, {
+                    key: 'dateToFrmtDate',
+                    value: function dateToFrmtDate(dateObj) {
+                        var date = new Date(dateObj);
+                        var frmtDate = date.getMonth() + 1 + '/' + date.getDate() + '/' + date.getFullYear();
+                        return frmtDate;
+                    }
+                }]);
+
+                return SupplierFindFormController;
+            })();
+
+            _export('default', SupplierFindFormController);
+        }
+    };
+});
+
+$__System.register('1bc', ['20', '24', '28', '55', 'a', '1b', '1c', '1d', '1bb'], function (_export) {
+	'use strict';
+	var controller, angular, jQuery, Globalize, template, supplierFindFormComponent;
+	return {
+		setters: [function (_2) {}, function (_4) {
+			controller = _4['default'];
+		}, function (_) {}, function (_3) {}, function (_a) {
+			angular = _a['default'];
+		}, function (_b) {}, function (_c) {
+			jQuery = _c;
+		}, function (_d) {
+			Globalize = _d;
+		}, function (_bb) {
+			template = _bb['default'];
+		}],
+		execute: function () {
+			supplierFindFormComponent = function supplierFindFormComponent() {
+				return {
+					template: template,
+					controller: controller,
+					restrict: 'E',
+					controllerAs: 'vm',
+					scope: {
+						lang: '=',
+						fieldname: '=',
+						pagescope: '='
+					},
+					bindToController: true
+				};
+			};
+
+			_export('default', supplierFindFormComponent);
+		}
+	};
+});
+
+$__System.register('2c', ['20', '29', 'a', '1b', '1c', '1d', '1e', '1f', '1bc', '2a'], function (_export) {
+    'use strict';
+    var TipAdminUIDrawer, angular, jQuery, Globalize, dx, Grid, supplierFindFormComponent, TipqaUi, supplierFindFormModule;
+    return {
+        setters: [function (_) {}, function (_2) {
+            TipAdminUIDrawer = _2['default'];
+        }, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_c) {
             jQuery = _c;
@@ -62615,13 +62924,46 @@ $__System.register('1bd', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1bb', '1bc'
             dx = _e;
         }, function (_f) {
             Grid = _f['default'];
-        }, function (_bb) {
-            smAssociatedSubtiersComponent = _bb['default'];
         }, function (_bc) {
-            smAssociatedSubtiersService = _bc['default'];
+            supplierFindFormComponent = _bc['default'];
+        }, function (_a2) {
+            TipqaUi = _a2['default'];
         }],
         execute: function () {
-            smAssociatedSubtiers = angular.module('smAssociatedSubtiers', ['ui.router', 'dx', 'ngSanitize', 'app.common', 'grid']).config(function ($stateProvider, $urlRouterProvider) {
+            supplierFindFormModule = angular.module('supplierfindform', ['ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar']).directive('tipsupplierfindform', supplierFindFormComponent);
+
+            _export('default', supplierFindFormModule);
+        }
+    };
+});
+
+$__System.register('1bd', ['20', '29', 'a', '1b', '1c', '1d', '1e', '1f', '2a', '1b9', '1ba', '2c'], function (_export) {
+    'use strict';
+    var TipAdminUIDrawer, angular, jQuery, Globalize, dx, Grid, TipqaUi, smAssociatedSubtiersComponent, smAssociatedSubtiersService, SupplierFindForm, smAssociatedSubtiers;
+    return {
+        setters: [function (_) {}, function (_2) {
+            TipAdminUIDrawer = _2['default'];
+        }, function (_a) {
+            angular = _a['default'];
+        }, function (_b) {}, function (_c) {
+            jQuery = _c;
+        }, function (_d) {
+            Globalize = _d;
+        }, function (_e) {
+            dx = _e;
+        }, function (_f) {
+            Grid = _f['default'];
+        }, function (_a2) {
+            TipqaUi = _a2['default'];
+        }, function (_b9) {
+            smAssociatedSubtiersComponent = _b9['default'];
+        }, function (_ba) {
+            smAssociatedSubtiersService = _ba['default'];
+        }, function (_c2) {
+            SupplierFindForm = _c2['default'];
+        }],
+        execute: function () {
+            smAssociatedSubtiers = angular.module('smAssociatedSubtiers', ['ui.router', 'ui.bootstrap', 'dx', 'ngSanitize', 'app.common', 'grid', 'adminuidrawer', 'tipqauicomponent', 'supplierfindform']).config(function ($stateProvider, $urlRouterProvider) {
                 $urlRouterProvider.otherwise('/');
 
                 $stateProvider.state('app.suppliermaster.smassociatedsubtiers', {
@@ -62638,11 +62980,11 @@ $__System.register('1bd', ['20', 'a', '1b', '1c', '1d', '1e', '1f', '1bb', '1bc'
 (function() {
 var define = $__System.amdDefine;
 define("1be", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMSurveyResultsParentId\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div  class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>     \r\n        <div class=\"fixed-footer-button\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-hide=\"vm.isSmViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.loadSurveyResults()\" ng-hide=\"vm.isSmViewOnly\">{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- SurveyResults warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMSurveyResultsParentId\" style=\"margin-bottom: 11%\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div  class=\"form-group {{element.width}}\" ng-class=\"{'col-xs-12 col-sm-6 col-md-4': element.width == null}\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>     \r\n        <div class=\"fixed-footer-button\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-hide=\"vm.isSmViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.loadSurveyResults()\" ng-hide=\"vm.isSmViewOnly\">{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n<!-- SurveyResults warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 })();
-$__System.register('1bf', ['3', '4', '5', '12', '13', '17', '184'], function (_export) {
+$__System.register('1bf', ['3', '4', '5', '12', '13', '17', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, SupplierMasterController, SmSurveyResultsController;
 
     return {
@@ -63346,7 +63688,7 @@ define("1c3", [], function() {
 });
 
 })();
-$__System.register('1c4', ['3', '4', '5', '12', '13', '17', '184'], function (_export) {
+$__System.register('1c4', ['3', '4', '5', '12', '13', '17', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig, SupplierMasterController, SmProcessCapabilityController;
 
     return {
@@ -63432,6 +63774,26 @@ $__System.register('1c4', ['3', '4', '5', '12', '13', '17', '184'], function (_e
 
                     var self = this;
                     $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmProcessViewOnly = !self.userCanEdit;
+                            if (self.isSmProcessViewOnly) {
+                                self.setScreenViewOnly();
+                            } else {
+                                self.gridCanEdit = true;
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+                        self.loadProcessCapabilities();
+                    });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
                         //self variable is a workaround to access scope variable in events
                         if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
                             self.domain.setSupplierReadOnly(true);
@@ -64157,7 +64519,7 @@ define("1c8", [], function() {
 });
 
 })();
-$__System.register('1c9', ['3', '4', '5', '12', '13', '17', '184'], function (_export) {
+$__System.register('1c9', ['3', '4', '5', '12', '13', '17', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridAddRow, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig, SupplierMasterController, SmStatusUpdateController;
 
     return {
@@ -64237,6 +64599,28 @@ $__System.register('1c9', ['3', '4', '5', '12', '13', '17', '184'], function (_e
 
                     var self = this;
                     $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+                        //self variable is a workaround to access scope variable in events
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.isSmStatusUpdateViewOnly = !self.userCanEdit;
+                            if (self.isSmStatusUpdateViewOnly) {
+                                self.setScreenViewOnly();
+                            } else {
+                                this.gridCanEdit = true;
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+                        if (self.suppliermasterSelectedRow) {
+                            self.loadSupplierStatus();
+                        }
+                    });
+
+                    $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
                         //self variable is a workaround to access scope variable in events
                         if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
                             self.domain.setSupplierReadOnly(true);
@@ -64917,7 +65301,7 @@ define("1d2", [], function() {
 });
 
 })();
-$__System.register('1d3', ['3', '4', '5', '12', '13', '17', '184'], function (_export) {
+$__System.register('1d3', ['3', '4', '5', '12', '13', '17', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, SupplierMasterController, SmReportSetupController;
 
     return {
@@ -65009,6 +65393,37 @@ $__System.register('1d3', ['3', '4', '5', '12', '13', '17', '184'], function (_e
                     }
 
                     var self = this;
+                    $scope.$on('SUPPLIER_CHANGED', function (event) {
+                        $log.info("smReportSetup SUPPLIER_CHANGED");
+                        if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
+                            self.domain.setSupplierReadOnly(true);
+                            self.setScreenViewOnly();
+                        } else {
+                            self.domain.setSupplierReadOnly(false);
+                            self.setReportViewOnly = !self.userCanEdit;
+                            if (self.setReportViewOnly) {
+                                self.setScreenViewOnly();
+                            }
+                            if (self.domain.rwChange) {
+                                self.$state.go(self.stateName, {}, { reload: self.stateName });
+                            }
+                        }
+                        var vendorReportSetupRequestDTO = {
+                            businessUnit: self.domain.supplierBusinessUnit,
+                            siteCode: self.domain.currentSiteCode,
+                            supplierNumber: self.domain.currentSupplierNumber,
+                            rStatus: "A"
+                        };
+                        self.dataService.getReportSetupRecord(vendorReportSetupRequestDTO).then(function (data) {
+                            self.smRecord = data.data;
+                            self.smRecord.isSmUpdating = "T";
+                            self.smRecord.isSmCreating = "F";
+                            self.smRecord.isCommentsRevised = "F";
+                            self.lookupCodes.alertUseRate = self.smRecord.alertUseRate;
+                            self.loadUILayout();
+                        });
+                    });
+
                     $scope.$on('SITE_CODE_CHANGED', function (event) {
                         $log.info("smReportSetup SITE_CODE_CHANGED");
                         if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
@@ -65642,11 +66057,11 @@ $__System.register('1d6', ['20', '28', '29', 'a', '1b', '1c', '1d', '1e', '1f', 
 (function() {
 var define = $__System.amdDefine;
 define("1d7", [], function() {
-  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMQAParentId\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-12 col-md-12\">\r\n                <tipgrid \r\n                    gridcontainer=\"vm.smQAContainer\" \r\n                    gridconfig=\"vm.smQAGridConfig\" \r\n                    results=\"vm.smQAGridData\" \r\n                    gridcanedit=\"vm.gridCanEdit\"\r\n                    stategenericname= \"vm.smQAGenericName\"\r\n                    selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.smQAContainer]\" \r\n                    lang= \"vm.vari[0]\"\r\n                    securitygroups= \"vm.securityGroups\"\r\n                    savestate= \"vm.saveGridConfigOkClick\"\r\n                    deletestate= \"vm.onGridConfigDeleteClick\"\r\n                    pagescope= \"vm\">\r\n                </tipgrid>                \r\n            </div>\r\n        </div>\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-3 col-md-3 col-xs-3\">\r\n                <label class=\"wrap-lablel\" style=\"width:130px;\" ng-attr-title=\"{{vm.vari[0].TOTAL_SCORE}}\">{{vm.vari[0].TOTAL_SCORE}}</label><input type=\"text\" class=\"form-control\" ng-model=\"vm.totalScore\" ng-readonly=\"true\">\r\n            </div>\r\n            <div class=\" col-sm-3 col-md-3 col-xs-3\">\r\n                <label class=\"wrap-lablel\" style=\"width:130px;\" ng-attr-title=\"{{vm.vari[0].TOTAL_WEIGHT}}\">{{vm.vari[0].TOTAL_WEIGHT}}</label><input type=\"text\" class=\"form-control\" ng-model=\"vm.totalWeight\" ng-readonly=\"true\">\r\n            </div>\r\n        </div>\r\n        <!-- <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsQuantityView\" ng-model=\"vm.quantityView\">\r\n                <b>{{vm.vari[0].QUANTITY}}</b><br/><br/>\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.quantityView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n              <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.standardView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>      -->\r\n        <div class=\"fixed-footer-button\">\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.clearFields()\" ng-hide=\"vm.isSmQualitativeViewOnly\">{{vm.vari[0].NEW}}</button>\r\n            </div> \r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-hide=\"vm.isSmQualitativeViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"\" ng-hide=\"vm.isSmQualitativeViewOnly\">{{vm.vari[0].CANCEL}}</button>\r\n            </div>\r\n            <!-- <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div> -->\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--  warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
+  return "<div role=\"tabpanel\" class=\"tab-pane active\" id=\"tab_identification\">\r\n    <div id=\"SMQAParentId\" class=\"white-bk\">\r\n        <!-- <tipadminuidrawer  sortable-obptions=\"vm.sortableOptionsSMDrawer\" elements-array=\"vm.adminDrawerView\" lang=\"vm.vari[0]\" is-visible=\"true\"></tipadminuidrawer> -->\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-12 col-md-12\">\r\n                <tipgrid \r\n                    gridcontainer=\"vm.smQAContainer\" \r\n                    gridconfig=\"vm.smQAGridConfig\" \r\n                    results=\"vm.smQAGridData\" \r\n                    gridcanedit=\"vm.gridCanEdit\"\r\n                    stategenericname= \"vm.smQAGenericName\"\r\n                    selectedgridlayoutconfig= \"vm.selectedGridLayoutConfig[vm.smQAContainer]\" \r\n                    lang= \"vm.vari[0]\"\r\n                    securitygroups= \"vm.securityGroups\"\r\n                    savestate= \"vm.saveGridConfigOkClick\"\r\n                    deletestate= \"vm.onGridConfigDeleteClick\"\r\n                    pagescope= \"vm\">\r\n                </tipgrid>                \r\n            </div>\r\n        </div>\r\n        <div class=\"row\">\r\n            <div class=\"col-sm-3 col-md-3 col-xs-3\">\r\n                <label class=\"wrap-lablel\" style=\"width:130px;\" ng-attr-title=\"{{vm.vari[0].TOTAL_SCORE}}\">{{vm.vari[0].TOTAL_SCORE}}</label><input type=\"text\" class=\"form-control\" ng-model=\"vm.totalScore\" ng-readonly=\"true\">\r\n            </div>\r\n            <div class=\" col-sm-3 col-md-3 col-xs-3\">\r\n                <label class=\"wrap-lablel\" style=\"width:130px;\" ng-attr-title=\"{{vm.vari[0].TOTAL_WEIGHT}}\">{{vm.vari[0].TOTAL_WEIGHT}}</label><input type=\"text\" class=\"form-control\" ng-model=\"vm.totalWeight\" ng-readonly=\"true\">\r\n            </div>\r\n        </div>\r\n        <!-- <div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsCriticalView\" ng-model=\"vm.criticalView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.criticalView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n            <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsQuantityView\" ng-model=\"vm.quantityView\">\r\n                <b>{{vm.vari[0].QUANTITY}}</b><br/><br/>\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.quantityView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n              <div class=\"tipitem margin-betn-divs\" ui-sortable=\"vm.sortableOptionsStandardView\" ng-model=\"vm.standardView\">\r\n                <div class=\"form-group col-xs-12 col-sm-6 col-md-4\" ng-repeat=\"element in vm.standardView\">\r\n                    <tipqaui element=\"element\" lang=\"vm.vari[0]\"></tipqaui>\r\n                </div>\r\n                <div style=\"clear: both;\"></div>\r\n            </div>\r\n        </div>      -->\r\n        <div class=\"fixed-footer-button\">\r\n            <!-- <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.clearFields()\" ng-hide=\"vm.isSmQualitativeViewOnly\">{{vm.vari[0].NEW}}</button>\r\n            </div>  -->\r\n            <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveData()\" ng-hide=\"vm.isSmQualitativeViewOnly\">{{vm.vari[0].SAVE}}</button>\r\n            </div>\r\n            <!-- <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"\" ng-hide=\"vm.isSmQualitativeViewOnly\">{{vm.vari[0].CANCEL}}</button>\r\n            </div> -->\r\n            <!-- <div class=\"div-display-inline\"> \r\n                <button class=\"btn btn-primary btn-md\" type=\"button\" name=\"button\" ng-click=\"vm.saveConfiguration()\">{{vm.vari[0].SAVE_CONFIGURATION}}</button>\r\n            </div> -->\r\n        </div>\r\n    </div>\r\n</div>\r\n\r\n<!--  warning model -->\r\n<div class=\"modal\" id=\"warningMess\" tabindex=\"-1\" role=\"dialog\" data-backdrop=\"static\" aria-labelledby=\"myModalLabel\">\r\n    <div class=\"modal-dialog\" role=\"document\" style=\"margin-top: 160px;\">\r\n        <div class=\"modal-content\">\r\n            <div class=\"modal-body\" style=\"white-space:pre-line;\">\r\n                {{vm.warningMessage}}\r\n            </div>\r\n            <div class=\"modal-footer\">\r\n                <button type=\"button\" class=\"btn btn-primary\" data-dismiss=\"modal\" ng-attr-title=\"{{vm.vari[0].OK }}\"><div class=\"fixed-length\" style=\"width: 30px;\">Ok</div></button>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>\r\n";
 });
 
 })();
-$__System.register('184', ['3', '4', '5', '12', '13', '4d'], function (_export) {
+$__System.register('182', ['3', '4', '5', '12', '13', '4d'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, ComponentController, SupplierMasterController;
 
     return {
@@ -65852,9 +66267,10 @@ $__System.register('184', ['3', '4', '5', '12', '13', '4d'], function (_export) 
                         if (this.domain.currentSupplierName != newSup.supplier || this.domain.supplierBusinessUnit != newSup.businessUnit) {
                             this.domain.setCurrentSupplier(newSup);
                             this.domain.setSupplierList(this.deep);
+                            this.domain.setCurrentSiteCode(newSup.siteCode);
                             this.setHeaderInfo(newSup);
                             this.getCurrentSupplierSites(newSup.supplier, newSup.businessUnit).then(function (data) {
-                                _this2.selectSiteCodeByIndex(0, element);
+                                // this.selectSiteCodeByIndex(0, element);
                                 _this2.scope.$broadcast('SUPPLIER_CHANGED');
                             });
                         }
@@ -65902,15 +66318,15 @@ $__System.register('184', ['3', '4', '5', '12', '13', '4d'], function (_export) 
                     value: function setHeaderInfo(smRecord) {
                         var supplierText = '';
 
-                        if (smRecord.supplier != null) {
-                            supplierText = smRecord.supplier + ' - ' + smRecord.supplierName;
-                        }
+                        // if (smRecord.supplier != null) {
+                        //     supplierText = smRecord.supplier + ' - ' + smRecord.supplierName;
+                        // }
 
                         $("#headerMrpStatus").text(smRecord.mrp_Status);
                         $("#headerSuppStatus").text(smRecord.supplierStatus);
                         $("#headerBusinessUnit").text(smRecord.businessUnit);
-                        $("#headerSupplierMaster").text(supplierText);
-                        $("#headerSupplierCode").text(smRecord.siteCode);
+                        // $("#headerSupplierMaster").text(supplierText);
+                        // $("#headerSupplierCode").text(smRecord.siteCode);
                         $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
                     }
                 }, {
@@ -65988,13 +66404,13 @@ $__System.register('184', ['3', '4', '5', '12', '13', '4d'], function (_export) 
                             $log.info('Received: ', data);
                             if (data.data.siteCodeList && data.data.siteCodeList.length > 0) {
                                 _this3.domain.setSiteCodeList(data.data.siteCodeList);
-                                _this3.domain.setCurrentSiteCode(data.data.siteCodeList[0]);
-                                _this3.domain.currentSiteCode = _this3.domain.getCurrentSiteCode();
+                                // this.domain.setCurrentSiteCode(data.data.siteCodeList[0]);
+                                // this.domain.currentSiteCode = this.domain.getCurrentSiteCode();                      
                             } else {
-                                _this3.domain.setSiteCodeList([]);
-                                _this3.domain.setCurrentSiteCode(null);
-                                _this3.domain.currentSiteCode = "";
-                            }
+                                    _this3.domain.setSiteCodeList([]);
+                                    _this3.domain.setCurrentSiteCode(null);
+                                    _this3.domain.currentSiteCode = "";
+                                }
                         });
                     }
                 }, {
@@ -66039,7 +66455,7 @@ $__System.register('184', ['3', '4', '5', '12', '13', '4d'], function (_export) 
     };
 });
 
-$__System.register('1d8', ['3', '4', '5', '12', '13', '17', '184'], function (_export) {
+$__System.register('1d8', ['3', '4', '5', '12', '13', '17', '182'], function (_export) {
     var $log, _createClass, _classCallCheck, _get, _inherits, GridController, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, getToolBarConfig, initGridStateStoring, SupplierMasterController, SmQualitativeAnalysisController;
 
     return {
@@ -66482,7 +66898,7 @@ $__System.register('1db', ['20', '28', '29', 'a', '1b', '1c', '1d', '1e', '1f', 
     };
 });
 
-$__System.register('1dc', ['20', '28', '55', '185', '190', '195', 'a', '1b', '1c', '1d', '1e', '18f', '19a', '19f', '1a4', '1a9', '1ae', '1b3', '1b8', '1bd', '1c2', '1c7', '1cc', '1d1', '1d6', '1db'], function (_export) {
+$__System.register('1dc', ['20', '28', '55', '183', '193', '198', 'a', '1b', '1c', '1d', '1e', '18d', '18e', '19d', '1a2', '1a7', '1ac', '1b1', '1b6', '1bd', '1c2', '1c7', '1cc', '1d1', '1d6', '1db'], function (_export) {
     //import smCauseCorrectiveAction from './smCauseCorrectiveAction/smCauseCorrectiveAction';
     //import smClosure from './smClosure/smClosure';
     //import smDiscrepancy from './smDiscrepancy/smDiscrepancy';
@@ -66491,19 +66907,19 @@ $__System.register('1dc', ['20', '28', '55', '185', '190', '195', 'a', '1b', '1c
     /// // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
     /// import auditResult from './auditResult/auditResult';
     //import SupplierMasterDomain from './supplierMaster.domain';
-
-    //import smList from './smList/smList';
     'use strict';
 
+    //import smList from './smList/smList';
+
     // import auditProcessService from './auditProcess.svc';
-    var supplierMasterComponent, supplierMasterDomain, smGeneral, angular, jQuery, Globalize, dx, supplierQuery, smAddress, smCurrentRating, smRatingHistory, smPartCertification, smPartStatus, smCommodity, smAssociatedDocuments, smAssociatedSubtiers, smSurveyResults, smProcessCapability, smStatusUpdate, smSupplierRecovery, smReportSetup, smQualitativeAnalysis, supplierMaster;
+    var supplierMasterComponent, smGeneral, smAddress, angular, jQuery, Globalize, dx, supplierQuery, supplierMasterDomain, smCurrentRating, smRatingHistory, smPartCertification, smPartStatus, smCommodity, smAssociatedDocuments, smAssociatedSubtiers, smSurveyResults, smProcessCapability, smStatusUpdate, smSupplierRecovery, smReportSetup, smQualitativeAnalysis, supplierMaster;
     return {
         setters: [function (_2) {}, function (_) {}, function (_3) {}, function (_4) {
             supplierMasterComponent = _4['default'];
         }, function (_5) {
-            supplierMasterDomain = _5['default'];
+            smGeneral = _5['default'];
         }, function (_6) {
-            smGeneral = _6['default'];
+            smAddress = _6['default'];
         }, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_c) {
@@ -66512,22 +66928,22 @@ $__System.register('1dc', ['20', '28', '55', '185', '190', '195', 'a', '1b', '1c
             Globalize = _d;
         }, function (_e) {
             dx = _e;
-        }, function (_f) {
-            supplierQuery = _f['default'];
+        }, function (_d2) {
+            supplierQuery = _d2['default'];
+        }, function (_e2) {
+            supplierMasterDomain = _e2['default'];
+        }, function (_d3) {
+            smCurrentRating = _d3['default'];
         }, function (_a2) {
-            smAddress = _a2['default'];
-        }, function (_f2) {
-            smCurrentRating = _f2['default'];
-        }, function (_a4) {
-            smRatingHistory = _a4['default'];
-        }, function (_a9) {
-            smPartCertification = _a9['default'];
-        }, function (_ae) {
-            smPartStatus = _ae['default'];
-        }, function (_b3) {
-            smCommodity = _b3['default'];
-        }, function (_b8) {
-            smAssociatedDocuments = _b8['default'];
+            smRatingHistory = _a2['default'];
+        }, function (_a7) {
+            smPartCertification = _a7['default'];
+        }, function (_ac) {
+            smPartStatus = _ac['default'];
+        }, function (_b1) {
+            smCommodity = _b1['default'];
+        }, function (_b6) {
+            smAssociatedDocuments = _b6['default'];
         }, function (_bd) {
             smAssociatedSubtiers = _bd['default'];
         }, function (_c2) {
@@ -66783,8 +67199,18 @@ $__System.register('1ce', ['3', '4', '5', '12', '13', '17', '1df'], function (_e
 
                     //If user open screen from supplier master then hide header and query fields
                     if (this.currentState === "app.suppliermaster.smsupplierrecovery") {
-                        this.isFromSupplierMaster = true;
-                        this.createParamsAndLoadData();
+                        (function () {
+                            var self = _this;
+                            _this.isFromSupplierMaster = true;
+                            _this.createParamsAndLoadData();
+                            $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+                                self.createParamsAndLoadData();
+                            });
+
+                            $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+                                self.createParamsAndLoadData();
+                            });
+                        })();
                     } else {
                         this.isFromSupplierMaster = false;
                         var params = {
@@ -67863,7 +68289,7 @@ $__System.register('1f0', ['3', '4', '5', '12', '13', '17', '3e', '1df'], functi
                     key: 'constructDownloadForm',
                     value: function constructDownloadForm() {
                         this.API_BASE_URL = this.restService.getUrl();
-                        var url = this.API_BASE_URL + 'supplierCommunication/getLetterDistribution';
+                        var url = this.API_BASE_URL + 'SupplierPerformance/getLetterDistribution';
                         var form = document.createElement("form");
                         form.method = "POST";
                         form.action = url;
@@ -73656,7 +74082,7 @@ $__System.registerDynamic('26b', ['265', '264', '268'], true, function ($__requi
   $__require('264');
   module.exports = $__require('268');
 });
-$__System.registerDynamic("18c", ["26b"], true, function ($__require, exports, module) {
+$__System.registerDynamic("18a", ["26b"], true, function ($__require, exports, module) {
   var global = this || self,
       GLOBAL = global;
   /* */
@@ -74298,7 +74724,7 @@ define("275", [], function() {
 });
 
 })();
-$__System.register('141', ['20', '28', '275', 'a', '1b', '1c', '1d', '1e', 'd'], function (_export) {
+$__System.register('13f', ['20', '28', '275', 'a', '1b', '1c', '1d', '1e', 'd'], function (_export) {
     //import controller from './attachmentBar.controller';
     'use strict';
 
@@ -75219,16 +75645,14 @@ $__System.register('277', ['20', '28', '276', 'a', '1b', '1c', '1d', '1e', 'd'],
     };
 });
 
-$__System.register('2a', ['20', '28', '55', '141', '274', '277', 'a', '1b', '1c', '1d', '1e'], function (_export) {
+$__System.register('2a', ['20', '28', '55', '274', '277', 'a', '1b', '1c', '1d', '1e', '13f'], function (_export) {
     'use strict';
-    var attachmentBarModule, tipqaUiComponent, documentBarModule, angular, jQuery, Globalize, dx, tipqaUiModule;
+    var tipqaUiComponent, documentBarModule, angular, jQuery, Globalize, dx, attachmentBarModule, tipqaUiModule;
     return {
-        setters: [function (_3) {}, function (_) {}, function (_4) {}, function (_5) {
-            attachmentBarModule = _5['default'];
-        }, function (_2) {
+        setters: [function (_3) {}, function (_) {}, function (_4) {}, function (_2) {
             tipqaUiComponent = _2['default'];
-        }, function (_6) {
-            documentBarModule = _6['default'];
+        }, function (_5) {
+            documentBarModule = _5['default'];
         }, function (_a) {
             angular = _a['default'];
         }, function (_b) {}, function (_c) {
@@ -75237,6 +75661,8 @@ $__System.register('2a', ['20', '28', '55', '141', '274', '277', 'a', '1b', '1c'
             Globalize = _d;
         }, function (_e) {
             dx = _e;
+        }, function (_f) {
+            attachmentBarModule = _f['default'];
         }],
         execute: function () {
             tipqaUiModule = angular.module('tipqauicomponent', ['ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar']).directive('tipqaui', tipqaUiComponent);
@@ -88653,7 +89079,7 @@ $__System.register('22b', ['20', '28', '29', '55', 'a', '1b', '1c', '1d', '1e', 
     };
 });
 
-$__System.register('27e', ['3', '4', '5', '6', '12', '13', '17', '53', '58', '59', '18c', '4d', '22b'], function (_export) {
+$__System.register('27e', ['3', '4', '5', '6', '12', '13', '17', '53', '58', '59', '18a', '4d', '22b'], function (_export) {
     var $log, _createClass, _classCallCheck, _WeakMap, _get, _inherits, GridController, gridOption, _Map, controller, lodash, _getIterator, ComponentController, queryBuild, REST, DataManagerController;
 
     return {
@@ -88678,8 +89104,8 @@ $__System.register('27e', ['3', '4', '5', '6', '12', '13', '17', '53', '58', '59
             controller = _9['default'];
         }, function (_10) {
             lodash = _10['default'];
-        }, function (_c) {
-            _getIterator = _c['default'];
+        }, function (_a) {
+            _getIterator = _a['default'];
         }, function (_d) {
             ComponentController = _d['default'];
         }, function (_b) {
@@ -92978,7 +93404,7 @@ $__System.register('e', ['3', '4', '5', '6', '287', '288', '289'], function (_ex
                 }, {
                     key: 'getPartNumberList',
                     value: function getPartNumberList(params) {
-                        return this.doPut('find/partNumberList', params, true);
+                        return this.doPut('find/partNumberList', params);
                     }
 
                     /**Part Certification---End */
@@ -93551,14 +93977,14 @@ $__System.register('28d', ['20', '28', 'a', '1b', '28c', '1c', '1d', '1e'], func
     };
 });
 
-$__System.register('28e', ['54', '98', '148', '181', '281', '286', '28f', 'a', '5d', 'a3', 'a9', 'c7', 'f5', '12c', '1dc', '24a', 'e', '28d', '4d'], function (_export) {
+$__System.register('28e', ['54', '98', '146', '281', '286', '28f', 'a', '5d', 'a3', 'a9', 'c7', 'f5', '12a', '17f', '1dc', '24a', 'e', '28d', '4d'], function (_export) {
     'use strict';
 
     var angular, DataService, error, ComponentController;
     return {
-        setters: [function (_) {}, function (_2) {}, function (_3) {}, function (_4) {}, function (_5) {}, function (_6) {}, function (_f) {}, function (_a) {
+        setters: [function (_) {}, function (_2) {}, function (_3) {}, function (_4) {}, function (_5) {}, function (_f) {}, function (_a) {
             angular = _a['default'];
-        }, function (_d) {}, function (_a3) {}, function (_a9) {}, function (_c7) {}, function (_f5) {}, function (_c) {}, function (_dc) {}, function (_a2) {}, function (_e) {
+        }, function (_d) {}, function (_a3) {}, function (_a9) {}, function (_c7) {}, function (_f5) {}, function (_a2) {}, function (_f2) {}, function (_dc) {}, function (_a4) {}, function (_e) {
             DataService = _e['default'];
         }, function (_d2) {
             error = _d2['default'];

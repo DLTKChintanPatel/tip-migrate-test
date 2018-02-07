@@ -32,11 +32,13 @@ public class SrPartNumberStatusDAO {
     public SrPartNumberStatus getPartStatusRecord(String supplierNumber, 
                                             String partNumber,
                                             String siteCode,
+                                            String businessUnit,
                                             String hostOrganization) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPartNumberStatus.class);
         cr.add(Restrictions.eq("supplierNumber", supplierNumber));
         cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         if(!isNullorEmpty(siteCode)){
             cr.add(Restrictions.eq("siteCode", siteCode));
         }

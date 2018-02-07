@@ -197,7 +197,7 @@ CONFIRM_SKIPLOT_PROCESSING = Do you want all current Supplier - Part Number comb
 
 #wostatus.html
 IP_INSPECTION = IP Inspection
-NONCONFORMANCE = Non-Conformance
+NONCONFORMANCE = Nonconformance
 TRACEABLE_CONFIGURATION = Traceable Configuration
 VIEW_ALL_OPERATIONS = View All Operations
 VIEW_CURRENT_OPERATIONS = View Current Operations
@@ -525,7 +525,7 @@ WINDOW = Window
 SCALE = Scale
 SCALE_FACTOR = Scale Factor
 USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS = Use Active or Calendar months when processing Blended Ratings
-CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months N(No Activity) or A(CA, NC)
+CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A = Consider a supplier dormant when the number of consecutive inactive months equals (=)
 REVISION = Revision
 VERSION = Version
 REVISION_BY = Revision By
@@ -573,7 +573,7 @@ INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED = I
 
 #SRCAT Receiving screen
 RATE_METHOD = Rate Method
-ALLOW_RECEIVERS_WITH_PURCHASE_TYPE = Allow Receivers with Purchase Type(s)
+EXCLUDE_RECEIVERS_WITH_THIS_BUYER = Exclude receivers with this buyer
 BASE_QUALITY_RATINGS_ON_RECEIVED_DATE = Base Quality Ratings on Received Date
 DATE_TYPE = Date Type
 DATE_SCHEDULED = Date Scheduled
@@ -1007,6 +1007,8 @@ QTY_DO_NOT_MATCH = Sum of letter quantity does not match Nonconformance Quantity
 SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC = Sum of quantity must be less than or equal to Nonconformance Quantity
 DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE = Defect Qty must be greater than or equal to Line Qty for Letter
 ASSIGN_LOT_TRACEABILITY = Assign Lot, Date or Heat Code traceability
+SERIAL_REQUIRED = Serial Numbers are required for this Nonconformance
+SERIAL_NUMS_LESS_THAN_LOT = The Number of Serial Numbers entered is less than the Lot Quantity, continue?
 SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY = Serial Numbers cannot be more than Lot Quantity
 TASK_PLAN_REQUIRED = Detail Task Planning Required for this line item
 NCNUMBER = NC Number
@@ -1357,6 +1359,7 @@ DUPLICATE_PART_CERTIFICATION = Can not save duplicate Part Number/Manufacturer P
 PART_STATUS_EFFECTIVE_FROM = Part Status Effective From
 PART_STATUS_EFFECTIVE_TO = Part Status Effective To
 BU = BU
+MULTIPLE_REQUIRED = You must select multiple records to do a mass update.
 
 #smCommodity.html
 RECEIVED_BY = Received By
@@ -1675,7 +1678,7 @@ YOU_ARE_NOT_AUTHORIZED_CA = You are not authorized to access Corrective Action a
 ERROR_SAVING_UI_LAYOUT = Error saving UI Layout. The layout was not saved. Error is: 
 
 ##Data Sources
-NC = Non-Conformance
+NC = Nonconformance
 AM = Audit Management
 CA = Corrective Action
 SI = Source Inspection

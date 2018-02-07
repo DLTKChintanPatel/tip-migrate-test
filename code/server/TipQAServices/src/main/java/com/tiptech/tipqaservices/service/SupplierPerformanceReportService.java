@@ -6,6 +6,11 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.SupplierCommunicationDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO;
+import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
+import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import java.awt.image.BufferedImage;
@@ -17,6 +22,7 @@ import java.io.InputStream;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
@@ -42,8 +48,15 @@ public class SupplierPerformanceReportService {
     
     final static Logger logger = LogManager.getLogger(SupplierPerformanceReportService.class);
     
+    @Autowired
+    SupplierPerformanceReportDAO supplierPerformanceReportDAO;
     
+    @Autowired
+    SupplierCommunicationDAO supplierCommunicationDAO;
     
+    @Autowired
+    BusinessUnitService businessUnitService;
+        
     public JasperPrint fillJasperReport(String compiledReportFilePath) throws IOException{
         JasperPrint jasperPrint = null;
         //Datasource1
@@ -161,6 +174,33 @@ public class SupplierPerformanceReportService {
         dataSource.add(new SupplierRatingDTO("Oct-2017", new BigDecimal(90), new BigDecimal(65), new BigDecimal(75), new BigDecimal(85), new BigDecimal(85), new BigDecimal(80), new BigDecimal(95), new BigDecimal(85), new BigDecimal(85), new BigDecimal(70)));
         dataSource.add(new SupplierRatingDTO("Nov-2017", new BigDecimal(95), new BigDecimal(80), new BigDecimal(75), new BigDecimal(80), new BigDecimal(85), new BigDecimal(85), new BigDecimal(100), new BigDecimal(85), new BigDecimal(80), new BigDecimal(75)));
         dataSource.add(new SupplierRatingDTO("Dec-2017", new BigDecimal(80), new BigDecimal(90), new BigDecimal(70), new BigDecimal(85), new BigDecimal(90), new BigDecimal(90), new BigDecimal(85), new BigDecimal(90), new BigDecimal(80), new BigDecimal(85)));
+    }
+    
+    public ReportResponseDTO getLetterDistribution(SupplierLetterDistributionRequestDTO req) throws JRException, IOException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierPerformance"+File.separator+"compiled" + File.separator + "supplierPerformanceReport.jasper";
+        logger.info("Compiled report path: "+compiledReportFilePath);
+//      String compiledReportFilePath = "C:\\Users\\niraj\\JaspersoftWorkspace\\JasperReportsSamples\\supplierPerformanceReport.jasper";
+
+        JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath);
+        
+        if(jasperPrint != null){
+            exportToPdf(jasperPrint, response);
+        }
+        return response;
+    }
+    
+    public void getLetterDistributionData(SupplierLetterDistributionRequestDTO request){
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);
+        
+        //Todo: get ACTIVATE_SUPPLIER_BY_SITE_CODE and DEFAULT_SITE_CODE from G_BUSINESS_UNIT and pass into getLetterDistributionData
+        //Todo: get a list of sr-categories
+
+        //Todo: create a domain object VendorData and return the List<VendorData> from supplierPerformanceReportDAO
+        List<SupplierRating> letterDistrubitionData = supplierPerformanceReportDAO.getLetterDistributionData(request);
     }
     
 }

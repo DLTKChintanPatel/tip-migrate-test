@@ -929,6 +929,7 @@ public class SupplierMasterService {
             partStatus = srPartNumberStatusDAO.getPartStatusRecord(record.getSupplierNumber(), 
                                                                    record.getPartNumber(),
                                                                    record.getSiteCode(),
+                                                                   record.getBusinessUnit(),
                                                                    record.getHostOrganization());
 
            record.setSrPartNumberStatusPk(partStatus.getSrPartNumberStatusPk());
@@ -970,6 +971,7 @@ public class SupplierMasterService {
         record = srPartNumberStatusDAO.getPartStatusRecord( req.getSupplierNumber(),
                                                               req.getPartNumber(),
                                                               req.getSiteCode(),
+                                                              req.getBusinessUnit(),
                                                               req.getHostOrganization());
         if (record == null){
             return response;
@@ -997,6 +999,7 @@ public class SupplierMasterService {
             SrPartNumberStatus partStatus = srPartNumberStatusDAO.getPartStatusRecord( req.getSupplierNumber(),
                                                                                        req.getPartNumber(),
                                                                                        req.getSiteCode(),
+                                                                                       req.getBusinessUnit(),
                                                                                        req.getHostOrganization());
             return supplierMasterDAO.deletePartStatus(partStatus.getSrPartNumberStatusPk());
     

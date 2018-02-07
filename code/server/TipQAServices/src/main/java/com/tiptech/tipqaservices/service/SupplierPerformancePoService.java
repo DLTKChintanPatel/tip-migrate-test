@@ -243,6 +243,7 @@ public class SupplierPerformancePoService {
             delivery.setPoLine(poRec.getLineNumber());
             delivery.setShipmentNum(poRec.getShipmentNum());
             delivery.setSiteCode(poRec.getSiteCode());
+            delivery.setSupplier(poRec.getSupplier());
             //delivery.setSiteCode(ratingBySite ? poRec.getSiteCode() : "N/A");
             delivery.setDateMrpPromised(poRec.getDateMrpPromised());
             delivery.setDateOrgPromised(poRec.getDateOrgPromised());
