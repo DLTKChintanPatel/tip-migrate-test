@@ -580,12 +580,14 @@ public class SupplierPerformanceBlendService {
         
         int ratingMonthsFound = 0;
         SpBlendRate blendRate = spSupplierRatingResult.getBlendRate();
+        
         SpRIDelivery blendRiDelivery = blendRate.getRiDelivery();
         SpRIQuality blendRiQuality = blendRate.getRiQuality();
         SpPoDelivery blendPoDelivery = blendRate.getPoDelivery();
         SpCaRate blendCaRate = blendRate.getCaRate();
         SpNcRate blendNcRate = blendRate.getNcRate();
         SpQualitative blendQualitative = blendRate.getQualitativeRate();
+
         SpRIDelivery resultRiDelivery = spSupplierRatingResult.getRiDelivery();
         SpRIQuality resultRiQuality = spSupplierRatingResult.getRiQuality();
         SpPoDelivery resultPoDelivery = spSupplierRatingResult.getPoDelivery();
@@ -594,19 +596,32 @@ public class SupplierPerformanceBlendService {
         SpQualitative resultQualitative = spSupplierRatingResult.getQualitativeRate();
         
         String calcByActiveOrCalendar = srSetup.getCalcActiveOrCal();
+
+        /* Need a deep copy of each Result object to the blended object so
+            we don't update the actual values (ie CcRate, NcRate, etc */
+        BeanUtils.copyProperties(resultRiDelivery, blendRiDelivery);  
+        BeanUtils.copyProperties(resultRiQuality, blendRiQuality);
+        BeanUtils.copyProperties(resultPoDelivery, blendPoDelivery);        
+        
+        BeanUtils.copyProperties(resultCaRate.getMonthsFound(), blendCaRate.getMonthsFound());
+        BeanUtils.copyProperties(resultCaRate.getDemerit(), blendCaRate.getDemerit());
+        BeanUtils.copyProperties(resultCaRate.getResult(), blendCaRate.getResult());
+        
+        BeanUtils.copyProperties(resultNcRate, blendNcRate);
+        BeanUtils.copyProperties(resultQualitative, blendQualitative);       
         
         /* ONE month rating can be directly fetched from already calculated and 
             stored in spSupplierRatingResult for the curent period */
         if (EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.ONE.equals(blendMonth) || isSupplierActive(spSupplierRatingResult)) {
             ratingMonthsFound = 1;
-            BeanUtils.copyProperties(resultRiDelivery.getDeliveryPieces(), blendRiDelivery.getDeliveryPieces());
-            BeanUtils.copyProperties(resultRiDelivery.getDeliveryLots(), blendRiDelivery.getDeliveryLots());
-            BeanUtils.copyProperties(resultRiQuality.getQualityPieces(), blendRiQuality.getQualityPieces());
-            BeanUtils.copyProperties(resultRiQuality.getQualityLots(), blendRiQuality.getQualityLots());
-            BeanUtils.copyProperties(resultPoDelivery.getDeliveryPieces(), blendPoDelivery.getDeliveryPieces());
-            BeanUtils.copyProperties(resultCaRate, blendCaRate);
-            BeanUtils.copyProperties(resultNcRate, blendNcRate);
-            BeanUtils.copyProperties(resultQualitative, blendQualitative);
+//            BeanUtils.copyProperties(resultRiDelivery.getDeliveryPieces(), blendRiDelivery.getDeliveryPieces());
+//            BeanUtils.copyProperties(resultRiDelivery.getDeliveryLots(), blendRiDelivery.getDeliveryLots());
+//            BeanUtils.copyProperties(resultRiQuality.getQualityPieces(), blendRiQuality.getQualityPieces());
+//            BeanUtils.copyProperties(resultRiQuality.getQualityLots(), blendRiQuality.getQualityLots());
+//            BeanUtils.copyProperties(resultPoDelivery.getDeliveryPieces(), blendPoDelivery.getDeliveryPieces());
+//            BeanUtils.copyProperties(resultCaRate, blendCaRate);
+//            BeanUtils.copyProperties(resultNcRate, blendNcRate);
+//            BeanUtils.copyProperties(resultQualitative, blendQualitative);
         }
 
         if (!supplierBlendRecords.isEmpty() && (blendMonth.getValue() > EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.ONE.getValue())) {
@@ -631,13 +646,13 @@ public class SupplierPerformanceBlendService {
         }
         
         if (EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.ONE.equals(blendMonth) && "A".equals(calcByActiveOrCalendar)) {
-            blendRiDelivery.setResult(resultRiDelivery.getResult());
-            blendRiQuality.setResult(resultRiQuality.getResult());
-            blendRiQuality.setDpmo(resultRiQuality.getDpmo());
-            blendPoDelivery.setResult(resultPoDelivery.getResult());
-            blendCaRate.setResult(resultCaRate.getResult());
-            blendNcRate.setTrueRating(resultNcRate.getTrueRating());
-            blendQualitative.setTotalScore(resultQualitative.getTotalScore());
+//            blendRiDelivery.setResult(resultRiDelivery.getResult());
+//            blendRiQuality.setResult(resultRiQuality.getResult());
+//            blendRiQuality.setDpmo(resultRiQuality.getDpmo());
+//            blendPoDelivery.setResult(resultPoDelivery.getResult());
+//            blendCaRate.setResult(resultCaRate.getResult());
+//            blendNcRate.setTrueRating(resultNcRate.getTrueRating());
+//            blendQualitative.setTotalScore(resultQualitative.getTotalScore());
         }
         else {
             calculateRiDeliveryBlendRate(srSetup, blendRate);

@@ -7,6 +7,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
@@ -169,6 +171,20 @@ public class SourceInspectionController {
         return req;
     }
     
+    @RequestMapping(value = "/Si/reassigSi", method = RequestMethod.PUT)
+    public @ResponseBody ReassignSiResponseDTO reassignSi(@RequestBody ReassignSiRequestDTO request){
+        ReassignSiResponseDTO response = null;
+        try {
+            response = sourceInspectionService.reassignSi(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ReassignSiResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }       
+            
     @RequestMapping(value = "/Si/cleanup", method = RequestMethod.PUT)
     public SaveSourceInspectionRowRequestDTO ipInspectionCleanup(@RequestBody SaveSourceInspectionRowRequestDTO req, HttpServletRequest request){
         try {

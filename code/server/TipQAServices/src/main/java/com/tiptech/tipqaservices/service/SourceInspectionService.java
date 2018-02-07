@@ -99,6 +99,8 @@ import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
@@ -428,6 +430,9 @@ public class SourceInspectionService {
 
         String allowRiUseCriteriaStatus = request.getAllowRiUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
+        if(siRecord.getRisn() != 0){  
+            response.setRisn(siRecord.getRisn());
+        }
         response.setgOperationStatusList(gOperationStatusList);
         response.setBusinessUnit(request.getBusinessUnit());
         response.setWhoModified(request.getWhoModified());
@@ -1692,7 +1697,25 @@ public class SourceInspectionService {
         }
         logger.debug("saveInspectionRow End.");
     }
-
+    
+    
+    public ReassignSiResponseDTO reassignSi(ReassignSiRequestDTO req) throws Exception{
+        ReassignSiResponseDTO response = new ReassignSiResponseDTO();
+        RiRecord siRecord = riRecordDAO.getSiRecordByRisn(req.getRisn(), req.getBusinessUnit(), req.getSupplierNumber());
+        siRecord.setWhoResp(req.getNewSiWhoResp());
+        siRecord.setRevision(siRecord.getRevision() + 1);
+        
+        emailService.createEmailRecord(siRecord.getReceiverNum(), "RI", siRecord.getWhoResp(), siRecord.getInspStatus(),
+            siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
+            null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
+            null, null, false, false, "", "", "");
+        
+        riRecordDAO.UpdateSIRecord(siRecord);
+        response.setSiRecords(siRecord);
+        return response;
+    
+    }
+    
     public BaseDTO writeSnTestInspectRecord(RiRecord riRecord, RiTransact riTransact) throws Exception {
         BaseDTO response;
         String businessUnit = riRecord.getBusinessUnit();
