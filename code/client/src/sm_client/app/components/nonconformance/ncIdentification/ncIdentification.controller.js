@@ -295,7 +295,7 @@ class NcIdentificationController extends NonconformanceController {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMess').modal('show');
-            } else if ( this.ncType.reasCmntPrmpt == 'T' ) {
+            } else {
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.ncType, this, "NC");
             }
