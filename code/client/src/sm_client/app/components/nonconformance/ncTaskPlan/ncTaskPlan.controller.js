@@ -247,7 +247,7 @@ class NcTaskPlanController extends NonconformanceController {
     
                     this.ncTaskPlanService.validateAssignToDataForNc(params).then(data =>{
                         if(data.message){
-                            if(data.message.includes("Invalid")){
+                            if(data.message.includes("INVALID")){
                                 e.component.cancelEditData();
                                 this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
                                 angular.element('#warningMess').modal('show'); 

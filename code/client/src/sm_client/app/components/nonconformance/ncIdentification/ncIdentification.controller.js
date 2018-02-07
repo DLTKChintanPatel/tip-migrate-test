@@ -863,7 +863,8 @@ class NcIdentificationController extends NonconformanceController {
                 isReadOnly: true,
                 dataSourceName: "ncRecord",
                 bindValue: "ncPn",
-                ngClickEventName: "insertPartNumber"
+                ngClickEventName: "insertPartNumber",
+                ngBlurEventName: "lookUpPO"
             },
             {
                 id: "ncPnDesc",

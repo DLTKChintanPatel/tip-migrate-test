@@ -1019,7 +1019,7 @@ class SupplierCategoryController extends ComponentController {
         else if (poTotal !== 100) {
             this.warningMessage = this.vari[0].PO_DELIVERY_WEIGHTS_WARNING_MESSAGE;
         }
-        else if (this.qiTotal !== 100) {
+        else if ((this.qicWeightsData != null && this.qicWeightsData.length > 0) && (this.qiTotal !== 100)) {
             this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
         }
 
@@ -1173,6 +1173,49 @@ class SupplierCategoryController extends ComponentController {
     updateField(toValue) {
         this.isSrCategroyUpdated = true;
     }
+
+    updateRecDate(id) {
+        switch(id) {
+            case "dateScheduled":
+                this.useRecDateScheduled = 'T';
+                this.useRecDatePromised = 'F';
+                this.useRecDateMRP = 'F';
+                break;
+            case "datePromised":
+                this.useRecDateScheduled = 'F';
+                this.useRecDatePromised = 'T';
+                this.useRecDateMRP = 'F';
+                break;
+            case "dateMRP":
+                this.useRecDateScheduled = 'F';
+                this.useRecDatePromised = 'F';
+                this.useRecDateMRP = 'T';
+                break;
+        }
+        this.updateField();
+    }
+
+    updatePoDate(id) {
+        switch(id) {
+            case "dateScheduled":
+                this.usePoDateScheduled = 'T';
+                this.usePoDatePromised = 'F';
+                this.usePoDateMRP = 'F';
+                break;
+            case "datePromised":
+                this.usePoDateScheduled = 'F';
+                this.usePoDatePromised = 'T';
+                this.usePoDateMRP = 'F';
+                break;
+            case "dateMRP":
+                this.usePoDateScheduled = 'F';
+                this.usePoDatePromised = 'F';
+                this.usePoDateMRP = 'T';
+                break;
+        }
+        this.updateField();
+    }
+
     openListTab(event1) {
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating) ? true : this.isSrCategroyUpdated;
