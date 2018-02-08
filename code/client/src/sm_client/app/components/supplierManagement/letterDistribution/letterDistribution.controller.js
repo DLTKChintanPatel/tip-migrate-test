@@ -159,16 +159,16 @@ class LetterDistributionController extends SupplierManagementController{
         params.limitRating = this.limitRating ;
         params.includeMonth = this.includeMonth;
         params.useSupplier = this.useSupplier;
-        params.setupType = this.setupType;
+        params.setupType = this.setupType? this.setupType.configName : "";
         params.includeGraphic = this.includeGraphic;
         params.reportOption = this.reportOption;
 
         params.supplier = this.supplier;
         params.businessUnit = this.userData.businessUnit;
-        params.supplierType = this.supplierType;
+        params.supplierType = this.supplierType? this.supplierType.vendorType : "";
         params.destGroup = this.destGroup;
         params.mrpStatus = this.mrpStatus;
-        params.srCategory = this.srCategory;
+        params.srCategory = this.srCategory? this.srCategory.srCategory : "";
 
         params.qualOneMonth = this.qualOneMonth;
         params.delOneMonth = this.delOneMonth;

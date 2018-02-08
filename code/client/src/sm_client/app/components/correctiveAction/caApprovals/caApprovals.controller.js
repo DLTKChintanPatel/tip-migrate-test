@@ -84,7 +84,7 @@ activate() {
         this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;    
     }
     this.addApprovalGrp = false;
-    if(this.caRecord){
+    if(this.caRecord && this.caRecord.casn > 0){
         this.allowAccess();
         this.loadCommentMemoText();
         super.lockCa(this.caRecord.casn);

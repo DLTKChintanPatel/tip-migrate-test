@@ -122,7 +122,15 @@ class AuditProcessController extends ComponentController{
             });
     }
 
-    schedulingAllowed(){
+    canSaveOrCancelAudits(){
+        let allowScheduling = false;
+        if(this.canEditAudits()){
+            allowScheduling = true;
+        }
+        return allowScheduling;
+    }
+
+    canEditAudits(){
         let allowScheduling = false;
         if(this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E"){
             allowScheduling = true;

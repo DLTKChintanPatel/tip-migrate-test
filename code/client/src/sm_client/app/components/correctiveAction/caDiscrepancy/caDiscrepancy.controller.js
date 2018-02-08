@@ -448,7 +448,9 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     loadCADiscrepancyData() {
         this.bindDataToScreen();
-        super.lockCa(this.caRecord.casn); 
+        if(this.caRecord && this.caRecord.casn > 0){
+            super.lockCa(this.caRecord.casn); 
+        }
     }
 
      /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
@@ -491,6 +493,26 @@ class caDiscrepancyController extends CorrectiveActionController {
             }
             this.lookUpUIElementById["dateContainmentDue"].isReadOnly = true;
             caType.typeStyle === 'T'? this.lookUpUIElementById["descriptionText"].displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById["descriptionText"].displayLabelID = "DISCREPANCY_DESCRIPTION";
+        }
+    }
+
+    drawAsktrisk(){
+        let caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes : this.domain.getCaType();
+        if(caType){
+            this.lookUpUIElementById["caCategory"].isRequired = false;
+            if(caType.categoryValidate === 'V'){
+                this.lookUpUIElementById["caCategory"].isRequired = true;
+            }
+
+            this.lookUpUIElementById["processCode"].isRequired = false;
+            if(caType.processValidate === 'V'){
+                this.lookUpUIElementById["processCode"].isRequired = true;
+            }
+
+            this.lookUpUIElementById["defectLocation"].isRequired = false;
+            if(caType.defLocValidate === 'V'){
+                this.lookUpUIElementById["defectLocation"].isRequired = true;
+            }
         }
     }
 
@@ -1037,14 +1059,23 @@ class caDiscrepancyController extends CorrectiveActionController {
                 if(this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T'){
                     this.warningMessage = this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE;
                 }
-                if(this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T'){
+                else if(this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T'){
                     this.warningMessage = this.vari[0].WARN_CONTAINMENT_IMPLEMENTED;
                 }
-                if(this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T'){
+                else if(this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T'){
                     this.warningMessage = this.vari[0].WARN_ERA_IMPLEMENTED;
                 }
-                if(this.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T'){
+                else if(this.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T'){
                     this.warningMessage = this.vari[0].WARN_D2_PROBLEM_DEFINED;
+                }
+                else if(!this.caDiscrepancyData.calineD[i].caCategoty && caType.categoryValidate === 'V'){
+                    this.warningMessage = this.vari[0].CATEGORY_CODE_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
+                }
+                else if(!this.caDiscrepancyData.calineD[i].processCode && caType.processValidate === 'V'){
+                    this.warningMessage = this.vari[0].PROCESS_CODE_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
+                }
+                else if(!this.caDiscrepancyData.calineD[i].defectLocation && caType.defLocValidate === 'V'){
+                    this.warningMessage = this.vari[0].DEFECT_LOC_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
                 }
             }
         }
@@ -1137,6 +1168,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }
             }
             this.showHideFieldsBasedOnCaType();
+            this.drawAsktrisk();
             this.updateViews();
             this.applyMenuItemAccess();
         });
@@ -1309,7 +1341,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMess').modal('show');
-            } else if(this.caType.reasCmntPrmpt == 'T' ) {
+            } else{
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.caType, this, "CA");
             }

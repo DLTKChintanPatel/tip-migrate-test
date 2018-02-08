@@ -26,7 +26,7 @@
                 <div class="col-md-7 col-sm-12">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" id="bqrDate" disabled ng-checked="vm.domain.settings.qualUsesDateRec = 'T'">
+                            <input type="checkbox" id="bqrDate" disabled ng-checked="vm.domain.settings.qualUsesDateRec == 'T'">
                             {{vm.vari[0].BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2}}
                         </label>
                     </div>
@@ -71,7 +71,7 @@
                         <div class="col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="percentAcceptedLots" readonly ng-model="vm.domain.riQuality.qualityLots.result">
                         </div>
-                        <div class="col-sm-8"><label style="float:right">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
+                        <div class="col-sm-8"><label style="float:right">{{vm.vari[0].RI_QUALITY_RATING}}</label></div>
                         <div class="col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="riQualityRating" readonly ng-model="vm.domain.riQuality.result">
                         </div>
