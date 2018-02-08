@@ -535,7 +535,7 @@ cleanup(eventType) {
             super.cleanup();
             $log.info("goingtostate=", super.getGoingToState());
             // this.saveData();            
-            if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+            if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn >0) {
                 super.unlockCa(this.caRecord.casn);
             }
             doLogout = false;
@@ -550,7 +550,10 @@ cleanup(eventType) {
         case "unloadHandler":
         case "tip:logout":
             super.cleanup();
-            super.unlockCa(this.caRecord.casn);
+            if(this.caRecord && this.caRecord.casn >0){
+                super.unlockCa(this.caRecord.casn);
+            }
+            
             doLogout = false;
             break;
     }

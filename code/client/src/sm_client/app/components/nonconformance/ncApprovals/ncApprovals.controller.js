@@ -606,7 +606,7 @@ class NcApprovalsController extends NonconformanceController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();            
-                if (!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) {
+                if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
                     super.unlockNc(this.ncRecord.ncsn);
                 }
                 doLogout = false;
@@ -621,7 +621,9 @@ class NcApprovalsController extends NonconformanceController {
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                super.unlockNc(this.ncRecord.ncsn);
+                if(this.ncRecord && this.ncRecord.ncsn >0){
+                    super.unlockNc(this.ncRecord.ncsn);
+                }
                 doLogout = false;
                 break;
         }

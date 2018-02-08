@@ -22,6 +22,10 @@ class caTaskPlanService {
         return this.dataService.getCaTaskPlanTemplate(request).then(result => result.data);
     }
 
+    validateAssignToData(request){
+        return this.dataService.validateAssignToData(request).then(result => result.data);
+    }
+
     getTaskPlanGridColumns(lang, self){
          let columns = [
             {            
