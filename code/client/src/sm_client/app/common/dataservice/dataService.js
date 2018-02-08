@@ -2235,6 +2235,28 @@ class DataService {
         return this.doPut('nc/getNextStatusAssignTo', params);
     }
 
+    //find form
+
+    getFactoryList(params){
+        return this.doPut('find/getFactoryCodesBasedOnModule', params);
+    }
+
+    getLocationList(params){
+        return this.doPut('find/getLocationCodesBasedOnModule', params);
+    }
+
+    getProgramList(params){
+        return this.doPut('find/programList', params);
+    }
+
+    getProjectList(params){
+        return this.doPut('find/projectList'. params);
+    }
+
+    getPoNumberList(params){
+        return this.doPut('find/poNumberList', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
