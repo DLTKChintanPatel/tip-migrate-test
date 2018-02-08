@@ -45,7 +45,7 @@ class AuditProcessController extends ComponentController{
             thisScope.auditStatus = rowData.auditStatus;
             thisScope.businessUnit = rowData.businessUnit;
             thisScope.assignedTo = rowData.assignedTo;
-            thisScope.dateAuditDue = rowData.scheduledDate;
+            thisScope.dateAuditDue = this.dateToFrmtDate(rowData.scheduledDate);
         }
     }
 
@@ -122,9 +122,17 @@ class AuditProcessController extends ComponentController{
             });
     }
 
-    schedulingAllowed(){
+    canSaveOrCancelAudits(){
         let allowScheduling = false;
-        if(this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && this.domain.getAuditList().length > 0){
+        if(this.canEditAudits()){
+            allowScheduling = true;
+        }
+        return allowScheduling;
+    }
+
+    canEditAudits(){
+        let allowScheduling = false;
+        if(this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E"){
             allowScheduling = true;
         }
         return allowScheduling;
@@ -239,7 +247,9 @@ class AuditProcessController extends ComponentController{
 
     amTypeSelectOkClick(){
 
-        this.unlockAudit();
+        if(this.domain.getSelectedListRow()){
+            this.unlockAudit();
+        }
         let dataGrid = getGridInstance(this.amTypeListGridContainer);
         let selectedRow = dataGrid.getSelectedRowsData();
 
@@ -480,8 +490,13 @@ class AuditProcessController extends ComponentController{
     }
 
     cancelChanges(){
-        this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
-        this.scope.$broadcast('AM_RECORD_CHANGED');
+        if(this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0){
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
+            this.scope.$broadcast('AM_RECORD_CHANGED');
+        }else{
+            this.$state.go('app.auditprocess.auditlist');
+        }
+        
     }
 
 

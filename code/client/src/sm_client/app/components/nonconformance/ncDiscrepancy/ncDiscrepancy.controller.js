@@ -1037,52 +1037,51 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     processToNextNcStatus(){
-        if(this.ncRecord.ncStatus == 'SPR' && this.ncType.dfltSupvr && this.ncType.dfltSupvr === this.ncType.dfltSupvr.toLowerCase()){
-            this.ncRecord.ncWhoResp = this.ncType.dfltSupvr;
-            this.processToNextStatus();
+        let params = {
+            ncsn: this.ncRecord.ncsn,
+            businessUnit: this.userData.businessUnit,
+            enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+            loginId: this.userData.loginId
         }
-        else if(this.ncRecord.ncStatus == 'WPD' && this.ncType.dfltApprGrpWpd && this.ncType.dfltApprGrpWpd === this.ncType.dfltApprGrpWpd.toLowerCase()){
-            this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWpd;
-            this.processToNextStatus();
-        }
-        else{
-            let params ={};
-            if(this.ncRecord.ncStatus == 'SPR'){
-                params ={
-                    businessUnit: this.userData.businessUnit,
-                    approvalGroup: this.ncType.dfltSupvr
+        this.ncDiscrepancyService.getNextStatusAssignTo(params).then(data => {
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            }else{
+                if(data.approvalGroup && data.approvalGroup.length > 0){
+                    this.nextStatusAssignee = data.approvalGroup;
+                    if(this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()){
+                        this.ncRecord.ncWhoResp = this.nextStatusAssignee;
+                        this.processToNextStatus();
+                    }else{
+                        params = {
+                            businessUnit: this.userData.businessUnit,
+                            approvalGroup: this.nextStatusAssignee
+                        };
+                        this.ncDiscrepancyService.getApprovalData(params).
+                        then(data => {
+                            if(data.message){
+                                this.warningMessage = data.message;
+                                angular.element('#warningMess').modal('show');
+                            }
+                            else{
+                                this.loginIdGridData = data.loginIdList;
+                                if(this.loginIdGridData && this.loginIdGridData.length > 0){
+                                    this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                    angular.element('#loginIdModal').modal('show');
+                                }
+                                else{
+                                    this.ncRecord.ncWhoResp = data.approvalGroup
+                                    this.processToNextStatus();
+                                }
+                            }
+                        })
+                    }
+                }else{
+                    this.processToNextStatus();
                 }
             }
-            else if(this.ncRecord.ncStatus == 'WPD'){
-                params ={
-                    businessUnit: this.userData.businessUnit,
-                    approvalGroup: this.ncType.dfltApprGrpWpd
-                }
-            }
-            if(params.approvalGroup){
-                this.ncDiscrepancyService.getApprovalData(params).
-                then(data => {
-                    if(data.message){
-                        this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');
-                    }
-                    else{
-                        this.loginIdGridData = data.loginIdList;
-                        if(this.loginIdGridData && this.loginIdGridData.length > 0){
-                            this.loginIdGridConfig = this.getLoginIdGridConfig();
-                            angular.element('#loginIdModal').modal('show');
-                        }
-                        else{
-                            this.ncRecord.ncWhoResp = data.approvalGroup
-                            this.processToNextStatus();
-                        }
-                    }
-                })
-            }
-            else{
-                this.processToNextStatus();
-            }
-        }
+        })
     }
 
 
@@ -1103,7 +1102,8 @@ class ncDiscrepancyController extends NonconformanceController {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
-            loginId: this.userData.loginId
+            loginId: this.userData.loginId,
+            ncWhoResp: this.ncRecord.ncWhoResp
         }
         this.ncDiscrepancyService.processToNextNcStatus(params)
             .then(data =>{
@@ -2038,8 +2038,10 @@ class ncDiscrepancyController extends NonconformanceController {
                 case "unloadHandler":
                 case "tip:logout":
                     super.cleanup();
-                    this.saveData(true);
-                    super.unlockNc(this.ncRecord.ncsn);
+                    if(this.ncRecord && this.ncRecord.ncsn >0){
+                        this.saveData(true);
+                        super.unlockNc(this.ncRecord.ncsn);
+                    }
                     doLogout = false;
                     break;
             }

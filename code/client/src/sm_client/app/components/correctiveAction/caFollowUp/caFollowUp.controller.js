@@ -482,16 +482,16 @@ class CaFollowUpController extends CorrectiveActionController {
             // Changed it to userData.restrictSupplier from restrictSupplier.restrictSupplier
             if(!this.userData.restrictSupplier){
                 if(!this.userData.menuAccessMap.CAfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Followup Tab";
-                    this.$state.go('error', { data: this.warningMessage });
+                    // this.warningMessage = "You are not authorized to access Followup Tab";
+                    // this.$state.go('error', { data: this.warningMessage });
                 } else if( this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
             else if(this.userData.restrictSupplier){
                 if(!this.userData.menuAccessMap.PSfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Followup Tab";
-                    this.$state.go('error', { data: this.warningMessage });
+                    // this.warningMessage = "You are not authorized to access Followup Tab";
+                    // this.$state.go('error', { data: this.warningMessage });
                 } else if( this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
                     this.setScreenViewOnly();
                 }
@@ -518,26 +518,23 @@ class CaFollowUpController extends CorrectiveActionController {
     /**Draw red borders around required fields. */
     drawRedBorders() {
         let caType = this.caDomainData.caTypes;
-        if(this.lookUpUIElementById["caSummary"].isRequired && !this.caRecord.caSummary){
-            this.lookUpUIElementById["caSummary"].drawRedBorder = true;
-        }else{
-            this.lookUpUIElementById["caSummary"].drawRedBorder = false;
-        }
     }
 
     /**Draw red borders around required fields. */
     eraseRedBorders() {
-        this.lookUpUIElementById["caSummary"].drawRedBorder = false;
+
     }
 
     /**Draw red asterisk after field label */
     drawAsterisks() {
         let caType = this.caDomainData.caTypes;
-        if(caType.forceCaSummary === 'T'){
-            this.lookUpUIElementById["caSummary"].isRequired = true;
-        }else{
-            this.lookUpUIElementById["caSummary"].isRequired = false;
+        if(caType){
+            this.lookUpUIElementById["effectivenessText"].isRequired = false
+            if(caType.mustEnterEffectivenessText === 'T' && caType.effectiveness === 'T' ){
+                this.lookUpUIElementById["effectivenessText"].isRequired = true
+            }
         }
+
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -604,6 +601,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 }
             }
             this.showHideFieldsBasedOnCaType();
+            this.drawAsterisks();
             this.showHideTaskPlanningButton();
             this.updateViews();
             this.applyMenuItemAccess();
@@ -776,14 +774,14 @@ class CaFollowUpController extends CorrectiveActionController {
         if(this.caRecord.caFlwOk === 'F'){
             this.warningMessage = this.vari[0].CHECK_VERIFIED_WARN;
         }
-        if(this.caRecord.effectVerified === 'F' && this.caType.effectiveness === 'T'){
-            this.warningMessage = this.vari[0].CHECK_EFFECTIVITY_VERIFIED_WARN;
+        else if(this.caRecord.effectVerified === 'F' && this.caType.effectiveness === 'T'){
+            this.warningMessage = this.vari[0].CHECK_EFFECTIVNESS_VERIFIED_WARN;
         }
-        if(this.caRecord.pcaEffectivityVerified === 'F' && this.caType.typeStyle === 'T' && this.caType.effectiveness === 'T'){
+        else if(this.caRecord.pcaEffectivityVerified === 'F'  && this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T'){
             this.warningMessage = this.vari[0].CHECK_PCA_VERIFIED_WARN;
         }
-        if(!this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T'){
-            this.warningMessage = this.vari[0].ENTER_EFFECTIVITY_TEXT_WARN;
+        else if(!this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && caType.effectiveness === 'T'){
+            this.warningMessage = this.vari[0].ENTER_EFFECTIVENESS_TEXT_WARN;
         }
         if(this.warningMessage){
             angular.element('#warningMess').modal('show');
@@ -894,7 +892,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();
-                if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn >0) {
                     super.unlockCa(this.caRecord.casn);
                 } else {
                     this.updateMemosTextForLetter();
@@ -911,8 +909,10 @@ class CaFollowUpController extends CorrectiveActionController {
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                this.saveData(true);
-                super.unlockCa(this.caRecord.casn);
+                if(this.caRecord && this.caRecord.casn > 0){
+                    this.saveData(true);
+                    super.unlockCa(this.caRecord.casn);
+                }
                 doLogout = false;
                 break;
         }
