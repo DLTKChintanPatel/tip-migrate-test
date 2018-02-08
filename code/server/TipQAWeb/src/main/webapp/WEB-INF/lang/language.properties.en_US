@@ -723,6 +723,8 @@ WARN_RISK_ASSESSMENT_COMPLETE = The 'Risk Assessment Completed' checkbox must be
 WARN_DISCREPANCY_LETTER = Please add at least 1 discrepancy letter associated to Corrective Action.
 STANDARD_TEXT = Standard Text
 STANDARD_TEXT_CODE = Standard Text Code
+CATEGORY_CODE_REQUIRED = Category Code required and found empty for letter
+WARN_CONTAINMENT_REQUIRED = Containment Text required and found empty for letter
 
 #caTaskPlan.html
 CATEGORY_CODE_DESC = Category Code Description
@@ -757,10 +759,12 @@ N_A_NOT_ALLOWED = N/A Not Allowed
 
 
 #caFollowUp.html
-CHECK_VERIFIED_WARN = Please mark the Effectiveness Verified checkbox before processing.
-CHECK_EFFECTIVITY_VERIFIED_WARN = Please mark the Verified checkbox before processing.
-ENTER_EFFECTIVITY_TEXT_WARN = Please enter effectivity comment before continuing.
+CHECK_VERIFIED_WARN = Please mark the Verified checkbox before processing.
+CHECK_EFFECTIVNESS_VERIFIED_WARN = Please mark the Effectiveness Verified checkbox before processing.
+ENTER_EFFECTIVITY_TEXT_WARN = Please enter Effectivity Comment before continuing.
 CHECK_PCA_VERIFIED_WARN  = Please mark the Corrective Action Effectivity Verified checkbox before processing.
+ENTER_EFFECTIVENESS_TEXT_WARN = lease enter Effectiveness Comment before continuing.
+CA_EFFECTIVENESS_VERIFIED = CA Effectiveness Verified
 
 #caClosure.html
 CHECK_TEAM_RECOGNITION_WARN  = Please mark the Team Recognized checkbox before processing.

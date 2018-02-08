@@ -105,6 +105,7 @@ import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -707,7 +708,10 @@ public class CorrectiveActionService {
             caRecord.setCaInspector(req.getLoginId());
             caRecord.setCaFlwOk("F");
             caRecord.setPopupCompleteFlw("F");
-            
+            if(!isNull(caType.getDfltRespDays())){
+                caRecord.setCaDateReq(dateUtils.addOrSubtractBusinessDays(dateUtils.getCurrentDBDate(),caType.getDfltRespDays().intValue()));
+            }
+
             //Set next escalation date
             if(caType.getEscNotifyNew() != null){
                 caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit()));
@@ -1094,7 +1098,7 @@ public class CorrectiveActionService {
                 setDefaultValuesCalineCls(calineClsUpdate);
             } else {
                 updatesCalineCls.setRevision(fetchedCalineCls.getRevision());
-                String[] excludedProperties = {"calineClsPk", "revision", "closureComment", "isTextRevised", "isAttachmentRevised"};
+                String[] excludedProperties = {"calineClsPk", "revision", "closureComment", "isTextRevised", "isAttachmentRevised", "revisedDate"};
                 canSave = PropertyHelper.isModified(fetchedCalineCls, updatesCalineCls, false, excludedProperties) || 
                         ("T".equalsIgnoreCase(calineCls.getIsTextRevised())) ||
                         ("T".equalsIgnoreCase(calineCls.getIsAttachmentRevised()));

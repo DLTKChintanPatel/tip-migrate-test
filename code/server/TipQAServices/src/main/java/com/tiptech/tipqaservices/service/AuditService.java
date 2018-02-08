@@ -383,6 +383,7 @@ public class AuditService {
     
     private void initializeAuditRecord(CreateOrUpdateAuditRequestDTO request, AmRecord amRecord){
         if(request.isIsAuditCreating()){
+            amRecord.setRevision(1);
             amRecord.setAssigneeNotified("F");
             amRecord.setAttachmentGrp(0);
             amRecord.setAuditedNotified("F");
