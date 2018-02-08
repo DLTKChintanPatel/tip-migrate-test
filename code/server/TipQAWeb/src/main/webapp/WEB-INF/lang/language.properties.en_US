@@ -715,6 +715,7 @@ CA_MODEL_NUMBER = End Use Part/Model Number
 MOISTURE_SENSITIVITY = Moisture Sensitivity
 MOD_LINK_FROM = Linked Module Code
 MOD_LINK_SN = Linked Sequence Number
+LAST_REVISED = Last Revised
 
 #caDiscrepancy.html
 WARN_D2_PROBLEM_DEFINED = The 'D2 Discrepancy Defined' checkbox must be checked before processing this Corrective Action.
