@@ -145,6 +145,8 @@ class SourceListController extends SourceInspectionController {
                 this.siListGridData = data.data.siRecords;
                 this.riPwadmin = data.data.riPwadmin;
                 this.domain.setSIAuth(this.riPwadmin);
+                this.psPwadmin = data.data.psPwadmin;
+                this.domain.setPsPwadmin(this.psPwadmin);
                 if(this.siListGridData){
                     this.domain.setSIList(this.siListGridData);
                 }
