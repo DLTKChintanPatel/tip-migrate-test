@@ -1645,6 +1645,9 @@ class IpinspectiondetailController extends IpInspectionController {
                                 if (!e.key.operationStatus && !e.newData.operationStatus) {
                                     e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
                                 }
+                                if (e.key.operationStatus && !e.newData.operationStatus) {
+                                    e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnFail || "";
+                                }
                             }
                         } else {
                             pass += qty; //It doesn't matter how many measurements passed, all count as one passed for the piece.
@@ -1679,6 +1682,9 @@ class IpinspectiondetailController extends IpInspectionController {
             });
             if (allMeasurementsTaken) {
                 if (!e.key.operationStatus && !e.newData.operationStatus && e.key.failQty == 0) {
+                    e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
+                }
+            if (e.key.operationStatus && !e.newData.operationStatus) {
                     e.newData.operationStatus = this.data.ipTypeObj.dfltCritStatusOnPass || "";
                 }
             }
