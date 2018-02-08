@@ -2231,6 +2231,10 @@ class DataService {
         return this.doPut('/getSerialNumberRange', params);
     }
 
+    getNextStatusAssignTo(params){
+        return this.doPut('nc/getNextStatusAssignTo', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
