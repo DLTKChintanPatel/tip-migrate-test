@@ -147,6 +147,8 @@ class SourceListController extends SourceInspectionController {
                 this.domain.setSIAuth(this.riPwadmin);
                 this.psPwadmin = data.data.psPwadmin;
                 this.domain.setPsPwadmin(this.psPwadmin);
+                this.siSetup = data.data.riSetup;
+                this.domain.setSiSetup(this.siSetup);
                 if(this.siListGridData){
                     this.domain.setSIList(this.siListGridData);
                 }
@@ -242,23 +244,29 @@ class SourceListController extends SourceInspectionController {
                     this.internalContact = null; 
                     this.siPartTraceBySerialNumber = null;             
                 }else{                
-                 this.siPoRecord = data.siRecord;
-                 this.domain.setPORecord(this.siPoRecord);
-                 this.siPartRecord = data.siPartRecord;
-                 this.domain.setPartRecord(this.siPartRecord);
-                 this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
-                 this.vendorDetail = data.vendorDetails;
-                 this.domain.setVendorDetail(this.vendorDetail);
-                 this.siPoPartNumber = this.siPoRecord.partNumber;
-                 this.shipmentList = data.shipmentList;
-                 this.domain.setShipmentList(this.shipmentList);
-                 //this.siScheduleDate = this.siPoRecord.scheduleDate;
-                 this.formatDate();
-                 this.siPoPartRevision = this.siPoRecord.partRevision;
-                 this.internalContact = this.userData.loginId;
-                 this.invalidInput = false;
-                 this.invalidPO = false;
-                 this.countAvailableQty(); 
+                    this.siPoRecord = data.siRecord;
+                    this.domain.setPORecord(this.siPoRecord);
+                    this.siPartRecord = data.siPartRecord;
+                    this.domain.setPartRecord(this.siPartRecord);
+                    this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
+                    this.vendorDetail = data.vendorDetails;
+                    this.domain.setVendorDetail(this.vendorDetail);
+                    this.siPoPartNumber = this.siPoRecord.partNumber;
+                    this.shipmentList = data.shipmentList;
+                    this.createdQty = data.createdQty;
+                    this.domain.setShipmentList(this.shipmentList);
+                    //this.siScheduleDate = this.siPoRecord.scheduleDate;
+                    this.formatDate();
+                    if(this.siPoRecord.partRevision){
+                        this.siPoPartRevision = this.siPoRecord.partRevision;
+                    }else{
+                        this.siPoPartRevision = this.siSetup.substPartRev;
+                    }
+                    
+                    this.internalContact = this.userData.loginId;
+                    this.invalidInput = false;
+                    this.invalidPO = false;
+                    this.countAvailableQty(); 
                 }
                 $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord,this.vendorDetail);                
             });
@@ -313,16 +321,9 @@ class SourceListController extends SourceInspectionController {
 
     countAvailableQty(){
         this.countPOQty();
-        this.createdQty = 0;
         this.invalidInput = false;
         this.InspQtyError = false;
-        this.zeroQty = false;
-        for(var i=0; i< this.siListGridData.length; i++){
-            if(angular.uppercase(this.poNumber) == this.siListGridData[i].poNumber){
-                this.createdQty = this.createdQty + this.siListGridData[i].lotQty;
-            }
-        
-        }     
+        this.zeroQty = false;   
         this.inspectionQty = this.shipmentQty;
         this.availableQty = this.inspectionQty - this.createdQty;
         if(!this.inspQty){   
