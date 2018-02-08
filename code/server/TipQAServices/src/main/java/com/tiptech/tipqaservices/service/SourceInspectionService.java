@@ -241,9 +241,11 @@ public class SourceInspectionService {
         
         //Set RiPwadmin object for SI in response
         RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
-        response.setRiPwadmin(riPwadmin);
         //Set PsPwadmin object for SI in response
         PsPwadmin psPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), PsPwadmin.class);
+        RiSetup siConfig = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
+        response.setRiSetup(siConfig);
+        response.setRiPwadmin(riPwadmin);
         response.setPsPwadmin(psPwadmin);
         response.setSiRecords(siResults);
         return response;
@@ -342,13 +344,19 @@ public class SourceInspectionService {
             GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
             response.setSiPartRecord(siItem);
         }
+        List<RiRecord> SiResults = riRecordDAO.getSiRecordsbyPo(request.getPoNumber());
         
+        int createdQty = 0;
+        for(RiRecord siRecordList : SiResults){
+            createdQty = createdQty + (siRecordList.getLotQty().intValue());
+        }
         List<RiPoLineShipment> shipments = riPoLineShipmentDAO.getSiShipmentsForPO(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getReleaseNum());
                 
         GVendorSites vendorDetails = gVendorSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getSiteCode(), request.getSupplier());
         response.setVendorDetails(vendorDetails);
         response.setSiRecord(siRecord);
         response.setShipmentList(shipments);
+        response.setCreatedQty(createdQty);
         return response;
     }
 
