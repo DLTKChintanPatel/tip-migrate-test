@@ -493,6 +493,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 for(var i=0; i < this.userData.suppliers.length; i++){
                     this.caRecord.supplierList.push(this.userData.suppliers[i]);
                 }
+                if(this.caRecord.supplierList.length == 1 && !this.caRecord.caSupplier){
+                    this.caRecord.caSupplier = this.caRecord.supplierList[0];
+                }
             }
 
             this.updateSiteCode();
@@ -518,6 +521,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 let caSupplier =  this.caRecord.caSupplier;
                 for (var i in this.userData.supplierSiteCodeMap[caSupplier]) {
                     this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[caSupplier][i]);
+                }
+                if(this.caRecord.siteCodeList.length == 1 && !this.caRecord.siteCode){
+                    this.caRecord.siteCode = this.caRecord.siteCodeList[0]
                 }
             }
             else{
@@ -749,6 +755,11 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.lookUpUIElementById["siteCode"].isRequired =  true;
             }
         
+            
+            if( this.userData.restrictSupplier && (this.userData.restrictSupplier && this.userData.suppliers.length == 1 ) && (this.userData.restrictSupplier && this.caRecord.siteCodeList.length == 1)){
+                this.lookUpUIElementById["caSupplier"].isReadOnly = true;
+                this.lookUpUIElementById["siteCode"].isReadOnly = true;
+            }
         
     }
 
@@ -994,9 +1005,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();            
-                if (
-                    (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) 
-                    && this.caRecord && this.caRecord.casn) {
+                if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn > 0) {
 
                         super.unlockCa(this.caRecord.casn);
                 }
@@ -1008,8 +1017,10 @@ class CaIdentificationController extends CorrectiveActionController {
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                this.saveData(true);
-                super.unlockCa(this.caRecord.casn);
+                if(this.caRecord && this.caRecord.casn > 0){
+                    this.saveData(true);
+                    super.unlockCa(this.caRecord.casn);
+                }
                 doLogout = false;
                 break;
         }

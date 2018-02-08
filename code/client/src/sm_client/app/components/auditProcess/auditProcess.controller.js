@@ -45,7 +45,7 @@ class AuditProcessController extends ComponentController{
             thisScope.auditStatus = rowData.auditStatus;
             thisScope.businessUnit = rowData.businessUnit;
             thisScope.assignedTo = rowData.assignedTo;
-            thisScope.dateAuditDue = rowData.scheduledDate;
+            thisScope.dateAuditDue = this.dateToFrmtDate(rowData.scheduledDate);
         }
     }
 

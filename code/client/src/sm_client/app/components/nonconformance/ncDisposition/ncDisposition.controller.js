@@ -1833,8 +1833,10 @@ class ncDispositionController extends NonconformanceController {
                 case "unloadHandler":
                 case "tip:logout":
                     super.cleanup();
-                    this.saveData(true);
-                    super.unlockNc(this.ncRecord.ncsn);
+                    if(this.ncRecord && this.ncRecord.ncsn>0){
+                        this.saveData(true);
+                        super.unlockNc(this.ncRecord.ncsn);
+                    }
                     doLogout = false;
                     break;
             }
