@@ -40,7 +40,6 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpResult;
@@ -2327,6 +2326,10 @@ public class NonconformanceService {
 //        BeanUtils.copyProperties(aRequest, responseDTO);
         Nonconform nonconformObj = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         
+        if(!isNullorEmpty(req.getNcWhoResp())){
+          nonconformObj.setNcWhoResp(req.getNcWhoResp());
+        }
+        
         List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
         NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -3487,5 +3490,123 @@ public class NonconformanceService {
                 break;
             }
         }
+    }
+    
+    public ApprovalGroupResponseDTO getNextStatusAssignTo(NcProcessToNextStatusRequestDTO req) throws Exception{
+        ApprovalGroupResponseDTO response = new ApprovalGroupResponseDTO();
+        Nonconform nonconformObj = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+        
+        List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
+        NcPwadmin ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        NcTypeHist ncTypeHistObj = ncTypeDAO.getNcTypeHistRecord(nonconformObj.getNcType(), nonconformObj.getNcTypeRev().longValue(), businessUnitList);
+        
+        NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformObj.getNcStatus().toUpperCase());
+        NonconformanceStatus finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
+  
+        switch (finalStatus) {
+            case SPR: 
+                if("T".equals(ncTypeHistObj.getAutoAssignAuthorSpr())){
+                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
+                        response.setApprovalGroup(nonconformObj.getNcInspector());
+                    }
+                }else{
+                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerSpr())){
+                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
+                            response.setApprovalGroup(nonconformObj.getNcBuyer());
+                        }
+                    }else{
+                        if(!isNullorEmpty(ncTypeHistObj.getDfltSupvr())){
+                            response.setApprovalGroup(ncTypeHistObj.getDfltSupvr());
+                        }
+                    }
+                }
+                break;
+            case WCA:
+                if("T".equals(ncTypeHistObj.getAutoAssignAuthorWca())){
+                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
+                        response.setApprovalGroup(nonconformObj.getNcInspector());
+                    }
+                }else{
+                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerWca())){
+                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
+                            response.setApprovalGroup(nonconformObj.getNcBuyer());
+                        }
+                    }else{
+                        if(!isNullorEmpty(ncTypeHistObj.getDfltApprGrpWca())){
+                            response.setApprovalGroup(ncTypeHistObj.getDfltApprGrpWca());
+                        }
+                    }                    
+                }
+                break;
+            case WPD:
+                if("T".equals(ncTypeHistObj.getAutoAssignAuthorWpd())){
+                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
+                        response.setApprovalGroup(nonconformObj.getNcInspector());
+                    }
+                }else{
+                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerWpd())){
+                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
+                            response.setApprovalGroup(nonconformObj.getNcBuyer());
+                        }
+                    }else{
+                        if(!isNullorEmpty(ncTypeHistObj.getDfltApprGrpWpd())){
+                            response.setApprovalGroup(ncTypeHistObj.getDfltApprGrpWpd());
+                        }
+                    }                    
+                }
+                break;
+            case WD: 
+                if("T".equals(ncTypeHistObj.getAutoAssignAuthorWd())){
+                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
+                        response.setApprovalGroup(nonconformObj.getNcInspector());
+                    }
+                }else{
+                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerWd())){
+                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
+                            response.setApprovalGroup(nonconformObj.getNcBuyer());
+                        }
+                    }else{
+                        if(!isNullorEmpty(ncTypeHistObj.getDfltApprGrpWd())){
+                            response.setApprovalGroup(ncTypeHistObj.getDfltApprGrpWd());
+                        }
+                    }                    
+                }
+                break;
+            case WA:
+                if("T".equals(ncTypeHistObj.getAutoAssignAuthorWa())){
+                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
+                        response.setApprovalGroup(nonconformObj.getNcInspector());
+                    }
+                }else{
+                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerWa())){
+                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
+                            response.setApprovalGroup(nonconformObj.getNcBuyer());
+                        }
+                    }
+                }
+                break;
+            case WCL:
+                if("T".equals(ncTypeHistObj.getAutoAssignAuthorWcl())){
+                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
+                        response.setApprovalGroup(nonconformObj.getNcInspector());
+                    }
+                }else{
+                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerWcl())){
+                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
+                            response.setApprovalGroup(nonconformObj.getNcBuyer());
+                        }
+                    }else{
+                        if(!isNullorEmpty(ncTypeHistObj.getDfltApprGrpWcl())){
+                            response.setApprovalGroup(ncTypeHistObj.getDfltApprGrpWcl());
+                        }
+                    }                    
+                }
+                break;
+            default: 
+                response.setApprovalGroup("");
+        }            
+        
+        return response;
     }
 }            

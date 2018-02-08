@@ -76,9 +76,10 @@ public class SpDelivery {
     public static BigDecimal calculateEarlyOrLate(BigDecimal qtyTotal, BigDecimal qtyEarlyOrLate) {
         BigDecimal result = BigDecimal.ZERO;
         try {
-            if (!isNull(qtyTotal) && isNull(qtyEarlyOrLate)) {
+            if (!isNull(qtyTotal) && !isNull(qtyEarlyOrLate)) {
                 if ((qtyTotal.compareTo(BigDecimal.ZERO) > 0) && (qtyEarlyOrLate.compareTo(BigDecimal.ZERO) > 0) ) {
-                    result = (qtyEarlyOrLate.divide(qtyTotal, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                    // we need to calc % to 2 decimal
+                    result = (qtyEarlyOrLate.divide(qtyTotal, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
                 }
             }    
         }
@@ -119,7 +120,8 @@ public class SpDelivery {
                 }
                 //BigDecimal tmpQty = qtyTotal.subtract(qtyEarly.add(qtyLate));
                 if ((qtyTotal.compareTo(BigDecimal.ZERO) > 0) && (tmpQty.compareTo(BigDecimal.ZERO) > 0) ) {
-                    result = (tmpQty.divide(qtyTotal, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                    // we need to calc % to 2 decimal
+                    result = (tmpQty.divide(qtyTotal, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
                 }
             }    
         }

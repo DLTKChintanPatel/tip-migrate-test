@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,15 +32,93 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<SupplierRating>  getLetterDistributionData(SupplierLetterDistributionRequestDTO request) {
+    public List<SupplierSearchDTO> getSupplierSiteList(SupplierLetterDistributionRequestDTO request){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT V.V_NUMBER, V.V_STATUS, V.SR_CATEGORY, V.V_TYPE, VS.SITE_CODE, VRS.LETTER_GROUP ");
+        sql.append(" FROM G_VENDOR V ");
+        sql.append(" LEFT JOIN G_VENDOR_SITES VS ");
+        sql.append("    ON VS.V_NUMBER = V.V_NUMBER ");
+        if ("supplier".equals(request.getReportOption())) {
+            sql.append("    AND VS.SITE_CODE = 'N/A' ");
+        }else{
+            sql.append("    AND VS.SITE_CODE = :SITE_CODE ");
+        }
+        sql.append("    AND VS.BUSINESS_UNIT = V.BUSINESS_UNIT ");
+        sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP VRS ");
+        sql.append("    ON VRS.SUPPLIER = V.V_NUMBER ");
+        if ("supplier".equals(request.getReportOption())) {
+            sql.append("    AND VRS.SITE_CODE = 'N/A' ");
+        }else{
+            sql.append("    AND VRS.SITE_CODE = :SITE_CODE ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
+            sql.append("    AND VRS.LETTER_GROUP = :DEST_GROUP ");
+        }
+        sql.append("    AND VRS.BUSINESS_UNIT = V.BUSINESS_UNIT ");
+        sql.append(" WHERE V.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+            sql.append("    and V.V_NUMBER = :SUPPLIER ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getSrCategory())) {
+            sql.append("    and V.SR_CATEGORY = :SR_CATEGORY ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getSupplierType())) {
+            sql.append("    AND V.V_TYPE = :SUPPLIER_TYPE");
+        }
+        if (!StringHelper.isNullorEmpty(request.getMrpStatus())) {
+            sql.append("    AND V.V_STATUS = :MRP_STATUS");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+            query.setParameter("SUPPLIER", request.getSupplier());
+        }
+        if (!StringHelper.isNullorEmpty(request.getSupplierType())) {
+            query.setParameter("SUPPLIER_TYPE", request.getSupplierType());
+        }
+        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
+            query.setParameter("DEST_GROUP", request.getDestGroup());
+        }
+        if (!StringHelper.isNullorEmpty(request.getMrpStatus())) {
+            query.setParameter("MRP_STATUS", request.getMrpStatus());
+        }
+        if (!StringHelper.isNullorEmpty(request.getSrCategory())) {
+            query.setParameter("SR_CATEGORY", request.getSrCategory());
+        }
+        if (!"supplier".equals(request.getReportOption())) {
+            query.setParameter("SITE_CODE", request.getSrCategory());
+        }
+        query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
+        
+        List<Object[]> qryResponseList = query.list();
+        List<SupplierSearchDTO> response = new ArrayList();
+        for (Object[] qryResponse : qryResponseList) {
+            SupplierSearchDTO dto = new SupplierSearchDTO();
+            dto.setSupplier((String)qryResponse[0]);
+            dto.setMrpStatus((String)qryResponse[1]);
+            dto.setSrCategory((String)qryResponse[2]);
+            dto.setSupplierType((String)qryResponse[3]);
+            dto.setSiteCode((String)qryResponse[4]);
+            dto.setDistributionGroup((String)qryResponse[5]);
+            response.add(dto); 
+        }
+        return response;
+    }
+    
+    public List<SupplierRating>  getLetterDistributionData(SupplierLetterDistributionRequestDTO request,
+                                                            int startYear, 
+                                                            int startMonth,
+                                                            int endYear, 
+                                                            int endMonth ) {
         StringBuilder sql = new StringBuilder(2048);
         
         Long sYear = Long.valueOf(request.getYear()); 
         Long sMonth = Long.valueOf(request.getMonth()); 
         
         //todo: The end date is from letter setup "Periods To Show"
-        //Long eYear = Long.valueOf(endYear); 
-        //Long eMonth = Long.valueOf(endMonth); 
+        Long eYear = Long.valueOf(endYear); 
+        Long eMonth = Long.valueOf(endMonth); 
 /*
 //Vendor
 ---------        
@@ -100,9 +179,10 @@ where V.BUSINESS_UNIT in ('ORA', 'MBU')
   and S.SITE_CODE = 'CORP HQ'
 order by V.V_NUMBER;
 */
-        sql.append("V.*, S.*, R.*, VR.*, VRA.*, VRQ.* ");
+//        sql.append("select V.*, S.*, R.*, VR.*, VRA.* ");
+        sql.append("select V.V_NUMBER, S.SITE_CODE, VR.R_YR, VR.R_MNT,VR.ACTIVITY ");
         sql.append("from G_VENDOR V ");
-        sql.append("  left outer join SR_VENDOR_SITES S ");
+        sql.append("  left outer join G_VENDOR_SITES S ");
         sql.append("    on S.BUSINESS_UNIT = V.BUSINESS_UNIT ");
         sql.append("      and S.V_NUMBER = V.V_NUMBER ");
         if ("supplier".equals(request.getReportOption())) {
@@ -112,76 +192,87 @@ order by V.V_NUMBER;
             sql.append("  and S.SITE_CODE = :SITE_CODE ");
         }
         
-        sql.append("  left outer join SR_VENDOR_REPORT_SETUP R ");
+        sql.append("  left outer join G_VENDOR_REPORT_SETUP R ");
         sql.append("    on R.BUSINESS_UNIT = V.BUSINESS_UNIT ");
         sql.append("      and R.SUPPLIER = V.V_NUMBER ");
-        sql.append("      and R.SITE_CODE = S.SITE_CODE ");
+        if ("supplier".equals(request.getReportOption())) {
+            sql.append("      and R.SITE_CODE = 'N/A' ");
+        }
+        else {
+            sql.append("      and R.SITE_CODE = S.SITE_CODE ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
+            sql.append("      and R.LETTER_GROUP = :DEST_GROUP ");
+        }
         
         sql.append("  left outer join SR_VENDOR_RATE VR ");
         sql.append("    on VR.BUSINESS_UNIT = V.BUSINESS_UNIT ");
         sql.append("      and VR.V_NUMBER = V.V_NUMBER ");
-        sql.append("      and VR.R_YR = :START_YEAR ");
-        sql.append("      and VR.R_MNT = :START_MONTH ");
-        if ("supplier".equals(request.getReportOption())) {
-            sql.append("  and (VR.SITE_CODE = '' or VR.SITE_CODE is null) ");
+                if (sYear.equals(eYear)) {
+            sql.append("  AND (((VR.R_YR = :START_YEAR) AND (VR.R_MNT <= :START_MONTH)) AND ((VR.R_YR = :END_YEAR) AND (VR.R_MNT >= :END_MONTH))) ");
         }
         else {
-            sql.append("  and (VR.SITE_CODE = :SITE_CODE) ");
+            sql.append("  AND (((VR.R_YR = :START_YEAR) AND (VR.R_MNT < :START_MONTH)) ");
+            sql.append("       OR ((VR.R_YR <= :START_YEAR_MIN_1) AND (VR.R_YR > :END_YEAR)) ");
+            sql.append("       OR ((VR.R_YR = :END_YEAR) AND (VR.R_MNT >= :END_MONTH))) ");
         }
-
+        if ("supplier".equals(request.getReportOption())) {
+            sql.append("  AND (VR.SITE_CODE = '' or VR.SITE_CODE is null) ");
+        }
+        else {
+            sql.append("  AND (VR.SITE_CODE = :SITE_CODE) ");
+        }
+     
         sql.append("  left outer join SR_VENDOR_RATE_ACTIVITY VRA ");
         sql.append("    on VRA.RATE_FK = VR.SR_VENDOR_RATE_PK and VRA.RATING_TYPE = 'S' ");
-        sql.append("  left outer join SR_VENDOR_RATE_QM VRM ");
-        sql.append("    on VRA.RATE_FK = VR.SR_VENDOR_RATE_PK and VRM.RATING_TYPE = 'S' ");
+//        sql.append("  left outer join SR_VENDOR_RATE_QM VRM ");
+//        sql.append("    on VRA.RATE_FK = VR.SR_VENDOR_RATE_PK and VRM.RATING_TYPE = 'S' ");
         sql.append("where V.BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sql.append("    and V.V_NUMBER = :SUPPLIER ");
+        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+            sql.append("    and V.V_NUMBER = :SUPPLIER ");
+        }
         sql.append("    and V.R_STATUS = 'A' ");
         
-        if (!"supplier".equals(request.getReportOption())) {
-            sql.append("and S.SITE_CODE = :SITE_CODE ");
-        }
-        if (!StringHelper.isNullorEmpty(request.getSupplierType())) {
-            sql.append("and V.V_TYPE = :SUPPLIER_TYPE ");
-        }
 
-        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
-            sql.append("and R.LETTER_GROUP = :DEST_GROUP ");
-        }
 
         if (!StringHelper.isNullorEmpty(request.getMrpStatus())) {
-            sql.append("and S.V_STATUS = :MRP_STATUS ");
+            sql.append("and V.V_STATUS = :MRP_STATUS ");
         }
 
         if (!StringHelper.isNullorEmpty(request.getSrCategory())) {
-            sql.append("and S.SR_CATEGORY = :SR_CATEGORY ");
+            sql.append("and V.SR_CATEGORY = :SR_CATEGORY ");
         }
 
-//        if (sYear.equals(eYear)) {
-//            sql.append("  AND (((VR.R_YR = :START_YEAR) AND (VR.R_MNT <= :START_MONTH)) AND ((VR.R_YR = :END_YEAR) AND (VR.R_MNT >= :END_MONTH))) ");
-//        }
-//        else {
-//            sql.append("  AND (((VR.R_YR = :START_YEAR) AND (VR.R_MNT < :START_MONTH)) ");
-//            sql.append("       OR ((VR.R_YR <= :START_YEAR_MIN_1) AND (VR.R_YR > :END_YEAR)) ");
-//            sql.append("       OR ((VR.R_YR = :END_YEAR) AND (VR.R_MNT >= :END_MONTH))) ");
-//        }
         sql.append("order by V.V_NUMBER ");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
-        query.setParameter("SUPPLIER", request.getSupplier());
+        
+        if (!StringHelper.isNullorEmpty(request.getSupplier())) {
+            query.setParameter("SUPPLIER", request.getSupplier());
+        }
         //if (!"supplier".equals(request.getReportOption())) {
         //    query.setParameter("SITE_CODE", request.getSiteCode());
         //}
-
+        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
+            query.setParameter("DEST_GROUP", request.getDestGroup());
+        }
+        if (!StringHelper.isNullorEmpty(request.getMrpStatus())) {
+            query.setParameter("MRP_STATUS", request.getMrpStatus());
+        }
+        if (!StringHelper.isNullorEmpty(request.getSrCategory())) {
+            query.setParameter("SR_CATEGORY", request.getSrCategory());
+        }
+        
         query.setParameter("START_YEAR", sYear);
         query.setParameter("START_MONTH", sMonth);
-        //query.setParameter("END_YEAR", eYear);
-        //query.setParameter("END_MONTH", eMonth);
-        //if (!sYear.equals(eYear)) {
-        //    query.setParameter("START_YEAR_MIN_1", sYear-1);
-        //}
+        query.setParameter("END_YEAR", eYear);
+        query.setParameter("END_MONTH", eMonth);
+        if (!sYear.equals(eYear)) {
+            query.setParameter("START_YEAR_MIN_1", sYear-1);
+        }
 
         List<Object[]> qryResponseList = query.list();
         List<SupplierRating> response = new ArrayList();

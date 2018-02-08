@@ -428,6 +428,10 @@ public class AuditDAO extends BaseDAO{
         
         List<AuditListResultDTO> response = new ArrayList<>();
         
+        if ( suppliers == null || suppliers.size() == 0 ) {
+            return response;
+        }
+        
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
         sql.append("    AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.AUDIT_STATUS, \n"); // 3-5
@@ -463,10 +467,8 @@ public class AuditDAO extends BaseDAO{
         }
         sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C')\n");
         sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n");
-        if ((suppliers != null) && !suppliers.isEmpty()){
-          sql.append("AND (AM_RECORD.SUPPLIER IN (:supplier)) \n");    
-        }
-        sql.append("AND (AUDIT_TYPE IN (:auditTypes))\n");
+        sql.append("AND AM_RECORD.SUPPLIER IN (:supplier) \n");
+        sql.append("AND AUDIT_TYPE IN (:auditTypes)\n");
         
         if(!StringHelper.isNullorEmpty(rStatus)){
             sql.append("AND AM_RECORD.R_STATUS = :rStatus \n");

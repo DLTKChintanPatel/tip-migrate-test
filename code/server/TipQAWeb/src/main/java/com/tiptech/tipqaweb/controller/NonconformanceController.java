@@ -842,4 +842,17 @@ public class NonconformanceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "nc/getNextStatusAssignTo", method = RequestMethod.PUT)
+    public @ResponseBody ApprovalGroupResponseDTO getNextStatusAssignTo(@RequestBody NcProcessToNextStatusRequestDTO req){
+        ApprovalGroupResponseDTO response = null;
+        try {
+            response = nonconformanceService.getNextStatusAssignTo(req);
+        } catch (Exception e) {
+            response = new ApprovalGroupResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Unable to get auto assign information for the next status.");
+        }
+        return response;
+    }
 }
