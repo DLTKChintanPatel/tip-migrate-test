@@ -614,14 +614,6 @@ public class SupplierPerformanceBlendService {
             stored in spSupplierRatingResult for the curent period */
         if (EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.ONE.equals(blendMonth) || isSupplierActive(spSupplierRatingResult)) {
             ratingMonthsFound = 1;
-//            BeanUtils.copyProperties(resultRiDelivery.getDeliveryPieces(), blendRiDelivery.getDeliveryPieces());
-//            BeanUtils.copyProperties(resultRiDelivery.getDeliveryLots(), blendRiDelivery.getDeliveryLots());
-//            BeanUtils.copyProperties(resultRiQuality.getQualityPieces(), blendRiQuality.getQualityPieces());
-//            BeanUtils.copyProperties(resultRiQuality.getQualityLots(), blendRiQuality.getQualityLots());
-//            BeanUtils.copyProperties(resultPoDelivery.getDeliveryPieces(), blendPoDelivery.getDeliveryPieces());
-//            BeanUtils.copyProperties(resultCaRate, blendCaRate);
-//            BeanUtils.copyProperties(resultNcRate, blendNcRate);
-//            BeanUtils.copyProperties(resultQualitative, blendQualitative);
         }
 
         if (!supplierBlendRecords.isEmpty() && (blendMonth.getValue() > EnumTypes.SUPPLIER_PERFORMANCE_BLEND_MONTH.ONE.getValue())) {

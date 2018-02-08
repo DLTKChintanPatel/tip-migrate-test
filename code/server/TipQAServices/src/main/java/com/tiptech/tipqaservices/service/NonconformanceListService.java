@@ -55,6 +55,9 @@ public class NonconformanceListService {
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    private UtilService utilService;
+    
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
         String atRework = request.getAtRework();
         String businessUnit = request.getBusinessUnit();
@@ -139,9 +142,12 @@ public class NonconformanceListService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         //Filter those which doesn't have cause code
         for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
+            boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
             NcTypeHist ncType = ncTypeDAO.getNcTypeHistRecord(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
             if("T".equalsIgnoreCase(ncType.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(ncRecord.getNcWhoResp())){
-                ncRecords.add(ncRecord);
+                if ( hasSite ) {
+                    ncRecords.add(ncRecord);
+                }
             }else{
                 boolean hasCauseCode = false; 
                 List<NclineD> nclinesD =  nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), userInfo.getBusinessUnit());
@@ -166,7 +172,7 @@ public class NonconformanceListService {
                         }
                     }
                 }
-                if(hasCauseCode){
+                if ( hasCauseCode && hasSite ) {
                     ncRecords.add(ncRecord);
                 }
             }

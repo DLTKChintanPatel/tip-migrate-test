@@ -217,6 +217,9 @@ public class SourceInspectionService {
     @Autowired
     private RiPoLineShipmentDAO riPoLineShipmentDAO;
 
+    @Autowired
+    private UtilService utilService;
+    
     public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());      
@@ -224,30 +227,15 @@ public class SourceInspectionService {
         List<RiRecord> siResults = new ArrayList<>();
                 
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(userInfo.getLoginId(), userInfo.getBusinessUnit());
-        if(!acIdSupplierRel.isEmpty()){
-            List<String> acSupp = new ArrayList<>();
-            List<String> acSite = new ArrayList<>();
-            for(AcIdSupplierRel acIdSupp : acIdSupplierRel){
-                acSupp.add(acIdSupp.getSupplierNumber());
-                acSite.add(acIdSupp.getSiteCode());
-            }
-            for(int i=0; i<acSupp.size(); i++){
-                for(RiRecord results : tempSiResults){
-                    if((acSite.get(i).equals(results.getSiteCode())) && (acSupp.get(i).equals(results.getSupplier()))){
-                        //Filtering with export license
-                        if(!exportLicenseSvc.exportRestricted(results.getPartNumber() , "", Boolean.TRUE)){
-                            siResults.add(results); 
-                        }  
-                    }
-                }
-            }
-
-        }else{
+        
+        for(RiRecord results : tempSiResults){
+            boolean hasSite = utilService.hasSupplierSiteCodeAccess(results.getSupplier(), results.getSiteCode());
+            
             //Filtering with export license
-            for(RiRecord siRecord : tempSiResults){
-                if(!exportLicenseSvc.exportRestricted(siRecord.getPartNumber() , "", Boolean.TRUE)){
-                    siResults.add(siRecord);
-                }
+            if(!exportLicenseSvc.exportRestricted(results.getPartNumber() , "", Boolean.TRUE)){
+                if ( hasSite ) {
+                    siResults.add(results);
+                } 
             }
         }
         

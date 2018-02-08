@@ -200,6 +200,11 @@ public class NonconformanceListDAO extends BaseDAO {
     public List<NcSQMListDTO> getListNc(List<String> suppliers, String businessUnit, List<String> ncTypes, QueryOptionsDTO qOptions) {
 
         List<NcSQMListDTO> response = new ArrayList<>();
+        
+        if ( suppliers == null || suppliers.size() == 0 ) {
+            return response;
+        }
+        
         if (businessUnit != null && ncTypes != null) {
             StringBuilder sql = new StringBuilder(512);
             sql.append("SELECT DISTINCT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, \n");
@@ -214,9 +219,7 @@ public class NonconformanceListDAO extends BaseDAO {
             }
             sql.append("WHERE  (NONCONFORM.nc_status <> 'VD') AND (NONCONFORM.BUSINESS_UNIT =  :businessUnit ) \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
-            if (suppliers != null && !suppliers.isEmpty()) {
-                sql.append("AND (NONCONFORM.NC_SUPPLIER IN (:supplier )) \n");
-            }
+            sql.append("AND (NONCONFORM.NC_SUPPLIER IN (:supplier )) \n");
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);
                 sql.append("\n");

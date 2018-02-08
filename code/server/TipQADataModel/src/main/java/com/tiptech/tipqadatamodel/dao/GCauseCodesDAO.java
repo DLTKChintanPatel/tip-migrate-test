@@ -13,6 +13,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -44,6 +45,7 @@ public class GCauseCodesDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("caTrace","T"));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("causeCode"));
         List<GCauseCodes> CaCauseCodes = cr.list();   
         return CaCauseCodes;
       }
