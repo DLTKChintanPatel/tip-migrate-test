@@ -258,29 +258,35 @@ public class SupplierMasterService {
         
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
         QueryOptionsDTO qop = queryService.processQuery(req.getQueryType(), req.getConditions());
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qop);
-        
-        for(SupplierListResultDTO result : temp) {
-            if(userInfo.isSupplierLogin()) {
-                
-                if( (userInfo.getSuppliers() == null) ||
-                        (userInfo.getSuppliers() != null && !userInfo.getSuppliers().contains(result.getSupplier()))) {
+        if(userInfo.isSupplierLogin()) {
+                List supList = userInfo.getSuppliers();
+                if( supList == null ) {
                     throw new IllegalStateException("ERROR: Supplier login setup is incorrect.");
                 }
+                String sql = "AND G_VENDOR.V_NUMBER IN (:SM1)";
+                qop.getCriteria().add(sql);
+                qop.getLists().put("SM1", supList);
             }
-            if(result.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
-                result.setIsSupplierViewOnly(false);
-            } else {
-                result.setIsSupplierViewOnly(true);
-            } 
+        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(userInfo.getBusinessUnit(), buInfo, qop);
+        List<SupplierListResultDTO> supList = new ArrayList<>();
+        
+        for(SupplierListResultDTO result : temp) {
+            boolean hasSite = utilService.hasSupplierSiteCodeAccess(result.getSupplier(), result.getSiteCode());
+            if ( hasSite ) {
+                if(result.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+                    result.setIsSupplierViewOnly(false);
+                } else {
+                    result.setIsSupplierViewOnly(true);
+                } 
+                supList.add(result);
+            }
         }
 
         SupplierListResponseDTO response = new SupplierListResponseDTO();
         
-        response.setSupplierListResponseDTO(temp);
+        response.setSupplierListResponseDTO(supList);
         response.setBusinessUnit(userInfo.getBusinessUnit());
         response.setActivateSupplierBySiteCode(buInfo.getActivateSupplierBySiteCode());
-        
         
         return response;
     }
@@ -778,7 +784,7 @@ public class SupplierMasterService {
         return response;
     }
     
-    public SupplierSiteCodeListDTO getSupplierSiteCodes(SupplierSiteCodeRequestDTO request){
+    public SupplierSiteCodeListDTO getSupplierSiteCodes(SupplierSiteCodeRequestDTO request) {
         SupplierSiteCodeListDTO response = new SupplierSiteCodeListDTO();
         List<GVendorSites> supplierSites = gVendorSitesDAO.getVendorSites(request.getSupplierNumber(), request.getBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
@@ -922,7 +928,8 @@ public class SupplierMasterService {
     
         List<PartStatusSaveRequestDTO> partStatusRecords = req.getPartStatusRecords();
         List<PartStatusSaveResponseDTO> responseRecords = new ArrayList<PartStatusSaveResponseDTO>();
-            
+        
+        boolean haveFailure = false;
         SrPartNumberStatus partStatus = null;
         PartStatusSaveResponseDTO partStatusResponse = null;
         for (PartStatusSaveRequestDTO record : partStatusRecords) {
@@ -939,10 +946,15 @@ public class SupplierMasterService {
             }
             //
             partStatusResponse = this.createOrUpdatePartStatus(record); 
-
-           responseRecords.add(partStatusResponse);
+            if ( ! partStatusResponse.isIsSuccess() ) {
+                haveFailure = true;
+            }
+            responseRecords.add(partStatusResponse);
         }
         response.setPartStatusSaveResponseDTOList(responseRecords);
+        if ( haveFailure ) {
+            response.setMessage("Something Failed");
+        }
         return response;
     }
     

@@ -106,7 +106,8 @@ public class SpRIQuality extends SpRIRate {
         
         try {
             if ((!isNull(totalDefects)) && (totalDefects.compareTo(result) > 0) && (totalOpportunityCount.compareTo(result) > 0)) {
-                result = (totalDefects.divide(totalOpportunityCount, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                // we need to calc % to 2 decimal
+                result = (totalDefects.divide(totalOpportunityCount, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
             }
         }
         catch (ArithmeticException e) {

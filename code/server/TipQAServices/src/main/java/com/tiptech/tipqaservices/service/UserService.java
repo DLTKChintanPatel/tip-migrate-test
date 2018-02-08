@@ -473,6 +473,7 @@ public class UserService {
         List suppliers = new ArrayList();
         suppliers.addAll(userLoginResponseDTO.getSuppliers());
         userInfo.setSuppliers(suppliers);
+        userInfo.setSiteCodesBySupplierNum(userLoginResponseDTO.getSupplierSiteCodeMap());
     }
    
     //mob: Added logout to remove GAudit for a loginId

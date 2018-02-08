@@ -1,0 +1,68 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package com.tiptech.tipqadatamodel.dto;
+
+
+public class SupplierSearchDTO {
+    
+    private String supplier;
+    private String siteCode;
+    private String distributionGroup;
+    private String srCategory;
+    private String supplierType;
+    private String mrpStatus;
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getDistributionGroup() {
+        return distributionGroup;
+    }
+
+    public void setDistributionGroup(String distributionGroup) {
+        this.distributionGroup = distributionGroup;
+    }
+
+    public String getSrCategory() {
+        return srCategory;
+    }
+
+    public void setSrCategory(String srCategory) {
+        this.srCategory = srCategory;
+    }
+
+    public String getSupplierType() {
+        return supplierType;
+    }
+
+    public void setSupplierType(String supplierType) {
+        this.supplierType = supplierType;
+    }
+
+    public String getMrpStatus() {
+        return mrpStatus;
+    }
+
+    public void setMrpStatus(String mrpStatus) {
+        this.mrpStatus = mrpStatus;
+    }
+    
+    
+}

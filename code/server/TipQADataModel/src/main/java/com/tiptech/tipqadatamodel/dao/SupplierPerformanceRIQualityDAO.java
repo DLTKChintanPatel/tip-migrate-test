@@ -107,6 +107,9 @@ public class SupplierPerformanceRIQualityDAO {
         //if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
         //    sql.append(" AND (P.PURCHASE_TYPE IN (:PURCHASE_TYPES)) ");
         //}
+        
+        // Receiver must have evidence of quality to show up
+        sql.append(" and (R.QTY_ACCEPTED + R.QTY_REJECTED > 0)");
 
         sql.append("ORDER BY R.RECEIVER_NUM, R.SITE_CODE, R.PART_NUMBER, R.DATE_REC, R.DATE_COMPLETED ");
         

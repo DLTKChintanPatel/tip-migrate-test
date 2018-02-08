@@ -226,6 +226,9 @@ public class CorrectiveActionService {
     @Autowired
     private ApprovalGroupService approvalGroupService;
     
+    @Autowired
+    private UtilService utilService;
+    
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -338,16 +341,19 @@ public class CorrectiveActionService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         //Filter those which doesn't have cause code
         for(CAListResultDTO caRecord : caRecordsWithCauseCode){
+            boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
             CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
             if("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())){
-                caRecords.add(caRecord);
+                if ( hasSite ) {
+                    caRecords.add(caRecord);
+                }
             }else{
                 List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
                 boolean hasCauseCode = false; 
                 for(int i=0; i<calineCaCo.size() && !hasCauseCode; i++){
                     hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(calineCaCo.get(i).getCauseCode());
                 }
-                if(hasCauseCode){
+                if( hasCauseCode && hasSite ) {
                     caRecords.add(caRecord);
                 }
             }

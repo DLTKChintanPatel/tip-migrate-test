@@ -14,8 +14,7 @@ import org.apache.logging.log4j.Logger;
  */
 
 //Supplier Performance: RIDelivery
-public class SpRIDelivery extends SpRIRate {
-    
+public class SpRIDelivery extends SpRIRate {    
     final static Logger logger = LogManager.getLogger(SpRIDelivery.class);
     
     private SpDelivery deliveryPieces;
