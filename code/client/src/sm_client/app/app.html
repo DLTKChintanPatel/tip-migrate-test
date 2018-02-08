@@ -245,11 +245,7 @@
                         </ul> -->
                     </li>
                     <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}">
-                        <a ng-if="!vm.userData.isWebAdmin" ui-sref="app.auditprocess.auditlist">
-                            <i class="glyphicon glyphicon-edit"></i>
-                            <span class="title">{{vm.vari[0].AM}}</span>
-                        </a>
-                        <a ng-if="vm.userData.isWebAdmin" ui-sref="app.auditprocess.audittypelist">
+                        <a ui-sref="app.auditprocess.auditlist">
                             <i class="glyphicon glyphicon-edit"></i>
                             <span class="title">{{vm.vari[0].AM}}</span>
                         </a>
