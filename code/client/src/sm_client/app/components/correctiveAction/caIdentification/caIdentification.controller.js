@@ -456,6 +456,28 @@ class CaIdentificationController extends CorrectiveActionController {
                 drawRedBorder: false,
                 dataSourceName: "caRecord",
                 bindValue: "modLinkSn",
+            },
+            {
+                id: "whoModified",
+                elementType: "input",
+                displayLabelID: "REVISED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "caRecord",
+                bindValue: "whoModified",
+            },
+            {
+                id: "dateModified",
+                elementType: "input",
+                displayLabelID: "DATE_REVISED",
+                isVisible: true,
+                isReadOnly: true,
+                isRequired: false,
+                drawRedBorder: false,
+                dataSourceName: "caRecord",
+                bindValue: "dateModified",
             }
         ];
     }

@@ -473,6 +473,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.loadUILayout();
     }
 
+    forcedProcessCode(){
+        if(this.caIdentificationData.caTypes.forceProcessDis && this.lookUpUIElementById){
+            this.lookUpUIElementById["processCode"].isReadOnly = true;
+            this.caLineItem.processCode = this.caIdentificationData.caTypes.forceProcessDis;
+        }
+    }
+
     /**This function will update the properties in UI layout based on setup*/
     showHideFieldsBasedOnCaType(){
         let caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes : this.domain.getCaType();
@@ -545,7 +552,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     } else {
                         this.caDiscrepancyData.calineD = data.caLineDList;
                         this.caLineItem = this.getCALine(this.getLetterFromNumber(this.scope.currentNumber));
-                        this.updateViews();
+                        this.updateViewsSave();
                     }
                 });
         }
@@ -745,6 +752,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     updateViews(){
         $log.info('updateViews');
         this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        this.forcedProcessCode();
         this.formatDate();
         this.populateCodes();
         this.updateCategoryCodeDescription();
@@ -753,7 +761,22 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
         this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
         this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-        this.loadMemoTextForLetter();
+        this.loadMemoTextForLetter(this.caLineItem);
+        this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView);
+    }
+
+    updateViewsSave(){
+        $log.info('updateViews');
+        this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
+        this.forcedProcessCode();
+        this.formatDate();
+        this.populateCodes();
+        this.updateCategoryCodeDescription();
+        this.updateProcessCodeDescription();
+        this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
+        this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
+        this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
+        this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
         this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView);
     }
 
@@ -775,14 +798,14 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    loadMemoTextForLetter(){
+    loadMemoTextForLetter(caLineItem){
         let descriptionMemoReqDto = {
             moduleType: "CA",
             rStatus: "A",
-            mtsn: this.caLineItem.discrepMtsn,
+            mtsn: caLineItem.discrepMtsn,
             businessUnit: this.userData.businessUnit
         };
-
+    
         if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
             let deMemoText = this.domain.getMemoText(descriptionMemoReqDto.mtsn);
 
@@ -796,7 +819,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                     });
                 }
         } else {
-            this.caLineItem.descriptionText = '';
+            this.caLineItem.descriptionText = "";
+            this.domain.setMemoText(0, "");
         }
 
         let eraMemoReqDto = {
