@@ -32,6 +32,9 @@
            <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="saveSubtier" ng-click="vm.clickSave()">{{vm.vari[0].SAVE}}</button>
             </div>
+            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button"  ng-click="vm.cancelSubtierClick()">{{vm.vari[0].CANCEL}}</button>
+            </div>
         </div>
     </div>
 </div>
@@ -62,6 +65,10 @@
         </div>
     </div>
 </div>
+
+<!-- Supplier Find Form -->
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+
 
 <!-- CA Type Select -->
 <!-- <div class="modal" id="SmTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">

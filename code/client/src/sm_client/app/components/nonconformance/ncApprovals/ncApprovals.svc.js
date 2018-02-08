@@ -38,6 +38,14 @@ class ncApprovalsService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
+    getApprovalData(request){
+        return this.dataService.getApprovalData(request).then(result => result.data);
+    }
+
+    getNextStatusAssignTo(request){
+        return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
+    }
+
     getApprovalsGridColumns(lang){
         let columns = [
            {            

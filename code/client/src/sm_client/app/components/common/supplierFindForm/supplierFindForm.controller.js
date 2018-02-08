@@ -53,8 +53,16 @@ class SupplierFindFormController{
             mrpStatus: this.findForm.mrpStatus,
             mfgOnly: this.findForm.mfgOnly,
             parentSupplierId: this.findForm.parentSupplierId,
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            subtierType:null
         }
+
+        if(parentScope.name == "smAssociatedSubtiers"){
+            params.subtierType = "subtier";
+            params.mfgOnly = null;
+            params.certified = null;
+        }
+
         this.dataService.findSupplierList(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = data.data.message;
@@ -92,7 +100,7 @@ class SupplierFindFormController{
     }
 
     getSupplierListGridColumns(lang){
-        let columns = [
+        this.columns = [
             {
                 alignment: 'center',
                 dataField: 'supplierNumber',
@@ -104,6 +112,7 @@ class SupplierFindFormController{
                 caption: lang.NAME,
             },
             {
+                id:"subtierType",
                 alignment: 'center',
                 dataField: 'subtierType',
                 caption: lang.SM_SUPPLIER_TYPE,
@@ -140,7 +149,7 @@ class SupplierFindFormController{
             },
         ]
 
-        return columns;
+        return this.columns;
     }
 
     supplierGridClickOK(){

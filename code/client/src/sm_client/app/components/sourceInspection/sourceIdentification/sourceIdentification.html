@@ -1,6 +1,6 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SIIdentificationParentId" class="white-bk">
-        <div class="row">
+        <!-- <div class="row">
             <div class="col-sm-7">
                 <button class="btn btn-default" ng-click="">
                     <span class="glyphicon glyphicon-step-backward "></span>
@@ -15,7 +15,7 @@
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
             </div>
-        </div>
+        </div> -->
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
             <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -31,7 +31,7 @@
     </div>
     <div class="fixed-footer-button">
         <div class="div-display-inline">
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-show="vm.canInitiateRecord" ng-click="vm.initiateSI()">Initiate</button>
+            <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.recordIsViewOnly" ng-show="vm.canInitiateRecord" ng-click="vm.initiateSI()">Initiate</button>
         </div>
     </div>
 </div>

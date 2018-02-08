@@ -8,6 +8,7 @@ class SourceInspectionDomain {
         this.siResults = [];
         this.siAuth = {};
         this.vendorDetail = {};
+        this.shipmentList = {};
         this.siPoRecord = {};
         this.siPartRecord = {};
         this.siConfig = {};
@@ -209,6 +210,14 @@ class SourceInspectionDomain {
 
     getVendorDetail(){
         return this.vendorDetail;
+    }
+
+    setShipmentList(shipment) {
+        this.shipmentList = shipment;
+    } 
+
+    getShipmentList(){
+        return this.shipmentList;
     }
     
     setPORecord(poRecord) {
