@@ -3503,6 +3503,17 @@ public class NonconformanceService {
         
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformObj.getNcStatus().toUpperCase());
         NonconformanceStatus finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
+        
+        NcProcessToNextStatusResponseDTO approvalGroupCheck = new NcProcessToNextStatusResponseDTO();
+        AcIdsBum acIdsBumObj = businessUnitDAO.getAcIdsBum(req.getLoginId(), req.getBusinessUnit());
+        
+        if(finalStatus == NonconformanceStatus.WA){
+            approvalGroupCheck = checkForApprovalGrp(nonconformObj, acIdsBumObj, approvalGroupCheck, ncTypeHistObj, req); 
+            if(ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroupCheck.getApprovalGroups())|| approvalGroupCheck.getApprovalGroups().isEmpty())){
+                finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, finalStatus, ncPwadmin);
+            }
+        }
+        
   
         switch (finalStatus) {
             case SPR: 
