@@ -34,6 +34,10 @@ class ncCauseCorrectiveActionService {
         return this.dataService.getApprovalData(request).then(result => result.data);
     }
 
+    getNextStatusAssignTo(request){
+        return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
+    }
+
     getLoginIdGridColumns(lang){
         let columns = [
             {            

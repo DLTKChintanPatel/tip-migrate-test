@@ -1735,6 +1735,10 @@ class DataService {
         }
     }
 
+    reassignSi(params){
+        return this.doPut('Si/reassigSi', params);
+    }
+
     getInitiatedCritData(params){
             return this.doPut('Si/criteriaInitiate', params);
     }
@@ -2225,6 +2229,10 @@ class DataService {
 
     getSerialNumberRange(params) {
         return this.doPut('/getSerialNumberRange', params);
+    }
+
+    getNextStatusAssignTo(params){
+        return this.doPut('nc/getNextStatusAssignTo', params);
     }
 
     static factory($q, $http, restService) {

@@ -16,6 +16,8 @@ class SourceResultsController extends SourceInspectionController {
         this.userData = super.getUser().getUserData();
         this.siResultsData = this.domain.getDomainData();
         this.instructions = "";
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.defaultContacts = [];
         this.inpsectionImage = TRANSPARENT_IMAGE;
         this.sourceResultsGenericName = this.enums.SOURCE_INSPECTION_RESULT_GENERIC_NAME;
 
@@ -1923,6 +1925,9 @@ class SourceResultsController extends SourceInspectionController {
         this.defectCodes =  this.domain.getResultData().defectCodeList;
         this.operationStatus = this.domain.getResultData().gOperationStatusList;
         this.employeeSkills =  this.domain.getResultData().gSkillsToEmpList;
+        if(this.userData.restrictSupplier) {
+            this.getDefaultContacts();
+        }
     }
 
     getGridAndData() {
@@ -2180,7 +2185,7 @@ class SourceResultsController extends SourceInspectionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-      if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V"){
+        if((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V") || (this.siResultsData.riRecord.whoResp != this.userData.loginId)){
             this.setScreenViewOnly();
         }
     }
@@ -2202,6 +2207,80 @@ class SourceResultsController extends SourceInspectionController {
         wrapped.find("meta").remove();
         wrapped.find("title").remove();
         return wrapped.html();
+    }
+
+    getDefaultContacts() {
+        let selected = this.domain.getResultData();
+        let params = {
+            "supplier": selected.supplier,
+            "siteCode": selected.riRecord.siteCode,
+            "businessUnit": selected.businessUnit
+        }
+        this.dataService.getSupplierDefaultContacts(params).then(data =>{
+            if (data.data.message){
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                angular.element('#warningMess').modal('show');
+            } else {
+                if ( data.data.contactList.length > 0 ) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if ( data.data.contactList[1] ) {
+                        this.defaultContacts[1] = data.data.contactList[1];
+                    }
+                }
+            }
+        });
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    reassignSiPrompt() {
+        if ( !this.isNullOrEmpty(this.siResultsData.risn) && this.siResultsData.risn != 0 ) {
+            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                angular.element('#warningMess').modal('show');
+            } else {
+                angular.element('#reassignModel').modal('show');
+                openReassignModal(null, this, "SI");
+            }
+        } else {
+            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    reassignSi(toWho) {
+        if(!this.isNullOrEmpty(this.siResultsData.risn) && this.siResultsData.risn != 0) {
+            let params = {
+                risn: this.siResultsData.risn,
+                supplierNumber: this.siResultsData.supplier,
+                newSiWhoResp: toWho,
+                businessUnit: this.siResultsData.businessUnit,
+            }
+            this.dataService.reassignSi(params).then(data =>{
+                $log.info("reassignSi: " + data);
+                $log.info("message: " + data.data.message);
+                if(data.data.message){
+                    this.warningMessage = this.vari[0][data.data.message];
+                    angular.element('#warningMess').modal('show');
+                }
+                else{
+                    this.domain.siInitData.riRecord = data.data.siRecords;
+                    super.setHeaderInfo(data.data.siRecords, this.parentScope);
+                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.siRecords.whoResp;
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN
+            angular.element('#warningMess').modal('show');
+        }
+        
     }
 
 }

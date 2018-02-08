@@ -532,37 +532,52 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     processToNextNcStatus(){
-        if(this.ncType.dfltApprGrpWca && this.ncType.dfltApprGrpWca === this.ncType.dfltApprGrpWca.toLowerCase()){
-            this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWca;
-            this.processToNextStatus();
+        let params = {
+            ncsn: this.ncRecord.ncsn,
+            businessUnit: this.userData.businessUnit,
+            enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+            loginId: this.userData.loginId
         }
-        else if(this.ncType.dfltApprGrpWca){
-            let params ={
-                businessUnit: this.userData.businessUnit,
-                approvalGroup: this.ncType.dfltApprGrpWca
+        this.ncCaCoService.getNextStatusAssignTo(params).then(data => {
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            }else{
+                if(data.approvalGroup && data.approvalGroup.length > 0){
+                    this.nextStatusAssignee = data.approvalGroup;
+                    if(this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()){
+                        this.ncRecord.ncWhoResp = this.nextStatusAssignee;
+                        this.processToNextStatus();
+                    }else{
+                        params = {
+                            businessUnit: this.userData.businessUnit,
+                            approvalGroup: this.nextStatusAssignee
+                        };
+                        this.ncCaCoService.getApprovalData(params).
+                        then(data => {
+                            if(data.message){
+                                this.warningMessage = data.message;
+                                angular.element('#warningMess').modal('show');
+                            }
+                            else{
+                                this.loginIdGridData = data.loginIdList;
+                                if(this.loginIdGridData && this.loginIdGridData.length > 0){
+                                    this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                    angular.element('#loginIdModal').modal('show');
+                                }
+                                else{
+                                    this.ncRecord.ncWhoResp = data.approvalGroup
+                                    this.processToNextStatus();
+                                }
+                            }
+                        })
+                    }
+                }
+                else{
+                    this.processToNextStatus();
+                }
             }
-            this.ncCaCoService.getApprovalData(params).
-                then(data => {
-                    if(data.message){
-                        this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');
-                    }
-                    else{
-                        this.loginIdGridData = data.loginIdList;
-                        if(this.loginIdGridData && this.loginIdGridData.length > 0){
-                            this.loginIdGridConfig = this.getLoginIdGridConfig();
-                            angular.element('#loginIdModal').modal('show');
-                        }
-                        else{
-                            this.ncRecord.ncWhoResp = data.approvalGroup
-                            this.processToNextStatus();
-                        }
-                    }
-                })
-        }
-        else{
-            this.processToNextStatus();
-        }
+        })
     }
 
 
@@ -582,7 +597,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
-            loginId: this.userData.loginId
+            loginId: this.userData.loginId,
+            ncWhoResp: this.ncRecord.ncWhoResp
         }
         this.ncCaCoService.processToNextNcStatus(params)
             .then(data =>{

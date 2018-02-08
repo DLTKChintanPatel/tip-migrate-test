@@ -238,27 +238,6 @@ class SupplierQueryController extends SupplierMasterController {
         
     }
 
-    getSupplierQuery() {
-        let userData = this.dataService.getUser().getUserData();
-        var suppliers =  userData.suppliers;
-        var result = "";
-        for ( let supplier in suppliers ) {
-            let temp = supplier.replace(/'/g, "''");
-            result = result.length ? result + ", '" + temp + "'" : "'" + temp + "'" ;
-        }
-        let query = {
-            "queryName" : "defaultSupplier",
-            "queryCondition" : [{
-                    "columnValue": 2,
-                    "operationValue": 23,
-                    "criteriaValue": result
-                }
-            ]
-        };
-        return JSON.stringify(query);
-    }
-
-
     loadUILayout(){
         //let smType = this.smRecord.smType
         let params = {
