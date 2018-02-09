@@ -11,8 +11,8 @@ import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
-import com.tiptech.tipqadatamodel.dto.QueryTypeDTO;
-import com.tiptech.tipqadatamodel.util.QueryProcess;
+import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +26,9 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -104,46 +106,91 @@ public class QueryDAO {
         return response;
     }
     
-    public List<QOperation> getQueryOperations(Set<String> needed, String busUnit) throws Exception {
+    public List<QOperation> getQueryOps(Set<String> needed) throws Exception  {
         List<QOperation> response = new ArrayList<>();
-        // Iterate types needed
+        
         for ( String name : needed ) {
+            QOpGroup grp = getOpGroup(name);
+            if ( grp == null ) {
+                throw new NullPointerException("Operation Group not found");
+            }
             List<QOperation> temp = QueryDAO.opMap.get(name);
+            Session session = sessionFactory.getCurrentSession();
             if ( temp == null ) {
                 // get the op_group
-                QOpGroup grp = getOpGroup(name);
-                if ( grp == null ) {
-                    throw new NullPointerException("Operation Group not found");
-                }
-                Session session = sessionFactory.getCurrentSession();
-                if ( grp.getQuery() == null ) {
-                    Criteria cr = session.createCriteria(QOperation.class);
-                    cr.add(Restrictions.eq("qOpGroupName", name));
-                    temp = (List<QOperation>) cr.list();
-                    QueryDAO.opMap.put(name, temp);
-                } else {
-                    String sql = grp.getQuery();
-                    SQLQuery query = session.createSQLQuery(sql)
-                            .addScalar("KEY", StandardBasicTypes.LONG)
-                            .addScalar("VAL", StandardBasicTypes.STRING);
-                    if ( sql.contains(":businessUnit") ) {
-                        query.setParameter("businessUnit", busUnit);
-                    }
-                    List<Object[]> queryResponse = query.list();
-                    temp = new ArrayList<>();
-                    for ( Object[] line : queryResponse ) {
-                        QOperation nop = new QOperation();
-                        nop.setId(name + "-" + line[0].toString());
-                        nop.setDisplayKey((String)line[1]);
-                        nop.setqOpGroupName(name);
-                        nop.setTemplate(grp.getTemplate());
-                        nop.setValueType(grp.getValueType());
-                        nop.setValueAllowed(grp.getValueAllowed());
-                        temp.add(nop);
-                    }
-                }
+                Criteria cr = session.createCriteria(QOperation.class);
+                cr.add(Restrictions.eq("qOpGroupName", name));
+                temp = (List<QOperation>) cr.list();
+                QueryDAO.opMap.put(name, temp);
             }
             response.addAll(temp);
+        }
+        return response;
+    }
+    
+    public List<QueryOperationDTO> getQueryOperations(Set<String> needed, List<String> buList) throws Exception {
+        List<QueryOperationDTO> response = new ArrayList<>();
+        // Iterate types needed
+        for ( String name : needed ) {
+            QOpGroup grp = getOpGroup(name);
+            if ( grp == null ) {
+                throw new NullPointerException("Operation Group not found");
+            }
+            List<QOperation> temp = QueryDAO.opMap.get(name);
+            Session session = sessionFactory.getCurrentSession();
+            if ( temp == null ) {
+                // get the op_group
+                Criteria cr = session.createCriteria(QOperation.class);
+                cr.add(Restrictions.eq("qOpGroupName", name));
+                temp = (List<QOperation>) cr.list();
+                QueryDAO.opMap.put(name, temp);
+            }
+            
+            String sql = grp.getQuery();
+            List<QueryChoiceDTO> choices = null;
+            if ( sql != null ) {
+                NativeQuery query = session.createNativeQuery(sql)
+                        .addScalar("VAL", StandardBasicTypes.STRING);
+                if ( sql.contains(":businessUnit") ) {
+                    query.setParameter("businessUnit", buList.get(0));
+                }
+                if ( sql.contains(":buList") ) {
+                    query.setParameter("businessUnits", buList);
+                }
+                List<String> queryResponse = query.list();
+                choices = new ArrayList<>();
+                for ( String line : queryResponse ) {
+                    QueryChoiceDTO tmp = new QueryChoiceDTO();
+                    tmp.setId(line);
+                    tmp.setName("");
+                    choices.add(tmp);
+                }
+            } else {
+                sql = "SELECT Q_VALUE, DISPLAY_KEY FROM Q_CHOICE WHERE OP_ID = :opid ORDER BY Q_ORDER";
+            }
+            
+            // process list for choice items and convert to DTO
+            for ( QOperation q : temp ) {
+                QueryOperationDTO qop = new QueryOperationDTO();
+                BeanUtils.copyProperties(q, qop);
+                if ( qop.getValueType() != null && qop.getValueType().contains("choice") ) {
+                    if ( choices == null ) {
+                        NativeQuery query = session.createNativeQuery(sql);
+                        query.setParameter("opid", qop.getId());
+                        List<Object[]> queryResponse = query.list();
+                        choices = new ArrayList<>();
+                        for ( Object[] line : queryResponse ) {
+                            QueryChoiceDTO tmp = new QueryChoiceDTO();
+                            tmp.setId((String)line[0]);
+                            tmp.setName((String)line[1]);
+                            choices.add(tmp);
+                        }
+                        
+                    }
+                    qop.setChoices(choices);
+                }
+                response.add(qop);
+            }
         }
         return response;    
     }
@@ -276,24 +323,12 @@ public class QueryDAO {
     }
     
     public QOperation getOpById(String id) {
-        QOperation qop = null;
-        int idx = id.indexOf("-");
-        if ( idx > 0 ) {
-            String groupName = id.substring(0, idx);
-            QOpGroup og = getOpGroup(groupName);
-            qop = new QOperation();
-            qop.setId(id);
-            qop.setTemplate(og.getTemplate());
-            qop.setqOpGroupName(groupName);
-            qop.setValueAllowed(og.getValueAllowed());
-            qop.setValueType(og.getValueType());
-        } else {
+        QOperation qop = QueryDAO.allOps.get(id);
+        if ( qop == null ) {
+            loadStaticOps();
             qop = QueryDAO.allOps.get(id);
-            if ( qop == null ) {
-                loadStaticOps();
-                qop = QueryDAO.allOps.get(id);
-            }
         }
+        
         return qop;
     }
     

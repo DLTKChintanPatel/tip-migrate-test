@@ -240,27 +240,20 @@ public class SourceInspectionController {
     }
     
     @RequestMapping(value = "/Si/unlockLogout", method = RequestMethod.PUT)
-    public @ResponseBody SaveSourceInspectionRowRequestDTO siInspectionUnlockLogout(@RequestBody SiIdentificationRequestDTO aRequest, HttpServletRequest request) {
-        SaveSourceInspectionRowRequestDTO response = null;
+    public @ResponseBody RecordLockingResponseDTO siInspectionUnlockLogout(@RequestBody SiIdentificationRequestDTO aRequest, HttpServletRequest request) {
+        RecordLockingResponseDTO response = null;
         try {
+            response = unlockSiInspection(aRequest);
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
             userLoginRequestDTO.setLoginId(aRequest.getWhoModified());
             userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
             userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }        
-        
-        try {
-            recordLockingService.unLockRecord(aRequest.getRisn(), "RI", aRequest.getWhoModified(), aRequest.getBusinessUnit());
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        } 
-        
         return response;   
     }
     

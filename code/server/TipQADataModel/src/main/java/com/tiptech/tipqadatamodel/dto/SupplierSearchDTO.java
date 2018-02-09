@@ -10,11 +10,14 @@ package com.tiptech.tipqadatamodel.dto;
 public class SupplierSearchDTO {
     
     private String supplier;
+    private String supplierName;
     private String siteCode;
     private String distributionGroup;
     private String srCategory;
     private String supplierType;
     private String mrpStatus;
+    private String businessUnit;
+    private boolean useForPrinting;
 
     public String getSupplier() {
         return supplier;
@@ -22,6 +25,14 @@ public class SupplierSearchDTO {
 
     public void setSupplier(String supplier) {
         this.supplier = supplier;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
     }
 
     public String getSiteCode() {
@@ -62,6 +73,22 @@ public class SupplierSearchDTO {
 
     public void setMrpStatus(String mrpStatus) {
         this.mrpStatus = mrpStatus;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public boolean isUseForPrinting() {
+        return useForPrinting;
+    }
+
+    public void setUseForPrinting(boolean useForPrinting) {
+        this.useForPrinting = useForPrinting;
     }
     
     

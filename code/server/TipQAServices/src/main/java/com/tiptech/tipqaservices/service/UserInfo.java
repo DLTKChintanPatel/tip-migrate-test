@@ -43,6 +43,7 @@ public class UserInfo implements Serializable {
     private List suppliers;
     private boolean supplierLogin;
     private Map<String, Set<String>> siteCodesBySupplierNum;
+    private byte[] reportHeaderImage;
 
     final static Logger logger = LogManager.getLogger(UserInfo.class);
     
@@ -193,7 +194,15 @@ public class UserInfo implements Serializable {
     public void setSiteCodesBySupplierNum(Map<String, Set<String>> siteCodesBySupplierNum) {
         this.siteCodesBySupplierNum = siteCodesBySupplierNum;
     }
-   
+
+    public byte[] getReportHeaderImage() {
+        return reportHeaderImage;
+    }
+
+    public void setReportHeaderImage(byte[] reportHeaderImage) {
+        this.reportHeaderImage = reportHeaderImage;
+    }
+
     @Override
     public String toString() {
         return "UserInfo{" + "isAuthenticated=" + isAuthenticated + ", businessUnit=" + businessUnit + ", masterBusinessUnit=" + masterBusinessUnit + ", restrictCustomer=" + restrictCustomer + ", restrictSupplier=" + restrictSupplier + ", restrictSupplierSite=" + restrictSupplierSite + ", activateSupplierBySiteCode=" + activateSupplierBySiteCode + ", loginId=" + loginId + ", lastName=" + lastName + ", firstName=" + firstName + ", securityGroups=" + securityGroups + ", menuAccessMap=" + ", allowDenyMap=" + ", deptResp=" + deptResp + ", consolidatedSecurityGroup=" + ", suppliers=" + suppliers + '}';

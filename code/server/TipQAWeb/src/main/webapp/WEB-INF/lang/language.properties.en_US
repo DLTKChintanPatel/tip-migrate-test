@@ -1246,9 +1246,9 @@ SM_LAST_RECEIPT = Last Receipt
 SM_BUSINESS_CODE = Business Code
 SM_LABOR_TYPE = Labor Type
 MRP_IS_BLANK = is blank
-MRP_A = equals A
-MRP_D = equals D
-MRP_U = equals U
+MRP_A = A
+MRP_D = D
+MRP_U = U
 
 #smGeneral.html
 SM_PARENT_SUPPLIER_ID = Parent Supplier ID
