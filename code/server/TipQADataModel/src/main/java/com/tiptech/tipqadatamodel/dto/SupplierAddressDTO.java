@@ -24,6 +24,7 @@ public class SupplierAddressDTO {
     private String city;
     private String state;
     private String zip;
+    private String destinationEmail;
 
     public String getSupplier() {
         return supplier;
@@ -127,6 +128,14 @@ public class SupplierAddressDTO {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public String getDestinationEmail() {
+        return destinationEmail;
+    }
+
+    public void setDestinationEmail(String destinationEmail) {
+        this.destinationEmail = destinationEmail;
     }
     
     @Override
