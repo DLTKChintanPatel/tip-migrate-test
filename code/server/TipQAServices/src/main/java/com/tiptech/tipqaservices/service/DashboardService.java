@@ -477,7 +477,7 @@ public class DashboardService {
                 if ( op.getId().contains("-") ) {
                     Set<String> opNeeded = new HashSet<>();
                     opNeeded.add(opGroup);
-                    List<QOperation> opList = queryDAO.getQueryOperations(opNeeded, busUnit);
+                    List<QOperation> opList = queryDAO.getQueryOps(opNeeded);
                     for ( QOperation qop : opList ) {
                         if ( qop.getId().equals(op.getId()) ) {
                             value = new ArrayList<String>();
