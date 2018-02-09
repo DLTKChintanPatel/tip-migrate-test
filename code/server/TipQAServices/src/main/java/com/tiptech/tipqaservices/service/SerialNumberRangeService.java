@@ -27,17 +27,20 @@ public class SerialNumberRangeService {
         messageCode = 0;
         messageText = "";
 
-        List<String> serials;
+        List<String> serials = null;
         SerialNumberRangeResponseDTO responseDTO = new SerialNumberRangeResponseDTO();
 
-
-        if (StringHelper.isNullorEmpty(requestDTO.getSerialPattern())) {
-            serials = getSerialNoPattern(requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
+        if (StringHelper.isNullorEmpty(requestDTO.getStartingSerial()) && StringHelper.isNullorEmpty(requestDTO.getEndingSerial())) {
+            isSuccessful = false;
         } else {
-            serials = getSerialWithPattern(requestDTO.getSerialPattern(), requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
+            if (StringHelper.isNullorEmpty(requestDTO.getSerialPattern())) {
+                serials = getSerialNoPattern(requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
+            } else {
+                serials = getSerialWithPattern(requestDTO.getSerialPattern(), requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
+            }
         }
 
-        if (isSuccessful){
+        if (isSuccessful) {
             responseDTO.setSerialNumbers(serials);
         } else {
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
