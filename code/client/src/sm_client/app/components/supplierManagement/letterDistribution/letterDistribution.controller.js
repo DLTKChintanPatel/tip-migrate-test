@@ -250,10 +250,23 @@ class LetterDistributionController extends SupplierManagementController{
 
     supplierFindFormGridClickOK(supplierRowData){
         this.supplier = supplierRowData.supplierNumber
+        this.updateSiteCode();
     }
 
     validateSupplierAndGetSiteCodes(){
         $log.info("validateSupplierAndGetSiteCodes");
+    }
+
+    updateSiteCode(){
+        if(this.supplier){
+            let params ={ 
+                businessUnit: this.userData.businessUnit,
+                supplier: this.supplier
+            }
+            this.letterDistributionService.getSupplierSites(params).then(data=>{
+                this.siteCodeList = data.siteCodeList;
+            })
+        }
     }
 }
 

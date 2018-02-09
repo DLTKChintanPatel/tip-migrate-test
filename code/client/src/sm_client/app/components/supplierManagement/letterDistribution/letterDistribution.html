@@ -106,15 +106,21 @@
             <div class="col-sm-2">
                 <label for="supplier" style="float:right">{{vm.vari[0].SUPPLIER}}</label>
             </div>
-            <div class="col-sm-5">
-                <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier"  ng-disabled="vm.isLetterDisViewOnly"><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+            <div class="col-sm-4">
+                <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier"  ng-disabled="vm.isLetterDisViewOnly" ng-blur="vm.updateSiteCode()"><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+            </div>
+            <div class="col-sm-2" ng-if="vm.reportOption == 'siteCode'">
+                <label for="siteCode" style="float:right">{{vm.vari[0].SITE_CODE}}</label>
+            </div>
+            <div class="col-sm-4" ng-if="vm.reportOption == 'siteCode'">
+                <select type="text" class="form-control input-sm" id="siteCode" ng-model="vm.siteCode" ng-options="item for item in vm.siteCodeList"  ng-disabled="vm.isLetterDisViewOnly"></select>
             </div>
         </div>
         <div class="col-sm-12">
             <div class="col-sm-2">
                 <label for="supplierType" style="float:right">{{vm.vari[0].SUPPLIER_TYPE}}</label>
             </div>
-            <div class="col-sm-5">
+            <div class="col-sm-4">
                 <select type="text" class="form-control input-sm" id="supplierType" ng-model="vm.supplierType" ng-options="item as item.vendorTypeDesc for item in vm.supplierTypeList"  ng-disabled="vm.isLetterDisViewOnly"></select>
             </div>
         </div>
@@ -138,7 +144,7 @@
             <div class="col-sm-2">
                 <label for="srCategory" style="float:right">{{vm.vari[0].SM_SR_CATEGORY}}</label>
             </div>
-            <div class="col-sm-7">
+            <div class="col-sm-4">
                 <select type="text" class="form-control input-sm" id="srCategory" ng-model="vm.srCategory" ng-options="item as item.srCategory for item in vm.srCategoryList"  ng-disabled="vm.isLetterDisViewOnly"></select>
             </div>
         </div>
