@@ -134,7 +134,7 @@ public class SupplierAddressDTO {
         StringBuilder address = new StringBuilder();
         address.append("Supplier:\n");
         address.append(this.supplierName).append(" - ").append(this.supplier).append("\n");
-        if(!StringHelper.isNullorEmpty(this.siteCode)){
+        if(!StringHelper.isNullorEmpty(this.siteCode) && !this.siteCode.equals("N/A")){
             address.append("Supplier Site :\n");
             address.append(this.siteCode).append("\n");
         }
