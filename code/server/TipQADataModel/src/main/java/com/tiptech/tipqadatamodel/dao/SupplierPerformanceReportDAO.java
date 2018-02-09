@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.dto.SupplierAddressDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -32,9 +33,43 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
+    public SupplierAddressDTO getSupplierAddressForReport(SupplierSearchDTO vendorData){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT V.V_NUMBER, V.V_NAME, VS.ADD1, VS.ADD2, VS.ADD3, VS.ADD4, VS.ADD5, VS.ADD6, VS.CITY, VS.STATE, VS.ZIP\n" +
+                    "FROM G_VENDOR V\n" +
+                    "LEFT JOIN G_VENDOR_SITES VS\n" +
+                    "  ON VS.V_NUMBER = V.V_NUMBER\n" +
+                    "  AND VS.BUSINESS_UNIT = V.BUSINESS_UNIT\n" +
+                    "WHERE \n" +
+                    "  V.V_NUMBER = :SUPPLIER AND\n" +
+                    "  VS.USE_FOR_REPORTS = 'T'\n" +
+                    "  AND V.BUSINESS_UNIT = :BUSINESS_UNIT");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("SUPPLIER", vendorData.getSupplier());
+        query.setParameter("BUSINESS_UNIT", vendorData.getBusinessUnit());
+        List<Object[]> qryResponseList = query.list();
+        SupplierAddressDTO dto = null;
+        if(qryResponseList != null && qryResponseList.size() != 0){
+            dto = new SupplierAddressDTO();
+            dto.setSupplier((String)qryResponseList.get(0)[0]);
+            dto.setSupplierName((String)qryResponseList.get(0)[1]);
+            dto.setAdd1((String)qryResponseList.get(0)[2]);
+            dto.setAdd2((String)qryResponseList.get(0)[3]);
+            dto.setAdd3((String)qryResponseList.get(0)[4]);
+            dto.setAdd4((String)qryResponseList.get(0)[5]);
+            dto.setAdd5((String)qryResponseList.get(0)[6]);
+            dto.setAdd6((String)qryResponseList.get(0)[7]);
+            dto.setCity((String)qryResponseList.get(0)[8]);
+            dto.setState((String)qryResponseList.get(0)[9]);
+            dto.setZip((String)qryResponseList.get(0)[10]);
+        }
+        return dto;
+    }
+            
     public List<SupplierSearchDTO> getSupplierSiteList(SupplierLetterDistributionRequestDTO request){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT V.V_NUMBER, V.V_STATUS, V.SR_CATEGORY, V.V_TYPE, VS.SITE_CODE, VRS.LETTER_GROUP ");
+        sql.append("SELECT V.V_NUMBER, V.V_STATUS, V.SR_CATEGORY, V.V_TYPE, VS.SITE_CODE, VRS.LETTER_GROUP, V.V_NAME, V.BUSINESS_UNIT ");
         sql.append(" FROM G_VENDOR V ");
         sql.append(" LEFT JOIN G_VENDOR_SITES VS ");
         sql.append("    ON VS.V_NUMBER = V.V_NUMBER ");
@@ -63,10 +98,10 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             sql.append("    and V.SR_CATEGORY = :SR_CATEGORY ");
         }
         if (!StringHelper.isNullorEmpty(request.getSupplierType())) {
-            sql.append("    AND V.V_TYPE = :SUPPLIER_TYPE");
+            sql.append("    AND V.V_TYPE = :SUPPLIER_TYPE ");
         }
         if (!StringHelper.isNullorEmpty(request.getMrpStatus())) {
-            sql.append("    AND V.V_STATUS = :MRP_STATUS");
+            sql.append("    AND V.V_STATUS = :MRP_STATUS ");
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -101,6 +136,8 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             dto.setSupplierType((String)qryResponse[3]);
             dto.setSiteCode((String)qryResponse[4]);
             dto.setDistributionGroup((String)qryResponse[5]);
+            dto.setSupplierName((String)qryResponse[6]);
+            dto.setBusinessUnit((String)qryResponse[7]);
             response.add(dto); 
         }
         return response;
