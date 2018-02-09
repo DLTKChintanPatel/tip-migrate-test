@@ -36,7 +36,7 @@ class DataManagerService {
                 allowFiltering: false,
                 allowSorting: false,
                 cellTemplate: function (container, options) {
-                    if (options && options.data && options.data.rStatus === 'Y') {
+                    if (options && options.data && options.data.rStatus === 'A') {
                         $('<i class="fa fa-trash action-icon"></i>').appendTo(container);
                     } else {
                         $('<div class="deactivated-dataset"></div>').appendTo(container);
@@ -44,24 +44,30 @@ class DataManagerService {
                 },
                 caption: lang.DELETE
             },
-           {            
+           {
                alignment: 'left',
                dataField: 'description',
                caption: lang.DATASET_NAME,
                allowSorting: true,
                sortOrder: 'asc'
            },
-           {            
+           {
                alignment: 'left',
                dataField: 'scheduleValue',
                allowFiltering: false,
                caption: lang.UPDATE_FREQUENCY
-           }, 
+           },
            {
                alignment: 'left',
                dataField: 'lastModified',
                allowFiltering: false,
                caption: lang.DATE_MODIFIED
+           },
+           {
+               alignment: 'left',
+               dataField: 'whoModified',
+               allowFiltering: false,
+               caption: lang.WHO_MODIFIED
            }
        ];
        return columns;

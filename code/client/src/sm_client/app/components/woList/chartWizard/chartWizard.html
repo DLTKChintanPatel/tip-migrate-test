@@ -7,16 +7,16 @@
         </div>
     </div>
     <br/>
-    <tipgrid 
-        gridcontainer= "vm.chartWizardGridContainer" 
-        gridconfig= "vm.chartWizardGridConfig" 
-        results= "vm.chartWizardGridData" 
+    <tipgrid
+        gridcontainer= "vm.chartWizardGridContainer"
+        gridconfig= "vm.chartWizardGridConfig"
+        results= "vm.chartWizardGridData"
         stategenericname= "vm.chartWizardConfigGenericName"
         lang= "vm.vari[0]"
         securitygroups= "vm.securityGroups"
         pagescope= "vm">
     </tipgrid>
-    
+
 <div class="modal" id="AddChartWizardModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -42,7 +42,7 @@
                 <form class="chartDetails">
                     <div class="form-group col-md-4">
                         <label for="datasetName" class="label-block"> {{ vm.vari[0].CHART_NAME }} </label>
-                        <input type="text" class="form-control" ng-model="vm.addChart.chartName">
+                        <input type="text" class="form-control" ng-model="vm.addChart.chartName" ng-change="vm.chartModified()">
                     </div>
                     <div class="form-group col-md-4">
                             <label for="dataSource" class="label-block"> {{ vm.vari[0].CHART_TYPE }} </label>
@@ -65,20 +65,20 @@
                 <form class="chartDetails">
                     <div class="form-group col-md-4 ">
                         <label for="yAxis" class="label-block"> {{ vm.vari[0].Y_AXIS }} </label>
-                        <select class="form-control" ng-model="vm.addChart.yAxis" ng-options="option.id as vm.vari[0][option.displayKey] for option in vm.fieldsForYAxisDropDown"></select>
+                        <select class="form-control" ng-model="vm.addChart.yAxis" ng-options="option.id as vm.vari[0][option.displayKey] for option in vm.fieldsForYAxisDropDown" ng-change="vm.chartModified()"></select>
                     </div>
                     <div class="form-group col-md-offset-8"></div>
                 </form>
-                
+
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUpdateChart();">{{ vm.vari[0].SAVE }}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUpdateChart()" ng-disabled="!vm.canSaveChart">{{ vm.vari[0].SAVE }}</button>
             </div>
         </div>
     </div>
 </div>
-    
+
 <div class="modal" id="DeleteChartModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -91,7 +91,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateChart();">{{ vm.vari[0].DELETE}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateChart()">{{ vm.vari[0].DELETE}}</button>
                 <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
