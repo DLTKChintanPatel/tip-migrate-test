@@ -41,6 +41,7 @@ class SourceListController extends SourceInspectionController {
         this.internalContact = null;
         this.Gmanufacturer = [];
         this.InspQtyError = false;
+        this.minusQty = false;
         this.results = null;
         this.siListGridData = [];
         if(this.domain.getSIAuth()){
@@ -147,8 +148,6 @@ class SourceListController extends SourceInspectionController {
                 this.domain.setSIAuth(this.riPwadmin);
                 this.psPwadmin = data.data.psPwadmin;
                 this.domain.setPsPwadmin(this.psPwadmin);
-                this.siSetup = data.data.riSetup;
-                this.domain.setSiSetup(this.siSetup);
                 if(this.siListGridData){
                     this.domain.setSIList(this.siListGridData);
                 }
@@ -260,7 +259,7 @@ class SourceListController extends SourceInspectionController {
                     if(this.siPoRecord.partRevision){
                         this.siPoPartRevision = this.siPoRecord.partRevision;
                     }else{
-                        this.siPoPartRevision = this.siSetup.substPartRev;
+                        this.siPoPartRevision = this.siConfigData.substPartRev;
                     }
                     
                     this.internalContact = this.userData.loginId;
@@ -323,6 +322,7 @@ class SourceListController extends SourceInspectionController {
         this.countPOQty();
         this.invalidInput = false;
         this.InspQtyError = false;
+        this.minusQty = false;
         this.zeroQty = false;   
         this.inspectionQty = this.shipmentQty;
         this.availableQty = this.inspectionQty - this.createdQty;
@@ -336,9 +336,11 @@ class SourceListController extends SourceInspectionController {
         if(this.availableQty < 0){
             this.zeroQty = true;
             this.invalidInput = true;
-        }
-        if(inspQty > this.availableQty){
+        }else if(inspQty > this.availableQty){
             this.InspQtyError = true;
+            this.invalidInput = true;
+        }else if(inspQty < 0){
+            this.minusQty = true;
             this.invalidInput = true;
         }
     }
@@ -448,6 +450,7 @@ class SourceListController extends SourceInspectionController {
             this.siPartTraceBySerialNumber = null;
             this.internalContact = null;
             this.InspQtyError = false;
+            this.minusQty = false;
             this.zeroQty = false;
             this.Gmanufacturer = [];
             this.invalidPO = false;

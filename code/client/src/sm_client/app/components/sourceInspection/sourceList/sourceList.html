@@ -147,6 +147,9 @@
                                     <div ng-show="vm.InspQtyError" class="alert alert-danger">
                                     <strong>{{vm.vari[0].INSPQTY_NOT_GT}} {{vm.availableQty}}.</strong>
                                     </div>
+                                    <div ng-show="vm.minusQty" class="alert alert-danger">
+                                        <strong>{{vm.vari[0].INSPQTY_NOT_LT}}</strong>
+                                    </div>
                                     <div ng-show="vm.zeroQty" class="alert alert-danger">
                                     <strong>{{vm.vari[0].QTY_NOT_AVAILABLE_FOR_INSP}}.</strong>
                                     </div>
