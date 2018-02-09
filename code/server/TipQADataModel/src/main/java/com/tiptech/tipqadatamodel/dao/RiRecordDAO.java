@@ -39,6 +39,11 @@ public class RiRecordDAO extends BaseDAO{
     public  List<RiRecord> querySiRecords(List<String> suppliers, String businessUnit, QueryOptionsDTO qOptions) {
         List<RiRecord> siRecords;
         
+        if ( suppliers == null || suppliers.size() == 0 ) {
+            siRecords = new ArrayList<>();
+            return siRecords;
+        }
+        
         StringBuffer sb = new StringBuffer(8192);
         sb.append("SELECT DISTINCT RI_RECORD.* \n");  // 0-2
         sb.append("FROM RI_RECORD \n");
@@ -49,9 +54,7 @@ public class RiRecordDAO extends BaseDAO{
         sb.append("WHERE RI_RECORD.BUSINESS_UNIT = :busUnit \n");
         sb.append("AND RI_RECORD.INSP_ORIGIN = 'S' \n");
         sb.append("AND RI_RECORD.R_STATUS = 'A' \n");
-        if ((suppliers != null) && !suppliers.isEmpty()){
-          sb.append("AND RI_RECORD.SUPPLIER in (:supplier) \n");
-        }
+        sb.append("AND RI_RECORD.SUPPLIER in (:supplier) \n");
         for ( String crit : qOptions.getCriteria() ) {
             sb.append(crit);
             sb.append("\n");
@@ -93,7 +96,18 @@ public class RiRecordDAO extends BaseDAO{
      } 
       return siRecords;
     }
-     
+    
+    public  List<RiRecord> getSiRecordsbyPo(String poNumber){
+      List<RiRecord> siRecords = new ArrayList<>();
+      if (poNumber != null) {
+      Session session = sessionFactory.getCurrentSession();
+      Criteria cr = session.createCriteria(RiRecord.class);
+      cr.add(Restrictions.eq("poNumber", poNumber));
+      siRecords = (List<RiRecord>)cr.list();
+     } 
+      return siRecords;
+    }
+    
     public  RiRecord getSiRecordByRisn(long risn,String businessUnit,String supplier){
       Session session = sessionFactory.getCurrentSession();
       Criteria cr = session.createCriteria(RiRecord.class);

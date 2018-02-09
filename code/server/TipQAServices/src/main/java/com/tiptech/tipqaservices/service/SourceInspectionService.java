@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.domain.PsPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
@@ -216,6 +217,9 @@ public class SourceInspectionService {
     @Autowired
     private RiPoLineShipmentDAO riPoLineShipmentDAO;
 
+    @Autowired
+    private UtilService utilService;
+    
     public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());      
@@ -223,36 +227,26 @@ public class SourceInspectionService {
         List<RiRecord> siResults = new ArrayList<>();
                 
         List<AcIdSupplierRel> acIdSupplierRel = securityDAO.getAcidSupplierRel(userInfo.getLoginId(), userInfo.getBusinessUnit());
-        if(!acIdSupplierRel.isEmpty()){
-            List<String> acSupp = new ArrayList<>();
-            List<String> acSite = new ArrayList<>();
-            for(AcIdSupplierRel acIdSupp : acIdSupplierRel){
-                acSupp.add(acIdSupp.getSupplierNumber());
-                acSite.add(acIdSupp.getSiteCode());
-            }
-            for(int i=0; i<acSupp.size(); i++){
-                for(RiRecord results : tempSiResults){
-                    if((acSite.get(i).equals(results.getSiteCode())) && (acSupp.get(i).equals(results.getSupplier()))){
-                        //Filtering with export license
-                        if(!exportLicenseSvc.exportRestricted(results.getPartNumber() , "", Boolean.TRUE)){
-                            siResults.add(results); 
-                        }  
-                    }
-                }
-            }
-
-        }else{
+        
+        for(RiRecord results : tempSiResults){
+            boolean hasSite = utilService.hasSupplierSiteCodeAccess(results.getSupplier(), results.getSiteCode());
+            
             //Filtering with export license
-            for(RiRecord siRecord : tempSiResults){
-                if(!exportLicenseSvc.exportRestricted(siRecord.getPartNumber() , "", Boolean.TRUE)){
-                    siResults.add(siRecord);
-                }
+            if(!exportLicenseSvc.exportRestricted(results.getPartNumber() , "", Boolean.TRUE)){
+                if ( hasSite ) {
+                    siResults.add(results);
+                } 
             }
         }
         
-        //Set Pwadmin object for SI in response
+        //Set RiPwadmin object for SI in response
         RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
+        //Set PsPwadmin object for SI in response
+        PsPwadmin psPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), PsPwadmin.class);
+        RiSetup siConfig = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
+        response.setRiSetup(siConfig);
         response.setRiPwadmin(riPwadmin);
+        response.setPsPwadmin(psPwadmin);
         response.setSiRecords(siResults);
         return response;
     }
@@ -350,13 +344,19 @@ public class SourceInspectionService {
             GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
             response.setSiPartRecord(siItem);
         }
+        List<RiRecord> SiResults = riRecordDAO.getSiRecordsbyPo(request.getPoNumber());
         
+        int createdQty = 0;
+        for(RiRecord siRecordList : SiResults){
+            createdQty = createdQty + (siRecordList.getLotQty().intValue());
+        }
         List<RiPoLineShipment> shipments = riPoLineShipmentDAO.getSiShipmentsForPO(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getReleaseNum());
                 
         GVendorSites vendorDetails = gVendorSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getSiteCode(), request.getSupplier());
         response.setVendorDetails(vendorDetails);
         response.setSiRecord(siRecord);
         response.setShipmentList(shipments);
+        response.setCreatedQty(createdQty);
         return response;
     }
 

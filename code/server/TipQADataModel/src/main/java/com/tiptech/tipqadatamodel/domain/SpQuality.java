@@ -59,7 +59,8 @@ public class SpQuality {
                     tmpQty = tmpQty.add(qtyRejected);
                 }
                 if ((qtyAccepted.compareTo(BigDecimal.ZERO) > 0) && (tmpQty.compareTo(BigDecimal.ZERO) > 0) ) {
-                    result = (qtyAccepted.divide(tmpQty, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                    // we need to calc % to 2 decimal
+                    result = (qtyAccepted.divide(tmpQty, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
                 }
             }
         }

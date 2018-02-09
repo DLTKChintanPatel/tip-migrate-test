@@ -21,6 +21,7 @@ public class SiRecordsResponseDTO extends BaseDTO {
     private GItemMaster siPartRecord;
     private GVendorSites vendorDetails;
     private List<RiPoLineShipment> shipmentList;
+    private int createdQty;
 
     public GVendorSites getVendorDetails() {
         return vendorDetails;
@@ -53,6 +54,12 @@ public class SiRecordsResponseDTO extends BaseDTO {
     public void setShipmentList(List<RiPoLineShipment> shipmentList) {
         this.shipmentList = shipmentList;
     }
-    
-    
+
+    public int getCreatedQty() {
+        return createdQty;
+    }
+
+    public void setCreatedQty(int createdQty) {
+        this.createdQty = createdQty;
+    }
 }

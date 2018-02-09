@@ -734,7 +734,7 @@ public class SupplierPerformanceService {
         else if (daysDiff < 0) {  //early
             deviation = daysDiff + earlyShipDays;
             if (deviation < 0) {
-                delivery.setDaysEarly(new BigDecimal(deviation));
+                delivery.setDaysEarly(new BigDecimal(deviation*-1));  // needs to be a positive number
             }
             if (rateMethod.equalsIgnoreCase("scale")) {
                 SrBaseScale srScale = srBaseScales.stream().filter(scale ->

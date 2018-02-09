@@ -105,6 +105,7 @@ import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -225,6 +226,9 @@ public class CorrectiveActionService {
     @Autowired
     private ApprovalGroupService approvalGroupService;
     
+    @Autowired
+    private UtilService utilService;
+    
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
 //        RecordStatus recordStatus = null;
@@ -337,16 +341,19 @@ public class CorrectiveActionService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         //Filter those which doesn't have cause code
         for(CAListResultDTO caRecord : caRecordsWithCauseCode){
+            boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
             CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
             if("T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(caRecord.getCaWhoResp())){
-                caRecords.add(caRecord);
+                if ( hasSite ) {
+                    caRecords.add(caRecord);
+                }
             }else{
                 List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
                 boolean hasCauseCode = false; 
                 for(int i=0; i<calineCaCo.size() && !hasCauseCode; i++){
                     hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(calineCaCo.get(i).getCauseCode());
                 }
-                if(hasCauseCode){
+                if( hasCauseCode && hasSite ) {
                     caRecords.add(caRecord);
                 }
             }
@@ -707,7 +714,10 @@ public class CorrectiveActionService {
             caRecord.setCaInspector(req.getLoginId());
             caRecord.setCaFlwOk("F");
             caRecord.setPopupCompleteFlw("F");
-            
+            if(!isNull(caType.getDfltRespDays())){
+                caRecord.setCaDateReq(dateUtils.addOrSubtractBusinessDays(dateUtils.getCurrentDBDate(),caType.getDfltRespDays().intValue()));
+            }
+
             //Set next escalation date
             if(caType.getEscNotifyNew() != null){
                 caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit()));
@@ -1094,7 +1104,7 @@ public class CorrectiveActionService {
                 setDefaultValuesCalineCls(calineClsUpdate);
             } else {
                 updatesCalineCls.setRevision(fetchedCalineCls.getRevision());
-                String[] excludedProperties = {"calineClsPk", "revision", "closureComment", "isTextRevised", "isAttachmentRevised"};
+                String[] excludedProperties = {"calineClsPk", "revision", "closureComment", "isTextRevised", "isAttachmentRevised", "revisedDate"};
                 canSave = PropertyHelper.isModified(fetchedCalineCls, updatesCalineCls, false, excludedProperties) || 
                         ("T".equalsIgnoreCase(calineCls.getIsTextRevised())) ||
                         ("T".equalsIgnoreCase(calineCls.getIsAttachmentRevised()));
