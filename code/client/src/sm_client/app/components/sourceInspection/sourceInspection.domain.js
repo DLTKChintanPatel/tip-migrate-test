@@ -15,6 +15,8 @@ class SourceInspectionDomain {
         this.siInitData = {};
         this.siCritData = {};
         this.siRecord = {};
+        this.psPwadmin = {};
+        this.siSetup = {};
         this.ncType = {};
         this.ncSerailMasterList = {}
         this.isNcNonTraceble = false;
@@ -267,6 +269,23 @@ class SourceInspectionDomain {
     getSIRecord(){
         return this.siRecord;
     }
+
+    setPsPwadmin(param){
+        this.psPwadmin = param;
+    }
+
+    getPsPwadmin(){
+        return this.psPwadmin;
+    }
+
+    setSiSetup(param){
+        this.siSetup = param;
+    }
+
+    getSiSetup(){
+        return this.siSetup;
+    }
+
 
     setNcType(type){
         this.ncType = type;

@@ -30,10 +30,10 @@
         <button class="btn" title="Back" ng-disabled="!vm.allowNav()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" ng-disabled="!vm.allowNav()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
         <button class="btn" title="End" ng-disabled="!vm.allowNav()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn" title="New" ng-disabled="!vm.schedulingAllowed()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+        <button class="btn" title="New" ng-disabled="!vm.canEditAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
         <button class="btn" title="Delete" ng-disabled="vm.canDeleteAudit()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-        <button class="btn" title="Save" ng-disabled="!vm.schedulingAllowed()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button class="btn" title="Cancel" ng-disabled="!vm.schedulingAllowed()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         <button class="btn btn-primary btn-md" type="button" name="button" ng-hide="vm.domain.getQuery().rStatus != 'I'"  ng-click="vm.reactivateAudit()">{{vm.vari[0].REACTIVATE}}</button>
     </div>
 </h4>
@@ -104,6 +104,7 @@
             </div>
         </div>
     </div> 
+</div>
 
 <!--Reverse Completed Warning -->
 <div class="modal" id="AmRevFromC" tabindex="-1" role="dialog" data-backdrop="static">

@@ -737,38 +737,52 @@ class ncDispositionController extends NonconformanceController {
     }
 
     processToNextNcStatus(){
-        if(this.ncType.dfltApprGrpWd && this.ncType.dfltApprGrpWd === this.ncType.dfltApprGrpWd.toLowerCase()){
-            this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWd;
-            this.processToNextStatus();
+        let params = {
+            ncsn: this.ncRecord.ncsn,
+            businessUnit: this.userData.businessUnit,
+            enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+            loginId: this.userData.loginId
         }
-        else if(this.ncType.dfltApprGrpWd){
-            let params ={
-                businessUnit: this.userData.businessUnit,
-                approvalGroup: this.ncType.dfltApprGrpWd
+        this.ncDispositionService.getNextStatusAssignTo(params).then(data => {
+            if(data.message){
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');
+            }else{
+                if(data.approvalGroup && data.approvalGroup.length > 0){
+                    this.nextStatusAssignee = data.approvalGroup;
+                    if(this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()){
+                        this.ncRecord.ncWhoResp = this.nextStatusAssignee;
+                        this.processToNextStatus();
+                    }else{
+                        params = {
+                            businessUnit: this.userData.businessUnit,
+                            approvalGroup: this.nextStatusAssignee
+                        };
+                        this.ncDispositionService.getApprovalData(params).
+                        then(data => {
+                            if(data.message){
+                                this.warningMessage = data.message;
+                                angular.element('#warningMess').modal('show');
+                            }
+                            else{
+                                this.loginIdGridData = data.loginIdList;
+                                if(this.loginIdGridData && this.loginIdGridData.length > 0){
+                                    this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                    angular.element('#loginIdModal').modal('show');
+                                }
+                                else{
+                                    this.ncRecord.ncWhoResp = data.approvalGroup
+                                    this.processToNextStatus();
+                                }
+                            }
+                        })
+                    }
+                }
+                else{
+                    this.processToNextStatus();
+                }
             }
-            this.ncDispositionService.getApprovalData(params).
-                then(data => {
-                    if(data.message){
-                        this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');
-                    }
-                    else{
-                        this.loginIdGridData = data.loginIdList;
-                        if(this.loginIdGridData && this.loginIdGridData.length > 0){
-                            this.loginIdGridConfig = this.getLoginIdGridConfig();
-                            angular.element('#loginIdModal').modal('show');
-                        }
-                        else{
-                            this.ncRecord.ncWhoResp = data.approvalGroup
-                            this.processToNextStatus();
-                        }
-                    }
-                })
-        }
-        else{
-            this.processToNextStatus();
-        }
-
+        })
     }
 
 
@@ -793,7 +807,8 @@ class ncDispositionController extends NonconformanceController {
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
             locateCode: this.ncRecord.ncLocation,
             isCreateApprovalGroup: false,
-            isInternalUser: this.internalUser
+            isInternalUser: this.internalUser,
+            ncWhoResp: this.ncRecord.ncWhoResp
         }
         this.ncDispositionService.processToNextNcStatus(params)
             .then(data =>{
@@ -1833,8 +1848,10 @@ class ncDispositionController extends NonconformanceController {
                 case "unloadHandler":
                 case "tip:logout":
                     super.cleanup();
-                    this.saveData(true);
-                    super.unlockNc(this.ncRecord.ncsn);
+                    if(this.ncRecord && this.ncRecord.ncsn>0){
+                        this.saveData(true);
+                        super.unlockNc(this.ncRecord.ncsn);
+                    }
                     doLogout = false;
                     break;
             }

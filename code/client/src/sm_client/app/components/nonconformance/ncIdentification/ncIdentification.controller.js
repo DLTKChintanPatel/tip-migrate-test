@@ -1560,7 +1560,7 @@ class NcIdentificationController extends NonconformanceController {
                     super.cleanup();
                     $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
-                    if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
+                    if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn >0) {
                         super.unlockNc(this.ncRecord.ncsn);
                     }
                     doLogout = false;
@@ -1572,8 +1572,10 @@ class NcIdentificationController extends NonconformanceController {
                 case "tip:logout":
                     $log.info("unloadHandler");
                     super.cleanup();
-                    this.saveNcDataToDb(true);
-                    super.unlockNc(this.ncRecord.ncsn);
+                    if(this.ncRecord && this.ncRecord.ncsn >0){
+                        this.saveNcDataToDb(true);
+                        super.unlockNc(this.ncRecord.ncsn);
+                    }
                     doLogout = false;
                     break;
             }

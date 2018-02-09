@@ -488,6 +488,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }else{
                 this.lookUpUIElementById["detailTaskPlanReq"].isVisible = true;
             }
+            this.lookUpUIElementById["detailTaskPlanReq"].isReadOnly = false
+            if(this.caType.allowTypeEditTaskPlanReq == "F" || this.isCaViewOnly == true){
+                this.lookUpUIElementById["detailTaskPlanReq"].isReadOnly = true
+            }
             this.caType.typeStyle === 'T'? this.lookUpUIElementById["causeDescription"].displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById["causeDescription"].displayLabelID = "ROOT_CAUSE_ANALYSIS";
             this.caType.typeStyle === 'T'? this.lookUpUIElementById["correctiveActionDescription"].displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById["correctiveActionDescription"].displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
             this.caType.typeStyle === 'T'? this.lookUpUIElementById["preventiveActionDescription"].displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById["preventiveActionDescription"].displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
@@ -1149,7 +1153,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();
-                if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn >0) {
                     super.unlockCa(this.caRecord.casn);
                 } else {
                     this.updateMemosTextForLetter();
@@ -1167,8 +1171,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                this.saveData(true);
-                super.unlockCa(this.caRecord.casn);
+                if(this.caRecord && this.caRecord.casn > 0){
+                    this.saveData(true);
+                    super.unlockCa(this.caRecord.casn);
+                }
                 doLogout = false;
                 break;
         }

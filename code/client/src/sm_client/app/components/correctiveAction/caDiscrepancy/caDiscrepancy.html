@@ -1,5 +1,5 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <div id="CADiscrepancyParentId" class="white-bk">
+    <div id="CADiscrepancyParentId" class="white-bk" style="padding-bottom: 50px">
          <div class="row">
             <div class="col-sm-7">
                 <button class="btn btn-default" ng-click="vm.clickFirst()">
@@ -62,13 +62,13 @@
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isCaViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
             </div>
             <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignCaPrompt()">{{vm.vari[0].REASSIGN}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-show="vm.caPwadmin.alwReassign" ng-click="vm.reassignCaPrompt()">{{vm.vari[0].REASSIGN}}</button>
             </div>   
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.process()" ng-if="vm.caPwadmin.allowProcNew == 'T' && !vm.isCaViewOnly">{{vm.vari[0].PROCESS}}</button>
             </div>
         </div>
-        <div class="fixed-footer-button" ng-show="vm.isCaViewOnly && !vm.isFromCaUIConfig">
+        <div class="fixed-footer-button" ng-show="vm.isCaViewOnly && !vm.isFromCaUIConfig && vm.caPwadmin.alwReassign">
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.reassignCaPrompt()">{{vm.vari[0].REASSIGN}}</button>
             </div>

@@ -104,7 +104,10 @@
                         <input type="text" size="4" class="form-control input-sm" id="podOverRating" readonly ng-model="vm.domain.month3Matrix.poLineDeliveryRateOverall">
                     </div>
                 </div>
-                <div class="col-sm-12">
+
+<!--
+    rjw: Hide this for now, DPMO needs to be redesigned per Jim
+                 <div class="col-sm-12">
                     <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].DIRECT_PER_MILLION_OPPORTUNITY_RATING}}</label></div>
                     <div class="col-sm-1">
                         <input type="text" size="4" class="form-control input-sm" id="dpmoResult" readonly ng-model="vm.domain.month3Matrix.dpmoResult">
@@ -128,6 +131,7 @@
                         <input type="text" size="4" class="form-control input-sm" id="dpmoOverRating" readonly ng-model="vm.domain.month3Matrix.dpmoRateOverall">
                     </div>
                 </div>
+ -->
                 <div class="col-sm-12">
                     <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].FINAL_NC_RATING}}</label></div>
                     <div class="col-sm-1">
@@ -212,11 +216,11 @@
                     <div class="col-sm-1">
                         <input type="text" size="4" class="form-control input-sm" id="qual1Month" readonly ng-model="vm.domain.month3Matrix.summary.qualitySummary">
                     </div>
-                    <div class="col-sm-3"><label for="del2Month" style="float:right">{{vm.vari[0].DELIVERY_3_MONTH}}</label></div>
+                    <div class="col-sm-2"><label for="del2Month" style="float:right">{{vm.vari[0].DELIVERY_3_MONTH}}</label></div>
                     <div class="col-sm-1">
                         <input type="text" size="4" class="form-control input-sm" id="del2Month" readonly ng-model="vm.domain.month3Matrix.summary.deliverySummary">
                     </div>
-                    <div class="col-sm-3"><label for="over1Month" style="float:right">{{vm.vari[0].OVERALL_3_MONTH}}</label></div>
+                    <div class="col-sm-2"><label for="over1Month" style="float:right">{{vm.vari[0].OVERALL_3_MONTH}}</label></div>
                     <div class="col-sm-1">
                         <input type="text" size="4" class="form-control input-sm" id="over1Month" readonly ng-model="vm.domain.month3Matrix.summary.overallSummary">
                     </div>

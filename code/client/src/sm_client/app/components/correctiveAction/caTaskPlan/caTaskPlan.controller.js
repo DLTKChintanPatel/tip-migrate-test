@@ -9,6 +9,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         super('caTaskPlan', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.fromState = $stateParams.fromState;
+        this.state = $state
         this.caTaskPlanService = caTaskPlanService;
         this.caTaskPlanGridContainer = 'caTaskPlanGridContainer';
         this.caCodesGridContainer = 'caCodesGridContainer';
@@ -184,6 +185,34 @@ class CaTaskPlanController extends CorrectiveActionController {
                     return;
                 e.rowElement.addClass('myRow').data('keyValue', e.key);
             }
+            gridConfig['onRowUpdating'] = (e) =>{
+                $log.info('onRowUpdating', e);
+                e.cancel = true;
+                if((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo){
+                    let params = {
+                        loginId: e.newData.assignTo,
+                        businessUnit: this.userData.businessUnit
+                    }
+                    this.caTaskPlanService.validateAssignToData(params).then(data =>{
+                        if(data.message){
+                            if(data.message.includes("INVALID")){
+                                e.component.cancelEditData();
+                                this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                                angular.element('#warningMess').modal('show'); 
+                            }
+                        }else{
+                            e.cancel = false;
+                            e.key.assignTo = e.newData.assignTo;
+                        }
+                        
+                    })
+                }
+                else{
+                    e.cancel = false;
+                }
+                
+            }
+
             gridConfig['hoverStateEnabled'] = true;
             return gridConfig;   
         }
@@ -222,59 +251,72 @@ class CaTaskPlanController extends CorrectiveActionController {
 
         updateViews() {
             let row = this.getSelectedRow();
-            this.updateMemoText(row);
-            this.capaAttachSettings.attachmentGrp =   row.attachGrpTaskPlan;
-            this.followUpAttachSettings.attachmentGrp =   row.attachGrpFollowup;
-            this.selectedRowIndex = gridGetRowIndexByKey(this.caTaskPlanGridContainer, row); 
+            if(row){
+                this.updateMemoText(row);
+                this.capaAttachSettings.attachmentGrp =   row.attachGrpTaskPlan;
+                this.followUpAttachSettings.attachmentGrp =   row.attachGrpFollowup;
+                this.selectedRowIndex = gridGetRowIndexByKey(this.caTaskPlanGridContainer, row); 
+            }
         }
 
         saveAndNavBack() {
             this.saveTaskPlans().then(data => {
-                this.$state.go('app.correctiveaction.cacausecorrectiveaction', {});
+                this.changeStateOnSaveOrCancel();
             })
         }
         
         cancelAndNavBack() {
-            this.$state.go('app.correctiveaction.cacausecorrectiveaction', {});
+           this.changeStateOnSaveOrCancel();
+        }
+
+        changeStateOnSaveOrCancel(){
+            if(this.state.previousState.name == "app.correctiveaction.cacausecorrectiveaction"){
+                this.$state.go('app.correctiveaction.cacausecorrectiveaction', {});
+            }
+            else if(this.state.previousState.name == "app.correctiveaction.cafollowup"){
+                this.$state.go('app.correctiveaction.cafollowup', {});
+            }
         }
 
         updateMemoText(rowData) {
-            let taskPlanTextReqDto = {
-                moduleType: "CA",
-                rStatus: "A",
-                mtsn: rowData.taskPlanMtsn,
-                businessUnit: this.userData.businessUnit
-            };
-            if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
-                this.caTaskPlanService.getMemoText(taskPlanTextReqDto)
-                    .then(data => {
-                        this.taskPlanText = data.text;
-                    });
-            } else {
-                this.taskPlanText = '';
-            }
-
-            let followupTextReqDto = {
-                moduleType: "CA",
-                rStatus: "A",
-                mtsn: rowData.followupMtsn,
-                businessUnit: this.userData.businessUnit
-            };
-            if (followupTextReqDto.mtsn != null && followupTextReqDto.mtsn != 0) {
-                this.caTaskPlanService.getMemoText(followupTextReqDto)
-                    .then(data => {
-                        this.followupText = data.text;
-                    });
-            } else {
-                this.followupText = '';
-            }
-            
-            let row = this.getSelectedRow();
-            if(row != null){
-                row.isTaskPlanTextRevised = 'F';
-                row.isTaskPlanTextRevised = 'F';
-                // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
-                // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
+            if(rowData){
+                let taskPlanTextReqDto = {
+                    moduleType: "CA",
+                    rStatus: "A",
+                    mtsn: rowData.taskPlanMtsn,
+                    businessUnit: this.userData.businessUnit
+                };
+                if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
+                    this.caTaskPlanService.getMemoText(taskPlanTextReqDto)
+                        .then(data => {
+                            this.taskPlanText = data.text;
+                        });
+                } else {
+                    this.taskPlanText = '';
+                }
+    
+                let followupTextReqDto = {
+                    moduleType: "CA",
+                    rStatus: "A",
+                    mtsn: rowData.followupMtsn,
+                    businessUnit: this.userData.businessUnit
+                };
+                if (followupTextReqDto.mtsn != null && followupTextReqDto.mtsn != 0) {
+                    this.caTaskPlanService.getMemoText(followupTextReqDto)
+                        .then(data => {
+                            this.followupText = data.text;
+                        });
+                } else {
+                    this.followupText = '';
+                }
+                
+                let row = this.getSelectedRow();
+                if(row != null){
+                    row.isTaskPlanTextRevised = 'F';
+                    row.isTaskPlanTextRevised = 'F';
+                    // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
+                    // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
+                }
             }
         }
 
@@ -305,7 +347,13 @@ class CaTaskPlanController extends CorrectiveActionController {
                             }
                             angular.element('#warningMess').modal('show');
                         }else{
-                            this.caTaskPlanGridData = data.caTaskPlans;
+                            if(data.caTaskPlans){
+                                this.caTaskPlanGridData = data.caTaskPlans;
+                            }
+                            else{
+                                this.caTaskPlanGridData =[]
+                            }
+
                             this.resetRevisionFlag();
                             this.updateViews();
                         }
@@ -600,7 +648,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                     super.cleanup();
                     $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();            
-                    if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                    if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn >0) {
                         super.unlockCa(this.caRecord.casn);
                     }
                     doLogout = false;
@@ -615,8 +663,10 @@ class CaTaskPlanController extends CorrectiveActionController {
                 case "unloadHandler":
                 case "tip:logout":
                     super.cleanup();
-                    this.saveTaskPlans(true, true);
-                    super.unlockCa(this.caRecord.casn);
+                    if(this.caRecord && this.caRecord.casn >0){
+                        this.saveTaskPlans(true, true);
+                        super.unlockCa(this.caRecord.casn);
+                    }
                     doLogout = false;
                     break;
             }

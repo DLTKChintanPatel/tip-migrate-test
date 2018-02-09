@@ -126,6 +126,26 @@ class CaClosureController extends CorrectiveActionController {
                 cssClass: "uppercase"
             },
             {
+                id: "revisedBy",
+                elementType: "input",
+                displayLabelID: "REVISED_BY",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "revisedBy",
+                width: "col-xs-6 col-sm-3 col-md-2",
+            },
+            {
+                id: "revisedDate",
+                elementType: "input",
+                displayLabelID: "DATE_REVISED",
+                isVisible: true,
+                isReadOnly: true,
+                dataSourceName: "caLineItem",
+                bindValue: "revisedDate",
+                width: "col-xs-6 col-sm-3 col-md-2",
+            },
+            {
                 id: "closureComment",
                 elementType: "attachmentbarWithTextarea",
                 displayLabelID: "CLOSURE_COMMENTS",
@@ -225,6 +245,9 @@ class CaClosureController extends CorrectiveActionController {
 
     saveData(cleanup) {
         let caClosureList = angular.copy(this.caDomainData.caClosure);
+        for (var i = 0; i < caClosureList.length; i++) {
+            caClosureList[i].revisedDate = this.dateToFrmtDate(caClosureList[i].revisedDate);
+        }
         let params = {
             calineClsList: caClosureList,
             casn:   this.caRecord.casn,
@@ -630,7 +653,7 @@ class CaClosureController extends CorrectiveActionController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();
-                if (!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) {
+                if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn >0) {
                     super.unlockCa(this.caRecord.casn);
                 } else {
                     this.updateMemosTextForLetter();
@@ -646,8 +669,10 @@ class CaClosureController extends CorrectiveActionController {
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                this.saveData(true);
-                super.unlockCa(this.caRecord.casn);
+                if(this.caRecord && this.caRecord.casn > 0){
+                    this.saveData(true);
+                    super.unlockCa(this.caRecord.casn);
+                }
                 doLogout = false;
                 break;
         }

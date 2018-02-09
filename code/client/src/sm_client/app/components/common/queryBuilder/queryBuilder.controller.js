@@ -232,18 +232,7 @@ class QueryBuilderController extends ComponentController {
             "name" : "defaultSupplier",
             "isDefault": false
         };
-        if ( this.supplierField == 2 ) {
-            var suppliers =  this.userData.suppliers;
-            query.conditions = [{
-                        "columnValue": this.supplierField,
-                        "operationValue": 10,
-                        "criteriaValue": suppliers
-                    }];
-            this.defaultQuery = query;
-            this.defaultQueryId = -1;
-        } else {
-            query.conditions = [];
-        }
+        query.conditions = [];
         this.defaultQuery = query;
         this.defaultQueryId = -1;
     }
