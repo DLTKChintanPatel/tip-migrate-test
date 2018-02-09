@@ -17,7 +17,9 @@ class LetterDistributionController extends SupplierManagementController{
         this.letterSetupTypeList = [];
         this.supplierTypeList = [];
         this.srCategoryList = [];
-        this.mrpStatusList = ['', 'A', 'U', 'D']
+        this.mrpStatusList = ['', 'A', 'U', 'D'];
+        this.siteCodeList = ['<ALL>'];
+        this.siteCode = '<ALL>';
         this.clear();
         
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -216,6 +218,8 @@ class LetterDistributionController extends SupplierManagementController{
         params.reportOption = this.reportOption;
 
         params.supplier = this.supplier;
+        params.siteCode = this.siteCode;
+        params.useAllSiteCodes = this.siteCode=='<ALL>'? true : false;
         params.businessUnit = this.userData.businessUnit;
         params.supplierType = this.supplierType? this.supplierType.vendorType : "";
         params.destGroup = this.destGroup;
@@ -310,13 +314,16 @@ class LetterDistributionController extends SupplierManagementController{
     }
 
     updateSiteCode(){
+        this.siteCodeList = ['<ALL>'];
         if(this.supplier){
             let params ={ 
                 businessUnit: this.userData.businessUnit,
                 supplier: this.supplier
             }
             this.letterDistributionService.getSupplierSites(params).then(data=>{
-                this.siteCodeList = data.siteCodeList;
+                if(data.siteCodeList && data.siteCodeList.length > 0){
+                    this.siteCodeList = this.siteCodeList.concat(data.siteCodeList); 
+                }
             })
         }
     }
