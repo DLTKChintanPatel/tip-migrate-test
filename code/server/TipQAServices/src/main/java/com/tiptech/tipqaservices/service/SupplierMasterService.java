@@ -247,7 +247,6 @@ public class SupplierMasterService {
     @Autowired
     private GVendorSubtiersDAO gVendorSubtiersDAO;
     
-    
     @Autowired
     UserInfo userInfo;
     
@@ -786,13 +785,16 @@ public class SupplierMasterService {
     
     public SupplierSiteCodeListDTO getSupplierSiteCodes(SupplierSiteCodeRequestDTO request) {
         SupplierSiteCodeListDTO response = new SupplierSiteCodeListDTO();
-        List<GVendorSites> supplierSites = gVendorSitesDAO.getVendorSites(request.getSupplierNumber(), request.getBusinessUnit());
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+        List<GVendorSites> supplierSites = gVendorSitesDAO.getVendorSiteList(request.getSupplierNumber(), request.getBusinessUnit(), "A", gBusinessUnit.getActivateSupplierBySiteCode());
         List<String> siteCodes = new ArrayList<>();
-        for(GVendorSites site: supplierSites){
-            if(!site.getSiteCode().equals(gBusinessUnit.getDefaultSiteCode())){
+        for ( GVendorSites site: supplierSites ) {
+            boolean hasSite = utilService.hasSupplierSiteCodeAccess(request.getSupplierNumber(), site.getSiteCode());
+            if ( hasSite && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()) ) {
                 siteCodes.add(site.getSiteCode());
-            }
+            } else {
+                siteCodes.add(site.getSiteCode());
+            }         
         }
         response.setSiteCodeList(siteCodes);
         return response;

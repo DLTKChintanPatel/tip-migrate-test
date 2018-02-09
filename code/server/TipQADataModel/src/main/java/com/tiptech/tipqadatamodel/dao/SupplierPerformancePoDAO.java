@@ -216,82 +216,160 @@ public class SupplierPerformancePoDAO {
                 break;
         }
 
-        sql.append("SELECT P.BUSINESS_UNIT, ");
-        sql.append("  R.RECEIVER_NUM,");
-        sql.append("  S.SR_RECEIVER_ID,");
-        sql.append("  P.SUPPLIER,");
-        sql.append("  P.SITE_CODE,");
-        sql.append("  P.PART_NUMBER,");
-        sql.append("  P.PO_NUMBER,");
-        sql.append("  R.LINE_NUMBER,");
-        sql.append("  R.DATE_REC,");
-        sql.append("  R.DUE_DATE,");
-        sql.append("  R.DATE_COMPLETED,");
-        sql.append("  H.SCHEDULE_DATE,");
-        sql.append("  H.DATE_ORG_PROMISED,");
-        sql.append("  R.QTY_ACCEPTED,");
-        sql.append("  R.QTY_REJECTED,");
-        sql.append("  R.LOT_QTY,");
-        sql.append("  S.LOT_QTY as SR_LOT_QTY,");
-
-        sql.append("  P.PO_LINE_STATUS,");
-        sql.append("  P.RELEASE_NUM,");
-        sql.append("  H.SHIPMENT_NUM,");
-        sql.append("  H.SHIPMENT_QTY,");
-        sql.append("  H.DATE_MRP_NEEDED,");
-        sql.append("  P.PROCESS_DATE, ");
-        sql.append("  :PO_PERIOD as PO_PERIOD ");
-        sql.append("FROM RI_PO_LINE_ITEM P, RI_PO_LINE_SHIPMENT H, RI_RECORD R, SR_RECEIVER S ");
-        sql.append("WHERE (H.PO_NUMBER = P.PO_NUMBER) AND (H.RELEASE_NUM = P.RELEASE_NUM) AND (H.PO_LINE = P.PO_LINE) and (H.BUSINESS_UNIT = P.BUSINESS_UNIT) ");
-        sql.append("  AND (P.PO_NUMBER = R.PO_NUMBER) AND (P.RELEASE_NUM = R.RELEASE_NUM) AND (P.PO_LINE = R.LINE_NUMBER) AND (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
-        sql.append("  AND (S.RECEIVER_NUM = R.RECEIVER_NUM) AND (S.SHIPMENT_NUM = H.SHIPMENT_NUM) ");
-        sql.append("  AND (S.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
-        sql.append("  AND (R.R_STATUS = 'A') ");
-        sql.append("  AND (S.R_STATUS = 'A') ");
-        sql.append("  AND (R.INSP_ORIGIN = 'R') ");  /*Only (R)eceiving inpections; no (S)ource or (I)nternal */
-        sql.append("  AND (R.REINSPECT = 'F') ");
-        sql.append("  AND (H.SHIPMENT_QTY > 0) ");
-        
-        if (isPriorOutstanding) {
-            sql.append("  AND (P.PO_LINE_STATUS = 'O') ");
-            sql.append("  AND (H.SHIPMENT_QTY > S.LOT_QTY) ");
-            sql.append(String.format("  AND (%s < :startDateOfMonth) ", dueDateField));
-        }
-        else {
-            sql.append(String.format("  AND (%s >= :startDateOfMonth) AND (%s <= :endDateOfMonth) ", dueDateField, dueDateField));
-        }
+        // rjw 2/8/2018 : 
+        //  We need to find all PO's for a supplier that have been completed in 
+        //    the current period, or that are still open from a previous period.        
+        //
+        //  There may not being any RI_RECORDS or SR_RECEIVERS for a PO, so we
+        //    use a union and find where not exists to get those 
+        //  We'll use a "With" temp table to get PO, Shipment & some lookup fields
+        //    then do 2 selects joined by the union.
+        //  Once we get the set of data, we'll do some filtering on the outer select.
+        //
+        //  So it looks something like this:
+        //  with POData as (.. RI_PO_LINE_ITEM, RI_PO_LINE_SHIPMENT ...),
+        //       
+        //  select * from (
+        //    select [bunch of fields] from POData, RI_RECORD, SR_RECEIVER
+        //      where [exists] 
+        //    union
+        //    select [bunch of fields] from POData
+        //      where not exists (select from RI_RECORD, SR_RECEIVER)
+        //  )
+        //  where [part_number = ..] or [comm_ref_num = ..] or [part_buyer = ..] etc
+        //
+        //  Unfortunately the field order in the inner selects are important as we're 
+        //    mapping the results to the SupplierPORecord, otherwise we could
+        //    just do a select * from POData.
+                
+        sql.append("with POData as (");
+        sql.append("  SELECT P.BUSINESS_UNIT, P.SUPPLIER,  P.SITE_CODE,  P.PART_NUMBER, ");
+        sql.append("    P.PO_NUMBER,  P.PO_LINE, H.SCHEDULE_DATE,  H.DATE_ORG_PROMISED, ");
+        sql.append("    P.PO_LINE_STATUS,  P.RELEASE_NUM,  H.SHIPMENT_NUM,  H.SHIPMENT_QTY,  H.DATE_MRP_NEEDED,  P.PROCESS_DATE, ");
+        sql.append("    :PO_PERIOD as PO_PERIOD, ");
+        sql.append("    (select COMM_REF_NUM from G_ITEM_MASTER where PART_NUMBER = p.PART_NUMBER and BUSINESS_UNIT in (:BU_MBU_LIST)) as COMM_REF_NUM, ");
+        sql.append("    (select PART_BUYER from G_ITEM_MASTER where PART_NUMBER = p.PART_NUMBER and BUSINESS_UNIT in (:BU_MBU_LIST)) as PART_BUYER ");
+        sql.append("  FROM RI_PO_LINE_ITEM P, RI_PO_LINE_SHIPMENT H ");
+        sql.append(" WHERE (P.SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
+        sql.append("   WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
+        sql.append("   AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
         /* To support Multiple Master BU, we MUST limit results to either the current
             LBU when ran from there, or if in the MBU we must find records in itself 
             or all child BUs. */
-        sql.append(" AND (P.BUSINESS_UNIT IN (:CHILD_BU_LIST)) ");
+        sql.append("   AND (P.BUSINESS_UNIT IN (:CHILD_BU_LIST)) ");
+        if (isPriorOutstanding) {
+            sql.append(String.format("  AND (%s < :startDateOfMonth) ", dueDateField));
+        } else {
+            sql.append(String.format("  AND (%s >= :startDateOfMonth) AND (%s <= :endDateOfMonth) ", dueDateField, dueDateField));
+        }
+        sql.append("  AND (H.PO_NUMBER = P.PO_NUMBER) ");
+        sql.append("  AND (H.RELEASE_NUM = P.RELEASE_NUM) ");
+        sql.append("  AND (H.PO_LINE = P.PO_LINE) ");
+        sql.append("  and (H.BUSINESS_UNIT = P.BUSINESS_UNIT) ");
+        sql.append("  AND (H.SHIPMENT_QTY > 0) ");
+        sql.append(") ");
+        sql.append("SELECT * from (");
+        sql.append("  SELECT P.BUSINESS_UNIT, ");
+        sql.append("    R.RECEIVER_NUM, ");
+        sql.append("    S.SR_RECEIVER_ID, ");
+        sql.append("    P.SUPPLIER, ");
+        sql.append("    P.SITE_CODE, ");
+        sql.append("    P.PART_NUMBER, ");
+        sql.append("    P.PO_NUMBER, ");
+        sql.append("    P.PO_LINE, ");
+        sql.append("    R.DATE_REC, ");
+        sql.append("    R.DUE_DATE, ");
+        sql.append("    R.DATE_COMPLETED, ");
+        sql.append("    P.SCHEDULE_DATE, ");
+        sql.append("    P.DATE_ORG_PROMISED, ");
+        sql.append("    R.QTY_ACCEPTED, ");
+        sql.append("    R.QTY_REJECTED, ");
+        sql.append("    R.LOT_QTY, ");
+        sql.append("    S.LOT_QTY as SR_LOT_QTY, ");
+        sql.append("    P.PO_LINE_STATUS, ");
+        sql.append("    P.RELEASE_NUM, ");
+        sql.append("    P.SHIPMENT_NUM, ");
+        sql.append("    P.SHIPMENT_QTY, ");
+        sql.append("    P.DATE_MRP_NEEDED, ");
+        sql.append("    P.PROCESS_DATE, ");
+        sql.append("    P.PO_PERIOD, ");
+        sql.append("    P.COMM_REF_NUM, ");
+        sql.append("    P.PART_BUYER ");
+        sql.append("  FROM POData P, RI_RECORD R, SR_RECEIVER S ");
+        sql.append("  WHERE (P.PO_NUMBER = R.PO_NUMBER) AND (P.RELEASE_NUM = R.RELEASE_NUM) ");
+        sql.append("      AND (P.PO_LINE = R.LINE_NUMBER) AND (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
+        sql.append("    AND (S.RECEIVER_NUM = R.RECEIVER_NUM) AND (S.SHIPMENT_NUM = P.SHIPMENT_NUM) ");
+        sql.append("      AND (S.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
+        sql.append("    AND (R.R_STATUS = 'A') ");
+        sql.append("    AND (S.R_STATUS = 'A') ");
+        sql.append("    AND (R.INSP_ORIGIN = 'R') ");
+        sql.append("    AND (R.REINSPECT = 'F') ");
+        sql.append("  UNION ");
+        sql.append("  SELECT P.BUSINESS_UNIT, ");
+        sql.append("    '' as RECEIVER_NUM, ");
+        sql.append("    0 as SR_RECEIVER_ID, ");
+        sql.append("    P.SUPPLIER, ");
+        sql.append("    P.SITE_CODE, ");
+        sql.append("    P.PART_NUMBER, ");
+        sql.append("    P.PO_NUMBER, ");
+        sql.append("    P.PO_LINE, ");
+        sql.append("    null as DATE_REC, ");
+        sql.append("    null as DUE_DATE, ");
+        sql.append("    null as DATE_COMPLETED, ");
+        sql.append("    P.SCHEDULE_DATE, ");
+        sql.append("    P.DATE_ORG_PROMISED, ");  
+        sql.append("    0 as QTY_ACCEPTED, ");
+        sql.append("    0 as QTY_REJECTED, ");
+        sql.append("    0 as LOT_QTY, ");
+        sql.append("    0 as SR_LOT_QTY, ");
+        sql.append("    P.PO_LINE_STATUS, ");
+        sql.append("    P.RELEASE_NUM, ");
+        sql.append("    P.SHIPMENT_NUM, ");
+        sql.append("    P.SHIPMENT_QTY, ");
+        sql.append("    P.DATE_MRP_NEEDED, "); 
+        sql.append("    P.PROCESS_DATE, ");
+        sql.append("    P.PO_PERIOD, ");
+        sql.append("    P.COMM_REF_NUM, ");
+        sql.append("    P.PART_BUYER ");
+        sql.append("  FROM POData P ");
+        sql.append("  WHERE not exists ( ");
+        sql.append("    SELECT RISN from RI_RECORD R, SR_RECEIVER S ");
+        sql.append("      WHERE (P.PO_NUMBER = R.PO_NUMBER) AND (P.RELEASE_NUM = R.RELEASE_NUM) ");
+        sql.append("      AND (P.PO_LINE = R.LINE_NUMBER) AND (P.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
+        sql.append("      AND (R.R_STATUS = 'A') ");
+        sql.append("      AND (R.INSP_ORIGIN = 'R') ");
+        sql.append("      AND (R.REINSPECT = 'F') ");
+        sql.append("      AND (S.RECEIVER_NUM = R.RECEIVER_NUM) AND (S.SHIPMENT_NUM = P.SHIPMENT_NUM) ");
+        sql.append("      AND (S.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
+        sql.append("    ) ");
+        sql.append(") ");
+        sql.append("where (SHIPMENT_QTY > 0) ");
+        sql.append("AND (PO_LINE_STATUS = 'O') ");
+        sql.append("AND (SHIPMENT_QTY > SR_LOT_QTY) ");
+                
+        // Now add limiting conditions to the Outer Select
+        
+        //Replaced Purchase Types w/ Exclude Part Buyers
+        if (!StringHelper.isNullorEmpty(srSetup.getExcludeReceiversWithBuyer())) {
+            sql.append("  AND (PART_BUYER <> :PART_BUYER OR PART_BUYER IS NULL) ");
+        }
 
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType()) 
                 && !StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {
-            sql.append(" AND (R.PART_NUMBER = :PART_NUMBER) ");
+            sql.append("  AND (PART_NUMBER = :PART_NUMBER) ");
         }
 
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType()) 
                 && !StringHelper.isNullorEmpty(spSupplierSearch.getCommodity())) {
-            sql.append(" AND (R.COMM_REF_NUM  = :COMM_REF_NUM) ");
-        }
-        
-        sql.append(" AND (R.SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
-        sql.append("  WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
-        sql.append("   AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
-
-        //Replaced Purchase Types w/ Exclude Part Buyers
-        if (!StringHelper.isNullorEmpty(srSetup.getExcludeReceiversWithBuyer())) {
-            sql.append(" AND (R.PART_BUYER <> :PART_BUYER OR R.PART_BUYER IS NULL) ");
-        }
-        //if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
-        //    sql.append(" AND (P.PURCHASE_TYPE IN (:PURCHASE_TYPES)) ");
-        //}
-
-        if ("F".equals(srSetup.getNullDateOntime())) {  //ignore receivers with blank dates
-            sql.append(String.format(" AND (%s IS NOT NULL) ", dueDateField));
+            sql.append("  AND (COMM_REF_NUM  = :COMM_REF_NUM) ");
         }
 
-        sql.append("ORDER BY P.PO_NUMBER, H.RELEASE_NUM, H.PO_LINE, H.SHIPMENT_NUM, R.DATE_REC");
+        if (isPriorOutstanding) {
+            sql.append("  AND (PO_LINE_STATUS = 'O') ");
+            sql.append("  and ((SR_LOT_QTY is null) or (SHIPMENT_QTY > SR_LOT_QTY )) ");
+        }
+
+        sql.append("ORDER BY PO_NUMBER, RELEASE_NUM, PO_LINE, SHIPMENT_NUM, DATE_REC");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -318,12 +396,7 @@ public class SupplierPerformancePoDAO {
         if (!StringHelper.isNullorEmpty(srSetup.getExcludeReceiversWithBuyer())) {
             query.setParameter("PART_BUYER", srSetup.getExcludeReceiversWithBuyer());
         }
-        //if (!StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes())) {
-        //    List<String> pTypes = Pattern.compile(";")
-        //                                .splitAsStream(srSetup.getPoPurchaseTypes())
-        //                                .collect(Collectors.toList());
-        //    query.setParameterList("PURCHASE_TYPES", pTypes);
-        //}
+
         query.setParameter("PO_PERIOD", isPriorOutstanding ? "P" : "C");
 
         List<Object[]> qryResponse = query.list();

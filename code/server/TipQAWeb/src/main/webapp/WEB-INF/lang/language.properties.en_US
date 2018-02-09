@@ -940,6 +940,7 @@ CREATE_SOURCE_INSP = Create Source Inspection
 ENTER_VALID_PO_POLINE = Please enter valid PO, Release and PO Line Numbers.
 INSPQTY = Inspection Quantity
 INSPQTY_NOT_GT = Inspection Quantity must not be greater than
+INSPQTY_NOT_LT = Inspection Quantity must not be less than Zero.
 QTY_NOT_AVAILABLE_FOR_INSP = Quantity is not available for Inspection
 INSP_QTY_REQ = Inspection Quantity is required
 MANUFACTURER = Manufacturer
@@ -1245,9 +1246,9 @@ SM_LAST_RECEIPT = Last Receipt
 SM_BUSINESS_CODE = Business Code
 SM_LABOR_TYPE = Labor Type
 MRP_IS_BLANK = is blank
-MRP_A = equals A
-MRP_D = equals D
-MRP_U = equals U
+MRP_A = A
+MRP_D = D
+MRP_U = U
 
 #smGeneral.html
 SM_PARENT_SUPPLIER_ID = Parent Supplier ID

@@ -24,7 +24,6 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private String scheduleType;
     private String scheduleInterval;
     private String scheduleIntervalTime;
-    
     private Long chartId;
     private String chartName;
     private Long queryId;
@@ -35,7 +34,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private String chartType;
     private String queryName;
     private String rStatus;
-    private Long gDashboardChartPK;
+    private Long gDashboardChartPK;    
     
     private List<DashboardFieldDTO> fields;
     private Map<String, List<FieldOperatorDTO>> fieldOperators;
@@ -44,6 +43,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private List<QueryCriteria> conditions;
     
     private String queryType;
+    private String whoModified;
     
     public String getQuery() {
         return query;
@@ -245,5 +245,11 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.yAxisLabel = yAxisLabel;
     }
     
+    public String getWhoModified() {
+        return whoModified;
+    }
     
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
 }

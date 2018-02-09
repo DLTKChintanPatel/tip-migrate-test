@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -88,13 +89,13 @@ public class GDashboardChartDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GDashboardChart.class);
         cr.add(
                 Restrictions.and(
-                        Restrictions.eq("rStatus", "Y"),
-                        Restrictions.eq("internalDashboard", "Y")));
+                        Restrictions.eq("rStatus", "A"),
+                        Restrictions.eq("internalDashboard", "T")));
         List<GDashboardChart> response = cr.list();
         
         if (loginId != null) {
             String sql = "SELECT gc FROM GDashboardChart gc JOIN UserChart uc on  gc.gDashboardChartPK= uc.chartId "
-                    + "where gc.internalDashboard='Y' or uc.loginId=:loginId AND gc.rStatus = 'Y'";
+                    + "where gc.internalDashboard='T' or uc.loginId=:loginId AND gc.rStatus = 'A'";
             Query query = session.createQuery(sql);
             query.setParameter("loginId", loginId);
             response.addAll(query.list());
@@ -108,8 +109,8 @@ public class GDashboardChartDAO extends BaseDAO {
 
         cr.add(
                 Restrictions.and(
-                        Restrictions.eq("rStatus", "Y"),
-                        Restrictions.eq("supplierDashboard", "Y")));
+                        Restrictions.eq("rStatus", "A"),
+                        Restrictions.eq("supplierDashboard", "T")));
         return cr.list();
     }
 
@@ -117,7 +118,7 @@ public class GDashboardChartDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDashboardChart.class);
         if (activeOnly) {
-            cr.add(Restrictions.eq("rStatus", "Y"));
+            cr.add(Restrictions.eq("rStatus", "A"));
         }        
         return  cr.list();
     }
@@ -151,11 +152,13 @@ public class GDashboardChartDAO extends BaseDAO {
             dashboardChart = getChart(request.getChartId());
         }
         
-        dashboardChart.setrStatus("Y");
+        dashboardChart.setrStatus("A");
         dashboardChart.setChartName(request.getChartName());
         dashboardChart.setDateModified(utilDAO.getDBCurrentDate());
         dashboardChart.setWhoModified(loginId);
-        dashboardChart.setQueryId(request.getQueryId());
+        dashboardChart.setQueryId(!Objects.isNull(request.getQueryId()) ? request.getQueryId() : 0 );
+        dashboardChart.setInternalDashboard("T");
+        dashboardChart.setSupplierDashboard("F");
         
         HashMap<String, Object> dataMap = new HashMap();
         dataMap.put("chartType", request.getChartType());
