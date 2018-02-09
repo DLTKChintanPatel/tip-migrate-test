@@ -37,6 +37,7 @@ class LetterDistributionController extends SupplierManagementController{
                    this.$state.go('error', { data: data.message });                    
                }
                this.letterSetupTypeList = data.letterSetupList;
+               this.setupType = this.letterSetupTypeList[0];
                $log.info('RESULTS: ', this.letterSetupTypeList);
            });
 
@@ -61,6 +62,57 @@ class LetterDistributionController extends SupplierManagementController{
            });
     }
 
+    validateRequestData() {
+        let isValid = true;
+        if (!this.yearValidation()) {
+            isValid = isValid ? false : isValid;
+            angular.element('#warningMess').modal('show');
+        } else {
+            if (!this.monthValidation()) {
+                isValid = isValid ? false : isValid;
+                angular.element('#warningMess').modal('show');
+            }
+        }
+
+        return isValid;
+    }
+
+    yearValidation() {
+        let isValid = true;
+        if (this.year == null) {
+            isValid = isValid ? false : isValid;
+            this.warningMessage = "Please enter a valid year.";
+        } else {
+            if (this.year.toString().length < 4) {
+                isValid = isValid ? false : isValid;
+                this.warningMessage = "Please enter a 4 digit year.";
+            } else {
+                var currDate = new Date();
+                if (this.year > currDate.getFullYear()) {
+                    isValid = isValid ? false : isValid;
+                    this.warningMessage = "The year cannot be greater than the current year.";
+                }
+            }
+        }
+        return isValid;
+    }
+
+    monthValidation() {
+        let isValid = true;
+        if (!this.month) {
+            isValid = isValid ? false : isValid;
+            this.warningMessage = "Please enter a valid month.";
+        } else {
+            var currDate = new Date();
+            if (this.year == currDate.getFullYear() && this.month > (currDate.getMonth() + 1)) {
+                isValid = isValid ? false : isValid;
+                this.warningMessage = "The month and year combination cannot be greater than the current month and year.";
+            }
+        }
+        return isValid;
+    }
+
+
     sendRequestForReport(){
         let params = this.prepParamsForReport();
 
@@ -82,11 +134,11 @@ class LetterDistributionController extends SupplierManagementController{
     }
 
     downloadFile(newWindow){
-        let form = this.constructDownloadForm();
-
-        form.submit();
-        document.body.removeChild(form);
-        
+        if(this.validateRequestData()){
+            let form = this.constructDownloadForm();
+            form.submit();
+            document.body.removeChild(form);
+        }
         return;
     }
 
@@ -250,10 +302,23 @@ class LetterDistributionController extends SupplierManagementController{
 
     supplierFindFormGridClickOK(supplierRowData){
         this.supplier = supplierRowData.supplierNumber
+        this.updateSiteCode();
     }
 
     validateSupplierAndGetSiteCodes(){
         $log.info("validateSupplierAndGetSiteCodes");
+    }
+
+    updateSiteCode(){
+        if(this.supplier){
+            let params ={ 
+                businessUnit: this.userData.businessUnit,
+                supplier: this.supplier
+            }
+            this.letterDistributionService.getSupplierSites(params).then(data=>{
+                this.siteCodeList = data.siteCodeList;
+            })
+        }
     }
 }
 

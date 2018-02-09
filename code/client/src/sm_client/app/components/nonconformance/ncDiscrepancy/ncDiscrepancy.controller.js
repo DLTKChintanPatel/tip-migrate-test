@@ -1041,6 +1041,7 @@ class ncDiscrepancyController extends NonconformanceController {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+            isCreateApprovalGroup: false,
             loginId: this.userData.loginId
         }
         this.ncDiscrepancyService.getNextStatusAssignTo(params).then(data => {

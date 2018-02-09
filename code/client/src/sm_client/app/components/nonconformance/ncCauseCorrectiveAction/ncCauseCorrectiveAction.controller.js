@@ -536,6 +536,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             ncsn: this.ncRecord.ncsn,
             businessUnit: this.userData.businessUnit,
             enableApprovalByLocateCode: this.ncType.enableApprovalRelation == 'T'? true : false,
+            isCreateApprovalGroup: false,
             loginId: this.userData.loginId
         }
         this.ncCaCoService.getNextStatusAssignTo(params).then(data => {
