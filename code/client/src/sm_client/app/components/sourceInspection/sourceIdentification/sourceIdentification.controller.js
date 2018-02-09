@@ -13,6 +13,7 @@ class SourceIdentificationController extends SourceInspectionController {
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.siIdentificationData = this.domain.getDomainData();
         this.recordIsViewOnly = false;
+        this.numberOfSn = 0;
         this.defaultReadOnly();
         this.sourceIdentificationService = sourceIdentificationService;
         this.activate();
@@ -506,6 +507,10 @@ class SourceIdentificationController extends SourceInspectionController {
 
     setCanInitiateRecord() {
         this.canInitiateRecord = (this.siRecord.inspStatus == 'W') && (!this.recordIsViewOnly);
+    }
+
+    isDisableCompleteButton() {
+        return (this.invalidInput || (this.numberOfSn <= 0));
     }
 }
 
