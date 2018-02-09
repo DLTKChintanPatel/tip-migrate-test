@@ -73,50 +73,50 @@ import org.springframework.stereotype.Service;
 @Service(value = "DashboardService")
 @Scope("singleton")
 public class DashboardService {
-    
+
     final static Logger LOGGER = LogManager.getLogger(DashboardService.class);
-    
+
     @Autowired
     private ServletContext context;
-    
+
     @Autowired
     GUserSettingsDAO gUserSettingsDAO;
-    
+
     @Autowired
     GDashboardUserWebDAO gDashboardUserWebDAO;
-   
+
     @Autowired
     GDashboardConfigWebDAO gDashboardConfigWebDAO;
-    
+
     @Autowired
     GDashboardChartDAO gDashboardChartDAO;
-        
+
     @Autowired
     SchedulerService schedulerService;
-    
+
     @Autowired
     QueryDAO queryDAO;
-    
+
 //    @Autowired
 //    DashboardDAO dashboardDAO;
-    
+
     @Autowired
     UtilDAO utilDao;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
         return gDashboardConfigWebDAO.getQueries()
                 .parallelStream()
                 .map(query -> generateResponseDTO(query))
                 .collect(Collectors.toList());
     }
-      
+
     /**
      * Deactivates the Query in G_Dashboard_CONFIG_WEB table
      * Removes entry of the item from G_DASHBOARD_USER_WEB table
-     * 
+     *
      * @param query
      */
     //TODO Need to determine the expected response in case of success/failure
@@ -129,31 +129,28 @@ public class DashboardService {
     public List<DashboardResponseDTO> listAllcharts() {
         return gDashboardChartDAO.getCharts(true).stream().map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
     }
-    
+
     public List<DashboardResponseDTO> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
         return gDashboardChartDAO.getCharts(false)
                 .stream()
                 .map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
     }
-    
+
     public List<ChartDTO> getDashboardPreferences (String userType) {
         List<ChartDTO> response = Lists.newArrayList();
         ChartDTO chartInfo = new ChartDTO();
-        
-        if ("INTERNAL".equals(userType) || "WEB_ADMIN".equals(userType)) {
-            chartInfo.setUserType("INTERNAL");
-            
+        chartInfo.setUserType(userType);
+
+        if ("INTERNAL".equals(userType)) {
             chartInfo.setPrefDetails(
-                    gDashboardChartDAO.getInternalCharts("INTERNAL".equals(userType) ? userInfo.getLoginId() : null)
+                    gDashboardChartDAO.getInternalCharts(userInfo.getLoginId())
                             .stream()
                             .map(chart -> generateResponseDTO(chart))
                             .collect(Collectors.toList()));
             response.add(chartInfo);
-        } 
-        
-        if ("SUPPLIER".equals(userType) || "WEB_ADMIN".equals(userType)) {
-            chartInfo = new ChartDTO();
-            chartInfo.setUserType("SUPPLIER");
+        }
+
+        if ("SUPPLIER".equals(userType)) {
             chartInfo.setPrefDetails(
                     gDashboardChartDAO.getSupplierCharts()
                             .stream()
@@ -161,30 +158,30 @@ public class DashboardService {
                             .collect(Collectors.toList()));
             response.add(chartInfo);
         }
-        
+
         return response;
     }
-    
-    
+
+
     public void assignChartToDashboard(String loginId, DashboardQueryDTO request) {
-        
+
         GDashboardChart chart = gDashboardChartDAO.getChart(request.getChartId());
-        
+
         if (request.getUserType().equalsIgnoreCase("INTERNAL")) {
-            chart.setInternalDashboard("Y");
+            chart.setInternalDashboard("T");
         }
-        
+
         if (request.getUserType().equals("SUPPLIER")) {
-            chart.setSupplierDashboard("Y");
+            chart.setSupplierDashboard("T");
         }
-        
+
         chart.setDateModified(utilDao.getDBCurrentDate());
         chart.setWhoModified(loginId);
-        chart.setrStatus("Y");
-       
+        chart.setrStatus("A");
+
         gDashboardChartDAO.assignChart(chart);
     }
-    
+
     public boolean addChartToDashboard(String loginId, DashboardQueryDTO request) {
         Long result = 0L;
         if ("INTERNAL".equalsIgnoreCase(request.getUserType())) {
@@ -200,25 +197,26 @@ public class DashboardService {
         }
         return result > 0;
     }
-    
+
     public boolean removeChartFromDashboard(String loginId, DashboardQueryDTO request){
-        if ("INTERNAL".equalsIgnoreCase(request.getUserType())) {
-            return gDashboardChartDAO.removeChartFromDashboard(
-                    userInfo.getLoginId(), 
-                    request.getChartId(), 
-                    false, 
-                    true);
-            
-        } else if ("SUPPLIER".equalsIgnoreCase(request.getUserType())) {
-            return gDashboardChartDAO.removeChartFromDashboard(
-                    userInfo.getLoginId(), 
-                    request.getChartId(), 
-                    true, 
-                    false);
-        } else {
-            return gDashboardChartDAO.removeFromUserChart(userInfo.getLoginId(), request.getChartId());
-        }
-        
+        return gDashboardChartDAO.removeFromUserChart(userInfo.getLoginId(), request.getChartId());
+
+//        if ("INTERNAL".equalsIgnoreCase(request.getUserType())) {
+//            return gDashboardChartDAO.removeChartFromDashboard(
+//                    userInfo.getLoginId(),
+//                    request.getChartId(),
+//                    false,
+//                    true);
+//
+//        } else if ("SUPPLIER".equalsIgnoreCase(request.getUserType())) {
+//            return gDashboardChartDAO.removeChartFromDashboard(
+//                    userInfo.getLoginId(),
+//                    request.getChartId(),
+//                    true,
+//                    false);
+//        } else {
+//            return gDashboardChartDAO.removeFromUserChart(userInfo.getLoginId(), request.getChartId());
+//        }
     }
 
     public List<Map<String, Object>> formatChartData(List<GDashboardValueWeb> values) {
@@ -234,9 +232,9 @@ public class DashboardService {
 //        return values.stream()
 //                .map(value -> Maps.newHashMap(value.getSnapshotDatetime().toString(), value.getValue()))
 //                .collect(Collectors.toList());
-        
+
     }
-    
+
     public List<Map<String, Object>> loadChartData(long chartId) {
         try {
             GDashboardChart chart = gDashboardChartDAO.getChart(chartId);
@@ -245,14 +243,14 @@ public class DashboardService {
         } catch (Exception e) {
             LOGGER.error(e);
         }
-        
+
         return Lists.newArrayList();
     }
-    
+
     public List<GDashboardValueWeb> loadChartValues(long itemId, Clob chart) {
         // Read bean from database based on itemId and possibly chart id
         List<GDashboardValueWeb> gDashboardValueWebList = null;
-        
+
         String yAxisField = null;
         if (chart != null) {
             try {
@@ -269,7 +267,7 @@ public class DashboardService {
         return gDashboardValueWebList;
     }
 
-    
+
     private DashboardResponseDTO generateResponseDTO(GDashboardConfigWeb query) {
         DashboardResponseDTO response = new DashboardResponseDTO();
         response.setDescription(query.getDescription());
@@ -281,27 +279,27 @@ public class DashboardService {
         response.setScheduleIntervalTime(query.getScheduleIntervalTime());
         response.setScheduleType(query.getScheduleType());
         response.setWhoModified(query.getWhoModified().toString());
-        
+
         if (query.getQuery() != null) {
             try {
                 response.setQuery(query.getQuery().getSubString(1, (int) query.getQuery().length()));
             } catch (Exception e) {
                 LOGGER.warn("Error generating response object", e);
                 //TODO need to identify response here.
-            }      
+            }
         }
-        
+
         return response;
     }
-    
+
     public DashboardResponseDTO getChart(Long chartId) {
         GDashboardChart chart = gDashboardChartDAO.getChart(chartId);
         return generateResponseDTO(chart);
     }
-    
+
     private DashboardResponseDTO generateResponseDTO(GDashboardChart chart) {
         DashboardResponseDTO response = new DashboardResponseDTO();
-     
+
         response.setChartId(chart.getgDashboardChartPK());
         response.setgDashboardChartPK(chart.getgDashboardChartPK());
         response.setrStatus(chart.getrStatus());
@@ -311,7 +309,7 @@ public class DashboardService {
         response.setLastModified(chart.getDateModified().toString());
         response.setxAxisLabel("Time");
         response.setWhoModified(chart.getWhoModified().toString());
-        
+
         try {
             String chartClob = chart.getChart().getSubString(1, (int)chart.getChart().length());
             Map<String, Object> chartData = new ObjectMapper().readValue(chartClob, HashMap.class);
@@ -325,11 +323,11 @@ public class DashboardService {
         }
         return response;
     }
-    
+
     public List<DashboardFieldDTO> getFieldsForQueryType(String queryType) {
         return gDashboardChartDAO.getFieldsForQueryType(queryType);
     }
-    
+
     public List<String> getQueryTypes() {
         return gDashboardChartDAO.getQueryTypes();
     }
@@ -412,7 +410,7 @@ public class DashboardService {
     public boolean saveChart(DashboardQueryDTO request) {
         return gDashboardChartDAO.saveChart(request, userInfo.getLoginId());
     }
-    
+
     public DashboardDrillDownDTO getDrillDownData(Long gDashboardConfigWebPK){
         GDashboardValueWeb record = gDashboardConfigWebDAO.getChartValue(gDashboardConfigWebPK);
         DashboardDrillDownDTO response = new DashboardDrillDownDTO();
@@ -421,37 +419,37 @@ public class DashboardService {
             LOGGER.info("Clob : " + clob);
             List<List<Object>> data = new ObjectMapper().readValue(clob, ArrayList.class);
 //            LOGGER.info(data);
-            
+
             QField field = queryDAO.getFieldByDBKey(record.getFieldName());
 
 //            String fieldName = record.getFieldName().split("[.]")[1];
-            
+
             List<Map<String, Object>> entries = Lists.newArrayList();
             for(List<Object> entry : data) {
                 Map<String, Object> dataMap = Maps.newHashMap();
                 dataMap.put(field.getDisplayKey(), entry.get(0));
                 dataMap.put("Count", entry.get(1));
-                
+
                 entries.add(dataMap);
             }
 
             response.setData(entries);
-            
+
 //            response.setData(data.entrySet()
 //                    .stream()
 //                    .map(entry -> Maps.newHashMap(record.getFieldName(), entry.getKey(), "Count", entry.getValue()))
 ////                    .map(entry -> Lists.newArrayList(entry.getKey(), String.valueOf(entry.getValue())))
 //                    .collect(Collectors.toList()));
-//            
+//
             response.setHeaders(Lists.newArrayList(field.getDisplayKey(), "Count"));
             response.setDisplayKeys(Lists.newArrayList(field.getDisplayKey(), "Count"));
-            
+
         } catch (Exception e) {
             LOGGER.error("Error ", e);
         }
         return response;
     }
-    
+
     public QueryOptionsDTO processQuery(String busUnit, String queryType, String conditions) {
         logger.debug("conditions: " + conditions);
         List<String> joins = new ArrayList();
@@ -461,16 +459,16 @@ public class DashboardService {
 
         int varCnt = 0;
         Set<String> tj = new HashSet();
-        
+
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
-        
+
         try {
             StringReader sr = new StringReader(conditions);
             ObjectMapper objectMapper = new ObjectMapper();
             //objectMapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
             Query q = objectMapper.readValue(sr, Query.class);
-            
+
             for ( QueryCriteria crit : q.getConditions() ) {
                 logger.debug("process.columnValue: " + crit.getColumnValue());
                 QField field = queryDAO.getFieldById(new Long(crit.getColumnValue()));
@@ -499,7 +497,7 @@ public class DashboardService {
                 if ( !StringUtils.isEmpty(join) ) {
                     tj.add(join);
                 }
-                
+
                 // add variables
                 String key = null;
                 if ( "T".equals(op.getValueAllowed()) ) {
@@ -509,7 +507,7 @@ public class DashboardService {
                         variables.put(key, value);
                     }
                 }
-                
+
                 // build criteria string
                 StringBuilder newCrit = new StringBuilder(200);
                 newCrit.append(" AND ");
@@ -522,7 +520,7 @@ public class DashboardService {
                 Date dres2;
                 int shift;
                 int shift2;
-                
+
                 if ( value != null && value.size() > 0 ) {
                     if ( key != null ) {
                         temp = ":" + key;
@@ -566,7 +564,7 @@ public class DashboardService {
                                                 break;
                                         }
                                         break;
-                                    case "doubledate":   
+                                    case "doubledate":
                                         // opGroup: date, valueType: doubledate
                                         ds = value.get(0).toString();
                                         dres =  df.parse(ds);
@@ -580,7 +578,7 @@ public class DashboardService {
                                         key = "QB" + Integer.toString(varCnt);
                                         dates.put(key, dres2);
                                         temp2 = ":" + key;
-                                        break;    
+                                        break;
                                     case "number":
                                         // opGroup: date, valueType: number
                                         switch( op.getId() ) {
@@ -707,7 +705,7 @@ public class DashboardService {
                             default:
                                 temp = ((String) value.get(0)).replace("'", "''");
                                 break;
-                        } // end of switch on opGroup 
+                        } // end of switch on opGroup
                     }
                     template = template.replace("snip2", temp2);
                     template = template.replace("snip", temp);
@@ -715,7 +713,7 @@ public class DashboardService {
                 newCrit.append(template);
                 newCrit.append(" ");
                 criteria.add(newCrit.toString());
-                
+
             }
         }
         catch(Exception e) {
@@ -725,7 +723,7 @@ public class DashboardService {
         for ( String temp : tj ) {
             joins.add(temp);
         }
-        
+
         QueryOptionsDTO result = new QueryOptionsDTO(joins, criteria, variables, dates);
         return result;
     }

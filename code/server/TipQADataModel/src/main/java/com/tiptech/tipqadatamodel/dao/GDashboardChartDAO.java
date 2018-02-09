@@ -44,11 +44,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class GDashboardChartDAO extends BaseDAO {
 
     final static Logger LOGGER = LogManager.getLogger(GDashboardChartDAO.class);
-    
+
     @Autowired
     UtilDAO utilDAO;
-    
-    
+
+
     public void assignChart(GDashboardChart chart) {
         Session session = sessionFactory.getCurrentSession();
         session.update(chart);
@@ -62,14 +62,14 @@ public class GDashboardChartDAO extends BaseDAO {
         if (removeForSupplier) {
             sql.append("gc.supplierDashboard = 'N' ");
         }
-        
+
         if (removeForInternal) {
             if (removeForSupplier) {
                 sql.append(" , ");
             }
             sql.append(" gc.internalDashboard = 'N' ");
         }
-        
+
         sql.append(", dateModified = :dateModified");
         sql.append(" WHERE gDashboardChartPK = :chartId ");
         Query query = session.createQuery(sql.toString());
@@ -86,16 +86,19 @@ public class GDashboardChartDAO extends BaseDAO {
 
     public List<GDashboardChart> getInternalCharts(String loginId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDashboardChart.class);
-        cr.add(
-                Restrictions.and(
-                        Restrictions.eq("rStatus", "A"),
-                        Restrictions.eq("internalDashboard", "T")));
-        List<GDashboardChart> response = cr.list();
-        
+        List<GDashboardChart> response = new ArrayList();;
+//        Criteria cr = session.createCriteria(GDashboardChart.class);
+//        cr.add(
+//                Restrictions.and(
+//                        Restrictions.eq("rStatus", "A"),
+//                        Restrictions.eq("internalDashboard", "T")));
+//        List<GDashboardChart> response = cr.list();
+
         if (loginId != null) {
-            String sql = "SELECT gc FROM GDashboardChart gc JOIN UserChart uc on  gc.gDashboardChartPK= uc.chartId "
-                    + "where gc.internalDashboard='T' or uc.loginId=:loginId AND gc.rStatus = 'A'";
+            String sql = "SELECT gc FROM GDashboardChart gc "
+                    + "where gc.gDashboardChartPK in (select uc.chartId from UserChart uc "
+                    + "where uc.loginId = :loginId) "
+                    + "AND gc.rStatus = 'A'";
             Query query = session.createQuery(sql);
             query.setParameter("loginId", loginId);
             response.addAll(query.list());
@@ -119,10 +122,10 @@ public class GDashboardChartDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GDashboardChart.class);
         if (activeOnly) {
             cr.add(Restrictions.eq("rStatus", "A"));
-        }        
+        }
         return  cr.list();
     }
-    
+
     public boolean disableChart(Long chartId) {
         Session session = sessionFactory.getCurrentSession();
         GDashboardChart chart = getChart(chartId);
@@ -139,7 +142,7 @@ public class GDashboardChartDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDashboardChart.class);
         cr.add(Restrictions.eq("gDashboardChartPK", chartId));
-        
+
         return (GDashboardChart)cr.uniqueResult();
     }
 
@@ -151,7 +154,7 @@ public class GDashboardChartDAO extends BaseDAO {
         } else {
             dashboardChart = getChart(request.getChartId());
         }
-        
+
         dashboardChart.setrStatus("A");
         dashboardChart.setChartName(request.getChartName());
         dashboardChart.setDateModified(utilDAO.getDBCurrentDate());
@@ -159,7 +162,7 @@ public class GDashboardChartDAO extends BaseDAO {
         dashboardChart.setQueryId(!Objects.isNull(request.getQueryId()) ? request.getQueryId() : 0 );
         dashboardChart.setInternalDashboard("T");
         dashboardChart.setSupplierDashboard("F");
-        
+
         HashMap<String, Object> dataMap = new HashMap();
         dataMap.put("chartType", request.getChartType());
         dataMap.put("yAxisField", request.getyAxisColumn());
@@ -168,7 +171,7 @@ public class GDashboardChartDAO extends BaseDAO {
                     Hibernate.getLobCreator(session)
                             .createClob(new ObjectMapper().writeValueAsString(dataMap)));
         } catch (Exception e) {
-            LOGGER.error("Eror creating chart clob", e);        
+            LOGGER.error("Eror creating chart clob", e);
         }
         return (Long)session.save(dashboardChart) > 0;
     }
@@ -214,11 +217,11 @@ public class GDashboardChartDAO extends BaseDAO {
         Criteria cr = session.createCriteria(QOperation.class);
         return cr.list();
     }
-    
+
     public Long addChartMapping(UserChart userChart) {
         return (Long)sessionFactory.getCurrentSession().save(userChart);
     }
-    
+
     public boolean removeFromUserChart(String loginId, Long chartId) {
         Session session = sessionFactory.getCurrentSession();
         Query query = session.createQuery("DELETE FROM UserChart uc WHERE uc.loginId=:loginId AND chartId=:chartId");
