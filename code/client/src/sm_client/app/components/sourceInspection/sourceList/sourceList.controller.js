@@ -321,20 +321,21 @@ class SourceListController extends SourceInspectionController {
 
     countAvailableQty(){
         this.countPOQty();
-        this.invalidInput = false;
         this.InspQtyError = false;
         this.zeroQty = false;   
         this.inspectionQty = this.shipmentQty;
         this.availableQty = this.inspectionQty - this.createdQty;
-        if(!this.inspQty){   
+        
+        if(!this.inspQty){
             this.inspQty = this.availableQty;
         }
     }
 
     validateInspQty(inspQty){
         this.countAvailableQty();
-        if(this.availableQty < 0){
+        if(this.availableQty <= 0){
             this.zeroQty = true;
+            this.inspQty = 0;
             this.invalidInput = true;
         }
         if(inspQty > this.availableQty){
