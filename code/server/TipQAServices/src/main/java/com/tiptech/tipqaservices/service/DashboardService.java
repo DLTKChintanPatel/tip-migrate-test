@@ -280,6 +280,8 @@ public class DashboardService {
         response.setScheduleInterval(query.getScheduleInterval());
         response.setScheduleIntervalTime(query.getScheduleIntervalTime());
         response.setScheduleType(query.getScheduleType());
+        response.setWhoModified(query.getWhoModified().toString());
+        
         if (query.getQuery() != null) {
             try {
                 response.setQuery(query.getQuery().getSubString(1, (int) query.getQuery().length()));
@@ -308,13 +310,16 @@ public class DashboardService {
         response.setQueryName(gDashboardConfigWebDAO.getDashboardQuery(chart.getQueryId()).getDescription());
         response.setLastModified(chart.getDateModified().toString());
         response.setxAxisLabel("Time");
+        response.setWhoModified(chart.getWhoModified().toString());
         
         try {
             String chartClob = chart.getChart().getSubString(1, (int)chart.getChart().length());
             Map<String, Object> chartData = new ObjectMapper().readValue(chartClob, HashMap.class);
             response.setChartType(chartData.get("chartType").toString());
             response.setyAxisField((int)chartData.get("yAxisField"));
-            response.setyAxisLabel(queryDAO.getFieldById(Long.valueOf(response.getyAxisField())).getDisplayKey());
+            if (response.getyAxisField() > 0) {
+                response.setyAxisLabel(queryDAO.getFieldById(Long.valueOf(response.getyAxisField())).getDisplayKey());
+            }
         } catch (Exception e) {
             LOGGER.error("Error parsing chart clob ", e);
         }
