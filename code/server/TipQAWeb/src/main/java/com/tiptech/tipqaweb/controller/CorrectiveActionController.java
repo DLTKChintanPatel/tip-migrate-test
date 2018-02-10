@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
@@ -495,6 +497,20 @@ public class CorrectiveActionController {
             response = correctiveActionService.createLinkedCA(req);
         } catch (Exception e) {
             response = new CorrectiveActionResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/factoryCodeList", method = RequestMethod.PUT)
+    public @ResponseBody CaFactoryCodeResponseDTO getFactoryCodeList(@RequestBody CaFactoryCodeRequestDTO req){
+        CaFactoryCodeResponseDTO response = null;
+        try {
+            response = correctiveActionService.getFactoryCodeList(req);
+        } catch (Exception e) {
+            response = new CaFactoryCodeResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");

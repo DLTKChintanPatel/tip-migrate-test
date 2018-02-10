@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
@@ -72,6 +73,14 @@ public class LocationService {
             }
         }
         return locationCodesList;
+    }
+    
+    public LocationCodeResponseListDTO getLocationCodesPerModule(FindFormLocationCodeRequestDTO req) {
+        LocationCodeResponseListDTO response = new LocationCodeResponseListDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GLocationCodes> locations = locationDAO.getLocationCodesPerModule(businessUnits, req);
+        response.setLocationCodesList(locations);
+        return response;
     }
  
 }

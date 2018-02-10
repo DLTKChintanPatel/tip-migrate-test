@@ -10,13 +10,24 @@ import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.PoLineItemDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.dto.CustomerListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProjectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
@@ -27,6 +38,7 @@ import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierRecordDataDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetContractListRequestDTO;
+import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -63,6 +75,12 @@ public class LookupService {
     
     @Autowired
     private CustomerDAO customerDAO;
+    
+    @Autowired
+    private ProgramDAO programDAO;
+    
+    @Autowired
+    private PoLineItemDAO poLineItemDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -212,6 +230,30 @@ public class LookupService {
         CustomerListResponseDTO response = new CustomerListResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         response.setgCustomerList(customerDAO.getCustomerList(req, businessUnitList));
+        return response;
+    }
+    
+    public ProgramCodeListResponseDTO getProgramCodesPerModule(FindFormProgramListRequestDTO req) {
+        ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GProgramCode> programCodes = programDAO.getProgramCodesBasedOnModule(businessUnits, req);
+        response.setProgramCodes(programCodes);
+        return response;
+    }
+    
+    public FindFormProjectListResponseDTO getProjectCodesPerModule(FindFormProjectListRequestDTO req){
+        FindFormProjectListResponseDTO response = new FindFormProjectListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GContract> projectList = contractDAO.getProjectCodesPerModule(businessUnits, req);
+        response.setProjectList(projectList);
+        return response;
+    }
+    
+    public FindFormPoListResponseDTO getPoNumberPerModule(FindFormPoListRequestDTO req){
+        FindFormPoListResponseDTO response = new FindFormPoListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<RiPoLineItemDTO> poLineItem = poLineItemDAO.getPoNumberPerModule(businessUnits, req);
+        response.setPoLineItemList(poLineItem);
         return response;
     }
     

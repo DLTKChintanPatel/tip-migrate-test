@@ -1,0 +1,61 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+/**
+ *
+ * @author rs
+ */
+public class FindFormProjectListRequestDTO extends BaseRequestDTO{
+    
+    private String project;
+    private String description;
+    private String contract;
+    private String priorityRating;
+    private String appliesToFracas;
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
+
+    public String getAppliesToFracas() {
+        return appliesToFracas;
+    }
+
+    public void setAppliesToFracas(String appliesToFracas) {
+        this.appliesToFracas = appliesToFracas;
+    }
+    
+    
+}
