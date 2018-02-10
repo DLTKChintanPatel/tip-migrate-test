@@ -247,6 +247,8 @@ class AuditProcessController extends ComponentController{
 
     amTypeSelectOkClick(){
 
+        angular.element('#AmTypeSelect').modal('hide');
+
         if(this.domain.getSelectedListRow()){
             this.unlockAudit();
         }
