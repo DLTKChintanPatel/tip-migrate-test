@@ -1792,6 +1792,7 @@ public class SourceInspectionService {
             snList.add(sn);
         }
         inspectionResponseDTO.setSerialList(snList);
+        inspectionResponseDTO.setRiRecord(siRecord);
 
         logger.log(Level.DEBUG, "callsaveGHostTrans");
         saveGHostTrans(inspectionResponseDTO, siRecord.getRisn(), siRecord.getHostOrderNumber(), siRecord.getDateCompleted());

@@ -353,7 +353,7 @@ public class AuditService {
                 }
                 amRecord.setDateModified(dateUtils.getCurrentDBDate());
                 amRecord.setWhoModified(userInfo.getLoginId());
-                if(amRecord.getIsTextRevised().equalsIgnoreCase("T")){
+                if(!isNullorEmpty(amRecord.getIsTextRevised()) && amRecord.getIsTextRevised().equalsIgnoreCase("T")){
                     amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
                 }
                 if(request.isIsAuditCreating()){
