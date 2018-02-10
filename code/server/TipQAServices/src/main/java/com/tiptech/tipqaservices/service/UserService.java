@@ -455,6 +455,7 @@ public class UserService {
      */
     private synchronized void updateUserInfoWithUserLoginResponseDTOInfo(UserInfo userInfo, UserLoginResponseDTO userLoginResponseDTO) {
         userInfo.setActivateSupplierBySiteCode(userLoginResponseDTO.isActivateSupplierBySiteCode());
+        userInfo.setDefaultSiteCode(userLoginResponseDTO.getBusinessUnitObj().getDefaultSiteCode());
         userInfo.setIsAuthenticated(userLoginResponseDTO.isIsAuthenticated());
         userInfo.setBusinessUnit(userLoginResponseDTO.getBusinessUnit());
         userInfo.setAllowDenyMap(userLoginResponseDTO.getAllowDenyMap());

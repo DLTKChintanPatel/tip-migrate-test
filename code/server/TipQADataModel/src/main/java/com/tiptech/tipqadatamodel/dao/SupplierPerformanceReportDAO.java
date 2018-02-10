@@ -35,11 +35,15 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
     
     public SupplierAddressDTO getSupplierAddressForReport(SupplierSearchDTO vendorData){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT V.V_NUMBER, V.V_NAME, VS.ADD1, VS.ADD2, VS.ADD3, VS.ADD4, VS.ADD5, VS.ADD6, VS.CITY, VS.STATE, VS.ZIP\n" +
+        sql.append("SELECT V.V_NUMBER, V.V_NAME, VS.ADD1, VS.ADD2, VS.ADD3, VS.ADD4, VS.ADD5, VS.ADD6, VS.CITY, VS.STATE, VS.ZIP, VRS.V_QUAL_EMAIL\n" +
                     "FROM G_VENDOR V\n" +
                     "LEFT JOIN G_VENDOR_SITES VS\n" +
                     "  ON VS.V_NUMBER = V.V_NUMBER\n" +
                     "  AND VS.BUSINESS_UNIT = V.BUSINESS_UNIT\n" +
+                    "LEFT JOIN G_VENDOR_REPORT_SETUP VRS\n" +
+                    "  ON VRS.SUPPLIER       = V.V_NUMBER\n" +
+                    "  AND VRS.SITE_CODE     = VS.SITE_CODE\n" +
+                    "  AND VRS.BUSINESS_UNIT = V.BUSINESS_UNIT\n" +
                     "WHERE \n" +
                     "  V.V_NUMBER = :SUPPLIER AND\n" +
                     "  VS.USE_FOR_REPORTS = 'T'\n" +
@@ -50,7 +54,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", vendorData.getBusinessUnit());
         List<Object[]> qryResponseList = query.list();
         SupplierAddressDTO dto = null;
-        if(qryResponseList != null && qryResponseList.size() != 0){
+        if(qryResponseList != null && !qryResponseList.isEmpty()){
             dto = new SupplierAddressDTO();
             dto.setSupplier((String)qryResponseList.get(0)[0]);
             dto.setSupplierName((String)qryResponseList.get(0)[1]);
@@ -63,6 +67,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             dto.setCity((String)qryResponseList.get(0)[8]);
             dto.setState((String)qryResponseList.get(0)[9]);
             dto.setZip((String)qryResponseList.get(0)[10]);
+            dto.setDestinationEmail((String)qryResponseList.get(0)[11]);
         }
         return dto;
     }
@@ -76,7 +81,9 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         if ("supplier".equals(request.getReportOption())) {
             sql.append("    AND VS.SITE_CODE = 'N/A' ");
         }else{
-            sql.append("    AND VS.SITE_CODE = :SITE_CODE ");
+            if(!request.isUseAllSiteCodes()){
+                sql.append("    AND VS.SITE_CODE = :SITE_CODE ");
+            }
         }
         sql.append("    AND VS.BUSINESS_UNIT = V.BUSINESS_UNIT ");
         sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP VRS ");
@@ -84,10 +91,7 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         if ("supplier".equals(request.getReportOption())) {
             sql.append("    AND VRS.SITE_CODE = 'N/A' ");
         }else{
-            sql.append("    AND VRS.SITE_CODE = :SITE_CODE ");
-        }
-        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
-            sql.append("    AND VRS.LETTER_GROUP = :DEST_GROUP ");
+            sql.append("    AND VRS.SITE_CODE = VS.SITE_CODE ");
         }
         sql.append("    AND VRS.BUSINESS_UNIT = V.BUSINESS_UNIT ");
         sql.append(" WHERE V.BUSINESS_UNIT = :BUSINESS_UNIT ");
@@ -102,6 +106,9 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(request.getMrpStatus())) {
             sql.append("    AND V.V_STATUS = :MRP_STATUS ");
+        }
+        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
+            sql.append("    AND VRS.LETTER_GROUP = :DEST_GROUP ");
         }
 
         Session session = sessionFactory.getCurrentSession();
@@ -122,7 +129,9 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
             query.setParameter("SR_CATEGORY", request.getSrCategory());
         }
         if (!"supplier".equals(request.getReportOption())) {
-            query.setParameter("SITE_CODE", request.getSrCategory());
+            if(!request.isUseAllSiteCodes()){
+                query.setParameter("SITE_CODE", request.getSiteCode());
+            }
         }
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
         

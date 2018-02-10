@@ -32,6 +32,7 @@ public class UserInfo implements Serializable {
     private String restrictSupplier;
     private String restrictSupplierSite;
     private boolean activateSupplierBySiteCode;
+    private String defaultSiteCode;
     private String loginId;
     private String lastName;
     private String firstName;
@@ -201,6 +202,14 @@ public class UserInfo implements Serializable {
 
     public void setReportHeaderImage(byte[] reportHeaderImage) {
         this.reportHeaderImage = reportHeaderImage;
+    }
+
+    public String getDefaultSiteCode() {
+        return defaultSiteCode;
+    }
+
+    public void setDefaultSiteCode(String defaultSiteCode) {
+        this.defaultSiteCode = defaultSiteCode;
     }
 
     @Override
