@@ -1027,7 +1027,7 @@ class AuditIdentificationController extends AuditProcessController {
                     let auditList = this.domain.getAuditList();
                     auditList.push(data.auditIdentificationData.amRecord);
                     this.domain.setAuditList(auditList);
-                    this.setRecord(data.auditIdentificationData.amRecord);
+                    this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
                     this.domain.currentAuditRecordIndex = (this.domain.getAuditList().length) - 1;
                 }
             })
