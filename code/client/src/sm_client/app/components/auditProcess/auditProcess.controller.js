@@ -83,12 +83,14 @@ class AuditProcessController extends ComponentController{
         let disableDelete = true;
         let params = this.domain.getAmPwadmin();
         let selectedRow = this.domain.getSelectedListRow();
-        if(!this.isAmSchedulingDisabled && this.domain.getSelectedListRow()){
-            if(params.alwDelStatWa == "T" && selectedRow.auditStatus == "W"){
-                disableDelete = false;
-            }
-            if(params.alwDelStatAll == "T"){
-                disableDelete = false;
+        if(selectedRow && selectedRow.businessUnit == this.userData.businessUnit){
+            if(!this.isAmSchedulingDisabled && this.domain.getSelectedListRow()){
+                if(params.alwDelStatWa == "T" && selectedRow.auditStatus == "W"){
+                    disableDelete = false;
+                }
+                if(params.alwDelStatAll == "T"){
+                    disableDelete = false;
+                }
             }
         }
         return disableDelete;
@@ -144,6 +146,14 @@ class AuditProcessController extends ComponentController{
             allowNav = true;
         }
         return allowNav;
+    }
+
+    viewReactivateButton(){
+        let canReactivate = false;
+        if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit && this.domain.getQuery().rStatus == 'I'){
+            canReactivate = true;
+        }
+        return canReactivate;
     }
 
     reactivateAudit(){
@@ -246,6 +256,8 @@ class AuditProcessController extends ComponentController{
     }
 
     amTypeSelectOkClick(){
+
+        angular.element('#AmTypeSelect').modal('hide');
 
         if(this.domain.getSelectedListRow()){
             this.unlockAudit();
@@ -434,15 +446,17 @@ class AuditProcessController extends ComponentController{
 
     viewReverseButton(){
         let canReverse = false;
-        if(this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null){
-            if(this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false){
-                if(this.domain.getSelectedListRow().auditStatus == "C" || this.domain.getSelectedListRow().auditStatus == "S"){
-                    canReverse = true;
+        if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit){
+            if(this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null){
+                if(this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false){
+                    if(this.domain.getSelectedListRow().auditStatus == "C" || this.domain.getSelectedListRow().auditStatus == "S"){
+                        canReverse = true;
+                    }
                 }
-            }
-            if(this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false){
-                if(this.domain.getSelectedListRow().auditStatus == "S"){
-                    canReverse = true;
+                if(this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false){
+                    if(this.domain.getSelectedListRow().auditStatus == "S"){
+                        canReverse = true;
+                    }
                 }
             }
         }

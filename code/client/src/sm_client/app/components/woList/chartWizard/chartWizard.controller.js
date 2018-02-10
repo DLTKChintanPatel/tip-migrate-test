@@ -15,15 +15,16 @@ class ChartWizardController extends ComponentController {
         this.domain = domain;
         this.$localStorage = $localStorage;
         this.dataService = dataService;
-        REST.set(this, dataService);   
+        REST.set(this, dataService);
         this.vari;
+        this.canSaveChart = false;
 
         super.activate();
-        
+
         this.userData = this.dataService.getUser().getUserData();
         let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
         let frcPasswordChg = 0;
-        
+
         let hasLangObj = this.userData.hasLangObj;
         if(!hasLangObj){
             let loginIdObj ={loginId:this.userData.loginId};
@@ -36,7 +37,7 @@ class ChartWizardController extends ComponentController {
                     let mruObj = {}
                     if(tempLData == null){
                         mruObj = {
-                            workorder: [], 
+                            workorder: [],
                         }
                         langObj = {
                         language: 'en_US'
@@ -54,13 +55,13 @@ class ChartWizardController extends ComponentController {
                         this.setLanguage();
                     });
                     console.log("tempLData",tempLData);
-                    REST.get(this).setMRUToDataService(tempLData);   
+                    REST.get(this).setMRUToDataService(tempLData);
             });
         }else{
             this.setLanguage();
-        }      
+        }
 
-        var self = this;   
+        var self = this;
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
@@ -79,7 +80,7 @@ class ChartWizardController extends ComponentController {
                 this.springlogout();
             }
         });
-         
+
 
         Globalize.addCultureInfo("en", {
             messages: {
@@ -97,7 +98,7 @@ class ChartWizardController extends ComponentController {
             $scope.$on('LANGUAGE_READY',function(event,arg){
                 self.vari = self.dataService.returnLanguage();
                 self.chartWizardGridConfig = self.getChartWizardGridConfig(self.vari);
-            });       
+            });
         }
 
         this.chartWizardGridContainer = 'chartWizardGridContainer';
@@ -114,7 +115,7 @@ class ChartWizardController extends ComponentController {
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
-    }       
+    }
 
     getChartWizardGridConfig() {
         let self = this;
@@ -124,9 +125,9 @@ class ChartWizardController extends ComponentController {
 
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': false,  
-            'editing.allowDeleting': true, 
-            'editing.allowAdding': false, 
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': true,
+            'editing.allowAdding': false,
         };
         gridConfig['filterRow']= {
             visible: true
@@ -136,7 +137,7 @@ class ChartWizardController extends ComponentController {
             if (typeof clickedCell.data === "undefined" || (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit")) {
                 return;
             }
-            
+
             self.lastClickedCell = clickedCell;
             if (clickedCell.column.dataField === "actionEdit") {
                 self.loadAddChartModalWithRecordData();
@@ -153,9 +154,9 @@ class ChartWizardController extends ComponentController {
         gridConfig["columnChooser"] = {
             enabled: false
         };
-        // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
+        // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);
         // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
-        return gridConfig;   
+        return gridConfig;
     }
 
     deactivateChart() {
@@ -166,7 +167,7 @@ class ChartWizardController extends ComponentController {
             })
             .then(data => {
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });                    
+                    this.$state.go('error', { data: data.data.message });
                 } else{
                     this.loadChartWizardGrid();
                 }
@@ -197,6 +198,7 @@ class ChartWizardController extends ComponentController {
                     // self.addChart.dataSource = chartDetails.queryType;
                     self.addChart.xAxis = "time";
                     self.addChart.yAxis = chartDetails.yAxisField;
+                    self.chartModified();
 
                     this
                         .dataService
@@ -225,7 +227,7 @@ class ChartWizardController extends ComponentController {
             .then(data => {
                 $log.info('loadChartWizardGrid Received: ', data);
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });                    
+                    this.$state.go('error', { data: data.data.message });
                 }else{
                     this.chartWizardGridData = data.data;
                 }
@@ -239,7 +241,7 @@ class ChartWizardController extends ComponentController {
             .then(data => {
                 $log.info('loadDataSources Received: ', data);
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });                    
+                    this.$state.go('error', { data: data.data.message });
                 }else{
                     this.dataSourcesData = data.data && data.data.queryTypes ? data.data.queryTypes : [];
                 }
@@ -346,53 +348,12 @@ class ChartWizardController extends ComponentController {
         this.addChart.dataSource = '';
         this.addChart.xAxis = 'time';
         this.addChart.yAxis = '';
-    }
-    /*
-    getChartsData() {
-        this.dataService.getChartsData({}).then(data => { });
-    }
-    getChart() {
-        this.dataService.getChart({ chartId: 1 }).then(data => { });
-    }
-    disableChart() {
-        this.dataService.disableChart({ chartId: 1 }).then(data => { });
-    }
-    saveChart() {
-        this.dataService.saveChart({ chartName: 'Dummy Chart', queryType: 'NC', chartType: 'bar' }).then(data => { });
-    }
-    
-    addChartToDashboard() {
-        this.dataService.addChartToDashboard({
-            chartId: 1,
-            userType: 'INTERNAL'
-        }).then(data => { });
+        this.addChart.queryId = 0;
     }
 
-    removeChartFromDashboard() {
-        this.dataService.removeChartFromDashboard({
-            chartId: 1,
-            userType: 'INTERNAL'
-        }).then(data => { });
+    chartModified() {
+        this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0 && this.addChart.yAxis != "");
     }
 
-    assignChartToDashboard() {
-        this.dataService.assignChartToDashboard({
-            chartId: 1,
-            userType: 'INTERNAL'
-        }).then(data => { });
-    }
-
-    refreshChart() {
-        this.dataService.refreshChart({
-            chartId: 1
-        }).then(data => { });
-    }
-
-    loadChartData() {
-        this.dataService.loadChartData({
-            userType: 'INTERNAL'
-        }).then(data => { });
-    }
-    */
 }
 export default ChartWizardController;

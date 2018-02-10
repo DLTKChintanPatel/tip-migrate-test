@@ -272,12 +272,12 @@ class AuditResultController extends AuditProcessController {
         this.gridConfig['onRowPrepared'] = (e) => {
             $log.info('onRowPrepared', e);
             if (e.isEditing && e.isSelected && this.lookUpUIElementById) {
-                this.lookUpUIElementById[2].isReadOnly = false;
-                this.resultAttachSettings.isViewOnly = false;
+                this.lookUpUIElementById[2].isReadOnly = this.isAuditReadOnly;
+                this.resultAttachSettings.isViewOnly = this.isAuditReadOnly;
             } else {
                 if (this.lookUpUIElementById) {
-                    this.lookUpUIElementById[2].isReadOnly = false;
-                    this.resultAttachSettings.isViewOnly = false;
+                    this.lookUpUIElementById[2].isReadOnly = this.isAuditReadOnly;
+                    this.resultAttachSettings.isViewOnly = this.isAuditReadOnly;
                 }
             }
         }
@@ -521,8 +521,8 @@ class AuditResultController extends AuditProcessController {
                 this.auditorsRemarksAttachSettings.isViewOnly = true;
             }
             if (this.internalUser) {
-                this.lookUpUIElementById[2].isReadOnly = false;
-                this.resultAttachSettings.isViewOnly = false;
+                this.lookUpUIElementById[2].isReadOnly = this.isAuditReadOnly;
+                this.resultAttachSettings.isViewOnly = this.isAuditReadOnly;
             }
         });
     }
@@ -649,7 +649,7 @@ class AuditResultController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if ((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.auditStatus != "S") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I")) {
+        if ((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmAMAudit384.accessType == "V") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.auditStatus != "S") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I") || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)) {
             this.setScreenViewOnly();
         }
     }
@@ -658,6 +658,8 @@ class AuditResultController extends AuditProcessController {
     setScreenViewOnly() {
         this.gridCanEdit = false;
         this.isAuditReadOnly = true;
+        this.auditorsRemarksAttachSettings.isViewOnly = true;
+        this.resultAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [];
         if ( this.criteriaSectionElements ) {
             combinedArrayOfAllSection.push(this.criteriaSectionElements);

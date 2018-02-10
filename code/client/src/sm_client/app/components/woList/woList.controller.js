@@ -15,7 +15,7 @@ class WoListController extends ComponentController {
         this.domain = domain;
         this.$localStorage = $localStorage;
         this.dataService = dataService;
-        REST.set(this, dataService);   
+        REST.set(this, dataService);
         this.vari;
 
         super.activate();
@@ -23,6 +23,7 @@ class WoListController extends ComponentController {
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
         // this.frcPasswordChange = this.dataService.getUser().getUserData().lastPasswordChangeDate;
         this.userData = this.dataService.getUser().getUserData();
+        this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
         let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
         let frcPasswordChg = 0;
         // frcPasswordChg = this.userData.setupObj.frcPasswordChg;
@@ -41,7 +42,7 @@ class WoListController extends ComponentController {
                     let mruObj = {}
                     if(tempLData == null){
                         mruObj = {
-                            workorder: [], 
+                            workorder: [],
                         }
                         langObj = {
                         language: 'en_US'
@@ -60,13 +61,13 @@ class WoListController extends ComponentController {
                         this.setLanguage();
                     });
                     console.log("tempLData",tempLData);
-                    REST.get(this).setMRUToDataService(tempLData);   
+                    REST.get(this).setMRUToDataService(tempLData);
             });
         }else{
             this.setLanguage();
-        }      
+        }
 
-        var self = this;   
+        var self = this;
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
@@ -85,7 +86,7 @@ class WoListController extends ComponentController {
                 this.springlogout();
             }
         });
-         
+
 
         Globalize.addCultureInfo("en", {
             messages: {
@@ -96,7 +97,7 @@ class WoListController extends ComponentController {
             }
         });
         this.addChart = {};
-        
+
         this.userTypes = [
             {
                 label: 'Supplier',
@@ -110,7 +111,7 @@ class WoListController extends ComponentController {
 
         this.currentUserType = 'INTERNAL';
         this.scope = $scope;
-        
+
         this.allChartsData = {};
         this.getAllCharts();
         this.fetchDashboardPreferences();
@@ -160,7 +161,7 @@ class WoListController extends ComponentController {
         selectedChart = selectedChart[0];
         if(self.isChartAlreadyAddedToDashboard(selectedChart)) {
             angular.element('#DuplicateChartModal').modal('show');
-           return; 
+           return;
         }
         var chartDetails = {
             chartId: selectedChart.chartId,
@@ -170,9 +171,9 @@ class WoListController extends ComponentController {
         this.dashboardLayout.push(chartDetails);
         this.assignChartToDashboard();
         this.getDataForDashboardChart(chartDetails)
-        // This timeout is added so that with the change in Angular model - this.dashboardLayout, 
-        // the view needs to update, which happens after the current function execution finishes. 
-        // hence, we need a timeout, so that the new chart is added to the view and only then we can scroll to it. 
+        // This timeout is added so that with the change in Angular model - this.dashboardLayout,
+        // the view needs to update, which happens after the current function execution finishes.
+        // hence, we need a timeout, so that the new chart is added to the view and only then we can scroll to it.
         setTimeout(this.scrollToChart.bind(this), 10);
     }
 
@@ -185,14 +186,14 @@ class WoListController extends ComponentController {
             userType: this.getCurrentView()
         };
 
-        if (this.userData.isWebAdmin) {
-            this
-            .woListService
-            .assignChartToDashboard(params)
-            .then(data => {
-                $log.info('assignChartToDashboard saved successfully');
-            });
-        } else {
+        // if (this.domain.allowDashboardConfig) {
+        //     this
+        //     .woListService
+        //     .assignChartToDashboard(params)
+        //     .then(data => {
+        //         $log.info('assignChartToDashboard saved successfully');
+        //     });
+        // } else {
             this
             .woListService
             .addChartToDashboard(params)
@@ -200,9 +201,9 @@ class WoListController extends ComponentController {
                 $log.info('addChartToDashboard saved successfully');
             });
 
-        }
+        // }
 
-        
+
     }
 
     /*
@@ -232,7 +233,7 @@ class WoListController extends ComponentController {
     */
 
     isUserAllowedToUpdateDashboardPrefs() {
-        return this.userData.isWebAdmin || this.userData.restrictSupplier  === null ? true : false;
+        return this.domain.allowDashboardConfig || this.userData.restrictSupplier  === null ? true : false;
     }
 
     scrollToChart() {
@@ -265,14 +266,14 @@ class WoListController extends ComponentController {
         }
         return dashboardQueries;
     }
-    
+
 
     fetchDashboardPreferences() {
         var userType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
 
-        if (this.userData.isWebAdmin) {
-            userType = "WEB_ADMIN";
-        }
+        // if (this.domain.allowDashboardConfig) {
+        //     userType = "WEB_ADMIN";
+        // }
 
         this
             .woListService
@@ -302,15 +303,15 @@ class WoListController extends ComponentController {
 
         var currentDashboardLayout = this.allAvailableDashboardLayouts[0];
         // For a user who is a web admin, there will be 2 records, 1 referring to the INTERNAL user and other for SUPPLIER.
-        // Currently, the logic to filter that is based on the VERSION property, which is 1 for INTERNAL & 2 for SUPPLIER. 
+        // Currently, the logic to filter that is based on the VERSION property, which is 1 for INTERNAL & 2 for SUPPLIER.
         if (this.allAvailableDashboardLayouts.length > 1) {
             var currentView = this.getCurrentView();
             currentDashboardLayout = this.allAvailableDashboardLayouts.filter(item => {
                 return item.userType === currentView;
             })[0];
         }
-        
-        this.dashboardLayout = currentDashboardLayout.prefDetails;        
+
+        this.dashboardLayout = currentDashboardLayout.prefDetails;
     }
 
     getCurrentView() {
@@ -380,23 +381,23 @@ class WoListController extends ComponentController {
             return;
         }
         var chartToBeRemoved = this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
-        
-        if (this.userData.isWebAdmin) {
-            this.woListService.removeChartFromDashboard({
-                chartId: chartToBeRemoved[0].chartId,
-                userType: this.currentUserType
-            }).then(data => {
-                
-            });
-        } else {
+
+        // if (this.domain.allowDashboardConfig) {
+        //     this.woListService.removeChartFromDashboard({
+        //         chartId: chartToBeRemoved[0].chartId,
+        //         userType: this.currentUserType
+        //     }).then(data => {
+
+        //     });
+        // } else {
             this.woListService.removeChartFromDashboard({
                 chartId: chartToBeRemoved[0].chartId
             }).then(data => {
-                
+
             });
-        }
-        
-        
+        // }
+
+
         this.currChartToBeRemoved = null;
         // this.saveNewLayoutPreference();
     }
@@ -489,7 +490,7 @@ class WoListController extends ComponentController {
                         var miniChartOptions = self.getBarChartOptions(self.lastClickedChart);
                         delete miniChartOptions.onPointClick;
                         chart.option(miniChartOptions);
-                        chart.render({ 
+                        chart.render({
                             force: true
                         });
                     });
@@ -500,9 +501,9 @@ class WoListController extends ComponentController {
         };
 
         if (chartDetails.chartType === 'line') {
-            barChartOptions.series = { 
-                argumentField: "Time", 
-                valueField: "xAxisField" 
+            barChartOptions.series = {
+                argumentField: "Time",
+                valueField: "xAxisField"
             };
         } else {
             barChartOptions.seriesTemplate = {
@@ -515,9 +516,9 @@ class WoListController extends ComponentController {
 
     sortDrillDownTable(index) {
         var headerFieldName = this.drilldownTable.headerFieldNames[index];
-        
+
         if (this.drilldownTable.currentSortColumn === headerFieldName) {
-            this.drilldownTable.currentSortOrder = this.drilldownTable.currentSortOrder === "asc" ? "desc" : "asc";    
+            this.drilldownTable.currentSortOrder = this.drilldownTable.currentSortOrder === "asc" ? "desc" : "asc";
         } else {
             this.drilldownTable.currentSortOrder = "asc";
         }
@@ -532,9 +533,9 @@ class WoListController extends ComponentController {
             return 0;
         });
     }
-    
+
     /* getCandleChartOptions(chartDetails) {
-        
+
         var zoomDataSource = [{"Close":66.5,"Open":64,"High":69,"Low":64,"Volume":1829151,"Name":"Google","Date":"04/23/2013"},{"Close":63.5,"Open":60.5,"High":67.5,"Low":60,"Volume":2299900,"Name":"Google","Date":"04/22/2013"},{"Close":60,"Open":60,"High":61.5,"Low":47.5,"Volume":2883407,"Name":"Google","Date":"04/21/2013"},{"Close":59.5,"Open":44.5,"High":61.5,"Low":43,"Volume":5804316,"Name":"Google","Date":"04/18/2013"},{"Close":42.5,"Open":52.5,"High":52.5,"Low":40.5,"Volume":3328777,"Name":"Google","Date":"04/17/2013"},{"Close":51,"Open":53,"High":55,"Low":49,"Volume":2037355,"Name":"Google","Date":"04/16/2013"},{"Close":56.5,"Open":53,"High":58,"Low":51.5,"Volume":1742374,"Name":"Google","Date":"04/15/2013"},{"Close":50.5,"Open":52.5,"High":58.5,"Low":48.5,"Volume":2454767,"Name":"Google","Date":"04/14/2013"},{"Close":55,"Open":55.5,"High":56,"Low":51,"Volume":1636829,"Name":"Google","Date":"04/11/2013"},{"Close":55,"Open":56,"High":56.5,"Low":52,"Volume":2028766,"Name":"Google","Date":"04/10/2013"},{"Close":55,"Open":51,"High":56,"Low":48,"Volume":1978862,"Name":"Google","Date":"04/09/2013"},{"Close":48.5,"Open":47.5,"High":51.5,"Low":46.5,"Volume":2157928,"Name":"Google","Date":"04/08/2013"},{"Close":47,"Open":49,"High":49.5,"Low":44,"Volume":2832718,"Name":"Google","Date":"04/07/2013"},{"Close":51.5,"Open":53,"High":53,"Low":48,"Volume":3433994,"Name":"Google","Date":"04/04/2013"},{"Close":57.5,"Open":62,"High":62.5,"Low":55.5,"Volume":2448102,"Name":"Google","Date":"04/03/2013"},{"Close":63,"Open":66.5,"High":67,"Low":60,"Volume":1738753,"Name":"Google","Date":"04/02/2013"},{"Close":66.5,"Open":62,"High":67,"Low":62,"Volume":2041713,"Name":"Google","Date":"04/01/2013"},{"Close":60.5,"Open":57.5,"High":61,"Low":56.5,"Volume":1807580,"Name":"Google","Date":"03/31/2013"},{"Close":57,"Open":61.5,"High":62.5,"Low":56.5,"Volume":2287712,"Name":"Google","Date":"03/27/2013"},{"Close":61,"Open":63,"High":63.5,"Low":60.5,"Volume":2163295,"Name":"Google","Date":"03/26/2013"},{"Close":66,"Open":66.5,"High":67,"Low":63.5,"Volume":1191912,"Name":"Google","Date":"03/25/2013"},{"Close":64.5,"Open":66,"High":69.5,"Low":63,"Volume":1712684,"Name":"Google","Date":"03/24/2013"},{"Close":65,"Open":67,"High":67.5,"Low":64.5,"Volume":1491678,"Name":"Google","Date":"03/21/2013"},{"Close":65.5,"Open":65.5,"High":68,"Low":64.5,"Volume":1477590,"Name":"Google","Date":"03/20/2013"},{"Close":67,"Open":68,"High":68.5,"Low":65.5,"Volume":1464122,"Name":"Google","Date":"03/19/2013"},{"Close":65.5,"Open":65.5,"High":69.5,"Low":63,"Volume":2098176,"Name":"Google","Date":"03/18/2013"},{"Close":63.5,"Open":62.5,"High":66,"Low":60.5,"Volume":1838552,"Name":"Google","Date":"03/17/2013"},{"Close":67,"Open":69,"High":70,"Low":66.5,"Volume":3099791,"Name":"Google","Date":"03/14/2013"},{"Close":70.5,"Open":73,"High":73,"Low":68.5,"Volume":1651111,"Name":"Google","Date":"03/13/2013"},{"Close":72.5,"Open":73.5,"High":75,"Low":71,"Volume":1641413,"Name":"Google","Date":"03/12/2013"},{"Close":73.5,"Open":75,"High":75.5,"Low":71.5,"Volume":2008979,"Name":"Google","Date":"03/11/2013"},{"Close":77,"Open":75.5,"High":79.5,"Low":75.5,"Volume":1595678,"Name":"Google","Date":"03/10/2013"},{"Close":75.5,"Open":77,"High":77,"Low":72.5,"Volume":2912283,"Name":"Google","Date":"03/07/2013"},{"Close":76,"Open":77,"High":78,"Low":74.5,"Volume":2054238,"Name":"Google","Date":"03/06/2013"},{"Close":75.5,"Open":80.5,"High":82,"Low":74,"Volume":2873998,"Name":"Google","Date":"03/05/2013"},{"Close":79,"Open":74,"High":80,"Low":74,"Volume":4045034,"Name":"Google","Date":"03/04/2013"},{"Close":70.5,"Open":62.5,"High":71,"Low":62.5,"Volume":2776185,"Name":"Google","Date":"03/03/2013"},{"Close":63,"Open":58.5,"High":63.5,"Low":58,"Volume":2175425,"Name":"Google","Date":"02/28/2013"},{"Close":60.5,"Open":60.5,"High":63,"Low":60.5,"Volume":2265874,"Name":"Google","Date":"02/27/2013"},{"Close":59.5,"Open":57,"High":62,"Low":55.5,"Volume":2028515,"Name":"Google","Date":"02/26/2013"},{"Close":55,"Open":57.5,"High":57.5,"Low":52,"Volume":2205059,"Name":"Google","Date":"02/25/2013"},{"Close":55,"Open":61,"High":64,"Low":55,"Volume":2307008,"Name":"Google","Date":"02/24/2013"},{"Close":59.5,"Open":59.5,"High":60.5,"Low":56.5,"Volume":2054050,"Name":"Google","Date":"02/21/2013"},{"Close":57.5,"Open":59,"High":62.5,"Low":55.5,"Volume":3511036,"Name":"Google","Date":"02/20/2013"},{"Close":56,"Open":62.5,"High":64,"Low":55.5,"Volume":2765029,"Name":"Google","Date":"02/19/2013"},{"Close":63,"Open":57.5,"High":63.5,"Low":57.5,"Volume":2932924,"Name":"Google","Date":"02/18/2013"},{"Close":56,"Open":53.5,"High":56.5,"Low":53.5,"Volume":2729917,"Name":"Google","Date":"02/14/2013"},{"Close":53.5,"Open":49.5,"High":54,"Low":48.5,"Volume":1735219,"Name":"Google","Date":"02/13/2013"},{"Close":51,"Open":50,"High":52.5,"Low":49.5,"Volume":1198170,"Name":"Google","Date":"02/12/2013"},{"Close":50,"Open":50.5,"High":53.5,"Low":49.5,"Volume":1858945,"Name":"Google","Date":"02/11/2013"},{"Close":51,"Open":49,"High":51.5,"Low":46.5,"Volume":2167656,"Name":"Google","Date":"02/10/2013"},{"Close":52.5,"Open":50,"High":53,"Low":49.5,"Volume":3024853,"Name":"Google","Date":"02/07/2013"},{"Close":46.5,"Open":44.5,"High":49,"Low":42.5,"Volume":2840506,"Name":"Google","Date":"02/06/2013"},{"Close":45,"Open":39.5,"High":46,"Low":39,"Volume":2079687,"Name":"Google","Date":"02/05/2013"},{"Close":42.5,"Open":40.5,"High":45.5,"Low":39.5,"Volume":1870716,"Name":"Google","Date":"02/04/2013"},{"Close":39.5,"Open":43.5,"High":45,"Low":39,"Volume":3041242,"Name":"Google","Date":"02/03/2013"},{"Close":47.5,"Open":39,"High":48,"Low":39,"Volume":3746165,"Name":"Google","Date":"01/31/2013"},{"Close":37.5,"Open":35,"High":38.5,"Low":35,"Volume":1634556,"Name":"Google","Date":"01/30/2013"},{"Close":36.5,"Open":36.5,"High":40,"Low":36,"Volume":1732972,"Name":"Google","Date":"01/29/2013"},{"Close":36.5,"Open":33,"High":38,"Low":33,"Volume":1747734,"Name":"Google","Date":"01/28/2013"},{"Close":35,"Open":35.5,"High":37.5,"Low":33.5,"Volume":1627833,"Name":"Google","Date":"01/27/2013"},{"Close":36.5,"Open":35,"High":39,"Low":35,"Volume":2225811,"Name":"Google","Date":"01/24/2013"},{"Close":36.5,"Open":30.5,"High":38,"Low":30,"Volume":3383596,"Name":"Google","Date":"01/23/2013"},{"Close":30.5,"Open":27.5,"High":34.5,"Low":27.5,"Volume":5911865,"Name":"Google","Date":"01/22/2013"},{"Close":11,"Open":12,"High":12.5,"Low":7.5,"Volume":3792336,"Name":"Google","Date":"01/21/2013"},{"Close":12,"Open":15,"High":16,"Low":10.5,"Volume":3226898,"Name":"Google","Date":"01/17/2013"},{"Close":15.5,"Open":18.5,"High":19.5,"Low":15.5,"Volume":2212357,"Name":"Google","Date":"01/16/2013"},{"Close":17.5,"Open":21,"High":22,"Low":16.5,"Volume":2024991,"Name":"Google","Date":"01/15/2013"},{"Close":22,"Open":19.5,"High":27.5,"Low":16,"Volume":3927990,"Name":"Google","Date":"01/14/2013"},{"Close":21.5,"Open":28.5,"High":31,"Low":21,"Volume":2864106,"Name":"Google","Date":"01/13/2013"},{"Close":29.5,"Open":31,"High":31,"Low":28,"Volume":1285125,"Name":"Google","Date":"01/10/2013"},{"Close":30.5,"Open":31,"High":32.5,"Low":26.5,"Volume":1835780,"Name":"Google","Date":"01/09/2013"},{"Close":29,"Open":26,"High":29,"Low":24,"Volume":2025751,"Name":"Google","Date":"01/08/2013"},{"Close":26.5,"Open":27.5,"High":28,"Low":22,"Volume":1676740,"Name":"Google","Date":"01/07/2013"},{"Close":27,"Open":27.5,"High":29.5,"Low":25,"Volume":1655967,"Name":"Google","Date":"01/06/2013"},{"Close":28.5,"Open":24.5,"High":30.5,"Low":23.5,"Volume":2763552,"Name":"Google","Date":"01/03/2013"},{"Close":21.5,"Open":22,"High":25.5,"Low":20,"Volume":2318140,"Name":"Google","Date":"01/02/2013"},{"Close":21.5,"Open":19.5,"High":23.5,"Low":18,"Volume":2542268,"Name":"Google","Date":"01/01/2013"},{"Close":13.5,"Open":10,"High":15,"Low":8,"Volume":1997733,"Name":"Google","Date":"12/30/2012"},{"Close":10,"Open":10.5,"High":13,"Low":10,"Volume":1403926,"Name":"Google","Date":"12/27/2012"},{"Close":13,"Open":13.5,"High":14,"Low":9,"Volume":1647392,"Name":"Google","Date":"12/26/2012"},{"Close":14,"Open":14,"High":16,"Low":11,"Volume":1182572,"Name":"Google","Date":"12/25/2012"},{"Close":14.5,"Open":17,"High":17.5,"Low":13.5,"Volume":841931,"Name":"Google","Date":"12/23/2012"},{"Close":17.5,"Open":16.5,"High":19,"Low":15,"Volume":3527849,"Name":"Google","Date":"12/20/2012"},{"Close":21,"Open":21.5,"High":22,"Low":18,"Volume":1657153,"Name":"Google","Date":"12/19/2012"},{"Close":20,"Open":20,"High":21.5,"Low":18,"Volume":1919799,"Name":"Google","Date":"12/18/2012"},{"Close":20.5,"Open":18,"High":24.5,"Low":17.5,"Volume":3005138,"Name":"Google","Date":"12/17/2012"},{"Close":20,"Open":12.5,"High":29,"Low":12,"Volume":3036763,"Name":"Google","Date":"12/16/2012"},{"Close":10.5,"Open":9.5,"High":13.5,"Low":9,"Volume":2130595,"Name":"Google","Date":"12/13/2012"},{"Close":11,"Open":17.5,"High":18,"Low":9.5,"Volume":3446306,"Name":"Google","Date":"12/12/2012"},{"Close":8.5,"Open":9.5,"High":11.5,"Low":6.5,"Volume":2426299,"Name":"Google","Date":"12/11/2012"}];
         this.candleChartRangeOptions = {
             size: {
@@ -566,7 +567,7 @@ class WoListController extends ComponentController {
                     zoomedChart.zoomArgument(new Date(e.value[0]), new Date(e.value[1]));
             }
         };
-        
+
         var zoomChartOptions = {
             title: chartDetails.title || "RI QUALITY",
             dataSource: zoomDataSource,
@@ -854,7 +855,7 @@ class WoListController extends ComponentController {
     } */
 
     /* getCandleChartRangeOptions() {
-        
+
     } */
 
     setLanguage() {

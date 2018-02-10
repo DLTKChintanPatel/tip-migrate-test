@@ -834,6 +834,7 @@ class AuditIdentificationController extends AuditProcessController {
     /**Set screen in view only mode */
     setScreenViewOnly() {  
         this.isAuditReadOnly = true; 
+        this.standardAuditObjectiveAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [];
         if ( this.criticalView ) {
             combinedArrayOfAllSection.push(this.criticalView);
@@ -1031,7 +1032,7 @@ class AuditIdentificationController extends AuditProcessController {
                     let auditList = this.domain.getAuditList();
                     auditList.push(data.auditIdentificationData.amRecord);
                     this.domain.setAuditList(auditList);
-                    this.setRecord(data.auditIdentificationData.amRecord);
+                    this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
                     this.domain.currentAuditRecordIndex = (this.domain.getAuditList().length) - 1;
                 }
             })
@@ -1490,10 +1491,12 @@ class AuditIdentificationController extends AuditProcessController {
 
     setValueFromAssigneeFindForm(newValue){
         if(this.fromAssignedTo){
-            this.auditIdentificationData.amRecord.assignedTo = newValue
+            this.auditIdentificationData.amRecord.assignedTo = newValue;
+            this.fromAssignedTo = false;
         }
         else if(this.fromToBeAudited){
-            this.auditIdentificationData.amRecord.toBeAudited = newValue
+            this.auditIdentificationData.amRecord.toBeAudited = newValue;
+            this.fromToBeAudited = false;
         }
     }
 

@@ -9,13 +9,14 @@ class WoListDomain {
         //this.searchDetails ={};
         console.log("Domain");
         this.clicked = false;
+        this.allowDashboardConfig = false;
     }
 
     setCleanStorage(){
     console.log("Deleted.....");
        WO.set(this,{});
     }
-     
+
     setFlag(){
         this.clicked = true;
         concole.log(this.clicked,"setFlag");
@@ -30,16 +31,16 @@ class WoListDomain {
         WO.set(this, woData);
         //this.setCleanStorage1();
         //console.log(!(WO.get(this)));
-    } 
+    }
 
     get queryData(){
 
         return WO.get(this);
     }
 
-    
 
-  
+
+
 
     // clear() {
     //     this.setNcCreateObj(null);
@@ -108,7 +109,7 @@ class WoListDomain {
     //     }
     //     return val;
     // }
-    
+
     // //mob 7/14/16 #32597
     // setFromWOStatus(woStatus) {
     //     this.addNcData({ fromWOStatus: false });

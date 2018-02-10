@@ -283,6 +283,17 @@ class CaIdentificationController extends CorrectiveActionController {
                 bindValue: "siteCode",
                 dropdownselection: "siteCodeList"
             },      
+            {
+                id: "caLocation",
+                elementType: "dropdown",
+                displayLabelID: "LOCATION_CODE",
+                isVisible: true,
+                isRequired: true,
+                isReadOnly: false,
+                dataSourceName: "caRecord",
+                bindValue: "caLocation",
+                dropdownselection: "locationCodeList"
+            }, 
         ];
         this.quantityView = [
             {
@@ -596,6 +607,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
 
             this.updateSiteCode();
+            this.updateLocationCode();
         }
     }
 
@@ -627,6 +639,21 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.validateSupplierAndGetSiteCodes()
             }
         }
+    }
+
+    updateLocationCode(){
+        let params ={
+            appliesToCa :"T",
+            businessUnit: this.userData.businessUnit
+        }
+        this.caIdentificationService.getLocationCodes(params).then(data =>{
+            if(data.message){
+
+            }
+            else{
+                this.caRecord.locationCodeList = data.locationCodesStringList
+            }
+        })
     }
 
     validateSupplierAndGetSiteCodes(){

@@ -135,7 +135,7 @@ getApprovalsGridConfig(vari){
             	this.selectedRowData = this.caRowData;
             }
         }
-        if((this.caPwadmin.alwApprGroupAdd == "T") || (!this.caIdentificationData.recordAlreadyLocked)){
+        if((this.caPwadmin.alwApprGroupAdd == "T") && (!this.caIdentificationData.recordAlreadyLocked)){
             this.initDragging(e.element, this); 
         }
         if(this.caApprovalsGridData){
@@ -202,7 +202,8 @@ createCAApprovalGroup(newWhoResp){
             loginId: this.userData.loginId,
             groupId: newWhoResp,
             asmntOrder: this.nextOrder,
-            isInternalUser: this.isInternalUser
+            isInternalUser: this.isInternalUser,
+            isInsert: true
 
     }
     this.createApproval(params).then(data => {
@@ -304,7 +305,8 @@ yesMarkNotAppli(){
         na: "T",
         caApprPk: this.selectedRowData.caApprPk,
         asmntOrder: this.selectedRowData.asmntOrder,
-        revision: this.selectedRowData.revision
+        revision: this.selectedRowData.revision,
+        isInsert: false
     }
     this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
         .then(data => {
@@ -366,22 +368,21 @@ changeAppr(){
             userChanged: true,
             moduleName: "CA"
         }    
-        this.ApprUserName = null;
-        this.ApprPassword = null;
         this.validateApprovedGrp = this.caApprovalsService.validateApprovedGrp(params)
         .then(data => {
             $log.info('Received: ', data);
             if (data.message) {
                 angular.element('#changeApprovalModel').modal('hide');
                 this.warningMessage = data.message;
-                angular.element('#warningMess').modal('show');                
+                angular.element('#warningMess').modal('show');  
+                this.apprModelClear();
             }else{
                 if(data.isValid == true){
                     angular.element('#changeApprovalModel').modal('hide');
                     this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to "+ this.selectedRowData.presp +" ?";
                     angular.element('#markAsApproval').modal('show');
                 }else{       
-                    apprModelClear();
+                    this.apprModelClear();
                     angular.element('#changeApprovalModel').modal('show');
                 }
                 
@@ -397,31 +398,33 @@ apprModelClear(){
 }
 
 yesMarkAsApproved(){
-
+    var dataGrid = getGridInstance(this.caApprovalsGridContainer);
+    let selectedRowData = dataGrid.getSelectedRowsData()[0];
     let params = {
-        
-                casn: this.caRecord.casn,
-                caType: this.caType.type,
-                businessUnit: this.userData.businessUnit,
-                groupId: this.selectedRowData.presp,
-                caWhoResp: this.userData.loginId,
-                na: "F",
-                caApprPk: this.selectedRowData.caApprPk,
-                asmntOrder: this.selectedRowData.asmntOrder,
-                revision: this.selectedRowData.revision
+        casn: this.caRecord.casn,
+        caType: this.caType.type,
+        businessUnit: this.userData.businessUnit,
+        groupId: selectedRowData.presp,
+        caWhoResp: this.ApprUserName,
+        na: "F",
+        caApprPk: selectedRowData.caApprPk,
+        asmntOrder: selectedRowData.asmntOrder,
+        revision: selectedRowData.revision,
+        isInsert: false
+    }
+    this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
+        .then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element('#warningMess').modal('show');               
+            }else{
+                this.caIdentificationData.caResults = data.caRecord;
+                this.apprModelClear();
+                super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
+                this.$state.go('app.correctiveaction.caapprovals', {}, {reload: 'app.correctiveaction.caapprovals'});
             }
-            this.markNotApplicable = this.caApprovalsService.markNotApplicable(params)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    if (data.message) {
-                        this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');               
-                    }else{
-                        this.caIdentificationData.caResults = data.caRecord;
-                        super.setHeaderInfo(this.caIdentificationData.caResults, this.parentScope);
-                        this.$state.go('app.correctiveaction.caapprovals', {}, {reload: 'app.correctiveaction.caapprovals'});
-                    }
-                });
+        });
 
 }
 

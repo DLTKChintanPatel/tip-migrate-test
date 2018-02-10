@@ -31,6 +31,10 @@ class LetterDistributionService {
         return this.dataService.getSupplierList(params).then(result => result.data);
     }
 
+    getSupplierSites(params){
+        return this.dataService.getSupplierName(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new LetterDistributionService(dataService);
