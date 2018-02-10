@@ -627,14 +627,14 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
-    reassignNc(){
+    reassignNc(newWhoResp){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             let params = {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.ncRecord.ncSupplier,
                 ncsn: this.ncRecord.ncsn,
                 reassignComntText: this.reassignComntText? this.reassignComntText : null,
-                newNcWhoResp: null,
+                newNcWhoResp: newWhoResp,
                 isSupplier: this.userData.restrictSupplier? true: false
             }
             this.dataService.reassignNc(params).then(data =>{

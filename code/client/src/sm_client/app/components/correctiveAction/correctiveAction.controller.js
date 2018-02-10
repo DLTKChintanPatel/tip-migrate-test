@@ -191,6 +191,16 @@ class CorrectiveActionController extends ComponentController{
         });
     }
 
+    isNullOrEmpty(field){
+        if(!field){
+            if(field == 0){
+                return false;
+            }
+            return true;
+        }
+        return false
+    }
+
 }
 
 export default CorrectiveActionController;

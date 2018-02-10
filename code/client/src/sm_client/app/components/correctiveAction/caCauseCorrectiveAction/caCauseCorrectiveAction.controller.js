@@ -1095,14 +1095,14 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
     }
 
-    reassignCa(){
+    reassignCa(newWhoResp){
         if(!this.isNullOrEmpty(this.caRecord.casn)  && this.caRecord.casn != 0){
             let params = {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.caRecord.caSupplier,
                 casn: this.caRecord.casn,
                 reassignComntText: this.reassignComntText? this.reassignComntText : null ,
-                newCaWhoResp:null,
+                newCaWhoResp: newWhoResp,
                 isSupplier: this.userData.restrictSupplier? true: false
             }
             this.dataService.reassignCa(params).then(data =>{
@@ -1111,7 +1111,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     angular.element('#warningMess').modal('show');
                 }
                 else{
-                    this.updateNcRecordFieldAfterReassign(data.data.caRecord);
+                    this.updateCaRecordFieldAfterReassign(data.data.caRecord);
                     this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
                     angular.element('#warningMess').modal('show');
                 }
@@ -1123,7 +1123,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
     }
 
-    updateNcRecordFieldAfterReassign(caRecord){
+    updateCaRecordFieldAfterReassign(caRecord){
         this.caRecord.whoModified = caRecord.whoModified
         this.caRecord.dateModified = caRecord.dataModified
         this.caRecord.revision = caRecord.revision
@@ -1132,17 +1132,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.caRecord.caWhoResp = caRecord.caWhoResp
         this.caRecord.correctPk = caRecord.correctPk
         super.setHeaderInfo(this.caRecord, this.parentScope);
-    }
-
-
-    isNullOrEmpty(field){
-        if(!field){
-            if(field == 0){
-                return false;
-            }
-            return true;
-        }
-        return false
     }
 
     cleanup(eventType) {

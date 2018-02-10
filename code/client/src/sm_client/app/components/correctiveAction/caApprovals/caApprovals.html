@@ -30,6 +30,7 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.viewOnly" ng-click="vm.reassignCaPrompt()">{{vm.vari[0].REASSIGN}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.alwApprGroupAdd =='F' || vm.viewOnly" ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.viewOnly || vm.caPwadmin.apprOverride == 'F'" ng-click="vm.markNotAppli()">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.viewOnly" ng-click="vm.markAsApprove()">{{vm.vari[0].MARK_AS_APPROVED}}</button>

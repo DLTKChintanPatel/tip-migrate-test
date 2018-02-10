@@ -1361,14 +1361,14 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    reassignCa(){
+    reassignCa(newWhoResp){
         if(!this.isNullOrEmpty(this.caRecord.casn) && this.caRecord.casn != 0){
             let params = {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.caRecord.caSupplier,
                 casn: this.caRecord.casn,
                 reassignComntText: this.reassignComntText? this.reassignComntText : null ,
-                newCaWhoResp:null,
+                newCaWhoResp: newWhoResp,
                 isSupplier: this.userData.restrictSupplier? true: false
             }
             this.dataService.reassignCa(params).then(data =>{
@@ -1398,17 +1398,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caRecord.caWhoResp = caRecord.caWhoResp
         this.caRecord.correctPk = caRecord.correctPk
         super.setHeaderInfo(this.caRecord, this.parentScope);
-    }
-
-
-    isNullOrEmpty(field){
-        if(!field){
-            if(field == 0){
-                return false;
-            }
-            return true;
-        }
-        return false
     }
 
     isZeroNullOrEmpty(field){
