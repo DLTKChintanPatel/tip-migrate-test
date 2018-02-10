@@ -47,27 +47,27 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{companyDetails}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="1" y="70" width="187" height="70" uuid="256d21a0-1e5a-46e9-82d3-bc6f681c6b90"/>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="1" y="70" width="187" height="70" uuid="256d21a0-1e5a-46e9-82d3-bc6f681c6b90"/>
 				<textElement>
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{supplierDetails}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="1" y="150" width="187" height="19" uuid="f8c27600-bf1e-4683-b0cb-4995162da42b"/>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="1" y="150" width="187" height="19" uuid="f8c27600-bf1e-4683-b0cb-4995162da42b"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$P{attentionTo}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement key="reportTitle" x="179" y="168" width="200" height="20" uuid="eb9aa77e-5dcd-4ef9-b1bc-7f6c0fc7bc16"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="reportTitle" positionType="Float" x="179" y="168" width="200" height="20" uuid="eb9aa77e-5dcd-4ef9-b1bc-7f6c0fc7bc16"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font fontName="SansSerif" size="12" isBold="true" isUnderline="false" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportTitle}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="1" y="200" width="555" height="16" uuid="0bc5cfb6-d803-44ab-b9d9-82062c831ad2"/>
+				<reportElement positionType="Float" x="1" y="200" width="555" height="16" uuid="0bc5cfb6-d803-44ab-b9d9-82062c831ad2"/>
 				<textElement markup="none"/>
 				<textFieldExpression><![CDATA[$P{introduction}]]></textFieldExpression>
 			</textField>

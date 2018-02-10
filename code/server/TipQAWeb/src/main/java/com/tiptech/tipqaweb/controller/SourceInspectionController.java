@@ -11,6 +11,7 @@ import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateRequestDTO;
@@ -158,17 +159,19 @@ public class SourceInspectionController {
     }
     
     @RequestMapping(value = "/Si/save", method = RequestMethod.PUT)
-    public SaveSourceInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveSourceInspectionRowRequestDTO req){
+    public SaveSourceInspectionRowResponseDTO ipInspectionSave(@RequestBody SaveSourceInspectionRowRequestDTO req){
+         SaveSourceInspectionRowResponseDTO response = null;
         try {
-            sourceInspectionService.saveInspectionRow(req);
+            response = sourceInspectionService.saveInspectionRow(req);
         } catch (Throwable th) {
+            response = new SaveSourceInspectionRowResponseDTO();
             System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             th.printStackTrace();
-            req.setMessage("Service failed due to unexpected exception."); 
-            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("Service failed due to unexpected exception."); 
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        return req;
+        return response;
     }
     
     @RequestMapping(value = "/Si/reassigSi", method = RequestMethod.PUT)

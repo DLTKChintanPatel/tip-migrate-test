@@ -166,12 +166,16 @@ public class SupplierPerformanceReportService {
         SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);
         
         //Todo: get ACTIVATE_SUPPLIER_BY_SITE_CODE and DEFAULT_SITE_CODE from G_BUSINESS_UNIT and pass into getLetterDistributionData
+        String defaultSiteCode = userInfo.getDefaultSiteCode();
         //Todo: get a list of sr-categories
         
         //Prepare data for getting rating data from db
         int startYear = Integer.parseInt(request.getYear());
         int startMonth = Integer.parseInt(request.getMonth());
         long targetMonths = 24; // Todo: value come from report setup parameter "Period to show"
+        if(request.isLimitRating()){
+            targetMonths = 12;
+        }
         Date activityDateLimit = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonths));
         //endYear and endMonth are in the past
         int endYear = DateUtils.getYearFromDate(activityDateLimit);
@@ -192,15 +196,21 @@ public class SupplierPerformanceReportService {
         List<JasperPrint> reportList = new ArrayList();
         for(SupplierSearchDTO vendorOrSite : vendorList){
             if(vendorOrSite.isUseForPrinting()){
-                SupplierPerformanceReportDTO reportDto = reportDtoMap.get(vendorOrSite.getSupplier()+vendorOrSite.getSiteCode());
-                JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, vendorOrSite, reportDto, startYear , startMonth, endYear, endMonth, bySiteCode);
-                if(jasperPrint != null){
-                    reportList.add(jasperPrint);
+                if(!(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
+                    SupplierPerformanceReportDTO reportDto = reportDtoMap.get(vendorOrSite.getSupplier()+vendorOrSite.getSiteCode());
+                    JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, vendorOrSite, reportDto, startYear , startMonth, endYear, endMonth, bySiteCode);
+                    if(jasperPrint != null){
+                        reportList.add(jasperPrint);
+                    }
                 }
             }
         }
-        exportToPdf(reportList, response, "Supplier Performance Report.pdf");
-        
+        if(reportList.isEmpty()){
+            logger.info("Can not find any supplier based on your inputs.");
+        }else{
+             //Todo email report to SupplierSearchDTO.destinationEmail
+            exportToPdf(reportList, response, "Supplier Performance Report.pdf");
+        } 
         return response;
     }
     
@@ -223,10 +233,12 @@ public class SupplierPerformanceReportService {
             bySiteCode);
         List<SupplierRatingDTO> ratingList = new ArrayList<>();
         for(SupplierRating rating : blendRateList){
-            SupplierRatingDTO ratingDTO = new SupplierRatingDTO();
-            PropertyHelper.copyProperties(rating, ratingDTO);
-            supplierRatingService.updateRiPercentages(ratingDTO);
-            ratingList.add(ratingDTO);
+            if(request.isIncludeMonth() || (!request.isIncludeMonth() && StringHelper.isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
+                SupplierRatingDTO ratingDTO = new SupplierRatingDTO();
+                PropertyHelper.copyProperties(rating, ratingDTO);
+                supplierRatingService.updateRiPercentages(ratingDTO);
+                ratingList.add(ratingDTO);
+            }
         }
         
         return ratingList;

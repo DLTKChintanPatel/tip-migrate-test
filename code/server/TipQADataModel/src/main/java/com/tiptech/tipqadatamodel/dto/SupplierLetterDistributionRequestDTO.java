@@ -19,6 +19,8 @@ public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
         private boolean includeGraphic;
         private String reportOption;
         private String supplier;
+        private String siteCode;
+        private boolean useAllSiteCodes;
         private String supplierType;
         private String destGroup;
         private String mrpStatus;
@@ -234,6 +236,22 @@ public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
 
     public void setOverallTwelveMonth(String overallTwelveMonth) {
         this.overallTwelveMonth = overallTwelveMonth;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public boolean isUseAllSiteCodes() {
+        return useAllSiteCodes;
+    }
+
+    public void setUseAllSiteCodes(boolean useAllSiteCodes) {
+        this.useAllSiteCodes = useAllSiteCodes;
     }
     
 }
