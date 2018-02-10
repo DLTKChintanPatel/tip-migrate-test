@@ -4,6 +4,7 @@ import SourceInspectionController from '../sourceInspection.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, getQueryConfig } from '../../grid/grid.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class SourceListController extends SourceInspectionController {
     constructor(sourceListService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -517,6 +518,19 @@ class SourceListController extends SourceInspectionController {
             })
         }
 
+    }
+
+    // PO Number tab
+
+    insertPoNumber(){
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this);
+        
+    }
+
+    poNumberFindFormGridClickOK(selectedRow){
+        angular.element('#poNumberQuery').modal('hide');
+        this.poNumber = selectedRow[0].poNumber;
     }
 
     /** Convert all string date into javascript object to display in UI*/

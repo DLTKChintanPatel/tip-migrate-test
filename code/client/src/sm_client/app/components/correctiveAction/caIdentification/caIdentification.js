@@ -14,9 +14,14 @@ import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindFo
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
+import ProgramFindForm from '../../common/programFindForm/programFindForm';
+import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
+import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 
 let caIdentification = angular.module('caIdentification', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform'
+    'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform',
+    'ponumberfindform', 'programfindform', 'projectfindform', 'factoryfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
