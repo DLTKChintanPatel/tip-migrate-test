@@ -830,6 +830,7 @@ class AuditIdentificationController extends AuditProcessController {
     /**Set screen in view only mode */
     setScreenViewOnly() {  
         this.isAuditReadOnly = true; 
+        this.standardAuditObjectiveAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [];
         if ( this.criticalView ) {
             combinedArrayOfAllSection.push(this.criticalView);
