@@ -35,8 +35,9 @@ class ReassigneeFindFormController{
     }
 
     clearFieldsForAssigneeFindForm(){
-        this.assigneeFindForm = {}
-        this.assigneeRowData ={}
+        this.assigneeFindForm = {};
+        this.assigneeRowData ={};
+        this.assigneeListGridData ={};
     }
 
     findAssigneeModalClickCancel(){
@@ -473,6 +474,7 @@ export function openReassignModal(parentType, pageScope, fromModule) {
 export function openPersonApprovalGroupModal(pageScope, fromModule){
     parentScope = pageScope;
     fromModuleScreen = fromModule;
+    openTab(event, 'findAssigneeQuery');
     angular.element('#findAssigneeModel').modal('show');
 }
 

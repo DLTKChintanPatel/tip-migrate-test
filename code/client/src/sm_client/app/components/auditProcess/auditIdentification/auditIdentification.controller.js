@@ -1486,10 +1486,12 @@ class AuditIdentificationController extends AuditProcessController {
 
     setValueFromAssigneeFindForm(newValue){
         if(this.fromAssignedTo){
-            this.auditIdentificationData.amRecord.assignedTo = newValue
+            this.auditIdentificationData.amRecord.assignedTo = newValue;
+            this.fromAssignedTo = false;
         }
         else if(this.fromToBeAudited){
-            this.auditIdentificationData.amRecord.toBeAudited = newValue
+            this.auditIdentificationData.amRecord.toBeAudited = newValue;
+            this.fromToBeAudited = false;
         }
     }
 
