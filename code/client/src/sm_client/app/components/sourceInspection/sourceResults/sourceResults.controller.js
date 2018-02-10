@@ -562,6 +562,7 @@ class SourceResultsController extends SourceInspectionController {
             this.saveInspectionRowRequestDTO.qtyMrb = 0;                    //set SI qtys
             return this.saveInspection().then(result => {
                 this.saveInspectionRowRequestDTO.isCompleting = false;
+                super.setHeaderInfo(result.siRecord, this.parentScope);
             this.NavBack();
             });
 
@@ -862,6 +863,7 @@ class SourceResultsController extends SourceInspectionController {
         $log.info('saveInspectionRowRequestDTO' + this.saveInspectionRowRequestDTO);
         return this.saveRow(row, hideLoadPanel, sync).then(result => {
             this.saveInspectionRowRequestDTO.isSaving = false;
+            return result;
         });
     }
 
@@ -912,6 +914,7 @@ class SourceResultsController extends SourceInspectionController {
             //Empty SI criteria array only if is saved successfully in database
             this.saveInspectionRowRequestDTO.riCrit = [];  //DO we need the array?  
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+            return result;
         });
     }
     processResultsRemarks(rowData) {
