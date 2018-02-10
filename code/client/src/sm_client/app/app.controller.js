@@ -5,7 +5,7 @@ import GridController from './components/grid/grid.controller';
 import { gridOption } from './components/grid/grid.controller';
 import lodash from 'lodash';
 
-const REST = new WeakMap();  //TODO: rename this to dataservice, like in the other controllers. 
+const REST = new WeakMap();  //TODO: rename this to dataservice, like in the other controllers.
 
 class AppController extends ComponentController {
 
@@ -23,7 +23,7 @@ class AppController extends ComponentController {
             console.log("set_url=",path);
             this.$state.go(path);  //'app.woList'
         }
-        
+
         this.$scope = $scope;
         this.userService = userService;
         this.loginId;
@@ -70,6 +70,8 @@ class AppController extends ComponentController {
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.headerBusinessUnitImage;
         this.userObj={};
+        this.allowDashboardConfig = false;
+
         this.waitForUserData = () =>{
             if(typeof(this.dataService.getUser()) == 'object'){
                 //variable exists, do what you want
@@ -82,6 +84,7 @@ class AppController extends ComponentController {
                 }
 
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
+                this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
                 $scope.$apply();
             }
             else{
@@ -161,7 +164,7 @@ class AppController extends ComponentController {
             this.MRUData = this.dataService.getMRU().workorder;
             this.vari = this.dataService.returnLanguage();
             $("#txtworkOrder").removeAttr("readonly");
-            $("#refreshImage").removeClass("inactiveLink");   
+            $("#refreshImage").removeClass("inactiveLink");
         }
 
 
@@ -172,10 +175,10 @@ class AppController extends ComponentController {
             this.userObj.businessUnitDesc = this.dataService.getUser().getUserData().businessUnitObj.businessUnitDesc;
             this.companyName = this.dataService.getUser().getUserData().businessUnitObj.businessName;
         }
-                
+
         //this.loginId = super.getUser().getUserData().loginId;  uncomment when log in done
         //this.BU = super.getUser().getUserData().businessUnit;  uncomment when log in done
-        
+
         // let userObj = dataService.getUserFromServer();
         // dataService.setUser(userObj);
         // console.log("User obj" + userObj);
@@ -231,7 +234,7 @@ class AppController extends ComponentController {
                 }
                 angular.element("#enableLanguage").modal("show");
             })
-            
+
         }
 
         //Available to Admin only
@@ -268,7 +271,7 @@ class AppController extends ComponentController {
                 console.log(this.selectedLang);
                 angular.element("#selectLang").modal("show");
             })
-            
+
         }
 
 		//Available to all users
@@ -295,13 +298,13 @@ class AppController extends ComponentController {
                 });
             }
         }
-        
+
         this.cancelEnabledLanguages = () =>{
             angular.element("#enableLanguage").modal("hide");
         }
 
         this.cancelLANG = () =>{
-            
+
             angular.element("#selectLang").modal("hide");
         }
 
@@ -320,7 +323,7 @@ class AppController extends ComponentController {
             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
             angular.element("#selectBU").modal("hide");
             document.getElementById("defaultBUBtn").disabled = true;
-            document.getElementById("submitBU").disabled = true;    
+            document.getElementById("submitBU").disabled = true;
         }
 
 
@@ -343,8 +346,8 @@ class AppController extends ComponentController {
                     document.getElementById("defaultBUBtn").disabled = false;
                     document.getElementById("submitBU").disabled = false;
                     console.log("CliCKED")
-                    
-                    
+
+
                 },
                 columns: [{
                     dataField: "businessUnit",
@@ -369,11 +372,11 @@ class AppController extends ComponentController {
                 ],
                 masterDetail: {
                 enabled: true,
-                template: function(container, options) { 
+                template: function(container, options) {
                     var ChildData = options.data;
 
                     container.addClass("internal-grid-container");
-                            
+
                     $("<div>")
                         .addClass("internal-grid")
                         .dxDataGrid({
@@ -382,11 +385,11 @@ class AppController extends ComponentController {
                             headerFilter: {
                                 visible: false
                             },
-                            rowAlternationEnabled: true,           
-                            selection: { 
-                                mode: 'single' 
+                            rowAlternationEnabled: true,
+                            selection: {
+                                mode: 'single'
                             },
-                            wordWrapEnabled: false,                        
+                            wordWrapEnabled: false,
                             columnAutoWidth: true,
                             onRowClick: (info) => {
                                 self.updateBU(info.data.childBU);
@@ -417,7 +420,7 @@ class AppController extends ComponentController {
                                     dataField: "defaultBU",
                                     caption: "Default BU?"
                                 }
-                            ],   
+                            ],
                             dataSource: ChildData.childBU
                         }).appendTo(container);
                     }
@@ -427,24 +430,24 @@ class AppController extends ComponentController {
                 $("#gridContainerBU").dxDataGrid(this.myConfig);
 
                 this.dataService.getBUList({loginId:this.userObj.loginId}).then(result =>{
-                    
+
                     if(result.data.masterBUList.length > 1){
                         let userObject = self.dataService.getUser().getUserData();
                         let defaultBU = userObject.defaultBU;
                         console.log(typeof(defaultBU));
                         let resultData =[];
                         var temp = result.data.masterBUList;
-                    
+
                         for(var i=0;i<temp.length;i++){
                             if(temp[i].businessUnit == temp[i].parentBu || temp[i].parentBu == null || temp[i].parentBu == ""){
                                 resultData.push(temp[i]);
                             }
                         }
 
-                        temp = resultData 
-                    
+                        temp = resultData
+
                         for(var i=0;i<temp.length;i++){
-                            
+
                                 if(temp[i].businessUnit == defaultBU/* DEFAULT BU*/){
                                     console.log(temp[i].businessUnit);
                                     temp[i].defaultBU ="Yes"
@@ -455,7 +458,7 @@ class AppController extends ComponentController {
                                         temp[i].childBU[j].defaultBU ="Yes";
                                     }
                                 }
-                                
+
                             }
                         }
                     }
@@ -470,7 +473,7 @@ class AppController extends ComponentController {
                             }
                         }
                     });
-                
+
             });
         }
 
@@ -509,9 +512,9 @@ class AppController extends ComponentController {
                     workOrder : this.workOrderData? this.workOrderData.toUpperCase() : this.workOrderData,
                     partNumber: "",
                     workCenter: "",
-                    currentOperation: "",                   
-                    lastOperation:  "",                   
-                    dateReleased: "",                   
+                    currentOperation: "",
+                    lastOperation:  "",
+                    dateReleased: "",
                     factoryCode: "",
                     warehouse:"",
                     warehouser: "",
@@ -528,10 +531,10 @@ class AppController extends ComponentController {
                 if(data.data.messageType == "INFO" && data.data.message == "So many records"){
                     angular.element('#warnWorkOrderRecords').modal('show');
                 }else{
-            
+
                 if(data.data.workListResults.length <= 0){
                     $("#txtworkOrder").css("border-color","red");
-                    
+
                 }
                 else{
                     self.dataService.setMRU('workorder', woNumber.workOrder);
@@ -541,7 +544,7 @@ class AppController extends ComponentController {
                      REST.get(this).setMRUToDb().then(mruData1 => {
                             let asd = mruData1.data;
                     });
-                }  
+                }
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                 this.hasSelectedSerials = false;
                 this.$state.go("app.wolist");
@@ -551,7 +554,7 @@ class AppController extends ComponentController {
                 $element.trigger('LOAD_WOLIST', [data.data.workListResults]);
                 console.log("DATA FROM APP...............",data.data.workListResults);
                 }
-            }); 
+            });
          }
 
          this.successOK =() =>{
@@ -577,7 +580,7 @@ class AppController extends ComponentController {
          }
 
          this.cleanData = () =>{
-                
+
                 angular.element('#successUpdate').modal('hide');
                 angular.element('#changePassword').modal('hide');
                 angular.element('#changePassword').modal('show');
@@ -591,9 +594,9 @@ class AppController extends ComponentController {
                 this.confirmpassword="";
                 this.error ="";
              angular.element('#changePassword').modal('hide');
-             
+
          }
-         
+
          this.changePSW = () => {
              console.log("changePSW");
              let userInfo = {
@@ -603,7 +606,7 @@ class AppController extends ComponentController {
                  confirmpassword : this.confirmpassword
              }
              console.log(userInfo);
-             
+
              this.dataService.changePassword(userInfo).then(result =>{
                  let message = result.data.message;
                  console.log(message);
@@ -626,16 +629,16 @@ class AppController extends ComponentController {
 
          }
 
-        this.openSelectSerials = () =>{ 
+        this.openSelectSerials = () =>{
                 // this.openSelectSerialNumbers();
                 console.log("select serials cliked");
-                
+
                 this.selectedSerialNumbers = dataService.getUser().getUserData().workOrderSerials;
-                
+
                 if(typeof dataService.getUser().getUserData().selectedSerialNums == "undefined"){
                     this.serialNumberList = lodash.map(this.selectedSerialNumbers, function(serialNumber) {
                         return { SerialNumber: serialNumber, Selected: false };
-                    });   
+                    });
                 }else{
                     this.serialNumberList = dataService.getUser().getUserData().selectedSerialNums;
                 }
@@ -643,7 +646,7 @@ class AppController extends ComponentController {
                     this.allSelected = false;
                     this.onclickAllSerialNumbersSN();
                     this.isAllSelectedButton = true;
-                } 
+                }
                 this.numberOfPagesSN = Math.ceil(this.serialNumberList.length / this.pageSize);
                 this.tempSelectedSerialNums = JSON.parse(JSON.stringify(this.serialNumberList));
                 if(this.selectedSerialNumbers.length > 0){
@@ -651,19 +654,19 @@ class AppController extends ComponentController {
                 } else{
                     this.hasSerials = false;
                     this.hasSelectedSerials = false;
-                } 
+                }
                 this.vari = REST.get(this).returnLanguage();
                 console.log("serialNumbers :" + this.selectedSerialNumbers);
                 angular.element('#successUpdatePWD').modal('hide');
                 angular.element('#changePassword').modal('hide');
 
                 if (this.hasOnlyOneSerials == false && this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
-                    // this.onclickAllSerialNumbersSN();            
-                    // angular.element('#selectSerials').modal('hide');  
+                    // this.onclickAllSerialNumbersSN();
+                    // angular.element('#selectSerials').modal('hide');
                     this.clickSubmitSN();
-                    this.hasOnlyOneSerials = true;   
+                    this.hasOnlyOneSerials = true;
                 }else{
-                    angular.element('#selectSerials').modal('show'); 
+                    angular.element('#selectSerials').modal('show');
                 }
          }
         this.onclickAllSerialNumbersSN = () =>{
@@ -682,14 +685,14 @@ class AppController extends ComponentController {
             angular.element('#selectSerials').modal('hide');
             if(this.isAllSelectedButton == true && this.enableAutoSelected == true){
                     this.isAllSelectedButton = false;
-            } 
+            }
         }
         this.clickSubmitSN= () =>{
             $log.info('selectSerials Submit Onclick');
             if (this.allowSubmit) {  //mob 4/1/16 #32255: Create NC only if SN selected
                 if(this.isAllSelectedButton == true && this.enableAutoSelected == true){
                     this.isAllSelectedButton = false;
-                } 
+                }
                 this.enableAutoSelected = false;
                 let selectedSerials = [];
                 const selectedSerialNumbers = lodash.filter(
@@ -697,8 +700,8 @@ class AppController extends ComponentController {
                     function (serialNumber) { return serialNumber.Selected });
                 for (var x in selectedSerialNumbers) {
                     selectedSerials.push(selectedSerialNumbers[x].SerialNumber);
-                    
-                }               
+
+                }
                 console.log("selectedserial :" + JSON.stringify(this.serialNumberList));
                 console.log("selectedSerials :" + selectedSerials);
                 dataService.getUser().getUserData().serials = selectedSerials;
@@ -711,7 +714,7 @@ class AppController extends ComponentController {
                 $('#woList').removeClass('active');
             }
         }
-        this.clickSNSelectedSN = () =>{ 
+        this.clickSNSelectedSN = () =>{
             console.log("clickSNSelectedSN invoked")
             this.allowSubmit = this.serialNumberList.some(element => element.Selected);
         }
@@ -729,17 +732,17 @@ class AppController extends ComponentController {
         // }
         // this.loadSFS = () =>{
         //     this.isSFS = false;
-        //     this.setURL('app.wolist');  
+        //     this.setURL('app.wolist');
         // }
         this.logout = () =>{
             $log.info("app.controller logout");
             this.$scope.$parent.$broadcast("tip:logout", "logout");
-            console.log("app.controller logout invoked");        
+            console.log("app.controller logout invoked");
         }
-        
-        this.goHome = () =>{  //Called from session timeout logout modal dialog. 
+
+        this.goHome = () =>{  //Called from session timeout logout modal dialog.
             $log.info('Redirect to home.html.');
-            this.cleanup();  //Remove listeners. 
+            this.cleanup();  //Remove listeners.
             window.location.replace("home.html");
         }
 
@@ -752,7 +755,7 @@ class AppController extends ComponentController {
         //     this.BUImage = this.a.businessUnitObj.reportHeaderImage;
         //     alert("app ctrl",this.language);
         //     console.log(this.BUImage);
-        // });                
+        // });
         /*
         //bind the service to the incoming message
         this.$scope.$root.$on('$messageIncoming', (event, data) => {
@@ -772,8 +775,8 @@ class AppController extends ComponentController {
 
     updateBU(BU){
         this.newBU = BU;
-    
-        console.log("NEW BU",this.newBU); 
+
+        console.log("NEW BU",this.newBU);
     }
 
     activate(){

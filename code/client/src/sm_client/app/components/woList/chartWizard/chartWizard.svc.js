@@ -36,7 +36,7 @@ class ChartWizardService {
                 allowFiltering: false,
                 allowSorting: false,
                 cellTemplate: function (container, options) {
-                    if (options && options.data && options.data.rStatus === 'Y') {
+                    if (options && options.data && options.data.rStatus === 'A') {
                         $('<i class="fa fa-trash action-icon"></i>').appendTo(container);
                     } else {
                         $('<div class="deactivated-dataset"></div>').appendTo(container);
@@ -44,14 +44,14 @@ class ChartWizardService {
                 },
                 caption: lang.DELETE
             },
-            {            
+            {
                 alignment: 'left',
                 dataField: 'chartName',
                 caption: lang.CHART_NAME,
                 allowSorting: true,
                 sortOrder: 'asc'
             },
-           {            
+           {
             alignment: 'left',
             dataField: 'queryName',
             caption: lang.DATASET_NAME,
@@ -63,13 +63,20 @@ class ChartWizardService {
                allowFiltering: false,
                allowSorting: false,
                caption: lang.CHART_TYPE
-           }, 
+           },
            {
                alignment: 'left',
                dataField: 'lastModified',
                allowFiltering: false,
                allowSorting: false,
                caption: lang.DATE_MODIFIED
+           },
+           {
+               alignment: 'left',
+               dataField: 'whoModified',
+               allowFiltering: false,
+               allowSorting: false,
+               caption: lang.WHO_MODIFIED
            }
        ];
        return columns;

@@ -218,16 +218,16 @@
                         <a ui-sref="app.wolist" class="nav-link nav-toggle">
                             <i class="fa fa-dashboard"></i>
                             <span class="title">{{vm.vari[0].DASHBOARD}}</span>
-                            <span ng-if="vm.userData.isWebAdmin" class="arrow "></span>
+                            <span ng-if="vm.allowDashboardConfig" class="arrow "></span>
                         </a>
                         <ul class="sub-menu">
-                            <li class="nav-item" ng-if="vm.userData.isWebAdmin">
+                            <li class="nav-item" ng-if="vm.allowDashboardConfig">
                                 <a ui-sref="app.wolistdataManager">
                                     <i class="fa fa-dashboard"></i>
                                     <span class="title" title="Data Manager">{{vm.vari[0].DATA_MANAGER}}</span>
                                 </a>
                             </li>
-                            <li class="nav-item" ng-if="vm.userData.isWebAdmin">
+                            <li class="nav-item" ng-if="vm.allowDashboardConfig">
                                 <a ui-sref="app.wolistchartWizard">
                                     <i class="fa fa-dashboard"></i>
                                     <span class="title" title="Chart Wizard">{{vm.vari[0].CHART_WIZARD}}</span>

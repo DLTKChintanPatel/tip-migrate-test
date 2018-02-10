@@ -1,72 +1,5 @@
-<!-- <div class="row">
-    <div class="col-md-3">
-       <div class="widget widget-chart white-bg padding-0 blue-border-top">
-           <div class="widget-title">
-            <i class="icon-settings pull-right"></i>
-               <h2 class="margin-b-0 text-primary">Non-Conformance</h2>
-           </div>
-           <div class="widget-content">               
-               <div class="font-500 text-primary pull-right">5 </div>
-               <p class="text-primary margin-b-10">Total open</p>
-               <div class="font-500 text-primary pull-right">2 </div>
-               <p class="text-primary margin-b-10">Waiting cause analysis</p>
-               <div class="font-500 text-primary pull-right">2 </div>
-               <p class="text-primary margin-b-10">Under review</p>                             
-           </div>
-       </div>
-   </div>
-   <div class="col-md-3">
-       <div class="widget widget-chart white-bg padding-0 green-border-top">
-           <div class="widget-title">
-            <i class="icon-settings pull-right"></i>
-               <h2 class="margin-b-0 text-success">Corrective Action</h2>
-           </div>
-           <div class="widget-content">
-            <div class="font-500 text-primary pull-right">5 </div>
-            <p class="text-primary margin-b-10">Total open</p>
-            <div class="font-500 text-primary pull-right">2 </div>
-            <p class="text-primary margin-b-10">Waiting cause analysis</p>
-            <div class="font-500 text-primary pull-right">2 </div>
-            <p class="text-primary margin-b-10">Waiting Approval</p>          
-            <div class="font-500 text-primary pull-right">2 </div>
-            <p class="text-primary margin-b-10">Waiting Follow Up</p>                      
-           </div>
-       </div>
-   </div>
-    <div class="col-md-3">
-       <div class="widget widget-chart white-bg padding-0 violet-border-top">
-           <div class="widget-title">
-            <i class="icon-settings pull-right"></i>
-               <h2 class="margin-b-0 text-violet">Audit</h2>
-           </div>
-           <div class="widget-content">
-            <div class="font-500 text-primary pull-right">5 </div>
-            <p class="text-primary margin-b-10">Total Open</p>  
-            <div class="font-500 text-primary pull-right">2</div>
-            <p class="text-primary margin-b-10">S</p> 
-            <div class="font-500 text-primary pull-right">2 </div>
-            <p class="text-primary margin-b-10">W</p>                       
-           </div>
-       </div>
-   </div>
-  <div class="col-md-3">
-       <div class="widget widget-chart white-bg padding-0 orange-border-top">
-           <div class="widget-title">
-            <i class="icon-settings pull-right"></i>
-               <h2 class="margin-b-0 text-orange">Current Status</h2>
-           </div>
-           <div class="widget-content">
-            <div class="font-500 text-primary pull-right">A </div>
-            <p class="text-primary margin-b-10">Supllier Status</p>   
-            <div class="font-500 text-primary pull-right">S </div>
-            <p class="text-primary margin-b-10">MBR Status</p>
-            <div class="font-500 text-primary pull-right">Approved</div>
-            <p class="text-primary margin-b-10">Description</p>                          
-           </div>
-       </div>
-   </div>
-</div> -->
-<div class="form-horizontal" style="width: 600px;" ng-show="vm.userData.isWebAdmin">
+<!--
+<div class="form-horizontal" style="width: 600px;" ng-show="vm.domain.allowDashboardConfig">
     <div class="form-group">
         <label for="dashboardUserType" class="col-sm-3 control-label">Select User Type:</label>
         <div class="col-sm-4">
@@ -77,8 +10,10 @@
         </div>
     </div>
 </div>
+ -->
 
-<div class="form-horizontal" style="width: 600px;" ng-show="!vm.userData.isWebAdmin && !vm.userData.isSupplier">
+<!-- <div class="form-horizontal" style="width: 600px;" ng-show="!vm.domain.allowDashboardConfig && !vm.userData.isSupplier"> -->
+<div class="form-horizontal" style="width: 600px;" ng-show="!vm.userData.isSupplier">
     <div class="form-group">
         <div class="col-sm-2">
             <button class="btn btn-primary ng-binding" ng-click="vm.openAddChartModal();">Add Chart</button>
@@ -86,109 +21,28 @@
     </div>
 </div>
 
-<!-- <div class="container"> -->
-    
-        <!-- <div ng-repeat="item in vm.dashboardLayout" ng-class="{ 'row': $index%2===0 }"> -->
-            <div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout"  ng-if="vm.vari && vm.vari.length">
-                <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
-                    <icon class="fa fa-refresh"></icon>   
-                </a>
-                <!-- <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin || (this.userData.restrictSupplier == null && !item.isCreatedByAdmin)"> -->
-                <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin || !vm.userData.isSupplier">
-                    <icon class="fa fa-times"></icon>   
-                </a>
-                <!-- <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.queryId">
-                    <div ng-switch-when="DPC" id="bar" dx-chart="vm.getBarChartOptions(item);"></div>
-                    <div ng-switch-when="NCBD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>    
-                    <div ng-switch-when="RIQ" id="zoomedChart" dx-chart="vm.getCandleChartOptions(item);"></div>
-                    <div ng-switch-when="RIQ" dx-range-selector="vm.candleChartRangeOptions"></div>        
-                    <div ng-switch-when="BR" id="bubbleChart" dx-chart="vm.getBubbleChartOptions(item);"></div>
-                    <div ng-switch-when="DPCD" id="bar" dx-chart="vm.getBarChartOptions(item);"></div>
-                    <div ng-switch-when="NCBDD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>    
-                </div> -->
-                <div class="widget widget-chart white-bg padding-0 red-border-top">
-                    <div id="chart" ng-attr-id="{{ 'dashboardChart-' + item.chartId }}"   class="pointer-on-bars" dx-chart="vm.getBarChartOptions(item);"></div>
-                </div>
-            </div>
-        <!-- </div> -->
-    <!-- </div> -->
-<!-- </div> -->
-
-<!-- <div class="row">
-    <div class="col-md-6">
-        <div class="widget widget-chart white-bg padding-0 red-border-top">        
-                <div id="bar" dx-chart="{{vm.barChartOptions}}"></div>        
-        </div>
+<div class="col-md-6 dashboard-chart-{{$index+1}}" ng-repeat="item in vm.dashboardLayout"  ng-if="vm.vari && vm.vari.length">
+    <a ng-click="vm.getDataForDashboardChart(item);" class="refresh-chart-control">
+        <icon class="fa fa-refresh"></icon>
+    </a>
+    <!-- <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.userData.isWebAdmin || (this.userData.restrictSupplier == null && !item.isCreatedByAdmin)"> -->
+    <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.domain.allowDashboardConfig || !vm.userData.isSupplier">
+        <icon class="fa fa-times"></icon>
+    </a>
+    <!-- <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.queryId">
+        <div ng-switch-when="DPC" id="bar" dx-chart="vm.getBarChartOptions(item);"></div>
+        <div ng-switch-when="NCBD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>
+        <div ng-switch-when="RIQ" id="zoomedChart" dx-chart="vm.getCandleChartOptions(item);"></div>
+        <div ng-switch-when="RIQ" dx-range-selector="vm.candleChartRangeOptions"></div>
+        <div ng-switch-when="BR" id="bubbleChart" dx-chart="vm.getBubbleChartOptions(item);"></div>
+        <div ng-switch-when="DPCD" id="bar" dx-chart="vm.getBarChartOptions(item);"></div>
+        <div ng-switch-when="NCBDD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>
+    </div> -->
+    <div class="widget widget-chart white-bg padding-0 red-border-top">
+        <div id="chart" ng-attr-id="{{ 'dashboardChart-' + item.chartId }}"   class="pointer-on-bars" dx-chart="vm.getBarChartOptions(item);"></div>
     </div>
-
-    <div class="col-md-6">
-        <div class="widget widget-chart white-bg padding-0 red-border-top">        
-                <div id="pie" dx-pie-chart="{{vm.chartOptions}}"></div>        
-        </div>
-    </div>
-</div> -->
-
-<!-- <div class="row">
-        
-        <div class="col-md-6">
-                <div class="widget widget-chart white-bg padding-0 red-border-top">        
-                        <div id="bar" dx-chart="{{vm.barChartOptions}}"></div>        
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                    <div class="widget widget-chart white-bg padding-0 red-border-top">        
-                            <div id="pie" dx-pie-chart="{{vm.chartOptions}}"></div>        
-                    </div>
-                </div>
-    
 </div>
-<div class="row">
-        
-        <div class="col-md-6">
-                <div class="widget widget-chart white-bg padding-0 red-border-top">        
-                        <div id="zoomedChart" dx-chart="{{vm.zoomChartOptions}}"></div>
-                        <div dx-range-selector="{{vm.rangeOptions}}"></div>        
-                </div>
-            </div>
 
-        <div class="col-md-6">
-                <div class="widget widget-chart white-bg padding-0 red-border-top">        
-                        <div id="bubbleChart" dx-chart="{{vm.bubbleChartOptions}}"></div>                          
-                </div>
-        </div>
-    
-</div> -->
-<!-- <div class="modal" id="AddChartModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">{{ vm.vari[0].ADD_CHART_TITLE }}</h5>
-            </div>
-            <div class="modal-body">
-                {{ vm.vari[0].ADD_CHART_DESC }}
-                <form class="form-horizontal offset-top">
-                    <div class="form-group">
-                        <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vm.vari[0].TITLE }}</label>
-                        <div class="col-sm-9">
-                            <input ng-model="vm.addChart.title" type="text" class="form-control" id="addChartModalChartTitle" placeholder="title">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="addChartModalChartType" class="col-sm-3 control-label">{{ vm.vari[0].ADD_CHART_TYPE }}</label>
-                        <div class="col-sm-9">
-                            <select ng-model="vm.addChart.chartType" class="form-control chart-type-select" ng-options="type.value as type.label disable when type.value !== vm.addChart.chartType for type in vm.addChartTypes | orderBy: 'label'"></select>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.addNewChart();" ng-class="{ 'disable-cursor': vm.isAddChartModalSubmitBtnDisabled() }" ng-disabled="vm.isAddChartModalSubmitBtnDisabled();">{{ vm.vari[0].ADD_CHART_BTN_TEXT }}</button>
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
-            </div>
-        </div>
-    </div>
-</div> -->
 <div class="modal" id="DeleteChartFromDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -207,6 +61,7 @@
         </div>
     </div>
 </div>
+
 <div class="modal" id="DuplicateChartModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -224,6 +79,7 @@
         </div>
     </div>
 </div>
+
 <div class="modal" id="AddChartToDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -231,9 +87,9 @@
                 <h5 class="modal-title">{{ 'Add a Chart' || vm.vari[0].ADD_A_CHART_TITLE }}</h5>
             </div>
             <div class="modal-body">
-                <select 
-                    ng-model="vm.newChartId" 
-                    class="form-control chart-type-select" 
+                <select
+                    ng-model="vm.newChartId"
+                    class="form-control chart-type-select"
                     ng-options="chart.chartId as chart.chartName for chart in vm.allChartsAvailable | orderBy: 'chartName' "></select>
                 <!-- <form class="form-horizontal offset-top">
                     <div class="form-group">
@@ -258,6 +114,7 @@
         </div>
     </div>
 </div>
+
 <div class="modal" id="DrillDownModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
@@ -269,15 +126,15 @@
                 <table id="drilldownTable">
                     <thead>
                         <tr>
-                            <th 
+                            <th
                                 ng-repeat="header in vm.drilldownTable.headerFieldNames"
-                                ng-click="vm.sortDrillDownTable($index);"> 
+                                ng-click="vm.sortDrillDownTable($index);">
                                 {{ vm.vari[0][header] || header }}&nbsp;&nbsp;
-                                <i 
+                                <i
                                 class="make-invisible"
-                                ng-class="{ 
-                                    'fa fa-sort-asc': vm.drilldownTable.currentSortOrder === 'asc', 
-                                    'fa fa-sort-desc': vm.drilldownTable.currentSortOrder === 'desc', 
+                                ng-class="{
+                                    'fa fa-sort-asc': vm.drilldownTable.currentSortOrder === 'asc',
+                                    'fa fa-sort-desc': vm.drilldownTable.currentSortOrder === 'desc',
                                     'make-visible': vm.drilldownTable.currentSortColumn === vm.drilldownTable.headerFieldNames[$index] }">
                                 </i>
                             </th>

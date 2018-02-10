@@ -28,7 +28,7 @@
         </tipgrid>
         <div class="fixed-footer-button">
            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSI()" ng-show="vm.siUserAuth.recordSourceInsp == 'T' || vm.siUserAuth.allowDocumentCreation == 'T'">{{vm.vari[0].CREATE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSI()" ng-show="vm.siUserAuth.recordSourceInsp == 'T' || vm.siUserAuth.allowDocumentCreation == 'T' || vm.psPwadmin.allowCreateSi == 'T'">{{vm.vari[0].CREATE}}</button>
             </div>
         </div>
     </div>
@@ -143,15 +143,18 @@
                                     <label>{{vm.vari[0].INSPQTY}}</label><span class="required">*</span>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="number" class="form-control"  ng-model="vm.inspQty" ng-blur="vm.validateInspQty(vm.inspQty)">
+                                    <input type="number" class="form-control" min="0" ng-model="vm.inspQty" ng-blur="vm.validateInspQty(vm.inspQty)">
                                     <div ng-show="vm.InspQtyError" class="alert alert-danger">
-                                    <strong>{{vm.vari[0].INSPQTY_NOT_GT}} {{vm.availableQty}}.</strong>
+                                        <strong>{{vm.vari[0].INSPQTY_NOT_GT}} {{vm.availableQty}}.</strong>
+                                    </div>
+                                    <div ng-show="vm.minusQty" class="alert alert-danger">
+                                        <strong>{{vm.vari[0].INSPQTY_NOT_LT}}</strong>
                                     </div>
                                     <div ng-show="vm.zeroQty" class="alert alert-danger">
-                                    <strong>{{vm.vari[0].QTY_NOT_AVAILABLE_FOR_INSP}}.</strong>
+                                        <strong>{{vm.vari[0].QTY_NOT_AVAILABLE_FOR_INSP}}.</strong>
                                     </div>
                                     <div ng-show="vm.requiredInspQty" class="alert alert-danger">
-                                    <strong>{{vm.vari[0].INSP_QTY_REQ}}.</strong>
+                                        <strong>{{vm.vari[0].INSP_QTY_REQ}}.</strong>
                                     </div>                                    
                                     <br/>
                                 </div>

@@ -109,7 +109,25 @@ class QueryBuilderController extends ComponentController {
                     } else {
                         this.ops.set(item.qOpGroupName, [newo]);
                     }
+                    // push selection choices into valsrc
+                    if ( item.choices ) {
+                        let myOptName = "op" + item.id;
+                        let choices = [];
+                        for ( var choice of item.choices ) {
+                            var newSelect = {
+                                "id": choice.id
+                            }
+                            if ( choice.name && choice.name.length > 0 ) {
+                                newSelect.name = this.lang[choice.name];
+                            } else {
+                                newSelect.name = choice.id;
+                            }
+                            choices.push(newSelect);
+                        }
+                        this.valsrc[myOptName] = choices;
+                    }
                 }
+                //push the maps into opsrc
                 let this_ = this;
                 this.ops.forEach(function(val, key, map){
                     let name = "op" + key;
@@ -376,6 +394,14 @@ class QueryBuilderController extends ComponentController {
                     case "doublenumber":
                         criteriaField.elementType = "QBinputDoublenumber";
                         break;
+                    case "choice":
+                        criteriaField.elementType = "QBchoice";
+                        criteriaField.dropdownselection = "op" + op.id;
+                        break;
+                    case "choicemulti":
+                        criteriaField.elementType = "QBchoicemulti";
+                        criteriaField.dropdownselection = "op" + op.id;
+                        break;
                     default:
                         criteriaField.elementType = "QBinput";
                         break;
@@ -390,7 +416,13 @@ class QueryBuilderController extends ComponentController {
                         criteriaField.defaultValue2 = item.criteriaValue[1];
                         criteriaField.bindValue2 = criteriaField.bindValue + "-2";
                         criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
-                        // this rolls through to default to do the main fields
+                        criteriaField.defaultValue = item.criteriaValue[0];
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                        break;
+                    case "choicemulti":
+                        criteriaField.defaultValue = item.criteriaValue;
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue
+                        break;
                     default:
                         criteriaField.defaultValue = item.criteriaValue[0];
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
@@ -483,6 +515,10 @@ class QueryBuilderController extends ComponentController {
         let ogName = field.opGroup;
         $log.info("ogName: " + ogName);
         this.lookUpUIElementById[id+1].dropdownselection = "op" + ogName;
+        let valField = this.lookUpUIElementById[id+2];
+        valField.elementType = "QBinput";
+        valField.defaultValue = "";
+        valField.dataSource[valField.bindValue] = "";
     }
 
     onOperationChange(bindValue,id) {
@@ -495,6 +531,7 @@ class QueryBuilderController extends ComponentController {
             if ( op.valAllowed == "F" ) {
                 element.isReadOnly = true;
                 element.bindValue = "";
+                element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
                 switch ( op.valType ) {
@@ -509,6 +546,14 @@ class QueryBuilderController extends ComponentController {
                         break;
                     case "doublenumber":
                         element.elementType = "QBinputDoublenumber";
+                        break;
+                    case "choice":
+                        element.elementType = "QBchoice";
+                        element.dropdownselection = "op" + oid;
+                        break;
+                    case "choicemulti":
+                        element.elementType = "QBchoicemulti";
+                        element.dropdownselection = "op" + oid;
                         break;
                     default:
                         element.elementType = "QBinput";
@@ -575,6 +620,9 @@ class QueryBuilderController extends ComponentController {
                                 let tdate = element.dataSource[element.bindValue];
                                 let tstr = self.dateToFrmtDate(tdate);
                                 tempCondition[key] = [tstr];
+                                break;
+                            case "choicemulti":
+                                tempCondition[key] = element.dataSource[element.bindValue];
                                 break;
                             default:
                                 tempCondition[key] = [(element.dataSource[element.bindValue])];
@@ -884,8 +932,12 @@ class QueryBuilderController extends ComponentController {
                             }
                             break;
                         default:
-                            // covers "text" and "listtext"
+                            // covers "text", "listtext", "choice", and "choicemulti"
                             if ( !criteriaValue[0] ) {
+                                isValid = false;
+                                break validate;
+                            }
+                            if ( criteriaValue[0] == null ) {
                                 isValid = false;
                                 break validate;
                             }
