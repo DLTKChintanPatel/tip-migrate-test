@@ -602,18 +602,14 @@
     <property name="referentialTraceability" type="string">
       <column length="1" name="REFERENTIAL_TRACEABILITY" not-null="true"/>
     </property>
-    <!--//34241/34161-->
-    <property name="ipCreateOutboundOnInsert" type="string">
-      <column length="1" name="IP_CREATE_OUTBOUND_ON_INSERT" not-null="true"/>
+    <property name="hostOrganizationAslDefault" type="string">
+      <column length="10" name="HOST_ORGANIZATION_ASL_DEFAULT"/>
     </property>
-    <property name="ipCreateOutboundOnComplete" type="string">
-      <column length="1" name="IP_CREATE_OUTBOUND_ON_COMPLETE" not-null="true"/>
+    <property name="hostOrganizationAslEnabled" type="string">
+      <column length="1" name="HOST_ORGANIZATION_ASL_ENABLED" not-null="true"/>
     </property>
-    <property name="ipCreateOutboundOnUpdate" type="string">
-      <column length="1" name="IP_CREATE_OUTBOUND_ON_UPDATE" not-null="true"/>
-    </property>
-    <property name="usePickListCreateConfig" type="string">
-      <column length="1" name="USE_PICK_LIST_CREATE_CONFIG" not-null="true"/>
+    <property name="hostOrganizationAslList" type="string">
+      <column length="200" name="HOST_ORGANIZATION_ASL_LIST"/>
     </property>
   </class>
 </hibernate-mapping>

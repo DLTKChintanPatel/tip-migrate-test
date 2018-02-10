@@ -638,5 +638,89 @@
     <property name="partStatusEffectiveTo" type="string">
       <column length="1" name="PART_STATUS_EFFECTIVE_TO"/>
     </property>
+    <property name="recPurchaseTypes" type="string">
+      <column length="25" name="REC_PURCHASE_TYPE"/>
+    </property>
+    <property name="includeLateTasks" type="string">
+      <column length="1" name="CA_INCLUDE_LATE_TASKS"/>
+    </property>
+    <property name="useRecDateScheduled" type="string">
+      <column length="1" name="RI_DATE_SCHEDULED"/>
+    </property>
+    <property name="useRecDatePromised" type="string">
+      <column length="1" name="RI_DATE_PROMISED"/>
+    </property>
+    <property name="useRecDateMRP" type="string">
+      <column length="1" name="RI_DATE_MRP"/>
+    </property>
+    <property name="ncWeightLots" type="java.lang.Long">
+      <column name="NC_WEIGHT_LOTS" precision="10" scale="0"/>
+    </property>
+    <property name="ncWeightPieces" type="java.lang.Long">
+      <column name="NC_WEIGHT_PIECES" precision="10" scale="0"/>
+    </property>
+    <property name="receivingDeliveryWeight" type="big_decimal">
+      <column name="D_RI_DEL" precision="6" scale="2"/>
+    </property>
+    <property name="poLineDeliveryWeight" type="big_decimal">
+      <column name="D_PO_DEL" precision="6" scale="2"/>
+    </property>
+    <property name="qualitativeAnalysisWeight" type="big_decimal">
+      <column name="Q_QUAL_ANALYSIS" precision="6" scale="2"/>
+    </property>
+    <property name="finalNcRatingWeight" type="big_decimal">
+      <column name="Q_NC" precision="6" scale="2"/>
+    </property>
+    <property name="dpmoWeight" type="big_decimal">
+      <column name="Q_DPMO" precision="6" scale="2"/>
+    </property>
+    <property name="poLineDeliveryWeightOverall" type="big_decimal">
+      <column name="R_PO_DEL" precision="6" scale="2"/>
+    </property>
+    <property name="qualitativeAnalysisWeightOverall" type="big_decimal">
+      <column name="R_QUAL_ANALYSIS" precision="6" scale="2"/>
+    </property>
+    <property name="finalNcRatingWeightOverall" type="big_decimal">
+      <column name="R_NC" precision="6" scale="2"/>
+    </property>
+    <property name="dpmoWeightOverall" type="big_decimal">
+      <column name="R_DPMO" precision="6" scale="2"/>
+    </property>
+    <property name="poRateMethod" type="string">
+      <column length="6" name="PO_WINDOW_OR_SCALE"/>
+    </property>
+    <property name="poPurchaseTypes" type="string">
+      <column length="25" name="PO_PURCHASE_TYPE"/>
+    </property>
+    <property name="poEarlyShipDays" type="java.lang.Long">
+      <column name="PO_EARLY_SHIP_DAYS" precision="10" scale="0"/>
+    </property>
+    <property name="poLateShipDays" type="java.lang.Long">
+      <column name="PO_LATE_SHIP_DAYS" precision="10" scale="0"/>
+    </property>
+    <property name="usePoDateScheduled" type="string">
+      <column length="1" name="PO_DATE_SCHEDULED"/>
+    </property>
+    <property name="usePoDatePromised" type="string">
+      <column length="1" name="PO_DATE_PROMISED"/>
+    </property>
+    <property name="usePoDateMRP" type="string">
+      <column length="1" name="PO_DATE_MRP"/>
+    </property>
+    <property name="poNullDateOntime" type="string">
+      <column length="1" name="PO_NULL_DATE_ONTIME"/>
+    </property>
+    <property name="poDelivPieces" type="java.lang.Long">
+      <column name="PO_DELIVERY_PIECES" precision="10" scale="0"/>
+    </property>
+    <property name="poDelivLots" type="java.lang.Long">
+      <column name="PO_DELIVERY_LOTS" precision="10" scale="0"/>
+    </property>
+    <property name="defaultInternalContact1" type="string">
+      <column length="8" name="DEFAULT_INTERNAL_CONTACT1"/>
+    </property>
+    <property name="defaultInternalContact2" type="string">
+      <column length="8" name="DEFAULT_INTERNAL_CONTACT2"/>
+    </property>
   </class>
 </hibernate-mapping>

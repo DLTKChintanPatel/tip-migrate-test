@@ -49,12 +49,12 @@
         <comment>Survey By: Name of person completing last survey</comment>
       </column>
     </property>
-    <property name="SFollowDue" type="timestamp">
+    <property name="sfollowDue" type="timestamp">
       <column length="7" name="S_FOLLOW_DUE">
         <comment>Date Due: The date(s) the item / action is due.</comment>
       </column>
     </property>
-    <property name="SFollowDone" type="timestamp">
+    <property name="sfollowDone" type="timestamp">
       <column length="7" name="S_FOLLOW_DONE">
         <comment>Date Completed: The date the item / action was completed.</comment>
       </column>

@@ -87,6 +87,11 @@
         <comment>PO Line Number: The number of the line item on the purchase order associated with a material receipt (Purchase Order Line Number from Host).</comment>
       </column>
     </property>
+    <property name="releaseNum" type="java.lang.Long">
+      <column name="RELEASE_NUM" precision="10" scale="0">
+        <comment>PO Release Number: The number of the purchase order release.</comment>
+      </column>
+    </property>
     <property name="caRecNum" type="string">
       <column length="50" name="CA_REC_NUM">
         <comment>Receiver Number: The number of the Receiving Report on which the parts were received at the site.</comment>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Aug 16, 2017 5:59:12 PM  -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SrVendorRateActivity" optimistic-lock="version" table="SR_VENDOR_RATE_ACTIVITY">
+    <id name="rateFk" type="long">
+      <column name="RATE_FK" precision="10" scale="0" not-null="true"/>
+    </id>
+    <property name="ratingType" type="string">
+      <column length="1" name="RATING_TYPE" not-null="true">
+        <comment>Rating Type: S-Supplier, P-PartNumber, or C-Commodity.</comment>
+      </column>
+    </property>
+    <property name="VNumber" type="string">
+      <column length="30" name="V_NUMBER" not-null="true">
+        <comment>Supplier: The number denoting the Supplier associated with a material receipt.</comment>
+      </column>
+    </property>
+    <property name="siteCode" type="string">
+      <column length="15" name="SITE_CODE"/>
+    </property>
+    <property name="partNumber" type="string">
+      <column length="50" name="PART_NUMBER" not-null="true"/>
+    </property>
+    <property name="commRef" type="string">
+      <column length="81" name="COMM_REF" not-null="true">
+        <comment>Commodity Code: A user-defined unique code to denote or group similar parts into a broader classification of inspection requirements. Usually, this code
+                is passed over to TIPQA(TM) as part of the Item Master from the interface with the host MRP/ERP system.</comment>
+      </column>
+    </property>
+    <property name="RYr" type="long">
+      <column name="R_YR" not-null="true" precision="10" scale="0">
+        <comment>Year (YYYY) Format</comment>
+      </column>
+    </property>
+    <property name="RMnt" type="long">
+      <column name="R_MNT" not-null="true" precision="10" scale="0">
+        <comment>Month: (MM) Format</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="riActivity" type="string">
+      <column length="1" name="RI_ACTIVITY">
+        <comment>Receving Rating Last Calculated: Activity.</comment>
+      </column>
+    </property>
+    <property name="poActivity" type="string">
+      <column length="1" name="PO_ACTIVITY">
+        <comment>PO Rating Last Calculated: Activity.</comment>
+      </column>
+    </property>
+    <property name="ncActivity" type="string">
+      <column length="1" name="NC_ACTIVITY">
+        <comment>NC Rating Last Calculated: Activity.</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

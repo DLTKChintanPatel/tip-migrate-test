@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE hibernate-reverse-engineering PUBLIC "-//Hibernate/Hibernate Reverse Engineering DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-reverse-engineering-3.0.dtd">
 <hibernate-reverse-engineering>
-  <schema-selection match-schema="TEST_78"/>
+  <schema-selection match-schema="TEST_710"/>
   <table-filter match-name="CH_IDENTIFICATION_AUDIT"/>
   <table-filter match-name="G_WORK_DAYS"/>
   <table-filter match-name="IP_COMM_TO_CRIT"/>
@@ -219,6 +219,7 @@
   <table-filter match-name="AM_RECORD_HIST"/>
   <table-filter match-name="SN_ESS_TESTSET"/>
   <table-filter match-name="AM_COMM_TO_CRIT"/>
+  <table-filter match-name="AM_COMM_TO_CRIT_HIST"/>
   <table-filter match-name="CH_GRP_TO_ATTACH"/>
   <table-filter match-name="AP_ARCHIVE_RECORDS"/>
   <table-filter match-name="NC_MRB_POPUP"/>
@@ -842,4 +843,8 @@
   <table-filter match-name="NC_DETAIL_POP9"/>
   <table-filter match-name="GT_TOOL_CRITICALITY"/>
   <table-filter match-name="G_TRANSACTION_AUDIT"/>
+  <table-filter match-name="G_UI_LAYOUT"/>
+  <table-filter match-name="SR_QIC_CODES"/>
+  <table-filter match-name="G_SEC_TO_DIS_CD_REL"/>
+  <table-filter match-name="G_VENDOR_SUBTIERS"/>
 </hibernate-reverse-engineering>

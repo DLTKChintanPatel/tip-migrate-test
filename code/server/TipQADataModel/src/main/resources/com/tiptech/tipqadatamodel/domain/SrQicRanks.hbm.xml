@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SrQicRanks" optimistic-lock="version" table="SR_QIC_RANKS">
+    <composite-id>
+      <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
+      <key-property name="srCategory" column="SR_CATEGORY" type="string" length="30"/>
+      <key-property name="supplierNumber" column="SUPPLIER_NUMBER" type="string" length="30"/>
+      <key-property name="qicCode" column="QIC_CODE" type="string" length="10"/>
+      <key-property name="siteCode" column="SITE_CODE" type="string" length="15"/>
+    </composite-id>
+    <property name="qicWeight" type="long">
+      <column name="QIC_WEIGHT" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="rank" type="long">
+      <column name="QIC_RANK" not-null="true" precision="10" scale="0"/>
+    </property>
+  </class>
+</hibernate-mapping>

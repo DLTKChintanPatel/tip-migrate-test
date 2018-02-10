@@ -238,7 +238,7 @@
         <comment>A flag which denotes that the attachment is a proprietary attachment.</comment>
       </column>
     </property>
-    <property name="classKDefectLimit" type="java.lang.Long">
+    <property name="classKDefectLimit" type="boolean">
       <column name="CLASS_K_DEFECT_LIMIT" not-null="true" precision="1" scale="0">
         <comment>Force NC record when Class this value. Values are from 0 to 9. Default is 0.</comment>
       </column>
@@ -264,10 +264,10 @@
     <property name="configurationRequired" type="string">
       <column length="1" name="CONFIGURATION_REQUIRED" not-null="true"/>
     </property>
-    <property name="excessiveReworkLimit" type="java.lang.Long">
+    <property name="excessiveReworkLimit" type="boolean">
       <column name="EXCESSIVE_REWORK_LIMIT" not-null="true" precision="1" scale="0"/>
     </property>
-    <property name="excessiveDeliddingLimit" type="java.lang.Long">
+    <property name="excessiveDeliddingLimit" type="boolean">
       <column name="EXCESSIVE_DELIDDING_LIMIT" not-null="true" precision="1" scale="0"/>
     </property>
     <property name="prvntWoCloseOpenIp" type="string">
@@ -291,8 +291,8 @@
     <property name="endingSerialNumber" type="string">
       <column length="40" name="ENDING_SERIAL_NUMBER"/>
     </property>
-    <property name="shelfLifeTimeSensitive" type="string">
-      <column length="1" name="SHELF_LIFE_TIME_SENSITIVE" not-null="true"/>
+    <property name="traceByShelfLife" type="string">
+      <column length="1" name="TRACE_BY_SHELF_LIFE" not-null="true"/>
     </property>
     <property name="lifeCycleDuration" type="java.lang.Long">
       <column name="LIFE_CYCLE_DURATION" precision="10" scale="0"/>

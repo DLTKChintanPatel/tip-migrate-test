@@ -158,5 +158,8 @@
     <property name="supplierPartNumber" type="string">
       <column length="50" name="SUPPLIER_PART_NUMBER"/>
     </property>
+    <property name="releaseNum" type="long">
+      <column name="RELEASE_NUM" not-null="true" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

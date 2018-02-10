@@ -250,5 +250,10 @@
     <property name="defectLocation" type="string">
       <column length="25" name="DEFECT_LOCATION"/>
     </property>
+    <property name="minimumDecimalPrecision" type="java.lang.Long">
+      <column name="MIN_DECIMAL_PRECISION" precision="1" scale="0">
+        <comment>Minimum decimal precision supported</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

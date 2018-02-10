@@ -155,9 +155,7 @@ public class TransactionDAO extends BaseDAO {
                 ipTransact.setIpTransactSn(ipTransactNext.getNextId());
             }
             session.saveOrUpdate(ipTransact);
-            if (!tx.wasCommitted()) {
-                tx.commit();
-            }
+            tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();

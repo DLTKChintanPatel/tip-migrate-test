@@ -22,12 +22,11 @@
         </finalName>
     </build>
     <properties>
-        <buildNumber>10.0.0-iFrame.20.H</buildNumber>
-        <TipqaDBCompatibleVersion>7.9.11</TipqaDBCompatibleVersion>    
-        <javaee-web-api-version>7.0</javaee-web-api-version>
-        <tomcat-version>7.0.65</tomcat-version>
-        <hibernate-validator-version>4.3.2.Final</hibernate-validator-version>
-        <jackson-version>2.6.3</jackson-version>
+        <buildNumber>10.0.0-iFrame.21</buildNumber>
+        <TipqaDBCompatibleVersion>7.10.1</TipqaDBCompatibleVersion>    
+		<javaee-web-api-version>7.0</javaee-web-api-version>
+        <hibernate-validator-version>6.0.7.Final</hibernate-validator-version>
+        <jackson-version>2.9.3</jackson-version>
     </properties>
     <dependencies>
         <dependency>
@@ -75,34 +74,39 @@
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
-            <version>2.2</version>
+            <version>2.6</version>
         </dependency> 
         <dependency>
             <groupId>commons-beanutils</groupId>
             <artifactId>commons-beanutils</artifactId>
-            <version>1.9.2</version>
+            <version>1.9.3</version>
         </dependency>
-        <!--<dependency>
+        <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
-            <version>3.0.1</version>
-        </dependency>-->
-        <!-- Spring Security 
+            <version>4.0.0</version>
+        </dependency>
+    <!-- Spring Security >
         <dependency>
             <groupId>org.springframework.security.extensions</groupId>
             <artifactId>spring-security-saml2-core</artifactId>
-            <version>1.0.2.RELEASE</version>
+            <version>1.0.3.RELEASE</version>
         </dependency>
         <dependency>
                 <groupId>org.springframework.security</groupId>
                 <artifactId>spring-security-web</artifactId>
-                <version>3.2.4.RELEASE</version>
+                <version>5.0.0.RELEASE</version>
         </dependency>
         <dependency>
                 <groupId>org.springframework.security</groupId>
                 <artifactId>spring-security-config</artifactId>
-                <version>3.2.4.RELEASE</version>
+                <version>5.0.0.RELEASE</version>
         </dependency>
-        -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-core</artifactId>
+            <version>5.0.0.RELEASE</version>
+        </dependency>
+		-->
     </dependencies>
 </project>

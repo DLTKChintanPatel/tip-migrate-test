@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SrQICCodes" optimistic-lock="version" table="SR_QIC_CODES">
+    
+    <id name="qicCodesPk" type="long">
+      <column name="QIC_CODE_PK" precision="10" scale="0"/>
+      <generator class="native">
+<!--      <generator class="sequence">-->
+          <param name="sequence">SR_QIC_CODES_SEQ</param>
+      </generator>
+    </id>
+    <property name="qicCode" type="string">
+      <column length="10" name="QIC_CODE" not-null="true">
+        <comment>QIC Code</comment>
+      </column>
+    </property>
+    <property name="qicDesc" type="string">
+      <column length="50" name="QIC_DESC" not-null="true">
+        <comment>QIC_DESC</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+         system.</comment>      
+      </column>
+    </property>
+    <property name="rStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true">
+        <comment>R Status</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string" >
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By</comment>
+      </column>
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED" >
+        <comment>Date revised</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

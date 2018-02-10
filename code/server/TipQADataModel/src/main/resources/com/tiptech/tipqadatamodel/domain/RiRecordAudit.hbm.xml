@@ -268,11 +268,6 @@
         <comment>Serialized Receipt.</comment>
       </column>
     </property>
-    <property name="serializedFrmHst" type="string">
-      <column length="1" name="SERIALIZED_FRM_HST" not-null="true">
-        <comment>Serial Number From Host.</comment>
-      </column>
-    </property>
     <property name="srcTotalQtyRcvd" type="big_decimal">
       <column name="SRC_TOTAL_QTY_RCVD" precision="14" scale="4">
         <comment>Quantity Received: The quantity amount received.</comment>
@@ -428,11 +423,6 @@
                 sending outbound transaction to costpoint.</comment>
       </column>
     </property>
-    <property name="lotControlledFromHost" type="string">
-      <column length="1" name="LOT_CONTROLLED_FROM_HOST" not-null="true">
-        <comment>Lot, Date and/or Heat Codes are From Host.</comment>
-      </column>
-    </property>
     <property name="isLotSerial" type="string">
       <column length="1" name="IS_LOT_SERIAL" not-null="true">
         <comment>Internal receiver flag to denote that this receiver, in TIPQA version 6.6.3, stores Lot, Date, Heat and Trace codes in RI_TRANSACT instead of
@@ -566,6 +556,15 @@
     </property>
     <property name="riRecordPk" type="java.lang.Long">
       <column name="RI_RECORD_PK" precision="10" scale="0"/>
+    </property>
+    <property name="mfgCageCode" type="string">
+      <column length="5" name="MFG_CAGE_CODE"/>
+    </property>
+    <property name="usedIn1916Samp" type="string">
+      <column length="1" name="USED_IN_1916_SAMP"/>
+    </property>
+    <property name="traceFromHost" type="string">
+      <column length="40" name="TRACE_FROM_HOST"/>
     </property>
   </class>
 </hibernate-mapping>

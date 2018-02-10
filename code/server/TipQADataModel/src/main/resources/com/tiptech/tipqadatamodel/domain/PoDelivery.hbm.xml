@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Sep 18, 2017 3:10:12 PM -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.PoDelivery" optimistic-lock="version" table="PO_DELIVERY">
+    <comment>PO Delivery Table for PO Delivery Rating Calculations</comment>
+    <composite-id>
+        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
+        <key-property name="poNumber" column="PO_NUMBER" type="string" length="20"/>
+        <key-property name="releaseNum" column="RELEASE_NUM" type="long" length="10" />
+        <key-property name="poLine" column="PO_LINE" type="long" length="10" />
+        <key-property name="shipmentNum" column="SHIPMENT_NUM" type="long" length="10"/>
+        <key-property name="siteCode" column="SITE_CODE" type="string" length="15"/>
+    </composite-id>
+    <property name="daysEarly" type="big_decimal">
+      <column name="DAYS_EARLY" precision="12"/>
+    </property>
+    <property name="daysLate" type="big_decimal">
+      <column name="DAYS_LATE" precision="12"/>
+    </property>
+    <property name="qtyEarly" type="big_decimal">
+      <column name="QTY_EARLY" precision="14" scale="4">
+        <comment>Delivery Pieces Early: Number of Parts Delivered Before Allowable Days Late</comment>
+      </column>
+    </property>
+    <property name="qtyLate" type="big_decimal">
+      <column name="QTY_LATE" precision="14" scale="4">
+        <comment>Delivery Pieces Late: Number of Parts Delivered after Allowable Days Late</comment>
+      </column>
+    </property>
+    <property name="qtyOrdered" type="big_decimal">
+      <column name="QTY_ORDERED" precision="14" scale="4">
+        <comment>Quantity Ordered: The total quantity ordered for a shipment.</comment>
+      </column>
+    </property>
+    <property name="qtyReceived" type="big_decimal">
+      <column name="QTY_RECEIVED" precision="14" scale="4">
+        <comment>Quantity Received: The total quantity received for a shipment.</comment>
+      </column>
+    </property>
+    <property name="partialCredit" type="big_decimal">
+      <column name="PARTIAL_CREDIT" precision="14" scale="4">
+        <comment>Partial Credit: Credit based on quantity early, late, and ontime.</comment>
+      </column>
+    </property>
+  </class>
+</hibernate-mapping>

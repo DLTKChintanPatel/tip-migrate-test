@@ -19,6 +19,7 @@ import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
@@ -31,28 +32,25 @@ import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
-import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
-import java.io.File;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.lang.reflect.InvocationTargetException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-import static java.util.Objects.isNull;
 import java.util.concurrent.atomic.AtomicLong;
+import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
-import org.springframework.security.authentication.encoding.ShaPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
-import org.apache.commons.beanutils.BeanUtils;
 
 @Service(value = "UserService")
 @Scope("singleton")
@@ -68,9 +66,6 @@ public class UserService {
     @Autowired
     private SecurityDAO securityDAO;
     
-    @Autowired
-    private LicenseDAO licenseDAO;
-
     @Autowired
     private UserDAO userDAO;
     
@@ -108,9 +103,6 @@ public class UserService {
     }
     
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String appAuthentication, String absoluteContextPath) throws Throwable {
-        if(isNull(userLoginRequestDTO)){
-            throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
-        }
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         
@@ -159,8 +151,8 @@ public class UserService {
                 userLoginResponseDTO.setMessage("The login, " + loginId + ", is not associated to a Supplier or Customer.");
                 return userLoginResponseDTO;
             }
-            if(isNull(gSetup)){
-                throw new IllegalArgumentException(objToString(gSetup, GSetup.class));
+            if(Objects.isNull(gSetup)){
+                throw new IllegalArgumentException(DebugUtility.objToString(gSetup, GSetup.class));
             }
             if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
                 userLoginResponseDTO.setLoginId(loginId);
@@ -227,8 +219,8 @@ public class UserService {
         }
 
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
-        if (isNull(gBusinessUnit)) {
-            throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
+        if (Objects.isNull(gBusinessUnit)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(gBusinessUnit, GBusinessUnit.class));
         }
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
@@ -362,8 +354,8 @@ public class UserService {
    
     //mob: Added logout to remove GAudit for a loginId
     public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String moduleId) throws Exception {
-        if(isNull(userLoginRequestDTO)){
-            throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
+        if(Objects.isNull(userLoginRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
         }
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         String loginId = userLoginRequestDTO.getLoginId();
@@ -406,7 +398,7 @@ public class UserService {
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
         //ToDo: Need to find a way to set moduleId without hardcoding or without passing moduleId from parent method
-        licenseRequestDTO.setModuleId(APPLICATION_ID.IFRAME.toString());  
+        licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString());  
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
@@ -545,33 +537,33 @@ public class UserService {
     */
     
     public boolean validate(String user, String password, AcIds acIds) {
-        if(isNull(acIds)){
-            throw new IllegalArgumentException(objToString(acIds, AcIds.class));
+        if(Objects.isNull(acIds)){
+            throw new IllegalArgumentException(DebugUtility.objToString(acIds, AcIds.class));
         }
         boolean isValid = false;
 
-//        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-//        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase();
-        final String hashedPassword = getHash(user, password);
-
+		final String hashedPassword = ((acIds.getPasswordSalt() != null) ? getHash(acIds.getPasswordSalt(), password) : getHash(user, password));
         if (hashedPassword.equals(acIds.getPasswd())) {
             isValid = true;
         }
-
         return isValid;
     }
 
-    private String getHash(String user, String password) {
-        ShaPasswordEncoder passwordEncoder = new ShaPasswordEncoder(256);
-        if(isNull(user)){
-            throw new IllegalArgumentException(objToString(user, String.class));
+    private String getHash(String string1, String string2) {
+
+        String hashedPassword = "";
+        try {
+            String originalString1 = (string1 + string2);
+            MessageDigest digest1 = MessageDigest.getInstance("SHA-256");
+            byte[] encodedhash1 = digest1.digest(
+                    originalString1.getBytes(StandardCharsets.UTF_8));
+
+            hashedPassword = TipUtils.bytesToHex(encodedhash1).toUpperCase();
+        } catch (Exception ex) {
+            logger.error("Exception occured while validating password.", ex);
         }
-        if(isNull(password)){
-            throw new IllegalArgumentException(objToString(password, String.class));
-        }
-        final String hashedPassword = passwordEncoder.encodePassword(user + password, "").toUpperCase(Locale.US);
         return hashedPassword;
-    }    
+    }   
     
     private Map<String, List<String>> getAllowDenyMap(String businessUnit, List<String> businessUnitList, List<String> securityGroupList){
         List userNCTypesView = securityDAO.getUserNCTypesView(businessUnit, businessUnitList, securityGroupList);
@@ -602,8 +594,8 @@ public class UserService {
     }
     
     public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal) {
-        if (isNull(userLoginRequestDTO)) {
-            throw new IllegalArgumentException(objToString(userLoginRequestDTO, UserChangePasswordRequestDTO.class));
+        if (Objects.isNull(userLoginRequestDTO)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserChangePasswordRequestDTO.class));
         }
 
         UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();

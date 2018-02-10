@@ -10,13 +10,12 @@
     </organization>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <org.springframework-version>4.2.2.RELEASE</org.springframework-version>
-        <spring-security-web-version>4.0.2.RELEASE</spring-security-web-version>
-        <jcl.slf4j.version>1.7.12</jcl.slf4j.version>                        
+        <org.springframework-version>5.0.3.RELEASE</org.springframework-version>
+        <spring-security-web-version>5.0.0.RELEASE</spring-security-web-version>
         <!-- deploy stuff -->
         <!-- the user/password has to be in your tomcat.users.xml -->
         <!-- <user username="deploy" password="deploy#!" roles="standard,manager-script,manager-jmx"/>-->
-        <apache.tomcat.maven.deploy.version>2.2</apache.tomcat.maven.deploy.version>
+        <apache.tomcat.maven.deploy.version>3.0-r1756463</apache.tomcat.maven.deploy.version>
         <!--<deploy.server>prod.server.com</deploy.server>-->
         <deploy.server>localhost:8080</deploy.server>
         <deploy.user>deploy</deploy.user>             
@@ -28,29 +27,26 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.build.timestamp.format>yyyy.MMMMMMMMM.dd HH:mm z</maven.build.timestamp.format>        
     </properties>
-<!--    <scm>
-    <connection>scm:git:ssh://git@10.0.0.35:/~git/source.git</connection>
-    </scm>-->
-    <dependencies>
-        <dependency>
+	<dependencies>   
+		<dependency>
             <groupId>org.apache.tomcat</groupId>
             <artifactId>tomcat-dbcp</artifactId>
-            <version>8.0.5</version>
+            <version>9.0.2</version>
         </dependency>
         <dependency>
-            <groupId>commons-lang</groupId>
-            <artifactId>commons-lang</artifactId>
-            <version>2.6</version>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.7</version>
         </dependency>
         <dependency>
             <groupId>commons-beanutils</groupId>
             <artifactId>commons-beanutils</artifactId>
-            <version>1.9.2</version>
+            <version>1.9.3</version>
         </dependency>
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.10</version>
+            <version>4.12</version>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
@@ -73,43 +69,26 @@
             <artifactId>spring-security-config</artifactId>
             <version>${spring-security-web-version}</version>
         </dependency>
-        <!--
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>${jcl.slf4j.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-simple</artifactId>
-            <version>${jcl.slf4j.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-log4j12</artifactId>
-            <version>${jcl.slf4j.version}</version>
-        </dependency>
-        -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-api</artifactId>
-            <version>2.5</version>
+            <version>2.10.0</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
-            <version>2.5</version>
+            <version>2.10.0</version>
         </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-web</artifactId>
-            <version>2.5</version>
+            <version>2.10.0</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-pmd-plugin</artifactId>
-            <version>3.6</version>
+            <version>3.8</version>
             <type>maven-plugin</type>
         </dependency> 
     </dependencies>   
@@ -124,7 +103,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.3</version>
+                <version>3.7.0</version>
                 <configuration>
                     <source>1.8</source>
                     <target>1.8</target>
@@ -133,32 +112,11 @@
                     </compilerArguments>
                 </configuration>
             </plugin>
-            <!-- <plugin>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>buildnumber-maven-plugin</artifactId>
-            <version>1.4</version>
-            <executions>
-                <execution>
-                    <phase>validate</phase>
-                    <goals>
-                        <goal>create</goal>
-                    </goals>
-                </execution>
-            </executions>
-               <configuration>
-                   <format>10.0.0-iFrame.{0,number}</format>
-                   <items>
-                       <item>buildNumber</item>
-                   </items>                     
-                 <doCheck>false</doCheck>
-                 <doUpdate>false</doUpdate>
-                </configuration>
-            </plugin>  -->  
-                      
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
-                <version>2.6</version>
+                <version>3.2.0</version>
                 <configuration>
                     <failOnMissingWebXml>false</failOnMissingWebXml>
                     <archive>
@@ -175,7 +133,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
-                <version>2.10</version>
+                <version>3.0.2</version>
                 <executions>
                     <execution>
                         <phase>validate</phase>
@@ -199,7 +157,7 @@
             </plugin>
             <plugin>
                 <groupId>org.apache.tomcat.maven</groupId>
-                <artifactId>tomcat7-maven-plugin</artifactId>
+                <artifactId>tomcat8-maven-plugin</artifactId>
                 <version>${apache.tomcat.maven.deploy.version}</version>
                 <configuration>
                     <update>true</update>
