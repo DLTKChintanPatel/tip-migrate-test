@@ -15,6 +15,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -32,6 +34,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "RiRecordDAO")
 @Transactional
 public class RiRecordDAO extends BaseDAO{
+    
+    final static Logger logger = LogManager.getLogger(RiRecordDAO.class);
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -60,6 +64,7 @@ public class RiRecordDAO extends BaseDAO{
             sb.append("\n");
         }
         sb.append("ORDER BY RI_RECORD.RISN");
+        logger.debug(sb.toString());
         
         // set parameters
         Session session = sessionFactory.getCurrentSession();
@@ -96,7 +101,18 @@ public class RiRecordDAO extends BaseDAO{
      } 
       return siRecords;
     }
-     
+    
+    public  List<RiRecord> getSiRecordsbyPo(String poNumber){
+      List<RiRecord> siRecords = new ArrayList<>();
+      if (poNumber != null) {
+      Session session = sessionFactory.getCurrentSession();
+      Criteria cr = session.createCriteria(RiRecord.class);
+      cr.add(Restrictions.eq("poNumber", poNumber));
+      siRecords = (List<RiRecord>)cr.list();
+     } 
+      return siRecords;
+    }
+    
     public  RiRecord getSiRecordByRisn(long risn,String businessUnit,String supplier){
       Session session = sessionFactory.getCurrentSession();
       Criteria cr = session.createCriteria(RiRecord.class);

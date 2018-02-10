@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import java.util.List;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -36,24 +37,33 @@ public class GVendorSitesDAO {
        GVendorSites vendorRecord = (GVendorSites) cr.uniqueResult();
        return vendorRecord;
     }
-
-    public List<GVendorSites> getVendorSites(String supplier, String businessUnit) {
+    
+    //TODO all calls for a vendor site list -should- use this one, others left until we can find them all and fix them.
+    public List<GVendorSites> getVendorSiteList(String supplier, String businessUnit, String rStatus, String activateSupplierBySiteCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendorSites.class);
         cr.add(Restrictions.eq("VNumber", supplier));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List vendorSites = cr.list();
+        if ( StringUtils.isNotEmpty(rStatus) ) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+        if ( StringUtils.isNotEmpty(activateSupplierBySiteCode) ) {
+            if ( "T".equals(activateSupplierBySiteCode) ) {
+                cr.add(Restrictions.ne("siteCode", "N/A"));
+            } else {
+                cr.add(Restrictions.eq("siteCode", "N/A"));
+            }
+        }
+        List<GVendorSites> vendorSites = cr.list();
         return vendorSites;
+    }
+
+    public List<GVendorSites> getVendorSites(String supplier, String businessUnit) {
+        return getVendorSiteList(supplier, businessUnit, null, null);
     }
     
     public List<GVendorSites> getVendorSitesList(String supplier, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendorSites.class);
-        cr.add(Restrictions.eq("VNumber", supplier));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List vendorSites = cr.list();
-        return vendorSites;
+        return getVendorSiteList(supplier, businessUnit, "A", null);
     }
     
     /**

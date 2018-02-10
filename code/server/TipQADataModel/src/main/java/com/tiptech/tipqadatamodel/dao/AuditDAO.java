@@ -424,13 +424,9 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus) {
+    public List<AuditListResultDTO> getAuditList(List<String> suppliers, List<String> businessUnitList, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus) {
         
         List<AuditListResultDTO> response = new ArrayList<>();
-        
-        if ( suppliers == null || suppliers.size() == 0 ) {
-            return response;
-        }
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SCHEDULED_DATE, \n");  // 0-2
@@ -466,8 +462,10 @@ public class AuditDAO extends BaseDAO{
             sql.append("\n");
         }
         sql.append("WHERE AM_RECORD.AUDIT_STATUS IN ( 'W', 'S', 'C')\n");
-        sql.append("AND AM_RECORD.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("AND AM_RECORD.SUPPLIER IN (:supplier) \n");
+        sql.append("AND AM_RECORD.BUSINESS_UNIT IN (:businessUnitList) \n");
+        if ((suppliers != null) && !suppliers.isEmpty()){
+            sql.append("AND AM_RECORD.SUPPLIER IN (:supplier) \n");
+        }
         sql.append("AND AUDIT_TYPE IN (:auditTypes)\n");
         
         if(!StringHelper.isNullorEmpty(rStatus)){
@@ -489,7 +487,7 @@ public class AuditDAO extends BaseDAO{
         if ((suppliers != null) && !suppliers.isEmpty()){
           query.setParameterList("supplier", suppliers);
         }
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
         query.setParameterList("auditTypes", auditTypes);
         
         if(!StringHelper.isNullorEmpty(rStatus)){

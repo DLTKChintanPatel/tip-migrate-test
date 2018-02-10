@@ -243,7 +243,7 @@ public class CriteriaDAO extends BaseDAO{
             sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) or ");
         }
         sql.append(" (AM_CRITERIA.AUDIT_TYPE is null)  or  (AM_CRITERIA.AUDIT_TYPE = '')) ");
-        sql.append(" AND BUSINESS_UNIT = :businessUnits AND \n");
+        sql.append(" AND BUSINESS_UNIT in (:businessUnits) AND \n");
 
         if(!isNullorEmpty(supplier)){
             sql.append(" ((AM_CRITERIA.SUPPLIER = :supplier ");
@@ -265,7 +265,7 @@ public class CriteriaDAO extends BaseDAO{
         }
         sql.append(" (AM_CRITERIA.SITE_CODE is null)  or  (AM_CRITERIA.SITE_CODE = '')) AND");
 
-        if(!isNull(partNumbers)){
+        if(!isNull(partNumbers) && !partNumbers.isEmpty()){
             sql.append(" ((AM_CRITERIA.PART_NUMBER IN  (:partNumbers)) or ");
         }
         else{
@@ -273,7 +273,7 @@ public class CriteriaDAO extends BaseDAO{
         }
         sql.append(" (AM_CRITERIA.PART_NUMBER is null)  or  (AM_CRITERIA.PART_NUMBER = '')) AND");
 
-        if(!isNull(location)){
+        if(!isNullorEmpty(location)){
             sql.append(" ((AM_CRITERIA.LOCATION = :location) or ");
         }
         else{
@@ -298,7 +298,7 @@ public class CriteriaDAO extends BaseDAO{
         if(!isNullorEmpty(location)){
             query.setParameter("location", location);
         }
-        if(!isNull(partNumbers)){
+        if(!isNull(partNumbers) && !partNumbers.isEmpty()){
             query.setParameterList("partNumbers", partNumbers);
         }
         //Execute query and get response:

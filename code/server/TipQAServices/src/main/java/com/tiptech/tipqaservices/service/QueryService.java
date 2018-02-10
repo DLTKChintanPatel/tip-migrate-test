@@ -11,8 +11,8 @@ import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.util.Query;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
@@ -71,7 +71,12 @@ public class QueryService {
         for ( QField qf : temp ) {
             opNeeded.add(qf.getqOpGroupName());
         }
-        List<QOperation> top = queryDAO.getQueryOperations(opNeeded, userInfo.getBusinessUnit());
+        List<String> buList = new ArrayList<>();
+        buList.add(userInfo.getBusinessUnit());
+        if ( userInfo.getMasterBusinessUnit() != null ) {
+            buList.add(userInfo.getMasterBusinessUnit());
+        }
+        List<QueryOperationDTO> top = queryDAO.getQueryOperations(opNeeded, buList);
         response.setOperations(top);
         
         return response;
@@ -125,7 +130,11 @@ public class QueryService {
         List<String> criteria = new ArrayList<>();
         Map<String,List> variables = null;
         Map<String,Date> dates = null;
-        String busUnit = userInfo.getBusinessUnit();
+        List<String> buList = new ArrayList<>();
+        buList.add(userInfo.getBusinessUnit());
+        if ( userInfo.getMasterBusinessUnit() != null ) {
+            buList.add(userInfo.getMasterBusinessUnit());
+        }
         int varCnt = 0;
         Set<String> tj = null;
         
@@ -145,21 +154,7 @@ public class QueryService {
                 QOperation op = queryDAO.getOpById(crit.getOperationValue());
                 String template = op.getTemplate();
                 String opGroup = op.getqOpGroupName();
-                List value = null;
-                if ( op.getId().contains("-") ) {
-                    Set<String> opNeeded = new HashSet<>();
-                    opNeeded.add(opGroup);
-                    List<QOperation> opList = queryDAO.getQueryOperations(opNeeded, busUnit);
-                    for ( QOperation qop : opList ) {
-                        if ( qop.getId().equals(op.getId()) ) {
-                            value = new ArrayList<String>();
-                            value.add(qop.getDisplayKey());
-                            break;
-                        }
-                    }
-                } else {
-                    value = crit.getCriteriaValue();
-                }
+                List value = crit.getCriteriaValue();
                 // add join if needed
                 String[] parts = colName.split("[.]");
                 String join = queryDAO.getJoin(queryType, parts[0]);
@@ -173,7 +168,8 @@ public class QueryService {
                 // add variables
                 String key = null;
                 if ( "T".equals(op.getValueAllowed()) ) {
-                    if ( "listtext".equals(op.getValueType()) ) {
+                    if ( "listtext".equals(op.getValueType()) || 
+                         "choicemulti".equals(op.getValueType()) ) {
                         varCnt++;
                         key = "QB" + Integer.toString(varCnt);
                         if(variables == null) {

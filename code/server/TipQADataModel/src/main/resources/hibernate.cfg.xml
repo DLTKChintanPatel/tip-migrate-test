@@ -266,5 +266,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/UserChart.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/AmPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GCustomer.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/PsPwadmin.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

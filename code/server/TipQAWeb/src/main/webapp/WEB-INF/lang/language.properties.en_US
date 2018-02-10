@@ -66,6 +66,8 @@ TYPE_DESC = Type Description
 #auditList.html
 DATE_AUDIT_DUE = Date Audit Due
 DATE_STARTED = Date Started
+DATE_DUE = Date Due
+DATE_ESC_DUE = Date Escalation Due
 
 #auditIdentification.html
 AUDIT_SUMMARY = Summary
@@ -329,6 +331,7 @@ SERIAL_NUMBER = Serial Number
 WORKFLOW = Workflow
 AUTHOR = Author
 DATE_CREATED = Date Created
+DATE_CLOSED = Date Closed
 LOT_QUANTITY = Lot Quantity
 INSPECTED_QUANTITY = Inspected Quantity
 NONCONFORMING_QUANTITY = Nonconforming Quantity
@@ -563,7 +566,7 @@ QUALIFYING_LOTS_REQUESTED = Qualifying Lots Requested
 OVERRIDE_NUMBER_OF_DAYS = Override number of days
 WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS = When ratings drop below eligible ratings, turn off Skip Lot for supplier's parts
 RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS = Reset Qualified Lots to Zero for supplier's parts
-
+DATE_SI_DUE = Date Source Inspection Due
 
 #SRCAT CA screen
 CORRECTIVE_ACTIONS_POINTS =  Corrective Actions Points
@@ -818,6 +821,7 @@ CLOSURE_COMMENTS = Closure Comments
 D8_TEAM_RECOGNITION = D8 Team Recognition
 
 CORRECTIVE_ACTION = Corrective Action
+CA_STATUS = CA Status
 CA_NUMBER = CA Number
 GENERATED_FROM = Generated From
 IDENTIFICATION = Identification
@@ -918,6 +922,7 @@ DATE_ACTION_DUE_REQ = Date Action Due Required for Task Code
 CLOSE_CA = Nonconformance cannot be closed. Please close associated Corrective Action record.
 RELEASE_NUM =  Release Number
 SELECT_LOGINID = Select Login Id to assign
+RESP_EXT_DATE = Response Extension Date
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
@@ -943,6 +948,7 @@ CREATE_SOURCE_INSP = Create Source Inspection
 ENTER_VALID_PO_POLINE = Please enter valid PO, Release and PO Line Numbers.
 INSPQTY = Inspection Quantity
 INSPQTY_NOT_GT = Inspection Quantity must not be greater than
+INSPQTY_NOT_LT = Inspection Quantity must not be less than Zero.
 QTY_NOT_AVAILABLE_FOR_INSP = Quantity is not available for Inspection
 INSP_QTY_REQ = Inspection Quantity is required
 MANUFACTURER = Manufacturer
@@ -1094,6 +1100,7 @@ DATE_PROCESSED_FROM_WCA_TO_WA = Date Processed from WCA to WA
 DATE_PROCESSED_FROM_NEW_TO_WCA = Date Processed from New to WCA
 ASSIGNEE_DEPARTMENT = Assignee Department
 PART_STANDARD_COST = Part Standard Cost
+PART_EXTENDED_COST = Part Extended Cost
 QUANTITY_NONCONFORMING = Quantity Nonconforming
 QUANTITY_INSPECTED = Quantity Inspected
 DATE_ANSWERED = Date Answered
@@ -1248,9 +1255,9 @@ SM_LAST_RECEIPT = Last Receipt
 SM_BUSINESS_CODE = Business Code
 SM_LABOR_TYPE = Labor Type
 MRP_IS_BLANK = is blank
-MRP_A = equals A
-MRP_D = equals D
-MRP_U = equals U
+MRP_A = Approved
+MRP_D = Disapproved
+MRP_U = Unapproved
 
 #smGeneral.html
 SM_PARENT_SUPPLIER_ID = Parent Supplier ID
