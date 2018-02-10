@@ -100,11 +100,6 @@ public class LookupService {
                 if(item.getItemType().equals("E")){
                     item.setItemTypeFullName("Enginnering");
                 }
-//                else if(){
-//                }
-//                else if(){
-//                }
-                
                 filteredItemMaster.add(item);
             }
         }

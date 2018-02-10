@@ -218,105 +218,98 @@ public class GVendorDAO {
     public List<Object[]> findSuppliers(FindSupplierRequestDTO req, List<String> businessUnitList){
         
         StringBuilder query = new StringBuilder(200);
-        query.append(" SELECT DISTINCT G_VENDOR.V_NUMBER,\n" +
-                        " G_VENDOR.BUSINESS_UNIT,\n" +
-                        " G_VENDOR.ENTERPRISE_IDENTIFIER,\n" +
-                        " G_VENDOR.ISSUING_AGENCY_CODE,\n" +
-                        " G_VENDOR.V_NAME,\n" +
-                        " G_VENDOR.V_STATUS,\n" +
-                        " G_VENDOR.V_TYPE,\n" +
-                        " G_VENDOR.PARENT_V_NUMBER,\n" +
-                        " G_VENDOR.SR_CATEGORY,\n" +
-                        " G_VENDOR.TOOL_MFG_ONLY,\n" +
-                        " G_VENDOR.SUBTIER_TYPE,\n" +
-                        " G_VENDOR.SUPPLIER_STATUS,\n" +
-                        " G_VENDOR.G_VENDOR_PK\n" +
-                        " FROM G_VENDOR\n" +
-                        "   LEFT JOIN G_VENDOR_SURVEY\n" +
-                        "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER)\n" +
-                        "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT)\n" +
-                        "   LEFT JOIN G_VENDOR_SITES\n" +
-                        "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER)\n" +
-                        "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT)\n" +
+        query.append(" SELECT DISTINCT G_VENDOR.V_NUMBER, \n" +
+                        " G_VENDOR.BUSINESS_UNIT, \n" +
+                        " G_VENDOR.ENTERPRISE_IDENTIFIER, \n" +
+                        " G_VENDOR.ISSUING_AGENCY_CODE, \n" +
+                        " G_VENDOR.V_NAME, \n" +
+                        " G_VENDOR.V_STATUS, \n" +
+                        " G_VENDOR.V_TYPE, \n" +
+                        " G_VENDOR.PARENT_V_NUMBER, \n" +
+                        " G_VENDOR.SR_CATEGORY, \n" +
+                        " G_VENDOR.TOOL_MFG_ONLY, \n" +
+                        " G_VENDOR.SUBTIER_TYPE, \n" +
+                        " G_VENDOR.SUPPLIER_STATUS, \n" +
+                        " G_VENDOR.G_VENDOR_PK \n" +
+                        " FROM G_VENDOR \n" +
+                        "   LEFT JOIN G_VENDOR_SURVEY \n" +
+                        "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n" +
+                        "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SURVEY.BUSINESS_UNIT) \n" +
+                        "   LEFT JOIN G_VENDOR_SITES \n" +
+                        "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n" +
+                        "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n" +
                         "   WHERE G_VENDOR.R_STATUS = 'A' \n");
-                        if(!StringHelper.isNullorEmpty(req.getSupplier())){
-                            if(req.getSupplier().contains("%")){
+        
+                        if (!StringHelper.isNullorEmpty(req.getSupplier())){
+                            if (req.getSupplier().contains("%")){
                                 query.append(" AND (G_VENDOR.V_NUMBER like :supplier) \n");
-                            }
-                            else{
+                            } else {
                                 query.append(" AND (G_VENDOR.V_NUMBER = :supplier) \n");
                             }
                         }
                         
-                        if(!StringHelper.isNullorEmpty(req.getSupplierName())){
-                            if(req.getSupplierName().contains("%")){
+                        if (!StringHelper.isNullorEmpty(req.getSupplierName())) {
+                            if (req.getSupplierName().contains("%")){
                                 query.append(" AND (UPPER (G_VENDOR.V_NAME) like :supplierName) \n");
-                            }
-                            else{
+                            } else {
                                 query.append(" AND (UPPER (G_VENDOR.V_NAME) = :supplierName) \n");
                             }
                         }
                         
-                        if(!StringHelper.isNullorEmpty(req.getSupplierType())){
-                            if(req.getSupplierType().contains("%")){
+                        if (!StringHelper.isNullorEmpty(req.getSupplierType())){
+                            if (req.getSupplierType().contains("%")){
                                 query.append(" AND (G_VENDOR.V_TYPE like :supplierType) \n");
-                            }
-                            else{
+                            } else {
                                 query.append(" AND (G_VENDOR.V_TYPE = :supplierType) \n");
                             }
                         }
 
-                        if(!StringHelper.isNullorEmpty(req.getSrCategoty())){
-                            if(req.getSrCategoty().contains("%")){
+                        if (!StringHelper.isNullorEmpty(req.getSrCategoty())) {
+                            if (req.getSrCategoty().contains("%")) {
                                 query.append(" AND (UPPER (G_VENDOR.SR_CATEGORY) like :srCategory) \n");
-                            }
-                            else{
+                            } else {
                                 query.append(" AND (UPPER (G_VENDOR.SR_CATEGORY) = :srCategory) \n");
                             }
                         }
                         
-                        if(!StringHelper.isNullorEmpty(req.getMfgOnly())){
-                            if(req.getMfgOnly().contains("%")){
+                        if (!StringHelper.isNullorEmpty(req.getMfgOnly())){
+                            if (req.getMfgOnly().contains("%")){
                                 query.append(" AND (G_VENDOR.TOOL_MFG_ONLY like :mfgOnly) \n");
-                            }
-                            else{
+                            } else {
                                 query.append(" AND (G_VENDOR.TOOL_MFG_ONLY = :mfgOnly) \n");
                             }
                         }
                         
-                        if(!StringHelper.isNullorEmpty(req.getCity())){
-                            if(req.getCity().contains("%")){
+                        if (!StringHelper.isNullorEmpty(req.getCity())) {
+                            if (req.getCity().contains("%")) {
                                 query.append(" AND (G_VENDOR_SITES.CITY like :city) \n");
-                            }
-                            else{
+                            } else {
                                 query.append(" AND (G_VENDOR_SITES.CITY =  :city) \n");
                             }
                         }
                         
-                        if(!StringHelper.isNullorEmpty(req.getState())){
-                            if(req.getState().contains("%")){
+                        if (!StringHelper.isNullorEmpty(req.getState())) {
+                            if (req.getState().contains("%")) {
                                 query.append(" AND (G_VENDOR_SITES.STATE like :state) \n");
-                            }
-                            else{
+                            } else {
                                 query.append(" AND (G_VENDOR_SITES.STATE = :state) \n");
                             }
                         }
                         
-                        if(!StringHelper.isNullorEmpty(req.getPurchasingContact())){
-                            if(req.getPurchasingContact().contains("%")){
+                        if (!StringHelper.isNullorEmpty(req.getPurchasingContact())) {
+                            if (req.getPurchasingContact().contains("%")) {
                                 query.append(" AND (G_VENDOR_SITES.CONTACT1 like :purchasingContact) \n");
                             }
                             else{
-                                query.append(" AND (G_VENDOR_SITES.CONTACT1 =  :purchasingContact) \n");
+                                query.append(" AND (G_VENDOR_SITES.CONTACT1 = :purchasingContact) \n");
                             }
                         }
                         
-                        if(!StringHelper.isNullorEmpty(req.getQualityContact())){
+                        if (!StringHelper.isNullorEmpty(req.getQualityContact())) {
                             if(req.getQualityContact().contains("%")){
                                 query.append(" AND (G_VENDOR_SITES.CONTACT2 like :qualityContact) \n");
-                            }
-                            else{
-                                query.append(" AND (G_VENDOR_SITES.CONTACT2 =  :qualityContact) \n");
+                            } else {
+                                query.append(" AND (G_VENDOR_SITES.CONTACT2 = :qualityContact) \n");
                             }
                         }
                         
@@ -325,7 +318,7 @@ public class GVendorDAO {
                                 query.append(" AND (G_VENDOR_SITES.V_NAME_2 like :supplierName2) \n");
                             }
                             else{
-                                query.append(" AND (G_VENDOR_SITES.V_NAME_2 =  :supplierName2) \n");
+                                query.append(" AND (G_VENDOR_SITES.V_NAME_2 = :supplierName2) \n");
                             }
                         }
                         
@@ -335,12 +328,12 @@ public class GVendorDAO {
                                 query.append(" AND (G_VENDOR_SITES.SITE_CODE like :siteCode) \n");
                             }
                             else{
-                                query.append(" AND (G_VENDOR_SITES.SITE_CODE =  :siteCode) \n");
+                                query.append(" AND (G_VENDOR_SITES.SITE_CODE = :siteCode) \n");
                             }
                         }
                         
                         if(!Objects.isNull(req.getDateLastSurvayedFrom())){
-                            query.append(" AND ( (G_VENDOR_SURVEY.SURVEY_NEXT >=  :dateLastSurvayedFrom) \n");
+                            query.append(" AND ( (G_VENDOR_SURVEY.SURVEY_NEXT >= :dateLastSurvayedFrom) \n");
                             if(!Objects.isNull(req.getDateLastSurvayedTo())){
                                 query.append(" AND (G_VENDOR_SURVEY.SURVEY_NEXT <= :dateLastSurvayedTo)) \n");
                             }
@@ -354,16 +347,16 @@ public class GVendorDAO {
                                 query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG like :certified) \n");
                             }
                             else{
-                                query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG =  :certified) \n");
+                                query.append(" AND (G_VENDOR_SURVEY.CERTIFICATION_FLAG = :certified) \n");
                             }
                         }
                         
                         if(!StringHelper.isNullorEmpty(req.getMrpStatus())){                            
-                            query.append(" AND (G_VENDOR.V_STATUS =  :mrpStatus) \n");
+                            query.append(" AND (G_VENDOR.V_STATUS = :mrpStatus) \n");
                         }
                         
                         if(!Objects.isNull(businessUnitList)){                            
-                            query.append(" AND (G_VENDOR.BUSINESS_UNIT IN ( :businessUnitList ) )\n");
+                            query.append(" AND (G_VENDOR.BUSINESS_UNIT IN (:businessUnitList) )\n");
                         }
                         
                         if(!StringHelper.isNullorEmpty(req.getParentSupplierId())){
@@ -371,70 +364,87 @@ public class GVendorDAO {
                                 query.append(" AND (G_VENDOR.PARENT_V_NUMBER like :parentSupplierId) \n");
                             }
                             else{
-                                query.append(" AND (G_VENDOR.PARENT_V_NUMBER =  :parentSupplierId) \n");
+                                query.append(" AND (G_VENDOR.PARENT_V_NUMBER = :parentSupplierId) \n");
                             }
                         }
                         if(!StringHelper.isNullorEmpty(req.getSubtierType())){
                             if(req.getSubtierType().equals("subtier"))
                                 query.append(" AND (G_VENDOR.SUBTIER_TYPE IN ('B','S') ) \n");  
-                        }
-                        else{
+                        } else{
                            query.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') "); 
                         }
-                        
-                        
-                        query.append(" AND G_VENDOR.R_STATUS = 'A'\n" +
-                        " AND G_VENDOR_SITES.R_STATUS = 'A'\n" +
-                        " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME");
+                        query.append(" AND G_VENDOR.R_STATUS = 'A' \n" +
+                        " AND G_VENDOR_SITES.R_STATUS = 'A' \n" +
+                        " ORDER BY G_VENDOR.V_NUMBER, G_VENDOR.V_NAME" );
             
             Session session = sessionFactory.getCurrentSession();
             SQLQuery sql = session.createSQLQuery(query.toString());
-            sql.setParameterList("businessUnitList", businessUnitList);
+            
+            if(!Objects.isNull(businessUnitList)){
+                sql.setParameterList("businessUnitList", businessUnitList);
+            }
+            
             if(!StringHelper.isNullorEmpty(req.getSupplier())){
                 sql.setParameter("supplier", req.getSupplier());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getSupplierName())){
                 sql.setParameter("supplierName", req.getSupplierName());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getSupplierType())){
                 sql.setParameter("supplierType", req.getSupplierType());
             }
+            
+            
             if(!StringHelper.isNullorEmpty(req.getSrCategoty())){
                 sql.setParameter("srCategory", req.getSrCategoty());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getMfgOnly())){
                 sql.setParameter("mfgOnly", req.getMfgOnly());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getCity())){
                 sql.setParameter("city", req.getCity());
-            }                                                
+            }
+            
             if(!StringHelper.isNullorEmpty(req.getState())){
                 sql.setParameter("state", req.getState());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getPurchasingContact())){
                 sql.setParameter("purchasingContact", req.getPurchasingContact());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getQualityContact())){
                 sql.setParameter("qualityContact", req.getQualityContact());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getSupplierName2())){
                 sql.setParameter("supplierName2", req.getSupplierName2());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getSiteCode())){
                 sql.setParameter("siteCode", req.getSiteCode());
             }
+            
             if(!Objects.isNull(req.getDateLastSurvayedFrom())){
                 sql.setParameter("dateLastSurvayedFrom", req.getDateLastSurvayedFrom());
             }
+            
             if(!Objects.isNull(req.getDateLastSurvayedTo())){
                 sql.setParameter("dateLastSurvayedTo", req.getDateLastSurvayedTo());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getCertified())){
                 sql.setParameter("certified", req.getCertified());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getMrpStatus())){
                 sql.setParameter("mrpStatus", req.getMrpStatus());
             }
+            
             if(!StringHelper.isNullorEmpty(req.getParentSupplierId())){
                 sql.setParameter("parentSupplierId", req.getParentSupplierId());
             }
