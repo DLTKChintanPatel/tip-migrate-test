@@ -23,6 +23,7 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     Boolean isInternalUser;
     private Long asmntOrder;
     private String revision;
+    private boolean isInsert;
     
     public String getNextState() {
         return nextState;
@@ -127,5 +128,15 @@ public class CaProcessRequestDTO extends CaBaseDTO{
     public void setRevision(String revision) {
         this.revision = revision;
     }
+
+    public boolean isIsInsert() {
+        return isInsert;
+    }
+
+    public void setIsInsert(boolean isInsert) {
+        this.isInsert = isInsert;
+    }
+    
+    
     
 }

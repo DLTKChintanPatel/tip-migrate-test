@@ -11,6 +11,7 @@ import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,8 +54,11 @@ public class LocationService {
         LocationCodeResponseListDTO response = new LocationCodeResponseListDTO();
         String module = null;
         
-        if(req.getAppliesToAm().equals("T")){
+        if(!isNullorEmpty(req.getAppliesToAm()) && req.getAppliesToAm().equals("T")){
             module = "AM";
+        }
+        else if(!isNullorEmpty(req.getAppliesToCa()) && req.getAppliesToCa().equals("T")){
+            module = "CA";
         }
         
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

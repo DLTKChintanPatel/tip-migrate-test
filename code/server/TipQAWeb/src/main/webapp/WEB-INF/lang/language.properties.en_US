@@ -708,6 +708,8 @@ SALES_ORDER_NUM = Sales Order Number
 SALES_ORDER_LINE = Sales Order Line Number
 SUBSCRIBED_DEPT = Subscribed Department
 WORK_SUPERVISOR = Work Supervisor
+MFG_PART_NUMBER = Manufacturer Part Number
+DATE_CLOSED = Date Closed
 
 #caIdentification.html
 PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
@@ -727,6 +729,7 @@ STANDARD_TEXT = Standard Text
 STANDARD_TEXT_CODE = Standard Text Code
 CATEGORY_CODE_REQUIRED = Category Code required and found empty for letter
 WARN_CONTAINMENT_REQUIRED = Containment Text required and found empty for letter
+WARN_RISK_ASSESSMENT_LEVEL_REQUIRED = Risk Assesment Level required and found empty for letter
 
 #caTaskPlan.html
 CATEGORY_CODE_DESC = Category Code Description

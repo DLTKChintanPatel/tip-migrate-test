@@ -77,5 +77,4 @@ public class LocationDAO extends BaseDAO{
         List<GLocationCodes> locationCodes = cr.list();
         return locationCodes;     
     }
-    
 }

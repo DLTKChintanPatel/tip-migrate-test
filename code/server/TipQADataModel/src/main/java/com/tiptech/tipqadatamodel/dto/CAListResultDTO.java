@@ -38,9 +38,14 @@ public class CAListResultDTO {
      private Long releaseNum;
      private long revision;
      private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String caWhoResp;
      private String caSupplier;
+    @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateClosed;
 
     public String getCaSupplier() {
         return caSupplier;
@@ -208,5 +213,15 @@ public class CAListResultDTO {
     public void setReleaseNum(Long releaseNum) {
         this.releaseNum = releaseNum;
     }
+
+    public Date getDateClosed() {
+        return dateClosed;
+    }
+
+    public void setDateClosed(Date dateClosed) {
+        this.dateClosed = dateClosed;
+    }
+    
+    
 
 }
