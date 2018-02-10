@@ -148,12 +148,22 @@ class CaTaskPlanController extends CorrectiveActionController {
                 if (e.parentType == 'dataRow' && e.dataField == 'assignTo') {
                     e.editorOptions.maxLength = 8;
                 }
+                
             }
             gridConfig['onEditingStart'] = (e) => {
                 $log.info('onEditingStart', e);  
                 let currentRow = gridGetRowIndexByKey(this.caTaskPlanGridContainer, e.key);
                 if(this.selectedRowIndex !== currentRow){
                     gridSelectRows(this.caTaskPlanGridContainer, e.key, false);
+                }
+
+                if(e.data){
+                    if (e.data.daysRequired && (e.data.daysRequired > 0) && (e.column.dataField == 'dateActionDue')) {
+                        e.cancel = true;
+                    }
+                    if (e.data.dateActionDue && (e.column.dataField == 'daysRequired')) {
+                        e.cancel = true;
+                    }
                 }
                 // if(this.caPwadmin.allowTaskPlanSequence === "F"){
                 //     e.component.columnOption("taskSequence", "allowEditing", false);

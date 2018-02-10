@@ -115,6 +115,21 @@ class ReassigneeFindFormController{
         let columns = [
             {
                 alignment: 'center',
+                dataField: 'loginId',
+                caption: lang.LOGIN_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'forceLoginIdUse',
+                caption: lang.FORCE_LOGINID_USE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'apprGrp',
+                caption: lang.APPR_GRP,
+            },
+            {
+                alignment: 'center',
                 dataField: 'departmentCode',
                 caption: lang.DEPARTMENT_CODE,
             },
@@ -137,21 +152,6 @@ class ReassigneeFindFormController{
                 alignment: 'center',
                 dataField: 'commodityCode',
                 caption: lang.COMMODITY_CODE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'loginId',
-                caption: lang.LOGIN_ID,
-            },
-            {
-                alignment: 'center',
-                dataField: 'forceLoginIdUse',
-                caption: lang.FORCE_LOGINID_USE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'apprGrp',
-                caption: lang.APPR_GRP,
             },
             {
                 alignment: 'center',
@@ -269,12 +269,14 @@ class ReassigneeFindFormController{
     }
 
     assigneeGridClickOK(){
-        if(this.assigneeRowData){
-            if(this.assigneeRowData.apprGrp || this.assigneeRowData.description){
-                this.newWhoResp = this.assigneeRowData.apprGrp;
+        var dataGrid = getGridInstance(this.assigneeListGridContainer);
+        let assigneeRowData = dataGrid.getSelectedRowsData()[0];
+        if(assigneeRowData){
+            if(assigneeRowData.apprGrp || assigneeRowData.description){
+                this.newWhoResp = assigneeRowData.apprGrp;
             }
             else{
-                this.newWhoResp = this.assigneeRowData.loginId;
+                this.newWhoResp = assigneeRowData.loginId;
             }
 
             if(fromModuleScreen == "AM_IDENTIFICATION"){

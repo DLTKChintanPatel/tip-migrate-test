@@ -18,6 +18,10 @@ class caIdentificationService {
         return this.dataService.getSupplierName(params).then(result => result.data);
     }
 
+    getLocationCodes(params){
+        return this.dataService.getLocationCodeList(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new caIdentificationService(dataService);
     }

@@ -518,6 +518,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             if(caType.mustEnterContainmentText === 'T' && caType.containment === 'T'){
                 this.lookUpUIElementById["containmentText"].isRequired = true
             }
+
+            this.lookUpUIElementById["riskAssessmentLevel"].isRequired = false
+            if(caType.useRiskAssessment == 'T'){
+                this.lookUpUIElementById["riskAssessmentLevel"].isRequired = true
+            }
         }
     }
 
@@ -1062,6 +1067,9 @@ class caDiscrepancyController extends CorrectiveActionController {
         for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
             if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caDiscrepancyData.calineD[i].containMtsn)){
                 this.warningMessage = this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
+            }
+            else if(this.lookUpUIElementById["riskAssessmentLevel"].isRequired && this.isZeroNullOrEmpty(this.caDiscrepancyData.calineD[i].riskAssessmentLevel)){
+                this.warningMessage = this.vari[0].WARN_RISK_ASSESSMENT_LEVEL_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter ;
             }
             else if(this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T'){
                 this.warningMessage = this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE;
