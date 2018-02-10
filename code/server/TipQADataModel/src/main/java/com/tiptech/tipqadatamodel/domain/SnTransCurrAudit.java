@@ -258,6 +258,8 @@ public class SnTransCurrAudit  implements java.io.Serializable {
     
     public void setLineQty(Long lineQty) {
         this.lineQty = lineQty;
+    
+    
     }
     public String getWorkCenter() {
         return this.workCenter;

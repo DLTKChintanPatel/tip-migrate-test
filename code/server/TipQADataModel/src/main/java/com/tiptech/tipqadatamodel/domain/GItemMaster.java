@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -71,7 +75,7 @@ public class GItemMaster  implements java.io.Serializable {
      private String prvntWoCloseDeviceConfig;
      private String prvntWoCloseRoutedQty;
      private String endingSerialNumber;
-     private String shelfLifeTimeSensitive;
+     private String traceByShelfLife;
      private Long lifeCycleDuration;
      private String timeControlledItem;
      private String softwareRequired;
@@ -83,6 +87,8 @@ public class GItemMaster  implements java.io.Serializable {
      private String softwareType;
      private String hostMrpType;
      private String hostOrganization;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String lineReplaceableUnit;
      private String mslLevel;
@@ -99,11 +105,17 @@ public class GItemMaster  implements java.io.Serializable {
      private String allowSnSpecialChars;
      private String allowDupLlForAQty;//Added for issue 31427.
      private Long allowDupLlForQty;//Added for issue 31427.
+     // Non db fields
+     private boolean itemMakeBoolean;
+     private boolean itemBuyBoolean;
+     private boolean inspRequiredBoolean;
+     private boolean riPlanningRequiredBooelan;
+     private String itemTypeFullName;
 
     public GItemMaster() {
         super();
     }
-
+   
     public long getGItemMasterPk() {
         return this.GItemMasterPk;
     }
@@ -524,13 +536,15 @@ public class GItemMaster  implements java.io.Serializable {
     public void setEndingSerialNumber(String endingSerialNumber) {
         this.endingSerialNumber = endingSerialNumber;
     }
-    public String getShelfLifeTimeSensitive() {
-        return this.shelfLifeTimeSensitive;
+
+    public String getTraceByShelfLife() {
+        return traceByShelfLife;
+    }
+
+    public void setTraceByShelfLife(String traceByShelfLife) {
+        this.traceByShelfLife = traceByShelfLife;
     }
     
-    public void setShelfLifeTimeSensitive(String shelfLifeTimeSensitive) {
-        this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-    }
     public Long getLifeCycleDuration() {
         return this.lifeCycleDuration;
     }
@@ -723,10 +737,49 @@ public class GItemMaster  implements java.io.Serializable {
         this.allowDupLlForQty = allowDupLlForQty;
     }
 
-    @Override
-    public String toString() {
-        return "GItemMaster{" + "GItemMasterPk=" + GItemMasterPk + ", partNumber=" + partNumber + ", partDesc=" + partDesc + ", commRefNum=" + commRefNum + ", partDesc2=" + partDesc2 + ", partStdCost=" + partStdCost + ", classCode=" + classCode + ", invCode=" + invCode + ", partBuyer=" + partBuyer + ", partPlanner=" + partPlanner + ", RStatus=" + RStatus + ", prodGroup=" + prodGroup + ", routeCodeSn=" + routeCodeSn + ", shelfLife=" + shelfLife + ", patternNumber=" + patternNumber + ", tariffCode=" + tariffCode + ", partGroup=" + partGroup + ", primaryLocation=" + primaryLocation + ", factoryCode=" + factoryCode + ", partRevision=" + partRevision + ", businessUnit=" + businessUnit + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByDateCode=" + traceByDateCode + ", traceByReceiverNumber=" + traceByReceiverNumber + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", unitOfMeasure=" + unitOfMeasure + ", modelNumber=" + modelNumber + ", itemMake=" + itemMake + ", itemBuy=" + itemBuy + ", inspRequired=" + inspRequired + ", riPlanningRequired=" + riPlanningRequired + ", designAuthority=" + designAuthority + ", appliesToFracas=" + appliesToFracas + ", traceByHeatCode=" + traceByHeatCode + ", traceByTraceCode=" + traceByTraceCode + ", autoGenSerialNumber=" + autoGenSerialNumber + ", startingSerialNumber=" + startingSerialNumber + ", lastSerialNumberUsed=" + lastSerialNumberUsed + ", serialNumberUniqueness=" + serialNumberUniqueness + ", partFamily=" + partFamily + ", partCriticalityCode=" + partCriticalityCode + ", itemCfeGfe=" + itemCfeGfe + ", proprietary=" + proprietary + ", classKDefectLimit=" + classKDefectLimit + ", countryCode=" + countryCode + ", traceByUid=" + traceByUid + ", drawingNumber=" + drawingNumber + ", traceByWorkOrder=" + traceByWorkOrder + ", configurationRequired=" + configurationRequired + ", excessiveReworkLimit=" + excessiveReworkLimit + ", excessiveDeliddingLimit=" + excessiveDeliddingLimit + ", prvntWoCloseOpenIp=" + prvntWoCloseOpenIp + ", prvntWoCloseOpenNc=" + prvntWoCloseOpenNc + ", prvntWoCloseMissingConfig=" + prvntWoCloseMissingConfig + ", prvntWoCloseIncompConfig=" + prvntWoCloseIncompConfig + ", prvntWoCloseDeviceConfig=" + prvntWoCloseDeviceConfig + ", prvntWoCloseRoutedQty=" + prvntWoCloseRoutedQty + ", endingSerialNumber=" + endingSerialNumber + ", shelfLifeTimeSensitive=" + shelfLifeTimeSensitive + ", lifeCycleDuration=" + lifeCycleDuration + ", timeControlledItem=" + timeControlledItem + ", softwareRequired=" + softwareRequired + ", hazmatControlled=" + hazmatControlled + ", msdsNumber=" + msdsNumber + ", nationalStockNumber=" + nationalStockNumber + ", partIsOnHold=" + partIsOnHold + ", itemType=" + itemType + ", softwareType=" + softwareType + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", lineReplaceableUnit=" + lineReplaceableUnit + ", mslLevel=" + mslLevel + ", productSubgroup=" + productSubgroup + ", released=" + released + ", cotsItem=" + cotsItem + ", promptCustSnInfo=" + promptCustSnInfo + ", manageByAssetNumber=" + manageByAssetNumber + ", customerReportable=" + customerReportable + ", externallyManaged=" + externallyManaged + ", allowQtyGreaterThanOne=" + allowQtyGreaterThanOne + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", allowSnSpecialChars=" + allowSnSpecialChars + ", allowDupLlForAQty=" + allowDupLlForAQty + ", allowDupLlForQty=" + allowDupLlForQty + '}';
+    public boolean isItemMakeBoolean() {
+        return itemMakeBoolean;
     }
+
+    public void setItemMakeBoolean(boolean itemMakeBoolean) {
+        this.itemMakeBoolean = itemMakeBoolean;
+    }
+
+    public boolean isItemBuyBoolean() {
+        return itemBuyBoolean;
+    }
+
+    public void setItemBuyBoolean(boolean itemBuyBoolean) {
+        this.itemBuyBoolean = itemBuyBoolean;
+    }
+
+    public boolean isInspRequiredBoolean() {
+        return inspRequiredBoolean;
+    }
+
+    public void setInspRequiredBoolean(boolean inspRequiredBoolean) {
+        this.inspRequiredBoolean = inspRequiredBoolean;
+    }
+
+    public boolean isRiPlanningRequiredBooelan() {
+        return riPlanningRequiredBooelan;
+    }
+
+    public void setRiPlanningRequiredBooelan(boolean riPlanningRequiredBooelan) {
+        this.riPlanningRequiredBooelan = riPlanningRequiredBooelan;
+    }
+
+    public String getItemTypeFullName() {
+        return itemTypeFullName;
+    }
+
+    public void setItemTypeFullName(String itemTypeFullName) {
+        this.itemTypeFullName = itemTypeFullName;
+    }
+
+    
+
+
 }
 
 

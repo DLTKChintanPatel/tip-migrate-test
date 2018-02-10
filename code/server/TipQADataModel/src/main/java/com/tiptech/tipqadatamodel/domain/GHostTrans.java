@@ -19,7 +19,6 @@ public class GHostTrans implements java.io.Serializable {
     private BigDecimal qtyMrb;
     private Date dateCompleted;
     private String location;
-    private Date shelfLifeExpire;
     private String transtat;
     private long transId;
     private Long inspId;
@@ -70,81 +69,9 @@ public class GHostTrans implements java.io.Serializable {
     private Date dateModified;//Added in issue 31427.
     
     public GHostTrans() {
+        super();
         this.opControlInspection = "F";
         
-    }
-
-    public GHostTrans(long GHostTransPk, String moduleCode, String qaOrderNumber, long transId, String businessUnit, String opControlInspection, String opControlManufacturing, String opControlOsp) {
-        this.GHostTransPk = GHostTransPk;
-        this.moduleCode = moduleCode;
-        this.qaOrderNumber = qaOrderNumber;
-        this.transId = transId;
-        this.businessUnit = businessUnit;
-        this.opControlInspection = opControlInspection;
-        this.opControlManufacturing = opControlManufacturing;
-        this.opControlOsp = opControlOsp;
-    }
-
-    public GHostTrans(long GHostTransPk, String moduleCode, String qaOrderNumber, String hostOrderNumber, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyScrap, BigDecimal qtyMrb, Date dateCompleted, String location, Date shelfLifeExpire, String transtat, long transId, Long inspId, String inspBy, String businessUnit, Long ncsn, String partRevision, String hostOrganization, String errorMsg, Long hostPoKey, Long lineNumber, String useInvtAbbrv, String personnelId, String locationAccept, String locationMrb, String locationReject, String reasonCdReject, String reasonCdScrap, String warehouse, BigDecimal qtyDestroyed, String ardNumber, Long hostInspId, BigDecimal origLotQty, String operationCode, Long stepOrder, String autoReceivedMethod, String ncSummary, String partNumber, String ncnumber, BigDecimal hostQtyAccepted, BigDecimal hostQtyRejected, BigDecimal hostQtyScrap, BigDecimal hostQtyMrb, BigDecimal hostQtyDestroyed, String costpointQcInspectId, Long stepOrderSub, String ncReferenceDoc, String inventoryUom, Long receiptLine, String operationStatus, String opControlInspection, String opControlManufacturing, String opControlOsp, String paymentDisp, String locationScrap, String locationDit, Long gHostTransPk, String holdStatus, Date dateModified) {
-        this.GHostTransPk = GHostTransPk;
-        this.moduleCode = moduleCode;
-        this.qaOrderNumber = qaOrderNumber;
-        this.hostOrderNumber = hostOrderNumber;
-        this.qtyAccepted = qtyAccepted;
-        this.qtyRejected = qtyRejected;
-        this.qtyScrap = qtyScrap;
-        this.qtyMrb = qtyMrb;
-        this.dateCompleted = dateCompleted;
-        this.location = location;
-        this.shelfLifeExpire = shelfLifeExpire;
-        this.transtat = transtat;
-        this.transId = transId;
-        this.inspId = inspId;
-        this.inspBy = inspBy;
-        this.businessUnit = businessUnit;
-        this.ncsn = ncsn;
-        this.partRevision = partRevision;
-        this.hostOrganization = hostOrganization;
-        this.errorMsg = errorMsg;
-        this.hostPoKey = hostPoKey;
-        this.lineNumber = lineNumber;
-        this.useInvtAbbrv = useInvtAbbrv;
-        this.personnelId = personnelId;
-        this.locationAccept = locationAccept;
-        this.locationMrb = locationMrb;
-        this.locationReject = locationReject;
-        this.reasonCdReject = reasonCdReject;
-        this.reasonCdScrap = reasonCdScrap;
-        this.warehouse = warehouse;
-        this.qtyDestroyed = qtyDestroyed;
-        this.ardNumber = ardNumber;
-        this.hostInspId = hostInspId;
-        this.origLotQty = origLotQty;
-        this.operationCode = operationCode;
-        this.stepOrder = stepOrder;
-        this.autoReceivedMethod = autoReceivedMethod;
-        this.ncSummary = ncSummary;
-        this.partNumber = partNumber;
-        this.ncnumber = ncnumber;
-        this.hostQtyAccepted = hostQtyAccepted;
-        this.hostQtyRejected = hostQtyRejected;
-        this.hostQtyScrap = hostQtyScrap;
-        this.hostQtyMrb = hostQtyMrb;
-        this.hostQtyDestroyed = hostQtyDestroyed;
-        this.costpointQcInspectId = costpointQcInspectId;
-        this.stepOrderSub = stepOrderSub;
-        this.ncReferenceDoc = ncReferenceDoc;
-        this.inventoryUom = inventoryUom;
-        this.receiptLine = receiptLine;
-        this.operationStatus = operationStatus;
-        this.opControlInspection = opControlInspection;
-        this.opControlManufacturing = opControlManufacturing;
-        this.opControlOsp = opControlOsp;
-        this.paymentDisp = paymentDisp;
-        this.locationScrap = locationScrap;
-        this.locationDit = locationDit;
-        this.holdStatus = holdStatus;
-        this.dateModified = dateModified;
     }
 
     public long getGHostTransPk() {
@@ -225,14 +152,6 @@ public class GHostTrans implements java.io.Serializable {
 
     public void setLocation(String location) {
         this.location = location;
-    }
-
-    public Date getShelfLifeExpire() {
-        return this.shelfLifeExpire;
-    }
-
-    public void setShelfLifeExpire(Date shelfLifeExpire) {
-        this.shelfLifeExpire = shelfLifeExpire;
     }
 
     public String getTranstat() {

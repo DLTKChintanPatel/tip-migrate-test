@@ -50,12 +50,12 @@ public class AcIdsAudit  implements java.io.Serializable {
      private Clob commentsText;
      private String receiveGtEmail;
      private Long acIdsPk;
-    private String passwordSalt;
-    
-     public AcIdsAudit() {
-         super();
-    }
+     private String passwordSalt;
 
+    public AcIdsAudit() {
+        super();
+    }
+    
     public long getAcIdsAuditPk() {
         return this.acIdsAuditPk;
     }
@@ -329,7 +329,7 @@ public class AcIdsAudit  implements java.io.Serializable {
     public void setAcIdsPk(Long acIdsPk) {
         this.acIdsPk = acIdsPk;
     }
-
+    
     public String getPasswordSalt() {
         return passwordSalt;
     }

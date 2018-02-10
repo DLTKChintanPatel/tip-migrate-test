@@ -15,7 +15,6 @@ public class GVendorReportSetup  implements java.io.Serializable {
      private String siteCode;
      private String businessUnit;
      private String RStatus;
-     private String VQualFirst;
      private String VQualLast;
      private String VQualEmail;
      private BigDecimal dlvrPrfmTrgt;
@@ -28,7 +27,8 @@ public class GVendorReportSetup  implements java.io.Serializable {
      private String ratingAlertUser;
      private BigDecimal alertRatingPercnt;
      private String alertUseRate;
-
+     private String VQualFirst;
+     
     public GVendorReportSetup() {
     }
 
@@ -65,136 +65,151 @@ public class GVendorReportSetup  implements java.io.Serializable {
        this.alertRatingPercnt = alertRatingPercnt;
        this.alertUseRate = alertUseRate;
     }
-   
+
     public long getGVendorReportSetupPk() {
-        return this.GVendorReportSetupPk;
+        return GVendorReportSetupPk;
     }
-    
+
     public void setGVendorReportSetupPk(long GVendorReportSetupPk) {
         this.GVendorReportSetupPk = GVendorReportSetupPk;
     }
+
     public String getSupplier() {
-        return this.supplier;
+        return supplier;
     }
-    
+
     public void setSupplier(String supplier) {
         this.supplier = supplier;
     }
+
     public String getSiteCode() {
-        return this.siteCode;
+        return siteCode;
     }
-    
+
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
+
     public String getBusinessUnit() {
-        return this.businessUnit;
+        return businessUnit;
     }
-    
+
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
     public String getRStatus() {
-        return this.RStatus;
+        return RStatus;
     }
-    
+
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
-    public String getVQualFirst() {
-        return this.VQualFirst;
-    }
-    
-    public void setVQualFirst(String VQualFirst) {
-        this.VQualFirst = VQualFirst;
-    }
+
     public String getVQualLast() {
-        return this.VQualLast;
+        return VQualLast;
     }
-    
+
     public void setVQualLast(String VQualLast) {
         this.VQualLast = VQualLast;
     }
+
     public String getVQualEmail() {
-        return this.VQualEmail;
+        return VQualEmail;
     }
-    
+
     public void setVQualEmail(String VQualEmail) {
         this.VQualEmail = VQualEmail;
     }
+
     public BigDecimal getDlvrPrfmTrgt() {
-        return this.dlvrPrfmTrgt;
+        return dlvrPrfmTrgt;
     }
-    
+
     public void setDlvrPrfmTrgt(BigDecimal dlvrPrfmTrgt) {
         this.dlvrPrfmTrgt = dlvrPrfmTrgt;
     }
+
     public BigDecimal getQltyPrfmTrgt() {
-        return this.qltyPrfmTrgt;
+        return qltyPrfmTrgt;
     }
-    
+
     public void setQltyPrfmTrgt(BigDecimal qltyPrfmTrgt) {
         this.qltyPrfmTrgt = qltyPrfmTrgt;
     }
+
     public String getLetterGroup() {
-        return this.letterGroup;
+        return letterGroup;
     }
-    
+
     public void setLetterGroup(String letterGroup) {
         this.letterGroup = letterGroup;
     }
+
     public String getDestByPrinter() {
-        return this.destByPrinter;
+        return destByPrinter;
     }
-    
+
     public void setDestByPrinter(String destByPrinter) {
         this.destByPrinter = destByPrinter;
     }
+
     public String getDestByEmail() {
-        return this.destByEmail;
+        return destByEmail;
     }
-    
+
     public void setDestByEmail(String destByEmail) {
         this.destByEmail = destByEmail;
     }
+
     public String getDestByFax() {
-        return this.destByFax;
+        return destByFax;
     }
-    
+
     public void setDestByFax(String destByFax) {
         this.destByFax = destByFax;
     }
+
     public String getUseAlertRating() {
-        return this.useAlertRating;
+        return useAlertRating;
     }
-    
+
     public void setUseAlertRating(String useAlertRating) {
         this.useAlertRating = useAlertRating;
     }
+
     public String getRatingAlertUser() {
-        return this.ratingAlertUser;
+        return ratingAlertUser;
     }
-    
+
     public void setRatingAlertUser(String ratingAlertUser) {
         this.ratingAlertUser = ratingAlertUser;
     }
+
     public BigDecimal getAlertRatingPercnt() {
-        return this.alertRatingPercnt;
+        return alertRatingPercnt;
     }
-    
+
     public void setAlertRatingPercnt(BigDecimal alertRatingPercnt) {
         this.alertRatingPercnt = alertRatingPercnt;
     }
+
     public String getAlertUseRate() {
-        return this.alertUseRate;
+        return alertUseRate;
     }
-    
+
     public void setAlertUseRate(String alertUseRate) {
         this.alertUseRate = alertUseRate;
     }
 
+    public String getVQualFirst() {
+        return VQualFirst;
+    }
 
-
+    public void setVQualFirst(String VQualFirst) {
+        this.VQualFirst = VQualFirst;
+    }
+   
 
 }
 

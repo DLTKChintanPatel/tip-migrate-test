@@ -41,9 +41,53 @@ public class GSerialAssign  implements java.io.Serializable {
      private String project;
 
     public GSerialAssign() {
-        super();
     }
 
+	
+    public GSerialAssign(long GSerialAssignPk, String serialnum, String partNumber, String businessUnit, long revision, String labelPrinted, long custSnMtsn, long custSnAttachmentGrp, String isCustSnAttachmentRevised, String isCustSnTextRevised) {
+        this.GSerialAssignPk = GSerialAssignPk;
+        this.serialnum = serialnum;
+        this.partNumber = partNumber;
+        this.businessUnit = businessUnit;
+        this.revision = revision;
+        this.labelPrinted = labelPrinted;
+        this.custSnMtsn = custSnMtsn;
+        this.custSnAttachmentGrp = custSnAttachmentGrp;
+        this.isCustSnAttachmentRevised = isCustSnAttachmentRevised;
+        this.isCustSnTextRevised = isCustSnTextRevised;
+    }
+    public GSerialAssign(long GSerialAssignPk, String serialnum, String partNumber, String workOrder, String operator, Date opdatetime, String assignRevision, String lastOperation, String custSerialNumber, String salesOrderNum, String businessUnit, long revision, String whoModified, Date dateModified, String storedUid, String rawUid, String concatenatedUid, String labelPrinted, String contract, Long contractLine, String assetId, String customerNumber, Long assetNumber, String locateCode, long custSnMtsn, long custSnAttachmentGrp, String isCustSnAttachmentRevised, String isCustSnTextRevised, String project) {
+       this.GSerialAssignPk = GSerialAssignPk;
+       this.serialnum = serialnum;
+       this.partNumber = partNumber;
+       this.workOrder = workOrder;
+       this.operator = operator;
+       this.opdatetime = opdatetime;
+       this.assignRevision = assignRevision;
+       this.lastOperation = lastOperation;
+       this.custSerialNumber = custSerialNumber;
+       this.salesOrderNum = salesOrderNum;
+       this.businessUnit = businessUnit;
+       this.revision = revision;
+       this.whoModified = whoModified;
+       this.dateModified = dateModified;
+       this.storedUid = storedUid;
+       this.rawUid = rawUid;
+       this.concatenatedUid = concatenatedUid;
+       this.labelPrinted = labelPrinted;
+       this.contract = contract;
+       this.contractLine = contractLine;
+       this.assetId = assetId;
+       this.customerNumber = customerNumber;
+       this.assetNumber = assetNumber;
+       this.locateCode = locateCode;
+       this.custSnMtsn = custSnMtsn;
+       this.custSnAttachmentGrp = custSnAttachmentGrp;
+       this.isCustSnAttachmentRevised = isCustSnAttachmentRevised;
+       this.isCustSnTextRevised = isCustSnTextRevised;
+       this.project = project;
+    }
+   
     public long getGSerialAssignPk() {
         return this.GSerialAssignPk;
     }

@@ -55,6 +55,7 @@ public class GWorkOrderOperationSteps  implements java.io.Serializable {
     public GWorkOrderOperationSteps() {
     }
 
+	
     public GWorkOrderOperationSteps(Object[] queryResponse) {
         this.workOrder = (String)queryResponse[0];
         if (queryResponse[1] != null)
@@ -112,7 +113,7 @@ public class GWorkOrderOperationSteps  implements java.io.Serializable {
         if (queryResponse[39] != null)    
             this.opcodeRevision = ((BigDecimal)queryResponse[39]).longValueExact();
     }
-	
+    
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId, long routeRev, String operationCode, long stepOrder, String altOperation, String businessUnit, String operationStatus, String launchExternalType, String RStatus, long hostItemid, long stepOrderSub, String fromHost, String reworkStep, long stepOrderMtsn, long stepOrderAttachmentGrp, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
         this.GWorkOrderOperStepsPk = GWorkOrderOperStepsPk;
         this.workOrder = workOrder;

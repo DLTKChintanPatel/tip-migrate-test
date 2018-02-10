@@ -229,6 +229,8 @@ public class SnTransCurr  implements java.io.Serializable {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+    
+    
     public String getPrevWorkOrder() {
         return this.prevWorkOrder;
     }
@@ -258,6 +260,8 @@ public class SnTransCurr  implements java.io.Serializable {
         this.lineQty = lineQty;
     }
 
+    
+    
     public String getWorkCenter() {
         return this.workCenter;
     }
@@ -313,6 +317,7 @@ public class SnTransCurr  implements java.io.Serializable {
     
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    
     }
     public String getStoredUid() {
         return this.storedUid;

@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -18,6 +22,8 @@ public class NclineC  implements java.io.Serializable {
      private Long correctMtsn;
      private Long causeMtsn;
      private String loginid;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ndate;
      private Long ncLetterOrd;
      private String popupComplete;
@@ -31,6 +37,10 @@ public class NclineC  implements java.io.Serializable {
      private String isCauseAttachmentRevised;
      private String isCaAttachmentRevised;
      private String isLetterDeleted;
+     private String subtierSupplier;
+     // These are not db fields
+     private String causeDescription;
+     private String correctiveActionDescription;
 
     public NclineC() {
     }
@@ -50,7 +60,7 @@ public class NclineC  implements java.io.Serializable {
         this.isCaAttachmentRevised = isCaAttachmentRevised;
         this.isLetterDeleted = isLetterDeleted;
     }
-    public NclineC(long nclineCPk, long ncsn, String ncLetter, String corrCode, String caCode, Long correctMtsn, Long causeMtsn, String loginid, Date ndate, Long ncLetterOrd, String popupComplete, long attachGrpCause, long attachGrpCa, String businessUnit, long revision, String isCauseTextRevised, String isCaTextRevised, String isPopupRevised, String isCauseAttachmentRevised, String isCaAttachmentRevised, String isLetterDeleted) {
+    public NclineC(long nclineCPk, long ncsn, String ncLetter, String corrCode, String caCode, Long correctMtsn, Long causeMtsn, String loginid, Date ndate, Long ncLetterOrd, String popupComplete, long attachGrpCause, long attachGrpCa, String businessUnit, long revision, String isCauseTextRevised, String isCaTextRevised, String isPopupRevised, String isCauseAttachmentRevised, String isCaAttachmentRevised, String isLetterDeleted, String causeDescription, String correctiveActionDescription) {
        this.nclineCPk = nclineCPk;
        this.ncsn = ncsn;
        this.ncLetter = ncLetter;
@@ -72,6 +82,8 @@ public class NclineC  implements java.io.Serializable {
        this.isCauseAttachmentRevised = isCauseAttachmentRevised;
        this.isCaAttachmentRevised = isCaAttachmentRevised;
        this.isLetterDeleted = isLetterDeleted;
+       this.causeDescription = causeDescription;
+       this.correctiveActionDescription = correctiveActionDescription;
     }
    
     public long getNclineCPk() {
@@ -222,9 +234,30 @@ public class NclineC  implements java.io.Serializable {
         this.isLetterDeleted = isLetterDeleted;
     }
 
+    public String getCauseDescription() {
+        return this.causeDescription;
+    }
 
+    public void setCauseDescription(String causeDescription) {
+        this.causeDescription = causeDescription;
+    }
 
+    public String getCorrectiveActionDescription() {
+        return this.correctiveActionDescription;
+    }
+
+    public void setCorrectiveActionDescription(String correctiveActionDescription) {
+        this.correctiveActionDescription = correctiveActionDescription;
+    }
+
+    public String getSubtierSupplier() {
+        return subtierSupplier;
+    }
+
+    public void setSubtierSupplier(String subtierSupplier) {
+        this.subtierSupplier = subtierSupplier;
+    }
+
+    
 
 }
-
-

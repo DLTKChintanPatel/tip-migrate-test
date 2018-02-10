@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -18,6 +22,8 @@ public class NclineCls  implements java.io.Serializable {
      private BigDecimal physicalQty;
      private Long closeMtsn;
      private String loginid;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ndate;
      private String popupLnComplete;
      private Long ncLetterOrd;
@@ -29,6 +35,10 @@ public class NclineCls  implements java.io.Serializable {
      private String isPopupRevised;
      private String isAttachmentRevised;
      private String isLetterDeleted;
+     private String letterAndLine;
+     //Not in DB
+     private String clsCommentsText;
+     private BigDecimal lineQty;
 
     public NclineCls() {
     }
@@ -48,7 +58,7 @@ public class NclineCls  implements java.io.Serializable {
         this.isAttachmentRevised = isAttachmentRevised;
         this.isLetterDeleted = isLetterDeleted;
     }
-    public NclineCls(long nclineClsPk, long ncsn, String ncLetter, long lineNumber, BigDecimal physicalQty, Long closeMtsn, String loginid, Date ndate, String popupLnComplete, Long ncLetterOrd, String popupComplete, long attachmentGrp, String businessUnit, long revision, String isTextRevised, String isPopupRevised, String isAttachmentRevised, String isLetterDeleted) {
+    public NclineCls(long nclineClsPk, long ncsn, String ncLetter, long lineNumber, BigDecimal physicalQty, Long closeMtsn, String loginid, Date ndate, String popupLnComplete, Long ncLetterOrd, String popupComplete, long attachmentGrp, String businessUnit, long revision, String isTextRevised, String isPopupRevised, String isAttachmentRevised, String isLetterDeleted, String clsCommentsText, BigDecimal lineQty) {
        this.nclineClsPk = nclineClsPk;
        this.ncsn = ncsn;
        this.ncLetter = ncLetter;
@@ -67,6 +77,8 @@ public class NclineCls  implements java.io.Serializable {
        this.isPopupRevised = isPopupRevised;
        this.isAttachmentRevised = isAttachmentRevised;
        this.isLetterDeleted = isLetterDeleted;
+       this.clsCommentsText = clsCommentsText;
+       this.lineQty = lineQty;
     }
    
     public long getNclineClsPk() {
@@ -196,8 +208,31 @@ public class NclineCls  implements java.io.Serializable {
         this.isLetterDeleted = isLetterDeleted;
     }
 
+    public String getLetterAndLine() {
+        return letterAndLine;
+    }
 
+    public void setLetterAndLine(String letterAndLine) {
+        this.letterAndLine = letterAndLine;
+    }
 
+    public String getClsCommentsText() {
+        return clsCommentsText;
+    }
+
+    public void setClsCommentsText(String clsCommentsText) {
+        this.clsCommentsText = clsCommentsText;
+    }
+
+    public BigDecimal getLineQty() {
+        return lineQty;
+    }
+
+    public void setLineQty(BigDecimal lineQty) {
+        this.lineQty = lineQty;
+    }
+    
+    
 
 }
 

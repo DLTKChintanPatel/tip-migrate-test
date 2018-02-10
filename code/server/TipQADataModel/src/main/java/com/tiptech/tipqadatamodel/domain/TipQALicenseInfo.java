@@ -24,7 +24,7 @@ public class TipQALicenseInfo {
 
     //Only used for conditional checks whether < 7.8 OR >= 7.8
     @JsonIgnore
-    public static final String TIPQA_VERSION_78 = "7.8";
+    public static final String TIPQA_VERSION_78 = "7.8.0";
     
     @JsonProperty("TQALicense")
     public TipQALicense qaLicense;
@@ -179,6 +179,11 @@ public class TipQALicenseInfo {
     public void setUserAlreadyLoggedIn(boolean userAlreadyLoggedIn) {
         this.userAlreadyLoggedIn = userAlreadyLoggedIn;
     }
+    
+    @JsonIgnore
+    public boolean hasSqmLicense() {
+        return this.qaLicense.sQM;
+    }
 
     @JsonIgnore
     public boolean hasSfsLicense() {
@@ -313,7 +318,12 @@ public class TipQALicenseInfo {
     @JsonIgnore
     public boolean hasSFSSeatsLicense() {
         return this.qaLicense.sFSSeats;
-    }     
+    }   
+    
+    @JsonIgnore
+    public boolean hasSQMSeatsLicense() {
+        return this.qaLicense.sQMSeats;
+    }  
     
     @JsonIgnore
     public int getUserCount() {
@@ -430,7 +440,7 @@ public class TipQALicenseInfo {
         String resp = version;
         if (resp != null) {
             String[] splitString = resp.split("\\.");
-            resp = splitString[0] + "." + splitString[1] + "." + "6";
+            resp = splitString[0] + "." + splitString[1] + "." + splitString[2];
         }
         return resp;
     }
@@ -445,7 +455,7 @@ public class TipQALicenseInfo {
     }
     
     @JsonIgnore
-    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration) {
+    public String verifyLicenseValidity(String qaVersion, boolean checkExpiration, boolean isVersionAbove77) {
         String resp = "";
         if (!qaLicense.version.equals(getNormalizedVersion(qaVersion))) {
             resp = "License version is invalid";
@@ -457,7 +467,7 @@ public class TipQALicenseInfo {
             resp = "License is over due pased 30 days. License expiration date: " + qaLicense.expiration;
         } 
         //Also verify Modbit for pre-7.8 version since there is no encryption
-        else if ((qaVersion.compareTo(TIPQA_VERSION_78) < 0) && !isModBitValid(qaVersion)) {
+        else if (!isVersionAbove77 && !isModBitValid(qaVersion)) {
             resp = "Invalid license";
         }
         return resp;

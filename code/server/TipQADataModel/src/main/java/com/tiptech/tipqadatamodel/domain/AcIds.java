@@ -50,7 +50,7 @@ public class AcIds  implements java.io.Serializable {
      private Clob commentsText;
      private String receiveGtEmail;
      private String passwordSalt;
-     
+
     public AcIds() {
         super();
     }

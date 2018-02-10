@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -63,6 +67,8 @@ public class SrSetupHist  implements java.io.Serializable {
      private String suplStatForCalc;
      private String riDeliveryDate;
      private String winOrScaleDel;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisionDate;
      private String revisedBy;
      private BigDecimal certCreditAmount;
@@ -112,7 +118,35 @@ public class SrSetupHist  implements java.io.Serializable {
      private String lowRatingResetQualLots;
      private String partStatusEffectiveFrom;
      private String partStatusEffectiveTo;
+     private String recPurchaseTypes;
+     private String includeLateTasks;
+     private String useRecDateScheduled;
+     private String useRecDatePromised;
+     private String useRecDateMRP;
+     private Long ncWeightLots;
+     private Long ncWeightPieces;
+     private BigDecimal receivingDeliveryWeight;
+     private BigDecimal poLineDeliveryWeight;
+     private BigDecimal qualitativeAnalysisWeight;
+     private BigDecimal finalNcRatingWeight;
+     private BigDecimal dpmoWeight;
+     private BigDecimal poLineDeliveryWeightOverall;
+     private BigDecimal qualitativeAnalysisWeightOverall;
+     private BigDecimal finalNcRatingWeightOverall;
+     private BigDecimal dpmoWeightOverall;
+     private String poRateMethod;
+     private String poPurchaseTypes;
+     private Long poEarlyShipDays;
+     private Long poLateShipDays;
+     private String usePoDateScheduled;
+     private String usePoDatePromised;
+     private String usePoDateMRP;
+     private String poNullDateOntime;
+     private Long poDelivPieces;
+     private Long poDelivLots;
      private Long srSetupPk;
+     private String defaultInternalContact1;
+     private String defaultInternalContact2;
 
     public SrSetupHist() {
     }
@@ -148,7 +182,7 @@ public class SrSetupHist  implements java.io.Serializable {
         this.lowRatingDisableSkipLot = lowRatingDisableSkipLot;
         this.lowRatingResetQualLots = lowRatingResetQualLots;
     }
-    public SrSetupHist(long srSetupHistPk, String useNcCcaCode, String useNcScales, String dateForDelivery, BigDecimal FBussCode, BigDecimal FLaborType, BigDecimal FQualityRate, BigDecimal FDeliveryRate, BigDecimal FPriceRate, BigDecimal FOtherRate, BigDecimal RBussCode, BigDecimal RLaborType, BigDecimal RQualityRate, BigDecimal RDeliveryRate, BigDecimal RPriceRate, BigDecimal ROtherRate, BigDecimal RRiDel, BigDecimal RRiQual, BigDecimal RNcRec, BigDecimal RNcProd, BigDecimal RCa, BigDecimal QBussCode, BigDecimal QLaborType, BigDecimal QQualityRate, BigDecimal QDeliveryRate, BigDecimal QPriceRate, BigDecimal QOtherRate, BigDecimal QRiDel, BigDecimal QRiQual, BigDecimal QNcRec, BigDecimal QNcProd, BigDecimal QCa, BigDecimal caPoints, BigDecimal caLatePoints, String caAllowNegative, BigDecimal caLateFlwPnts, Long riWeightLots, Long riWeightPieces, Long ncpWeightLots, Long ncpWeightPieces, Long ncrWeightLots, Long ncrWeightPieces, String ncDetailsOnLett, Long valueForNoActiv, Long valueForNoRecpt, String menucopyright, Long earlyShipDays, Long lateShipDays, String rtngTypeOnLett, String suplStatForCalc, String riDeliveryDate, String winOrScaleDel, Date revisionDate, String revisedBy, BigDecimal certCreditAmount, Long certCreditPercnt, String bidcalcUseRate, Long riDelivPieces, Long riDelivLots, Long gblDlvrPrfmTrgt, Long gblQltyPrfmTrgt, String pnValidate, String qualUsesDateRec, String caStatusRate, String useWorkDays, String srCertFromSmPn, String useCaCcaCode, Long valueForNoMonth, String recalcCaDateReq, String businessUnit, String ncAllowNegative, String calcActiveOrCal, String alwNcpcsGtNcqty, long valueForDormant, String nullDateOntime, Long dormantInactiveMonths, String capabilityValidate, Long commentsMtsn, long attachmentGrp, String srCategory, String srCategoryDesc, String RStatus, long srCategoryRev, String carryoverForNoActiv, String carryoverForNoRecpt, String ratingAlertUser, String alertUseRate, BigDecimal alertRatingPercnt, String vendorTypeValidate, String commodityValidate, String excludeReceiversWithBuyer, String useInSkipLot, Long skipLotRequiredRating, String skipLotUseRating, Long skipFrequency, Long qualLotsReq, Long overrideDays, String lowRatingDisableSkipLot, String lowRatingResetQualLots, String partStatusEffectiveFrom, String partStatusEffectiveTo, Long srSetupPk) {
+    public SrSetupHist(long srSetupHistPk, String useNcCcaCode, String useNcScales, String dateForDelivery, BigDecimal FBussCode, BigDecimal FLaborType, BigDecimal FQualityRate, BigDecimal FDeliveryRate, BigDecimal FPriceRate, BigDecimal FOtherRate, BigDecimal RBussCode, BigDecimal RLaborType, BigDecimal RQualityRate, BigDecimal RDeliveryRate, BigDecimal RPriceRate, BigDecimal ROtherRate, BigDecimal RRiDel, BigDecimal RRiQual, BigDecimal RNcRec, BigDecimal RNcProd, BigDecimal RCa, BigDecimal QBussCode, BigDecimal QLaborType, BigDecimal QQualityRate, BigDecimal QDeliveryRate, BigDecimal QPriceRate, BigDecimal QOtherRate, BigDecimal QRiDel, BigDecimal QRiQual, BigDecimal QNcRec, BigDecimal QNcProd, BigDecimal QCa, BigDecimal caPoints, BigDecimal caLatePoints, String caAllowNegative, BigDecimal caLateFlwPnts, Long riWeightLots, Long riWeightPieces, Long ncpWeightLots, Long ncpWeightPieces, Long ncrWeightLots, Long ncrWeightPieces, String ncDetailsOnLett, Long valueForNoActiv, Long valueForNoRecpt, String menucopyright, Long earlyShipDays, Long lateShipDays, String rtngTypeOnLett, String suplStatForCalc, String riDeliveryDate, String winOrScaleDel, Date revisionDate, String revisedBy, BigDecimal certCreditAmount, Long certCreditPercnt, String bidcalcUseRate, Long riDelivPieces, Long riDelivLots, Long gblDlvrPrfmTrgt, Long gblQltyPrfmTrgt, String pnValidate, String qualUsesDateRec, String caStatusRate, String useWorkDays, String srCertFromSmPn, String useCaCcaCode, Long valueForNoMonth, String recalcCaDateReq, String businessUnit, String ncAllowNegative, String calcActiveOrCal, String alwNcpcsGtNcqty, long valueForDormant, String nullDateOntime, Long dormantInactiveMonths, String capabilityValidate, Long commentsMtsn, long attachmentGrp, String srCategory, String srCategoryDesc, String RStatus, long srCategoryRev, String carryoverForNoActiv, String carryoverForNoRecpt, String ratingAlertUser, String alertUseRate, BigDecimal alertRatingPercnt, String vendorTypeValidate, String commodityValidate, String excludeReceiversWithBuyer, String useInSkipLot, Long skipLotRequiredRating, String skipLotUseRating, Long skipFrequency, Long qualLotsReq, Long overrideDays, String lowRatingDisableSkipLot, String lowRatingResetQualLots, String partStatusEffectiveFrom, String partStatusEffectiveTo, Long srSetupPk, String defaultInternalContact1, String defaultInternalContact2) {
        this.srSetupHistPk = srSetupHistPk;
        this.useNcCcaCode = useNcCcaCode;
        this.useNcScales = useNcScales;
@@ -251,6 +285,8 @@ public class SrSetupHist  implements java.io.Serializable {
        this.partStatusEffectiveFrom = partStatusEffectiveFrom;
        this.partStatusEffectiveTo = partStatusEffectiveTo;
        this.srSetupPk = srSetupPk;
+       this.defaultInternalContact1 = defaultInternalContact1;
+       this.defaultInternalContact2 = defaultInternalContact2;
     }
    
     public long getSrSetupHistPk() {
@@ -968,9 +1004,230 @@ public class SrSetupHist  implements java.io.Serializable {
         this.srSetupPk = srSetupPk;
     }
 
+    public String getRecPurchaseTypes() {
+        return recPurchaseTypes;
+    }
 
+    public void setRecPurchaseTypes(String recPurchaseTypes) {
+        this.recPurchaseTypes = recPurchaseTypes;
+    }
 
+    public String getIncludeLateTasks() {
+        return includeLateTasks;
+    }
 
+    public void setIncludeLateTasks(String includeLateTasks) {
+        this.includeLateTasks = includeLateTasks;
+    }
+
+    public String getUseRecDateScheduled() {
+        return useRecDateScheduled;
+    }
+
+    public void setUseRecDateScheduled(String useRecDateScheduled) {
+        this.useRecDateScheduled = useRecDateScheduled;
+    }
+
+    public String getUseRecDatePromised() {
+        return useRecDatePromised;
+    }
+
+    public void setUseRecDatePromised(String useRecDatePromised) {
+        this.useRecDatePromised = useRecDatePromised;
+    }
+
+    public String getUseRecDateMRP() {
+        return useRecDateMRP;
+    }
+
+    public void setUseRecDateMRP(String useRecDateMRP) {
+        this.useRecDateMRP = useRecDateMRP;
+    }
+
+    public Long getNcWeightLots() {
+        return ncWeightLots;
+    }
+
+    public void setNcWeightLots(Long ncWeightLots) {
+        this.ncWeightLots = ncWeightLots;
+    }
+
+    public Long getNcWeightPieces() {
+        return ncWeightPieces;
+    }
+
+    public void setNcWeightPieces(Long ncWeightPieces) {
+        this.ncWeightPieces = ncWeightPieces;
+    }
+
+    public BigDecimal getReceivingDeliveryWeight() {
+        return receivingDeliveryWeight;
+    }
+
+    public void setReceivingDeliveryWeight(BigDecimal receivingDeliveryWeight) {
+        this.receivingDeliveryWeight = receivingDeliveryWeight;
+    }
+
+    public BigDecimal getPoLineDeliveryWeight() {
+        return poLineDeliveryWeight;
+    }
+
+    public void setPoLineDeliveryWeight(BigDecimal poLineDeliveryWeight) {
+        this.poLineDeliveryWeight = poLineDeliveryWeight;
+    }
+
+    public BigDecimal getQualitativeAnalysisWeight() {
+        return qualitativeAnalysisWeight;
+    }
+
+    public void setQualitativeAnalysisWeight(BigDecimal qualitativeAnalysisWeight) {
+        this.qualitativeAnalysisWeight = qualitativeAnalysisWeight;
+    }
+
+    public BigDecimal getFinalNcRatingWeight() {
+        return finalNcRatingWeight;
+    }
+
+    public void setFinalNcRatingWeight(BigDecimal finalNcRatingWeight) {
+        this.finalNcRatingWeight = finalNcRatingWeight;
+    }
+
+    public BigDecimal getDpmoWeight() {
+        return dpmoWeight;
+    }
+
+    public void setDpmoWeight(BigDecimal dpmoWeight) {
+        this.dpmoWeight = dpmoWeight;
+    }
+
+    public BigDecimal getPoLineDeliveryWeightOverall() {
+        return poLineDeliveryWeightOverall;
+    }
+
+    public void setPoLineDeliveryWeightOverall(BigDecimal poLineDeliveryWeightOverall) {
+        this.poLineDeliveryWeightOverall = poLineDeliveryWeightOverall;
+    }
+
+    public BigDecimal getQualitativeAnalysisWeightOverall() {
+        return qualitativeAnalysisWeightOverall;
+    }
+
+    public void setQualitativeAnalysisWeightOverall(BigDecimal qualitativeAnalysisWeightOverall) {
+        this.qualitativeAnalysisWeightOverall = qualitativeAnalysisWeightOverall;
+    }
+
+    public BigDecimal getFinalNcRatingWeightOverall() {
+        return finalNcRatingWeightOverall;
+    }
+
+    public void setFinalNcRatingWeightOverall(BigDecimal finalNcRatingWeightOverall) {
+        this.finalNcRatingWeightOverall = finalNcRatingWeightOverall;
+    }
+
+    public BigDecimal getDpmoWeightOverall() {
+        return dpmoWeightOverall;
+    }
+
+    public void setDpmoWeightOverall(BigDecimal dpmoWeightOverall) {
+        this.dpmoWeightOverall = dpmoWeightOverall;
+    }
+
+    public String getPoRateMethod() {
+        return poRateMethod;
+    }
+
+    public void setPoRateMethod(String poRateMethod) {
+        this.poRateMethod = poRateMethod;
+    }
+
+    public String getPoPurchaseTypes() {
+        return poPurchaseTypes;
+    }
+
+    public void setPoPurchaseTypes(String poPurchaseTypes) {
+        this.poPurchaseTypes = poPurchaseTypes;
+    }
+
+    public Long getPoEarlyShipDays() {
+        return poEarlyShipDays;
+    }
+
+    public void setPoEarlyShipDays(Long poEarlyShipDays) {
+        this.poEarlyShipDays = poEarlyShipDays;
+    }
+
+    public Long getPoLateShipDays() {
+        return poLateShipDays;
+    }
+
+    public void setPoLateShipDays(Long poLateShipDays) {
+        this.poLateShipDays = poLateShipDays;
+    }
+
+    public String getUsePoDateScheduled() {
+        return usePoDateScheduled;
+    }
+
+    public void setUsePoDateScheduled(String usePoDateScheduled) {
+        this.usePoDateScheduled = usePoDateScheduled;
+    }
+
+    public String getUsePoDatePromised() {
+        return usePoDatePromised;
+    }
+
+    public void setUsePoDatePromised(String usePoDatePromised) {
+        this.usePoDatePromised = usePoDatePromised;
+    }
+
+    public String getUsePoDateMRP() {
+        return usePoDateMRP;
+    }
+
+    public void setUsePoDateMRP(String usePoDateMRP) {
+        this.usePoDateMRP = usePoDateMRP;
+    }
+
+    public String getPoNullDateOntime() {
+        return poNullDateOntime;
+    }
+
+    public void setPoNullDateOntime(String poNullDateOntime) {
+        this.poNullDateOntime = poNullDateOntime;
+    }
+
+    public Long getPoDelivPieces() {
+        return poDelivPieces;
+    }
+
+    public void setPoDelivPieces(Long poDelivPieces) {
+        this.poDelivPieces = poDelivPieces;
+    }
+
+    public Long getPoDelivLots() {
+        return poDelivLots;
+    }
+
+    public void setPoDelivLots(Long poDelivLots) {
+        this.poDelivLots = poDelivLots;
+    }
+
+    public String getDefaultInternalContact1() {
+        return defaultInternalContact1;
+    }
+
+    public void setDefaultInternalContact1(String defaultInternalContact1) {
+        this.defaultInternalContact1 = defaultInternalContact1;
+    }
+
+    public String getDefaultInternalContact2() {
+        return defaultInternalContact2;
+    }
+
+    public void setDefaultInternalContact2(String defaultInternalContact2) {
+        this.defaultInternalContact2 = defaultInternalContact2;
+    }
+    
 }
 
 

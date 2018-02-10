@@ -27,6 +27,7 @@ public class CorrectHist  implements java.io.Serializable {
      private Date caDateCreat;
      private String caPo;
      private Long caLn;
+     private Long releaseNum;
      private String caRecNum;
      private String caInspector;
      private String caSupPn;
@@ -390,6 +391,15 @@ public class CorrectHist  implements java.io.Serializable {
     public void setCaLn(Long caLn) {
         this.caLn = caLn;
     }
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+    
     public String getCaRecNum() {
         return this.caRecNum;
     }

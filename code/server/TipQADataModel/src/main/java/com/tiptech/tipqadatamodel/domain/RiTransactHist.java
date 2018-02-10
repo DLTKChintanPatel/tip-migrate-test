@@ -46,56 +46,10 @@ public class RiTransactHist  implements java.io.Serializable {
      private String systemLot;
      private String hostOrderNumber;
      private Long riTransactPk;
+     private Date shelfLifeExpire;
 
     public RiTransactHist() {
-    }
-
-	
-    public RiTransactHist(long riTransactHistPk, String RStatus, long riTransactSn, String businessUnit, String usedInReceipt, String uidConfirmed, long revision) {
-        this.riTransactHistPk = riTransactHistPk;
-        this.RStatus = RStatus;
-        this.riTransactSn = riTransactSn;
-        this.businessUnit = businessUnit;
-        this.usedInReceipt = usedInReceipt;
-        this.uidConfirmed = uidConfirmed;
-        this.revision = revision;
-    }
-    public RiTransactHist(long riTransactHistPk, String receiverNum, String partNumber, String beginningSn, String endingSn, String action, String RStatus, String whoResp, BigDecimal qtySn, Long riNcsn, Date dateTransact, long riTransactSn, String businessUnit, String supplierSn, String usedInReceipt, String uidConfirmed, Date dateConfirmed, String whoConfirmed, String storedUid, String dateCode, String lotCode, String heatCode, String traceCode, String rawUid, String concatenatedUid, Long hostSerialLotSubKey, BigDecimal hostTransQty, long revision, Long modLinkTransactSn, String siteCode, String ardNumber, String manufacturer, String systemLot, String hostOrderNumber, Long riTransactPk) {
-       this.riTransactHistPk = riTransactHistPk;
-       this.receiverNum = receiverNum;
-       this.partNumber = partNumber;
-       this.beginningSn = beginningSn;
-       this.endingSn = endingSn;
-       this.action = action;
-       this.RStatus = RStatus;
-       this.whoResp = whoResp;
-       this.qtySn = qtySn;
-       this.riNcsn = riNcsn;
-       this.dateTransact = dateTransact;
-       this.riTransactSn = riTransactSn;
-       this.businessUnit = businessUnit;
-       this.supplierSn = supplierSn;
-       this.usedInReceipt = usedInReceipt;
-       this.uidConfirmed = uidConfirmed;
-       this.dateConfirmed = dateConfirmed;
-       this.whoConfirmed = whoConfirmed;
-       this.storedUid = storedUid;
-       this.dateCode = dateCode;
-       this.lotCode = lotCode;
-       this.heatCode = heatCode;
-       this.traceCode = traceCode;
-       this.rawUid = rawUid;
-       this.concatenatedUid = concatenatedUid;
-       this.hostSerialLotSubKey = hostSerialLotSubKey;
-       this.hostTransQty = hostTransQty;
-       this.revision = revision;
-       this.modLinkTransactSn = modLinkTransactSn;
-       this.siteCode = siteCode;
-       this.ardNumber = ardNumber;
-       this.manufacturer = manufacturer;
-       this.systemLot = systemLot;
-       this.hostOrderNumber = hostOrderNumber;
-       this.riTransactPk = riTransactPk;
+        super();
     }
    
     public long getRiTransactHistPk() {
@@ -344,9 +298,13 @@ public class RiTransactHist  implements java.io.Serializable {
         this.riTransactPk = riTransactPk;
     }
 
+    public Date getShelfLifeExpire() {
+        return shelfLifeExpire;
+    }
 
-
-
+    public void setShelfLifeExpire(Date shelfLifeExpire) {
+        this.shelfLifeExpire = shelfLifeExpire;
+    }
 }
 
 

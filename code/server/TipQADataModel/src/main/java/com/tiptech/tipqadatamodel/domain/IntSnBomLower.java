@@ -41,7 +41,7 @@ public class IntSnBomLower  implements java.io.Serializable {
      private String traceByUid;
      private String traceByHeatCode;
      private String traceByWorkOrder;
-     private String shelfLifeTimeSensitive;
+     private String traceByShelfLife;
      private Long lifeCycleDuration;
      private String timeControlledItem;
      private String softwareRequired;
@@ -55,75 +55,7 @@ public class IntSnBomLower  implements java.io.Serializable {
      private Clob errorMsg;
 
     public IntSnBomLower() {
-    }
-
-	
-    public IntSnBomLower(long intSnBomLowerPk, long lowerId, long headerId, BigDecimal llOrder, String businessUnit, String RStatus, String transType, String llPartNumber, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String llComponentRelease, String traceByUid, String traceByHeatCode, String traceByWorkOrder, String shelfLifeTimeSensitive, String timeControlledItem, String softwareRequired, String itemType, String softwareType, long attachmentGrp) {
-        this.intSnBomLowerPk = intSnBomLowerPk;
-        this.lowerId = lowerId;
-        this.headerId = headerId;
-        this.llOrder = llOrder;
-        this.businessUnit = businessUnit;
-        this.RStatus = RStatus;
-        this.transType = transType;
-        this.llPartNumber = llPartNumber;
-        this.traceBySerialNumber = traceBySerialNumber;
-        this.traceByLotCode = traceByLotCode;
-        this.traceByDateCode = traceByDateCode;
-        this.traceByReceiverNumber = traceByReceiverNumber;
-        this.llComponentRelease = llComponentRelease;
-        this.traceByUid = traceByUid;
-        this.traceByHeatCode = traceByHeatCode;
-        this.traceByWorkOrder = traceByWorkOrder;
-        this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-        this.timeControlledItem = timeControlledItem;
-        this.softwareRequired = softwareRequired;
-        this.itemType = itemType;
-        this.softwareType = softwareType;
-        this.attachmentGrp = attachmentGrp;
-    }
-    public IntSnBomLower(long intSnBomLowerPk, long lowerId, long headerId, BigDecimal llOrder, String businessUnit, String RStatus, String transType, String llPartNumber, String llPartRev, BigDecimal llQuantity, String llCustCode, String llRefDesignator, String traceBySerialNumber, String traceByLotCode, String traceByDateCode, String traceByReceiverNumber, String llQtyType, String llComponentFindNumber, Long llComponentLnNumber, String llComponentType, String llComponentRelease, Date llComponentReleaseDate, String llComponentBomConfigId, String llMakeBuy, Date llEffectStartDate, Date llEffectEndDate, String traceByUid, String traceByHeatCode, String traceByWorkOrder, String shelfLifeTimeSensitive, Long lifeCycleDuration, String timeControlledItem, String softwareRequired, String itemType, String softwareType, String phantomNextAssembly, String ecpNumber, Long llCustMtsn, long attachmentGrp, Boolean errorCode, Clob errorMsg) {
-       this.intSnBomLowerPk = intSnBomLowerPk;
-       this.lowerId = lowerId;
-       this.headerId = headerId;
-       this.llOrder = llOrder;
-       this.businessUnit = businessUnit;
-       this.RStatus = RStatus;
-       this.transType = transType;
-       this.llPartNumber = llPartNumber;
-       this.llPartRev = llPartRev;
-       this.llQuantity = llQuantity;
-       this.llCustCode = llCustCode;
-       this.llRefDesignator = llRefDesignator;
-       this.traceBySerialNumber = traceBySerialNumber;
-       this.traceByLotCode = traceByLotCode;
-       this.traceByDateCode = traceByDateCode;
-       this.traceByReceiverNumber = traceByReceiverNumber;
-       this.llQtyType = llQtyType;
-       this.llComponentFindNumber = llComponentFindNumber;
-       this.llComponentLnNumber = llComponentLnNumber;
-       this.llComponentType = llComponentType;
-       this.llComponentRelease = llComponentRelease;
-       this.llComponentReleaseDate = llComponentReleaseDate;
-       this.llComponentBomConfigId = llComponentBomConfigId;
-       this.llMakeBuy = llMakeBuy;
-       this.llEffectStartDate = llEffectStartDate;
-       this.llEffectEndDate = llEffectEndDate;
-       this.traceByUid = traceByUid;
-       this.traceByHeatCode = traceByHeatCode;
-       this.traceByWorkOrder = traceByWorkOrder;
-       this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-       this.lifeCycleDuration = lifeCycleDuration;
-       this.timeControlledItem = timeControlledItem;
-       this.softwareRequired = softwareRequired;
-       this.itemType = itemType;
-       this.softwareType = softwareType;
-       this.phantomNextAssembly = phantomNextAssembly;
-       this.ecpNumber = ecpNumber;
-       this.llCustMtsn = llCustMtsn;
-       this.attachmentGrp = attachmentGrp;
-       this.errorCode = errorCode;
-       this.errorMsg = errorMsg;
+        super();
     }
    
     public long getIntSnBomLowerPk() {
@@ -329,13 +261,15 @@ public class IntSnBomLower  implements java.io.Serializable {
     public void setTraceByWorkOrder(String traceByWorkOrder) {
         this.traceByWorkOrder = traceByWorkOrder;
     }
-    public String getShelfLifeTimeSensitive() {
-        return this.shelfLifeTimeSensitive;
+
+    public String getTraceByShelfLife() {
+        return traceByShelfLife;
+    }
+
+    public void setTraceByShelfLife(String traceByShelfLife) {
+        this.traceByShelfLife = traceByShelfLife;
     }
     
-    public void setShelfLifeTimeSensitive(String shelfLifeTimeSensitive) {
-        this.shelfLifeTimeSensitive = shelfLifeTimeSensitive;
-    }
     public Long getLifeCycleDuration() {
         return this.lifeCycleDuration;
     }

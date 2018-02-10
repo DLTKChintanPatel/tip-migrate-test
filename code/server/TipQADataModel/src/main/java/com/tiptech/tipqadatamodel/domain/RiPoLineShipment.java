@@ -1,0 +1,100 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.domain;
+
+import java.math.BigDecimal;
+import java.util.Date;
+
+/**
+ *
+ * @author mob
+ */
+public class RiPoLineShipment implements java.io.Serializable {
+    
+    private String businessUnit;
+    private String poNumber;
+    private long releaseNum;
+    private long poLine;
+    private long shipmentNum;
+    private BigDecimal shipmentQty;
+    private Date scheduleDate;
+    private Date dateMrpNeeded;
+    private Date dateOrgPromised;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
+    public long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(long poLine) {
+        this.poLine = poLine;
+    }
+
+    public long getShipmentNum() {
+        return shipmentNum;
+    }
+
+    public void setShipmentNum(long shipmentNum) {
+        this.shipmentNum = shipmentNum;
+    }
+
+    public BigDecimal getShipmentQty() {
+        return shipmentQty;
+    }
+
+    public void setShipmentQty(BigDecimal shipmentQty) {
+        this.shipmentQty = shipmentQty;
+    }
+
+    public Date getScheduleDate() {
+        return scheduleDate;
+    }
+
+    public void setScheduleDate(Date scheduleDate) {
+        this.scheduleDate = scheduleDate;
+    }
+
+    public Date getDateMrpNeeded() {
+        return dateMrpNeeded;
+    }
+
+    public void setDateMrpNeeded(Date dateMrpNeeded) {
+        this.dateMrpNeeded = dateMrpNeeded;
+    }
+
+    public Date getDateOrgPromised() {
+        return dateOrgPromised;
+    }
+
+    public void setDateOrgPromised(Date dateOrgPromised) {
+        this.dateOrgPromised = dateOrgPromised;
+    }
+    
+    
+}

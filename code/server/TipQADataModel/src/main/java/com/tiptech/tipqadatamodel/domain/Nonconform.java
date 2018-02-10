@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -18,6 +22,8 @@ public class Nonconform  implements java.io.Serializable {
      private String ncType;
      private Long ncTypeRev;
      private String ncSupplier;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDateDis;
      private String ncnumber;
      private Long modLinkSn;
@@ -28,6 +34,8 @@ public class Nonconform  implements java.io.Serializable {
      private BigDecimal ncQtyNc;
      private BigDecimal ncLotQty;
      private BigDecimal ncQtyInsp;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDateCreat;
      private String ncPo;
      private Long ncLn;
@@ -36,7 +44,11 @@ public class Nonconform  implements java.io.Serializable {
      private String ncSupPn;
      private String ncDrawNum;
      private String ncDrawRev;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date ncDatePre;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date ncDateCls;
      private String ncSerials;
      private String ncBuyer;
@@ -49,6 +61,8 @@ public class Nonconform  implements java.io.Serializable {
      private String ncProgramcode;
      private String ncLocation;
      private String patternFormat;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date ncDateCca;
      private String ncFactoryCode;
      private String ncPnRev;
@@ -58,14 +72,22 @@ public class Nonconform  implements java.io.Serializable {
      private Long ncFailChainLvl;
      private String ncReferenceDoc;
      private String editSerials;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date ncDateAppr;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date dateModified;
      private String operationCode;
      private String manufacturer;
      private String modLinkBroken;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date dueDate;
      private String popupComplete;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date nextEscDate;
      private String lastEscLoginid;
      private String planner;
@@ -102,8 +124,14 @@ public class Nonconform  implements java.io.Serializable {
      private String productSubgroup;
      private Long escsn;
      private String workSupervisor;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date dateCheckedIn;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date dateCheckedOut;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date dateReleased;
      private String checkedInBy;
      private String checkedOutBy;
@@ -125,6 +153,7 @@ public class Nonconform  implements java.io.Serializable {
      private String reworkOperationCode;//Added for issue 31427.
      private Long reworkStepOrder;//Added for issue 31427.
      private Long reworkStepOrderSub;//Added for issue 31427.
+     private String ncPnDesc;
 
     public Nonconform() {
     }
@@ -1070,10 +1099,14 @@ public class Nonconform  implements java.io.Serializable {
         this.reworkStepOrderSub = reworkStepOrderSub;
     }
 
-    @Override
-    public String toString() {
-        return "Nonconform{" + "nonconformPk=" + nonconformPk + ", ncsn=" + ncsn + ", ncPn=" + ncPn + ", ncStatus=" + ncStatus + ", ncType=" + ncType + ", ncTypeRev=" + ncTypeRev + ", ncSupplier=" + ncSupplier + ", ncDateDis=" + ncDateDis + ", ncnumber=" + ncnumber + ", modLinkSn=" + modLinkSn + ", ncWhoResp=" + ncWhoResp + ", ncDeptResp=" + ncDeptResp + ", ncSummary=" + ncSummary + ", ncPnCost=" + ncPnCost + ", ncQtyNc=" + ncQtyNc + ", ncLotQty=" + ncLotQty + ", ncQtyInsp=" + ncQtyInsp + ", ncDateCreat=" + ncDateCreat + ", ncPo=" + ncPo + ", ncLn=" + ncLn + ", ncRecNum=" + ncRecNum + ", ncInspector=" + ncInspector + ", ncSupPn=" + ncSupPn + ", ncDrawNum=" + ncDrawNum + ", ncDrawRev=" + ncDrawRev + ", ncDatePre=" + ncDatePre + ", ncDateCls=" + ncDateCls + ", ncSerials=" + ncSerials + ", ncBuyer=" + ncBuyer + ", ncCommodity=" + ncCommodity + ", ncContract=" + ncContract + ", ncProject=" + ncProject + ", ncPriority=" + ncPriority + ", ncRev=" + ncRev + ", modLinkFrom=" + modLinkFrom + ", ncProgramcode=" + ncProgramcode + ", ncLocation=" + ncLocation + ", patternFormat=" + patternFormat + ", ncDateCca=" + ncDateCca + ", ncFactoryCode=" + ncFactoryCode + ", ncPnRev=" + ncPnRev + ", supplierRateQty=" + supplierRateQty + ", typeSrClass=" + typeSrClass + ", ncFailChain=" + ncFailChain + ", ncFailChainLvl=" + ncFailChainLvl + ", ncReferenceDoc=" + ncReferenceDoc + ", editSerials=" + editSerials + ", ncDateAppr=" + ncDateAppr + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", operationCode=" + operationCode + ", manufacturer=" + manufacturer + ", modLinkBroken=" + modLinkBroken + ", dueDate=" + dueDate + ", popupComplete=" + popupComplete + ", nextEscDate=" + nextEscDate + ", lastEscLoginid=" + lastEscLoginid + ", planner=" + planner + ", processCode=" + processCode + ", workCenter=" + workCenter + ", businessUnit=" + businessUnit + ", customerNumber=" + customerNumber + ", revision=" + revision + ", ncEndItemSn=" + ncEndItemSn + ", approvalMtsn=" + approvalMtsn + ", attachGrpAppr=" + attachGrpAppr + ", releaseNum=" + releaseNum + ", lotNumber=" + lotNumber + ", workOrder=" + workOrder + ", originatingWorkOrder=" + originatingWorkOrder + ", ncModelNumber=" + ncModelNumber + ", fracasIdentifier=" + fracasIdentifier + ", ncDocumentPriority=" + ncDocumentPriority + ", isIdentPopupRevised=" + isIdentPopupRevised + ", isApprovalTextRevised=" + isApprovalTextRevised + ", isApprovalAttachmentRevised=" + isApprovalAttachmentRevised + ", isKeyDataModified=" + isKeyDataModified + ", siteCode=" + siteCode + ", customerNcnumber=" + customerNcnumber + ", heatCode=" + heatCode + ", traceCode=" + traceCode + ", taskPlanComplete=" + taskPlanComplete + ", dmDocRev=" + dmDocRev + ", ncLotControlled=" + ncLotControlled + ", ncPartCriticality=" + ncPartCriticality + ", mfgPartNumber=" + mfgPartNumber + ", partFamily=" + partFamily + ", productGroup=" + productGroup + ", productSubgroup=" + productSubgroup + ", escsn=" + escsn + ", workSupervisor=" + workSupervisor + ", dateCheckedIn=" + dateCheckedIn + ", dateCheckedOut=" + dateCheckedOut + ", dateReleased=" + dateReleased + ", checkedInBy=" + checkedInBy + ", checkedOutBy=" + checkedOutBy + ", releasedBy=" + releasedBy + ", physAccountMtsn=" + physAccountMtsn + ", checkedStatus=" + checkedStatus + ", salesOrderNumber=" + salesOrderNumber + ", salesOrderLineNumber=" + salesOrderLineNumber + ", ncToolNum=" + ncToolNum + ", gtCommRefNum=" + gtCommRefNum + ", assocWorkOrderAdded=" + assocWorkOrderAdded + ", assocReceiverAdded=" + assocReceiverAdded + ", stepOrder=" + stepOrder + ", stepOrderSub=" + stepOrderSub + ", partExtendedCost=" + partExtendedCost + ", holdOperationCode=" + holdOperationCode + ", holdStepOrder=" + holdStepOrder + ", holdStepOrderSub=" + holdStepOrderSub + ", reworkOperationCode=" + reworkOperationCode + ", reworkStepOrder=" + reworkStepOrder + ", reworkStepOrderSub=" + reworkStepOrderSub + '}';
+    public String getNcPnDesc() {
+        return ncPnDesc;
     }
+
+    public void setNcPnDesc(String ncPnDesc) {
+        this.ncPnDesc = ncPnDesc;
+    }
+    
 }
 
 

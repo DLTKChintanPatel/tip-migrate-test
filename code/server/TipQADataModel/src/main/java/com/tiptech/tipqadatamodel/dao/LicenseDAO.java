@@ -32,6 +32,8 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import com.chilkatsoft.CkCrypt2;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.TipUtils;
+import org.hibernate.criterion.Criterion;
 
 
 /**
@@ -50,54 +52,17 @@ public class LicenseDAO extends BaseDAO {
     
     @Autowired
     private GSetupDAO gSetupDAO;
-
-    private static void loadDependentLibs(String absoluteContextPath) {
-        boolean isOSUnixBased = true;
-        try {
-            absoluteContextPath = (absoluteContextPath == null ? "":absoluteContextPath);
-            String osName = System.getProperty("os.name");
-            if(osName != null) {
-                osName = osName.toLowerCase();
-                if(osName.contains("win")) {
-                    isOSUnixBased = false;
-                }
-            }
-            StringBuffer libPathBuff = new StringBuffer(50)
-                    .append(absoluteContextPath)
-//                    .append(".").append(File.separator).append("WEB-INF").append(File.separator);
-                    .append(File.separator).append("WEB-INF").append(File.separator);
-            if(!isOSUnixBased) {
-                libPathBuff.append("dll").append(File.separator).append("chilkat.dll");
-            } else {
-                libPathBuff.append("so").append(File.separator).append("libchilkat.so");
-            }
-            logger.debug("3P runtime lib path is : "+libPathBuff);
-            System.load(libPathBuff.toString());
-        } catch (UnsatisfiedLinkError e) {
-            System.err.println("Native code library failed to load.\n" + e);
-            System.exit(1);
-        }
-  
-    }
-    public TipQALicenseInfo getLicense(String businessUnit, String qaVersion, String absoluteContextPath) throws Exception {
+    
+    public TipQALicenseInfo getLicense(String businessUnit, String qaVersion, Boolean isVersionAbove77, String absoluteContextPath) throws Exception {
         String licenseInString = "";
         TipQALicenseInfo licenseInfo;
         GSetup gSetup = gSetupDAO.getGSetup();
         if (gSetup.getSerialNum() != null) {  //For Global license
             licenseInString = gSetup.getSerialNum();
-            logger.debug("Company Id = " + gSetup.getCompanyId() + "; Version = " + gSetup.getDbUpdateRev() + "; DB Type = " + gSetup.getDbType());
-        }
-        else {  //For Business Unit Level license, which is not setup currently, but will be when we're ready
-            //GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
-            //if (gBusinessUnit.getSerialNum() != null) {
-            //    licenseInString = gBusinessUnit.getSerialNum();
-            //}
-        }
-
-        logger.debug("from db license string:" + licenseInString);
-
+        } 
+        
         //For 7.7.x
-        if (qaVersion.compareTo(TipQALicenseInfo.TIPQA_VERSION_78) < 0) {
+        if (!isVersionAbove77) {
             licenseInfo = new TipQALicenseInfo(licenseInString,
                     qaVersion,
                     gSetup.getCompanyId(),
@@ -108,10 +73,10 @@ public class LicenseDAO extends BaseDAO {
             /** @TODO This is just for testing in 7.8x only, once we figure out encryption, will remove this. */
             //licenseInString = "{\"TQALicense\":{\"Version\":\"7.8.0\",\"Expiration\":\"2017-10-12T00:00:00.000Z\",\"InstanceID\":\"TIP_TEST\",\"SiteName\":\"Licensed for Test\",\"Location\":\"Waukesha, WI\",\"ModSeats\":50,\"PSSeats\":10,\"SFESeats\":10,\"IsNamedUser\":false,\"ModuleSet\":67108799,\"AC\":false,\"AM\":true,\"CA\":true,\"CH\":true,\"DM\":true,\"GT\":true,\"IP\":true,\"MES\":true,\"NC\":true,\"PS\":true,\"RI\":true,\"SFE\":true,\"SN\":true,\"SPC\":true,\"SPR\":true,\"SR\":true,\"TI\":true,\"TM\":true,\"IDeltek\":true,\"IGeneric\":true,\"IInfor\":true,\"IManu\":true,\"IMSDAX\":true,\"IOracle\":true,\"ISAP\":true}}";
             
-            loadDependentLibs(absoluteContextPath);
+            TipUtils.loadDependentLibs(absoluteContextPath);
             CkCrypt2 crypt = new CkCrypt2();
 
-            boolean success = crypt.UnlockComponent("TPTECH.CB11017_G9CLhYpy315f");
+            boolean success = crypt.UnlockComponent(TipUtils.CHILKAT_UNLOCKBUNDLE_CODE);
             if (success != true) {
                 throw new Exception("License is corrupt and invalid.");
             }
@@ -234,7 +199,7 @@ public class LicenseDAO extends BaseDAO {
      * @param isLogout: A flag denotes whether login or logout is being triggered. False means Login, True means Logout
      * @return true/false
      */
-    public boolean syncAudit(String client, String moduleId, String loginId, String businessUnit, boolean isLogout) {
+    public boolean syncAudit(String client, String moduleId, String moduleFrom,  String loginId, String businessUnit, boolean isLogout) {
         Session session = sessionFactory.openSession();
         Transaction tx = null;
         try {
@@ -243,7 +208,14 @@ public class LicenseDAO extends BaseDAO {
             tx.setTimeout(10000);
             Criteria cr = session.createCriteria(GAudit.class);
             cr.add(Restrictions.eq("machine", client));
-            cr.add(Restrictions.eq("moduleid", moduleId));
+            // Need this to handle ModuleID = SQM_SUPPLIER, which has ModuleFrom = SQM
+            Criterion moduleIdEq = Restrictions.eq("moduleid", moduleId);
+            Criterion moduleFromEq = Restrictions.eq("modulefrom", moduleFrom);
+            Criterion modules = Restrictions.disjunction().add(moduleIdEq)
+                                                          .add(moduleFromEq);
+            cr.add(modules);
+            
+//            cr.add(Restrictions.eq("moduleid", moduleId));
             cr.add(Restrictions.eq("loginid", loginId));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             cr.add(Restrictions.eq("serverName", serverName));
@@ -263,7 +235,7 @@ public class LicenseDAO extends BaseDAO {
                     gNewAudit.setLoginid(loginId);
                     gNewAudit.setBusinessUnit(businessUnit);
                     gNewAudit.setLastPingTime(dateUtils.getCurrentDBDate());
-                    gNewAudit.setModulefrom(moduleId);
+                    gNewAudit.setModulefrom(moduleFrom);
                     gNewAudit.setServerName(serverName);
                     session.save(gNewAudit);
                 }

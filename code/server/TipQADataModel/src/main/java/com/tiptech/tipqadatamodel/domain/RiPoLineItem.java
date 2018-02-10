@@ -44,62 +44,19 @@ public class RiPoLineItem  implements java.io.Serializable {
      private String altMatNum;
      private String mfgPartNumber;
      private String supplierPartNumber;
+     private long releaseNum;
 
+    public long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+     
     public RiPoLineItem() {
     }
 
-	
-    public RiPoLineItem(long riPoLineItemPk, String businessUnit, String poNumber, long poLine, String supplier, String RStatus, long attachmentGrp, String purchaseType, long revision, Date dateModified, String whoModified, String transtat) {
-        this.riPoLineItemPk = riPoLineItemPk;
-        this.businessUnit = businessUnit;
-        this.poNumber = poNumber;
-        this.poLine = poLine;
-        this.supplier = supplier;
-        this.RStatus = RStatus;
-        this.attachmentGrp = attachmentGrp;
-        this.purchaseType = purchaseType;
-        this.revision = revision;
-        this.dateModified = dateModified;
-        this.whoModified = whoModified;
-        this.transtat = transtat;
-    }
-    public RiPoLineItem(long riPoLineItemPk, String businessUnit, String poNumber, long poLine, String partNumber, String partRevision, String supplier, Date scheduleDate, Date dateOrgPromised, String poLineStatus, String inspRequired, Date processDate, String RStatus, String routeCodeSn, Long purchNotesMtsn, long attachmentGrp, String purchaseType, String contractHeader, Long contractLineItem, Date riroutingLastRunDate, String planningStatus, String priorityRating, Long purchHeaderNotesMtsn, long revision, Date dateModified, String whoModified, String siteCode, String transtat, String hostMrpType, String hostOrganization, Date hostLastImportDate, String altMatNum, String mfgPartNumber, String supplierPartNumber) {
-       this.riPoLineItemPk = riPoLineItemPk;
-       this.businessUnit = businessUnit;
-       this.poNumber = poNumber;
-       this.poLine = poLine;
-       this.partNumber = partNumber;
-       this.partRevision = partRevision;
-       this.supplier = supplier;
-       this.scheduleDate = scheduleDate;
-       this.dateOrgPromised = dateOrgPromised;
-       this.poLineStatus = poLineStatus;
-       this.inspRequired = inspRequired;
-       this.processDate = processDate;
-       this.RStatus = RStatus;
-       this.routeCodeSn = routeCodeSn;
-       this.purchNotesMtsn = purchNotesMtsn;
-       this.attachmentGrp = attachmentGrp;
-       this.purchaseType = purchaseType;
-       this.contractHeader = contractHeader;
-       this.contractLineItem = contractLineItem;
-       this.riroutingLastRunDate = riroutingLastRunDate;
-       this.planningStatus = planningStatus;
-       this.priorityRating = priorityRating;
-       this.purchHeaderNotesMtsn = purchHeaderNotesMtsn;
-       this.revision = revision;
-       this.dateModified = dateModified;
-       this.whoModified = whoModified;
-       this.siteCode = siteCode;
-       this.transtat = transtat;
-       this.hostMrpType = hostMrpType;
-       this.hostOrganization = hostOrganization;
-       this.hostLastImportDate = hostLastImportDate;
-       this.altMatNum = altMatNum;
-       this.mfgPartNumber = mfgPartNumber;
-       this.supplierPartNumber = supplierPartNumber;
-    }
-   
     public long getRiPoLineItemPk() {
         return this.riPoLineItemPk;
     }
@@ -339,9 +296,4 @@ public class RiPoLineItem  implements java.io.Serializable {
         this.supplierPartNumber = supplierPartNumber;
     }
 
-
-
-
 }
-
-

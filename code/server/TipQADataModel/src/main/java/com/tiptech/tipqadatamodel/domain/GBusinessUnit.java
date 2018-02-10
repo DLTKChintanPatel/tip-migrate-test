@@ -152,16 +152,21 @@ public class GBusinessUnit  implements java.io.Serializable {
      private String oraMaterialLotTransaction;
      private String receiverAsLotCode;
      private String referentialTraceability;//Added for issue 31427.
+     private String hostOrganizationAslDefault;
+     private String hostOrganizationAslEnabled;
+     private String hostOrganizationAslList;
      private String ipCreateOutboundOnInsert;  //34241/34161
      private String ipCreateOutboundOnComplete;  //34241/34161
      private String ipCreateOutboundOnUpdate;  //34241/34161
      private String usePickListCreateConfig;
-                    
+
+
+
     public GBusinessUnit() {
     }
 
-
-    public GBusinessUnit(long GBusinessUnitPk, String businessUnit, long businessUnitRev, String modSupStatChng, String useEmailForNc, String useEmailForCa, String attachmentInsert, String attachmentLink, String attachmentRemove, String attachmentWeb, String printCsvLblFile, String activateProjAccs, String inclNullProjects, String RStatus, String forceFromHost, String useSkillLevelReq, String useEmailForCh, String activateCaAudit, String activateAmAudit, String activateChAudit, String activateNcAudit, String complaintHandlingType, String autoProcessRiDispOut, String updatePartgrpViaSkiplot, String poFrom, String activateTmPm, String buIsMasterBu, String controlInspectionsAtMbu, String allowWoDeactivate, String useEmailForDm, String attachmentDoc, String activateSupplierBySiteCode, String defaultSiteCode, String oraVendorSupplierOnly, String oraPurchaseSupplierOnly, String oraDeleteSupplier, String attachmentScan, String proprietaryAttachments, String autoProcessRiCertClose, String autoProcessRiSkipClose, String autoProcessRiSrcClose, String activateSprAudit, String useEmailForSpr, String autoProcessRiWarehouse, String activateOutboundPoRouting, String activateClassKLevelQa, boolean dfltItemMasterDefectLimit, String attachmentObtainTemplate, String allowAttachLinkTemplate, String printReportImage, String generateUidSnAssign, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String activateExcessiveRework, String activateExcessiveDelidding, boolean dfltItemMasterReworkLimit, boolean dfltItemMasterDelidLimit, String allowAdhocMeasurements, String includeChildSuppliers, String autoProcessRiCertNotPnF, String loadBuyerCodeFromReceiver, String allowEditRouteFromHost, String allowSearchComments, String allowSearchAttachments, String activateOutSnAssignments, String usePrvntWoDfltInInt, String allowReleasedFlag, String activateOutboundTestInsp, String activateSkillLevelWoClose, String genUidOnlyUidTraceParts, String allowMslLevel, String autoLoadWorkOrderRoutings, String activateOutboundNc, String autoProcessSkipTraceable, String useOrgForCriteria, String autoProcessCheckItemTrace, String clearDatesOnChkinoutModify, String chkoutLoginPrmpt, String forceDefectCodeBySecgroup, String showSfeClocks, String autoProcessSupplierApproved, String activateArchiveData, String useCode39Extended, String contractTypeValidate, String activateOutboundIpInspect, String activateOutboundMfg, String autoCreateConfiguration, String activateTimeCharging, String costpointDisposition, String activateSnSpecialChars, String includeHomescreenImage, long homescreenCommentsMtsn, long attachGrpComments, String activateOutboundWoComp, String ipTransType, String ncTransType, String oraMaterialLotTransaction, String receiverAsLotCode, String referentialTraceability, String ipCreateOutboundOnInsert, String ipCreateOutboundOnComplete, String ipCreateOutboundOnUpdate, String usePickListCreateConfig) {
+	
+    public GBusinessUnit(long GBusinessUnitPk, String businessUnit, long businessUnitRev, String modSupStatChng, String useEmailForNc, String useEmailForCa, String attachmentInsert, String attachmentLink, String attachmentRemove, String attachmentWeb, String printCsvLblFile, String activateProjAccs, String inclNullProjects, String RStatus, String forceFromHost, String useSkillLevelReq, String useEmailForCh, String activateCaAudit, String activateAmAudit, String activateChAudit, String activateNcAudit, String complaintHandlingType, String autoProcessRiDispOut, String updatePartgrpViaSkiplot, String poFrom, String activateTmPm, String buIsMasterBu, String controlInspectionsAtMbu, String allowWoDeactivate, String useEmailForDm, String attachmentDoc, String activateSupplierBySiteCode, String defaultSiteCode, String oraVendorSupplierOnly, String oraPurchaseSupplierOnly, String oraDeleteSupplier, String attachmentScan, String proprietaryAttachments, String autoProcessRiCertClose, String autoProcessRiSkipClose, String autoProcessRiSrcClose, String activateSprAudit, String useEmailForSpr, String autoProcessRiWarehouse, String activateOutboundPoRouting, String activateClassKLevelQa, boolean dfltItemMasterDefectLimit, String attachmentObtainTemplate, String allowAttachLinkTemplate, String printReportImage, String generateUidSnAssign, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String activateExcessiveRework, String activateExcessiveDelidding, boolean dfltItemMasterReworkLimit, boolean dfltItemMasterDelidLimit, String allowAdhocMeasurements, String includeChildSuppliers, String autoProcessRiCertNotPnF, String loadBuyerCodeFromReceiver, String allowEditRouteFromHost, String allowSearchComments, String allowSearchAttachments, String activateOutSnAssignments, String usePrvntWoDfltInInt, String allowReleasedFlag, String activateOutboundTestInsp, String activateSkillLevelWoClose, String genUidOnlyUidTraceParts, String allowMslLevel, String autoLoadWorkOrderRoutings, String activateOutboundNc, String autoProcessSkipTraceable, String useOrgForCriteria, String autoProcessCheckItemTrace, String clearDatesOnChkinoutModify, String chkoutLoginPrmpt, String forceDefectCodeBySecgroup, String showSfeClocks, String autoProcessSupplierApproved, String activateArchiveData, String useCode39Extended, String contractTypeValidate, String activateOutboundIpInspect, String activateOutboundMfg, String autoCreateConfiguration, String activateTimeCharging, String costpointDisposition, String activateSnSpecialChars, String includeHomescreenImage, long homescreenCommentsMtsn, long attachGrpComments, String activateOutboundWoComp, String ipTransType, String ncTransType, String oraMaterialLotTransaction, String receiverAsLotCode) {
         this.GBusinessUnitPk = GBusinessUnitPk;
         this.businessUnit = businessUnit;
         this.businessUnitRev = businessUnitRev;
@@ -264,13 +269,8 @@ public class GBusinessUnit  implements java.io.Serializable {
         this.ncTransType = ncTransType;
         this.oraMaterialLotTransaction = oraMaterialLotTransaction;
         this.receiverAsLotCode = receiverAsLotCode;
-        this.referentialTraceability = referentialTraceability;
-        this.ipCreateOutboundOnInsert = ipCreateOutboundOnInsert;
-        this.ipCreateOutboundOnComplete = ipCreateOutboundOnComplete;
-        this.ipCreateOutboundOnUpdate = ipCreateOutboundOnUpdate;
-        this.usePickListCreateConfig = usePickListCreateConfig;
     }
-    public GBusinessUnit(long GBusinessUnitPk, String businessUnit, long businessUnitRev, String businessUnitDesc, String administrator, String revisedBy, Date dateRevised, String businessName, String businessAdd1, String businessAdd2, String businessAdd3, String interfaceType, String interfaceDateFmt, String mrpVersion, String modSupStatChng, String useEmailForNc, String useEmailForCa, String attachmentInsert, String attachmentLink, String attachmentRemove, String attachmentWeb, String printCsvLblFile, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String webHelpRootDir, String businessHelpFile, String RStatus, String secInterfaceType, String forceFromHost, String useSkillLevelReq, String insertTagStart, String insertTagEnd, String updateTagStart, String updateTagEnd, String useEmailForCh, String activateCaAudit, String activateAmAudit, String activateChAudit, String activateNcAudit, String complaintHandlingType, String autoProcessRiDispOut, String updatePartgrpViaSkiplot, String poFrom, String activateTmPm, String buIsMasterBu, String controlInspectionsAtMbu, String allowWoDeactivate, String useEmailForDm, String srCategoryDefault, String issuingAgencyCode, String enterpriseIdentifier, String attachmentDoc, String activateSupplierBySiteCode, String defaultSiteCode, String oraVendorSupplierOnly, String oraPurchaseSupplierOnly, String oraDeleteSupplier, String attachmentScan, String proprietaryAttachments, String autoProcessRiCertClose, String autoProcessRiSkipClose, String autoProcessRiSrcClose, String securityGroupDefault, String activateSprAudit, String useEmailForSpr, String autoProcessRiWarehouse, String reasonCdScrap, String reasonCdReject, String reasonCdDestroy, String activateOutboundPoRouting, String activateClassKLevelQa, boolean dfltItemMasterDefectLimit, String attachmentObtainTemplate, String allowAttachLinkTemplate, Blob reportHeaderImage, String reportImageFilename, String printReportImage, String generateUidSnAssign, String uidDelimiter, String ipTypeCodeDefault, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String activateExcessiveRework, String activateExcessiveDelidding, boolean dfltItemMasterReworkLimit, boolean dfltItemMasterDelidLimit, String allowAdhocMeasurements, String includeChildSuppliers, String autoProcessRiCertNotPnF, String loadBuyerCodeFromReceiver, String allowEditRouteFromHost, String allowSearchComments, String allowSearchAttachments, String activateOutSnAssignments, String usePrvntWoDfltInInt, String parentBu, String allowReleasedFlag, String activateOutboundTestInsp, Long startingAssetNumber, Long endingAssetNumber, String activateSkillLevelWoClose, String skillLevelWoClose, String genUidOnlyUidTraceParts, String allowMslLevel, String autoLoadWorkOrderRoutings, String activateOutboundNc, String adminEmailLoginid, String autoProcessSkipTraceable, String useOrgForCriteria, String autoProcessCheckItemTrace, String clearDatesOnChkinoutModify, String chkoutLoginPrmpt, String forceDefectCodeBySecgroup, String showSfeClocks, String autoProcessSupplierApproved, String activateArchiveData, String useCode39Extended, String uidOutputDirectory, String contractTypeValidate, String serialLotAssignmentAt, String activateOutboundIpInspect, String activateOutboundMfg, String autoCreateConfiguration, String activateTimeCharging, String costpointDisposition, String activateSnSpecialChars, String specialCharacters, String includeHomescreenImage, long homescreenCommentsMtsn, long attachGrpComments, String activateOutboundWoComp, String ipTransType, String ncTransType, String oraMaterialLotTransaction, String receiverAsLotCode, String referentialTraceability, String ipCreateOutboundOnInsert, String ipCreateOutboundOnComplete, String ipCreateOutboundOnUpdate, String usePickListCreateConfig) {
+    public GBusinessUnit(long GBusinessUnitPk, String businessUnit, long businessUnitRev, String businessUnitDesc, String administrator, String revisedBy, Date dateRevised, String businessName, String businessAdd1, String businessAdd2, String businessAdd3, String interfaceType, String interfaceDateFmt, String mrpVersion, String modSupStatChng, String useEmailForNc, String useEmailForCa, String attachmentInsert, String attachmentLink, String attachmentRemove, String attachmentWeb, String printCsvLblFile, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String webHelpRootDir, String businessHelpFile, String RStatus, String secInterfaceType, String forceFromHost, String useSkillLevelReq, String insertTagStart, String insertTagEnd, String updateTagStart, String updateTagEnd, String useEmailForCh, String activateCaAudit, String activateAmAudit, String activateChAudit, String activateNcAudit, String complaintHandlingType, String autoProcessRiDispOut, String updatePartgrpViaSkiplot, String poFrom, String activateTmPm, String buIsMasterBu, String controlInspectionsAtMbu, String allowWoDeactivate, String useEmailForDm, String srCategoryDefault, String issuingAgencyCode, String enterpriseIdentifier, String attachmentDoc, String activateSupplierBySiteCode, String defaultSiteCode, String oraVendorSupplierOnly, String oraPurchaseSupplierOnly, String oraDeleteSupplier, String attachmentScan, String proprietaryAttachments, String autoProcessRiCertClose, String autoProcessRiSkipClose, String autoProcessRiSrcClose, String securityGroupDefault, String activateSprAudit, String useEmailForSpr, String autoProcessRiWarehouse, String reasonCdScrap, String reasonCdReject, String reasonCdDestroy, String activateOutboundPoRouting, String activateClassKLevelQa, boolean dfltItemMasterDefectLimit, String attachmentObtainTemplate, String allowAttachLinkTemplate, Blob reportHeaderImage, String reportImageFilename, String printReportImage, String generateUidSnAssign, String uidDelimiter, String ipTypeCodeDefault, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String activateExcessiveRework, String activateExcessiveDelidding, boolean dfltItemMasterReworkLimit, boolean dfltItemMasterDelidLimit, String allowAdhocMeasurements, String includeChildSuppliers, String autoProcessRiCertNotPnF, String loadBuyerCodeFromReceiver, String allowEditRouteFromHost, String allowSearchComments, String allowSearchAttachments, String activateOutSnAssignments, String usePrvntWoDfltInInt, String parentBu, String allowReleasedFlag, String activateOutboundTestInsp, Long startingAssetNumber, Long endingAssetNumber, String activateSkillLevelWoClose, String skillLevelWoClose, String genUidOnlyUidTraceParts, String allowMslLevel, String autoLoadWorkOrderRoutings, String activateOutboundNc, String adminEmailLoginid, String autoProcessSkipTraceable, String useOrgForCriteria, String autoProcessCheckItemTrace, String clearDatesOnChkinoutModify, String chkoutLoginPrmpt, String forceDefectCodeBySecgroup, String showSfeClocks, String autoProcessSupplierApproved, String activateArchiveData, String useCode39Extended, String uidOutputDirectory, String contractTypeValidate, String serialLotAssignmentAt, String activateOutboundIpInspect, String activateOutboundMfg, String autoCreateConfiguration, String activateTimeCharging, String costpointDisposition, String activateSnSpecialChars, String specialCharacters, String includeHomescreenImage, long homescreenCommentsMtsn, long attachGrpComments, String activateOutboundWoComp, String ipTransType, String ncTransType, String oraMaterialLotTransaction, String receiverAsLotCode, String referentialTraceability) {
        this.GBusinessUnitPk = GBusinessUnitPk;
        this.businessUnit = businessUnit;
        this.businessUnitRev = businessUnitRev;
@@ -412,10 +412,6 @@ public class GBusinessUnit  implements java.io.Serializable {
        this.oraMaterialLotTransaction = oraMaterialLotTransaction;
        this.receiverAsLotCode = receiverAsLotCode;
        this.referentialTraceability = referentialTraceability;
-       this.ipCreateOutboundOnInsert = ipCreateOutboundOnInsert;
-       this.ipCreateOutboundOnComplete = ipCreateOutboundOnComplete;
-       this.ipCreateOutboundOnUpdate = ipCreateOutboundOnUpdate;
-       this.usePickListCreateConfig =  usePickListCreateConfig;
     }
    
     public long getGBusinessUnitPk() {
@@ -1407,6 +1403,30 @@ public class GBusinessUnit  implements java.io.Serializable {
         this.referentialTraceability = referentialTraceability;
     }
 
+    public String getHostOrganizationAslDefault() {
+        return hostOrganizationAslDefault;
+    }
+
+    public void setHostOrganizationAslDefault(String hostOrganizationAslDefault) {
+        this.hostOrganizationAslDefault = hostOrganizationAslDefault;
+    }
+
+    public String getHostOrganizationAslEnabled() {
+        return hostOrganizationAslEnabled;
+    }
+
+    public void setHostOrganizationAslEnabled(String hostOrganizationAslEnabled) {
+        this.hostOrganizationAslEnabled = hostOrganizationAslEnabled;
+    }
+
+    public String getHostOrganizationAslList() {
+        return hostOrganizationAslList;
+    }
+
+    public void setHostOrganizationAslList(String hostOrganizationAslList) {
+        this.hostOrganizationAslList = hostOrganizationAslList;
+    }
+
     public String getIpCreateOutboundOnInsert() {
         return ipCreateOutboundOnInsert;
     }
@@ -1438,6 +1458,5 @@ public class GBusinessUnit  implements java.io.Serializable {
     public void setUsePickListCreateConfig(String usePickListCreateConfig) {
         this.usePickListCreateConfig = usePickListCreateConfig;
     }
+   
 }
-
-

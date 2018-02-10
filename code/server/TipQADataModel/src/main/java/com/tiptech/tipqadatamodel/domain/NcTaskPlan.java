@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -10,42 +14,54 @@ import java.util.Date;
 public class NcTaskPlan  implements java.io.Serializable {
 
 
-     private long ncTaskPlanPk;
-     private long tpsn;
-     private long parentTpsn;
-     private long ncsn;
-     private String ncLetter;
-     private long lineNumber;
-     private String businessUnit;
-     private String taskCode;
-     private String taskDesc;
-     private Long taskPlanMtsn;
-     private long attachGrpTaskPlan;
-     private String isTaskPlanTextRevised;
-     private String taskComplete;
-     private Date dateCompleted;
-     private String completedBy;
-     private String inspectComplete;
-     private Date dateInspected;
-     private String inspectedBy;
-     private long revision;
-     private String whoModified;
-     private Date dateModified;
-     private Long taskId;
-     private Long predecessorId;
-     private Long ncLetterOrd;
-     private String assignTo;
-     private Date dateActionDue;
-     private Date dateExtended;
-     private String extendedBy;
-     private Date nextEscDate;
-     private String lastEscLoginid;
-     private Long taskSequence;
-     private Long resultMtsn;
-     private long attachGrpResult;
-     private String isResultTextRevised;
-     private String skillLevel;
-     private Long escsn;
+    private long ncTaskPlanPk;
+    private long tpsn;
+    private long parentTpsn;
+    private long ncsn;
+    private String ncLetter;
+    private long lineNumber;
+    private String businessUnit;
+    private String taskCode;
+    private String taskDesc;
+    private Long taskPlanMtsn;
+    private long attachGrpTaskPlan;
+    private String isTaskPlanTextRevised;
+    private String taskComplete;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCompleted;
+    private String completedBy;
+    private String inspectComplete;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateInspected;
+    private String inspectedBy;
+    private long revision;
+    private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
+    private Long taskId;
+    private Long predecessorId;
+    private Long ncLetterOrd;
+    private String assignTo;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateActionDue;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateExtended;
+    private String extendedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)    
+    private Date nextEscDate;
+    private String lastEscLoginid;
+    private Long taskSequence;
+    private Long resultMtsn;
+    private long attachGrpResult;
+    private String isResultTextRevised;
+    private String skillLevel;
+    private Long escsn;
 
     public NcTaskPlan() {
     }

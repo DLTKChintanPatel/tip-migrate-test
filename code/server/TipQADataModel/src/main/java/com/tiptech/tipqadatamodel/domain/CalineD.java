@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -15,6 +19,8 @@ public class CalineD  implements java.io.Serializable {
      private String caLetter;
      private Long discrepMtsn;
      private String revisedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisedDate;
      private String popupComplete;
      private long attachmentGrp;
@@ -28,6 +34,8 @@ public class CalineD  implements java.io.Serializable {
      private String isAttachmentRevised;
      private String eraImplemented;
      private String eraPerformedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateEraComplete;
      private Long eraMtsn;
      private long eraAttachmentGrp;
@@ -35,24 +43,36 @@ public class CalineD  implements java.io.Serializable {
      private String isEraAttachmentRevised;
      private String containImplemented;
      private String containPerformedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateContainComplete;
      private Long containMtsn;
      private long containAttachmentGrp;
      private String isContainTextRevised;
      private String isContainAttachmentRevised;
      private String d2ProblemDefined;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateContainmentDue;
      private String isLetterDeleted;
      private String defectLocation;
      private String riskCompleted;
      private String riskCompletedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateRiskCompleted;
      private Long riskMtsn;
      private long riskAttachmentGrp;
      private String isRiskTextRevised;
      private String isRiskAttachmentRevised;
      private String riskAssessmentLevel;
-
+     
+    //These are not database field
+    private String descriptionText;
+    private String eraText;
+    private String containmentText;
+    private String riskAssessmentText;
+    
     public CalineD() {
     }
 
@@ -422,9 +442,39 @@ public class CalineD  implements java.io.Serializable {
         this.riskAssessmentLevel = riskAssessmentLevel;
     }
 
+    public String getDescriptionText() {
+        return descriptionText;
+    }
 
+    public void setDescriptionText(String descriptionText) {
+        this.descriptionText = descriptionText;
+    }
 
+    public String getEraText() {
+        return eraText;
+    }
 
+    public void setEraText(String eraText) {
+        this.eraText = eraText;
+    }
+
+    public String getContainmentText() {
+        return containmentText;
+    }
+
+    public void setContainmentText(String containmentText) {
+        this.containmentText = containmentText;
+    }
+
+    public String getRiskAssessmentText() {
+        return riskAssessmentText;
+    }
+
+    public void setRiskAssessmentText(String riskAssessmentText) {
+        this.riskAssessmentText = riskAssessmentText;
+    }
+
+    
 }
 
 

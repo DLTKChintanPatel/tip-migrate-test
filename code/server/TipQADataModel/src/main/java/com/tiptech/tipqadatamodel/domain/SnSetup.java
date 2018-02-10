@@ -1019,6 +1019,9 @@ public class SnSetup  implements java.io.Serializable {
     public String getUseDevHistRecsOnly() {
         return this.useDevHistRecsOnly;
     }
+     public String getdeviceApprSkillLevel() {
+        return this.deviceApprSkillLevel;
+    }
    
     
     public void setUseDevHistRecsOnly(String useDevHistRecsOnly) {

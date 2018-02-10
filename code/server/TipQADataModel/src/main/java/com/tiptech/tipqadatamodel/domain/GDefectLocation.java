@@ -1,9 +1,6 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
-import java.math.BigDecimal;
-
-
 
 
 /**
@@ -26,19 +23,7 @@ public class GDefectLocation  implements java.io.Serializable {
     public GDefectLocation() {
     }
 
-    public GDefectLocation(Object[] queryRow) {
-        this.defectLocation = (String) queryRow[0];
-        this.businessUnit = (String) queryRow[1];
-        this.defectLocDesc = (String) queryRow[2];
-        this.RStatus = (String) queryRow[3];
-        this.appliesToCa = (String) queryRow[4];
-        this.appliesToIp = (String) queryRow[5];
-        this.appliesToNc = (String) queryRow[6];
-        this.appliesToRi = (String) queryRow[7];
-        this.appliesToSfe = (String) queryRow[8];
-        this.GDefectLocationPk = ((BigDecimal) queryRow[9]).longValueExact();
-    }
-
+	
     public GDefectLocation(long GDefectLocationPk, String defectLocation, String businessUnit, String RStatus, String appliesToCa, String appliesToIp, String appliesToNc, String appliesToRi, String appliesToSfe) {
         this.GDefectLocationPk = GDefectLocationPk;
         this.defectLocation = defectLocation;

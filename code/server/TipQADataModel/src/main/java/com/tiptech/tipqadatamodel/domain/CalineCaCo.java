@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,6 +23,8 @@ public class CalineCaCo  implements java.io.Serializable {
      private String correctCode;
      private Long correctMtsn;
      private String revisedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date revisedDate;
      private String popupComplete;
      private long preventMtsn;
@@ -37,21 +43,34 @@ public class CalineCaCo  implements java.io.Serializable {
      private String isPaAttachmentRevised;
      private String rcaDefined;
      private String rcaPerformedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateRcaDefined;
      private String pcaDefined;
      private String pcaPerformedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date datePcaDefined;
      private String detailTaskPlanReq;
      private String preventiveAction;
      private String correctiveAction;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date actionDueDate;
      private String isLetterDeleted;
      private String firstPassYield;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date firstPassApprovalDate;
      private BigDecimal costOfQuality;
      private String humanFactorCategory;
      private String humanFactorContribution;
-
+     private String subtierSupplier;
+     //These are not database fields
+     private String causeDescription;
+     private String correctiveActionDescription;
+     private String preventiveActionDescription;
+     
     public CalineCaCo() {
     }
 
@@ -404,9 +423,37 @@ public class CalineCaCo  implements java.io.Serializable {
         this.humanFactorContribution = humanFactorContribution;
     }
 
+    public String getSubtierSupplier() {
+        return subtierSupplier;
+    }
 
+    public void setSubtierSupplier(String subtierSupplier) {
+        this.subtierSupplier = subtierSupplier;
+    }
 
+    public String getCauseDescription() {
+        return causeDescription;
+    }
 
+    public void setCauseDescription(String causeDescription) {
+        this.causeDescription = causeDescription;
+    }
+
+    public String getCorrectiveActionDescription() {
+        return correctiveActionDescription;
+    }
+
+    public void setCorrectiveActionDescription(String correctiveActionDescription) {
+        this.correctiveActionDescription = correctiveActionDescription;
+    }
+
+    public String getPreventiveActionDescription() {
+        return preventiveActionDescription;
+    }
+
+    public void setPreventiveActionDescription(String preventiveActionDescription) {
+        this.preventiveActionDescription = preventiveActionDescription;
+    }
 }
 
 

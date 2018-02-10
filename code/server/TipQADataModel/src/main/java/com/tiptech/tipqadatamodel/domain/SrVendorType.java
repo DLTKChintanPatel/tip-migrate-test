@@ -1,6 +1,9 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
+
+
 
 
 /**
@@ -14,6 +17,8 @@ public class SrVendorType  implements java.io.Serializable {
      private String vendorTypeDesc;
      private String businessUnit;
      private String RStatus;
+     private String revisedBy;
+     private Date dateRevised;
 
     public SrVendorType() {
     }
@@ -25,12 +30,14 @@ public class SrVendorType  implements java.io.Serializable {
         this.businessUnit = businessUnit;
         this.RStatus = RStatus;
     }
-    public SrVendorType(long srVendorTypePk, String vendorType, String vendorTypeDesc, String businessUnit, String RStatus) {
+    public SrVendorType(long srVendorTypePk, String vendorType, String vendorTypeDesc, String businessUnit, String RStatus, String revisedBy, Date dateRevised) {
        this.srVendorTypePk = srVendorTypePk;
        this.vendorType = vendorType;
        this.vendorTypeDesc = vendorTypeDesc;
        this.businessUnit = businessUnit;
        this.RStatus = RStatus;
+       this.revisedBy = revisedBy;
+       this.dateRevised = dateRevised;
     }
    
     public long getSrVendorTypePk() {
@@ -69,8 +76,21 @@ public class SrVendorType  implements java.io.Serializable {
         this.RStatus = RStatus;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
 }
 

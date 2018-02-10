@@ -15,17 +15,19 @@ public class RiPoLineItemClause  implements java.io.Serializable {
      private long poLine;
      private String clauseCode;
      private String origBusinessUnit;
+     private long releaseNum;
 
     public RiPoLineItemClause() {
     }
 
-    public RiPoLineItemClause(long riPoLineItemClausePk, String businessUnit, String poNumber, long poLine, String clauseCode, String origBusinessUnit) {
+    public RiPoLineItemClause(long riPoLineItemClausePk, String businessUnit, String poNumber, long poLine, String clauseCode, String origBusinessUnit, long releaseNum) {
        this.riPoLineItemClausePk = riPoLineItemClausePk;
        this.businessUnit = businessUnit;
        this.poNumber = poNumber;
        this.poLine = poLine;
        this.clauseCode = clauseCode;
        this.origBusinessUnit = origBusinessUnit;
+       this.releaseNum = releaseNum;
     }
    
     public long getRiPoLineItemClausePk() {
@@ -71,9 +73,14 @@ public class RiPoLineItemClause  implements java.io.Serializable {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    public long getReleaseNum() {
+        return releaseNum;
+    }
 
-
-
+    public void setReleaseNum(long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+    
 }
 
 

@@ -23,8 +23,10 @@ public class SrPnCert  implements java.io.Serializable {
      private String pnCertRevCode;
      private String skipLotApproved;
      private String mfgPartNumber;
-
+     private String hostOrganization;
+     
     public SrPnCert() {
+        super();
     }
 
 	
@@ -146,9 +148,13 @@ public class SrPnCert  implements java.io.Serializable {
         this.mfgPartNumber = mfgPartNumber;
     }
 
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
 
-
-
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 }
 
 

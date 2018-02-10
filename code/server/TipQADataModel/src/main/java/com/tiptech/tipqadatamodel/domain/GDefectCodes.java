@@ -12,30 +12,31 @@ import java.math.BigDecimal;
 public class GDefectCodes  implements java.io.Serializable {
 
 
-        private long GDefectCodesPk;
-        private String defectCode;
-        private String defLongDesc;
-        private String RStatus;
-        private String excludeFromDpm;
-        private String businessUnit;
-        private String appliesToFracas;
-        private String appliesToNc;
-        private String appliesToSn;
-        private String forceFailChain;
-        private String componentDefect;
-        private String assembly;
-        private String operErrorDefect;
-        private String forceNcCreation;
-        private String appliesToSpr;
-        private String useForExcessiveRework;
-        private String useForExcessiveDelidding;
-        private String appliesToIp;
-        private String forceCompDetails;
-        private String appliesToCh;
+     private long GDefectCodesPk;
+     private String defectCode;
+     private String defLongDesc;
+     private String RStatus;
+     private String excludeFromDpm;
+     private String businessUnit;
+     private String appliesToFracas;
+     private String appliesToNc;
+     private String appliesToSn;
+     private String forceFailChain;
+     private String componentDefect;
+     private String assembly;
+     private String operErrorDefect;
+     private String forceNcCreation;
+     private String appliesToSpr;
+     private String useForExcessiveRework;
+     private String useForExcessiveDelidding;
+     private String appliesToIp;
+     private String forceCompDetails;
+     private String appliesToCh;
 
     public GDefectCodes() {
     }
 
+	
     public GDefectCodes(Object[] queryRow) {
         this.defectCode = (String)queryRow[0];
         this.defLongDesc = (String)queryRow[1];

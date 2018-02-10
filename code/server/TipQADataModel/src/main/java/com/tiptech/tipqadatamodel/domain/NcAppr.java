@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -16,10 +20,13 @@ public class NcAppr  implements java.io.Serializable {
      private String revision;
      private Long asmntOrder;
      private String approvedby;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date datetimeAppr;
      private String NA;
      private String businessUnit;
      private String linkedApprGroup;
+     private String markNoNaAppr;
 
     public NcAppr() {
     }
@@ -114,6 +121,14 @@ public class NcAppr  implements java.io.Serializable {
     
     public void setLinkedApprGroup(String linkedApprGroup) {
         this.linkedApprGroup = linkedApprGroup;
+    }
+
+    public String getMarkNoNaAppr() {
+        return markNoNaAppr;
+    }
+
+    public void setMarkNoNaAppr(String markNoNaAppr) {
+        this.markNoNaAppr = markNoNaAppr;
     }
 
 

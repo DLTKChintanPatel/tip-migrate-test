@@ -11,6 +11,7 @@ import java.util.Date;
 public class TmPersonnel  implements java.io.Serializable {
 
 
+     private long tmPersonnelPk;
      private long pisn;
      private String personnelId;
      private String loginid;
@@ -36,10 +37,10 @@ public class TmPersonnel  implements java.io.Serializable {
      private String whoModified;
      private Date dateModified;
      private Clob commentsText;
-     private long tmPersonnelPk;
 
     public TmPersonnel() {
     }
+
 	
     public TmPersonnel(long tmPersonnelPk, long pisn, String RStatus, String validDl, String devPlanCreated, long revision) {
         this.tmPersonnelPk = tmPersonnelPk;
@@ -78,6 +79,13 @@ public class TmPersonnel  implements java.io.Serializable {
        this.commentsText = commentsText;
     }
    
+    public long getTmPersonnelPk() {
+        return this.tmPersonnelPk;
+    }
+    
+    public void setTmPersonnelPk(long tmPersonnelPk) {
+        this.tmPersonnelPk = tmPersonnelPk;
+    }
     public long getPisn() {
         return this.pisn;
     }
@@ -253,15 +261,10 @@ public class TmPersonnel  implements java.io.Serializable {
     public void setCommentsText(Clob commentsText) {
         this.commentsText = commentsText;
     }
-    
-    public long getTmPersonnelPk() {
-        return this.tmPersonnelPk;
-    }
-    
-    public void setTmPersonnelPk(long tmPersonnelPk) {
-        this.tmPersonnelPk = tmPersonnelPk;
-    }
-    
+
+
+
+
 }
 
 

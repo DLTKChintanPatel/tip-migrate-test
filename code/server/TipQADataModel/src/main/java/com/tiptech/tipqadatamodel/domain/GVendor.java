@@ -57,7 +57,8 @@ public class GVendor  implements java.io.Serializable {
      private Date hostLastImportDate;
      private Date dateLastLogin;
      private String toolMfgOnly;
-
+     private String subtierType;
+ 
     public GVendor() {
     }
 
@@ -75,7 +76,7 @@ public class GVendor  implements java.io.Serializable {
         this.fromHost = fromHost;
         this.toolMfgOnly = toolMfgOnly;
     }
-    public GVendor(long GVendorPk, String VNumber, String VName, String VStatus, Date VLastRec, String VBussCode, String VLaborType, String VQualityRate, String VDeliverRate, String VPriceRate, String VOtherRate, BigDecimal VOverall, BigDecimal VOverall3, BigDecimal VOverall12, BigDecimal VQuality, BigDecimal VQuality3, BigDecimal VQuality12, BigDecimal VPercentGoal, BigDecimal VNumberGoal, String VType, Long supplierMtsn, Date dockDate, String RStatus, Long ratemonth, Long rateyear, String VBussType, String activity, BigDecimal VOverall6, BigDecimal VQuality6, String businessUnit, long attachmentGrp, String srCategory, BigDecimal poYrToDateAmt, BigDecimal pymntYrToDateAmt, BigDecimal prevsYrPoTotalAmt, String supplierStatus, String appliesToFracas, String parentVNumber, String issuingAgencyCode, String enterpriseIdentifier, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, Date dateLastLogin, String toolMfgOnly) {
+    public GVendor(long GVendorPk, String VNumber, String VName, String VStatus, Date VLastRec, String VBussCode, String VLaborType, String VQualityRate, String VDeliverRate, String VPriceRate, String VOtherRate, BigDecimal VOverall, BigDecimal VOverall3, BigDecimal VOverall12, BigDecimal VQuality, BigDecimal VQuality3, BigDecimal VQuality12, BigDecimal VPercentGoal, BigDecimal VNumberGoal, String VType, Long supplierMtsn, Date dockDate, String RStatus, Long ratemonth, Long rateyear, String VBussType, String activity, BigDecimal VOverall6, BigDecimal VQuality6, String businessUnit, long attachmentGrp, String srCategory, BigDecimal poYrToDateAmt, BigDecimal pymntYrToDateAmt, BigDecimal prevsYrPoTotalAmt, String supplierStatus, String appliesToFracas, String parentVNumber, String issuingAgencyCode, String enterpriseIdentifier, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, Date dateLastLogin, String toolMfgOnly, String subtierType) {
        this.GVendorPk = GVendorPk;
        this.VNumber = VNumber;
        this.VName = VName;
@@ -122,6 +123,7 @@ public class GVendor  implements java.io.Serializable {
        this.hostLastImportDate = hostLastImportDate;
        this.dateLastLogin = dateLastLogin;
        this.toolMfgOnly = toolMfgOnly;
+       this.subtierType = subtierType;
     }
    
     public long getGVendorPk() {
@@ -447,9 +449,15 @@ public class GVendor  implements java.io.Serializable {
         this.toolMfgOnly = toolMfgOnly;
     }
 
-
-
-
+    public String getSubtierType() {
+        return this.subtierType;
+    }
+    public void setSubtierType(String subtierType) {
+        this.subtierType = subtierType;
+    }
+  
+    
+    
 }
 
 
