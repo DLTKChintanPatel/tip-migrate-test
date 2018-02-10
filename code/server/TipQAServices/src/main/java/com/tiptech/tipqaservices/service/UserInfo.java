@@ -32,6 +32,7 @@ public class UserInfo implements Serializable {
     private String restrictSupplier;
     private String restrictSupplierSite;
     private boolean activateSupplierBySiteCode;
+    private String defaultSiteCode;
     private String loginId;
     private String lastName;
     private String firstName;
@@ -43,6 +44,7 @@ public class UserInfo implements Serializable {
     private List suppliers;
     private boolean supplierLogin;
     private Map<String, Set<String>> siteCodesBySupplierNum;
+    private byte[] reportHeaderImage;
 
     final static Logger logger = LogManager.getLogger(UserInfo.class);
     
@@ -193,7 +195,23 @@ public class UserInfo implements Serializable {
     public void setSiteCodesBySupplierNum(Map<String, Set<String>> siteCodesBySupplierNum) {
         this.siteCodesBySupplierNum = siteCodesBySupplierNum;
     }
-   
+
+    public byte[] getReportHeaderImage() {
+        return reportHeaderImage;
+    }
+
+    public void setReportHeaderImage(byte[] reportHeaderImage) {
+        this.reportHeaderImage = reportHeaderImage;
+    }
+
+    public String getDefaultSiteCode() {
+        return defaultSiteCode;
+    }
+
+    public void setDefaultSiteCode(String defaultSiteCode) {
+        this.defaultSiteCode = defaultSiteCode;
+    }
+
     @Override
     public String toString() {
         return "UserInfo{" + "isAuthenticated=" + isAuthenticated + ", businessUnit=" + businessUnit + ", masterBusinessUnit=" + masterBusinessUnit + ", restrictCustomer=" + restrictCustomer + ", restrictSupplier=" + restrictSupplier + ", restrictSupplierSite=" + restrictSupplierSite + ", activateSupplierBySiteCode=" + activateSupplierBySiteCode + ", loginId=" + loginId + ", lastName=" + lastName + ", firstName=" + firstName + ", securityGroups=" + securityGroups + ", menuAccessMap=" + ", allowDenyMap=" + ", deptResp=" + deptResp + ", consolidatedSecurityGroup=" + ", suppliers=" + suppliers + '}';

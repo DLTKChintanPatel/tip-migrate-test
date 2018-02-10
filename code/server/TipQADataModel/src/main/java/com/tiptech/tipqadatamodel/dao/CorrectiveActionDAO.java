@@ -184,7 +184,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.CASN, CORRECT.TYPE_REV, CORRECT.CA_PN, CORRECT.CA_PO, \n");
             sql.append("CORRECT.CA_LN, CORRECT.RELEASE_NUM, CORRECT.REVISION, \n");
             sql.append("CORRECT.WHO_MODIFIED, CORRECT.DATE_MODIFIED, CORRECT.CA_WHO_RESP, \n");
-            sql.append("CORRECT.CA_SUPPLIER \n");
+            sql.append("CORRECT.CA_SUPPLIER, CORRECT.PROCESS_DATE_CLS \n");
             sql.append(" FROM CORRECT \n");
             for ( String join : qOptions.getJoins() ) {
                 sql.append(join);
@@ -244,6 +244,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setDateModified((Date) item[17]);
                 ca.setCaWhoResp((String) item[18]);
                 ca.setCaSupplier((String) item[19]);
+                ca.setDateClosed((Date) item[20]);
                 response.add(ca);
             }
         }

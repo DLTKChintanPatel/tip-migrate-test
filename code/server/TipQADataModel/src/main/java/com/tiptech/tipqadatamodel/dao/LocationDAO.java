@@ -78,7 +78,6 @@ public class LocationDAO extends BaseDAO{
         List<GLocationCodes> locationCodes = cr.list();
         return locationCodes;     
     }
-    
     public List<GLocationCodes> getLocationCodesPerModule(List<String> businessUnits, FindFormLocationCodeRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
 

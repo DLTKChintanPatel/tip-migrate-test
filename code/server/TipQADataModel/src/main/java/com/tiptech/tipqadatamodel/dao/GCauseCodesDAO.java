@@ -65,5 +65,5 @@ public class GCauseCodesDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GCauseCodes> causeCodesForNc = cr.list();   
         return causeCodesForNc;
-      }
+    }
 }

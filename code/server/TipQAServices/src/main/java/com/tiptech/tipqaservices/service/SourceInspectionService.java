@@ -105,6 +105,7 @@ import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowResponseDTO;
 import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.SiInspectionSaveCritDTO;
@@ -241,9 +242,9 @@ public class SourceInspectionService {
         
         //Set RiPwadmin object for SI in response
         RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
-        response.setRiPwadmin(riPwadmin);
         //Set PsPwadmin object for SI in response
         PsPwadmin psPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), PsPwadmin.class);
+        response.setRiPwadmin(riPwadmin);
         response.setPsPwadmin(psPwadmin);
         response.setSiRecords(siResults);
         return response;
@@ -342,13 +343,19 @@ public class SourceInspectionService {
             GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
             response.setSiPartRecord(siItem);
         }
+        List<RiRecord> SiResults = riRecordDAO.getSiRecordsbyPo(request.getPoNumber());
         
+        int createdQty = 0;
+        for(RiRecord siRecordList : SiResults){
+            createdQty = createdQty + (siRecordList.getLotQty().intValue());
+        }
         List<RiPoLineShipment> shipments = riPoLineShipmentDAO.getSiShipmentsForPO(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getReleaseNum());
                 
         GVendorSites vendorDetails = gVendorSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getSiteCode(), request.getSupplier());
         response.setVendorDetails(vendorDetails);
         response.setSiRecord(siRecord);
         response.setShipmentList(shipments);
+        response.setCreatedQty(createdQty);
         return response;
     }
 
@@ -1490,7 +1497,8 @@ public class SourceInspectionService {
         return criteriaList;
     }
 
-    public void saveInspectionRow(SaveSourceInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
+    public SaveSourceInspectionRowResponseDTO saveInspectionRow(SaveSourceInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
+        SaveSourceInspectionRowResponseDTO response = new SaveSourceInspectionRowResponseDTO();
         if (isNull(saveInspectionRowRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(saveInspectionRowRequestDTO, SaveSourceInspectionRowRequestDTO.class));
         }
@@ -1519,6 +1527,7 @@ public class SourceInspectionService {
             if (saveInspectionRowRequestDTO.isIsCompleting()) {
                 siRecord.setDateCompleted(currentDBDate);
                 siRecord.setInspStatus("C");
+                siRecord.setWhoResp("");
             }
             if (siRecord.getReceiverNum() == null || siRecord.getRisn() <=0 ) {
                 ZNextId zNextIdSiRecord = riRecordDAO.getNext("RI_RECORD", siRecord.getBusinessUnit(), "RISN");
@@ -1687,7 +1696,10 @@ public class SourceInspectionService {
                 saveInspectionRowRequestDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }
+        siRecord = riRecordDAO.getSiRecordByRisn(saveInspectionRowRequestDTO.getRisn(), saveInspectionRowRequestDTO.getBusinessUnit(), saveInspectionRowRequestDTO.getSupplier());
         logger.debug("saveInspectionRow End.");
+        response.setSiRecord(siRecord);
+        return response;
     }
     
     
@@ -1764,8 +1776,8 @@ public class SourceInspectionService {
 
         logger.log(Level.DEBUG, "saveGHostTrans");
         SiInitiateResponseDTO inspectionResponseDTO = new SiInitiateResponseDTO();
-        BeanUtils.copyProperties(inspectionResponseDTO, saveInspectionRowRequestDTO);
-        BeanUtils.copyProperties(inspectionResponseDTO, siRecord);
+        BeanUtils.copyProperties(saveInspectionRowRequestDTO, inspectionResponseDTO);
+        BeanUtils.copyProperties(siRecord, inspectionResponseDTO);
         //inspectionResponseDTO.setOrderNum(siRecord.getWorkOrder());
         // inspectionResponseDTO.setOperation(siRecord.getOperationCode());
         // inspectionResponseDTO.setSubStepOrder(siRecord.getStepOrder());
@@ -1780,6 +1792,7 @@ public class SourceInspectionService {
             snList.add(sn);
         }
         inspectionResponseDTO.setSerialList(snList);
+        inspectionResponseDTO.setRiRecord(siRecord);
 
         logger.log(Level.DEBUG, "callsaveGHostTrans");
         saveGHostTrans(inspectionResponseDTO, siRecord.getRisn(), siRecord.getHostOrderNumber(), siRecord.getDateCompleted());

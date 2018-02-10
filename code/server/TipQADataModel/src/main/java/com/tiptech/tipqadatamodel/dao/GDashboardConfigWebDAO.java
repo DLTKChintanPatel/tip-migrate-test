@@ -50,7 +50,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         GDashboardConfigWeb userQuery = new GDashboardConfigWeb();
         Session session = sessionFactory.getCurrentSession();
         
-        userQuery.setrStatus("Y");
+        userQuery.setrStatus("A");
         userQuery.setAlarmHigh(request.getHighAlarm());
         userQuery.setAlarmLow(request.getLowAlarm());
         userQuery.setDateModified(new Date());
@@ -177,7 +177,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             gDashboardConfigWeb.setScheduleIntervalTime(String.valueOf(query.getScheduleIntervalTime()));
             gDashboardConfigWeb.setScheduleType(query.getScheduleType());
             gDashboardConfigWeb.setDescription(query.getDescription());
-            gDashboardConfigWeb.setrStatus("Y");
+            gDashboardConfigWeb.setrStatus("A");
             gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
             gDashboardConfigWeb.setWhoModified(loginId);
             Map<String, Object> queryMap = Maps.newHashMap();
@@ -215,7 +215,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 //		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
 //		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
 //		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
-            gDashboardConfigWeb.setrStatus("Y");
+            gDashboardConfigWeb.setrStatus("A");
             gDashboardConfigWeb.setScheduleInterval(query.getScheduleInterval());
             gDashboardConfigWeb.setScheduleIntervalTime(String.valueOf(query.getScheduleIntervalTime()));
             gDashboardConfigWeb.setScheduleType(query.getScheduleType());

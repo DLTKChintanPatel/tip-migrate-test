@@ -193,7 +193,7 @@ public class SupplierPerformanceBlendDAO {
 
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("SUPPLIER", supplier);
-        if (bySiteCode && !StringHelper.isNullorEmpty(siteCode)) {
+        if (bySiteCode) {
             query.setParameter("SITE_CODE", siteCode);
         }
 

@@ -1,0 +1,157 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+package com.tiptech.tipqaservices.dto;
+
+
+public class SupplierPerformanceReportDTO {
+    
+    private String supplier;
+    private String siteCode;
+    private String businessUnit;
+    private byte[] companyLogo;
+    private String companyDetails;
+    private String supplierDetails;
+    private String introduction;
+    private String attentionTo;
+    private String reportTitle;
+    private String subjectLine;
+    private String salutation;
+    private String dateRangeLabel;
+    private String complimentaryclose;
+    private String author;
+    private String authorTitle;
+    private String closingComment;
+
+    public byte[] getCompanyLogo() {
+        return companyLogo;
+    }
+
+    public void setCompanyLogo(byte[] companyLogo) {
+        this.companyLogo = companyLogo;
+    }
+
+    public String getCompanyDetails() {
+        return companyDetails;
+    }
+
+    public void setCompanyDetails(String companyDetails) {
+        this.companyDetails = companyDetails;
+    }
+
+    public String getSupplierDetails() {
+        return supplierDetails;
+    }
+
+    public void setSupplierDetails(String supplierDetails) {
+        this.supplierDetails = supplierDetails;
+    }
+
+    public String getIntroduction() {
+        return introduction;
+    }
+
+    public void setIntroduction(String introduction) {
+        this.introduction = introduction;
+    }
+
+    public String getAttentionTo() {
+        return attentionTo;
+    }
+
+    public void setAttentionTo(String attentionTo) {
+        this.attentionTo = attentionTo;
+    }
+
+    public String getReportTitle() {
+        return reportTitle;
+    }
+
+    public void setReportTitle(String reportTitle) {
+        this.reportTitle = reportTitle;
+    }
+
+    public String getSubjectLine() {
+        return subjectLine;
+    }
+
+    public void setSubjectLine(String subjectLine) {
+        this.subjectLine = subjectLine;
+    }
+
+    public String getSalutation() {
+        return salutation;
+    }
+
+    public void setSalutation(String salutation) {
+        this.salutation = salutation;
+    }
+
+    public String getDateRangeLabel() {
+        return dateRangeLabel;
+    }
+
+    public void setDateRangeLabel(String dateRangeLabel) {
+        this.dateRangeLabel = dateRangeLabel;
+    }
+
+    public String getComplimentaryclose() {
+        return complimentaryclose;
+    }
+
+    public void setComplimentaryclose(String complimentaryclose) {
+        this.complimentaryclose = complimentaryclose;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public String getAuthorTitle() {
+        return authorTitle;
+    }
+
+    public void setAuthorTitle(String authorTitle) {
+        this.authorTitle = authorTitle;
+    }
+
+    public String getClosingComment() {
+        return closingComment;
+    }
+
+    public void setClosingComment(String closingComment) {
+        this.closingComment = closingComment;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
+}

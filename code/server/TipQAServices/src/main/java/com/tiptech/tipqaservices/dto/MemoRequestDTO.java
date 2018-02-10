@@ -7,6 +7,15 @@ public class MemoRequestDTO extends BaseDTO {
     private String rStatus;
     private long mtsn;
     private String businessUnit;
+
+    public MemoRequestDTO() {
+    }
+
+    public MemoRequestDTO(String moduleType, String rStatus, long mtsn) {
+        this.moduleType = moduleType;
+        this.rStatus = rStatus;
+        this.mtsn = mtsn;
+    }
     
     public String getBusinessUnit() {
         return businessUnit;
