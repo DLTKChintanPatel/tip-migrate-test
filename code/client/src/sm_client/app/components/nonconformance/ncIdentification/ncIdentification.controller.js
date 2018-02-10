@@ -6,6 +6,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSel
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller'
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller'
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -908,7 +909,7 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncPo",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PO_NUMBER",
                 isVisible: true,
                 drawRedBorder: false,
@@ -917,7 +918,8 @@ class NcIdentificationController extends NonconformanceController {
                 bindValue: "ncPo",
                 cssClass: 'uppercase',
                 ngChangeEventName: "dataModified",
-                ngBlurEventName: "lookUpPO"
+                ngBlurEventName: "lookUpPO",
+                ngClickEventName: "insertPoNumber"
             },
             {
                 id: "ncCommodity",
@@ -1594,6 +1596,19 @@ class NcIdentificationController extends NonconformanceController {
     partNumberFindFormGridClickOK(selectedRow){
         angular.element('#partNumberQuery').modal('hide');
         this.ncRecord.ncPn = selectedRow[0].partNumber;
+    }
+
+    // PO Number tab
+
+    insertPoNumber(){
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this, true);
+        
+    }
+
+    poNumberFindFormGridClickOK(selectedRow){
+        angular.element('#poNumberQuery').modal('hide');
+        this.ncRecord.ncPo = selectedRow[0].poNumber;
     }
 
 }

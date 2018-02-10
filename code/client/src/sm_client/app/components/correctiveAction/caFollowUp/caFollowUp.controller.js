@@ -12,8 +12,11 @@ class CaFollowUpController extends CorrectiveActionController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.caFollowUpService = caFollowUpService;
+        this.caPwadmin = this.domain.getCaPwadmin();
         this.isFromCaUIConfig = false;
         this.isCaViewOnly = false;
+        this.standardTextGridContainer = "standardTextGridContainer";
+        this.standardTextGridData = []
         this.parentScope = $scope.$parent.$parent.vm;
         $scope.$on('tip:logout', (event) => {
             $log.info("caFollowUp tip:logout");
@@ -154,8 +157,22 @@ class CaFollowUpController extends CorrectiveActionController {
             viewingDoc: false
         };
 
+        this.standardTextAttachSettings = {
+            isViewOnly: true,
+            moduleType: "CA",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+
         this.setupAttachBars(this.followupAttachSettings);
         this.setupAttachBars(this.effectivenessAttachSettings);
+        this.setupAttachBars(this.standardTextAttachSettings);
+        
     }
 
     assingViewDataSources(followUpView, reinspectionResultView, effectivityView, d6PermanentCorrectiveView, d7EffectivenessView, adminDrawerView) {
@@ -338,7 +355,7 @@ class CaFollowUpController extends CorrectiveActionController {
              {
                 id: "effectVerified",
                 elementType: "checkbox",
-                displayLabelID: "PCA_EFFECTIVITY_VERIFIED",
+                displayLabelID: "CA_EFFECTIVENESS_VERIFIED",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "caRecord",
@@ -470,6 +487,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.isCaViewOnly = true;
         this.followupAttachSettings.isViewOnly = true;
         this.effectivenessAttachSettings.isViewOnly = true;
+        this.standardTextAttachSettings.isViewOnly = true
         let combinedArrayOfAllSection = [this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.d7EffectivenessView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
@@ -871,6 +889,100 @@ class CaFollowUpController extends CorrectiveActionController {
         this.caRecord.caWhoResp = caRecord.caWhoResp
         this.caRecord.correctPk = caRecord.correctPk
         super.setHeaderInfo(this.caRecord, this.parentScope);
+    }
+
+    showStandardText() {
+        this.standardTextGridConfig = this.geStandardTextGridConfig();
+        let params = {
+            businessUnit : this.userData.businessUnit,
+            caType : this.caType.type,
+            useCaToStdText : this.caType.useCaToStdText
+        }
+        this.caFollowUpService.getStandardText(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                }else{
+                    if(data.standardTexts){
+                        this.standardTextGridData = data.standardTexts;
+                    }
+                    else{
+                        this.standardTextGridData = []
+                    }
+                }
+            });
+        angular.element('#standardTextSelect').modal('show');
+    }
+
+    geStandardTextGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.caFollowUpService.getStandardTextGridColumns(this.vari[0]);
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+            e.component.selectRowsByIndexes(0);
+        }
+        gridConfig['paging'] = {
+            pageSize: 3
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+                this.getStandardTextMemo(e.selectedRowsData[0]);
+            }
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
+        return gridConfig;
+    }
+
+    getStandardTextMemo(selectedRowData) {
+        $log.info('getStandardTextMemo()', angular.toJson(selectedRowData));
+        let standardTextMemoReqDto = {
+            moduleType: "CA",
+            rStatus: "A",
+            mtsn: selectedRowData.standMessMtsn,
+            businessUnit: selectedRowData.businessUnit
+        };
+        if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
+            this.caFollowUpService.getMemoText(standardTextMemoReqDto)
+                .then(data => {
+                    this.standardTextModalValue = data.text;
+                });
+        } else {
+            this.standardTextModalValue = '';
+        }
+
+        this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+    }
+
+    appendStandardText() {
+        this.caRecord.followupText = (this.caRecord.followupText || '') + '\n' + (this.standardTextModalValue || '');
+        this.updateFollowupText();
+
+        if (this.standardTextAttachSettings.attachmentGrp != 0) {
+            var copyAttachmentsDTO = {
+                copyFromAttachmentDTO: {},
+                copyToAttachmentDTO: {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardTextAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.followupAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.followupAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.followupAttachSettings.attachmentGrp;
+
+            this.dataService.copyAttachments(copyAttachmentsDTO)
+                .then(result => {
+                    this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result.data;
+                    this.caRecord.isFollowupTextRevised = 'T';
+                });
+        }
     }
 
     cleanup(eventType) {

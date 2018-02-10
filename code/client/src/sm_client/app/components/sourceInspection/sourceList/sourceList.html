@@ -95,7 +95,7 @@
                                     <label>{{vm.vari[0].PO_NUMBER}}</label><span class="required">*</span>
                                 </div>
                                 <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase">
+                                    <input type="text"  ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase"><span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                                     <br/>
                                 </div>
                             </div>
@@ -259,3 +259,6 @@
 
 <!-- Supplier Find Form -->
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+
+<!-- PO Number Find Form -->
+<tipponumberfindform lang='vm.vari[0]' pagescope='vm' ></tipponumberfindform>

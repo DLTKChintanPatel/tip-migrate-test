@@ -1521,6 +1521,10 @@ class DataService {
         return this.doPut('ca/sortApprovals', params);
     }
 
+    getCaFactoryCodes(params){
+        return this.doPut('ca/factoryCodeList', params);
+    }
+
     //Nonconformance
     getNcList(params){
         return this.doPut('nc/list',params);
@@ -2238,23 +2242,23 @@ class DataService {
     //find form
 
     getFactoryList(params){
-        return this.doPut('find/getFactoryCodesBasedOnModule', params);
+        return this.doPut('find/getFactoryCodesPerModule', params);
     }
 
     getLocationList(params){
-        return this.doPut('find/getLocationCodesBasedOnModule', params);
+        return this.doPut('find/getLocationCodesPerModule', params);
     }
 
     getProgramList(params){
-        return this.doPut('find/programList', params);
+        return this.doPut('find/getProgramCodesPerModule', params);
     }
 
     getProjectList(params){
-        return this.doPut('find/projectList'. params);
+        return this.doPut('find/getProjectCodesPerModule', params);
     }
 
     getPoNumberList(params){
-        return this.doPut('find/poNumberList', params);
+        return this.doPut('find/getPoNumberPerModule', params);
     }
 
     static factory($q, $http, restService) {

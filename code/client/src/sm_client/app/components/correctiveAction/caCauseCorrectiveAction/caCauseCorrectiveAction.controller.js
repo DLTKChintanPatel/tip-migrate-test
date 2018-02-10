@@ -26,7 +26,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false;
         this.isFromCaUIConfig = false;
-        
+        this.standardTextGridContainer = "standardTextGridContainer";
+        this.standardTextGridData = []
         this.defaultContacts = [];
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
@@ -195,10 +196,22 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             attachmentGrp: 0,
             viewingDoc: false
         };
+        // this.standardTextAttachSettings = {
+        //     isViewOnly: true,
+        //     moduleType: "CA",
+        //     canInsertAttachment: false,
+        //     maxAttachmentSize: 0,
+        //     allowProprietary: false,
+        //     canShowProprietary: false,
+        //     businessUnit: "",
+        //     attachmentGrp: 0,
+        //     viewingDoc: false
+        // };
 
         this.setupAttachBars(this.causeAttachSettings);
         this.setupAttachBars(this.correctiveActionAttachSettings);
         this.setupAttachBars(this.preventiveActionAttachSettings);
+        this.setupAttachBars(this.standardTextAttachSettings);
     }
 
     assingViewDataSources(generalView, subTierSupplierView, causeDescriptionView, correctiveActionDescView, preventiveActionDescView, rootCauseView, permanentView, adminDrawerView) {
@@ -816,6 +829,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         this.preventiveActionAttachSettings.isViewOnly = true;
+        // this.standardTextAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.permanentView, this.adminDrawerView];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
@@ -1052,11 +1066,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     openTaskPlanning() {
-        let params = {
-            currentLetter: this.caLineItem.caLetter,
-            fromState: this.$state.current.name
-        }
-        this.$state.go('app.correctiveaction.cataskplan', params);
+        this.saveData().then(data => {
+            let params = {
+                currentLetter: this.caLineItem.caLetter,
+                fromState: this.$state.current.name
+            }
+            this.$state.go('app.correctiveaction.cataskplan', params);
+        });
     }
 
     getDefaultContacts() {
@@ -1133,6 +1149,101 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.caRecord.correctPk = caRecord.correctPk
         super.setHeaderInfo(this.caRecord, this.parentScope);
     }
+
+    // showStandardText() {
+    //     this.standardTextGridConfig = this.geStandardTextGridConfig();
+    //     let params = {
+    //         businessUnit : this.userData.businessUnit,
+    //         caType : this.caIdentificationData.caTypes.type,
+    //         useCaToStdText : this.caIdentificationData.caTypes.useCaToStdText
+    //     }
+    //     this.caDiscrepancyService.getStandardText(params)
+    //         .then(data => {
+    //             $log.info('Received: ', data);
+    //             if (data.message) {
+    //                 this.$state.go('error', { data: data.message });
+    //             }else{
+    //                 if(data.standardTexts){
+    //                     this.standardTextGridData = data.standardTexts;
+    //                 }
+    //                 else{
+    //                     this.standardTextGridData = []
+    //                 }
+    //                 // this.domain.setCAList(this.caListGridData);
+    //             }
+    //         });
+    //     angular.element('#standardTextSelect').modal('show');
+    // }
+
+    // geStandardTextGridConfig() {
+    //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+    //     gridConfig['columns'] = this.caCauseCorrectiveActionService.getStandardTextGridColumns(this.vari[0]);
+    //     gridConfig['onContentReady'] = (e) => {
+    //         $log.info('onContentReady', e);
+    //         e.component.selectRowsByIndexes(0);
+    //     }
+    //     gridConfig['paging'] = {
+    //         pageSize: 3
+    //     }
+    //     gridConfig['onSelectionChanged'] = (e) => {
+    //         $log.info('onSelectionChanged', e);
+    //         if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+    //             this.getStandardTextMemo(e.selectedRowsData[0]);
+    //         }
+    //     }
+    //     gridConfig['export'] = {
+    //         enabled: false
+    //     }
+    //     return gridConfig;
+    // }
+
+    // getStandardTextMemo(selectedRowData) {
+    //     $log.info('getStandardTextMemo()', angular.toJson(selectedRowData));
+    //     let standardTextMemoReqDto = {
+    //         moduleType: "CA",
+    //         rStatus: "A",
+    //         mtsn: selectedRowData.standMessMtsn,
+    //         businessUnit: this.userData.businessUnit
+    //     };
+    //     if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
+    //         this.caDiscrepancyService.getMemoText(standardTextMemoReqDto)
+    //             .then(data => {
+    //                 this.standardTextModalValue = data.text;
+    //             });
+    //     } else {
+    //         this.standardTextModalValue = '';
+    //     }
+
+    //     this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
+    // }
+
+    // appendStandardText() {
+    //     this.caLineItem.descriptionText = (this.caLineItem.descriptionText || '') + '\n' + (this.standardTextModalValue || '');
+    //     this.updateDiscrepancyText();
+
+    //     if (this.standardTextAttachSettings.attachmentGrp != 0) {
+    //         var copyAttachmentsDTO = {
+    //             copyFromAttachmentDTO: {},
+    //             copyToAttachmentDTO: {}
+    //         };
+
+    //         copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.standardTextAttachSettings.moduleType;
+    //         copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+    //         copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.standardTextAttachSettings.businessUnit;
+    //         copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.standardTextAttachSettings.attachmentGrp;
+
+    //         copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.discrepancyAttachSettings.moduleType;
+    //         copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+    //         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
+    //         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
+
+    //         this.dataService.copyAttachments(copyAttachmentsDTO)
+    //             .then(result => {
+    //                 this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
+    //                 this.caLineItem.isAttachmentRevised = 'T';
+    //             });
+    //     }
+    // }
 
     cleanup(eventType) {
         $log.info("cleanup eventType =" + eventType);
