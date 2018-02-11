@@ -117,7 +117,7 @@ public class CriteriaDAO extends BaseDAO{
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmPgrpToCrit.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("partGroup", partGroup));
-        detachedCr.add(Restrictions.eq("rStatus", "A"));
+        //detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -132,7 +132,7 @@ public class CriteriaDAO extends BaseDAO{
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmCommToCrit.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("commRefNum", commRefNum));
-        detachedCr.add(Restrictions.eq("rStatus", "A"));
+       // detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -147,7 +147,7 @@ public class CriteriaDAO extends BaseDAO{
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmProcessToCrit.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("processCode", processCode));
-        detachedCr.add(Restrictions.eq("rStatus", "A"));
+        //detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -162,7 +162,7 @@ public class CriteriaDAO extends BaseDAO{
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmAuditToCrit.class);
         detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
         detachedCr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
-        detachedCr.add(Restrictions.eq("rStatus", "A"));
+        //detachedCr.add(Restrictions.eq("rStatus", "A")); TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
         cr.add(Restrictions.in("businessUnit", businessUnitList));
