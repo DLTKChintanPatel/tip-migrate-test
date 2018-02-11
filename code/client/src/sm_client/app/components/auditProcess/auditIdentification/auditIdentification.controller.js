@@ -53,6 +53,8 @@ class AuditIdentificationController extends AuditProcessController {
             });
         }
 
+        this.loadAndPopulateCodesInDomain();
+        
         $scope.$on('tip:logout', (event) => {
             $log.info("auditident tip:logout");
             this.removeOrAddListeners(false);
@@ -238,6 +240,7 @@ class AuditIdentificationController extends AuditProcessController {
             }
             let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.lookUpUIElementById["4"].elementType = this.userData.restrictSupplier? "dropdown": "searchableinput"; //for Supplier
             this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);          
             this.applyMenuItemAccess();
             this.enableDisableFields();
@@ -350,6 +353,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.saveUILayout(auditType);
     }
     defaultUiFields() {
+         
         this.adminDrawerView = [
             {
                 id: 25, 
