@@ -3,79 +3,82 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 
 public class GDashboardUserWeb implements Serializable {
-	private long gDashboardUserWebPk;
-	private String loginid;
-	private String businessUnit;
-	private long itemId;
-	private long displayOrder;
-	private String emailOnAlertHigh;
-	private String emailOnAlertLow;
-	private String emailSent;
 
-        public GDashboardUserWeb() {
-        }        
-        
-	public long getGDashboardUserWebPk() {
-		return gDashboardUserWebPk;
-	}
+    private long gDBUserWebPk;
 
-	public void setGDashboardUserWebPk(long gDashboardUserWebPk) {
-		this.gDashboardUserWebPk = gDashboardUserWebPk;
-	}
+    private String loginid;
+    private String businessUnit;
+    private long itemId;
+    private long displayOrder;
+    private String emailOnAlertHigh;
+    private String emailOnAlertLow;
+    private String emailSent;
 
-	public String getLoginid() {
-		return loginid;
-	}
+    public GDashboardUserWeb() {
+        super();
+    }
 
-	public void setLoginid(String loginid) {
-		this.loginid = loginid;
-	}
+    public long getgDBUserWebPk() {
+        return gDBUserWebPk;
+    }
 
-	public String getBusinessUnit() {
-		return businessUnit;
-	}
+    public void setgDBUserWebPk(long gDBUserWebPk) {
+        this.gDBUserWebPk = gDBUserWebPk;
+    }
 
-	public void setBusinessUnit(String businessUnit) {
-		this.businessUnit = businessUnit;
-	}
+    public String getLoginid() {
+        return loginid;
+    }
 
-	public long getItemId() {
-		return itemId;
-	}
+    public void setLoginid(String loginid) {
+        this.loginid = loginid;
+    }
 
-	public void setItemId(long itemId) {
-		this.itemId = itemId;
-	}
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
 
-	public long getDisplayOrder() {
-		return displayOrder;
-	}
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
 
-	public void setDisplayOrder(long displayOrder) {
-		this.displayOrder = displayOrder;
-	}
+    public long getItemId() {
+        return itemId;
+    }
 
-	public String getEmailOnAlertHigh() {
-		return emailOnAlertHigh;
-	}
+    public void setItemId(long itemId) {
+        this.itemId = itemId;
+    }
 
-	public void setEmailOnAlertHigh(String emailOnAlertHigh) {
-		this.emailOnAlertHigh = emailOnAlertHigh;
-	}
+    public long getDisplayOrder() {
+        return displayOrder;
+    }
 
-	public String getEmailOnAlertLow() {
-		return emailOnAlertLow;
-	}
+    public void setDisplayOrder(long displayOrder) {
+        this.displayOrder = displayOrder;
+    }
 
-	public void setEmailOnAlertLow(String emailOnAlertLow) {
-		this.emailOnAlertLow = emailOnAlertLow;
-	}
+    public String getEmailOnAlertHigh() {
+        return emailOnAlertHigh;
+    }
 
-	public String getEmailSent() {
-		return emailSent;
-	}
+    public void setEmailOnAlertHigh(String emailOnAlertHigh) {
+        this.emailOnAlertHigh = emailOnAlertHigh;
+    }
 
-	public void setEmailSent(String emailSent) {
-		this.emailSent = emailSent;
-	}
+    public String getEmailOnAlertLow() {
+        return emailOnAlertLow;
+    }
+
+    public void setEmailOnAlertLow(String emailOnAlertLow) {
+        this.emailOnAlertLow = emailOnAlertLow;
+    }
+
+    public String getEmailSent() {
+        return emailSent;
+    }
+
+    public void setEmailSent(String emailSent) {
+        this.emailSent = emailSent;
+    }
 }

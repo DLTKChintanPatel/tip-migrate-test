@@ -119,7 +119,7 @@ public class SchedulerService {
         LOGGER.debug("Process job at " + new Date(Calendar.getInstance().getTimeInMillis() + delay * 1000) + " for item id: " + request.getItemId());        
 
         try {
-            executeQuery(request.getgDashboardConfigWebPk());
+            //executeQuery(request.getgDashboardConfigWebPk());
         } catch (Exception e) {
             LOGGER.error("processJob: ", e);
         }
