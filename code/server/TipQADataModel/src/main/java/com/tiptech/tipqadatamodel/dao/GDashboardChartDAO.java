@@ -101,7 +101,10 @@ public class GDashboardChartDAO extends BaseDAO {
                     + "AND gc.rStatus = 'A'";
             Query query = session.createQuery(sql);
             query.setParameter("loginId", loginId);
-            response.addAll(query.list());
+            List<?> queryResult = query.list();
+            if (queryResult != null && queryResult.size() > 0) {
+                response.addAll(queryResult);
+            }
         }
         return response;
     }
