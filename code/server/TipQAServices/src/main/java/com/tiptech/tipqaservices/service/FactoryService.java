@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import java.util.ArrayList;
@@ -54,5 +55,13 @@ public class FactoryService {
             }
         }
         return factoryCodesString;
+    }
+    
+    public FactoryCodeListResponseDTO getFactoryCodesPerModule(FindFormFactoryCodeRequestDTO req) {
+        FactoryCodeListResponseDTO response = new FactoryCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GFactoryCode> factoryCodes = factoryDAO.getFactoryCodesPerModule(businessUnits, req);
+        response.setgFactoryCodesList(factoryCodes);
+        return response;
     }
 }

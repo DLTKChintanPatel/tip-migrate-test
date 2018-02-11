@@ -7,7 +7,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
@@ -98,6 +100,38 @@ public class ContractDAO extends BaseDAO {
         }
         
         return response;
+    }
+    
+    public List<GContract> getProjectCodesPerModule(List<String> businessUnit, FindFormProjectListRequestDTO req){
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GContract.class);
+        
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        if(!StringHelper.isNullorEmpty(req.getProject())){
+            cr.add(Restrictions.eq("project", req.getProject()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getContract())){
+            cr.add(Restrictions.eq("contract", req.getContract()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPriorityRating())){
+            cr.add(Restrictions.eq("priorityRating", req.getPriorityRating()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getDescription())){
+            cr.add(Restrictions.eq("projectDesc", req.getDescription()));
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
+            cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
+        }
+        
+        List<GContract> contractCodes = cr.list();
+        
+        return contractCodes;
     }
     
 }

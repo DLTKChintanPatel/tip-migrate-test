@@ -43,8 +43,17 @@ public class CorrectiveActionResponseDTO extends BaseDTO {
     private List<CaTaskPlan> caTaskPlan;
     private List<CalineCls> CaClosure;
     private List<String> subtierSuppliers;
+    private List<String> factoryCodes;
     private CaPwadmin caPwadmin;
 
+    public List<String> getFactoryCodes() {
+        return factoryCodes;
+    }
+
+    public void setFactoryCodes(List<String> factoryCodes) {
+        this.factoryCodes = factoryCodes;
+    }
+    
     public List<String> getSubtierSuppliers() {
         return subtierSuppliers;
     }

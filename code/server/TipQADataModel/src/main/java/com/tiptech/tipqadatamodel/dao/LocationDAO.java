@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -72,6 +73,26 @@ public class LocationDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(module)){
             cr.add(Restrictions.eq(StringHelper.formatAppliesTo(module), "T"));
+        }
+        
+        List<GLocationCodes> locationCodes = cr.list();
+        return locationCodes;     
+    }
+    public List<GLocationCodes> getLocationCodesPerModule(List<String> businessUnits, FindFormLocationCodeRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GLocationCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        if(!StringHelper.isNullorEmpty(req.getModuleType())){
+            cr.add(Restrictions.eq(StringHelper.formatAppliesTo(req.getModuleType()), "T"));
+        }
+        if(!StringHelper.isNullorEmpty(req.getLocationCode())){
+            cr.add(Restrictions.eq("locationCode", req.getLocationCode()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getDescription())){
+            cr.add(Restrictions.eq("locateCodeDesc", req.getDescription()));
         }
         
         List<GLocationCodes> locationCodes = cr.list();
