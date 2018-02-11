@@ -87,13 +87,6 @@ public class GDashboardChartDAO extends BaseDAO {
     public List<GDashboardChart> getInternalCharts(String loginId) {
         Session session = sessionFactory.getCurrentSession();
         List<GDashboardChart> response = new ArrayList();;
-//        Criteria cr = session.createCriteria(GDashboardChart.class);
-//        cr.add(
-//                Restrictions.and(
-//                        Restrictions.eq("rStatus", "A"),
-//                        Restrictions.eq("internalDashboard", "T")));
-//        List<GDashboardChart> response = cr.list();
-
         if (loginId != null) {
             String sql = "SELECT gc FROM GDashboardChart gc "
                     + "where gc.gDashboardChartPK in (select uc.itemId from GDashboardUserWeb uc "
@@ -101,7 +94,7 @@ public class GDashboardChartDAO extends BaseDAO {
                     + "AND gc.rStatus = 'A'";
             Query query = session.createQuery(sql);
             query.setParameter("loginId", loginId);
-            List<?> queryResult = query.list();
+            List<GDashboardChart> queryResult = query.list();
             if (queryResult != null && queryResult.size() > 0) {
                 response.addAll(queryResult);
             }
