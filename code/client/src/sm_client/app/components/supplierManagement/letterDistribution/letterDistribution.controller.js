@@ -182,7 +182,9 @@ class LetterDistributionController extends SupplierManagementController{
         this.limitRating = false;
         this.includeMonth = false;
         this.useSupplier = false;
-        this.setupType = "";
+        this.setupType = this.letterSetupTypeList.length > 0 ? this.letterSetupTypeList[0] : "";
+        this.siteCodeList = ['<ALL>'];
+        this.siteCode = '<ALL>';
         this.includeGraphic = true;
         this.reportOption = "supplier";
 
@@ -245,7 +247,10 @@ class LetterDistributionController extends SupplierManagementController{
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35.accessType == "V"){
+        if( !this.userData.menuAccessMap.SRfrmSRMonthlyLetter35){
+            this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+            this.$state.go('error', { data: this.warningMessage });
+        } else if(this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSRMonthlyLetter35.accessType == "V"){
             this.setScreenViewOnly();
         }
     }

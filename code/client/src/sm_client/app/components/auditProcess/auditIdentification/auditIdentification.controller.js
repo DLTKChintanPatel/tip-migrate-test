@@ -11,6 +11,8 @@ import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupF
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller' 
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller'
+import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller'
 
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
@@ -576,12 +578,13 @@ class AuditIdentificationController extends AuditProcessController {
             },   
             {
                 id: 12,
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PROGRAM_CODE",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "programCode",
+                ngClickEventName: "programFindForm",
             },   
             {
                 id: 13,
@@ -603,12 +606,13 @@ class AuditIdentificationController extends AuditProcessController {
             }, 
             {
                 id: 15,
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PROJECT",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "project",
+                ngClickEventName: "projectFindForm",
             },
             {
                 id: 16,
@@ -1699,6 +1703,30 @@ class AuditIdentificationController extends AuditProcessController {
                 this.setHeaderInfo(this.amRecord, this.parentScope);
             }
         })
+    }
+
+    //program find form
+    programFindForm(){
+        angular.element('#programQuery').modal('show');
+        openProgramFindForm(this);
+        
+    }
+
+    programFindFormGridClickOK(programRowData){
+        angular.element('#programQuery').modal('hide');
+        this.auditIdentificationData.amRecord.programCode = programRowData[0].programCode;
+    }
+
+    //project find form
+    projectFindForm(){
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this);
+        
+    }
+
+    projectFindFormGridClickOK(projectRowData){
+        angular.element('#projectQuery').modal('hide');
+        this.auditIdentificationData.amRecord.project = projectRowData[0].project;
     }
 
 

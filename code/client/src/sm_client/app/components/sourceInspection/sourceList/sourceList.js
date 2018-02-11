@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import sourceListComponent from './sourceList.component';
 import sourceListService from './sourceList.svc';
+import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
 
 let sourceList = angular.module('sourceList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','ponumberfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

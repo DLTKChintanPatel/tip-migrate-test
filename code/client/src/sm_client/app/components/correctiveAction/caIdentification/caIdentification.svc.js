@@ -22,6 +22,10 @@ class caIdentificationService {
         return this.dataService.getLocationCodeList(params).then(result => result.data);
     }
 
+    getCaFactoryCodes(params){
+        return this.dataService.getCaFactoryCodes(params).then(result => result.data)
+    }
+
     static factory(dataService) {
         return new caIdentificationService(dataService);
     }
