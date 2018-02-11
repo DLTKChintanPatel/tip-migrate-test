@@ -14,7 +14,8 @@ class AuditListController extends AuditProcessController {
         this.gridConfig = null;
         this.auditListService = auditListService;
         this.fromState = $stateParams.fromState;
-        this.qyeryButton = (this.userData.restrictSupplier == null ? true : false);
+        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+        this.qyeryButton = false;
         var self = this;
         this.parentScope = $scope.$parent.$parent.vm;
         this.parent = AuditProcessController;
@@ -208,7 +209,23 @@ class AuditListController extends AuditProcessController {
             self.domain.setAuditListState(e.component.state());
         }*/
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);
-        this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        this.gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+            if ( !self.internalUser ) {
+                let mr = {
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        hint: self.vari[0].REFRESH,
+                        icon: "refresh",
+                        onClick: function (e) {
+                            self.refreshData();
+                        }
+                    }
+                };
+                e.toolbarOptions.items.push(mr);
+            }
+        }
 
        // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
 
@@ -218,6 +235,7 @@ class AuditListController extends AuditProcessController {
 
     loadAuditList(params) {
         this.domain.currentAuditRecordIndex = 0;
+        this.domain.lastQuery = params;
         this.dataService.queryAuditList(params)
             .then(data => {
                 $log.info('loadAuditList Received: ', data);
@@ -242,6 +260,12 @@ class AuditListController extends AuditProcessController {
                 }
                 $log.info('RESULTS: ', this.auditListGridData);
             });
+    }
+
+    refreshData() {
+        if ( this.domain.lastQuery ) {
+            this.loadAuditList(this.domain.lastQuery);
+        }
     }
 
     reloadGridData(){
