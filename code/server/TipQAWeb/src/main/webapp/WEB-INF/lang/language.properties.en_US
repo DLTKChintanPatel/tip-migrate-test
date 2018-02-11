@@ -1711,3 +1711,4 @@ SM = Supplier Master
 SN_END_MATCH_EXPECTED = Ending Serial Number does not match expected value of %1%
 SN_START_MATCH_PATTERN = Starting Serial does not match pattern
 SN_END_MATCH_PATTERN = Ending Serial does not match pattern
+CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = The CA type, CA Revision and the Supplier information are all required. One or more of the required fields are blank.
