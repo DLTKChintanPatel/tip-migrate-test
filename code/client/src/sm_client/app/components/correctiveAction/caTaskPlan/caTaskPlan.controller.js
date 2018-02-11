@@ -373,9 +373,11 @@ class CaTaskPlanController extends CorrectiveActionController {
 
         clickComplete() {
             let row = this.getSelectedRow();
-            row.isTaskCompleting = !row.dateVerified? true : false;
-            row.isTaskReopening = row.dateVerified? true : false;
-            this.saveTaskPlans();
+            if(row && row.assignTo == this.userData.loginId){
+                row.isTaskCompleting = !row.dateVerified? true : false;
+                row.isTaskReopening = row.dateVerified? true : false;
+                this.saveTaskPlans();
+            }
         }
 
         dateToString(){
