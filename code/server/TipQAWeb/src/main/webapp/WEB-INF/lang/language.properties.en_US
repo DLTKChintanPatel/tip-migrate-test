@@ -789,6 +789,7 @@ ENTER_CA_CODE_WARN = Please enter a Corrective Action Code in letter
 CHECK_RCA_VERIFIED_WARN  = Please mark the 'RCA Defined' checkbox in letter
 CHECK_CA_VERIFIED_WARN  = Please mark the 'CA Verified' checkbox in letter
 INSERT_TASK_PLAN_WARN = Please enter a valid Task Plan for line item which requires detailed task planning.
+ROOT_TEXT = Root Text
 
 #caFollowup.html
 CORRECTIVE_ACTION_EFFECTIVITY = Corrective Action Description
