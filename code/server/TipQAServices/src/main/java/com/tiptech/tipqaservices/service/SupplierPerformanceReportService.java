@@ -92,6 +92,8 @@ public class SupplierPerformanceReportService {
         JRBeanCollectionDataSource dataSource1 = new JRBeanCollectionDataSource(subReport1Data);
         JRBeanCollectionDataSource dataSource2 = new JRBeanCollectionDataSource(subReport1Data);
         JRBeanCollectionDataSource dataSource3 = new JRBeanCollectionDataSource(subReport1Data);
+        JRBeanCollectionDataSource dataSource4 = new JRBeanCollectionDataSource(subReport1Data);
+        JRBeanCollectionDataSource dataSource5 = new JRBeanCollectionDataSource(subReport1Data);
         
         Map parameters = new HashMap();
         byte dearr[] = reportDto.getCompanyLogo();
@@ -104,6 +106,8 @@ public class SupplierPerformanceReportService {
         parameters.put("reportTitle", reportDto.getReportTitle());
         parameters.put("introduction", reportDto.getIntroduction());
         parameters.put("blendedRatingDataSubreport1", dataSource1);
+        parameters.put("monthlyRatingHistoryDataSubreport4", dataSource4);
+        parameters.put("yearMonthRangeDataSubreport5", dataSource5);
         parameters.put("deliveryPerformanceDataSubreport2", dataSource2);
         parameters.put("qualityPerformanceDataSubreport3", dataSource3);
         try {
