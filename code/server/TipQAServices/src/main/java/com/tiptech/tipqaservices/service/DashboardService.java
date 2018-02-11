@@ -23,7 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
-import com.tiptech.tipqadatamodel.domain.UserChart;
+import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
@@ -182,15 +182,15 @@ public class DashboardService {
         gDashboardChartDAO.assignChart(chart);
     }
 
-    public boolean addChartToDashboard(String loginId, DashboardQueryDTO request) {
+    public boolean addChartToDashboard(String loginId, String businessUnit, DashboardQueryDTO request) {
         Long result = 0L;
         if ("INTERNAL".equalsIgnoreCase(request.getUserType())) {
-            UserChart userChart = new UserChart();
-            userChart.setChartId(request.getChartId());
-            userChart.setLoginId(loginId);
-            userChart.setDateCreated(utilDao.getDBCurrentDate());
+            GDashboardUserWeb userChart = new GDashboardUserWeb();
+            userChart.setItemId(request.getChartId());
+            userChart.setLoginid(loginId);
+            userChart.setBusinessUnit(businessUnit);
             try {
-            result = gDashboardChartDAO.addChartMapping(userChart);
+               result = gDashboardChartDAO.addChartMapping(userChart);
             } catch (Exception e) {
                 LOGGER.error("ërror saving", e);
             }
@@ -200,23 +200,6 @@ public class DashboardService {
 
     public boolean removeChartFromDashboard(String loginId, DashboardQueryDTO request){
         return gDashboardChartDAO.removeFromUserChart(userInfo.getLoginId(), request.getChartId());
-
-//        if ("INTERNAL".equalsIgnoreCase(request.getUserType())) {
-//            return gDashboardChartDAO.removeChartFromDashboard(
-//                    userInfo.getLoginId(),
-//                    request.getChartId(),
-//                    false,
-//                    true);
-//
-//        } else if ("SUPPLIER".equalsIgnoreCase(request.getUserType())) {
-//            return gDashboardChartDAO.removeChartFromDashboard(
-//                    userInfo.getLoginId(),
-//                    request.getChartId(),
-//                    true,
-//                    false);
-//        } else {
-//            return gDashboardChartDAO.removeFromUserChart(userInfo.getLoginId(), request.getChartId());
-//        }
     }
 
     public List<Map<String, Object>> formatChartData(List<GDashboardValueWeb> values) {
@@ -388,19 +371,11 @@ public class DashboardService {
     }
 
     public boolean saveQuery(String loginId, String businessUnit, String masterBusinessUnit, DashboardQueryDTO query) {
-        Long gDashboardConfigWebPK = gDashboardConfigWebDAO.saveQuery(loginId, query);
-        if (gDashboardConfigWebPK < 1) {
-            return false;
-        }
-        //TODO Bad patch to reduce count of PK by 1. We are getting 1 increased PK Value.
-        return schedulerService.executeQuery(gDashboardConfigWebPK + 1, businessUnit, masterBusinessUnit);
+        return (gDashboardConfigWebDAO.saveQuery(loginId, query) > 0);
     }
 
     public boolean updateQuery(DashboardQueryDTO query, long getgDashboardConfigWebPk, String BU, String MBU) {
-        if(gDashboardConfigWebDAO.updateUserQuery(query, userInfo.getLoginId(), getgDashboardConfigWebPk)){
-            return schedulerService.executeQuery(getgDashboardConfigWebPk, BU, MBU);
-        }
-        return false;
+        return gDashboardConfigWebDAO.updateUserQuery(query, userInfo.getLoginId(), getgDashboardConfigWebPk);
     }
 
     public boolean disableChart(Long chartId) {
@@ -450,7 +425,7 @@ public class DashboardService {
         return response;
     }
 
-    public QueryOptionsDTO processQuery(String busUnit, String queryType, String conditions) {
+    public QueryOptionsDTO processQuery(String queryType, String conditions) {
         logger.debug("conditions: " + conditions);
         List<String> joins = new ArrayList();
         List<String> criteria = new ArrayList();

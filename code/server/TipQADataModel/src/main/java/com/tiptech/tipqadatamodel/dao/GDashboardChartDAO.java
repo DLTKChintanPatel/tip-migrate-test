@@ -11,7 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
-import com.tiptech.tipqadatamodel.domain.UserChart;
+import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import java.util.ArrayList;
@@ -96,7 +96,7 @@ public class GDashboardChartDAO extends BaseDAO {
 
         if (loginId != null) {
             String sql = "SELECT gc FROM GDashboardChart gc "
-                    + "where gc.gDashboardChartPK in (select uc.chartId from UserChart uc "
+                    + "where gc.gDashboardChartPK in (select uc.itemId from GDashboardUserWeb uc "
                     + "where uc.loginId = :loginId) "
                     + "AND gc.rStatus = 'A'";
             Query query = session.createQuery(sql);
@@ -218,13 +218,13 @@ public class GDashboardChartDAO extends BaseDAO {
         return cr.list();
     }
 
-    public Long addChartMapping(UserChart userChart) {
+    public Long addChartMapping(GDashboardUserWeb userChart) {
         return (Long)sessionFactory.getCurrentSession().save(userChart);
     }
 
     public boolean removeFromUserChart(String loginId, Long chartId) {
         Session session = sessionFactory.getCurrentSession();
-        Query query = session.createQuery("DELETE FROM UserChart uc WHERE uc.loginId=:loginId AND chartId=:chartId");
+        Query query = session.createQuery("DELETE FROM GDashboardUserWeb uc WHERE uc.loginId=:loginId AND itemID =:chartId");
         query.setParameter("loginId", loginId);
         query.setParameter("chartId", chartId);
         return query.executeUpdate() > 0;

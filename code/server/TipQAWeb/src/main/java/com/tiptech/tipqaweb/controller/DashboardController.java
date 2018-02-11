@@ -6,27 +6,19 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.beust.jcommander.internal.Lists;
-import com.beust.jcommander.internal.Maps;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
-import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqaservices.service.DashboardService;
-import com.tiptech.tipqaservices.service.SchedulerService;
+//import com.tiptech.tipqaservices.service.SchedulerService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,8 +38,8 @@ public class DashboardController {
 
     public DashboardController(){ }
 
-    @Autowired
-    private ServletContext context;
+//    @Autowired
+//    private ServletContext context;
 
     @Autowired
     private DashboardService dashboardService;
@@ -55,8 +47,8 @@ public class DashboardController {
     @Autowired
     private UserInfo userInfo;
 
-    @Autowired
-    private SchedulerService schedulerService;
+//    @Autowired
+//    private SchedulerService schedulerService;
 
     @Autowired
     QueryDAO queryDAO;
@@ -144,7 +136,7 @@ public class DashboardController {
 
     @RequestMapping(value = "/dashboard/addChartToDashboard", method = RequestMethod.PUT)
     public @ResponseBody boolean addChartToDashboard(@RequestBody DashboardQueryDTO request) {
-        return dashboardService.addChartToDashboard(userInfo.getLoginId(), request);
+        return dashboardService.addChartToDashboard(userInfo.getLoginId(), userInfo.getBusinessUnit(), request);
     }
 
     @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)

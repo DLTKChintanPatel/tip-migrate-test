@@ -3,37 +3,40 @@ package com.tiptech.tipqadatamodel.domain;
 import java.io.Serializable;
 
 public class GDashboardUserWeb implements Serializable {
-	private long gDashboardUserWebPK;
-	private String loginId;
-	private String buisnessUnit;
+	private long gDashboardUserWebPk;
+	private String loginid;
+	private String businessUnit;
 	private long itemId;
 	private long displayOrder;
 	private String emailOnAlertHigh;
 	private String emailOnAlertLow;
 	private String emailSent;
 
-	public long getgDashboardUserWebPK() {
-		return gDashboardUserWebPK;
+        public GDashboardUserWeb() {
+        }        
+        
+	public long getGDashboardUserWebPk() {
+		return gDashboardUserWebPk;
 	}
 
-	public void setgDashboardUserWebPK(long gDashboardUserWebPK) {
-		this.gDashboardUserWebPK = gDashboardUserWebPK;
+	public void setGDashboardUserWebPk(long gDashboardUserWebPk) {
+		this.gDashboardUserWebPk = gDashboardUserWebPk;
 	}
 
-	public String getLoginId() {
-		return loginId;
+	public String getLoginid() {
+		return loginid;
 	}
 
-	public void setLoginId(String loginId) {
-		this.loginId = loginId;
+	public void setLoginid(String loginid) {
+		this.loginid = loginid;
 	}
 
-	public String getBuisnessUnit() {
-		return buisnessUnit;
+	public String getBusinessUnit() {
+		return businessUnit;
 	}
 
-	public void setBuisnessUnit(String buisnessUnit) {
-		this.buisnessUnit = buisnessUnit;
+	public void setBusinessUnit(String businessUnit) {
+		this.businessUnit = businessUnit;
 	}
 
 	public long getItemId() {
