@@ -976,11 +976,11 @@ class CaIdentificationController extends CorrectiveActionController {
             this.lookUpUIElementById["siteCode"].isVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
         }
         if(this.caRecord.modLinkFrom == "AM"){
-            this.lookUpUIElementById["caSupplier"].isReadOnly = true
-            this.lookUpUIElementById["siteCode"].isReadOnly = true
-            this.lookUpUIElementById["caPo"].isReadOnly = this.lookUpUIElementById["caPo"].isVisible == true? true: false;
-            this.lookUpUIElementById["caLn"].isReadOnly = this.lookUpUIElementById["caLn"].isVisible == true? true: false;
-            this.lookUpUIElementById["releaseNum"].isReadOnly = this.lookUpUIElementById["releaseNum"].isVisible == true? true: false;
+            this.lookUpUIElementById["caSupplier"].isReadOnly = (this.caRecord.caSupplier)? true: false;
+            this.lookUpUIElementById["siteCode"].isReadOnly =  (this.caRecord.siteCode)? true: false;
+            this.lookUpUIElementById["caPo"].isReadOnly = (this.caRecord.caPo)? true: false;
+            this.lookUpUIElementById["caLn"].isReadOnly = (this.caRecord.caLn)? true: false;
+            this.lookUpUIElementById["releaseNum"].isReadOnly = (this.caRecord.releaseNum)? true: false;
         }
     }
 
