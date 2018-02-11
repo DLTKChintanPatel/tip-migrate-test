@@ -69,6 +69,7 @@ class NcListController extends NonconformanceController {
     }
 
     listGetGridConfig() {
+        var self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.ncListService.getListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -150,9 +151,23 @@ class NcListController extends NonconformanceController {
             $log.info('onInitNewRow', e);
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.ncListGridContainer, this.ncListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.ncListGridContainer, this.ncListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);  
-        // gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
-       
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, this, this.ncListGridContainer, this.ncListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+            if ( !self.internalUserOrAdmin ) {
+                let mr = {
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        hint: self.vari[0].REFRESH,
+                        icon: "refresh",
+                        onClick: function (e) {
+                            self.refreshData();
+                        }
+                    }
+                };
+                e.toolbarOptions.items.push(mr);
+            }  
+        }
         return gridConfig;
     }
 
@@ -197,10 +212,10 @@ class NcListController extends NonconformanceController {
                     break;
             }
         }
-        return gridConfig;
     }
 
     loadNcListGrid(params) {
+        this.domain.lastQuery = params;
         this.ncListGridData = this.dataService.queryNcList(params)
             .then(data => {
                 $log.info('Received: ', data);
@@ -213,6 +228,12 @@ class NcListController extends NonconformanceController {
                 }
                 $log.info('RESULTS: ', data);
             });
+    }
+
+    refreshData() {
+        if ( this.domain.lastQuery ) {
+            this.loadNcListGrid(this.domain.lastQuery);
+        }
     }
 
     getNc(rowData) {
