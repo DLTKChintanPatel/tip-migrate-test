@@ -514,26 +514,6 @@ class AuditProcessController extends ComponentController {
         }
 
     }
-
-
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        if (dateObj) {
-            let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
-            return frmtDate;
-        } else {
-            return null;
-        }
-    }
-
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
-    }
-
-
 }
 
 export default AuditProcessController;

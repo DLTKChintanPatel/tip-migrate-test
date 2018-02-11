@@ -529,14 +529,6 @@ class AuditSchedulingQueryController extends AuditProcessController {
         }
 
     }
-
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
-    }
-
 }
 
 export default AuditSchedulingQueryController;

@@ -614,23 +614,6 @@ class SmGeneralController extends SupplierMasterController {
     
         
     }   
-    
-    dateToFrmtDate(dateObj) {
-        if(dateObj){
-            let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-            return frmtDate;
-        }else{
-            return null;
-        }
-    }
-    
-            
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
-    }
-    
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){

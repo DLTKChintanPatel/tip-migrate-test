@@ -1205,27 +1205,10 @@ class NcIdentificationController extends NonconformanceController {
         this.updateSiteCode();
     }
 
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
-    }
-
     getCurrentDate(){
         let currentDate = new Date();
         return currentDate;
     }
-
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
-    }
-
-    // navigateToIdentification(params) {
-    //     this.$state.go('app.auditprocess.auditidentification', params);
-    // }
 
     lookUpPO() {
         console.log('ngblur');

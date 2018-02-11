@@ -529,16 +529,6 @@ class SmPartStatusController extends SupplierMasterController {
         return true;
     }
 
-    dateToFrmtDate(dateObj) {
-        if (dateObj) {
-            let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
-            return frmtDate;
-        } else {
-            return null;
-        }
-    }
-
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
