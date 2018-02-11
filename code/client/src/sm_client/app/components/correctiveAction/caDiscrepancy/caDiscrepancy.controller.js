@@ -1267,7 +1267,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             moduleType: "CA",
             rStatus: "A",
             mtsn: selectedRowData.standMessMtsn,
-            businessUnit: this.userData.businessUnit
+            businessUnit: selectedRowData.businessUnit
         };
         if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
             this.caDiscrepancyService.getMemoText(standardTextMemoReqDto)
@@ -1277,7 +1277,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         } else {
             this.standardTextModalValue = '';
         }
-
+        this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 

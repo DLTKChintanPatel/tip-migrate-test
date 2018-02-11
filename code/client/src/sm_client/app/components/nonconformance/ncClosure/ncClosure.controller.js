@@ -1178,7 +1178,7 @@ class ncClosureController extends NonconformanceController {
         } else {
             this.standardClosureModalValue = '';
         }
-
+        this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit
         this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 

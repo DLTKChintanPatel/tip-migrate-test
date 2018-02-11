@@ -1932,7 +1932,7 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.standardDispoModalValue = '';
         }
-
+        this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit
         this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 

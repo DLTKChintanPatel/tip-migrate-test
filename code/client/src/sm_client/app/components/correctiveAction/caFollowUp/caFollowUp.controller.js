@@ -438,6 +438,7 @@ class CaFollowUpController extends CorrectiveActionController {
         // if(this.validateRequiredField()){
 
             let coRecordParams = angular.copy(this.caRecord);
+            coRecordParams.dateIdentified = coRecordParams.dateIdentified ? this.dateToFrmtDate(coRecordParams.dateIdentified): null
             coRecordParams.caFlwActionDue = coRecordParams.caFlwActionDue? this.dateToFrmtDate(coRecordParams.caFlwActionDue) : $('#caFlwActionDue').val()? $('#caFlwActionDue').val() : null;
             coRecordParams.caDateEff = coRecordParams.caDateEff? this.dateToFrmtDate(coRecordParams.caDateEff) : $('#caDateEff').val()? $('#caDateEff').val() : null;
             coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate(coRecordParams.caDateReq) : null;
@@ -953,7 +954,7 @@ class CaFollowUpController extends CorrectiveActionController {
         } else {
             this.standardTextModalValue = '';
         }
-
+        this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
@@ -980,7 +981,7 @@ class CaFollowUpController extends CorrectiveActionController {
             this.dataService.copyAttachments(copyAttachmentsDTO)
                 .then(result => {
                     this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result.data;
-                    this.caRecord.isFollowupTextRevised = 'T';
+                    this.caRecord.isFollowupAttachmentRevised = 'T';
                 });
         }
     }

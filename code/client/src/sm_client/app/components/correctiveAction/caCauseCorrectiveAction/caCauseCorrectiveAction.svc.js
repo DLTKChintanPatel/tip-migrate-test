@@ -14,6 +14,10 @@ class caCauseCorrectiveActionService {
         return this.dataService.saveCauseCorrectiveAction(request).then(result => result.data);
     }
 
+    getStandardText(request){
+        return this.dataService.getStandardText(request).then(result => result.data);
+    }
+
     getStandardTextGridColumns(lang) {
         let columns = [
             {            
