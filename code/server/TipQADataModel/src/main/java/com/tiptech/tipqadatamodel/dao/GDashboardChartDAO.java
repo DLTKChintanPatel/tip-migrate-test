@@ -87,7 +87,7 @@ public class GDashboardChartDAO extends BaseDAO {
     public List<GDashboardChart> getInternalCharts(String loginid) {
         Session session = sessionFactory.getCurrentSession();
         List<GDashboardChart> response = new ArrayList();;
-        if (loginId != null) {
+        if (loginid != null) {
             String sql = "SELECT gc FROM GDashboardChart gc "
                     + "where gc.gDashboardChartPK in (select uc.itemId from GDashboardUserWeb uc "
                     + "where uc.loginid = :loginid) "
