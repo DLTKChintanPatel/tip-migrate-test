@@ -218,10 +218,19 @@ public class CriteriaDAO extends BaseDAO{
 
         List<RiCriteria> response =  new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT * \n");
+        sql.append(" SELECT * \n");
         sql.append(" FROM RI_CRITERIA \n");
-        sql.append(" WHERE ( \n");
+        sql.append(" WHERE \n");
         
+        //
+        sql.append(" BUSINESS_UNIT IN (:businessUnits) ");
+        sql.append(" AND (RI_CRITERIA.CRIT_STATUS = 'T') ");
+        sql.append(" AND (RI_CRITERIA.SOURCE_INSP = 'A') ");
+        //
+        if(!isNullorEmpty(partNumber)) {
+             sql.append(" AND (RI_CRITERIA.PART_NUMBER = :partNumber) ");
+        }
+        /**
         if(!isNull(partNumber)){
             sql.append(" (RI_CRITERIA.PART_NUMBER = :partNumber) OR ");
         }
@@ -229,7 +238,12 @@ public class CriteriaDAO extends BaseDAO{
             sql.append("( ");
         }
         sql.append(" (RI_CRITERIA.PART_NUMBER IS NULL)  OR  (RI_CRITERIA.PART_NUMBER = ''))) AND");
-        
+        */
+        if(!isNullorEmpty(partRevision)) {
+            //if("F".equals(ignorePartRev)){  NEED TO WORK WITH ANAND
+            sql.append(" AND (RI_CRITERIA.PART_REVISION = :partRevision) ");
+        }
+        /**
         if("F".equals(ignorePartRev)){ 
             sql.append(" ((RI_CRITERIA.PART_REVISION = :partRevision) OR ");
         }
@@ -237,7 +251,11 @@ public class CriteriaDAO extends BaseDAO{
             sql.append("( ");
         }
         sql.append(" (RI_CRITERIA.PART_REVISION IS NULL)  OR  (RI_CRITERIA.PART_REVISION = '')) AND");
-        
+        */
+         if(!isNullorEmpty(supplier)){
+            sql.append(" AND (RI_CRITERIA.SUPPLIER = :supplier) ");
+        }
+        /*
         if(!isNullorEmpty(supplier)){
             sql.append(" ((RI_CRITERIA.SUPPLIER = :supplier) OR");
         }
@@ -245,7 +263,11 @@ public class CriteriaDAO extends BaseDAO{
             sql.append("( ");
         }
         sql.append(" (RI_CRITERIA.SUPPLIER IS NULL) OR (RI_CRITERIA.SUPPLIER = '')) AND");
-
+*/
+        if(!isNullorEmpty(siteCode)){
+            sql.append(" AND (RI_CRITERIA.SITE_CODE = :siteCode) ");
+        }
+        /*
         if(!isNullorEmpty(siteCode)){
             sql.append(" ((RI_CRITERIA.SITE_CODE = :siteCode) OR ");
         }
@@ -253,7 +275,12 @@ public class CriteriaDAO extends BaseDAO{
             sql.append("( ");
         }
         sql.append(" (RI_CRITERIA.SITE_CODE IS NULL)  OR  (RI_CRITERIA.SITE_CODE = '')) AND");
-
+*/
+        
+        if(!isNullorEmpty(poNumber)){
+            sql.append(" AND (RI_CRITERIA.PO_NUMBER = :poNumber) ");
+        }
+        /*
         if(!isNull(poNumber)){
             sql.append(" ((RI_CRITERIA.PO_NUMBER = :poNumber) OR ");
         }
@@ -261,18 +288,22 @@ public class CriteriaDAO extends BaseDAO{
             sql.append("( ");
         }
         sql.append(" (RI_CRITERIA.PO_NUMBER IS NULL)  OR  (RI_CRITERIA.PO_NUMBER = '')) AND");
+        */
         
-        if(!isNull(poLine)){
-            sql.append(" ((RI_CRITERIA.PO_LINE = :poLine) OR ");
+        if(poLine >= 0L){ //TODO: Check with Anand as to if the value can be >0
+            sql.append(" AND (RI_CRITERIA.PO_LINE = :poLine) ");
         }
+        /*
         else{
             sql.append("( ");
         }
         sql.append(" (RI_CRITERIA.PO_LINE IS NULL)  OR  (RI_CRITERIA.PO_LINE = '')) ");
-        
+        */
+        /**
         sql.append(" AND (BUSINESS_UNIT = :businessUnits) ");
         sql.append(" AND (RI_CRITERIA.CRIT_STATUS = 'T') ");
         sql.append(" AND (RI_CRITERIA.SOURCE_INSP = 'A') ");
+        * */
 
         
         //Get current session and create query:
@@ -281,24 +312,24 @@ public class CriteriaDAO extends BaseDAO{
         query.addEntity(RiCriteria.class);
         //Add parameters in:
         query.setParameterList("businessUnits", businessUnits);
-//        query.setParameter("sourceInsp", "A");
-//        query.setParameter("critStatus", "T");
-        if("F".equals(ignorePartRev)){
+
+        if (!isNullorEmpty(partRevision)){
+        //if("F".equals(ignorePartRev)){ //tODO : ANAND, shouldnt we do a NOT here ??
             query.setParameter("partRevision", partRevision);
         }
-        if(!isNullorEmpty(supplier)){
+        if (!isNullorEmpty(supplier)){
             query.setParameter("supplier", supplier);
         }
-        if(!isNullorEmpty(siteCode)){
+        if (!isNullorEmpty(siteCode)){
             query.setParameter("siteCode", siteCode);
         }
-        if(!isNullorEmpty(poNumber)){
+        if (!isNullorEmpty(poNumber)){
             query.setParameter("poNumber", poNumber);
         }
-        if(!isNull(poLine)){
+        if (poLine >= 0L){
             query.setParameter("poLine", poLine);
         }
-        if(!isNull(partNumber)){
+        if(!isNullorEmpty(partNumber)){
             query.setParameter("partNumber", partNumber);
         }
 
