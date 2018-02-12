@@ -131,8 +131,7 @@ public class AuditDAO extends BaseDAO{
     public List<String> getCaTypesBasedOnAmType(String amType, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmTypeCaTypeRel.class);
-        cr.setProjection(Projections.projectionList()
-          .add(Projections.property("caType")));
+        //cr.setProjection(Projections.projectionList().add(Projections.property("caType")));
         cr.add(Restrictions.eq("amType", amType));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<String> caTypes = cr.list();
