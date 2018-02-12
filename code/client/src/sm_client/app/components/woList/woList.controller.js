@@ -98,23 +98,24 @@ class WoListController extends ComponentController {
         });
         this.addChart = {};
 
-        this.userTypes = [
-            {
-                label: 'Supplier',
-                value: 'SUPPLIER'
-            },
-            {
-                label: 'Internal',
-                value: 'INTERNAL'
-            }
-        ];
+        // this.userTypes = [
+        //     {
+        //         label: 'Supplier',
+        //         value: 'SUPPLIER'
+        //     },
+        //     {
+        //         label: 'Internal',
+        //         value: 'INTERNAL'
+        //     }
+        // ];
 
-        this.currentUserType = 'INTERNAL';
+        this.currentUserType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
         this.scope = $scope;
 
         this.allChartsData = {};
         this.getAllCharts();
-        this.fetchDashboardPreferences();
+        this.fetchDashboardPreferences(this.currentUserType);
+//        this.onChangeOfUserType();
         // this.loadChartsData(this.currentUserType);
         // this.getAllChartsForUserType(this.currentUserType);
     }
@@ -268,8 +269,8 @@ class WoListController extends ComponentController {
     }
 
 
-    fetchDashboardPreferences() {
-        var userType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
+    fetchDashboardPreferences(userType) {
+//        var userType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
 
         // if (this.domain.allowDashboardConfig) {
         //     userType = "WEB_ADMIN";
@@ -280,7 +281,9 @@ class WoListController extends ComponentController {
             .getDashboardPreferences({
                 userType: userType
             })
-            .then(this.initDashboardView.bind(this));
+            .then(data => {
+                this.initDashboardView(data);
+            });
     }
 
     initDashboardView(dashboardPrefs) {
