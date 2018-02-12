@@ -939,7 +939,7 @@ class AuditIdentificationController extends AuditProcessController {
                 }
 
                 this.lookUpUIElementById["13"].isReadOnly = true;
-                if(this.amTypeData.allowDateInspEdit == "T"){
+                if(this.amTypeData.alwDateInspEdit == "T"){
                     this.lookUpUIElementById["13"].isReadOnly = false;
                 }
 
