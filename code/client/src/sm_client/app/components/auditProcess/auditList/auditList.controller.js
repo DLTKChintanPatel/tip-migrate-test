@@ -22,18 +22,11 @@ class AuditListController extends AuditProcessController {
         this.auditListGridData = [];
         this.firstLoad = true;
         
-        if(this.domain.getAuditList()){
-            this.mapSource = new DevExpress.data.DataSource({
-                store: this.domain.getAuditList(),
-                paginate: false
-            });
-        }
-        else{
-            this.mapSource = new DevExpress.data.DataSource({
+        this.mapSource = new DevExpress.data.DataSource({
                 store: this.auditListGridData,
                 paginate: false
             });
-        }
+        
 
         if (this.vari) {
             this.activate(self);
@@ -54,9 +47,9 @@ class AuditListController extends AuditProcessController {
             ctx: this
         };
 
-        if(this.domain.auditResults && this.domain.auditResults.length > 0){
-            this.auditListGridData = this.domain.auditResults
+        if ( this.domain.lastQuery ) {
             this.queryArg.autoLoad = false;
+            this.refreshData();
         }
         
         $scope.$on('tip:logout', (event) => {
