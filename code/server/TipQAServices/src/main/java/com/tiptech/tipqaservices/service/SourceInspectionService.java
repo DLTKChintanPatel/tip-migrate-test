@@ -1166,7 +1166,7 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setMrpStatus("O");
             siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentDBDate());
 
-            List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(),
+            List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(), siInitiateRequestDTO.getSiteCode(),
                     siInitiateRequestDTO.getPartNumber(), siInitiateRequestDTO.getPoLine(),
                     siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPartRevision(),
                     riSetup.getIgnorePartRev());

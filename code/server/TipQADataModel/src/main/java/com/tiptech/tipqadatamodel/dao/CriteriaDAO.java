@@ -25,6 +25,7 @@ import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
@@ -213,25 +214,97 @@ public class CriteriaDAO extends BaseDAO{
         return siComnPgrpCrit;
     }
        
-    public List<RiCriteria> getSpecificCritForSourceInspection(List<String> businessUnits, String supplier, String partNumber, long poLine, String poNumber, String partRevision, String ignorePartRev){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiCriteria.class);
+    public List<RiCriteria> getSpecificCritForSourceInspection(List<String> businessUnits, String supplier, String siteCode,String partNumber, long poLine, String poNumber, String partRevision, String ignorePartRev){
+
+        List<RiCriteria> response =  new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT * \n");
+        sql.append(" FROM RI_CRITERIA \n");
+        sql.append(" WHERE ( \n");
         
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("supplier", supplier));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("critStatus", "A"));
-        cr.add(Restrictions.eq("sourceInsp", "T"));
-        cr.add(Restrictions.eq("poLine", poLine));
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        
-        if("F".equals(ignorePartRev)){
-         cr.add(Restrictions.eq("partRevision", partRevision));
+        if(!isNull(partNumber)){
+            sql.append(" (RI_CRITERIA.PART_NUMBER = :partNumber) OR ");
         }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (RI_CRITERIA.PART_NUMBER IS NULL)  OR  (RI_CRITERIA.PART_NUMBER = ''))) AND");
         
-        List<RiCriteria> siSuppRecord =  cr.list();
+        if("F".equals(ignorePartRev)){ 
+            sql.append(" ((RI_CRITERIA.PART_REVISION = :partRevision) OR ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (RI_CRITERIA.PART_REVISION IS NULL)  OR  (RI_CRITERIA.PART_REVISION = '')) AND");
         
-        return siSuppRecord;
+        if(!isNullorEmpty(supplier)){
+            sql.append(" ((RI_CRITERIA.SUPPLIER = :supplier) OR");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (RI_CRITERIA.SUPPLIER IS NULL) OR (RI_CRITERIA.SUPPLIER = '')) AND");
+
+        if(!isNullorEmpty(siteCode)){
+            sql.append(" ((RI_CRITERIA.SITE_CODE = :siteCode) OR ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (RI_CRITERIA.SITE_CODE IS NULL)  OR  (RI_CRITERIA.SITE_CODE = '')) AND");
+
+        if(!isNull(poNumber)){
+            sql.append(" ((RI_CRITERIA.PO_NUMBER = :poNumber) OR ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (RI_CRITERIA.PO_NUMBER IS NULL)  OR  (RI_CRITERIA.PO_NUMBER = '')) AND");
+        
+        if(!isNull(poLine)){
+            sql.append(" ((RI_CRITERIA.PO_LINE = :poLine) OR ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (RI_CRITERIA.PO_LINE IS NULL)  OR  (RI_CRITERIA.PO_LINE = '')) ");
+        
+        sql.append(" AND (BUSINESS_UNIT = :businessUnits) ");
+        sql.append(" AND (RI_CRITERIA.CRIT_STATUS = 'T') ");
+        sql.append(" AND (RI_CRITERIA.SOURCE_INSP = 'A') ");
+
+        
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(RiCriteria.class);
+        //Add parameters in:
+        query.setParameterList("businessUnits", businessUnits);
+//        query.setParameter("sourceInsp", "A");
+//        query.setParameter("critStatus", "T");
+        if("F".equals(ignorePartRev)){
+            query.setParameter("partRevision", partRevision);
+        }
+        if(!isNullorEmpty(supplier)){
+            query.setParameter("supplier", supplier);
+        }
+        if(!isNullorEmpty(siteCode)){
+            query.setParameter("siteCode", siteCode);
+        }
+        if(!isNullorEmpty(poNumber)){
+            query.setParameter("poNumber", poNumber);
+        }
+        if(!isNull(poLine)){
+            query.setParameter("poLine", poLine);
+        }
+        if(!isNull(partNumber)){
+            query.setParameter("partNumber", partNumber);
+        }
+
+        response = query.list();
+        
+       return response;
     }
     
     public List<AmCriteria> getSpecificCritForAudit(List<String> businessUnits, String supplier, String siteCode, String location, String auditType, List<String> partNumbers){
