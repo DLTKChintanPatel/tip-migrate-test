@@ -282,16 +282,6 @@ class SmStatusUpdateController extends SupplierMasterController {
         return rows[0];
     }
 
-    dateToFrmtDate(dateObj) {
-        if(dateObj){
-            let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-            return frmtDate;
-        }else{
-            return null;
-        }
-    }
-
     onStatusCodeChange(val){
         var dataGrid = getGridInstance(this.smSupplierStatusGridContainer);
         let self = this;

@@ -2,35 +2,35 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 
 class SmSurveyResultsController extends SupplierMasterController {
     constructor(smSurveyResultsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('smSurveyResults', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
-        
+
         this.stateParams = $stateParams;
         this.stateName = $state.current.name;
-        this.location =  $location;
+        this.location = $location;
         this.smSurveyResultsService = smSurveyResultsService;
         this.initUISortingOptions();
         if (!this.domain.accessMap.tsSurveyResults7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { data: this.warningMessage });  
+            this.$state.go('error', { data: this.warningMessage });
         } else if (this.domain.accessMap.tsSurveyResults7 == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
         }
-        if ( this.userData.restrictSupplier == null ) {
+        if (this.userData.restrictSupplier == null) {
             this.internalUser = true;
         } else {
             this.internalUser = false;
         }
         this.isSmViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
-        
-        this.activate();        
+
+        this.activate();
         this.loadSurveyResults();
 
         var self = this;
@@ -41,21 +41,21 @@ class SmSurveyResultsController extends SupplierMasterController {
 
         $scope.$on('SUPPLIER_CHANGED', (event) => {
             $log.info("SMSurveyResults SUPPLIER_CHANGED");
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
+            if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit) {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
                 self.domain.setSupplierReadOnly(false);
                 self.isSmViewOnly = !self.userCanEdit;
-                if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                if (self.domain.rwChange) {
+                    self.$state.go(self.stateName, {}, { reload: self.stateName });
                 }
             }
             self.loadSurveyResults();
         });
 
     }
-    
+
     activate() {
         super.activate();
         this.lookUp = {};
@@ -63,7 +63,7 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.smSurveyResultsData = this.domain.getDomainData();
         this.smPwadmin = this.domain.getSmPwadmin();
         this.initAttachmentBars();
-        this.loadUILayout();   
+        this.loadUILayout();
     }
 
     loadSurveyResults() {
@@ -74,40 +74,39 @@ class SmSurveyResultsController extends SupplierMasterController {
         if (this.domain.smRecords.smResults && curSite) {
             $log.info("supplier:" + this.domain.smRecords.smResults.supplier);
             let vendorSurveyRequestDTO = {
-                    businessUnit: curBU,
-                    siteCode: curSite,
-                    supplierNumber: curSup
+                businessUnit: curBU,
+                siteCode: curSite,
+                supplierNumber: curSup
             };
             this.dataService.getSurveyRecord(vendorSurveyRequestDTO)
                 .then(data => {
                     $log.info("loadSurveyResults: " + data);
-                    this.smRecord = data.data; 
+                    this.smRecord = data.data;
                     this.smRecord.isSmUpdating = "T";
                     this.smRecord.isSmCreating = "F";
-                    this.smRecord.isCommentsRevised = "F";  
-                    this.smRecord.isAttachmentRevised = "F";  
-                    this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;  
+                    this.smRecord.isCommentsRevised = "F";
+                    this.smRecord.isAttachmentRevised = "F";
+                    this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
                     this.loadMemoText();
                     this.formatDateForScreen();
-                    if(data.data.supplier==null){
+                    if (data.data.supplier == null) {
                         this.smRecord.isSmUpdating = "F";
                         this.smRecord.isSmCreating = "T";
-                        this.emptySiteInfo();                                    
+                        this.emptySiteInfo();
                     }
-                    if (this.isSmViewOnly)
-                    {
+                    if (this.isSmViewOnly) {
                         this.setScreenViewOnly();
                     }
                     this.updateViews();
-                });      
+                });
         } else {
             this.smRecord.isSmUpdating = "F";
             this.smRecord.isSmCreating = "T";
             this.emptySiteInfo();
-        }    
+        }
     }
 
-     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
             connectWith: '#SMSurveyResultsParentId .tipitem',
@@ -118,7 +117,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 }).join(', ');
             }
         }
-        
+
         this.sortableOptionsCriticalView = {
             connectWith: '#SMSurveyResultsParentId .tipitem',
             'ui-floating': true,
@@ -130,10 +129,10 @@ class SmSurveyResultsController extends SupplierMasterController {
         }
 
         this.sortableOptionsSMDrawer = {
-            disabled : true
+            disabled: true
         }
         this.sortableOptionsCriticalView = {
-            disabled : true
+            disabled: true
         }
     }
 
@@ -144,9 +143,9 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     defaultUiFields() {
         this.adminDrawerView = [
-                            
+
         ];
-        this.criticalView = [         
+        this.criticalView = [
             {
                 id: "surveyLast",
                 elementType: "date",
@@ -202,7 +201,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "sfollowDue"
-            },   
+            },
             {
                 id: "pcntMaxWeighted",
                 elementType: "input",
@@ -271,7 +270,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 maxlength: 10,
                 dataSourceName: "smRecord",
                 bindValue: "appClass"
-            }, 
+            },
             {
                 id: "certificationFlag",
                 elementType: "checkbox",
@@ -296,11 +295,11 @@ class SmSurveyResultsController extends SupplierMasterController {
                 width: "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
                 attachmentSettingsName: "commentsAttachSettings",
                 attachmentSaveEventName: "saveCommentsAttachments",
-                ngChangeEventName: "updateCommentsText" 
+                ngChangeEventName: "updateCommentsText"
             }
-            
+
         ];
-        
+
     }
 
     initAttachmentBars() {
@@ -319,9 +318,9 @@ class SmSurveyResultsController extends SupplierMasterController {
     }
 
     saveData() {
-        if(this.validateRequiredField()){
+        if (this.validateRequiredField()) {
             let smRecordParams = angular.copy(this.smRecord);
-            this.formatDateForDB(smRecordParams);   
+            this.formatDateForDB(smRecordParams);
             smRecordParams.siteCode = this.domain.getCurrentSiteCode();
             smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
             smRecordParams.businessUnit = this.domain.getSupplierBusinessUnit();
@@ -342,10 +341,10 @@ class SmSurveyResultsController extends SupplierMasterController {
                         this.eraseRedBorders();
                         this.assingViewDataSources(this.criticalView, this.adminDrawerView);
                     }
-                    this.smRecord.isCommentsRevised = "F";  
-                    this.smRecord.isAttachmentRevised = "F";  
+                    this.smRecord.isCommentsRevised = "F";
+                    this.smRecord.isAttachmentRevised = "F";
                 });
-        }else{
+        } else {
             this.drawRedBorders();
         }
     }
@@ -353,16 +352,16 @@ class SmSurveyResultsController extends SupplierMasterController {
     /**Validate required fields */
     validateRequiredField() {
         let isValid = true;
-        if(!this.domain.currentSiteCode) {
+        if (!this.domain.currentSiteCode) {
             isValid = false;
         }
-        if(this.lookUpUIElementById["certificationFlag"].isRequired && !this.smRecord.certificationFlag){
+        if (this.lookUpUIElementById["certificationFlag"].isRequired && !this.smRecord.certificationFlag) {
             isValid = false;
         }
-        if(!this.smRecord.skipLotUseSupplier){
+        if (!this.smRecord.skipLotUseSupplier) {
             isValid = false;
         }
-        if(!isValid){
+        if (!isValid) {
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
         }
@@ -373,13 +372,13 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     /**Draw red borders around required fields. */
     drawRedBorders() {
-        
-        if(this.lookUpUIElementById["certificationFlag"].isRequired && !this.smRecord.certificationFlag){
+
+        if (this.lookUpUIElementById["certificationFlag"].isRequired && !this.smRecord.certificationFlag) {
             this.lookUpUIElementById["certificationFlag"].drawRedBorder = true;
-        }else{
+        } else {
             this.lookUpUIElementById["certificationFlag"].drawRedBorder = false;
         }
-   }
+    }
 
 
     /**Draw red borders around required fields. */
@@ -388,138 +387,121 @@ class SmSurveyResultsController extends SupplierMasterController {
     }
 
     /** Load default UI layout. Layout saving feature is not available for this screen */
-    loadUILayout(){
+    loadUILayout() {
         this.defaultUiFields();
         this.assingViewDataSources(this.criticalView, this.adminDrawerView);
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        if (this.isSmViewOnly)
-        {
+        if (this.isSmViewOnly) {
             this.setScreenViewOnly();
         }
         this.applyMenuItemAccess();
     }
 
-    updateViews(){
+    updateViews() {
         $log.info('updateViews');
         this.assingViewDataSources(this.criticalView, this.adminDrawerView);
     }
 
-emptySiteInfo(){
+    emptySiteInfo() {
 
-            // SurveyResultsTab
-            this.smRecord.supplier = '';
-            this.smRecord.siteCode = '';
-            this.smRecord.businessUnit = '';
-            this.smRecord.GVendorSurveyPk = 0;
-            this.smRecord.surveyLast = null;
-            this.smRecord.surveyNext = null;
-            this.smRecord.surveyType = '';
-            this.smRecord.surveyReq = '';
-            this.smRecord.surveyBy = '';
-            this.smRecord.sfollowDue = null;
-            this.smRecord.sfollowDone = null;
-            this.smRecord.appClass = '';
-            this.smRecord.certificationFlag = 'F';
-            this.smRecord.amsn = 0;
-            this.smRecord.pcntMaxWeighted = 0;
-            this.smRecord.pcntPassed = 0;
-            this.smRecord.surveyMtsn = 0;
-            this.smRecord.attachmentGrp = 0;
-            this.smRecord.skipLotUseSupplier = 'F';
-            this.smRecord.isCommentsRevised = 'F';            
-        }
-    
-        setDefaultValues(){
-            this.smRecord.certificationFlag = 'F';
-            this.smRecord.attachmentGrp = 0;
-            this.smRecord.skipLotUseSupplier = 'F';
-
-            let srConfigurationReRequestDTO = {
-                businessUnit: this.userData.businessUnit,
-                srCategory: 'DEFAULT'
-                };
-            this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO)
-                    .then(data => {
-                        this.smRecord.defaultInternalContact1 = data.data.defaultInternalContact1; 
-                        this.smRecord.defaultInternalContact2 = data.data.defaultInternalContact2;    
-                    });      
-            this.setHeaderInfo(this.smRecord);    
-        }
-    
-        clearFields(){
-            this.emptySiteInfo();
-            this.setDefaultValues();
-            this.smRecord.isSmUpdating = "F";
-            this.smRecord.isSmCreating = "T";
-            this.smRecord.isCommentsRevised = "F";            
-        }
-    
-        loadMemoText(){
-            let userData = this.dataService.getUser().getUserData();
-            let memoRequestDto = {
-                moduleType: "G",
-                rStatus: "A",
-                mtsn: this.smRecord.surveyMtsn,
-                businessUnit: this.userData.businessUnit
-            };
-            if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.dataService.getMemo(memoRequestDto)
-                    .then(data => {
-                        this.smRecord.comments = data.data.text;
-                        $log.info("memo:" + data.data.text)
-                    });
-            } else {
-                this.smRecord.comments = '';
-            }
-        }
-    
-        saveCommentsAttachments(attachmentGrp) {
-            this.smRecord.attachmentGrp = attachmentGrp;
-            this.smRecord.isAttachmentRevised = 'T';
-        }
-    
-        updateCommentsText() {
-            console.log("updateCommentsText");
-            this.smRecord.isCommentsRevised = "T";
-            
-        }
-        
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
+        // SurveyResultsTab
+        this.smRecord.supplier = '';
+        this.smRecord.siteCode = '';
+        this.smRecord.businessUnit = '';
+        this.smRecord.GVendorSurveyPk = 0;
+        this.smRecord.surveyLast = null;
+        this.smRecord.surveyNext = null;
+        this.smRecord.surveyType = '';
+        this.smRecord.surveyReq = '';
+        this.smRecord.surveyBy = '';
+        this.smRecord.sfollowDue = null;
+        this.smRecord.sfollowDone = null;
+        this.smRecord.appClass = '';
+        this.smRecord.certificationFlag = 'F';
+        this.smRecord.amsn = 0;
+        this.smRecord.pcntMaxWeighted = 0;
+        this.smRecord.pcntPassed = 0;
+        this.smRecord.surveyMtsn = 0;
+        this.smRecord.attachmentGrp = 0;
+        this.smRecord.skipLotUseSupplier = 'F';
+        this.smRecord.isCommentsRevised = 'F';
     }
-    
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        if(dateObj){
-            let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-            return frmtDate;
-        }else{
-            return null;
+
+    setDefaultValues() {
+        this.smRecord.certificationFlag = 'F';
+        this.smRecord.attachmentGrp = 0;
+        this.smRecord.skipLotUseSupplier = 'F';
+
+        let srConfigurationReRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            srCategory: 'DEFAULT'
+        };
+        this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO)
+            .then(data => {
+                this.smRecord.defaultInternalContact1 = data.data.defaultInternalContact1;
+                this.smRecord.defaultInternalContact2 = data.data.defaultInternalContact2;
+            });
+        this.setHeaderInfo(this.smRecord);
+    }
+
+    clearFields() {
+        this.emptySiteInfo();
+        this.setDefaultValues();
+        this.smRecord.isSmUpdating = "F";
+        this.smRecord.isSmCreating = "T";
+        this.smRecord.isCommentsRevised = "F";
+    }
+
+    loadMemoText() {
+        let userData = this.dataService.getUser().getUserData();
+        let memoRequestDto = {
+            moduleType: "G",
+            rStatus: "A",
+            mtsn: this.smRecord.surveyMtsn,
+            businessUnit: this.userData.businessUnit
+        };
+        if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
+            this.dataService.getMemo(memoRequestDto)
+                .then(data => {
+                    this.smRecord.comments = data.data.text;
+                    $log.info("memo:" + data.data.text)
+                });
+        } else {
+            this.smRecord.comments = '';
         }
+    }
+
+    saveCommentsAttachments(attachmentGrp) {
+        this.smRecord.attachmentGrp = attachmentGrp;
+        this.smRecord.isAttachmentRevised = 'T';
+    }
+
+    updateCommentsText() {
+        console.log("updateCommentsText");
+        this.smRecord.isCommentsRevised = "T";
+
     }
 
     /** Convert all string date into javascript object to display in UI*/
-    formatDateForDB(smRecordParams){
-        smRecordParams.surveyLast = smRecordParams.surveyLast? this.dateToFrmtDate(smRecordParams.surveyLast) : null;
+    formatDateForDB(smRecordParams) {
+        smRecordParams.surveyLast = smRecordParams.surveyLast ? this.dateToFrmtDate(smRecordParams.surveyLast) : null;
         smRecordParams.surveyNext = smRecordParams.surveyNext ? this.dateToFrmtDate(smRecordParams.surveyNext) : null;
         smRecordParams.sfollowDue = smRecordParams.sfollowDue ? this.dateToFrmtDate(smRecordParams.sfollowDue) : null;
         smRecordParams.sfollowDone = smRecordParams.sfollowDone ? this.dateToFrmtDate(smRecordParams.sfollowDone) : null;
     }
 
-    formatDateForScreen(){
-        this.smRecord.surveyLast = this.smRecord.surveyLast? this.frmtDateToDate(this.smRecord.surveyLast) : null;
+    formatDateForScreen() {
+        this.smRecord.surveyLast = this.smRecord.surveyLast ? this.frmtDateToDate(this.smRecord.surveyLast) : null;
         this.smRecord.surveyNext = this.smRecord.surveyNext ? this.frmtDateToDate(this.smRecord.surveyNext) : null;
         this.smRecord.sfollowDue = this.smRecord.sfollowDue ? this.frmtDateToDate(this.smRecord.sfollowDue) : null;
-        this.smRecord.sfollowDone = this.smRecord.sfollowDone ? this.frmtDateToDate(this.smRecord.sfollowDone) : null;   
+        this.smRecord.sfollowDone = this.smRecord.sfollowDone ? this.frmtDateToDate(this.smRecord.sfollowDone) : null;
     }
 
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }
@@ -527,7 +509,7 @@ emptySiteInfo(){
     setScreenViewOnly() {
         this.isSmViewOnly = true;
         let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);   
-    }    
+        super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
 }
 export default SmSurveyResultsController;

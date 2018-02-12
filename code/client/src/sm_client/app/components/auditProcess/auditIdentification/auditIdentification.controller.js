@@ -767,7 +767,12 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     assignDataToElements(data){
-        data.amRecord.scheduledDate = data.amRecord.scheduledDate? ((typeof data.amRecord.scheduledDate) == "string"? this.frmtDateToDate(data.amRecord.scheduledDate) : this.dateToFrmtDate(data.amRecord.scheduledDate)) :data.amRecord.scheduledDate
+        data.amRecord.scheduledDate = data.amRecord.scheduledDate? ((typeof data.amRecord.scheduledDate) == "string"? this.frmtDateToDate(data.amRecord.scheduledDate) : this.dateToFrmtDate(data.amRecord.scheduledDate)) :data.amRecord.scheduledDate;
+        data.amRecord.dateApproved = data.amRecord.dateApproved? ((typeof data.amRecord.dateApproved) == "string"? this.frmtDateToDate(data.amRecord.dateApproved) : this.dateToFrmtDate(data.amRecord.dateApproved)) :data.amRecord.dateApproved;
+        data.amRecord.dateCompleted = data.amRecord.dateCompleted? ((typeof data.amRecord.dateCompleted) == "string"? this.frmtDateToDate(data.amRecord.dateCompleted) : this.dateToFrmtDate(data.amRecord.dateCompleted)) :data.amRecord.dateCompleted;
+        data.amRecord.dateStarted = data.amRecord.dateStarted? ((typeof data.amRecord.dateStarted) == "string"? this.frmtDateToDate(data.amRecord.dateStarted) : this.dateToFrmtDate(data.amRecord.dateStarted)) :data.amRecord.dateStarted;
+        data.amRecord.dateModified = data.amRecord.dateModified? ((typeof data.amRecord.dateModified) == "string"? this.frmtDateToDate(data.amRecord.dateModified) : this.dateToFrmtDate(data.amRecord.dateModified)) :data.amRecord.dateModified;
+
         this.auditIdentificationData = data;
         this.amTypeData = data.amType? data.amType : this.domain.getAmType();
         this.amRecord = data.amRecord;
@@ -1016,8 +1021,24 @@ class AuditIdentificationController extends AuditProcessController {
             }
             this.auditIdentificationData.amRecord.objCommentText = this.auditIdentificationData.objCommentText
             if(this.auditIdentificationData.amRecord.scheduledDate){
-                this.auditIdentificationData.amRecord.scheduledDate = this.dateToFrmtDate(this.auditIdentificationData.amRecord.scheduledDate)
+                this.auditIdentificationData.amRecord.scheduledDate = this.dateToFrmtDate(this.auditIdentificationData.amRecord.scheduledDate);
             }
+            if(this.auditIdentificationData.amRecord.dateApproved){
+                this.auditIdentificationData.amRecord.dateApproved = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateApproved);
+            }
+            
+            if(this.auditIdentificationData.amRecord.dateCompleted){
+                this.auditIdentificationData.amRecord.dateCompleted = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateCompleted);
+            }
+            
+            if(this.auditIdentificationData.amRecord.dateStarted){
+                this.auditIdentificationData.amRecord.dateStarted = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateStarted);
+            }
+            
+            if(this.auditIdentificationData.amRecord.dateModified){
+                this.auditIdentificationData.amRecord.dateModified = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateModified);
+            }
+
             let params = {
                 amRecord: this.auditIdentificationData.amRecord,
                 isAuditUpdating: !isAuditCreating,

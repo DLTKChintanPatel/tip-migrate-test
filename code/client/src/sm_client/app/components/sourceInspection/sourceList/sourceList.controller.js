@@ -568,13 +568,6 @@ class SourceListController extends SourceInspectionController {
     formatDate(){
         this.siScheduleDate = this.siScheduleDate? this.frmtDateToDate(this.siScheduleDate) : null;
     }
-
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
-    }
-
 }
 
 export default SourceListController;

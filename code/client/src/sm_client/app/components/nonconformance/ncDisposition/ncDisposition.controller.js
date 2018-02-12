@@ -1266,12 +1266,6 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
-    }
-
     saveDispositionAttachments(attachmentGrp) {
         this.ncLineItem.attachmentGrp = attachmentGrp;
         this.ncLineItem.isAttachmentRevised = 'T';
@@ -1812,17 +1806,6 @@ class ncDispositionController extends NonconformanceController {
             this.assignToTemp = data.loginid;
         }
     }
-
-
-    // /** Convert all string date into javascript object to display in UI*/
-    // // formatDate(){
-    // //     this.ncLineItem.ndate = this.ncLineItem.ndate? this.frmtDateToDate(this.ncLineItem.ndate) : null;
-    // // }
-
-    // frmtDateToDate(strDate) {
-    //     let date = new Date(strDate);
-    //     return date;
-    // }
 
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);

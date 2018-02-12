@@ -648,13 +648,6 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
         return currentDate;
     }
 
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
-    }
-
     selectedCritUnqSerials(){
         let serials = [];
         for(var i=0; i<this.selectedfailedCritData.length; i++){

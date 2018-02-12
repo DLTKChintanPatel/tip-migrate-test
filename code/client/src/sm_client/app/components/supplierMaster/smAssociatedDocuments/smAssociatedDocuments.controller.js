@@ -360,16 +360,6 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         }
     }
 
-    dateToFrmtDate(dateObj) {
-        if (dateObj) {
-            let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
-            return frmtDate;
-        } else {
-            return null;
-        }
-    }
-
     clickHideWarning() {
         angular.element('#warningMess').modal('hide');
     }
