@@ -31,10 +31,10 @@ class AuditIdentificationController extends AuditProcessController {
         this.partGroupListData = [];
         this.commodityCodeListData = [];
         this.partNumberListData = [];
-        this.isRecordLocked = false
+        this.isRecordLocked = false;
 
-        this.openCommodityFindForm = openCommodityFindForm
-        this.assignVariables()
+        this.openCommodityFindForm = openCommodityFindForm;
+        this.assignVariables();
         
 		//Check if fromState is Ui configuration state, if it is, load data without data
         if(this.auditParams){
@@ -54,7 +54,6 @@ class AuditIdentificationController extends AuditProcessController {
         }
 
         this.loadAndPopulateCodesInDomain();
-        
         $scope.$on('tip:logout', (event) => {
             $log.info("auditident tip:logout");
             this.removeOrAddListeners(false);
@@ -254,24 +253,24 @@ class AuditIdentificationController extends AuditProcessController {
         this.updateFracasIdentifierList();
         this.populateSiteCodes();
         this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView); 
-        this.isAmSchedulingDisabled = true
+        this.isAmSchedulingDisabled = true;
         if(!this.userData.restrictSupplier && this.userData.menuAccessMap.AMfrmAmAuditMaint384){
             if(this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && (this.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ){
-                this.isAmSchedulingDisabled = false
+                this.isAmSchedulingDisabled = false;
             }
         }
     }
 
     updateLocationList(){
-        this.auditIdentificationData.amRecord.locationCodeList = this.domain.locationCodes
+        this.auditIdentificationData.amRecord.locationCodeList = this.domain.locationCodes;
     }
 
     updateFactoryCodeList(){
-        this.auditIdentificationData.amRecord.factoryCodeList = this.domain.factoryCodes
+        this.auditIdentificationData.amRecord.factoryCodeList = this.domain.factoryCodes;
     }
 
     updateFracasIdentifierList(){
-        this.auditIdentificationData.amRecord.fracasIdentifierList = this.domain.fracasIdentifierList
+        this.auditIdentificationData.amRecord.fracasIdentifierList = this.domain.fracasIdentifierList;
     }
 
     populateSiteCodes(){
@@ -762,7 +761,8 @@ class AuditIdentificationController extends AuditProcessController {
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
     bindDataToScreen(data) {
         this.assignDataToElements(data);
-        this.loadUILayout(data.amRecord.auditType)
+        this.loadAndPopulateCodesInDomain();
+        this.loadUILayout(data.amRecord.auditType);
         this.updateViews();
     }
 
@@ -944,7 +944,7 @@ class AuditIdentificationController extends AuditProcessController {
                 }
 
                 this.lookUpUIElementById["8"].isReadOnly = true;
-                if(this.amTypeData.allowDateCompleteEdit == "T"){
+                if(this.amTypeData.alwDateCompleteEdit == "T"){
                     this.lookUpUIElementById["8"].isReadOnly = false;
                 }
             }
