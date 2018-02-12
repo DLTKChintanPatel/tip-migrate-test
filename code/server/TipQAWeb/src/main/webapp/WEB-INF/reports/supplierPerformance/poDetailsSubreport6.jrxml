@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="poDetailsSubReport6" pageWidth="555" pageHeight="842" columnWidth="515" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5905061a-3af2-4abb-9a29-5ef4fd44db59">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="poNumber" class="java.lang.String"/>
+	<field name="partNumber" class="java.lang.String"/>
+	<field name="lotQty" class="java.math.BigDecimal"/>
+	<field name="daysEarly" class="java.math.BigDecimal"/>
+	<field name="daysLate" class="java.math.BigDecimal"/>
+	<field name="businessUnit" class="java.lang.String"/>
+	<field name="lineNumber" class="java.lang.Long"/>
+	<field name="releaseNum" class="java.lang.Long"/>
+	<field name="dateRec" class="java.util.Date"/>
+	<field name="dateOrgPromised" class="java.util.Date"/>
+	<pageHeader>
+		<band height="28" splitType="Stretch">
+			<staticText>
+				<reportElement x="220" y="0" width="116" height="16" uuid="b90183cf-4f89-4876-88ed-a21ce0cafe5f"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top" markup="none">
+					<font fontName="SansSerif" size="10" isBold="true" isItalic="false" isUnderline="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Purchase Order Details]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="28" splitType="Stretch">
+			<staticText>
+				<reportElement x="-19" y="-10" width="99" height="35" uuid="34ea2335-8557-4f6c-a546-61dde0ea37b5"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<text><![CDATA[PO Number/Line/Release]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="90" y="-10" width="110" height="35" uuid="42078183-5f77-4584-ae41-4ebae3e4a7ed">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<text><![CDATA[Part Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="209" y="-8" width="71" height="34" uuid="7125c76e-4de0-4767-bc18-0c4efa6132a4"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<text><![CDATA[Date Received]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="290" y="-10" width="70" height="35" uuid="de83da41-78e9-4cb2-beab-8e21ca8360fb"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<text><![CDATA[Date Due]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="370" y="-10" width="60" height="34" uuid="c532e50f-bb56-42d1-af9e-4d51c5b51f16"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<text><![CDATA[Quantity Received]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="440" y="-10" width="40" height="34" uuid="3e9ad0db-48f0-43ae-8dab-2af3c57c4731"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<text><![CDATA[Days Late]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="490" y="-10" width="43" height="35" uuid="f08aa6fe-52e6-4ee8-8969-91abc0f29002"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
+				<text><![CDATA[Days Early]]></text>
+			</staticText>
+			<line>
+				<reportElement x="-20" y="25" width="555" height="1" uuid="b003798c-1cf6-4720-8941-174a569993d3"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="18" splitType="Stretch">
+			<textField>
+				<reportElement x="-20" y="0" width="100" height="18" uuid="ede25b6a-92a5-4e4d-9a22-a3996a23c5cd">
+					<printWhenExpression><![CDATA[new Boolean($F{poNumber} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{poNumber}+"/"+$F{lineNumber}+"/"+$F{releaseNum}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="209" y="0" width="71" height="18" uuid="d7e3f86a-68b9-46e5-b285-610908ffd4a8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateRec}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="90" y="-2" width="110" height="20" uuid="bce22c7e-8ee1-47aa-96d4-4c5436da139f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="290" y="-1" width="70" height="18" uuid="da8ccc32-1c96-46a4-95d0-3a7193e83f03">
+					<printWhenExpression><![CDATA[new Boolean($F{dateOrgPromised} !=null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateOrgPromised}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="370" y="1" width="60" height="16" uuid="b030b140-b9e9-49d2-9a2e-f791ca65a0f0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{lotQty}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="440" y="1" width="40" height="16" uuid="ff9f3ecb-971b-4239-a1b1-b09c858fb492"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{daysLate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="490" y="1" width="43" height="17" uuid="af5569a3-5d9f-4f43-949c-378c61e74b85"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{daysEarly}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

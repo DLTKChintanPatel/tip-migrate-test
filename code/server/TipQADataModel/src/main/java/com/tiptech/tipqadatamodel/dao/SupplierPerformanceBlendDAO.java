@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.dto.RatingFilterDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -42,7 +43,8 @@ public class SupplierPerformanceBlendDAO {
             int endMonth, 
             String partNumber, 
             String commodity,
-            Boolean bySiteCode) {
+            Boolean bySiteCode,
+            RatingFilterDTO filterCriteria) {
         
         StringBuilder sql = new StringBuilder(2048);
         
@@ -186,7 +188,48 @@ public class SupplierPerformanceBlendDAO {
             sql.append("       OR ((VR.R_YR <= :START_YEAR_MIN_1) AND (VR.R_YR > :END_YEAR)) ");
             sql.append("       OR ((VR.R_YR = :END_YEAR) AND (VR.R_MNT >= :END_MONTH))) ");
         }
-         sql.append("ORDER BY VR.R_YR DESC, VR.R_MNT DESC");
+        if(filterCriteria != null){
+            if(!StringHelper.isNullorEmpty(filterCriteria.getQualOneMonth())){
+                sql.append("  AND VR.Q_OVERALL ").append(filterCriteria.getQualOneMonth());
+            }
+            if(!StringHelper.isNullorEmpty(filterCriteria.getQualThreeMonth())){
+                sql.append("  AND VR.Q_3_MONTH ").append(filterCriteria.getQualThreeMonth());
+            }
+            if(!StringHelper.isNullorEmpty(filterCriteria.getQualSixMonth())){
+                sql.append("  AND VR.Q_6_MONTH ").append(filterCriteria.getQualSixMonth());
+            }
+            if(!StringHelper.isNullorEmpty(filterCriteria.getQualTwelveMonth())){
+                sql.append("  AND VR.Q_12_MONTH ").append(filterCriteria.getQualTwelveMonth());
+            }
+            
+            if(!StringHelper.isNullorEmpty(filterCriteria.getDelOneMonth())){
+                sql.append("  AND VRM.DELIVERY_1_MONTH ").append(filterCriteria.getDelOneMonth());
+            }
+            if(!StringHelper.isNullorEmpty(filterCriteria.getDelThreeMonth())){
+                sql.append("  AND VRM.DELIVERY_3_MONTH ").append(filterCriteria.getDelThreeMonth());
+            }
+            if(!StringHelper.isNullorEmpty(filterCriteria.getDelSixMonth())){
+                sql.append("  AND VRM.DELIVERY_6_MONTH ").append(filterCriteria.getDelSixMonth());
+            }
+            if(!StringHelper.isNullorEmpty(filterCriteria.getDelTwelveMonth())){
+                sql.append("  AND VRM.DELIVERY_12_MONTH ").append(filterCriteria.getDelTwelveMonth());
+            }
+            
+            
+            if(!StringHelper.isNullorEmpty(filterCriteria.getOverallOneMonth())){
+                sql.append("  AND VR.OVERALL ").append(filterCriteria.getOverallOneMonth());
+            }
+            if(!StringHelper.isNullorEmpty(filterCriteria.getOverallThreeMonth())){
+                sql.append("  AND VR.O_3_MONTH ").append(filterCriteria.getOverallThreeMonth());
+            }
+            if(!StringHelper.isNullorEmpty(filterCriteria.getOverallSixMonth())){
+                sql.append("  AND VR.O_6_MONTH ").append(filterCriteria.getOverallSixMonth());
+            }
+            if(!StringHelper.isNullorEmpty(filterCriteria.getOverallTwelveMonth())){
+                sql.append("  AND VR.O_12_MONTH ").append(filterCriteria.getOverallTwelveMonth());
+            }
+        }
+        sql.append(" ORDER BY VR.R_YR DESC, VR.R_MNT DESC");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

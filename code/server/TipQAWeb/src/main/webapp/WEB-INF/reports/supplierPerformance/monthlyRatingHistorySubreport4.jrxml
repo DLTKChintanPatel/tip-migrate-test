@@ -30,36 +30,36 @@
 		</band>
 	</pageHeader>
 	<columnHeader>
-		<band height="7" splitType="Stretch">
+		<band height="9" splitType="Stretch">
 			<staticText>
-				<reportElement x="-19" y="-10" width="61" height="15" uuid="34ea2335-8557-4f6c-a546-61dde0ea37b5"/>
-				<textElement textAlignment="Center"/>
+				<reportElement x="-19" y="-10" width="61" height="16" uuid="34ea2335-8557-4f6c-a546-61dde0ea37b5"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
 				<text><![CDATA[Month]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="51" y="-10" width="61" height="15" uuid="42078183-5f77-4584-ae41-4ebae3e4a7ed">
+				<reportElement x="51" y="-10" width="61" height="17" uuid="42078183-5f77-4584-ae41-4ebae3e4a7ed">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
 				<text><![CDATA[Final NC]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="131" y="-10" width="60" height="14" uuid="7125c76e-4de0-4767-bc18-0c4efa6132a4"/>
+				<reportElement x="131" y="-10" width="60" height="17" uuid="7125c76e-4de0-4767-bc18-0c4efa6132a4"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
 				<text><![CDATA[ RI Delivery]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="201" y="-10" width="60" height="15" uuid="de83da41-78e9-4cb2-beab-8e21ca8360fb"/>
+				<reportElement x="201" y="-10" width="60" height="17" uuid="de83da41-78e9-4cb2-beab-8e21ca8360fb"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
 				<text><![CDATA[RI Quality]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="270" y="-9" width="70" height="14" uuid="c532e50f-bb56-42d1-af9e-4d51c5b51f16"/>
+				<reportElement x="270" y="-9" width="70" height="16" uuid="c532e50f-bb56-42d1-af9e-4d51c5b51f16"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
 				<text><![CDATA[PO Delivery]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="361" y="-10" width="70" height="14" uuid="3e9ad0db-48f0-43ae-8dab-2af3c57c4731"/>
+				<reportElement x="361" y="-10" width="70" height="17" uuid="3e9ad0db-48f0-43ae-8dab-2af3c57c4731"/>
 				<textElement textAlignment="Center" verticalAlignment="Bottom"/>
 				<text><![CDATA[Overall 1 Month]]></text>
 			</staticText>
@@ -69,7 +69,7 @@
 				<text><![CDATA[Late Response]]></text>
 			</staticText>
 			<line>
-				<reportElement x="-8" y="0" width="529" height="6" uuid="59df6dac-db43-4925-ba37-071254951f19"/>
+				<reportElement x="-19" y="6" width="539" height="1" uuid="59df6dac-db43-4925-ba37-071254951f19"/>
 			</line>
 		</band>
 	</columnHeader>

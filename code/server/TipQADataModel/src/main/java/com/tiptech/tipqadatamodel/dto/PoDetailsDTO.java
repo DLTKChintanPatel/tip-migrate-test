@@ -6,8 +6,13 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import static java.util.Objects.isNull;
 
 
 public class PoDetailsDTO {
@@ -16,12 +21,38 @@ public class PoDetailsDTO {
     private Long lineNumber;
     private Long releaseNum;
     private String partNumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRec;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOrgPromised;
     private BigDecimal lotQty;
     private BigDecimal daysEarly;
     private BigDecimal daysLate;
     private String businessUnit;
+
+    public PoDetailsDTO() {
+    }
+
+    public PoDetailsDTO(Object[] queryResult) {
+        this.poNumber = (String)queryResult[0];
+        if (!isNull(queryResult[1])) {
+            long rn = ((BigDecimal)queryResult[1]).longValue();
+            this.lineNumber = rn;
+        }
+        if (!isNull(queryResult[2])) {
+            long rn = ((BigDecimal)queryResult[2]).longValue();
+            this.releaseNum = rn;
+        }
+        this.partNumber = (String)queryResult[3];
+        this.dateRec = (Date)queryResult[4];
+        this.businessUnit = (String)queryResult[5];
+        this.dateOrgPromised = (Date)queryResult[6];
+        this.lotQty = (BigDecimal)queryResult[7];
+        this.daysEarly = (BigDecimal)queryResult[8];
+        this.daysLate = (BigDecimal)queryResult[9];
+    }
 
     public String getPoNumber() {
         return poNumber;
