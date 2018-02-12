@@ -1709,7 +1709,7 @@ public class CorrectiveActionService {
         if(caTypesFromAmType != null && !caTypesFromAmType.isEmpty()){
             for(int i=0;i<caListBySecurityGrp.size();i++){
                 for(int j=0;j<caTypesFromAmType.size();j++){
-                    if(caListBySecurityGrp.get(i) == caTypesFromAmType.get(j)){
+                    if((caListBySecurityGrp.get(i)).equals(caTypesFromAmType.get(j))){
                         finalCaTypes.add(caListBySecurityGrp.get(i));
                     }
                 }

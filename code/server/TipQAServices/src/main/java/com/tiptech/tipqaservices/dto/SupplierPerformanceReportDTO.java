@@ -25,6 +25,8 @@ public class SupplierPerformanceReportDTO {
     private String author;
     private String authorTitle;
     private String closingComment;
+    private String qualityPerformanceChartlabel;
+    private String trendsText;
 
     public byte[] getCompanyLogo() {
         return companyLogo;
@@ -152,6 +154,22 @@ public class SupplierPerformanceReportDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getQualityPerformanceChartlabel() {
+        return qualityPerformanceChartlabel;
+    }
+
+    public void setQualityPerformanceChartlabel(String qualityPerformanceChartlabel) {
+        this.qualityPerformanceChartlabel = qualityPerformanceChartlabel;
+    }
+
+    public String getTrendsText() {
+        return trendsText;
+    }
+
+    public void setTrendsText(String trendsText) {
+        this.trendsText = trendsText;
     }
     
 }
