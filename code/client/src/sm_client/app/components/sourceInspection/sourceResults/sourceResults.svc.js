@@ -462,6 +462,31 @@ class sourceResultsService {
         return updatedValue;
     }
 
+    getSiIdentificationData(params, lockRecord){
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "risn": params.risn,
+            "supplier": params.supplier,
+            "businessUnit": userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "lotQty": params.lotQty,
+            "whoModified":userData.loginId,
+            "poNumber": params.poNumber,
+            "poLine": params.lineNumber,
+            "partNumber": params.partNumber,
+            //"partRevision": params.partRevision,
+            "manufacturer": params.manufacturer,
+            "inspStatus": params.inspStatus,
+            "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
+            "securityGroups": userData.securityGroups,
+            "lockRecord": lockRecord
+            //"serials":  ["AK2001","AK2002"] //TODO Need to update
+            
+        }
+        
+        return this.dataService.getSiIdentiData(request).then(result => result.data);    
+    }
+
       static factory(dataService) {
         return new sourceResultsService(dataService);
     }
