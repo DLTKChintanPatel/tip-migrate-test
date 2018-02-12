@@ -9,13 +9,41 @@ class CorrectiveActionDomain {
          this.caRecords = {};
          this.caPwadmin = {};
          this.isStateFromCaUIConfig = false;
+         this.selectedListRow = null;
+         this.currentCaRecordIndex = 0;
+         this.currentGridResults = [];
+         this.caList = [];
+         this.mapSource = []
          this.memoMap = new Map();
+    }
+
+    setCaGridList(list){
+        this.caList = list;
+    }
+
+    getCaGridList(){
+        return this.caList;
+    }
+
+    getSelectedListRow(){
+        return this.selectedListRow;
+    }
+    setSelectedListRow(selectedListRow){
+        this.selectedListRow = selectedListRow;
+    }
+
+    setCurrentGridResults(results){
+        this.currentGridResults = results;
+    }
+
+    getCurrentGridResults(){
+        return this.currentGridResults;
     }
 
     clear() {
         AP.set(this, {});
-        this.setCAList({});
-        this.setDomainData({});
+        //this.setCAList({});
+        //this.setDomainData({});
         this.isStateFromCaUIConfig = false;
         this.clearMemoText();
     }

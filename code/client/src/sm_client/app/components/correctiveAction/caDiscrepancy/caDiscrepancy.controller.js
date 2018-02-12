@@ -7,8 +7,8 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 
 class caDiscrepancyController extends CorrectiveActionController {
     constructor(caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('caDiscrepancy', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
-
+        super('caDiscrepancy', dataService, correctiveactiondomain, caDiscrepancyService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.caDiscrepancyService = caDiscrepancyService;
         this.lookUp = {};
         this.caIdentificationData = this.domain.getDomainData();
@@ -44,6 +44,15 @@ class caDiscrepancyController extends CorrectiveActionController {
             }
         });
 
+        let self = this;
+        $scope.$on('CA_RECORD_CHANGED', function(event,arg){
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
+        });
+
+        $scope.$on('CA_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
 
         this.activate();
     }

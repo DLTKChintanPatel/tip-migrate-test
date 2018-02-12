@@ -127,8 +127,10 @@ class AuditProcessController extends ComponentController {
 
     canSaveOrCancelAudits() {
         let allowScheduling = false;
-        if (this.canEditAudits()) {
-            allowScheduling = true;
+        if (this.userData.menuAccessMap.AMfrmAmAuditMaint384 && this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E") {
+            if(this.domain.getAuditIdentificationParams() && this.domain.getAuditIdentificationParams().isAuditViewOnly == false){
+                allowScheduling = true;
+            }
         }
         return allowScheduling;
     }
@@ -147,6 +149,10 @@ class AuditProcessController extends ComponentController {
             allowNav = true;
         }
         return allowNav;
+    }
+
+    saveChanges(){
+        this.scope.$broadcast('AM_RECORD_SAVE');
     }
 
     viewReactivateButton() {

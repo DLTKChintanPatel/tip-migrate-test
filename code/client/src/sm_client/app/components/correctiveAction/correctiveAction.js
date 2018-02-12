@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-/// import auditProcessService from './auditProcess.svc';
+import correctiveActionService from './correctiveAction.svc';
 import caList from './caList/caList';
 import caIdentification from './caIdentification/caIdentification';
 import caCauseCorrectiveAction from './caCauseCorrectiveAction/caCauseCorrectiveAction';
@@ -45,6 +45,6 @@ let correctiveAction = angular.module('app.correctiveaction', [
             });
     })
 .directive('correctiveaction', correctiveActionComponent)
-// .factory('auditProcessService', auditProcessService.factory)
-.factory('correctiveactiondomain', correctiveActionDomain.factory);
+.factory('correctiveactiondomain', correctiveActionDomain.factory)
+.factory('correctiveactionservice', correctiveActionService.factory);
 export default correctiveAction;

@@ -166,9 +166,9 @@
             </div>
         </div>
         <div class="fixed-footer-button">
-           <div class="div-display-inline" ng-hide="vm.isAuditReadOnly || !vm.auditIdentificationData.amRecord"> 
+           <!-- <div class="div-display-inline" ng-hide="vm.isAuditReadOnly || !vm.auditIdentificationData.amRecord"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickSaveIdentification()">{{vm.vari[0].SAVE}}</button>
-            </div>     
+            </div>      -->
             <div class="div-display-inline" ng-show="!vm.userData.restrictSupplier && vm.auditIdentificationData.amRecord.auditStatus == 'W' &&  vm.auditIdentificationData.amRecord.amsn &&  vm.auditIdentificationData.amRecord.amsn > 0  && !vm.isAuditReadOnly"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openAuditSetParameters()">{{vm.vari[0].INITIATE}}</button>
             </div>       
