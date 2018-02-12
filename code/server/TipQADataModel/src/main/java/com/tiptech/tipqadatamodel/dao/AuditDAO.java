@@ -129,12 +129,14 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<String> getCaTypesBasedOnAmType(String amType, String businessUnit){
+        String sql = " SELECT CA_TYPE FROM AM_TYPE_CA_TYPE_REL WHERE AM_TYPE = :amType AND BUSINESS_UNIT = :businessUnit";
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmTypeCaTypeRel.class);
-        //cr.setProjection(Projections.projectionList().add(Projections.property("caType")));
-        cr.add(Restrictions.eq("amType", amType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<String> caTypes = cr.list();
+        SQLQuery query = session.createSQLQuery(sql);
+        query.setParameter("amType", amType);
+        query.setParameter("businessUnit", businessUnit);
+        
+        List<String> caTypes = query.list();
         return caTypes; 
     }
     
