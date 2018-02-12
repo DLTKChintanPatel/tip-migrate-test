@@ -116,8 +116,6 @@ public class DashboardService {
     /**
      * Deactivates the Query in G_Dashboard_CONFIG_WEB table
      * Removes entry of the item from G_DASHBOARD_USER_WEB table
-     *
-     * @param query
      */
     //TODO Need to determine the expected response in case of success/failure
     public boolean deleteQuery(long queryId) {
@@ -189,6 +187,9 @@ public class DashboardService {
             userChart.setItemId(request.getChartId());
             userChart.setLoginid(loginId);
             userChart.setBusinessUnit(businessUnit);
+            userChart.setEmailOnAlertHigh("F");
+            userChart.setEmailOnAlertLow("F");
+            userChart.setEmailSent("F");
             try {
                result = gDashboardChartDAO.addChartMapping(userChart);
             } catch (Exception e) {
