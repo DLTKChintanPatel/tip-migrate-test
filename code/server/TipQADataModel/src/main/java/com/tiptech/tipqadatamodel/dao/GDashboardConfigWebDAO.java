@@ -263,7 +263,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             
             LOGGER.info("Getting jobs scheduled later than.. " + Calendar.getInstance().getTime());
             Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
-                                .add(Restrictions.gt("nextStartTime", Calendar.getInstance().getTime()));
+                                .add(Restrictions.lt("nextStartTime", Calendar.getInstance().getTime()))
+                                .add(Restrictions.eq("rStatus", "A"));
             return cr.list();
         } catch (Exception e) {
             LOGGER.error("Error fetching scheduled jobs", e);

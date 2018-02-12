@@ -1666,13 +1666,14 @@ public class CorrectiveActionService {
     public CorrectiveActionResponseDTO createLinkedCA(CreateLinkedCAFromAMRequestDTO request)throws Exception {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         CaCreateOrUpdateResponseDTO createdCaInfo = createOrUpdate(request.getCaRecordDataInfo());
-        CalineDListDTO calineDListDTO = new CalineDListDTO();
+        if (createdCaInfo != null && createdCaInfo.isIsSuccess()) {
+            CalineDListDTO calineDListDTO = new CalineDListDTO();
             calineDListDTO.setCasn(createdCaInfo.getCaRecord().getCasn());
             calineDListDTO.setLoginId(userInfo.getLoginId());
             calineDListDTO.setBusinessUnit(userInfo.getBusinessUnit());
             calineDListDTO.setCaLineDList(request.getCalineList());
             saveDiscrepancy(calineDListDTO);
-        CorrectiveActionRequestDTO caRecordRequest =  new CorrectiveActionRequestDTO();
+            CorrectiveActionRequestDTO caRecordRequest = new CorrectiveActionRequestDTO();
             caRecordRequest.setBusinessUnit(userInfo.getBusinessUnit());
             caRecordRequest.setCaType(createdCaInfo.getCaRecord().getCaType());
             caRecordRequest.setTypeRev(createdCaInfo.getCaRecord().getTypeRev());
@@ -1681,11 +1682,15 @@ public class CorrectiveActionService {
             caRecordRequest.setLoginId(userInfo.getLoginId());
             caRecordRequest.setSiteCode(createdCaInfo.getCaRecord().getSiteCode());
             caRecordRequest.setSupplierNumber(createdCaInfo.getCaRecord().getCaSupplier());
-        response = getCorrectiveAction(caRecordRequest);
-        for(AmResult amResult: request.getAmResultList()){
-            amResult.setCaNumber(response.getCaResults().getCanumber());
-            amResult.setRevision(amResult.getRevision() + 1);
-            auditDAO.updateAmResult(amResult, false);
+            response = getCorrectiveAction(caRecordRequest);
+            for (AmResult amResult : request.getAmResultList()) {
+                amResult.setCaNumber(response.getCaResults().getCanumber());
+                amResult.setRevision(amResult.getRevision() + 1);
+                auditDAO.updateAmResult(amResult, false);
+            }
+        } else {
+            response.setMessage(createdCaInfo == null ? "ERROR ENCOUNTERED" : createdCaInfo.getMessage());
+            response.setMessageType(createdCaInfo == null ? EnumTypes.MESSAGE_TYPE.ERROR : createdCaInfo.getMessageType());
         }
         return response;
     }

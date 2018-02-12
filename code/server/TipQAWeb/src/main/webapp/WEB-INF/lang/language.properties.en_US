@@ -42,7 +42,7 @@ CAN_NOT_CHANGE_WARN = You can not modify this public grid configuration.
 SELECT_SECURITY_GROUP = Please select at least one security group.
 DELETE_CONFIG_WARN = Do you want to delete this config?
 CAN_NOT_DELETE_WARN = You can not delete this public config.
-
+REFRESH = Refresh
 
 #Audit
 #auditProcess
@@ -1712,3 +1712,4 @@ SM = Supplier Master
 SN_END_MATCH_EXPECTED = Ending Serial Number does not match expected value of %1%
 SN_START_MATCH_PATTERN = Starting Serial does not match pattern
 SN_END_MATCH_PATTERN = Ending Serial does not match pattern
+CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = The CA type, CA Revision and the Supplier information are all required. One or more of the required fields are blank.
