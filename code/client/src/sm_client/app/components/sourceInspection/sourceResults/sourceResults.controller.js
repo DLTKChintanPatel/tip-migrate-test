@@ -13,6 +13,13 @@ class SourceResultsController extends SourceInspectionController {
     constructor(sourceResultsService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sourceResults', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
 
+        this.sourceResultsService = sourceResultsService;
+        this.fromState = this.$state.previousState.url;
+        if(this.fromState == "/ncdiscrepancy"){
+            this.siRecord = sourceinspectiondomain.siCritData.riRecord;
+            this.getSIRecords();
+        }
+
         this.userData = super.getUser().getUserData();
         this.siResultsData = this.domain.getDomainData();
         this.instructions = "";
@@ -2285,6 +2292,41 @@ class SourceResultsController extends SourceInspectionController {
         }
         
     }
+
+    getSIRecords(){
+        let siRecord =  this.siRecord;
+        let reqParams = {
+            risn: siRecord.risn,
+            supplier: siRecord.supplier,
+            lotQty: siRecord.lotQty,
+            poNumber: angular.uppercase(siRecord.poNumber),
+            poLine: siRecord.lineNumber,
+            partNumber: siRecord.partNumber,
+            manufacturer: siRecord.manufacturer,
+            inspStatus: siRecord.inspStatus,
+        }
+        let defer = this.getSiIdentification(reqParams, true);
+        defer.then(data => {
+            $log.info('Received Selected Row Data: ', data);
+            if (data.message) {                    
+                this.$state.go('error', { data: data.message }); 
+            }else{
+                if(data){
+                    this.domain.setDomainData(data);
+                    this.siResultData = data;
+                    this.domain.setResultData(this.siResultData);
+                    super.setHeaderInfo(this.siRecord, this.parentScope);
+                }
+            }
+        });
+
+    }
+
+    //**Get all the data to Initiate SI and store into domain for use in another tabs*/
+    getSiIdentification(rowData, lockRecord){
+        return this.sourceResultsService.getSiIdentificationData(rowData, lockRecord); 
+    }
+
 
 }
 
