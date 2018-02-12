@@ -7,17 +7,26 @@
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
+	<parameter name="trendsText" class="java.lang.String"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="supplierDetails" class="java.lang.String"/>
 	<parameter name="attentionTo" class="java.lang.String"/>
+	<parameter name="subjectLine" class="java.lang.String"/>
+	<parameter name="salutation" class="java.lang.String"/>
 	<parameter name="reportTitle" class="java.lang.String"/>
 	<parameter name="introduction" class="java.lang.String"/>
+	<parameter name="closingComment" class="java.lang.String"/>
+	<parameter name="complimentaryclose" class="java.lang.String"/>
+	<parameter name="author" class="java.lang.String"/>
+	<parameter name="authorTitle" class="java.lang.String"/>
+	<parameter name="qualityPerformaceChartLabel" class="java.lang.String"/>
 	<parameter name="blendedRatingDataSubreport1" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="monthlyRatingHistoryDataSubreport4" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="yearMonthRangeDataSubreport5" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="deliveryPerformanceDataSubreport2" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="qualityPerformanceDataSubreport3" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="poDetailsDataSubreport6" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -34,7 +43,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<title>
-		<band height="225" splitType="Stretch">
+		<band height="227" splitType="Stretch">
 			<image>
 				<reportElement x="0" y="0" width="209" height="59" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -56,30 +65,28 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{supplierDetails}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="1" y="150" width="187" height="19" uuid="f8c27600-bf1e-4683-b0cb-4995162da42b"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$P{attentionTo}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement key="reportTitle" positionType="Float" x="179" y="168" width="200" height="20" uuid="eb9aa77e-5dcd-4ef9-b1bc-7f6c0fc7bc16"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font fontName="SansSerif" size="12" isBold="true" isUnderline="false" pdfFontName="Helvetica-Bold"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{reportTitle}]]></textFieldExpression>
+				<reportElement positionType="Float" x="0" y="180" width="187" height="19" isRemoveLineWhenBlank="true" uuid="524d59db-5dd2-4f57-bec9-1493d852eccd"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{subjectLine}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="1" y="200" width="555" height="16" uuid="0bc5cfb6-d803-44ab-b9d9-82062c831ad2"/>
-				<textElement markup="none"/>
-				<textFieldExpression><![CDATA[$P{introduction}]]></textFieldExpression>
+				<reportElement positionType="Float" x="0" y="206" width="187" height="19" isRemoveLineWhenBlank="true" uuid="9308b2b1-4f3a-4c34-b440-5f8486dc8ea3"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{salutation}]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>
 	<summary>
-		<band height="109">
+		<band height="339">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" x="0" y="60" width="557" height="20" uuid="af49aedb-9cd6-44eb-a6cf-5dd697547a49">
+				<reportElement positionType="Float" x="0" y="140" width="555" height="20" uuid="af49aedb-9cd6-44eb-a6cf-5dd697547a49">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<subreportParameter name="deliveryPerformanceDataSubreport2">
@@ -89,15 +96,18 @@
 				<subreportExpression><![CDATA["deliveryPerformanceChartSubreport2.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement positionType="Float" x="1" y="80" width="557" height="20" uuid="1ca4c52a-b6b7-4f08-a5a7-014801ace93c"/>
+				<reportElement positionType="Float" x="0" y="160" width="555" height="20" uuid="1ca4c52a-b6b7-4f08-a5a7-014801ace93c"/>
 				<subreportParameter name="qualityPerformanceDataSubreport3">
 					<subreportParameterExpression><![CDATA[$P{qualityPerformanceDataSubreport3}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="qualityPerformaceChartLabel">
+					<subreportParameterExpression><![CDATA[$P{qualityPerformaceChartLabel}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{qualityPerformanceDataSubreport3}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["qualityPerformanceChartSubreport3.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport isUsingCache="true" overflowType="Stretch">
-				<reportElement positionType="Float" x="0" y="40" width="555" height="20" uuid="09843f83-fab3-4d01-80c1-34536839ebb4"/>
+				<reportElement positionType="Float" x="0" y="120" width="555" height="20" uuid="09843f83-fab3-4d01-80c1-34536839ebb4"/>
 				<subreportParameter name="blendedRatingDataSubreport1">
 					<subreportParameterExpression><![CDATA[$P{blendedRatingDataSubreport1}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -105,7 +115,7 @@
 				<subreportExpression><![CDATA["blendedRatingSubreport1.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport isUsingCache="true" overflowType="Stretch">
-				<reportElement positionType="Float" x="0" y="0" width="555" height="20" uuid="fc668a30-0364-4a66-9d6d-04269251d8e2"/>
+				<reportElement positionType="Float" x="0" y="80" width="555" height="20" uuid="fc668a30-0364-4a66-9d6d-04269251d8e2"/>
 				<subreportParameter name="yearMonthRangeDataSubreport5">
 					<subreportParameterExpression><![CDATA[$P{yearMonthRangeDataSubreport5}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -113,13 +123,71 @@
 				<subreportExpression><![CDATA["yearMonthRangeSubreport5.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport isUsingCache="true" overflowType="Stretch">
-				<reportElement positionType="Float" x="1" y="20" width="556" height="20" uuid="c1e059ec-55d6-49a7-91a7-2da6a940b6bb"/>
+				<reportElement positionType="Float" x="0" y="100" width="555" height="20" uuid="c1e059ec-55d6-49a7-91a7-2da6a940b6bb"/>
 				<subreportParameter name="{monthlyRatingHistoryDataSubreport4}">
 					<subreportParameterExpression><![CDATA[$P{monthlyRatingHistoryDataSubreport4}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{monthlyRatingHistoryDataSubreport4}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["monthlyRatingHistorySubreport4.jasper"]]></subreportExpression>
 			</subreport>
+			<subreport isUsingCache="true" overflowType="Stretch">
+				<reportElement positionType="Float" x="0" y="180" width="555" height="20" uuid="69fd7669-5f8c-4240-975e-ff79c398f0c3">
+					<printWhenExpression><![CDATA[new Boolean($P{poDetailsDataSubreport6} != null)]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="poDetailsDataSubreport6">
+					<subreportParameterExpression><![CDATA[$P{poDetailsDataSubreport6}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{poDetailsDataSubreport6}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["poDetailsSubreport6.jasper"]]></subreportExpression>
+			</subreport>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="210" width="555" height="15" uuid="0605464d-a29c-440b-86ad-751559e6f04a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{closingComment}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="1" y="247" width="140" height="15" isRemoveLineWhenBlank="true" uuid="8b88f6e0-db09-4f4f-a73d-9d77d816de77">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{complimentaryclose}+","]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="300" width="280" height="15" isRemoveLineWhenBlank="true" uuid="cc9a8372-f426-44f0-9041-65981298b159">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{author}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="320" width="280" height="15" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="7bd74b13-6a0e-40cb-951d-b430c24fa7b0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$P{authorTitle}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="reportTitle" positionType="Float" x="180" y="5" width="200" height="20" uuid="eb9aa77e-5dcd-4ef9-b1bc-7f6c0fc7bc16"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="SansSerif" size="12" isBold="true" isUnderline="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportTitle}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="1" y="50" width="552" height="16" uuid="0bc5cfb6-d803-44ab-b9d9-82062c831ad2"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$P{introduction}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="reportTitle" positionType="Float" x="180" y="25" width="200" height="20" uuid="8d5feb62-51c9-4f8e-8cb3-66e6bf75cfb9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="SansSerif" size="10" isBold="true" isUnderline="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="66" width="555" height="16" isRemoveLineWhenBlank="true" uuid="b95f7841-6569-4cd9-b251-c0f02fdffec3"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$P{trendsText}]]></textFieldExpression>
+			</textField>
 		</band>
 	</summary>
 </jasperReport>
