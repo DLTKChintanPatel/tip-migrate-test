@@ -487,6 +487,30 @@ class sourceResultsService {
         return this.dataService.getSiIdentiData(request).then(result => result.data);    
     }
 
+    getMemoText(request) {
+        return this.dataService.getMemo(request).then(result => result.data);
+    }
+
+    getSiStandardText(request){
+        return this.dataService.getSiStandardText(request).then(result => result.data);
+    }
+
+    getStandardTextGridColumns(lang) {
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'shortDesc',
+                caption: lang.STANDARD_TEXT_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
       static factory(dataService) {
         return new sourceResultsService(dataService);
     }

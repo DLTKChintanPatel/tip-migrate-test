@@ -1743,6 +1743,10 @@ class DataService {
         return this.doPut('Si/reassigSi', params);
     }
 
+    getSiStandardText(params){
+        return this.doPut('Si/standardText', params);
+    }
+
     getInitiatedCritData(params){
             return this.doPut('Si/criteriaInitiate', params);
     }
