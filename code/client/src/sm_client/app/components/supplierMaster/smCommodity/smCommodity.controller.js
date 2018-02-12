@@ -469,16 +469,6 @@ activate() {
         }
     }
 
-    dateToFrmtDate(dateObj) {
-        if(dateObj){
-            let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-            return frmtDate;
-        }else{
-            return null;
-        }
-    }
-    
     //ddd: Need to change this whole saving method, and make consistant with Part Certification
     processMassUpdate(){
         this.massUpdateRecords = [];

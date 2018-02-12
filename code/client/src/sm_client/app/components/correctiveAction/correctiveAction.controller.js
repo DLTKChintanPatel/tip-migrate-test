@@ -51,23 +51,6 @@ class CorrectiveActionController extends ComponentController{
         this.$state.go('app.correctiveaction.caidentification', {});
     }
 
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
-    }
-
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        if(dateObj){
-            let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-            return frmtDate;
-        }else{
-            return null;
-        }
-    }
-
     processCa(params){
         return this.dataService.processCa(params).then(result => result.data)
     }
@@ -189,6 +172,16 @@ class CorrectiveActionController extends ComponentController{
             printContainer: true,  // preserve the BASE tag, or accept a string for the URL
             formValues: true,    // copy classes from the html & body tag
         });
+    }
+
+    isNullOrEmpty(field){
+        if(!field){
+            if(field == 0){
+                return false;
+            }
+            return true;
+        }
+        return false
     }
 
 }

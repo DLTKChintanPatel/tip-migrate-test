@@ -64,27 +64,6 @@ class NonconformanceController extends ComponentController {
         this.$state.go('app.nonconformance.ncidentification', params);
     }
 
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
-    }
-
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        if (dateObj) {
-            let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
-            return frmtDate;
-        } else {
-            return null;
-        }
-    }
-
-    // processNc(params){
-    //     return this.dataService.processCa(params).then(result => result.data)
-    // }
-
     objectIsEmpty(obj) {
         return Object.keys(obj).length <= 0;
     }

@@ -786,14 +786,14 @@ class ncDiscrepancyController extends NonconformanceController {
          }
     }
 
-    reassignNc(){
+    reassignNc(newWhoResp){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             let params = {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.ncRecord.ncSupplier,
                 ncsn: this.ncRecord.ncsn,
                 reassignComntText: this.reassignComntText? this.reassignComntText : null,
-                newNcWhoResp: null,
+                newNcWhoResp: newWhoResp,
                 isSupplier: this.userData.restrictSupplier? true: false
             }
             this.dataService.reassignNc(params).then(data =>{
@@ -1423,12 +1423,6 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
-    }
-
     saveDiscrepancyAttachments(attachmentGrp) {
         this.ncLineItem.attachmentGrp = attachmentGrp;
         this.ncLineItem.isAttachmentRevised = 'T';
@@ -1932,7 +1926,7 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.standardDispoModalValue = '';
         }
-
+        this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit
         this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
@@ -2001,16 +1995,6 @@ class ncDiscrepancyController extends NonconformanceController {
         if(data){
             this.assignToTemp = data.loginid;
         }
-    }
-
-    /** Convert all string date into javascript object to display in UI*/
-    // formatDate(){
-    //     this.ncLineItem.ndate = this.ncLineItem.ndate? this.frmtDateToDate(this.ncLineItem.ndate) : null;
-    // }
-
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
     }
 
     cleanup(eventType, event) {

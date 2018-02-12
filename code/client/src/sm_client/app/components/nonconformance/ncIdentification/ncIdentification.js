@@ -14,9 +14,11 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
 
 let ncIdentification = angular.module('ncIdentification', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform'
+    'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform','partnumberfindform',
+    'ponumberfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

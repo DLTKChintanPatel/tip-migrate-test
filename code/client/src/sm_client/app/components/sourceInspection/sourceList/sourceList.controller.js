@@ -4,6 +4,7 @@ import SourceInspectionController from '../sourceInspection.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, getQueryConfig } from '../../grid/grid.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class SourceListController extends SourceInspectionController {
     constructor(sourceListService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -68,6 +69,7 @@ class SourceListController extends SourceInspectionController {
     }
 
     listGridConfig(){
+        var self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.sourceListService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
@@ -128,8 +130,24 @@ class SourceListController extends SourceInspectionController {
         } 
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.sourceListGridContainer, this.sourceListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.sourceListGridContainer, this.sourceListGenericName, this.gridConfigList, this.vari[0], this.queryButton);        
-        // if(this.internalUser){
+        gridConfig['onToolbarPreparing'] = (e) => {
+            getToolBarConfig(e, this, this.sourceListGridContainer, this.sourceListGenericName, this.gridConfigList, this.vari[0], this.queryButton);
+            if ( !self.internalUser ) {
+                let mr = {
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        hint: self.vari[0].REFRESH,
+                        icon: "refresh",
+                        onClick: function (e) {
+                            self.refreshData();
+                        }
+                    }
+                };
+                e.toolbarOptions.items.push(mr);
+            }
+        }
+// if(this.internalUser){
         //     gridConfig['onToolbarPreparing'] = (e) => getQueryConfig(e, this, this.vari[0]);
         // }
         return gridConfig;   
@@ -137,6 +155,7 @@ class SourceListController extends SourceInspectionController {
 
 
     loadSIListGrid(params) {
+        this.domain.lastQuery = params;
         this.dataService.querySIList(params)
             .then(data => {
                 $log.info('Received: ', data);
@@ -154,6 +173,12 @@ class SourceListController extends SourceInspectionController {
                 this.siUserAuth = this.domain.getSIAuth();
                 $log.info('RESULTS: ', this.siListGridData, this.riPwadmin);
             });
+    }
+
+    refreshData() {
+        if ( this.domain.lastQuery ) {
+            this.loadSIListGrid(this.domain.lastQuery);
+        } 
     }
 
     //**Get all the data to Initiate SI and store into domain for use in another tabs*/
@@ -526,17 +551,23 @@ class SourceListController extends SourceInspectionController {
 
     }
 
+    // PO Number tab
+
+    insertPoNumber(){
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this);
+        
+    }
+
+    poNumberFindFormGridClickOK(selectedRow){
+        angular.element('#poNumberQuery').modal('hide');
+        this.poNumber = selectedRow[0].poNumber;
+    }
+
     /** Convert all string date into javascript object to display in UI*/
     formatDate(){
         this.siScheduleDate = this.siScheduleDate? this.frmtDateToDate(this.siScheduleDate) : null;
     }
-
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
-    }
-
 }
 
 export default SourceListController;

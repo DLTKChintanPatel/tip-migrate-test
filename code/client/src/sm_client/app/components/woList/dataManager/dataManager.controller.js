@@ -926,12 +926,6 @@ class DataManagerController extends ComponentController {
         }
     }
 
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
-    }
-
     getAllFieldOperatorsNew() {
         return [
             {

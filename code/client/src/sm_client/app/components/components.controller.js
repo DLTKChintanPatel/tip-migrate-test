@@ -25,7 +25,7 @@ class ComponentController {
         this.leavingState;
         this.goingToState;
         this.stateTransitionList = ["app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail"];
-        this.stateToList = ["app.wolist","app.auditscheduling", "app.auditprocessing", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery"];
+        this.stateToList = ["app.wolist", "app.auditscheduling", "app.auditprocessing", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery"];
         this.selectBoxInstance = {};    //dropdown menu of config list
         this.selectedGridLayoutConfig = {};
         this.gridConfigList = {};
@@ -51,7 +51,7 @@ class ComponentController {
                     this.logout(true);
                 } else {
                     this.logout(false);
-                }              
+                }
             }
         };
 
@@ -69,12 +69,12 @@ class ComponentController {
             // if (this.cleanup("unloadHandler")) {  //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide. 
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             // }
-        }    
+        }
 
     }
 
     initLanguage($timeout) {
-        $log.info("$timeout component", $timeout );
+        $log.info("$timeout component", $timeout);
         if (!this.dataService.returnLanguage()) {
             let hasLangObj = this.dataService.getUser().getUserData().hasLangObj;
             if (!hasLangObj) {
@@ -110,13 +110,13 @@ class ComponentController {
             this.waitForLanguage($timeout, 1);
         }
     }
-   
-    waitForLanguage($timeout, loop){
-        $log.info("waitForLanguage", loop );
-        if (!this.dataService.returnLanguage() && loop < 20){
-            $timeout(() => { this.waitForLanguage($timeout, ++loop);}, 100);
-        } else{
-            this.languageReady(); 
+
+    waitForLanguage($timeout, loop) {
+        $log.info("waitForLanguage", loop);
+        if (!this.dataService.returnLanguage() && loop < 20) {
+            $timeout(() => { this.waitForLanguage($timeout, ++loop); }, 100);
+        } else {
+            this.languageReady();
         }
     }
 
@@ -289,7 +289,7 @@ class ComponentController {
 
     removeOrAddListeners(add) {
 
-        if ( window.addEventListener ) {
+        if (window.addEventListener) {
             $log.info("removeOrAddListeners remove: " + "window");
             window.removeEventListener("message", this.messageHandler, false);
             window.removeEventListener("beforeunload", this.beforeunloadHandler, false);
@@ -300,7 +300,7 @@ class ComponentController {
             detachEvent("onunload", this.unloadHandler);
             detachEvent("onbeforeunload", this.beforeunloadHandler);
         }
-        
+
         if (add) {
             if (window.addEventListener) {
                 $log.info("removeOrAddListeners add: " + "window");
@@ -338,15 +338,15 @@ class ComponentController {
     logout(dologout) {
         $log.info("Component Logout");
         let user = this.getUser();
-        if ( dologout ) {
+        if (dologout) {
             this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
-        }   
+        }
         this.springlogout();
     }
 
     cleanup(eventType) {
         $log.info("Component CleanUp");
-        switch(eventType) {
+        switch (eventType) {
             case "tip:download":
                 break;
             default:
@@ -365,7 +365,7 @@ class ComponentController {
         let lookUpMap = {};
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
-            for (let i = 0, temp = tempLayoutArray[j],  len = temp.length; i < len; i++) {
+            for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
                 temp[i].isReadOnly = true;
             }
         }
@@ -376,7 +376,7 @@ class ComponentController {
         this.lookUpMap = {};
         this.tempLayoutArray = allSections;
         for (let j = 0; j < this.tempLayoutArray.length; j++) {
-            for (let i = 0, temp = this.tempLayoutArray[j],  len = temp.length; i < len; i++) {
+            for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
                 this.lookUpMap[ temp[i].id] = temp[i];
             }
         }
@@ -604,17 +604,17 @@ class ComponentController {
 
     removeDuplicates(supp) {
         var x,
-        out=[],
-        obj={};
-       
-        for (x=0; x< supp.length; x++) {
-          obj[supp[x]]=0;
+            out = [],
+            obj = {};
+
+        for (x = 0; x < supp.length; x++) {
+            obj[supp[x]] = 0;
         }
         for (x in obj) {
-          out.push(x);
+            out.push(x);
         }
         return out;
-      }
+    }
 
     saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
         angular.element('#' + gridContainer + 'Config').modal('hide');
@@ -685,6 +685,23 @@ class ComponentController {
                 }
             }
         });
+    }
+
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate) {
+        let date = new Date(strDate);
+        return date;
+    }
+
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
 }

@@ -116,6 +116,21 @@ class ReassigneeFindFormController{
         let columns = [
             {
                 alignment: 'center',
+                dataField: 'loginId',
+                caption: lang.LOGIN_ID,
+            },
+            {
+                alignment: 'center',
+                dataField: 'forceLoginIdUse',
+                caption: lang.FORCE_LOGINID_USE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'apprGrp',
+                caption: lang.APPR_GRP,
+            },
+            {
+                alignment: 'center',
                 dataField: 'departmentCode',
                 caption: lang.DEPARTMENT_CODE,
             },
@@ -138,21 +153,6 @@ class ReassigneeFindFormController{
                 alignment: 'center',
                 dataField: 'commodityCode',
                 caption: lang.COMMODITY_CODE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'loginId',
-                caption: lang.LOGIN_ID,
-            },
-            {
-                alignment: 'center',
-                dataField: 'forceLoginIdUse',
-                caption: lang.FORCE_LOGINID_USE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'apprGrp',
-                caption: lang.APPR_GRP,
             },
             {
                 alignment: 'center',
@@ -270,12 +270,14 @@ class ReassigneeFindFormController{
     }
 
     assigneeGridClickOK(){
-        if(this.assigneeRowData){
-            if(this.assigneeRowData.apprGrp || this.assigneeRowData.description){
-                this.newWhoResp = this.assigneeRowData.apprGrp;
+        var dataGrid = getGridInstance(this.assigneeListGridContainer);
+        let assigneeRowData = dataGrid.getSelectedRowsData()[0];
+        if(assigneeRowData){
+            if(assigneeRowData.apprGrp || assigneeRowData.description){
+                this.newWhoResp = assigneeRowData.apprGrp;
             }
             else{
-                this.newWhoResp = this.assigneeRowData.loginId;
+                this.newWhoResp = assigneeRowData.loginId;
             }
 
             if(fromModuleScreen == "AM_IDENTIFICATION"){
@@ -315,82 +317,18 @@ class ReassigneeFindFormController{
     reassign(){
         switch( fromModuleScreen ) {
             case "NC":
-                this.reassignNc();
+                parentScope.reassignNc(this.newWhoResp);
                 break;
             case "CA":
-                this.reassignCa();
+                parentScope.reassignCa(this.newWhoResp);
                 break;
             case "AM":
-                this.reassignAm();
+                parentScope.reassignAm(this.newWhoResp);
                 break;
             case "SI":     			
-                this.reassignSi();
+                parentScope.reassignSi(this.newWhoResp);
                 break;
         }
-    }
-
-    reassignNc(){
-        if(!this.isNullOrEmpty(parentScope.ncRecord.ncsn)){
-            let params = {
-                businessUnit: this.userData.businessUnit,
-                supplierNumber: parentScope.ncRecord.ncSupplier,
-                ncsn: parentScope.ncRecord.ncsn,
-                reassignComntText: this.reassignComntText,
-                newNcWhoResp: this.newWhoResp,
-                isSupplier: this.userData.restrictSupplier? true: false
-            }
-            this.dataService.reassignNc(params).then(data =>{
-                if(data.data.message){
-                    parentScope.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
-                }
-                else{
-                    parentScope.updateNcRecordFieldAfterReassign(data.data.ncRecord);
-                    parentScope.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
-                    angular.element('#warningMess').modal('show');
-                }
-            });
-        }
-        else{
-            parentScope.warningMessage = this.vari[0].SAVE_NC_FIRST
-            angular.element('#warningMess').modal('show');
-        }
-    }
-
-    reassignCa(){
-        if(!this.isNullOrEmpty(parentScope.caRecord.casn)){
-            let params = {
-                businessUnit: this.userData.businessUnit,
-                supplierNumber: parentScope.caRecord.caSupplier,
-                casn: parentScope.caRecord.casn,
-                reassignComntText: this.reassignComntText,
-                newCaWhoResp: this.newWhoResp,
-                isSupplier: this.userData.restrictSupplier? true: false
-            }
-            this.dataService.reassignCa(params).then(data =>{
-                if(data.data.message){
-                    parentScope.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
-                }
-                else{
-                    parentScope.updateNcRecordFieldAfterReassign(data.data.caRecord);
-                    parentScope.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
-                    angular.element('#warningMess').modal('show');
-                }
-            });
-        }
-        else{
-            parentScope.warningMessage = this.vari[0].SAVE_CA_FIRST
-            angular.element('#warningMess').modal('show');
-        }
-    }
-
-    reassignAm() {
-        parentScope.reassignAm(this.newWhoResp);
-    }
-
-    reassignSi() {
-        parentScope.reassignSi(this.newWhoResp);
     }
 
     isSingleCase(value) {

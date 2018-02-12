@@ -518,6 +518,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             if(caType.mustEnterContainmentText === 'T' && caType.containment === 'T'){
                 this.lookUpUIElementById["containmentText"].isRequired = true
             }
+
+            this.lookUpUIElementById["riskAssessmentLevel"].isRequired = false
+            if(caType.useRiskAssessment == 'T'){
+                this.lookUpUIElementById["riskAssessmentLevel"].isRequired = true
+            }
         }
     }
 
@@ -1063,6 +1068,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caDiscrepancyData.calineD[i].containMtsn)){
                 this.warningMessage = this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
             }
+            else if(this.lookUpUIElementById["riskAssessmentLevel"].isRequired && this.isZeroNullOrEmpty(this.caDiscrepancyData.calineD[i].riskAssessmentLevel)){
+                this.warningMessage = this.vari[0].WARN_RISK_ASSESSMENT_LEVEL_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter ;
+            }
             else if(this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T'){
                 this.warningMessage = this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE;
             }
@@ -1259,7 +1267,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             moduleType: "CA",
             rStatus: "A",
             mtsn: selectedRowData.standMessMtsn,
-            businessUnit: this.userData.businessUnit
+            businessUnit: selectedRowData.businessUnit
         };
         if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
             this.caDiscrepancyService.getMemoText(standardTextMemoReqDto)
@@ -1269,7 +1277,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         } else {
             this.standardTextModalValue = '';
         }
-
+        this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
@@ -1361,14 +1369,14 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
     }
 
-    reassignCa(){
+    reassignCa(newWhoResp){
         if(!this.isNullOrEmpty(this.caRecord.casn) && this.caRecord.casn != 0){
             let params = {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.caRecord.caSupplier,
                 casn: this.caRecord.casn,
                 reassignComntText: this.reassignComntText? this.reassignComntText : null ,
-                newCaWhoResp:null,
+                newCaWhoResp: newWhoResp,
                 isSupplier: this.userData.restrictSupplier? true: false
             }
             this.dataService.reassignCa(params).then(data =>{
@@ -1398,17 +1406,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caRecord.caWhoResp = caRecord.caWhoResp
         this.caRecord.correctPk = caRecord.correctPk
         super.setHeaderInfo(this.caRecord, this.parentScope);
-    }
-
-
-    isNullOrEmpty(field){
-        if(!field){
-            if(field == 0){
-                return false;
-            }
-            return true;
-        }
-        return false
     }
 
     isZeroNullOrEmpty(field){

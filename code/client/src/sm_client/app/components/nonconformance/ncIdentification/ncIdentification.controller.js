@@ -6,6 +6,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexByKey, gridSel
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller'
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller'
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -306,14 +307,14 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    reassignNc(){
+    reassignNc(newWhoResp){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             let params = {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.ncRecord.ncSupplier,
                 ncsn: this.ncRecord.ncsn,
                 reassignComntText: this.reassignComntText? this.reassignComntText : null,
-                newNcWhoResp: null,
+                newNcWhoResp: newWhoResp,
                 isSupplier: this.userData.restrictSupplier? true: false
             }
             this.dataService.reassignNc(params).then(data =>{
@@ -908,7 +909,7 @@ class NcIdentificationController extends NonconformanceController {
             },
             {
                 id: "ncPo",
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PO_NUMBER",
                 isVisible: true,
                 drawRedBorder: false,
@@ -917,7 +918,8 @@ class NcIdentificationController extends NonconformanceController {
                 bindValue: "ncPo",
                 cssClass: 'uppercase',
                 ngChangeEventName: "dataModified",
-                ngBlurEventName: "lookUpPO"
+                ngBlurEventName: "lookUpPO",
+                ngClickEventName: "insertPoNumber"
             },
             {
                 id: "ncCommodity",
@@ -1203,27 +1205,10 @@ class NcIdentificationController extends NonconformanceController {
         this.updateSiteCode();
     }
 
-    /** Convert string date into javascript object */
-    frmtDateToDate(strDate) {
-        let date = new Date(strDate);
-        return date;
-    }
-
     getCurrentDate(){
         let currentDate = new Date();
         return currentDate;
     }
-
-    /** Convert date object into mm/dd/yyyy format */
-    dateToFrmtDate(dateObj) {
-        let date = new Date(dateObj);
-        let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' +  date.getFullYear();
-        return frmtDate;
-    }
-
-    // navigateToIdentification(params) {
-    //     this.$state.go('app.auditprocess.auditidentification', params);
-    // }
 
     lookUpPO() {
         console.log('ngblur');
@@ -1594,6 +1579,19 @@ class NcIdentificationController extends NonconformanceController {
     partNumberFindFormGridClickOK(selectedRow){
         angular.element('#partNumberQuery').modal('hide');
         this.ncRecord.ncPn = selectedRow[0].partNumber;
+    }
+
+    // PO Number tab
+
+    insertPoNumber(){
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this, true);
+        
+    }
+
+    poNumberFindFormGridClickOK(selectedRow){
+        angular.element('#poNumberQuery').modal('hide');
+        this.ncRecord.ncPo = selectedRow[0].poNumber;
     }
 
 }

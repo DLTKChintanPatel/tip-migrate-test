@@ -76,12 +76,17 @@ class caListService {
             {            
                 alignment: 'center',
                 dataField: 'mfgPartNumber',
-                caption: lang.PART_NUMBER
+                caption: lang.MFG_PART_NUMBER
             },
             {            
                 alignment: 'center',
                 dataField: 'caDateCreat',
                 caption: lang.DATE_CREATED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateClosed',
+                caption: lang.DATE_CLOSED
             },
             {            
                 alignment: 'center',
@@ -92,6 +97,11 @@ class caListService {
                 alignment: 'center',
                 dataField: 'caSummary',
                 caption: lang.CA_SUMMARY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'caPn',
+                caption: lang.PART_NUMBER
             },
             {            
                 alignment: 'center',

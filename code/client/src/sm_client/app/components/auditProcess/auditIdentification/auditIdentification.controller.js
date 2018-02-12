@@ -11,6 +11,8 @@ import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupF
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller' 
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller'
+import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller'
 
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
@@ -29,10 +31,10 @@ class AuditIdentificationController extends AuditProcessController {
         this.partGroupListData = [];
         this.commodityCodeListData = [];
         this.partNumberListData = [];
-        this.isRecordLocked = false
+        this.isRecordLocked = false;
 
-        this.openCommodityFindForm = openCommodityFindForm
-        this.assignVariables()
+        this.openCommodityFindForm = openCommodityFindForm;
+        this.assignVariables();
         
 		//Check if fromState is Ui configuration state, if it is, load data without data
         if(this.auditParams){
@@ -51,6 +53,7 @@ class AuditIdentificationController extends AuditProcessController {
             });
         }
 
+        this.loadAndPopulateCodesInDomain();
         $scope.$on('tip:logout', (event) => {
             $log.info("auditident tip:logout");
             this.removeOrAddListeners(false);
@@ -236,6 +239,7 @@ class AuditIdentificationController extends AuditProcessController {
             }
             let combinedArrayOfAllSection = [this.criticalView, this.standardView, this.adminDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.lookUpUIElementById["4"].elementType = this.userData.restrictSupplier? "dropdown": "searchableinput"; //for Supplier
             this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);          
             this.applyMenuItemAccess();
             this.enableDisableFields();
@@ -249,24 +253,24 @@ class AuditIdentificationController extends AuditProcessController {
         this.updateFracasIdentifierList();
         this.populateSiteCodes();
         this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView); 
-        this.isAmSchedulingDisabled = true
+        this.isAmSchedulingDisabled = true;
         if(!this.userData.restrictSupplier && this.userData.menuAccessMap.AMfrmAmAuditMaint384){
             if(this.userData.menuAccessMap.AMfrmAmAuditMaint384.accessType == "E" && (this.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ){
-                this.isAmSchedulingDisabled = false
+                this.isAmSchedulingDisabled = false;
             }
         }
     }
 
     updateLocationList(){
-        this.auditIdentificationData.amRecord.locationCodeList = this.domain.locationCodes
+        this.auditIdentificationData.amRecord.locationCodeList = this.domain.locationCodes;
     }
 
     updateFactoryCodeList(){
-        this.auditIdentificationData.amRecord.factoryCodeList = this.domain.factoryCodes
+        this.auditIdentificationData.amRecord.factoryCodeList = this.domain.factoryCodes;
     }
 
     updateFracasIdentifierList(){
-        this.auditIdentificationData.amRecord.fracasIdentifierList = this.domain.fracasIdentifierList
+        this.auditIdentificationData.amRecord.fracasIdentifierList = this.domain.fracasIdentifierList;
     }
 
     populateSiteCodes(){
@@ -348,6 +352,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.saveUILayout(auditType);
     }
     defaultUiFields() {
+         
         this.adminDrawerView = [
             {
                 id: 25, 
@@ -576,12 +581,13 @@ class AuditIdentificationController extends AuditProcessController {
             },   
             {
                 id: 12,
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PROGRAM_CODE",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "programCode",
+                ngClickEventName: "programFindForm",
             },   
             {
                 id: 13,
@@ -603,12 +609,13 @@ class AuditIdentificationController extends AuditProcessController {
             }, 
             {
                 id: 15,
-                elementType: "input",
+                elementType: "searchableinput",
                 displayLabelID: "PROJECT",
                 isVisible: true,
                 isReadOnly: false,
                 dataSourceName: "auditIdentificationData.amRecord",
                 bindValue: "project",
+                ngClickEventName: "projectFindForm",
             },
             {
                 id: 16,
@@ -754,12 +761,18 @@ class AuditIdentificationController extends AuditProcessController {
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
     bindDataToScreen(data) {
         this.assignDataToElements(data);
-        this.loadUILayout(data.amRecord.auditType)
+        this.loadAndPopulateCodesInDomain();
+        this.loadUILayout(data.amRecord.auditType);
         this.updateViews();
     }
 
     assignDataToElements(data){
-        data.amRecord.scheduledDate = data.amRecord.scheduledDate? ((typeof data.amRecord.scheduledDate) == "string"? this.frmtDateToDate(data.amRecord.scheduledDate) : this.dateToFrmtDate(data.amRecord.scheduledDate)) :data.amRecord.scheduledDate
+        data.amRecord.scheduledDate = data.amRecord.scheduledDate? ((typeof data.amRecord.scheduledDate) == "string"? this.frmtDateToDate(data.amRecord.scheduledDate) : this.dateToFrmtDate(data.amRecord.scheduledDate)) :data.amRecord.scheduledDate;
+        data.amRecord.dateApproved = data.amRecord.dateApproved? ((typeof data.amRecord.dateApproved) == "string"? this.frmtDateToDate(data.amRecord.dateApproved) : this.dateToFrmtDate(data.amRecord.dateApproved)) :data.amRecord.dateApproved;
+        data.amRecord.dateCompleted = data.amRecord.dateCompleted? ((typeof data.amRecord.dateCompleted) == "string"? this.frmtDateToDate(data.amRecord.dateCompleted) : this.dateToFrmtDate(data.amRecord.dateCompleted)) :data.amRecord.dateCompleted;
+        data.amRecord.dateStarted = data.amRecord.dateStarted? ((typeof data.amRecord.dateStarted) == "string"? this.frmtDateToDate(data.amRecord.dateStarted) : this.dateToFrmtDate(data.amRecord.dateStarted)) :data.amRecord.dateStarted;
+        data.amRecord.dateModified = data.amRecord.dateModified? ((typeof data.amRecord.dateModified) == "string"? this.frmtDateToDate(data.amRecord.dateModified) : this.dateToFrmtDate(data.amRecord.dateModified)) :data.amRecord.dateModified;
+
         this.auditIdentificationData = data;
         this.amTypeData = data.amType? data.amType : this.domain.getAmType();
         this.amRecord = data.amRecord;
@@ -926,12 +939,12 @@ class AuditIdentificationController extends AuditProcessController {
                 }
 
                 this.lookUpUIElementById["13"].isReadOnly = true;
-                if(this.amTypeData.allowDateInspEdit == "T"){
+                if(this.amTypeData.alwDateInspEdit == "T"){
                     this.lookUpUIElementById["13"].isReadOnly = false;
                 }
 
                 this.lookUpUIElementById["8"].isReadOnly = true;
-                if(this.amTypeData.allowDateCompleteEdit == "T"){
+                if(this.amTypeData.alwDateCompleteEdit == "T"){
                     this.lookUpUIElementById["8"].isReadOnly = false;
                 }
             }
@@ -1008,8 +1021,24 @@ class AuditIdentificationController extends AuditProcessController {
             }
             this.auditIdentificationData.amRecord.objCommentText = this.auditIdentificationData.objCommentText
             if(this.auditIdentificationData.amRecord.scheduledDate){
-                this.auditIdentificationData.amRecord.scheduledDate = this.dateToFrmtDate(this.auditIdentificationData.amRecord.scheduledDate)
+                this.auditIdentificationData.amRecord.scheduledDate = this.dateToFrmtDate(this.auditIdentificationData.amRecord.scheduledDate);
             }
+            if(this.auditIdentificationData.amRecord.dateApproved){
+                this.auditIdentificationData.amRecord.dateApproved = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateApproved);
+            }
+            
+            if(this.auditIdentificationData.amRecord.dateCompleted){
+                this.auditIdentificationData.amRecord.dateCompleted = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateCompleted);
+            }
+            
+            if(this.auditIdentificationData.amRecord.dateStarted){
+                this.auditIdentificationData.amRecord.dateStarted = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateStarted);
+            }
+            
+            if(this.auditIdentificationData.amRecord.dateModified){
+                this.auditIdentificationData.amRecord.dateModified = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateModified);
+            }
+
             let params = {
                 amRecord: this.auditIdentificationData.amRecord,
                 isAuditUpdating: !isAuditCreating,
@@ -1699,6 +1728,30 @@ class AuditIdentificationController extends AuditProcessController {
                 this.setHeaderInfo(this.amRecord, this.parentScope);
             }
         })
+    }
+
+    //program find form
+    programFindForm(){
+        angular.element('#programQuery').modal('show');
+        openProgramFindForm(this);
+        
+    }
+
+    programFindFormGridClickOK(programRowData){
+        angular.element('#programQuery').modal('hide');
+        this.auditIdentificationData.amRecord.programCode = programRowData[0].programCode;
+    }
+
+    //project find form
+    projectFindForm(){
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this);
+        
+    }
+
+    projectFindFormGridClickOK(projectRowData){
+        angular.element('#projectQuery').modal('hide');
+        this.auditIdentificationData.amRecord.project = projectRowData[0].project;
     }
 
 

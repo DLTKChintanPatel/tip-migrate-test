@@ -3,6 +3,7 @@ import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var moduleType = "";
 
 class FactoryFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -29,12 +30,14 @@ class FactoryFindFormController{
         return false
     }
 
-    findProcessCodes(){
+    findFactoryCodes(){
         openTab(event, 'findFactoryQueryResult')
         this.factoryListGridData = [];
         let params ={
+            factoryCode: this.findForm.factoryCode,
             description: this.findForm.description,
-            factoryCode: this.findForm.factoryCode ? this.findForm.factoryCode.toUpperCase(): this.findForm.factoryCode,
+            module: moduleType,
+            businessUnit: this.userData.businessUnit,
         }
         this.dataService.getFactoryList(params).then(data =>{
             if(data.data.message){
@@ -43,7 +46,7 @@ class FactoryFindFormController{
                 angular.element('#warningMess').modal('show');
             }
             else{
-                this.factoryListGridData = data.data.factoryCodeList;
+                this.factoryListGridData = data.data.gFactoryCodesList;
                 if(!this.factoryListGridData || !(this.factoryListGridData.length > 0) ){
                     this.isOKDisabled = true
                 }
@@ -56,9 +59,6 @@ class FactoryFindFormController{
         gridConfig['columns'] = this.getFactoryListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['selection'] = {
-            mode: "multiple"
-        }
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
         }
@@ -83,12 +83,12 @@ class FactoryFindFormController{
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'commRefNum',
+                dataField: 'factoryCode',
                 caption: 'Factory Code'
             }, 
             {
                 alignment: 'center',
-                dataField: 'commDesc',
+                dataField: 'factoryDesc',
                 caption: 'Description'
             }, 
             {
@@ -119,11 +119,12 @@ class FactoryFindFormController{
 
 }
 
-export function openFactoryFindForm(pageScope){
+export function openFactoryFindForm(pageScope, type){
     
     openTab(event, 'findFactoryQuery')
     parentScope = pageScope;
-    // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
+    moduleType = type;
+    
 }
 
 export default FactoryFindFormController;

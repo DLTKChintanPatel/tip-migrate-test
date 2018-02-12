@@ -236,7 +236,7 @@
                         <label>{{vm.vari[0].LOCATION_CODE}}</label><span ng-show="vm.isLocationCodeReq" class="required">*</span>
                     </div>
                     <div class="col-sm-5">
-                        <select ng-model="vm.setParams.location" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.locationCodeList" ng-disabled="vm.isLocationCodeReadOnly"></select>
+                        <select ng-model="vm.setParams.locationCode" class="form-control" ng-options="temp for temp in vm.auditIdentificationData.amRecord.locationCodeList" ng-disabled="vm.isLocationCodeReadOnly"></select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -276,3 +276,9 @@
 
 <!-- Supplier Find Form -->
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+
+<!-- Program Find Form -->
+<tipprogramfindform lang='vm.vari[0]' pagescope='vm'></tipprogramfindform>
+
+<!-- Project Find Form -->
+<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>

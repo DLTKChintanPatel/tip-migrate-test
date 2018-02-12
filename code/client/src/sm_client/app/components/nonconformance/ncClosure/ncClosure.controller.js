@@ -811,14 +811,14 @@ class ncClosureController extends NonconformanceController {
          }
     }
 
-    reassignNc(){
+    reassignNc(newWhoResp){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
             let params = {
                 businessUnit: this.userData.businessUnit,
                 supplierNumber: this.ncRecord.ncSupplier,
                 ncsn: this.ncRecord.ncsn,
                 reassignComntText: this.reassignComntText? this.reassignComntText : null,
-                newNcWhoResp: null,
+                newNcWhoResp: newWhoResp,
                 isSupplier: this.userData.restrictSupplier? true: false
             }
             this.dataService.reassignNc(params).then(data =>{
@@ -1178,7 +1178,7 @@ class ncClosureController extends NonconformanceController {
         } else {
             this.standardClosureModalValue = '';
         }
-
+        this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit
         this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
