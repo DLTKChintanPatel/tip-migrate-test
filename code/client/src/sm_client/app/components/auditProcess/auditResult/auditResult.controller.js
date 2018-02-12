@@ -36,6 +36,10 @@ class AuditResultController extends AuditProcessController {
                 self.activate(self);
             });
         }
+
+        $scope.$on('AM_RECORD_SAVE', function(event,arg){
+            self.saveAudit();
+         });
         
         this.gridCanEdit = this.params.isAuditViewOnly ? false : true;
         this.isRecordViewOnly = this.params.isAuditViewOnly ? true : false;
