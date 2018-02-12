@@ -228,18 +228,17 @@ class LetterDistributionController extends SupplierManagementController{
         params.mrpStatus = this.mrpStatus;
         params.srCategory = this.srCategory? this.srCategory.srCategory : "";
 
-        params.qualOneMonth = this.qualOneMonth;
-        params.delOneMonth = this.delOneMonth;
-        params.overallOneMonth = this.overallOneMonth;
-        params.qualThreeMonth = this.qualThreeMonth;
-        params.delThreeMonth = this.delThreeMonth;
-        params.overallThreeMonth = this.overallThreeMonth;
-        params.qualSixMonth = this.qualSixMonth;
-        params.delSixMonth = this.delSixMonth;
-        params.overallSixMonth = this.overallSixMonth;
-        params.qualTwelveMonth = this.qualTwelveMonth;
-        params.delTwelveMonth = this.delTwelveMonth;
-        params.overallTwelveMonth = this.overallTwelveMonth;
+        params.qualOneMonth = isNaN(parseInt(this.qualOneMonth))? this.qualOneMonth : '='+this.qualOneMonth;
+        params.overallOneMonth = isNaN(parseInt(this.overallOneMonth))? this.overallOneMonth : '='+this.overallOneMonth;
+        params.qualThreeMonth = isNaN(parseInt(this.qualThreeMonth))? this.qualThreeMonth : '='+this.qualThreeMonth;
+        params.delThreeMonth = isNaN(parseInt(this.delThreeMonth))? this.delThreeMonth : '='+this.delThreeMonth;
+        params.overallThreeMonth = isNaN(parseInt(this.overallThreeMonth))? this.overallThreeMonth : '='+this.overallThreeMonth;
+        params.qualSixMonth = isNaN(parseInt(this.qualSixMonth))? this.qualSixMonth : '='+this.qualSixMonth;
+        params.delSixMonth = isNaN(parseInt(this.delSixMonth))? this.delSixMonth : '='+this.delSixMonth;
+        params.overallSixMonth = isNaN(parseInt(this.overallSixMonth))? this.overallSixMonth : '='+this.overallSixMonth;
+        params.qualTwelveMonth = isNaN(parseInt(this.qualTwelveMonth))? this.qualTwelveMonth : '='+this.qualTwelveMonth;
+        params.delTwelveMonth = isNaN(parseInt(this.delTwelveMonth))? this.delTwelveMonth : '='+this.delTwelveMonth;
+        params.overallTwelveMonth = isNaN(parseInt(this.overallTwelveMonth))? this.overallTwelveMonth : '='+this.overallTwelveMonth;
 
         return params;
     }

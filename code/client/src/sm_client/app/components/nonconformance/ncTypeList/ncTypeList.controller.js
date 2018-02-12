@@ -10,6 +10,7 @@ class NcTypeListController extends NonconformanceController {
         
         this.ncTypeListGridContainerUI = 'ncTypeListGridContainerUI';
         this.ncTypeListGridConfig = null;
+        
         this.state = $state;
         this.userData = this.dataService.getUser().getUserData();
         this.ncTypeListService = ncTypeListService;
@@ -25,7 +26,7 @@ class NcTypeListController extends NonconformanceController {
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.$state.go('error', { data: data.message });                    
-                }else{
+                } else {
                     this.ncTypeListGridData = data.ncTypeList;
                     angular.element('#NcTypeSelect').modal('show');
                 }

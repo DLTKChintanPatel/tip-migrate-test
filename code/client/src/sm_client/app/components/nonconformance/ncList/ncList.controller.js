@@ -16,6 +16,12 @@ class NcListController extends NonconformanceController {
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUserOrAdmin = (this.userData.restrictSupplier == null? true:false);
         this.parentScope = $scope.$parent.$parent.vm;
+        this.ncTypeListGridData = [];
+        // if(this.internalUserOrAdmin){
+        //     this.qyeryButton = true;
+        // }else{
+        //     this.qyeryButton = false;
+        // }
         this.firstLoad = true;
         this.abc = true;
 
@@ -253,6 +259,7 @@ class NcListController extends NonconformanceController {
                     break;
             }
         }
+        return gridConfig;
     }
 
     loadNcListGrid(params) {
