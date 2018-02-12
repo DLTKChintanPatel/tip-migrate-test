@@ -60,15 +60,12 @@ public class ApprovalGroupService {
             return response;
         }else{
             //Validate if Login id is same as responsible for approvale. If not then validate if login id is valid member of approval group
-            if(isNullorEmpty(req.getLoginid()) || isNullorEmpty(req.getPasswd())){
-                response.setIsValid(false);
-            }
-            else if(req.getResponsibleForAppr().toUpperCase().equals(req.getResponsibleForAppr())){
+            if(req.getResponsibleForAppr().toUpperCase().equals(req.getResponsibleForAppr())){
                 if(!this.validateLoginIdOrApprGrp(req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response) && req.isUserChanged()){
                    response  = validateLoginIdAndPassword(req, response); 
                 }
             }
-            else if(!(req.getResponsibleForAppr().toUpperCase().equals(req.getResponsibleForAppr()))){
+            else if(!(req.getResponsibleForAppr().toUpperCase().equals(req.getResponsibleForAppr())) && req.isUserChanged()){
                 response  = validateLoginIdAndPassword(req, response);
 //                /**
 //                 * Logic to handle login id
@@ -78,6 +75,9 @@ public class ApprovalGroupService {
 //                if (loginIdToNotify != null) {
 //                    emailAddressesToNotify.add(loginIdToNotify);
 //                }
+            }
+            else{
+                response.setIsValid(Boolean.FALSE);
             }
         }
         

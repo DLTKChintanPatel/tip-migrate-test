@@ -924,6 +924,7 @@ CLOSE_CA = Nonconformance cannot be closed. Please close associated Corrective A
 RELEASE_NUM =  Release Number
 SELECT_LOGINID = Select Login Id to assign
 RESP_EXT_DATE = Response Extension Date
+ASSIGN_TO_IS_EMPTY = Warning: At least One Task should have Assign To field per discrepancy in order to process.
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection

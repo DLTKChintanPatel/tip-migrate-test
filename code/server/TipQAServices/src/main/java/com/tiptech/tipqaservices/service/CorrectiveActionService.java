@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
@@ -88,6 +89,7 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
@@ -1193,7 +1195,7 @@ public class CorrectiveActionService {
                     List<CalineCaCo> calineCaCoList = new ArrayList<>();
                     for(CalineD calineD: calineDList){
                         CalineCaCo calineCaCoTemp = new CalineCaCo();
-                        setFildsInCaCoTemp(calineCaCoTemp, calineD);
+                        setFildsInCaCoTemp(calineCaCoTemp, calineD, caTypeObj);
                         correctiveActionDAO.saveCalineCaCo(calineCaCoTemp);
                         calineCaCoList.add(calineCaCoTemp);
                     }
@@ -1207,7 +1209,9 @@ public class CorrectiveActionService {
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 break;
             case "WA":
-                if(hasTaskPlans(correctObj)){
+                BaseDTO baseObj = new BaseDTO();
+                baseObj = hasTaskPlans(correctObj, caTypeObj);
+                if(isNullorEmpty(baseObj.getMessage())){
                     correctObj.setProcessDateCca(dateUtils.getCurrentDBDate());
                     updateCaRecordObjFields(correctObj, req.getNextState());
                     if(correctObj.getDateResponseReceived() == null){
@@ -1254,7 +1258,7 @@ public class CorrectiveActionService {
                         }
                     }
                 }else{
-                    response.setMessage("INSERT_TASK_PLAN_WARN");
+                    response.setMessage(baseObj.getMessage());
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return response;
                 }    
@@ -1269,14 +1273,14 @@ public class CorrectiveActionService {
                    Integer DfltFollowupDays = (int) (long) caTypeObj.getDfltFollowupDays();
                    correctObj.setCaFlwActionDue(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), DfltFollowupDays, req.getBusinessUnit()));
                }
-                if(approvalGroups.isEmpty()){
+//                if(approvalGroups.isEmpty()){
                     if("T".equals(caTypeObj.getAutoAssignAuthorWfl())){
                         reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
                     }else{
                     //If no approval group exist
                     reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getGroupId());
                     }
-                }
+//                }
                 
                 break;
             case "WCL":
@@ -1330,10 +1334,12 @@ public class CorrectiveActionService {
             response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
             return response;
         }
-        for(CaAppr caApproval : approvalList){
-            if(caApproval.equals(req.getGroupId())){
-                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
-                return response;
+        if(req.isIsInsert()){
+            for(CaAppr caApproval : approvalList){
+                if(caApproval.getPresp().equals(req.getGroupId())){
+                    response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                    return response;
+                }    
             }
         }
         CaAppr caAppr = new CaAppr();
@@ -1509,7 +1515,7 @@ public class CorrectiveActionService {
         correctObj.setRevision(correctObj.getRevision() + 1);        
     }
     
-    private void setFildsInCaCoTemp(CalineCaCo calineCaCoObj, CalineD calineDObj){
+    private void setFildsInCaCoTemp(CalineCaCo calineCaCoObj, CalineD calineDObj, CaTypeHist caTypeObj){
         calineCaCoObj.setCasn(calineDObj.getCasn());
         calineCaCoObj.setCaLetter(calineDObj.getCaLetter());
         calineCaCoObj.setAttachGrpCause(0);
@@ -1517,6 +1523,12 @@ public class CorrectiveActionService {
         calineCaCoObj.setAttachGrpPa(0);
         calineCaCoObj.setBusinessUnit(calineDObj.getBusinessUnit());
         calineCaCoObj.setRevision(1);
+        if(caTypeObj.getActivateTaskPlanningDis().equals("T")){
+            calineCaCoObj.setDetailTaskPlanReq("T");
+        }
+        else{
+            calineCaCoObj.setDetailTaskPlanReq("F");
+        }
         setDeafultValuesCalineCaCo(calineCaCoObj);
     }
     
@@ -1587,15 +1599,38 @@ public class CorrectiveActionService {
         return response;
     }
     
-    private boolean hasTaskPlans(Correct carecord) throws Exception{
+    private BaseDTO hasTaskPlans(Correct carecord, CaTypeHist caType) throws Exception{
+        BaseDTO response = new BaseDTO();
+//        boolean hasTaskPlan = true;
         HashSet letterWithTaskPlan = caTaskPlanDAO.getLetterByTaskPlan(carecord.getBusinessUnit(), carecord.getCasn());
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(carecord.getBusinessUnit(), carecord.getCasn());
         for(int i=0; i<calineCaCo.size(); i++){
             if("T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())){
-                return false;
+//                hasTaskPlan = false;
+                response.setMessage("INSERT_TASK_PLAN_WARN");
+                return response;
             }
         }
-        return true;
+        if(caType.getMustCompleteAssignTo().equals("T") && calineCaCo.size() > 0){
+            for(int i =0 ; i< calineCaCo.size() ;i++){
+                List<String> letters  = new ArrayList<>();
+                letters.add(calineCaCo.get(i).getCaLetter());
+                List<CaTaskPlan> taskPlanListPerLetter =  caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), letters);
+                List<String> assignToListPerLetter = null;
+                for(int j=0;j<taskPlanListPerLetter.size();j++){
+                    assignToListPerLetter = new ArrayList<>();
+                    if(!isNullorEmpty(taskPlanListPerLetter.get(j).getAssignTo())){
+                        assignToListPerLetter.add(taskPlanListPerLetter.get(j).getAssignTo());
+                    }
+                }
+                if(assignToListPerLetter == null || assignToListPerLetter.isEmpty()){
+                    response.setMessage("ASSIGN_TO_IS_EMPTY");
+                    return response;
+                }
+            }
+
+        }
+        return response;
     }
     
     private boolean isTaskPlansCompleted(Correct carecord) throws Exception{
