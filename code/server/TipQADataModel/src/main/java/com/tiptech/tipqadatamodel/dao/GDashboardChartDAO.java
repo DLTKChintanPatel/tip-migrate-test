@@ -84,16 +84,16 @@ public class GDashboardChartDAO extends BaseDAO {
         return false;
     }
 
-    public List<GDashboardChart> getInternalCharts(String loginId) {
+    public List<GDashboardChart> getInternalCharts(String loginid) {
         Session session = sessionFactory.getCurrentSession();
         List<GDashboardChart> response = new ArrayList();;
         if (loginId != null) {
             String sql = "SELECT gc FROM GDashboardChart gc "
                     + "where gc.gDashboardChartPK in (select uc.itemId from GDashboardUserWeb uc "
-                    + "where uc.loginId = :loginId) "
+                    + "where uc.loginid = :loginid) "
                     + "AND gc.rStatus = 'A'";
             Query query = session.createQuery(sql);
-            query.setParameter("loginId", loginId);
+            query.setParameter("loginid", loginid);
             List<GDashboardChart> queryResult = query.list();
             if (queryResult != null && queryResult.size() > 0) {
                 response.addAll(queryResult);
@@ -218,10 +218,10 @@ public class GDashboardChartDAO extends BaseDAO {
         return (Long)sessionFactory.getCurrentSession().save(userChart);
     }
 
-    public boolean removeFromUserChart(String loginId, Long chartId) {
+    public boolean removeFromUserChart(String loginid, Long chartId) {
         Session session = sessionFactory.getCurrentSession();
-        Query query = session.createQuery("DELETE FROM GDashboardUserWeb uc WHERE uc.loginId=:loginId AND itemID =:chartId");
-        query.setParameter("loginId", loginId);
+        Query query = session.createQuery("DELETE FROM GDashboardUserWeb uc WHERE uc.loginid=:loginid AND itemId =:chartId");
+        query.setParameter("loginid", loginid);
         query.setParameter("chartId", chartId);
         return query.executeUpdate() > 0;
     }
