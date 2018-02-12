@@ -5,8 +5,12 @@ const AP = new WeakMap();
 class AuditProcessDomain {
     constructor(){
         AP.set(this,{});
-        this.clearAndInitiate()
+        
+        this.clearAndInitiate();
 
+        this.locationCodes = [];
+        this.fracasIdentifierList = [];
+        this.factoryCodes =[];
         this.currentAuditRecordIndex = 0;
         this.amPwadmin = "";
         this.query = "";
@@ -30,11 +34,8 @@ class AuditProcessDomain {
         this.auditResultsTabParams = "";
         this.selectedListRow = null;
         this.amType = [];
-        this.locationCodes = []
-        this.fracasIdentifierList = []
-        this.factoryCodes =[]
-        this.isFromUIConfiguration = false
-        this.mapSource = []
+        this.isFromUIConfiguration = false;
+        this.mapSource = [];
 
     }
 

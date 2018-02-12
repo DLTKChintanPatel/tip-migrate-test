@@ -32,8 +32,7 @@ class AuditProcessController extends ComponentController {
             }
         }
         this.loadAndPopulateCodesInDomain();
-
-        this.setPwadmin(self)
+        this.setPwadmin(self);
     }
 
 
@@ -328,7 +327,7 @@ class AuditProcessController extends ComponentController {
         }
 
         this.setHeaderInfo(header, this.Scope);
-        this.domain.isFromUIConfiguration = false
+        this.domain.isFromUIConfiguration = false;
         this.domain.setAuditIdentificationParams(newAuditParams);
         this.$state.go('app.auditprocess.auditidentification', newAuditParams, { reload: true });
         // this.$state.go('app.auditprocess.auditidentification', newAuditParams);
@@ -405,15 +404,16 @@ class AuditProcessController extends ComponentController {
             appliesToAm: "T",
             businessUnit: this.userData.businessUnit
         }
-        this.dataService.getLocationCodeList(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message
-                angular.element('#warningMess').modal('show');
-            }
-            else {
-                this.domain.locationCodes = data.data.locationCodesStringList
-            }
-        })
+        if (this.domain.locationCodes && this.domain.locationCodes.length <= 0) {
+            return this.dataService.getLocationCodeList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.locationCodes = data.data.locationCodesStringList;
+                }
+            });
+        }
 
     }
 
@@ -422,15 +422,16 @@ class AuditProcessController extends ComponentController {
             appliesToAm: "T",
             businessUnit: this.userData.businessUnit
         }
-        this.dataService.getFactoryCodeList(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message
-                angular.element('#warningMess').modal('show');
-            }
-            else {
-                this.domain.factoryCodes = data.data.factoryCodesStringList
-            }
-        })
+        if (this.domain.factoryCodes && this.domain.factoryCodes.length <= 0) {
+            return this.dataService.getFactoryCodeList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.factoryCodes = data.data.factoryCodesStringList;
+                }
+            });
+        }
     }
 
     loadFracasIdentifier() {
@@ -438,15 +439,16 @@ class AuditProcessController extends ComponentController {
             rStatus: "A",
             businessUnit: this.userData.businessUnit
         }
-        this.dataService.getFracasIdentifierList(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message
-                angular.element('#warningMess').modal('show');
-            }
-            else {
-                this.domain.fracasIdentifierList = data.data.fracasIdentifierStringList
-            }
-        })
+        if (this.domain.fracasIdentifierList && this.domain.fracasIdentifierList.length <= 0) {
+            return this.dataService.getFracasIdentifierList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.fracasIdentifierList = data.data.fracasIdentifierStringList;
+                }
+            });
+        }
     }
 
 
