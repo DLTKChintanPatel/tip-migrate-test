@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.CalineDDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
+import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
@@ -59,6 +60,8 @@ import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
@@ -228,6 +231,9 @@ public class CorrectiveActionService {
     
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private FactoryDAO factoryDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -1625,13 +1631,14 @@ public class CorrectiveActionService {
     public CorrectiveActionResponseDTO createLinkedCA(CreateLinkedCAFromAMRequestDTO request)throws Exception {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         CaCreateOrUpdateResponseDTO createdCaInfo = createOrUpdate(request.getCaRecordDataInfo());
-        CalineDListDTO calineDListDTO = new CalineDListDTO();
+        if (createdCaInfo != null && createdCaInfo.isIsSuccess()) {
+            CalineDListDTO calineDListDTO = new CalineDListDTO();
             calineDListDTO.setCasn(createdCaInfo.getCaRecord().getCasn());
             calineDListDTO.setLoginId(userInfo.getLoginId());
             calineDListDTO.setBusinessUnit(userInfo.getBusinessUnit());
             calineDListDTO.setCaLineDList(request.getCalineList());
             saveDiscrepancy(calineDListDTO);
-        CorrectiveActionRequestDTO caRecordRequest =  new CorrectiveActionRequestDTO();
+            CorrectiveActionRequestDTO caRecordRequest = new CorrectiveActionRequestDTO();
             caRecordRequest.setBusinessUnit(userInfo.getBusinessUnit());
             caRecordRequest.setCaType(createdCaInfo.getCaRecord().getCaType());
             caRecordRequest.setTypeRev(createdCaInfo.getCaRecord().getTypeRev());
@@ -1640,11 +1647,15 @@ public class CorrectiveActionService {
             caRecordRequest.setLoginId(userInfo.getLoginId());
             caRecordRequest.setSiteCode(createdCaInfo.getCaRecord().getSiteCode());
             caRecordRequest.setSupplierNumber(createdCaInfo.getCaRecord().getCaSupplier());
-        response = getCorrectiveAction(caRecordRequest);
-        for(AmResult amResult: request.getAmResultList()){
-            amResult.setCaNumber(response.getCaResults().getCanumber());
-            amResult.setRevision(amResult.getRevision() + 1);
-            auditDAO.updateAmResult(amResult, false);
+            response = getCorrectiveAction(caRecordRequest);
+            for (AmResult amResult : request.getAmResultList()) {
+                amResult.setCaNumber(response.getCaResults().getCanumber());
+                amResult.setRevision(amResult.getRevision() + 1);
+                auditDAO.updateAmResult(amResult, false);
+            }
+        } else {
+            response.setMessage(createdCaInfo == null ? "ERROR ENCOUNTERED" : createdCaInfo.getMessage());
+            response.setMessageType(createdCaInfo == null ? EnumTypes.MESSAGE_TYPE.ERROR : createdCaInfo.getMessageType());
         }
         return response;
     }
@@ -1673,6 +1684,14 @@ public class CorrectiveActionService {
         List<CaType> caTypes = caTypeDAO.getCaTypesToCreate(finalCaTypes, buList);
         response.setCaTypes(caTypes);
         return response;
+    }
+    
+    public CaFactoryCodeResponseDTO getFactoryCodeList(CaFactoryCodeRequestDTO req){
+            CaFactoryCodeResponseDTO response = new CaFactoryCodeResponseDTO();
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            List<String> factoryCodes = factoryDAO.getFactoryCodeCaTypeRelation(businessUnitList, req.getCaType());
+            response.setFactoryCodes(factoryCodes);
+            return response;
     }
     
 }

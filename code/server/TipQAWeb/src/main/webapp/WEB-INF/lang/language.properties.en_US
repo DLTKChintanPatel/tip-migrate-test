@@ -42,7 +42,7 @@ CAN_NOT_CHANGE_WARN = You can not modify this public grid configuration.
 SELECT_SECURITY_GROUP = Please select at least one security group.
 DELETE_CONFIG_WARN = Do you want to delete this config?
 CAN_NOT_DELETE_WARN = You can not delete this public config.
-
+REFRESH = Refresh
 
 #Audit
 #auditProcess
@@ -66,6 +66,8 @@ TYPE_DESC = Type Description
 #auditList.html
 DATE_AUDIT_DUE = Date Audit Due
 DATE_STARTED = Date Started
+DATE_DUE = Date Due
+DATE_ESC_DUE = Date Escalation Due
 
 #auditIdentification.html
 AUDIT_SUMMARY = Summary
@@ -329,6 +331,7 @@ SERIAL_NUMBER = Serial Number
 WORKFLOW = Workflow
 AUTHOR = Author
 DATE_CREATED = Date Created
+DATE_CLOSED = Date Closed
 LOT_QUANTITY = Lot Quantity
 INSPECTED_QUANTITY = Inspected Quantity
 NONCONFORMING_QUANTITY = Nonconforming Quantity
@@ -563,7 +566,7 @@ QUALIFYING_LOTS_REQUESTED = Qualifying Lots Requested
 OVERRIDE_NUMBER_OF_DAYS = Override number of days
 WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS = When ratings drop below eligible ratings, turn off Skip Lot for supplier's parts
 RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS = Reset Qualified Lots to Zero for supplier's parts
-
+DATE_SI_DUE = Date Source Inspection Due
 
 #SRCAT CA screen
 CORRECTIVE_ACTIONS_POINTS =  Corrective Actions Points
@@ -708,6 +711,8 @@ SALES_ORDER_NUM = Sales Order Number
 SALES_ORDER_LINE = Sales Order Line Number
 SUBSCRIBED_DEPT = Subscribed Department
 WORK_SUPERVISOR = Work Supervisor
+MFG_PART_NUMBER = Manufacturer Part Number
+DATE_CLOSED = Date Closed
 
 #caIdentification.html
 PART_NOT_FOUND = PO number, PO line and Release Number combination is invalid.
@@ -727,6 +732,7 @@ STANDARD_TEXT = Standard Text
 STANDARD_TEXT_CODE = Standard Text Code
 CATEGORY_CODE_REQUIRED = Category Code required and found empty for letter
 WARN_CONTAINMENT_REQUIRED = Containment Text required and found empty for letter
+WARN_RISK_ASSESSMENT_LEVEL_REQUIRED = Risk Assesment Level required and found empty for letter
 
 #caTaskPlan.html
 CATEGORY_CODE_DESC = Category Code Description
@@ -783,6 +789,7 @@ ENTER_CA_CODE_WARN = Please enter a Corrective Action Code in letter
 CHECK_RCA_VERIFIED_WARN  = Please mark the 'RCA Defined' checkbox in letter
 CHECK_CA_VERIFIED_WARN  = Please mark the 'CA Verified' checkbox in letter
 INSERT_TASK_PLAN_WARN = Please enter a valid Task Plan for line item which requires detailed task planning.
+ROOT_TEXT = Root Text
 
 #caFollowup.html
 CORRECTIVE_ACTION_EFFECTIVITY = Corrective Action Description
@@ -815,6 +822,7 @@ CLOSURE_COMMENTS = Closure Comments
 D8_TEAM_RECOGNITION = D8 Team Recognition
 
 CORRECTIVE_ACTION = Corrective Action
+CA_STATUS = CA Status
 CA_NUMBER = CA Number
 GENERATED_FROM = Generated From
 IDENTIFICATION = Identification
@@ -915,6 +923,7 @@ DATE_ACTION_DUE_REQ = Date Action Due Required for Task Code
 CLOSE_CA = Nonconformance cannot be closed. Please close associated Corrective Action record.
 RELEASE_NUM =  Release Number
 SELECT_LOGINID = Select Login Id to assign
+RESP_EXT_DATE = Response Extension Date
 
 #SOURCE_INSPECTION
 SOURCE_INSPECTION = Source Inspection
@@ -1092,6 +1101,7 @@ DATE_PROCESSED_FROM_WCA_TO_WA = Date Processed from WCA to WA
 DATE_PROCESSED_FROM_NEW_TO_WCA = Date Processed from New to WCA
 ASSIGNEE_DEPARTMENT = Assignee Department
 PART_STANDARD_COST = Part Standard Cost
+PART_EXTENDED_COST = Part Extended Cost
 QUANTITY_NONCONFORMING = Quantity Nonconforming
 QUANTITY_INSPECTED = Quantity Inspected
 DATE_ANSWERED = Date Answered
@@ -1246,9 +1256,9 @@ SM_LAST_RECEIPT = Last Receipt
 SM_BUSINESS_CODE = Business Code
 SM_LABOR_TYPE = Labor Type
 MRP_IS_BLANK = is blank
-MRP_A = A
-MRP_D = D
-MRP_U = U
+MRP_A = Approved
+MRP_D = Disapproved
+MRP_U = Unapproved
 
 #smGeneral.html
 SM_PARENT_SUPPLIER_ID = Parent Supplier ID
@@ -1638,6 +1648,12 @@ QUALITY_ACTIVITY = Quality Activity
 #Part Number Find Form
 FIND_PART_NUMBER = Find Part Number
 ALT_MFG_PART_NUMBER = Alternate Manufacturer Part Number
+Program_CODE = Program Code
+FIND_Program_CODE = Find Program Code
+FIND_FACTORY_CODE = Find Factory Code
+FIND_LOCATION_CODE = Find Location Code
+FIND_PO_NUMBER = Find PO Number
+FIND_Project_CODE = Find Project
 
 #Dashboard
 DASHBOARD = Dashboard
@@ -1695,3 +1711,4 @@ SM = Supplier Master
 SN_END_MATCH_EXPECTED = Ending Serial Number does not match expected value of %1%
 SN_START_MATCH_PATTERN = Starting Serial does not match pattern
 SN_END_MATCH_PATTERN = Ending Serial does not match pattern
+CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = The CA type, CA Revision and the Supplier information are all required. One or more of the required fields are blank.

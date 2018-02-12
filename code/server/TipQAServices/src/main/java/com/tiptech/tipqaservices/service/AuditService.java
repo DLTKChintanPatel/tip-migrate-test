@@ -251,9 +251,11 @@ public class AuditService {
         AmRecordAndDescriptionDTO mainRecord = null;
         Object[] temp =  auditDAO.getAuditIdentification(req.getAmSn(), req.getBusinessUnit());
         mainRecord = setDataIntoAuditIdentificationDTO(temp);
-        if(!isNullorEmpty(mainRecord.getCustomerNumber())){
-            GCustomer customerRecord =  gCustomerDAO.getCustomerRecord(mainRecord.getCustomerNumber(), businessUnits);
-            mainRecord.setCustomerName(customerRecord.getCustomerName());
+        if (!isNullorEmpty(mainRecord.getCustomerNumber())) {
+            GCustomer customerRecord = gCustomerDAO.getCustomerRecord(mainRecord.getCustomerNumber(), businessUnits);
+            if (customerRecord != null) {
+                mainRecord.setCustomerName(customerRecord.getCustomerName());
+            }
         }
         
         response.setAmRecord(mainRecord);
@@ -353,7 +355,7 @@ public class AuditService {
                 }
                 amRecord.setDateModified(dateUtils.getCurrentDBDate());
                 amRecord.setWhoModified(userInfo.getLoginId());
-                if(amRecord.getIsTextRevised().equalsIgnoreCase("T")){
+                if(!isNullorEmpty(amRecord.getIsTextRevised()) && amRecord.getIsTextRevised().equalsIgnoreCase("T")){
                     amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
                 }
                 if(request.isIsAuditCreating()){

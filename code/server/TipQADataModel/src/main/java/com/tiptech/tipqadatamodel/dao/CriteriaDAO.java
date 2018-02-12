@@ -118,7 +118,7 @@ public class CriteriaDAO extends BaseDAO{
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmPgrpToCrit.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("partGroup", partGroup));
-        detachedCr.add(Restrictions.eq("rStatus", "A"));
+        //detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -133,7 +133,7 @@ public class CriteriaDAO extends BaseDAO{
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmCommToCrit.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("commRefNum", commRefNum));
-        detachedCr.add(Restrictions.eq("rStatus", "A"));
+       // detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -148,7 +148,7 @@ public class CriteriaDAO extends BaseDAO{
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmProcessToCrit.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("processCode", processCode));
-        detachedCr.add(Restrictions.eq("rStatus", "A"));
+        //detachedCr.add(Restrictions.eq("rStatus", "A"));  TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -163,7 +163,7 @@ public class CriteriaDAO extends BaseDAO{
         DetachedCriteria detachedCr = DetachedCriteria.forClass(AmAuditToCrit.class);
         detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
         detachedCr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
-        detachedCr.add(Restrictions.eq("rStatus", "A"));
+        //detachedCr.add(Restrictions.eq("rStatus", "A")); TODO - Thick client does not set R_STATUS
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("critCode")));
         cr.add(Subqueries.propertyIn("critCode", detachedCr));    
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -316,7 +316,7 @@ public class CriteriaDAO extends BaseDAO{
             sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) or ");
         }
         sql.append(" (AM_CRITERIA.AUDIT_TYPE is null)  or  (AM_CRITERIA.AUDIT_TYPE = '')) ");
-        sql.append(" AND BUSINESS_UNIT = :businessUnits AND \n");
+        sql.append(" AND BUSINESS_UNIT in (:businessUnits) AND \n");
 
         if(!isNullorEmpty(supplier)){
             sql.append(" ((AM_CRITERIA.SUPPLIER = :supplier ");
@@ -338,7 +338,7 @@ public class CriteriaDAO extends BaseDAO{
         }
         sql.append(" (AM_CRITERIA.SITE_CODE is null)  or  (AM_CRITERIA.SITE_CODE = '')) AND");
 
-        if(!isNull(partNumbers)){
+        if(!isNull(partNumbers) && !partNumbers.isEmpty()){
             sql.append(" ((AM_CRITERIA.PART_NUMBER IN  (:partNumbers)) or ");
         }
         else{
@@ -346,7 +346,7 @@ public class CriteriaDAO extends BaseDAO{
         }
         sql.append(" (AM_CRITERIA.PART_NUMBER is null)  or  (AM_CRITERIA.PART_NUMBER = '')) AND");
 
-        if(!isNull(location)){
+        if(!isNullorEmpty(location)){
             sql.append(" ((AM_CRITERIA.LOCATION = :location) or ");
         }
         else{
@@ -371,7 +371,7 @@ public class CriteriaDAO extends BaseDAO{
         if(!isNullorEmpty(location)){
             query.setParameter("location", location);
         }
-        if(!isNull(partNumbers)){
+        if(!isNull(partNumbers) && !partNumbers.isEmpty()){
             query.setParameterList("partNumbers", partNumbers);
         }
         //Execute query and get response:
