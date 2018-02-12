@@ -723,7 +723,7 @@ public class SourceInspectionService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
-        SrPnCert srPnCert = srPnCertDAO.getRecordByPN(request.getBusinessUnit(), request.getPartNumber(), request.getSupplier());
+        SrPnCert srPnCert = srPnCertDAO.getRecordByPN(request.getBusinessUnit(), request.getPartNumber(), request.getSupplier(), request.getSiteCode());
         GVendorSurvey supplierRecord = gVendorSurveyDAO.getSupplierRecord(request.getBusinessUnit(), request.getSupplier(), request.getSiteCode());
 
         if ("F".equals(siConfig.getIgnoreCritCert()) && !isNull(srPnCert)) {

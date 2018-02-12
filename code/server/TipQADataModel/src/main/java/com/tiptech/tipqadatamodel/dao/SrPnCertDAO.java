@@ -25,12 +25,13 @@ public class SrPnCertDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public SrPnCert getRecordByPN(String businessUnit,String partNumber,String supplierNumber){
+    public SrPnCert getRecordByPN(String businessUnit,String partNumber,String supplierNumber, String siteCode){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(SrPnCert.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("partNumber", partNumber));
        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+       cr.add(Restrictions.eq("siteCode", siteCode));
        SrPnCert clauseCode = (SrPnCert) cr.uniqueResult();
        return clauseCode;
     }

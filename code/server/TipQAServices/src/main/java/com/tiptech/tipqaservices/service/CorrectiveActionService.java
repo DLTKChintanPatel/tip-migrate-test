@@ -89,6 +89,7 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
@@ -704,7 +705,7 @@ public class CorrectiveActionService {
                 } 
             }
         }else{
-            response.setMessage("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK");
+            response.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             isSuccess = false;
         } 
