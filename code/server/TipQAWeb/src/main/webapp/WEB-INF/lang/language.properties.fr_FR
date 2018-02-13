@@ -1576,6 +1576,13 @@ INFORMATION = \FR Information
 DUPLICATE_CHART_ON_DASHBOARD = \FR Chart already added to dashboard
 QIC_CODE = \FR QIC Code
 QIC_WEIGHT = \FR QIC Weight
+COLUMNS_AVAILABLE = \FR Columns Available
+DRILLDOWN_COLUMNS = \FR Drilldown Columns
+AGGREGATE_COLUMN = \FR Aggregate Column
+AGGREGATE_FUNCTION = \FR Aggregate Function
+AGGREGATE_COUNT = \FR Count
+AGGREGATE_SUM = \FR Sum
+AGGREGATE_AVG = \FR Average
 
 ##Warning Error Text
 # CA

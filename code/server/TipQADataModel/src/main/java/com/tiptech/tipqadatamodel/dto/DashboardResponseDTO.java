@@ -4,7 +4,7 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
- 
+
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import java.io.Serializable;
 import java.util.Date;
@@ -34,17 +34,19 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private String chartType;
     private String queryName;
     private String rStatus;
-    private Long gDashboardChartPK;    
-    
+    private Long gDashboardChartPK;
+
     private List<DashboardFieldDTO> fields;
     private Map<String, List<FieldOperatorDTO>> fieldOperators;
     private List<QueryTypeDTO> queryTypes;
     private List<Long> columnList;
     private List<QueryCriteria> conditions;
-    
+
     private String queryType;
     private String whoModified;
-    
+    private String aggregateFunction;
+    private String aggregateColumn;
+
     public String getQuery() {
         return query;
     }
@@ -116,7 +118,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     public void setyAxisField(int yAxisField) {
         this.yAxisField = yAxisField;
     }
-    
+
     public String getrStatus() {
         return rStatus;
     }
@@ -195,7 +197,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
 
     public void setQueryType(String queryType) {
         this.queryType = queryType;
-    }    
+    }
 
     public List<Long> getColumnList() {
         return columnList;
@@ -244,12 +246,29 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     public void setyAxisLabel(String yAxisLabel) {
         this.yAxisLabel = yAxisLabel;
     }
-    
+
     public String getWhoModified() {
         return whoModified;
     }
-    
+
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
+
+    public String getAggregateFunction() {
+        return aggregateFunction;
+    }
+
+    public void setAggregateFunction(String aggregateFunction) {
+        this.aggregateFunction = aggregateFunction;
+    }
+
+    public String getAggregateColumn() {
+        return aggregateColumn;
+    }
+
+    public void setAggregateColumn(String aggregateColumn) {
+        this.aggregateColumn = aggregateColumn;
+    }
+
 }

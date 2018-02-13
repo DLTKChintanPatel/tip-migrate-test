@@ -13,7 +13,7 @@ import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.util.Query;
+import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryDeleteResponseDTO;
@@ -145,7 +145,7 @@ public class QueryService {
             StringReader sr = new StringReader(conditions);
             ObjectMapper objectMapper = new ObjectMapper();
             //objectMapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
-            Query q = objectMapper.readValue(sr, Query.class);
+            GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
             
             for ( QueryCriteria crit : q.getConditions() ) {
                 logger.debug("process.columnValue: " + crit.getColumnValue());
