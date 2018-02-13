@@ -1921,6 +1921,10 @@ class DataService {
         return this.doPut('/sm/getReportSetupRecord',params);
     }
 
+    sendPerformanceReport(params){
+        return this.doPut('SupplierPerformance/sendReport',params);
+    }
+
     processMassUpdate(params){
         return this.doPut('SupplierManagement/purchasingDetailMassUpdate', params);
     }
