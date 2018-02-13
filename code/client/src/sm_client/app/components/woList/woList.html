@@ -1,17 +1,3 @@
-<!--
-<div class="form-horizontal" style="width: 600px;" ng-show="vm.domain.allowDashboardConfig">
-    <div class="form-group">
-        <label for="dashboardUserType" class="col-sm-3 control-label">Select User Type:</label>
-        <div class="col-sm-4">
-            <select ng-model="vm.currentUserType" class="form-control" ng-options="userType.value as userType.label for userType in vm.userTypes" ng-change="vm.onChangeOfUserType();"></select>
-        </div>
-        <div class="col-sm-2">
-            <button class="btn btn-primary ng-binding" ng-click="vm.openAddChartModal();">Add Chart</button>
-        </div>
-    </div>
-</div>
- -->
-
 <!-- <div class="form-horizontal" style="width: 600px;" ng-show="!vm.domain.allowDashboardConfig && !vm.userData.isSupplier"> -->
 <div class="form-horizontal" style="width: 600px;" ng-show="!vm.userData.isSupplier">
     <div class="form-group">
@@ -29,15 +15,6 @@
     <a ng-click="vm.openRemoveChartModal($index);" class="remove-chart-control" ng-show="vm.domain.allowDashboardConfig || !vm.userData.isSupplier">
         <icon class="fa fa-times"></icon>
     </a>
-    <!-- <div class="widget widget-chart white-bg padding-0 red-border-top" ng-switch on="item.queryId">
-        <div ng-switch-when="DPC" id="bar" dx-chart="vm.getBarChartOptions(item);"></div>
-        <div ng-switch-when="NCBD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>
-        <div ng-switch-when="RIQ" id="zoomedChart" dx-chart="vm.getCandleChartOptions(item);"></div>
-        <div ng-switch-when="RIQ" dx-range-selector="vm.candleChartRangeOptions"></div>
-        <div ng-switch-when="BR" id="bubbleChart" dx-chart="vm.getBubbleChartOptions(item);"></div>
-        <div ng-switch-when="DPCD" id="bar" dx-chart="vm.getBarChartOptions(item);"></div>
-        <div ng-switch-when="NCBDD" id="pie" dx-pie-chart="vm.getPieChartOptions(item);"></div>
-    </div> -->
     <div class="widget widget-chart white-bg padding-0 red-border-top">
         <div id="chart" ng-attr-id="{{ 'dashboardChart-' + item.chartId }}"   class="pointer-on-bars" dx-chart="vm.getBarChartOptions(item);"></div>
     </div>
