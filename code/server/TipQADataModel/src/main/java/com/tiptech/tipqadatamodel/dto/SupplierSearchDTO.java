@@ -18,6 +18,7 @@ public class SupplierSearchDTO {
     private String mrpStatus;
     private String businessUnit;
     private boolean useForPrinting;
+    private String destinationEmail;
 
     public String getSupplier() {
         return supplier;
@@ -90,6 +91,13 @@ public class SupplierSearchDTO {
     public void setUseForPrinting(boolean useForPrinting) {
         this.useForPrinting = useForPrinting;
     }
-    
+
+    public String getDestinationEmail() {
+        return destinationEmail;
+    }
+
+    public void setDestinationEmail(String destinationEmail) {
+        this.destinationEmail = destinationEmail;
+    }
     
 }

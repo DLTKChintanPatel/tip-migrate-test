@@ -15,16 +15,12 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ThreadLocalRandom;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Hibernate;
-import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -37,19 +33,19 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository("GDashboardConfigWebDAO")
 @Transactional
 public class GDashboardConfigWebDAO extends BaseDAO {
-    
+
     final static Logger LOGGER = LogManager.getLogger(GDashboardConfigWebDAO.class);
-    
+
     @Autowired
     UtilDAO utilDAO;
-    
+
     @Deprecated
     public void createUserQuery(DashboardQueryDTO request) {
         //TODO fill values. Incomplete implementation. Remove annotation after completing.
-        
+
         GDashboardConfigWeb userQuery = new GDashboardConfigWeb();
         Session session = sessionFactory.getCurrentSession();
-        
+
         userQuery.setrStatus("A");
         userQuery.setAlarmHigh(request.getHighAlarm());
         userQuery.setAlarmLow(request.getLowAlarm());
@@ -59,15 +55,15 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         userQuery.setQuery(Hibernate.getLobCreator(session).createClob(request.getSqlQuery()));
         userQuery.setWhoModified(request.getLastModifiedBy());
         userQuery.setScheduleInterval(request.getFrequency());
-        
+
         session.save(userQuery);
-        
+
     }
-    
+
     @Deprecated
     public boolean updateUserQuery(DashboardQueryDTO request) {
         //TODO confirm after implementing createQuery. Might need changes.
-        
+
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("UPDATE G_DASHBOARD_CONFIG_WEB  ");
@@ -77,21 +73,21 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         query.setParameter("query", request.getSqlQuery());
         return query.executeUpdate() > 0;
     }
-    
-    
+
+
     public long deactivateDashboardWebQuery(long queryId) {
         //TODO should work on item_id ideally
-        
+
         Session session = sessionFactory.getCurrentSession();
         GDashboardConfigWeb gDashboardConfigWeb = getDashboardQuery(queryId);
-        gDashboardConfigWeb.setrStatus("N");
+        gDashboardConfigWeb.setrStatus("I");
 
         session.update(gDashboardConfigWeb);
-        
+
         return gDashboardConfigWeb.getItemId();
     }
-    
-    
+
+
     public GDashboardConfigWeb getDashboardQuery(String query) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -99,7 +95,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         cr.add(Restrictions.eq("query", query));
         return  (GDashboardConfigWeb) cr.uniqueResult();
     }
-    
+
     public GDashboardConfigWeb getDashboardWebQuery(long gDashboardConfigWebPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -107,7 +103,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         cr.add(Restrictions.eq("gDashboardConfigWebPk", gDashboardConfigWebPk));
         return  (GDashboardConfigWeb) cr.uniqueResult();
     }
-    
+
     public GDashboardConfigWeb getDashboardQuery(long itemId) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -115,13 +111,13 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         cr.add(Restrictions.eq("itemId", itemId));
         return  (GDashboardConfigWeb) cr.uniqueResult();
     }
-    
+
     public List<GDashboardConfigWeb> getQueries() {
-        
-        //SELECT config.* FROM G_DASHBOARD_USER_WEB AS user 
-        //LEFT JOIN G_DASHBOARD_CONFIG_WEB AS config ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_CONFIG_WEB.ITEM_ID 
+
+        //SELECT config.* FROM G_DASHBOARD_USER_WEB AS user
+        //LEFT JOIN G_DASHBOARD_CONFIG_WEB AS config ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_CONFIG_WEB.ITEM_ID
         // WHERE G_DASHBOARD_USER_WEB.LOGINID = '' AND G_DASHBOARD_USER_WEB.BUSINESS_UNIT = '' ORDER BY DISPLAY_ORDER
-        
+
 //        StringBuilder sql = new StringBuilder(2048);
 //        sql.append("SELECT G_DASHBOARD_CONFIG_WEB.*, " +
 //                    " FROM G_DASHBOARD_USER_WEB " +
@@ -130,12 +126,12 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 //                    " WHERE G_DASHBOARD_USER_WEB.LOGINID = ':loginId'\n" +
 //                    " AND G_DASHBOARD_USER_WEB.BUSINESS_UNIT = :businessUnit \n" +
 //                    " ORDER BY DISPLAY_ORDER");
-        
+
         //addOrder(Order.asc("rStatus"))
         return sessionFactory.getCurrentSession().createCriteria(GDashboardConfigWeb.class).list();
-        		
+
     }
-    
+
     public List<Object[]> executeQuery(String query) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
@@ -143,7 +139,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         return sqlQuery.list();
     }
-    
+
     public void saveDashboardValue(long itemId, String fieldName, List<Object[]> records) {
         Session session = sessionFactory.getCurrentSession();
         GDashboardValueWeb valueWeb = new GDashboardValueWeb();
@@ -180,6 +176,9 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             gDashboardConfigWeb.setrStatus("A");
             gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
             gDashboardConfigWeb.setWhoModified(loginId);
+            gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
+            gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+            
             Map<String, Object> queryMap = Maps.newHashMap();
             if (query.getConditions() != null) {
                 try {
@@ -190,7 +189,9 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             }
             queryMap.put("queryType", query.getQueryType());
             queryMap.put("columnList", query.getColumnList());
-
+            queryMap.put("aggregateFunction", query.getAggregateFunction());
+            queryMap.put("aggregateColumn", query.getAggregateColumn());
+            
             try {
                 gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
                         .createClob( new ObjectMapper().writeValueAsString(queryMap)));
@@ -201,7 +202,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
                 return (Long)sessionFactory.getCurrentSession().save(gDashboardConfigWeb);
             } catch (Exception e) {
                 LOGGER.error("Error saving dataset", e);
-                
+
             }
             return null;
         }
@@ -222,7 +223,9 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             gDashboardConfigWeb.setDescription(query.getDescription());
             gDashboardConfigWeb.setWhoModified(loginId);
             gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
-                    
+            gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
+            gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+
             Map<String, Object> queryMap = Maps.newHashMap();
             if (query.getConditions() != null) {
                 try {
@@ -231,20 +234,23 @@ public class GDashboardConfigWebDAO extends BaseDAO {
                     LOGGER.error("Error writeing 'conditions' as clob/string ", e);
                 }
             }
+
             queryMap.put("queryType", query.getQueryType());
             queryMap.put("columnList", query.getColumnList());
+            queryMap.put("aggregateFunction", query.getAggregateFunction());
+            queryMap.put("aggregateColumn", query.getAggregateColumn());
 
             try {
                 gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
                         .createClob(new ObjectMapper().writeValueAsString(queryMap)));
             } catch (Exception e) {
                 LOGGER.error("Error creating json for query clob", e);
-                
+
             }
-            
+
             return saveOrUpdate(gDashboardConfigWeb);
 	}
-        
+
     public GDashboardValueWeb getChartValue(Long gDashboardValueWebPK) {
         Session session = sessionFactory.getCurrentSession();
         try {
@@ -256,14 +262,14 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         }
         return null;
     }
-    
+
     public List<GDashboardConfigWeb> getScheduledJobs() {
         Session session = sessionFactory.getCurrentSession();
         try {
-            
-            LOGGER.info("Getting jobs scheduled later than.. " + Calendar.getInstance().getTime());
+            Date curDate = utilDAO.getDBCurrentDate();
+            LOGGER.info("Getting jobs scheduled later than.. " + curDate);
             Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
-                                .add(Restrictions.lt("nextStartTime", Calendar.getInstance().getTime()))
+                                .add(Restrictions.lt("nextStartTime", curDate))
                                 .add(Restrictions.eq("rStatus", "A"));
             return cr.list();
         } catch (Exception e) {
@@ -271,5 +277,5 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         }
         return Lists.newArrayList();
     }
-    
-}   
+
+}

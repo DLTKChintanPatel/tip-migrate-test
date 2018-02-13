@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
@@ -45,6 +46,9 @@ public class EmailService {
     
     @Autowired
     private FindPersonOrApprGrpDAO findPersonOrApprGrpDAO;
+    
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
     
     public void createEmailRecord(String documentNumber, String module, String whoResp, String status, 
                                   String loginId, String businessUnit, String memoText, List<String> ccUsers, 
@@ -183,13 +187,13 @@ public class EmailService {
         
         
         if (canSendPrimaryEmail || canSendCCEmail) {
-            writeEmailRecord(whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "");
+            writeEmailRecord(whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
         }
         
     }
     
     public void writeEmailRecord(String recipient, String recType, String msgType, String msgText, String primaryLogins, String ccLogins,
-                                String businessUnit, String aReportType, long docSn, long mtsn, boolean canActivateParallelEmails, String siteCode) throws Exception {
+                                String businessUnit, String aReportType, long docSn, long mtsn, boolean canActivateParallelEmails, String siteCode, String recipntEmail, boolean hasAttachment, byte[] attachment, String attachmentName) throws Exception {
     
         if (!canActivateParallelEmails && docSn > 0) {
             emailDAO.updateEmailMsg(docSn, msgType, businessUnit);
@@ -211,7 +215,7 @@ public class EmailService {
         } else {
             emailRecord.setMessageText(msgText);
         }
-
+        emailRecord.setRecipntEmailAddr(recipntEmail);
         emailRecord.setPrimaryLogins(primaryLogins);
         emailRecord.setCcLogins(ccLogins);
         emailRecord.setBusinessUnit(businessUnit);
@@ -226,7 +230,9 @@ public class EmailService {
         
         emailDAO.insertEmailMsg(emailRecord);
         
-        //TODO lgh: handle attachments
+        if(hasAttachment){
+            attachmentsDAO.insertEmailAttachment(emailRecord.getMsgId(), attachment, attachmentName, businessUnit);
+        }
     }
     
     private boolean canReceiveEmail(AcIds record, String moduleToEmail) {

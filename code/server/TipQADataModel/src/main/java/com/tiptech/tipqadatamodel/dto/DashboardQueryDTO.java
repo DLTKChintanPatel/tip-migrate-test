@@ -17,15 +17,14 @@ import java.util.Map;
  * @author prashant
  */
 public class DashboardQueryDTO extends BaseDTO implements Serializable {
-    
     private boolean active;
     private String displayType;
     private String sqlQuery;
     private String frequency;
-    
+
     private Date lastRunTime;
     private Date nextStartTime;
-    private int threshold;    
+    private int threshold;
     private int highAlert;
     private int lowAlert;
     private boolean emailOnHighAlert;
@@ -42,20 +41,23 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     Long itemId;
     String chartType;
     Long yAxisColumn;
-    
+
     private long gDashboardConfigWebPk;
     private String userType;
     private String queryType;
     String rStatus;
     private Long gDashboardChartPK;
-    
+    private String aggregateFunction;
+    private String aggregateColumn;
+
     String scheduleType;
     String scheduleInterval;
     int scheduleIntervalTime;
     List<Integer> columnList;
     String description;
-    List<Map<String, Object>> conditions;    
-        
+    List<Map<String, Object>> conditions;
+
+
     public Long getgDashboardChartPK() {
 		return gDashboardChartPK;
 	}
@@ -318,12 +320,26 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     public void setyAxisColumn(Long yAxisColumn) {
         this.yAxisColumn = yAxisColumn;
     }
-    
-    
+
+    public String getAggregateFunction() {
+        return aggregateFunction;
+    }
+
+    public void setAggregateFunction(String aggregateFunction) {
+        this.aggregateFunction = aggregateFunction;
+    }
+
+    public String getAggregateColumn() {
+        return aggregateColumn;
+    }
+
+    public void setAggregateColumn(String aggregateColumn) {
+        this.aggregateColumn = aggregateColumn;
+    }
 
     @Override
     public String toString() {
         return "DashboardQueryDTO{" + "active=" + active + ", displayType=" + displayType + ", sqlQuery=" + sqlQuery + ", frequency=" + frequency + ", lastRunTime=" + lastRunTime + ", nextStartTime=" + nextStartTime + ", threshold=" + threshold + ", highAlert=" + highAlert + ", lowAlert=" + lowAlert + ", emailOnHighAlert=" + emailOnHighAlert + ", emailOnLowAlert=" + emailOnLowAlert + ", highAlarm=" + highAlarm + ", lowAlarm=" + lowAlarm + ", businessUnit=" + businessUnit + ", lastModifiedBy=" + lastModifiedBy + ", lastModifiedDate=" + lastModifiedDate + ", chartId=" + chartId + ", chartName=" + chartName + ", queryId=" + queryId + ", itemId=" + itemId + ", chartType=" + chartType + ", gDashboardConfigWebPk=" + gDashboardConfigWebPk + ", userType=" + userType + ", queryType=" + queryType + ", rStatus=" + rStatus + ", gDashboardChartPK=" + gDashboardChartPK + ", scheduleType=" + scheduleType + ", scheduleInterval=" + scheduleInterval + ", scheduleIntervalTime=" + scheduleIntervalTime + ", columnList=" + columnList + ", description=" + description + ", conditions=" + conditions + '}';
     }
-    
+
 }

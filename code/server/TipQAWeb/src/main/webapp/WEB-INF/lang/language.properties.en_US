@@ -1695,6 +1695,13 @@ Y_AXIS = Y Axis
 DELETE_CHART_TITLE = Delete Chart
 DELETE_CHART_DESCRIPTION = Are you sure you want to delete the Chart?
 DATASET_NAME = Dataset Name
+COLUMNS_AVAILABLE = Columns Available
+DRILLDOWN_COLUMNS = Drilldown Columns
+AGGREGATE_COLUMN = Aggregate Column
+AGGREGATE_FUNCTION = Aggregate Function
+AGGREGATE_COUNT = Count
+AGGREGATE_SUM = Sum
+AGGREGATE_AVG = Average
 
 ##Warning Error Text
 # CA
@@ -1712,4 +1719,7 @@ SM = Supplier Master
 SN_END_MATCH_EXPECTED = Ending Serial Number does not match expected value of %1%
 SN_START_MATCH_PATTERN = Starting Serial does not match pattern
 SN_END_MATCH_PATTERN = Ending Serial does not match pattern
-CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK = The CA type, CA Revision and the Supplier information are all required. One or more of the required fields are blank.
+
+#Letter Distribution
+PERFORMANCE_REPORT_SENT = Report has been sent to email destination.
+SUPPLIER_NOT_FOUND_TO_SEND_REPORT = Can not find any supplier based on your inputs.

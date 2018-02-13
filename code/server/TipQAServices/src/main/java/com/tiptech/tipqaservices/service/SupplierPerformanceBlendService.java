@@ -86,7 +86,8 @@ public class SupplierPerformanceBlendService {
             endMonth, 
             spSupplierSearch.getPartNumber(), 
             spSupplierSearch.getCommodity(),
-            bySiteCode);
+            bySiteCode,
+            null);
         
         return blendRateList;
     }

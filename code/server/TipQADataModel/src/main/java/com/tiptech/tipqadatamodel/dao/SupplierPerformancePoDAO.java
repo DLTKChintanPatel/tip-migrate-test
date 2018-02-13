@@ -411,7 +411,7 @@ public class SupplierPerformancePoDAO {
         return resultList;
     }
     
-    public List<PoDetailsDTO> getPoDetailsForReport(){
+    public List<PoDetailsDTO> getPoDetailsForReport(String supplier, String siteCode, List<String> businessUnits, boolean bySiteCode, Date fromDate, Date toDate){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT RI_RECORD.po_number         AS po_number,\n" +
                     "         RI_RECORD.line_number       AS po_line,\n" +
@@ -422,7 +422,7 @@ public class SupplierPerformancePoDAO {
                     "         SR_RECEIVER.date_org_promised AS S_P_date,\n" +
                     "         SR_RECEIVER.lot_qty         AS qty_received,\n" +
                     "         SR_DELIVERY.days_early      AS days_early,\n" +
-                    "         SR_DELIVERY.days_late       AS days_late,\n" +
+                    "         SR_DELIVERY.days_late       AS days_late \n" +
                     "    FROM SR_RECEIVER\n" +
                     "         LEFT JOIN SR_DELIVERY\n" +
                     "             ON     (SR_RECEIVER.RECEIVER_NUM = SR_DELIVERY.RECEIVER_NUM)\n" +
@@ -431,9 +431,14 @@ public class SupplierPerformancePoDAO {
                     "         RI_RECORD\n" +
                     "   WHERE     RI_RECORD.receiver_num = SR_RECEIVER.receiver_num\n" +
                     "         AND RI_RECORD.business_unit = SR_RECEIVER.business_unit\n" +
-                    "         AND RI_RECORD.SUPPLIER = :SUPPLIER \n" +
-                    "         AND RI_RECORD.SITE_CODE = :SITE_CODE \n" +
-                    "         AND (RI_RECORD.BUSINESS_UNIT IN (:BUSINESS_UNITS))\n" +
+                    "         AND RI_RECORD.SUPPLIER = :SUPPLIER \n");
+        //Todo: Idetify if site code is needed in query or not, remove filter if not needed
+        if(!bySiteCode){
+            sql.append("         AND (RI_RECORD.SITE_CODE = '' or RI_RECORD.SITE_CODE IS NULL) \n");
+        }else{
+            sql.append("         AND RI_RECORD.SITE_CODE = :SITE_CODE \n");
+        }
+        sql.append("         AND (RI_RECORD.BUSINESS_UNIT IN (:BUSINESS_UNITS))\n" +
                     "         AND (    (RI_RECORD.DATE_REC >= :FROM_DATE)\n" +
                     "              AND (RI_RECORD.DATE_REC < :TO_DATE))\n" +
                     "         AND (   ( ( (sr_delivery.DAYS_EARLY = 0 AND sr_delivery.DAYS_LATE = 0)))\n" +
@@ -441,8 +446,29 @@ public class SupplierPerformancePoDAO {
                     "              OR ( (sr_delivery.DAYS_LATE > 0)))\n" +
                     "         AND RI_RECORD.r_status = 'A'\n" +
                     "         AND sr_receiver.r_status = 'A'\n" +
-                    "ORDER BY RI_RECORD.date_rec;");
-        return null;
+                    "ORDER BY RI_RECORD.date_rec");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameterList("BUSINESS_UNITS", businessUnits);
+        query.setParameter("SUPPLIER", supplier);
+        if(bySiteCode){
+            query.setParameter("SITE_CODE", siteCode);
+        }
+        query.setParameter("FROM_DATE", fromDate);
+        query.setParameter("TO_DATE", toDate);
+
+        List<Object[]> qryResponse = query.list();
+
+        List<PoDetailsDTO> resultList = new ArrayList<>();
+        
+         for(Object[] item: qryResponse){
+            PoDetailsDTO dto = new PoDetailsDTO(item);
+            resultList.add(dto);
+        }
+        
+        return resultList;
     }
     
 }

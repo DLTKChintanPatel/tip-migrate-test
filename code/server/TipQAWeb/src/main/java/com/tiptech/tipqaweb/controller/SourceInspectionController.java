@@ -24,6 +24,8 @@ import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
+import com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO;
+import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import com.tiptech.tipqaservices.service.SourceInspectionService;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -186,7 +188,21 @@ public class SourceInspectionController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
-    }       
+    }
+    
+    @RequestMapping(value = "/Si/standardText", method = RequestMethod.PUT)
+    public @ResponseBody SiStdLinesResponseDTO reassignCorrectiveAction(@RequestBody SiStdLinesRequestDTO req){
+        SiStdLinesResponseDTO response = null;
+        try {
+            response = sourceInspectionService.getStandardText(req);
+        } catch (Exception e) {
+            response = new SiStdLinesResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
             
     @RequestMapping(value = "/Si/cleanup", method = RequestMethod.PUT)
     public SaveSourceInspectionRowRequestDTO ipInspectionCleanup(@RequestBody SaveSourceInspectionRowRequestDTO req, HttpServletRequest request){
