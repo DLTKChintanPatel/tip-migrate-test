@@ -30,9 +30,8 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByLotDateHeatDisabled = false;
         this.isTraceByNoneDisabled = false;
         this.defaultContacts = [];
-        this.activate();
-        this.initUISortingOptions();
-        this.loadNcIdentificationData();
+        this.loadData();
+        
         $scope.$on('tip:logout', (event) => {
             $log.info("ncIdent tip:logout");
             this.removeOrAddListeners(false);
@@ -45,6 +44,15 @@ class NcIdentificationController extends NonconformanceController {
             } else {
                 this.springlogout();
             }
+        });
+    }
+    
+    loadData() {
+        this.getNc(this.domain.getSelectedListRow()).then(data => {
+            self.domain.setNcData(data);
+            this.activate();
+            this.initUISortingOptions();
+            this.loadNcIdentificationData();
         });
     }
 
@@ -147,7 +155,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcDataToDb(cleanup){
-        if(this.isNcCreating || this.isNcUpdating){
+        if(this.isNcCreating || this.isNcUpdating || cleanup){
             if(this.isSaveDisable){
                 this.warningMessage = this.vari[0].INVALID_PART_NUM;
                 angular.element('#warningMess').modal('show');
@@ -1610,6 +1618,10 @@ class NcIdentificationController extends NonconformanceController {
     poNumberFindFormGridClickOK(selectedRow){
         angular.element('#poNumberQuery').modal('hide');
         this.ncRecord.ncPo = selectedRow[0].poNumber;
+    }
+
+    changeSelectedRow(){
+        this.loadData();
     }
 
 }
