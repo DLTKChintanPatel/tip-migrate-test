@@ -1,57 +1,59 @@
-<div>
-    <div class="row form-inline">
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label class="pull-right">
-                        {{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}
-                        <input type="checkbox" id="showCompClose" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showCompClose" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
-                </label>
+<div role="tabpanel" class="tab-pane" id="tab_letterHeader" style="margin-bottom: 10%">
+    <div class="white-bk">
+        <div class="row form-inline">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                            {{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}
+                            <input type="checkbox" id="showCompClose" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showCompClose" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                    </label>
+                </div>
+    
+                <div class="col-sm-5">
+                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCompClose == 'F'" class="form-control input-sm" id="compClose" ng-model="vm.closingService.commAdminData.compClose" ng-change="vm.updateField()">
+                </div>
             </div>
-
-            <div class="col-sm-5">
-                <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCompClose == 'F'" class="form-control input-sm" id="compClose" ng-model="vm.closingService.commAdminData.compClose" ng-change="vm.updateField()">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                            {{vm.vari[0].SHOW_AUTHOR}}
+                            <input type="checkbox" id="showAuthor" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showAuthor" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                        </label>
+                </div>
+    
+                <div class="col-sm-5">
+                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthor == 'F'" class="form-control input-sm" id="author" ng-model="vm.closingService.commAdminData.author" ng-change="vm.updateField()">
+                </div>
             </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label class="pull-right">
-                        {{vm.vari[0].SHOW_AUTHOR}}
-                        <input type="checkbox" id="showAuthor" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showAuthor" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+    
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                            {{vm.vari[0].SHOW_AUTHORS_TITLE}}
+                            <input type="checkbox" id="showAuthorTitle" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showAuthTitle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                    </label>
+                </div>
+    
+                <div class="col-sm-5">
+                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthTitle == 'F'" class="form-control input-sm" id="authorTitle" ng-model="vm.closingService.commAdminData.authTitle" ng-change="vm.updateField()">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="showClosing" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showCloseMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                        {{vm.vari[0].SHOW_CLOSING}}
                     </label>
             </div>
-
-            <div class="col-sm-5">
-                <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthor == 'F'" class="form-control input-sm" id="author" ng-model="vm.closingService.commAdminData.author" ng-change="vm.updateField()">
+            <div class="col-sm-12 ">
+                <textarea id='closing' ng-model="vm.closingService.commAdminMemoData.closeText" rows="12" cols="100" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCloseMtsn == 'F'" ng-readonly="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCloseMtsn == 'F'" ng-change="vm.updateClosingText()"></textarea>
             </div>
-        </div>
-
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label class="pull-right">
-                        {{vm.vari[0].SHOW_AUTHORS_TITLE}}
-                        <input type="checkbox" id="showAuthorTitle" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showAuthTitle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
-                </label>
-            </div>
-
-            <div class="col-sm-5">
-                <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthTitle == 'F'" class="form-control input-sm" id="authorTitle" ng-model="vm.closingService.commAdminData.authTitle" ng-change="vm.updateField()">
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <label>
-                <input type="checkbox" id="showClosing" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showCloseMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
-                    {{vm.vari[0].SHOW_CLOSING}}
-                </label>
-        </div>
-        <div class="col-sm-12 ">
-            <textarea id='closing' ng-model="vm.closingService.commAdminMemoData.closeText" rows="12" cols="100" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCloseMtsn == 'F'" ng-readonly="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCloseMtsn == 'F'" ng-change="vm.updateClosingText()"></textarea>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label for="footerLines">{{vm.vari[0].BLANK_LINES_IN_FOOTER}}</label>
-            </div>
-            <div class="col-sm-2">
-                <input type="number" class="form-control input-sm" id="footerLines" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.dfltLinesFooter" ng-change="vm.updateField()">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label for="footerLines">{{vm.vari[0].BLANK_LINES_IN_FOOTER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input type="number" class="form-control input-sm" id="footerLines" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.dfltLinesFooter" ng-change="vm.updateField()">
+                </div>
             </div>
         </div>
     </div>

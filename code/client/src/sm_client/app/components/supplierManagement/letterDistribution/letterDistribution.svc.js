@@ -20,6 +20,10 @@ class LetterDistributionService {
         return this.dataService.getMemo(params).then(result => result.data);
     }
 
+    sendReport(params) {
+        return this.dataService.sendPerformanceReport(params).then(result => result.data);
+    }
+
     getLetterSetupTypes(params) {
         return this.dataService.getLetterSetupList(params).then(result => result.data);
     }

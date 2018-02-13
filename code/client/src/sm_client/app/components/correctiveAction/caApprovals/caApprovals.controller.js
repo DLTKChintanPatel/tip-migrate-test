@@ -9,6 +9,7 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 class CaApprovalsController extends CorrectiveActionController {
     constructor(caApprovalsService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('caApprovals', dataService, correctiveactiondomain, caApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.scope = $scope;
         this.stateName = $state.current.name;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
