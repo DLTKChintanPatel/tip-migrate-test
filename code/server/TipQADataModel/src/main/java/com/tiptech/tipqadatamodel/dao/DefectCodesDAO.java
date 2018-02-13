@@ -118,7 +118,8 @@ public class DefectCodesDAO {
 
         StringBuilder sql = new StringBuilder(256);
         sql.append("SELECT * FROM G_DEFECT_CODES \n");
-        sql.append("WHERE BUSINESS_UNIT in (:businessUnitList) and APPLIES_TO_NC = 'T'\n");
+        sql.append("WHERE BUSINESS_UNIT in (:businessUnitList) and (APPLIES_TO_NC = 'T') \n");
+        sql.append(" AND (R_STATUS = 'A') \n");  
         if ("T".equals(useDefToTypRel)) {
             sql.append(" AND DEFECT_CODE IN (  \n");
             sql.append("     SELECT DEFECT_CODE   \n");
