@@ -80,7 +80,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         GDashboardConfigWeb gDashboardConfigWeb = getDashboardQuery(queryId);
-        gDashboardConfigWeb.setrStatus("N");
+        gDashboardConfigWeb.setrStatus("I");
 
         session.update(gDashboardConfigWeb);
 
@@ -176,6 +176,9 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             gDashboardConfigWeb.setrStatus("A");
             gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
             gDashboardConfigWeb.setWhoModified(loginId);
+            gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
+            gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+            
             Map<String, Object> queryMap = Maps.newHashMap();
             if (query.getConditions() != null) {
                 try {
@@ -186,7 +189,9 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             }
             queryMap.put("queryType", query.getQueryType());
             queryMap.put("columnList", query.getColumnList());
-
+            queryMap.put("aggregateFunction", query.getAggregateFunction());
+            queryMap.put("aggregateColumn", query.getAggregateColumn());
+            
             try {
                 gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
                         .createClob( new ObjectMapper().writeValueAsString(queryMap)));
@@ -218,6 +223,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             gDashboardConfigWeb.setDescription(query.getDescription());
             gDashboardConfigWeb.setWhoModified(loginId);
             gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
+            gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
+            gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
 
             Map<String, Object> queryMap = Maps.newHashMap();
             if (query.getConditions() != null) {
@@ -227,8 +234,11 @@ public class GDashboardConfigWebDAO extends BaseDAO {
                     LOGGER.error("Error writeing 'conditions' as clob/string ", e);
                 }
             }
+
             queryMap.put("queryType", query.getQueryType());
             queryMap.put("columnList", query.getColumnList());
+            queryMap.put("aggregateFunction", query.getAggregateFunction());
+            queryMap.put("aggregateColumn", query.getAggregateColumn());
 
             try {
                 gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())

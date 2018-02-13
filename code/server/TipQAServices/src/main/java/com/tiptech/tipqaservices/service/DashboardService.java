@@ -33,7 +33,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.util.Query;
+import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import static com.tiptech.tipqaservices.service.QueryService.logger;
 
@@ -114,8 +114,8 @@ public class DashboardService {
     }
 
     /**
-     * Deactivates the Query in G_Dashboard_CONFIG_WEB table
-     * Removes entry of the item from G_DASHBOARD_USER_WEB table
+     * Deactivates the GDashboardConfigWebQuery in G_Dashboard_CONFIG_WEB table
+ Removes entry of the item from G_DASHBOARD_USER_WEB table
      */
     //TODO Need to determine the expected response in case of success/failure
     public boolean deleteQuery(long queryId) {
@@ -262,7 +262,9 @@ public class DashboardService {
         response.setScheduleInterval(query.getScheduleInterval());
         response.setScheduleIntervalTime(query.getScheduleIntervalTime());
         response.setScheduleType(query.getScheduleType());
-        response.setWhoModified(query.getWhoModified().toString());
+        response.setWhoModified(query.getWhoModified());
+        response.setAggregateColumn(query.getAggregateColumn());
+        response.setAggregateFunction(query.getAggregateFunction());
 
         if (query.getQuery() != null) {
             try {
@@ -292,7 +294,7 @@ public class DashboardService {
         response.setQueryName(gDashboardConfigWebDAO.getDashboardQuery(chart.getQueryId()).getDescription());
         response.setLastModified(chart.getDateModified().toString());
         response.setxAxisLabel("Time");
-        response.setWhoModified(chart.getWhoModified().toString());
+        response.setWhoModified(chart.getWhoModified());
 
         try {
             String chartClob = chart.getChart().getSubString(1, (int)chart.getChart().length());
@@ -359,11 +361,12 @@ public class DashboardService {
         if (gDashBoardConfigWeb.getQuery() != null) {
             try {
                 String query = gDashBoardConfigWeb.getQuery().getSubString(1, (int) gDashBoardConfigWeb.getQuery().length());
-                Query queryObj = new ObjectMapper().readValue(query, Query.class);
+                GDashboardConfigWebQuery queryObj = new ObjectMapper().readValue(query, GDashboardConfigWebQuery.class);
                 dashboardResponseDTO.setColumnList(queryObj.getColumnList());
                 dashboardResponseDTO.setQueryType(queryObj.getQueryType());
                 dashboardResponseDTO.setConditions(queryObj.getConditions());
-
+                dashboardResponseDTO.setAggregateColumn(queryObj.getAggregateColumn());
+                dashboardResponseDTO.setAggregateFunction(queryObj.getAggregateFunction());
             } catch (Exception e) {
                 LOGGER.info("Error reading query", e);
             }
@@ -443,7 +446,7 @@ public class DashboardService {
             StringReader sr = new StringReader(conditions);
             ObjectMapper objectMapper = new ObjectMapper();
             //objectMapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
-            Query q = objectMapper.readValue(sr, Query.class);
+            GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
 
             for ( QueryCriteria crit : q.getConditions() ) {
                 logger.debug("process.columnValue: " + crit.getColumnValue());

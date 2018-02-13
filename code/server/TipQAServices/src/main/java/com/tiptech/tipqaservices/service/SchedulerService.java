@@ -17,7 +17,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.util.Query;
+import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.io.IOException;
 import java.io.StringReader;
@@ -140,7 +140,7 @@ public class SchedulerService {
         StringReader sr = new StringReader(queryClob);
         ObjectMapper objectMapper = new ObjectMapper();
         try {
-            Query q = objectMapper.readValue(sr, Query.class);
+            GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
             q.setColumns(q.getColumnList());
 
             for (Long columnId : q.getColumns()) {
@@ -160,7 +160,7 @@ public class SchedulerService {
         }
     }
     
-    private String formatQuery(Query q, String dbColumn) throws JsonProcessingException {
+    private String formatQuery(GDashboardConfigWebQuery q, String dbColumn) throws JsonProcessingException {
         StringBuilder query = new StringBuilder(2048);
         String tableName = dbColumn.split("[.]")[0];
         String column = dbColumn.split("[.]")[1];

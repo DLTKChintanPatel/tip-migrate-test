@@ -1695,6 +1695,13 @@ Y_AXIS = Y Axis
 DELETE_CHART_TITLE = Delete Chart
 DELETE_CHART_DESCRIPTION = Are you sure you want to delete the Chart?
 DATASET_NAME = Dataset Name
+COLUMNS_AVAILABLE = Columns Available
+DRILLDOWN_COLUMNS = Drilldown Columns
+AGGREGATE_COLUMN = Aggregate Column
+AGGREGATE_FUNCTION = Aggregate Function
+AGGREGATE_COUNT = Count
+AGGREGATE_SUM = Sum
+AGGREGATE_AVG = Average
 
 ##Warning Error Text
 # CA

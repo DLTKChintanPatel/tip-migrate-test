@@ -224,8 +224,8 @@ public class CriteriaDAO extends BaseDAO{
         
         //
         sql.append(" BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND (RI_CRITERIA.CRIT_STATUS = 'T') ");
-        sql.append(" AND (RI_CRITERIA.SOURCE_INSP = 'A') ");
+        sql.append(" AND (RI_CRITERIA.CRIT_STATUS = 'A') ");
+        sql.append(" AND (RI_CRITERIA.SOURCE_INSP = 'T') ");
         //
         if(!isNullorEmpty(partNumber)) {
              sql.append(" AND (RI_CRITERIA.PART_NUMBER = :partNumber) ");
@@ -239,7 +239,7 @@ public class CriteriaDAO extends BaseDAO{
         }
         sql.append(" (RI_CRITERIA.PART_NUMBER IS NULL)  OR  (RI_CRITERIA.PART_NUMBER = ''))) AND");
         */
-        if(!isNullorEmpty(partRevision)) {
+        if(("F".equals(ignorePartRev)) && !isNullorEmpty(partRevision)) {
             //if("F".equals(ignorePartRev)){  NEED TO WORK WITH ANAND
             sql.append(" AND (RI_CRITERIA.PART_REVISION = :partRevision) ");
         }

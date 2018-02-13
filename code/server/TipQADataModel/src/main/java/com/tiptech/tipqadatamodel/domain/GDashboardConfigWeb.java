@@ -18,7 +18,7 @@ import javax.persistence.SequenceGenerator;
  * @author prashant
  */
 public class GDashboardConfigWeb implements Serializable {
-    
+
     long itemId;
     String description;
     long alertHigh;
@@ -35,7 +35,9 @@ public class GDashboardConfigWeb implements Serializable {
     String scheduleInterval;
     String scheduleIntervalTime;
     Date lastRunTime;
-    Date nextStartTime; 
+    Date nextStartTime;
+    String aggregateFunction;
+    String aggregateColumn;
 
     public long getItemId() {
         return itemId;
@@ -172,7 +174,21 @@ public class GDashboardConfigWeb implements Serializable {
     public void setNextStartTime(Date nextStartTime) {
         this.nextStartTime = nextStartTime;
     }
-    
-    
-    
+
+    public String getAggregateFunction() {
+        return aggregateFunction;
+    }
+
+    public void setAggregateFunction(String aggregateFunction) {
+        this.aggregateFunction = aggregateFunction;
+    }
+
+    public String getAggregateColumn() {
+        return aggregateColumn;
+    }
+
+    public void setAggregateColumn(String aggregateColumn) {
+        this.aggregateColumn = aggregateColumn;
+    }
+
 }

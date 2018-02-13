@@ -13,19 +13,18 @@ import java.util.List;
  * @author pkk
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class Query {
+public class GDashboardConfigWebQuery {
     private List<QueryCriteria> conditions;
-
-    private List<Long> columns;
-    
+    private List<Long> columns;    
     //TODO remove this after changes in dashboard frontend to 'columns'
-    private List<Long> columnList;
-    
+    private List<Long> columnList;    
     private String queryType;
+    private String aggregateFunction;
+    private String aggregateColumn;
     
-    public Query() {}
+    public GDashboardConfigWebQuery() {}
     
-    public Query(List<QueryCriteria> conditions) {
+    public GDashboardConfigWebQuery(List<QueryCriteria> conditions) {
         this.conditions = conditions;
     }
 
@@ -61,5 +60,20 @@ public class Query {
         this.columnList = columnList;
     }
     
+    public String getAggregateFunction() {
+        return aggregateFunction;
+    }
+
+    public void setAggregateFunction(String aggregateFunction) {
+        this.aggregateFunction = aggregateFunction;
+    }
+
+    public String getAggregateColumn() {
+        return aggregateColumn;
+    }
+
+    public void setAggregateColumn(String aggregateColumn) {
+        this.aggregateColumn = aggregateColumn;
+    }
     
 }

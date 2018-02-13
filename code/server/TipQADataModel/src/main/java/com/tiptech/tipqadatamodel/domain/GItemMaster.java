@@ -60,14 +60,14 @@ public class GItemMaster  implements java.io.Serializable {
      private String partCriticalityCode;
      private String itemCfeGfe;
      private String proprietary;
-     private boolean classKDefectLimit;
+     private Long classKDefectLimit;
      private String countryCode;
      private String traceByUid;
      private String drawingNumber;
      private String traceByWorkOrder;
      private String configurationRequired;
-     private boolean excessiveReworkLimit;
-     private boolean excessiveDeliddingLimit;
+     private Long excessiveReworkLimit;
+     private Long excessiveDeliddingLimit;
      private String prvntWoCloseOpenIp;
      private String prvntWoCloseOpenNc;
      private String prvntWoCloseMissingConfig;
@@ -431,11 +431,11 @@ public class GItemMaster  implements java.io.Serializable {
     public void setProprietary(String proprietary) {
         this.proprietary = proprietary;
     }
-    public boolean isClassKDefectLimit() {
+    public Long getClassKDefectLimit() {
         return this.classKDefectLimit;
     }
     
-    public void setClassKDefectLimit(boolean classKDefectLimit) {
+    public void setClassKDefectLimit(Long classKDefectLimit) {
         this.classKDefectLimit = classKDefectLimit;
     }
     public String getCountryCode() {
@@ -473,18 +473,18 @@ public class GItemMaster  implements java.io.Serializable {
     public void setConfigurationRequired(String configurationRequired) {
         this.configurationRequired = configurationRequired;
     }
-    public boolean isExcessiveReworkLimit() {
+    public Long getExcessiveReworkLimit() {
         return this.excessiveReworkLimit;
     }
     
-    public void setExcessiveReworkLimit(boolean excessiveReworkLimit) {
+    public void setExcessiveReworkLimit(Long excessiveReworkLimit) {
         this.excessiveReworkLimit = excessiveReworkLimit;
     }
-    public boolean isExcessiveDeliddingLimit() {
+    public Long getExcessiveDeliddingLimit() {
         return this.excessiveDeliddingLimit;
     }
     
-    public void setExcessiveDeliddingLimit(boolean excessiveDeliddingLimit) {
+    public void setExcessiveDeliddingLimit(Long excessiveDeliddingLimit) {
         this.excessiveDeliddingLimit = excessiveDeliddingLimit;
     }
     public String getPrvntWoCloseOpenIp() {

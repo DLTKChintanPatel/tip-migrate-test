@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
+import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -35,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.PsPwadmin;
@@ -111,6 +113,8 @@ import com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.SiInspectionSaveCritDTO;
 import com.tiptech.tipqaservices.dto.SiSerialDTO;
 import com.tiptech.tipqaservices.dto.SiSerialNumberSaveDTO;
+import com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO;
+import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Objects;
 import org.apache.logging.log4j.Level;
@@ -220,6 +224,10 @@ public class SourceInspectionService {
 
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private GStandardTextDAO gStandardTextDAO;
+    
     
     public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
@@ -1842,6 +1850,14 @@ public class SourceInspectionService {
             logger.log(Level.DEBUG, "save gHostTransDisp data");
             inspectionDAO.saveGHostTransDisp(gHostTransDisp);
         }
+    }
+    
+    public SiStdLinesResponseDTO getStandardText(SiStdLinesRequestDTO req) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GStandardText> caStandardTexts = gStandardTextDAO.getStandardText(businessUnitList, req.getAppliesToRiCriteria());
+        SiStdLinesResponseDTO response = new SiStdLinesResponseDTO();
+        response.setStandardTexts(caStandardTexts);
+        return response;
     }
 
 }
