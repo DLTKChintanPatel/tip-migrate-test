@@ -7,12 +7,21 @@ class NonconformanceController extends ComponentController {
         super(name, dataService, $state, $q, $scope);
         this.domain = nonconformancedomain;
         this.dataService = dataService;
+        this.ncscope = $scope;
         this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
 		this.userData = this.dataService.getUser().getUserData();
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+        this.createFlag = false;
+        this.deleteFlag = false;
+        this.saveFlag = false;
+        this.cancelFlag = false;
+        this.createHide = false;
+        this.deleteHide = false;
+        this.saveHide = false;
+        this.cancelHide = false;
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
@@ -32,7 +41,7 @@ class NonconformanceController extends ComponentController {
             thisScope.siteCode = rowData.siteCode;
             thisScope.businessUnit = rowData.businessUnit
             thisScope.modLinkFrom = rowData.modLinkFrom? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
-            thisScope.ncnumber = rowData.ncnumber;
+            thisScope.ncnumber = (rowData.ncNumber ? rowData.ncNumber : rowData.ncnumber);
             thisScope.ncsn = rowData.ncsn;
         }
     }
@@ -67,6 +76,25 @@ class NonconformanceController extends ComponentController {
 
     objectIsEmpty(obj) {
         return Object.keys(obj).length <= 0;
+    }
+
+    getNc(row) {
+        if ( row ) {
+            if(!row.isNcViewOnly){
+                row.isNcViewOnly = ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || (this.userData.loginId != rowData.ncWhoResp))? true : false;
+            }
+            let request = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                ncsn: row.ncsn,
+                ncnumber: row.ncNumber,
+                securityGroups: this.userData.securityGroups,
+                siteCode: this.userData.restrictSupplierSite,
+                supplierNumber: this.userData.restrictSupplier,
+                isNcViewOnly: row.isNcViewOnly
+            }
+            return this.dataService.getNcRecord(request);
+        }
     }
 
     getNCLine(lines, currentLetter) {
@@ -231,29 +259,45 @@ class NonconformanceController extends ComponentController {
     }
 
     hideCreate() {
-        return false;
+        return this.createHide;
     }
     hideDelete() {
-        return false;
+        return this.deleteHide;
     }
     hideSave() {
-        return false;
+        return this.saveHide;
     }
     hideCancel() {
-        return false;
+        return this.cancelHide;
     }
 
     canCreate() {
-        return false;
+        var result = (this.createFlag ? true : false);
+        return result;
+    }
+    setCanCreate(val) {
+        this.createFlag = val;
     }
     canDelete() {
-        return false;
+        var result = (this.deleteFlag ? true : false);
+        return result;
+    }
+    setCanDelete(val) {
+        this.deleteFlag = val;
     }
     canSave() {
-        return false;
+        var result = (this.saveFlag ? true : false);
+        return result;
+    }
+    setCanSave(val) {
+        this.saveFlag = val;
     }
     canCancel() {
-        return false;
+        var result = (this.cancelFlag ? true : false);
+        return result;
+    }
+    setCanCancel(val) {
+        this.cancelFlag = val;
     }
 
     setRecord(record, scope) {
