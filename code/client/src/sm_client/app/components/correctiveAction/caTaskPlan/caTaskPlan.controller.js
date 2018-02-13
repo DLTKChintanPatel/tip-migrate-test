@@ -6,8 +6,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditD
 
 class CaTaskPlanController extends CorrectiveActionController {
     constructor(caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('caTaskPlan', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
-        
+        super('caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.fromState = $stateParams.fromState;
         this.state = $state
         this.caTaskPlanService = caTaskPlanService;

@@ -6,7 +6,7 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.contro
 
 class CaTypeListController extends CorrectiveActionController {
     constructor(caTypeListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope) {
-        super('caTypeList', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope);
+        super('caTypeList', dataService, correctiveactiondomain, caTypeListService, $state, $stateParams, $q, $scope);
         
         this.caTypeListGridContainerUI = 'caTypeListGridContainerUI';
         this.caTypeListGridConfig = null;

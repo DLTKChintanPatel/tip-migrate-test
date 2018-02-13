@@ -7,8 +7,9 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 
 class CaClosureController extends CorrectiveActionController {
     constructor(caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('caClosure', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('caClosure', dataService, correctiveactiondomain, caClosureService, $state, $stateParams, $q, $scope, $timeout, $location);
 
+        this.stateName = $state.current.name;
         this.caClosureService = caClosureService;
         this.lookUp = {};
         this.caDomainData = this.domain.getDomainData();
@@ -40,6 +41,16 @@ class CaClosureController extends CorrectiveActionController {
             } else {
                 this.springlogout();
             }
+        });
+
+        let self = this;
+        $scope.$on('CA_RECORD_CHANGED', function(event,arg){
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
+        });
+        
+        $scope.$on('CA_RECORD_SAVE', function(event,arg){
+            self.saveData();
         });
 
 

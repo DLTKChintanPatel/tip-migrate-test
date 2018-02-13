@@ -8,7 +8,8 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 
 class CaApprovalsController extends CorrectiveActionController {
     constructor(caApprovalsService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('caApprovals', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('caApprovals', dataService, correctiveactiondomain, caApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.caApprovalsService = caApprovalsService;
@@ -16,6 +17,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caIdentificationData = this.domain.getDomainData();
         this.caPwadmin = this.domain.getCaPwadmin();
         this.caRecord = this.caIdentificationData.caResults;
+        this.domain = correctiveactiondomain;
         this.caIdentificationData.descriptionText= "";
         this.curruntRevision = "";
         this.viewOnly = true;
@@ -76,6 +78,13 @@ class CaApprovalsController extends CorrectiveActionController {
             this.springlogout();
         }
     });
+    
+    let self = this;
+    $scope.$on('CA_RECORD_CHANGED', function(event,arg){
+        self.$state.go(self.stateName, {}, {reload: self.stateName});
+        self.activate();
+    });
+
     this.activate();
 
 }
