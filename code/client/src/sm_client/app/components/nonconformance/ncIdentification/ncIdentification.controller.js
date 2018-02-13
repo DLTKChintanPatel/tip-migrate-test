@@ -155,7 +155,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcDataToDb(cleanup){
-        if(this.isNcCreating || this.isNcUpdating){
+        if(this.isNcCreating || this.isNcUpdating || cleanup){
             if(this.isSaveDisable){
                 this.warningMessage = this.vari[0].INVALID_PART_NUM;
                 angular.element('#warningMess').modal('show');
