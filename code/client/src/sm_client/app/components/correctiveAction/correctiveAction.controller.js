@@ -445,7 +445,7 @@ class CorrectiveActionController extends ComponentController{
 
     prepParamsForReport(){
         let params = {};
-        params.casn = 84;
+        params.casn = 286;
         params.businessUnit = 'ORA';
         return params;
     }
