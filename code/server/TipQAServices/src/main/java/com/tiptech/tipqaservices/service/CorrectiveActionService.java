@@ -1548,10 +1548,10 @@ public class CorrectiveActionService {
         if(calineDUpdate.getIsEraTextRevised().equalsIgnoreCase("T")){
             calineDUpdate.setEraMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getEraText(), calineDUpdate.getEraMtsn()));  
         }
-        if(calineDUpdate.getIsContainAttachmentRevised().equalsIgnoreCase("T")){
+        if(calineDUpdate.getIsContainTextRevised().equalsIgnoreCase("T")){
             calineDUpdate.setContainMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getContainmentText(), calineDUpdate.getContainMtsn()));    
         }
-        if(calineDUpdate.getIsRiskAttachmentRevised().equalsIgnoreCase("T")){
+        if(calineDUpdate.getIsRiskTextRevised().equalsIgnoreCase("T")){
             calineDUpdate.setRiskMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getDescriptionText(), calineDUpdate.getRiskMtsn()));           
         }
     }

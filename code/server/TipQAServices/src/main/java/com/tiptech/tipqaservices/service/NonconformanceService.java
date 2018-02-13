@@ -1711,7 +1711,7 @@ public class NonconformanceService {
             }else if(req.isIsNcCreating()){
                 ncRecord = new Nonconform(); 
             }
-            if(StringHelper.isNullorEmpty(req.getMessage())){
+            if(StringHelper.isNullorEmpty(req.getMessage()) && (ncRecord != null)){
                 BeanUtils.copyProperties(request, ncRecord, PropertyHelper.getNullPropertyNames(request));
                 this.initializeOrUpdateNc(req, ncRecord);
                 if(ncPkTemp != 0){
