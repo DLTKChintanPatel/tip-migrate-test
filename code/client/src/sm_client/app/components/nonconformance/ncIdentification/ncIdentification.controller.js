@@ -49,7 +49,7 @@ class NcIdentificationController extends NonconformanceController {
     
     loadData() {
         this.getNc(this.domain.getSelectedListRow()).then(data => {
-            self.domain.setNcData(data);
+            this.domain.setNcData(data.data);
             this.activate();
             this.initUISortingOptions();
             this.loadNcIdentificationData();
@@ -155,7 +155,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcDataToDb(cleanup){
-        if(this.isNcCreating || this.isNcUpdating){
+        if(this.isNcCreating || this.isNcUpdating || cleanup){
             if(this.isSaveDisable){
                 this.warningMessage = this.vari[0].INVALID_PART_NUM;
                 angular.element('#warningMess').modal('show');
