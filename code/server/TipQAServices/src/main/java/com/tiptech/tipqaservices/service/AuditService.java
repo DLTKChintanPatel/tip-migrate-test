@@ -572,7 +572,7 @@ public class AuditService {
         return resposne;
     }
     
-    private List<AmAuditToPgrpTabDTO> loadDataIntoPgrpTabDTO(List<Object[]> req){
+    public List<AmAuditToPgrpTabDTO> loadDataIntoPgrpTabDTO(List<Object[]> req){
         
         List<AmAuditToPgrpTabDTO> amAuditToPgrpTabObj = new ArrayList<>();
         for(Object[] temp : req){
@@ -590,7 +590,7 @@ public class AuditService {
         return amAuditToPgrpTabObj;
     }
     
-    private List<AmAuditToCommCodeTabDTO> loadDataIntoCommCodeTabDTO(List<Object[]> req) {
+    public List<AmAuditToCommCodeTabDTO> loadDataIntoCommCodeTabDTO(List<Object[]> req) {
         
         List<AmAuditToCommCodeTabDTO> amAuditToCommCodeTabObj = new ArrayList<>();
         for (Object[] temp : req) {
@@ -609,7 +609,7 @@ public class AuditService {
         return amAuditToCommCodeTabObj;
     }
     
-    private List<AmAuditToPartNumTabDTO> loadDataIntoPartNumTabDTO(List<Object[]> req) {
+    public List<AmAuditToPartNumTabDTO> loadDataIntoPartNumTabDTO(List<Object[]> req) {
         
         List<AmAuditToPartNumTabDTO> amAuditToPartNumTabObj = new ArrayList<>();
         for (Object[] temp : req) {
@@ -630,7 +630,7 @@ public class AuditService {
     }
     
  
-    private List<AmAuditToProcTabDTO> loadDataIntoProcCodeTabDTO(List<Object[]> req) {
+    public List<AmAuditToProcTabDTO> loadDataIntoProcCodeTabDTO(List<Object[]> req) {
 
         List<AmAuditToProcTabDTO> amAuditToProcCodeTabObj = new ArrayList<>();
         for (Object[] temp : req) {
@@ -1877,6 +1877,7 @@ public class AuditService {
             }
             AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
             amRecord.setAuditStatus("S");
+            amRecord.setStartedBy(userInfo.getLoginId());
             amRecord.setWhoModified(userInfo.getLoginId());
             amRecord.setDateModified(dateUtils.getCurrentDBDate());
             amRecord.setRevision(amRecord.getRevision() + 1);

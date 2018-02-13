@@ -23,17 +23,14 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierPerformanceReportDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -44,18 +41,9 @@ import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JRExporterParameter;
-import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import net.sf.jasperreports.engine.export.JRPdfExporter;
-import net.sf.jasperreports.export.OutputStreamExporterOutput;
-import net.sf.jasperreports.export.SimpleExporterInput;
-import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
-import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
-import org.apache.commons.codec.binary.Base64;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -97,6 +85,9 @@ public class SupplierPerformanceReportService {
     
     @Autowired
     EmailService emailService;
+    
+    @Autowired
+    ReportService reportService;
     
     public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto ,int startYear, int startMonth, int endYear, int endMonth, boolean bySiteCode, List<String> businessUnits) throws IOException{
         JasperPrint jasperPrint = null;
@@ -152,66 +143,22 @@ public class SupplierPerformanceReportService {
         return jasperPrint;
     }
     
-    /**
-     * Convert only one report to pdf stream
-     */
-    public boolean exportToPdf(JasperPrint jasperPrint, ReportResponseDTO response, String outPutFileName) throws JRException{
-        boolean success = false;
-        long start = System.currentTimeMillis();
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        JasperExportManager.exportReportToPdfStream(jasperPrint, outputStream);         
-        System.err.println("PDF creation time : " + (System.currentTimeMillis() - start));
-        byte[] report = outputStream.toByteArray();
-        response.setAttachment(report);
-        response.setFilename(outPutFileName);
-        logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
-        return success;
-    }
-    
-    /**
-     * Convert multiple report to pdf stream
-     */
-    public boolean exportToPdf(List<JasperPrint> jasperPrintList, ReportResponseDTO response, String outPutFileName) throws JRException{
-        boolean success = false;
-        long start = System.currentTimeMillis();
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        JRPdfExporter exporter = new JRPdfExporter();	
-        exporter.setExporterInput(SimpleExporterInput.getInstance(jasperPrintList));
-        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
-        SimplePdfExporterConfiguration configuration = new SimplePdfExporterConfiguration();
-        configuration.setCreatingBatchModeBookmarks(true);
-        exporter.setConfiguration(configuration);
-        exporter.exportReport();
-        System.err.println("PDF creation time : " + (System.currentTimeMillis() - start));
-        byte[] report = outputStream.toByteArray();
-        response.setAttachment(report);
-        response.setFilename(outPutFileName);
-        logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
-        return success;
-    }
-    
     public BaseDTO prepareLetterToSend(SupplierLetterDistributionRequestDTO request) throws JRException, IOException, Exception{
-        ReportResponseDTO reportResponse = getLetterDistribution(request, true);
-        
+        ReportResponseDTO reportResponse = getLetterDistribution(request, true); 
         BaseDTO response = new BaseDTO();
         response.setMessage(reportResponse.getMessage());
         response.setMessageType(reportResponse.getMessageType());
-        return null;
+        return reportResponse;
     }
 
     public ReportResponseDTO getLetterDistribution(SupplierLetterDistributionRequestDTO request, boolean doSend) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierPerformance"+File.separator+"compiled" + File.separator + "supplierPerformanceReport.jasper";
         logger.info("Compiled report path: "+compiledReportFilePath);
-        
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);
-        
-        //Todo: get ACTIVATE_SUPPLIER_BY_SITE_CODE and DEFAULT_SITE_CODE from G_BUSINESS_UNIT and pass into getLetterDistributionData
+        SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);        
         String defaultSiteCode = userInfo.getDefaultSiteCode();
-        //Todo: get a list of sr-categories
         
         //Prepare data for getting rating data from db
         int startYear = Integer.parseInt(request.getYear());
@@ -246,9 +193,9 @@ public class SupplierPerformanceReportService {
                     if(jasperPrint != null){
                         reportList.add(jasperPrint);
                     }
-                    //Email report to SupplierAddressDTO.destinationEmail
+                    //Email report to vendorOrSite.destinationEmail
                     if(doSend && jasperPrint != null){
-                        exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
+                        reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
                         String messageText = "Attached is your monthly supplier performance report.";
                         String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
                         emailService.writeEmailRecord(vendorOrSite.getSupplier(), "S", "SR", messageText, vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0, false, siteCode,vendorOrSite.getDestinationEmail() ,true, response.getAttachment(), response.getFilename());
@@ -258,10 +205,11 @@ public class SupplierPerformanceReportService {
         }
         if(reportList.isEmpty()){
             logger.info("Can not find any supplier based on your inputs.");
+            response.setMessage("SUPPLIER_NOT_FOUND_TO_SEND_REPORT");
         }else{
             if(!doSend){
                 //Download
-                exportToPdf(reportList, response, "Supplier Performance Report.pdf");
+                reportService.exportToPdf(reportList, response, "Supplier Performance Report.pdf");
             }
         } 
         return response;
@@ -269,13 +217,12 @@ public class SupplierPerformanceReportService {
     
     public List<SupplierRatingDTO> getLetterDistributionData(SupplierLetterDistributionRequestDTO request, SupplierSearchDTO supplierInfo, int startYear, int startMonth, int endYear, int endMonth, boolean bySiteCode){
 
-        //Todo: create a domain object VendorData and return the List<VendorData> from supplierPerformanceReportDAO        
         RatingFilterDTO filterDto = this.createFilterDTO(request);
         List<SupplierRating> blendRateList = supplierPerformanceBlendDAO.getSupplierRatesForBlendRating(
             EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, 
             request.getBusinessUnit(), 
-            supplierInfo.getSupplier(), //Todo 
-            supplierInfo.getSiteCode(), //sitecode
+            supplierInfo.getSupplier(), 
+            supplierInfo.getSiteCode(),
             startYear, 
             startMonth,
             endYear, 
@@ -323,7 +270,7 @@ public class SupplierPerformanceReportService {
     }
     
     private void fillUncommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SrVendorLetter reportSetup, String businessUnit){
-        //Todo set Supplier, sitecode and Address
+        //set Supplier, sitecode and Address
         for(int i=0; i<vendorList.size(); i++){
             SupplierAddressDTO supplierAddress = supplierPerformanceReportDAO.getSupplierAddressForReport(vendorList.get(i));
             if(supplierAddress == null){

@@ -1722,3 +1722,4 @@ SN_END_MATCH_PATTERN = Ending Serial does not match pattern
 
 #Letter Distribution
 PERFORMANCE_REPORT_SENT = Report has been sent to email destination.
+SUPPLIER_NOT_FOUND_TO_SEND_REPORT = Can not find any supplier based on your inputs.

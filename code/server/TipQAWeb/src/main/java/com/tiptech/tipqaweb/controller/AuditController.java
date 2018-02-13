@@ -63,6 +63,7 @@ import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
+import com.tiptech.tipqaservices.service.AuditProcessReportService;
 import com.tiptech.tipqaservices.service.AuditService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.PartGroupService;
@@ -108,6 +109,9 @@ public class AuditController {
     
     @Autowired
     ServletContext context;
+    
+    @Autowired
+    AuditProcessReportService auditProcessReportService;
     
     public AuditController() {
     }
@@ -794,6 +798,21 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmReverseAuditResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/generateReport", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO generateReport(@RequestBody AuditIdentificationRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            //recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
+            auditProcessReportService.fillJasperReport("",request.getAmSn(), request.getBusinessUnit());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
