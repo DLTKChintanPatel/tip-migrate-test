@@ -1,15 +1,21 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import GridController from '../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
+
 
 class CorrectiveActionController extends ComponentController{
-    constructor(name, dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout){
+    constructor(name, dataService, correctiveactiondomain,correctiveactionservice, $state, $stateParams, $q, $scope, $timeout){
         super(name, dataService, $state, $q, $scope);
-        this.domain = correctiveactiondomain;        
+        this.domain = correctiveactiondomain; 
+        this.Scope = $scope.vm;       
         // this.$stateParams = $stateParams;
+        this.caTypeListGridContainer = 'caTypeListGridContainer';
+        this.caTypeListConfigGenericName = 'catypelist';
         this.dataService = dataService;   
         this.userData = this.dataService.getUser().getUserData();
-        
+        this.correctiveactionservice = correctiveactionservice;
         this.vari = this.dataService.returnLanguage();
         if (!this.vari){
             this.initLanguage($timeout);
@@ -183,6 +189,209 @@ class CorrectiveActionController extends ComponentController{
         }
         return false
     }
+
+    //navigation
+    prevRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCaRecordIndex > 0) {
+            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.domain.currentCaRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope)
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCaRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.domain.currentCaRecordIndex++;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
+            
+        }
+
+    }
+
+    firstRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.domain.currentCaRecordIndex = 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
+        }
+
+    }
+
+    lastRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.domain.currentCaRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
+        }
+    }
+
+    setRecord(record, scope) {
+        this.setHeaderInfo(record, scope);
+        this.domain.setSelectedListRow(record);
+        this.domain.setCaRecord("");
+        this.domain.setCaType("");
+        this.correctiveactionservice.getCaData(record)
+        .then(data => {
+            if (!data.message || data.messageType === 'INFO') {
+                this.domain.setDomainData(data); 
+                this.scope.$broadcast('CA_RECORD_CHANGED');
+            }});
+    }
+
+    allowNav() {
+        let allowNav = false;
+        if (this.domain.getCaGridList().length > 0) {
+            allowNav = true;
+        }
+        return allowNav;
+    }
+
+    canSaveOrCancelCA() {
+        let canSave = false
+        if(this.domain.getCaPwadmin().allowDocumentCreation == 'T'){
+            if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isCaViewOnly == false){
+                canSave = true;
+            }
+        }
+        return canSave;
+    }
+
+
+    canCreateCorrectiveAction(){
+        let canCreate = false;
+        if(this.domain.getCaPwadmin().allowDocumentCreation == 'T'){
+            canCreate = true;
+        }
+       return canCreate;
+    }
+
+    cancelChanges() {
+        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
+            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
+            this.scope.$broadcast('CA_RECORD_CHANGED');
+        } else {
+            this.domain.clear();
+            this.domain.setCAList({});
+            this.domain.setDomainData({});
+            this.$state.go('app.correctiveaction.calist');
+        }
+
+    }
+
+    saveChanges(){
+        this.scope.$broadcast('CA_RECORD_SAVE');
+    }
+
+    //delete
+    canDeleteCA(){
+        return false;
+    }
+
+    deleteWarning(){
+        console.log("delete");
+    }
+
+
+
+    createCorrectiveAction(){
+        //Clear domain data
+        this.caTypeListGridConfig = this.getCaTypeListGrid();
+        this.correctiveactionservice.getCaTypeList()
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });                    
+                }else{
+                    this.caTypeListGridData = data.caTypes;
+                    // this.domain.setCAList(this.caListGridData);
+                }
+            });
+        angular.element('#CaTypeSelect').modal('show');
+        // this.domain.setDomainData([]);
+        // this.navigateToIdentificationTab();  
+    };
+
+    navigateToIdentificationTab(caRecord) {
+        this.setHeaderInfo(caRecord, this.Scope);
+        this.navigateToIdentification();
+    }
+
+    caTypeSelectOKClick() {
+        $log.info('Submit CA type');
+        let newCaRecord = {
+            revision: 1,
+            caStatus: 'NA',
+            whoModified: 'NA',
+            dateModified: 'NA',
+            caWhoResp: this.userData.loginId,
+            caSupplier: this.userData.restrictSupplier,
+            siteCode: this.userData.restrictSupplierSite,
+            businessUnit: this.userData.businessUnit,
+            modLinkFrom: '',
+            canumber: 'CA-NEW'
+        }
+        this.setHeaderInfo(newCaRecord, this.Scope);
+        let dataGrid = getGridInstance(this.caTypeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        angular.element('#CaTypeSelect').modal('hide');
+        if(selectedRows.length > 0){
+            let caType = selectedRows[0];
+            this.domain.clear();
+            this.domain.setCAList({});
+            this.domain.setDomainData({});
+            this.domain.setSelectedListRow = null;
+            this.domain.setCaType(caType);
+
+            this.navigateToIdentification();
+        }
+    }
+
+    getCaTypeListGrid() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.correctiveactionservice.getCaTypeListGridColumns(this.vari[0]);
+        gridConfig['editing'] =  {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.caTypeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if(keys.length == 0){
+                e.component.selectRowsByIndexes(0);
+                // this.caType = e.component.getSelectedRowsData(0)[0];
+                // if(this.caType){
+                //     this.getCA(this.caType);
+                // }
+            }       
+        }
+        gridConfig['onSelectionChanged'] = (e) => {    
+            $log.info('onSelectionChanged', e);           
+        }
+        gridConfig['onRowClick'] = (e) => {
+            if ( gridDoubleClick(e) ) {
+                this.caTypeSelectOKClick();
+            }
+        }
+        gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.caTypeSelectOKClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#CaTypeSelect').modal('hide');
+                    break;
+            }
+        }
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);                                                    
+        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.gridConfigList, this.vari[0]);
+
+        return gridConfig;
+    }
+
 
 }
 

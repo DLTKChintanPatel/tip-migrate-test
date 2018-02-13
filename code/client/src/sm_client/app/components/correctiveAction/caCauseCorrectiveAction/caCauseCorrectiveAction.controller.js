@@ -8,7 +8,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor(caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('caCauseCorrectiveAction', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('caCauseCorrectiveAction', dataService, correctiveactiondomain, caCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.caCauseCorrectiveActionService = caCauseCorrectiveActionService;
         this.lookUp = {};
         this.caIdentificationData = this.domain.getDomainData();
@@ -46,6 +47,15 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.springlogout();
             }
         });
+        let self = this;
+        $scope.$on('CA_RECORD_CHANGED', function(event,arg){
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
+        });
+        $scope.$on('CA_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
+    
 
         this.activate();
     }

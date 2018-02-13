@@ -7,8 +7,8 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 
 class CaFollowUpController extends CorrectiveActionController {
     constructor(caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('caFollowUp', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
-
+        super('caFollowUp', dataService, correctiveactiondomain, caFollowUpService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.stateParams = $stateParams;
         this.location =  $location;
         this.caFollowUpService = caFollowUpService;
@@ -40,6 +40,15 @@ class CaFollowUpController extends CorrectiveActionController {
         if(this.caRecord && this.caRecord.casn > 0){
             super.lockCa(this.caRecord.casn);
         }
+        let self = this;
+        $scope.$on('CA_RECORD_CHANGED', function(event,arg){
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
+        });
+
+        $scope.$on('CA_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
     }
 
     activate() {

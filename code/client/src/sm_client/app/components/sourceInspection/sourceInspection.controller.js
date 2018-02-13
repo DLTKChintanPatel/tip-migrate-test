@@ -6,6 +6,7 @@ class SourceInspectionController extends ComponentController{
     constructor(name, dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout){
         super(name, dataService, $state, $q, $scope);
         this.domain = sourceinspectiondomain;
+        this.Scope = $scope.vm;
        // this.siInspection = siInspection;        
         this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
@@ -45,6 +46,102 @@ class SourceInspectionController extends ComponentController{
     }
     navigateToIdentification(params) {
        // this.$state.go('app.auditprocess.auditidentification', params);
+    }
+
+    
+    allowFirst() {
+        let result = (this.domain.currentRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowPrev() {
+        let result = (this.domain.currentRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    allowLast() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    prevRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.unlockNc();
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.scope.$broadcast('NC_RECORD_CHANGED');
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.unlockNc();
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.scope.$broadcast('NC_RECORD_CHANGED');
+        }
+
+    }
+
+    firstRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.unlockNc();
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.scope.$broadcast('NC_RECORD_CHANGED');;
+        }
+
+    }
+
+    lastRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.unlockNc();
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.scope.$broadcast('NC_RECORD_CHANGED');
+        }
+    }
+
+    hideCreate() {
+        return false;
+    }
+    hideDelete() {
+        return false;
+    }
+    hideSave() {
+        return false;
+    }
+    hideCancel() {
+        return false;
+    }
+
+    canCreate() {
+        return false;
+    }
+    canDelete() {
+        return false;
+    }
+    canSave() {
+        return false;
+    }
+    canCancel() {
+        return false;
+    }
+
+    setRecord(record, scope) {
+        this.setHeaderInfo(record, scope);
+        this.domain.setSelectedListRow(record);
     }
 }
 

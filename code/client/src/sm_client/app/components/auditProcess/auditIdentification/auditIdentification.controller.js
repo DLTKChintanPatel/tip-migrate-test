@@ -80,6 +80,10 @@ class AuditIdentificationController extends AuditProcessController {
             self.auditParams = self.domain.getSelectedListRow();
             self.activate(self);
         });
+
+        $scope.$on('AM_RECORD_SAVE', function(event,arg){
+            self.clickSaveIdentification();
+         });
     }
 
     assignVariables(){

@@ -39,6 +39,23 @@ class NonconformanceDomain {
         this.clearMemoText();
     }
 
+    setCurrentGridResults(results){
+        this.currentGridResults = results;
+    }
+
+    getCurrentGridResults(){
+        return this.currentGridResults;
+    }
+
+    getSelectedListRow(){
+        return this.selectedListRow;
+    }
+    
+    setSelectedListRow(selectedListRow){
+        this.selectedListRow = selectedListRow;
+    }
+
+
     setNcList(ncList) {
         this.ncResults = ncList;
     }

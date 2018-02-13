@@ -13,7 +13,8 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 
 class CaIdentificationController extends CorrectiveActionController {
     constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('caIdentification', dataService, correctiveactiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('caIdentification', dataService, correctiveactiondomain,caIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.state = $state
         this.stateParams = $stateParams;
         this.location =  $location;
@@ -36,6 +37,16 @@ class CaIdentificationController extends CorrectiveActionController {
         });
 
         this.defaultContacts = [];
+
+        let self = this;
+        $scope.$on('CA_RECORD_CHANGED', function(event,arg){
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
+        });
+
+        $scope.$on('CA_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
 
         this.activate();
         this.initUISortingOptions();

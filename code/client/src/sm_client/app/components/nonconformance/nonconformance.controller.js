@@ -7,6 +7,7 @@ class NonconformanceController extends ComponentController {
         super(name, dataService, $state, $q, $scope);
         this.domain = nonconformancedomain;
         this.dataService = dataService;
+        this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
 		this.userData = this.dataService.getUser().getUserData();
         if (!this.vari) {
@@ -16,11 +17,11 @@ class NonconformanceController extends ComponentController {
         $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         });
-
+       
     }
 
     //Set the header information 
-    setHeaderInfo(rowData, thisScope) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+    setHeaderInfo( rowData, thisScope ) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
         if(rowData){
             thisScope.revision = rowData.revision;
             thisScope.ncStatus = rowData.ncStatus;
@@ -163,6 +164,101 @@ class NonconformanceController extends ComponentController {
 
     saveAndCleanup(request, cleanup) {
         return this.dataService.saveAndCleanupNc(request, cleanup);
+    }
+
+     allowFirst() {
+        let result = (this.domain.currentRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowPrev() {
+        let result = (this.domain.currentRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    allowLast() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    prevRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.unlockNc();
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.scope.$broadcast('NC_RECORD_CHANGED');
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.unlockNc();
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.scope.$broadcast('NC_RECORD_CHANGED');
+        }
+
+    }
+
+    firstRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.unlockNc();
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.scope.$broadcast('NC_RECORD_CHANGED');;
+        }
+
+    }
+
+    lastRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.unlockNc();
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.scope.$broadcast('NC_RECORD_CHANGED');
+        }
+    }
+
+    hideCreate() {
+        return false;
+    }
+    hideDelete() {
+        return false;
+    }
+    hideSave() {
+        return false;
+    }
+    hideCancel() {
+        return false;
+    }
+
+    canCreate() {
+        return false;
+    }
+    canDelete() {
+        return false;
+    }
+    canSave() {
+        return false;
+    }
+    canCancel() {
+        return false;
+    }
+
+    setRecord(record, scope) {
+        this.setHeaderInfo(record, scope);
+        this.domain.setSelectedListRow(record);
     }
 }
 
