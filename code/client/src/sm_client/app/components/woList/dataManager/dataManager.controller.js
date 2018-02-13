@@ -15,16 +15,16 @@ class DataManagerController extends ComponentController {
         this.domain = domain;
         this.$localStorage = $localStorage;
         this.dataService = dataService;
-        REST.set(this, dataService);   
+        REST.set(this, dataService);
         this.$q = $q;
         // this.vari;
 
         super.activate();
-        
+
         this.userData = this.dataService.getUser().getUserData();
         let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
         let frcPasswordChg = 0;
-        
+
         let hasLangObj = this.userData.hasLangObj;
         if(!hasLangObj){
             let loginIdObj ={loginId:this.userData.loginId};
@@ -37,7 +37,7 @@ class DataManagerController extends ComponentController {
                     let mruObj = {}
                     if(tempLData == null){
                         mruObj = {
-                            workorder: [], 
+                            workorder: [],
                         }
                         langObj = {
                         language: 'en_US'
@@ -55,13 +55,13 @@ class DataManagerController extends ComponentController {
                         this.setLanguage();
                     });
                     console.log("tempLData",tempLData);
-                    REST.get(this).setMRUToDataService(tempLData);   
+                    REST.get(this).setMRUToDataService(tempLData);
             });
         }else{
             this.setLanguage();
-        }      
+        }
 
-        var self = this;   
+        var self = this;
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
@@ -75,7 +75,7 @@ class DataManagerController extends ComponentController {
                 self.vari = self.dataService.returnLanguage();
                 self.dataManagerGridConfig = self.getDataManagerGridConfig(self.vari);
                 this.lang = this.vari[0];
-            });       
+            });
         }
 
         $scope.$on('tip:logout', (event) => {
@@ -91,7 +91,7 @@ class DataManagerController extends ComponentController {
                 this.springlogout();
             }
         });
-         
+
 
         Globalize.addCultureInfo("en", {
             messages: {
@@ -112,6 +112,7 @@ class DataManagerController extends ComponentController {
         this.loadAllFrequencies();
         this.loadAllFrequenceIntervals();
         // this.loadAllFieldOperators();
+        this.loadAggregateFunctions();
     }
 
     setLanguage() {
@@ -127,7 +128,7 @@ class DataManagerController extends ComponentController {
                 (this.addDataSet.selectedColumns && this.addDataSet.selectedColumns.length) ? false: true;
 
         if (!isDisabled && this.addDataSet.updateFrequency === 'custom') {
-            isDisabled = !!this.addDataSet.customFrequencyType && 
+            isDisabled = !!this.addDataSet.customFrequencyType &&
                 !!this.addDataSet.customFrequencyNumber ? false : true;
             try {
                 var n = parseInt(this.addDataSet.customFrequencyNumber);
@@ -154,9 +155,9 @@ class DataManagerController extends ComponentController {
         // };
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
-            'editing.allowUpdating': false,  
-            'editing.allowDeleting': true, 
-            'editing.allowAdding': false, 
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': true,
+            'editing.allowAdding': false,
         };
         gridConfig['filterRow']= {
             visible: true
@@ -166,11 +167,11 @@ class DataManagerController extends ComponentController {
             if (typeof clickedCell.data === "undefined" || (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit")) {
                 return;
             }
-            
+
             self.lastClickedCell = clickedCell;
             if (clickedCell.column.dataField === "actionEdit") {
                 self.loadAddDataSetModalWithRecordData();
-            } else  if (clickedCell.column.dataField === "actionDeactivate") {
+            } else  if (clickedCell.column.dataField === "actionDeactivate" && clickedCell.row.data.rStatus === "A") {
                 angular.element('#DeleteDataSetModal').modal('show');
             }
         };
@@ -183,9 +184,9 @@ class DataManagerController extends ComponentController {
         gridConfig["columnChooser"] = {
             enabled: false
         };
-        // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
+        // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);
         // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
-        return gridConfig;   
+        return gridConfig;
     }
 
     initAddDataSet() {
@@ -196,12 +197,15 @@ class DataManagerController extends ComponentController {
         this.addDataSet.customFrequencyType = 'weeks';
         this.addDataSet.updateFrequency = "monthly";
         // this.addDataSet.dataSource = this.dataSourcesData[0].qType;
+        this.addDataSet.aggregateColumns = [];
+        this.addDataSet.aggregateColumn = 0;
+        this.addDataSet.aggregateFunction = '';
         this.queryView = [];
     }
 
     loadAddDataSetModalWithRecordData() {
         this.initAddDataSet();
-        
+
         this
             .dataService
             .getQueryDetails({
@@ -231,14 +235,18 @@ class DataManagerController extends ComponentController {
                         self.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
                         self.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
                         // var selectedColumns = recordDetails.columnList;
+                        self.addDataSet.aggregateFunction = recordDetails.aggregateFunction;
+                        self.addDataSet.aggregateColumn = parseInt(recordDetails.aggregateColumn);
+                        self.addAggregateColumns();
+                        self.onChangeOfAggregateFunction();
                         self.queryConditions = recordDetails.conditions || [];
-                         self.normalizeQueryConditionsData();
+                        self.normalizeQueryConditionsData();
                         self.addDataSet.columnsToSelect = recordDetails.columnList;
                         self.addToSelectedColumns();
                         self.loadExistingQuery();
                     });
                 }
-                
+
             });
     }
 
@@ -289,6 +297,7 @@ class DataManagerController extends ComponentController {
                 this.addDataSet.columnsToSelect = selectedColumns;
                 this.addToSelectedColumns();
                 this.loadExistingQuery();
+                this.addAggregateColumns();
             });
     }
 
@@ -299,7 +308,7 @@ class DataManagerController extends ComponentController {
             .then(data => {
                 $log.info('loadDataSources Received: ', data);
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });                    
+                    this.$state.go('error', { data: data.data.message });
                 }else{
                     this.dataSourcesData = data.data && data.data.queryTypes ? data.data.queryTypes : [];
                 }
@@ -383,6 +392,8 @@ class DataManagerController extends ComponentController {
             self.fieldsForQueryType = data.data;
             self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
             self.addDataSet.selectedColumns = [];
+            self.addDataSet.aggregateColumn = 0;
+            self.addDataSet.aggregateFunction = '';
             return data;
         });
         var promise2 = this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then(function(data) {
@@ -399,14 +410,14 @@ class DataManagerController extends ComponentController {
             .then(data => {
                 $log.info('loadDataManagerGrid Received: ', data);
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });                    
+                    this.$state.go('error', { data: data.data.message });
                 }else{
                     this.dataManagerGridData = data.data;
                     }
                 this.normalizeScheduleData(this.dataManagerGridData);
             });
 
-        
+
     }
 
     normalizeScheduleData(dataManagerGridData) {
@@ -420,7 +431,7 @@ class DataManagerController extends ComponentController {
             }
             record.scheduleValue = scheduleValue;
         }
-        
+
     }
 
     addDataset() {
@@ -433,7 +444,9 @@ class DataManagerController extends ComponentController {
         var dataToBeSaved = {
             description: this.addDataSet.dataSetName,
             queryType: this.addDataSet.dataSource,
-            scheduleType: this.addDataSet.updateFrequency
+            scheduleType: this.addDataSet.updateFrequency,
+            aggregateFunction: this.addDataSet.aggregateFunction,
+            aggregateColumn: this.addDataSet.aggregateColumn
         };
         if (dataToBeSaved.scheduleType === 'custom') {
             dataToBeSaved['scheduleInterval'] = this.addDataSet.customFrequencyType;
@@ -458,7 +471,7 @@ class DataManagerController extends ComponentController {
                 this.loadDataManagerGrid();
             });
     }
-    
+
     deactivateDataSet() {
         this
             .dataService
@@ -467,7 +480,7 @@ class DataManagerController extends ComponentController {
             })
             .then(data => {
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });                    
+                    this.$state.go('error', { data: data.data.message });
                 } else{
                     this.loadDataManagerGrid();
                 }
@@ -549,11 +562,11 @@ class DataManagerController extends ComponentController {
             dropdownselection: "columns",
             bindValue: "column" + this.bindCounter,
             width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2',
-            ngChangeEventName: "onColumnChange"    
+            ngChangeEventName: "onColumnChange"
         };
         columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
         this.queryView.push(columnField);
-        
+
         let operationField = {
             id: this.counter++,
             elementType: "dropdownOper",
@@ -569,7 +582,7 @@ class DataManagerController extends ComponentController {
         };
         operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
         this.queryView.push(operationField);
-        
+
         let criteriaField = {
             id: this.counter++,
             elementType: "QBinput",
@@ -582,7 +595,7 @@ class DataManagerController extends ComponentController {
             bindValue: "criteria" + this.bindCounter,
             displayLabelID: "BLANK",
             width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
-            ngClickEventName: "deleteCondition"                
+            ngClickEventName: "deleteCondition"
         };
         criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
         this.queryView.push(criteriaField);
@@ -596,7 +609,7 @@ class DataManagerController extends ComponentController {
         var operators = this.fieldOperators;
 
         for ( var item of fields ) {
-            var newc = { 
+            var newc = {
                 "id": item.id,
                 "name": this.lang[item.displayKey],
                 "group": this.lang[item.groupingKey],
@@ -627,7 +640,7 @@ class DataManagerController extends ComponentController {
     }
 
     loadExistingQuery() {
-        var newq = { 
+        var newq = {
             "conditions": this.queryConditions
         };
         this.currentQuery = newq;
@@ -635,7 +648,7 @@ class DataManagerController extends ComponentController {
     }
 
     prepareUIFields() {
-        
+
         let column = {
             // id: this.counter++,
             elementType: "dropdownOper",
@@ -684,7 +697,7 @@ class DataManagerController extends ComponentController {
         if (this.currentQuery && this.currentQuery.conditions) {
             this.currentQuery.conditions.forEach(function (item, index) {
                 self.bindCounter++;
-    
+
                 $log.info("columnValue: " + item.columnValue);
                 let columnField = angular.copy(column);
                 columnField.id = self.counter++;
@@ -697,7 +710,7 @@ class DataManagerController extends ComponentController {
                 let field = self.getColumnById(item.columnValue);
                 let opGroup = "op" + field.opGroup;
                 $log.info("prepareUIFields opGroup: " + opGroup);
-    
+
                 let operationField = angular.copy(operation);
                 operationField.id = self.counter++;
                 operationField.dropdownselection = opGroup;
@@ -709,7 +722,7 @@ class DataManagerController extends ComponentController {
 
                 let op = self.getOpById(item.operationValue);
                 $log.info("prepareUIFields op: " + op);
-    
+
                 let criteriaField = angular.copy(criteria);
                 criteriaField.id = self.counter++;
                 criteriaField.bindValue = "criteria" + self.bindCounter;
@@ -751,7 +764,7 @@ class DataManagerController extends ComponentController {
                 if ( op.valAllowed === "F" ) {
                     criteriaField.isReadOnly = true;
                 }
-                
+
                 self.queryView.push(columnField);
                 self.queryView.push(operationField);
                 self.queryView.push(criteriaField);
@@ -805,7 +818,7 @@ class DataManagerController extends ComponentController {
                         break;
                 }
             }
-            
+
         }
     }
 
@@ -818,7 +831,7 @@ class DataManagerController extends ComponentController {
         $log.info("sreg: " + sreg);
 
         let self = this;
-        
+
         let tempCondition = {};
         this.queryView.forEach(function (element, index) {
             let key = null;
@@ -871,7 +884,7 @@ class DataManagerController extends ComponentController {
                                 break;
                         }
                     }
-                    
+
                     conditions.push(tempCondition);
                     tempCondition = {};
                     break;
@@ -893,7 +906,7 @@ class DataManagerController extends ComponentController {
                 break;
             }
         }
-        
+
         if (index !== -1) {
             for (var j = index-2; j <= index; j++) {
                 if (this.queryView[j].dataSource && this.queryView[j].bindValue) {
@@ -924,6 +937,63 @@ class DataManagerController extends ComponentController {
                 return op;
             }
         }
+    }
+
+    addAggregateColumns() {
+        this.addDataSet.aggregateColumns = [];
+
+        var fields = this.fieldsForQueryType;
+
+        for ( var item of fields ) {
+            if (item.qOpGroupName == 'number') {
+                var newc = {
+                    "id": item.id,
+                    "name": this.lang[item.displayKey],
+                    "group": this.lang[item.groupingKey],
+                    "opGroup": item.qOpGroupName
+                };
+                this.addDataSet.aggregateColumns.push(newc);
+            }
+        }
+    }
+
+    onChangeOfAggregateFunction() {
+        this.aggregateColumnEnabled = (this.addDataSet.aggregateFunction != 'count');
+        if (!this.aggregateColumnEnabled) {
+            this.addDataSet.aggregateColumn = 0;
+        }
+
+                // this.addDataSet.aggregateColumn = '';
+        // this.addDataSet.aggregateFunction = '';
+
+        // if (this.addDataSet.aggregateColumn != '') {
+        //     let oid = this.addDataSet.aggregateColumn;
+        //     $log.info(oid);
+        //     let field = this.getColumnById(oid);
+        //     // let op = this.getOpById(oid);
+        //     $log.info(this.addDataSet.aggregateColumn + " " + field.opGroup);
+        //     this.loadAggregateFunctions(field.opGroup);
+        // }
+    }
+
+    loadAggregateFunctions() {
+        this.aggregateFunctions = [
+            {
+                id: "1",
+                displayLabel: this.vari[0].AGGREGATE_COUNT,
+                value: 'count'
+            },
+            {
+                id: "2",
+                displayLabel: this.vari[0].AGGREGATE_SUM,
+                value: 'sum'
+            },
+            {
+                id: "3",
+                displayLabel: this.vari[0].AGGREGATE_AVG,
+                value: 'avg'
+            }
+        ];
     }
 
     getAllFieldOperatorsNew() {
