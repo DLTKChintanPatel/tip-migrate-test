@@ -1074,7 +1074,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.warningMessage = '';
         let caType = this.caIdentificationData.caTypes;
         for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
-            if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caDiscrepancyData.calineD[i].containMtsn)){
+            //if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caDiscrepancyData.calineD[i].containMtsn)){
+            if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caLineItem.containmentText)){
                 this.warningMessage = this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
             }
             else if(this.lookUpUIElementById["riskAssessmentLevel"].isRequired && this.isZeroNullOrEmpty(this.caDiscrepancyData.calineD[i].riskAssessmentLevel)){
@@ -1092,7 +1093,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             else if(this.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T'){
                 this.warningMessage = this.vari[0].WARN_D2_PROBLEM_DEFINED;
             }
-            else if(!this.caDiscrepancyData.calineD[i].caCategoty && this.lookUpUIElementById["caCategoty"].isRequired){
+            else if(!this.caDiscrepancyData.calineD[i].caCategory && this.lookUpUIElementById["caCategory"].isRequired){
                 this.warningMessage = this.vari[0].CATEGORY_CODE_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
             }
             else if(!this.caDiscrepancyData.calineD[i].processCode && this.lookUpUIElementById["processCode"].isRequired){
