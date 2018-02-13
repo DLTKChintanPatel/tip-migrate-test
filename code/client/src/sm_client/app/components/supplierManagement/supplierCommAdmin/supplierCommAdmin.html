@@ -1,16 +1,15 @@
-<div id="" class="white-bk">
-    <div class="page-bar">
-        <ul class="page-breadcrumb">
-            <li>
-                <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
-                <i class="fa fa-circle"></i>
-            </li>
-            <li>
-                <a ui-sref="app.suppliercommadmin.letterlist">{{vm.vari[0].SUPPLIER_COMM_ADMIN}}</a>
-            </li>
-        </ul>
-    </div>
-
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.wolist">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.suppliercommadmin.letterlist">{{vm.vari[0].SUPPLIER_COMM_ADMIN}}</a>
+        </li>
+    </ul>
+</div>
+<!-- <div class="white-bk">         -->
     <h3 class="page-title"><i class="fa fa-bullhorn"></i> {{vm.vari[0].COMMUNICATIONS}}</h3>
     <div class="col-sm-12">
         <div class="col-sm-2">
@@ -74,7 +73,7 @@
         </ul>
         <ui-view></ui-view>
     </div>
-</div>
+<!-- </div> -->
 <!-- General warning model -->
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
