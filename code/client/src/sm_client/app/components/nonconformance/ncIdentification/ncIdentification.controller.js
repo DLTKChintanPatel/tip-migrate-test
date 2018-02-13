@@ -49,7 +49,7 @@ class NcIdentificationController extends NonconformanceController {
     
     loadData() {
         this.getNc(this.domain.getSelectedListRow()).then(data => {
-            self.domain.setNcData(data);
+            this.domain.setNcData(data.data);
             this.activate();
             this.initUISortingOptions();
             this.loadNcIdentificationData();

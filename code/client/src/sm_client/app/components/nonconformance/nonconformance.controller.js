@@ -81,7 +81,7 @@ class NonconformanceController extends ComponentController {
     getNc(row) {
         if ( row ) {
             if(!row.isNcViewOnly){
-                row.isNcViewOnly = ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || (this.userData.loginId != rowData.ncWhoResp))? true : false;
+                row.isNcViewOnly = ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || (this.userData.loginId != row.ncWhoResp))? true : false;
             }
             let request = {
                 loginId: this.userData.loginId,
