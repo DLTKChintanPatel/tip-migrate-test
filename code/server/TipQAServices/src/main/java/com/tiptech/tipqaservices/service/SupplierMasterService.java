@@ -39,7 +39,6 @@ import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZNextIdDAO;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
@@ -257,7 +256,7 @@ public class SupplierMasterService {
         
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
         QueryOptionsDTO qop = queryService.processQuery(req.getQueryType(), req.getConditions());
-        if(userInfo.isSupplierLogin()) {
+        if( StringUtils.isEmpty(userInfo.getRestrictSupplier()) ) {
                 List supList = userInfo.getSuppliers();
                 if( supList == null ) {
                     throw new IllegalStateException("ERROR: Supplier login setup is incorrect.");

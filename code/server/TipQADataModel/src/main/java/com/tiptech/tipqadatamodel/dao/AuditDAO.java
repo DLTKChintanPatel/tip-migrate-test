@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -128,13 +129,14 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<String> getCaTypesBasedOnAmType(String amType, String businessUnit){
+        String sql = " SELECT CA_TYPE FROM AM_TYPE_CA_TYPE_REL WHERE AM_TYPE = :amType AND BUSINESS_UNIT = :businessUnit";
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AmTypeCaTypeRel.class);
-        cr.setProjection(Projections.projectionList()
-          .add(Projections.property("caType")));
-        cr.add(Restrictions.eq("amType", amType));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<String> caTypes = cr.list();
+        SQLQuery query = session.createSQLQuery(sql);
+        query.setParameter("amType", amType);
+        query.setParameter("businessUnit", businessUnit);
+        
+        List<String> caTypes = query.list();
         return caTypes; 
     }
     
@@ -536,14 +538,28 @@ public class AuditDAO extends BaseDAO{
             audit.setCustomerName((String) item[27]);
             audit.setContract((String) item[28]);
             audit.setPriorityRating((String) item[29]);
-            audit.setAssignedToName((String)item[30] + " " + (String)item[31]);
-            audit.setAuditperformedByName((String)item[32] + " " + (String)item[33]);
-            audit.setToBeAuditedName((String)item[34] + " " + (String)item[35]);
-            audit.setInspByName((String)item[36] + " " + (String)item[37]);
+            
+            audit.setAssignedToName(getConcatenatedString((String)item[30], (String)item[31]));
+            audit.setAuditperformedByName(getConcatenatedString((String)item[32], (String)item[33]));
+            audit.setToBeAuditedName(getConcatenatedString((String)item[34], (String)item[35]));
+            audit.setInspByName(getConcatenatedString((String)item[36], (String)item[37]));
+            
             response.add(audit);
         }
 
         return response;
+    }
+    
+    private String getConcatenatedString(String string1, String string2) {
+        StringBuilder resultString = new StringBuilder(25);
+        if(string1 != null) {
+            resultString.append(string1);
+            resultString.append(" ");
+        }
+        if(string2 != null) {
+            resultString.append(string2);
+        }
+        return (resultString.toString().trim());
     }
     
     public List<AuditListResultDTO> getAuditList(List<String> suppliers, String businessUnit, List<String> auditTypes) {
@@ -624,10 +640,12 @@ public class AuditDAO extends BaseDAO{
                 audit.setCustomerName((String) item[27]);
                 audit.setContract((String) item[28]);
                 audit.setPriorityRating((String) item[29]);
-                audit.setAssignedToName((String)item[30] + " " + (String)item[31]);
-                audit.setAuditperformedByName((String)item[32] + " " + (String)item[33]);
-                audit.setToBeAuditedName((String)item[34] + " " + (String)item[35]);
-                audit.setInspByName((String)item[36] + " " + (String)item[37]);
+                
+                audit.setAssignedToName(getConcatenatedString((String) item[30], (String) item[31]));
+                audit.setAuditperformedByName(getConcatenatedString((String) item[32], (String) item[33]));
+                audit.setToBeAuditedName(getConcatenatedString((String) item[34], (String) item[35]));
+                audit.setInspByName(getConcatenatedString((String) item[36], (String) item[37]));
+                
                 response.add(audit);
             }
         }
@@ -750,11 +768,12 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public AmResult getCriteriaByCritSn(long amSn, long critSn, String critType, String businessUnit){
+    public AmResult getCriteriaByCritSn(long amSn, long critSn, String critCode, String critType, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmResult.class);
         cr.add(Restrictions.eq("amsn", amSn));
         cr.add(Restrictions.eq("critSn", critSn));
+        cr.add(Restrictions.eq("critCode", critCode));
         cr.add(Restrictions.eq("critType", critType));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         AmResult amResult = (AmResult) cr.uniqueResult();

@@ -9,9 +9,17 @@ import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormProjectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CustomerListResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
@@ -165,6 +173,76 @@ public class LookupController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FracasIdentifierListResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getLocationCodesPerModule", method = RequestMethod.PUT)
+    public LocationCodeResponseListDTO getLocationCodesListBasedOnModule(@RequestBody FindFormLocationCodeRequestDTO req) {
+        LocationCodeResponseListDTO response = null;
+        try {
+             response = locationCodeService.getLocationCodesPerModule(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new LocationCodeResponseListDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getFactoryCodesPerModule", method = RequestMethod.PUT)
+    public FactoryCodeListResponseDTO getFactoryCodesListPerModule(@RequestBody FindFormFactoryCodeRequestDTO req) {
+        FactoryCodeListResponseDTO response = null;
+        try {
+             response = factoryService.getFactoryCodesPerModule(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FactoryCodeListResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getProgramCodesPerModule", method = RequestMethod.PUT)
+    public ProgramCodeListResponseDTO getProgramCodesPerModule(@RequestBody FindFormProgramListRequestDTO req) {
+        ProgramCodeListResponseDTO response = null;
+        try {
+             response = lookupService.getProgramCodesPerModule(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new ProgramCodeListResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getProjectCodesPerModule", method = RequestMethod.PUT)
+    public FindFormProjectListResponseDTO getProjectCodesPerModule(@RequestBody FindFormProjectListRequestDTO req) {
+        FindFormProjectListResponseDTO response = null;
+        try {
+             response = lookupService.getProjectCodesPerModule(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormProjectListResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getPoNumberPerModule", method = RequestMethod.PUT)
+    public FindFormPoListResponseDTO getPoNumberPerModule(@RequestBody FindFormPoListRequestDTO req) {
+        FindFormPoListResponseDTO response = null;
+        try {
+             response = lookupService.getPoNumberPerModule(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormPoListResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

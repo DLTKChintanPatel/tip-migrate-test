@@ -6,6 +6,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -31,5 +33,29 @@ public class ProgramDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         
         return (GProgramCode) cr.uniqueResult();
+    }
+    
+    public List<GProgramCode> getProgramCodesBasedOnModule(List<String> businessUnit, FindFormProgramListRequestDTO req){
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GProgramCode.class);
+        
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));;
+        
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())){
+            cr.add(Restrictions.eq("programCode", req.getProgramCode()));
+        }
+        if(!StringHelper.isNullorEmpty(req.getDescription())){
+            cr.add(Restrictions.eq("programDesc", req.getDescription()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
+            cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
+        }
+        
+        List<GProgramCode> programCodes = cr.list();
+        
+        return programCodes;
     }
 }

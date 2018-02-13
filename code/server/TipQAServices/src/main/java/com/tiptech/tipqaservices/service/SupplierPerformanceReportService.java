@@ -8,9 +8,12 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierCommunicationDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.dto.PoDetailsDTO;
+import com.tiptech.tipqadatamodel.dto.RatingFilterDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAddressDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierSearchDTO;
@@ -31,6 +34,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -50,6 +54,7 @@ import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
 import org.apache.commons.codec.binary.Base64;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -78,6 +83,9 @@ public class SupplierPerformanceReportService {
     SupplierPerformanceBlendDAO supplierPerformanceBlendDAO;
     
     @Autowired
+    SupplierPerformancePoDAO supplierPerformancePoDAO;
+    
+    @Autowired
     SupplierRatingService supplierRatingService;
     
     @Autowired
@@ -85,13 +93,26 @@ public class SupplierPerformanceReportService {
     
     @Autowired
     MemoService memoService;
-        
-    public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto ,int startYear, int startMonth, int endYear, int endMonth, boolean bySiteCode) throws IOException{
+    
+    public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto ,int startYear, int startMonth, int endYear, int endMonth, boolean bySiteCode, List<String> businessUnits) throws IOException{
         JasperPrint jasperPrint = null;
-        List<SupplierRatingDTO> subReport1Data =  getLetterDistributionData(req, supplierInfo, startYear, startMonth, endYear, endMonth, bySiteCode);
+        List<SupplierRatingDTO> subReport1Data =  getLetterDistributionData(req, supplierInfo, startYear, startMonth, endYear, endMonth, bySiteCode);   
         JRBeanCollectionDataSource dataSource1 = new JRBeanCollectionDataSource(subReport1Data);
         JRBeanCollectionDataSource dataSource2 = new JRBeanCollectionDataSource(subReport1Data);
         JRBeanCollectionDataSource dataSource3 = new JRBeanCollectionDataSource(subReport1Data);
+        JRBeanCollectionDataSource dataSource4 = new JRBeanCollectionDataSource(subReport1Data);
+        JRBeanCollectionDataSource dataSource5 = new JRBeanCollectionDataSource(subReport1Data);
+        
+        Calendar cal = Calendar.getInstance();
+        cal.clear();
+        cal.set(startYear, startMonth-1, 1); //Year, month and day of month
+        Date toDate = cal.getTime();
+        //endYear is in past
+        cal.clear();
+        cal.set(endYear, endMonth-1, 1); //Year, month and day of month
+        Date fromDate = cal.getTime();
+        List<PoDetailsDTO> poDetailsData =  supplierPerformancePoDAO.getPoDetailsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDate, toDate);
+        JRBeanCollectionDataSource dataSource6 = new JRBeanCollectionDataSource(poDetailsData);
         
         Map parameters = new HashMap();
         byte dearr[] = reportDto.getCompanyLogo();
@@ -101,11 +122,22 @@ public class SupplierPerformanceReportService {
         parameters.put("companyDetails", reportDto.getCompanyDetails());
         parameters.put("supplierDetails", reportDto.getSupplierDetails());
         parameters.put("attentionTo", reportDto.getAttentionTo());
+        parameters.put("subjectLine", reportDto.getSubjectLine());
+        parameters.put("salutation", reportDto.getSalutation());
         parameters.put("reportTitle", reportDto.getReportTitle());
         parameters.put("introduction", reportDto.getIntroduction());
+        parameters.put("closingComment", reportDto.getClosingComment());
+        parameters.put("complimentaryclose", reportDto.getComplimentaryclose());
+        parameters.put("author", reportDto.getAuthor());
+        parameters.put("authorTitle", reportDto.getAuthorTitle());
+        parameters.put("trendsText", reportDto.getTrendsText());
+        parameters.put("qualityPerformaceChartLabel", reportDto.getQualityPerformanceChartlabel());
         parameters.put("blendedRatingDataSubreport1", dataSource1);
+        parameters.put("monthlyRatingHistoryDataSubreport4", dataSource4);
+        parameters.put("yearMonthRangeDataSubreport5", dataSource5);
         parameters.put("deliveryPerformanceDataSubreport2", dataSource2);
         parameters.put("qualityPerformanceDataSubreport3", dataSource3);
+        parameters.put("poDetailsDataSubreport6", dataSource6);
         try {
             long start = System.currentTimeMillis();
             jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -198,7 +230,7 @@ public class SupplierPerformanceReportService {
             if(vendorOrSite.isUseForPrinting()){
                 if(!(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
                     SupplierPerformanceReportDTO reportDto = reportDtoMap.get(vendorOrSite.getSupplier()+vendorOrSite.getSiteCode());
-                    JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, vendorOrSite, reportDto, startYear , startMonth, endYear, endMonth, bySiteCode);
+                    JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, vendorOrSite, reportDto, startYear , startMonth, endYear, endMonth, bySiteCode, businessUnitList);
                     if(jasperPrint != null){
                         reportList.add(jasperPrint);
                     }
@@ -216,9 +248,8 @@ public class SupplierPerformanceReportService {
     
     public List<SupplierRatingDTO> getLetterDistributionData(SupplierLetterDistributionRequestDTO request, SupplierSearchDTO supplierInfo, int startYear, int startMonth, int endYear, int endMonth, boolean bySiteCode){
 
-        //Todo: create a domain object VendorData and return the List<VendorData> from supplierPerformanceReportDAO
-//        List<SupplierRating> letterDistrubitionData = supplierPerformanceReportDAO.getLetterDistributionData(request, startYear, startMonth, endYear, endMonth);
-
+        //Todo: create a domain object VendorData and return the List<VendorData> from supplierPerformanceReportDAO        
+        RatingFilterDTO filterDto = this.createFilterDTO(request);
         List<SupplierRating> blendRateList = supplierPerformanceBlendDAO.getSupplierRatesForBlendRating(
             EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, 
             request.getBusinessUnit(), 
@@ -230,7 +261,8 @@ public class SupplierPerformanceReportService {
             endMonth, 
             null, //part number not needed  
             null, //commodity not needed
-            bySiteCode);
+            bySiteCode,
+            filterDto);
         List<SupplierRatingDTO> ratingList = new ArrayList<>();
         for(SupplierRating rating : blendRateList){
             if(request.isIncludeMonth() || (!request.isIncludeMonth() && StringHelper.isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
@@ -246,19 +278,25 @@ public class SupplierPerformanceReportService {
     
     private void fillCommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SrVendorLetter reportSetup, String businessUnit){
         byte[] companyLogo = userInfo.getReportHeaderImage();
-        MemoResponseDTO memo = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getAddressMtsn()), businessUnit);
-        String companyDetails = memo.getText();
+        String companyDetails = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getAddressMtsn()), businessUnit).getText();
         String introduction = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getIntroMtsn()), businessUnit).getText();
-        String attentionTo = reportSetup.getAttention();
-        String reportTitle = reportSetup.getReportTitle();
-        
+        String closingComment = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getCloseMtsn()), businessUnit).getText();
+        String trendsText = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getTrendsMtsn()), businessUnit).getText();
         for(SupplierSearchDTO vendor : vendorList) {
             SupplierPerformanceReportDTO reportDto = new SupplierPerformanceReportDTO();
             reportDto.setCompanyLogo(companyLogo);
             reportDto.setCompanyDetails(companyDetails);
             reportDto.setIntroduction(introduction);
-            reportDto.setAttentionTo(attentionTo);
-            reportDto.setReportTitle(reportTitle);
+            reportDto.setAttentionTo(reportSetup.getAttention());
+            reportDto.setSubjectLine(reportSetup.getSubjectLine());
+            reportDto.setSalutation(reportSetup.getSalutation());
+            reportDto.setReportTitle(reportSetup.getReportTitle());
+            reportDto.setClosingComment(closingComment);
+            reportDto.setComplimentaryclose(reportSetup.getCompClose());
+            reportDto.setAuthor(reportSetup.getAuthor());
+            reportDto.setAuthorTitle(reportSetup.getAuthTitle());
+            reportDto.setQualityPerformanceChartlabel(reportSetup.getPrfmChartAvgLbl());
+            reportDto.setTrendsText(trendsText);
             reportDtoList.add(reportDto);
         }
     }
@@ -277,6 +315,59 @@ public class SupplierPerformanceReportService {
             reportDtoList.get(i).setSupplier(vendorList.get(i).getSupplier());
             reportDtoList.get(i).setSiteCode(vendorList.get(i).getSiteCode());
         }
+    }
+    
+    private RatingFilterDTO createFilterDTO(SupplierLetterDistributionRequestDTO request){
+        RatingFilterDTO filterDto = new RatingFilterDTO();
+        if(validateRatingFilter(request.getQualOneMonth())){
+            filterDto.setQualOneMonth(request.getQualOneMonth());
+        }
+        if(validateRatingFilter(request.getDelOneMonth())){
+            filterDto.setDelOneMonth(request.getDelOneMonth());
+        }
+        if(validateRatingFilter(request.getOverallOneMonth())){
+            filterDto.setOverallOneMonth(request.getOverallOneMonth());
+        }
+        if(validateRatingFilter(request.getQualThreeMonth())){
+            filterDto.setQualThreeMonth(request.getQualThreeMonth());
+        }
+        if(validateRatingFilter(request.getDelThreeMonth())){
+            filterDto.setDelThreeMonth(request.getDelThreeMonth());
+        }
+        if(validateRatingFilter(request.getOverallThreeMonth())){
+            filterDto.setOverallThreeMonth(request.getOverallThreeMonth());
+        }
+        if(validateRatingFilter(request.getQualSixMonth())){
+            filterDto.setQualSixMonth(request.getQualSixMonth());
+        }
+        if(validateRatingFilter(request.getDelSixMonth())){
+            filterDto.setDelSixMonth(request.getDelSixMonth());
+        }
+        if(validateRatingFilter(request.getOverallSixMonth())){
+            filterDto.setOverallSixMonth(request.getOverallSixMonth());
+        }
+        if(validateRatingFilter(request.getQualTwelveMonth())){
+            filterDto.setQualTwelveMonth(request.getQualTwelveMonth());
+        }
+        if(validateRatingFilter(request.getDelTwelveMonth())){
+            filterDto.setDelTwelveMonth(request.getDelTwelveMonth());
+        }
+        if(validateRatingFilter(request.getOverallTwelveMonth())){
+            filterDto.setOverallTwelveMonth(request.getOverallTwelveMonth());
+        }        
+        return filterDto;
+    }
+    
+    private boolean validateRatingFilter(String filterCriteria){
+        boolean isValid = false;
+        if(StringHelper.isNullorEmpty(filterCriteria)){
+            return false;
+        }
+        Character c = filterCriteria.charAt(0);
+        if(c == '>' || c == '<' || c == '='){
+            isValid = true;
+        }
+        return isValid;
     }
     
 }

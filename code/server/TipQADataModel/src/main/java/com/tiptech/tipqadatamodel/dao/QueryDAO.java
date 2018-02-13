@@ -155,7 +155,7 @@ public class QueryDAO {
                     query.setParameter("businessUnit", buList.get(0));
                 }
                 if ( sql.contains(":buList") ) {
-                    query.setParameter("businessUnits", buList);
+                    query.setParameter("buList", buList);
                 }
                 List<String> queryResponse = query.list();
                 choices = new ArrayList<>();

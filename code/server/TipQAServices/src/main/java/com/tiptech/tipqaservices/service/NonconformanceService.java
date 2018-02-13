@@ -73,6 +73,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.DefectDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
@@ -1747,7 +1748,7 @@ public class NonconformanceService {
                 req.setNonconformance(ncRecord);
             }
         }else{
-            req.setMessage("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK");
+            req.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 
         
@@ -3278,7 +3279,7 @@ public class NonconformanceService {
                 req.setNonconformance(ncRecord);
             }
         }else{
-            req.setMessage("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK");
+            req.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } 
         
