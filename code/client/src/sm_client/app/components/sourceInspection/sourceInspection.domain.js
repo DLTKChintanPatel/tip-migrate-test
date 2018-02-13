@@ -22,6 +22,8 @@ class SourceInspectionDomain {
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
         this.highestLetter = '';
+        this.currentGridResults = [];
+        this.selectedListRow = null;
         
     }
      /* MUST BE JSON/OBJECT */
@@ -292,6 +294,22 @@ class SourceInspectionDomain {
 
     getNcData(){
         return this.ncData;
+    }
+
+    setCurrentGridResults(results){
+        this.currentGridResults = results;
+    }
+
+    getCurrentGridResults(){
+        return this.currentGridResults;
+    }
+
+    getSelectedListRow(){
+        return this.selectedListRow;
+    }
+    
+    setSelectedListRow(selectedListRow){
+        this.selectedListRow = selectedListRow;
     }
 
     static factory () {
