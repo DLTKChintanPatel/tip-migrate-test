@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.AmGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.IpCritAttach;
 import com.tiptech.tipqadatamodel.domain.IpGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -39,7 +40,7 @@ import org.hibernate.StatelessSession;
 
 @Repository(value = "AttachmentsDAO")
 @Transactional
-public class AttachmentsDAO {
+public class AttachmentsDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -489,5 +490,33 @@ public class AttachmentsDAO {
         }
 
         return responseDTO;
+    }
+    
+    private long getNextAttachId(String tableName, String businessUnit) {
+        return getNextId(tableName, businessUnit, "ATTACHMENT");
+    }
+    
+    public boolean insertEmailAttachment(long messageId, byte[] attachment, String fileName, String businessUnit){
+        boolean success = false;
+        ZNextId zNextIdEmailAttach = null;
+        zNextIdEmailAttach = getNext("G_EMAIL_ATTACH", businessUnit, "ATTACH_ID");
+        
+        StringBuilder sql = new StringBuilder(200);
+        sql.append("INSERT INTO G_EMAIL_ATTACH ");
+        sql.append(" (ATTACH_ID, MSG_ID, ATTACHMENT, BUSINESS_UNIT, FILENAME) ");
+        sql.append(" values (:ATTACH_ID, :MSG_ID, :ATTACHMENT, :BUSINESS_UNIT, :FILENAME)");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("ATTACH_ID", zNextIdEmailAttach.getNextId());
+        query.setParameter("MSG_ID", messageId);
+        query.setParameter("ATTACHMENT", attachment);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("FILENAME", fileName);
+        int rowCount = query.executeUpdate();
+        if (rowCount == 1) {
+            success = true;
+        }
+        return success;
     }
 }

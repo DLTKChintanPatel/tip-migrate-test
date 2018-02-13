@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.PoDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.RatingFilterDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAddressDTO;
@@ -94,6 +95,9 @@ public class SupplierPerformanceReportService {
     @Autowired
     MemoService memoService;
     
+    @Autowired
+    EmailService emailService;
+    
     public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto ,int startYear, int startMonth, int endYear, int endMonth, boolean bySiteCode, List<String> businessUnits) throws IOException{
         JasperPrint jasperPrint = null;
         List<SupplierRatingDTO> subReport1Data =  getLetterDistributionData(req, supplierInfo, startYear, startMonth, endYear, endMonth, bySiteCode);   
@@ -148,13 +152,29 @@ public class SupplierPerformanceReportService {
         return jasperPrint;
     }
     
+    /**
+     * Convert only one report to pdf stream
+     */
+    public boolean exportToPdf(JasperPrint jasperPrint, ReportResponseDTO response, String outPutFileName) throws JRException{
+        boolean success = false;
+        long start = System.currentTimeMillis();
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        JasperExportManager.exportReportToPdfStream(jasperPrint, outputStream);         
+        System.err.println("PDF creation time : " + (System.currentTimeMillis() - start));
+        byte[] report = outputStream.toByteArray();
+        response.setAttachment(report);
+        response.setFilename(outPutFileName);
+        logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
+        return success;
+    }
+    
+    /**
+     * Convert multiple report to pdf stream
+     */
     public boolean exportToPdf(List<JasperPrint> jasperPrintList, ReportResponseDTO response, String outPutFileName) throws JRException{
         boolean success = false;
         long start = System.currentTimeMillis();
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        
-//        JasperExportManager.exportReportToPdfStream(jasperPrint, outputStream);
-        
         JRPdfExporter exporter = new JRPdfExporter();	
         exporter.setExporterInput(SimpleExporterInput.getInstance(jasperPrintList));
         exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
@@ -163,31 +183,23 @@ public class SupplierPerformanceReportService {
         exporter.setConfiguration(configuration);
         exporter.exportReport();
         System.err.println("PDF creation time : " + (System.currentTimeMillis() - start));
-                
         byte[] report = outputStream.toByteArray();
         response.setAttachment(report);
-        response.setFilename("Supplier Performance Report.pdf");
+        response.setFilename(outPutFileName);
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
         return success;
     }
     
-    public ReportResponseDTO gererateSupplierPerformanceReport() throws JRException, IOException{
-        ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
+    public BaseDTO prepareLetterToSend(SupplierLetterDistributionRequestDTO request) throws JRException, IOException, Exception{
+        ReportResponseDTO reportResponse = getLetterDistribution(request, true);
         
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierPerformance"+File.separator+"compiled" + File.separator + "supplierPerformanceReport.jasper";
-        logger.info("Compiled report path: "+compiledReportFilePath);
-        
-        
-//        JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath);
-        
-//        if(jasperPrint != null){
-//            exportToPdf(jasperPrint, response);
-//        }
-        return response;
+        BaseDTO response = new BaseDTO();
+        response.setMessage(reportResponse.getMessage());
+        response.setMessageType(reportResponse.getMessageType());
+        return null;
     }
 
-    public ReportResponseDTO getLetterDistribution(SupplierLetterDistributionRequestDTO request) throws JRException, IOException {
+    public ReportResponseDTO getLetterDistribution(SupplierLetterDistributionRequestDTO request, boolean doSend) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         
@@ -234,14 +246,23 @@ public class SupplierPerformanceReportService {
                     if(jasperPrint != null){
                         reportList.add(jasperPrint);
                     }
+                    //Email report to SupplierAddressDTO.destinationEmail
+                    if(doSend && jasperPrint != null){
+                        exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
+                        String messageText = "Attached is your monthly supplier performance report.";
+                        String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
+                        emailService.writeEmailRecord(vendorOrSite.getSupplier(), "S", "SR", messageText, vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0, false, siteCode,vendorOrSite.getDestinationEmail() ,true, response.getAttachment(), response.getFilename());
+                    }
                 }
             }
         }
         if(reportList.isEmpty()){
             logger.info("Can not find any supplier based on your inputs.");
         }else{
-             //Todo email report to SupplierSearchDTO.destinationEmail
-            exportToPdf(reportList, response, "Supplier Performance Report.pdf");
+            if(!doSend){
+                //Download
+                exportToPdf(reportList, response, "Supplier Performance Report.pdf");
+            }
         } 
         return response;
     }
@@ -309,6 +330,7 @@ public class SupplierPerformanceReportService {
                 vendorList.get(i).setUseForPrinting(false);
             }else{
                 vendorList.get(i).setUseForPrinting(true);
+                vendorList.get(i).setDestinationEmail(supplierAddress.getDestinationEmail());
                 supplierAddress.setSiteCode(vendorList.get(i).getSiteCode());
                 reportDtoList.get(i).setSupplierDetails(supplierAddress.toString());
             }

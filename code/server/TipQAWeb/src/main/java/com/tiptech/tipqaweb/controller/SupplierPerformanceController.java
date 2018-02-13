@@ -252,12 +252,12 @@ public class SupplierPerformanceController {
             return response;
         }
     }
-    
-    @RequestMapping(value="/SupplierPerformance/getMonthlyReport", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadReport() {
+  
+    @RequestMapping(value = "/SupplierPerformance/getLetterDistribution", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadReport(@ModelAttribute SupplierLetterDistributionRequestDTO req) {
         try {
 
-            ReportResponseDTO attachment = supplierPerformanceReportService.gererateSupplierPerformanceReport();
+            ReportResponseDTO attachment = supplierPerformanceReportService.getLetterDistribution(req, false);
             
             byte[] contents = attachment.getAttachment();
             
@@ -280,29 +280,16 @@ public class SupplierPerformanceController {
         }
     }
     
-    @RequestMapping(value = "/SupplierPerformance/getLetterDistribution", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadReport(@ModelAttribute SupplierLetterDistributionRequestDTO req) {
+    @RequestMapping(value = "/SupplierPerformance/sendReport", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO sendReport(@RequestBody SupplierLetterDistributionRequestDTO req) {
+        BaseDTO response = new BaseDTO();
         try {
-
-            ReportResponseDTO attachment = supplierPerformanceReportService.getLetterDistribution(req);
-            
-            byte[] contents = attachment.getAttachment();
-            
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
+            response = supplierPerformanceReportService.prepareLetterToSend(req);
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentDispositionFormData("", "");
-            byte[] contents = new byte[0];
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-            //response.setMessage("Service failed due to unexpected exception.");
+            response = new BaseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
     }
