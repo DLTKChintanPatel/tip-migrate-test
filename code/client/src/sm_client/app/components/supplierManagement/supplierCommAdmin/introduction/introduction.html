@@ -1,98 +1,100 @@
-<div>
-    <div class="row form-inline">
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label class="pull-right">
-                        {{vm.vari[0].SHOW_TODAYS_DATE}}
-                        <input type="checkbox" id="showDate"  ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showTodaysDate" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
-                </label>
-            </div>
-
-            <div class="col-sm-5">
-                <input type="text" size="60" readonly='true' ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showTodaysDate == 'F'" class="form-control input-sm" id="todaysDate" value="{{vm.todaysDate | date:'yyyy-MM-dd'}}">
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label class="pull-right">
-                        {{vm.vari[0].SHOW_ATTENTION_LINE}}
-                        <input type="checkbox" id="showAttenLines"  ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showAttention" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+<div role="tabpanel" class="tab-pane" id="tab_introduction" style="margin-bottom: 10%">
+    <div class="white-bk">
+        <div class="row form-inline">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                            {{vm.vari[0].SHOW_TODAYS_DATE}}
+                            <input type="checkbox" id="showDate"  ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showTodaysDate" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                     </label>
+                </div>
+    
+                <div class="col-sm-5">
+                    <input type="text" size="60" readonly='true' ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showTodaysDate == 'F'" class="form-control input-sm" id="todaysDate" value="{{vm.todaysDate | date:'yyyy-MM-dd'}}">
+                </div>
             </div>
-
-            <div class="col-sm-5">
-                <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showAttention == 'F'" class="form-control input-sm" id="attenLines" ng-model="vm.introductionService.commAdminData.attention" ng-change="vm.updateField()">
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label class="pull-right">
-                        {{vm.vari[0].SHOW_SUBJECT_LINE}}
-                        <input type="checkbox" id="showSubjectLine" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showSubjectLine" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                            {{vm.vari[0].SHOW_ATTENTION_LINE}}
+                            <input type="checkbox" id="showAttenLines"  ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showAttention" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                         </label>
+                </div>
+    
+                <div class="col-sm-5">
+                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showAttention == 'F'" class="form-control input-sm" id="attenLines" ng-model="vm.introductionService.commAdminData.attention" ng-change="vm.updateField()">
+                </div>
             </div>
-
-            <div class="col-sm-5">
-                <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showSubjectLine == 'F'" class="form-control input-sm" id="subjectLines" ng-model="vm.introductionService.commAdminData.subjectLine" ng-change="vm.updateField()">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                            {{vm.vari[0].SHOW_SUBJECT_LINE}}
+                            <input type="checkbox" id="showSubjectLine" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showSubjectLine" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                            </label>
+                </div>
+    
+                <div class="col-sm-5">
+                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showSubjectLine == 'F'" class="form-control input-sm" id="subjectLines" ng-model="vm.introductionService.commAdminData.subjectLine" ng-change="vm.updateField()">
+                </div>
             </div>
-        </div>
-
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label class="pull-right">
-                        {{vm.vari[0].SHOW_SALUTATION}}
-                        <input type="checkbox" id="showSalutation" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showSalutation" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+    
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                            {{vm.vari[0].SHOW_SALUTATION}}
+                            <input type="checkbox" id="showSalutation" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showSalutation" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                        </label>
+                </div>
+    
+                <div class="col-sm-5">
+                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showSalutation == 'F'" class="form-control input-sm" id="salutation" ng-model="vm.introductionService.commAdminData.salutation" ng-change="vm.updateField()">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                            {{vm.vari[0].SHOW_REPORT_TITLE}}
+                            <input type="checkbox" id="showReportTitle" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showReportTitle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                     </label>
+                </div>
+    
+                <div class="col-sm-5">
+                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly ||vm.introductionService.commAdminData.showReportTitle == 'F'" class="form-control input-sm" id="reportTitle" ng-model="vm.introductionService.commAdminData.reportTitle" ng-change="vm.updateField()">
+                </div>
             </div>
-
-            <div class="col-sm-5">
-                <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showSalutation == 'F'" class="form-control input-sm" id="salutation" ng-model="vm.introductionService.commAdminData.salutation" ng-change="vm.updateField()">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                            {{vm.vari[0].SHOW_DATE_RANGE_LABEL}}
+                            <input type="checkbox" id="showDateRangeLbl" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showRangeLbl" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                        </label>
+                </div>
+    
+                <div class="col-sm-5">
+                    <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showRangeLbl == 'F'" class="form-control input-sm" id="dateRangeLbl" ng-model="vm.introductionService.commAdminData.rangeLbl" ng-change="vm.updateField()">
+                </div>
             </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label class="pull-right">
-                        {{vm.vari[0].SHOW_REPORT_TITLE}}
-                        <input type="checkbox" id="showReportTitle" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showReportTitle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
-                </label>
-            </div>
-
-            <div class="col-sm-5">
-                <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly ||vm.introductionService.commAdminData.showReportTitle == 'F'" class="form-control input-sm" id="reportTitle" ng-model="vm.introductionService.commAdminData.reportTitle" ng-change="vm.updateField()">
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label class="pull-right">
-                        {{vm.vari[0].SHOW_DATE_RANGE_LABEL}}
-                        <input type="checkbox" id="showDateRangeLbl" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showRangeLbl" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
-                    </label>
-            </div>
-
-            <div class="col-sm-5">
-                <input type="text" size="60" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showRangeLbl == 'F'" class="form-control input-sm" id="dateRangeLbl" ng-model="vm.introductionService.commAdminData.rangeLbl" ng-change="vm.updateField()">
-            </div>
-        </div>
-        <div class="col-sm-12">
-            <label>
-                <input type="checkbox" id="dispSupplierBefore" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showSupplierLbl" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
-                {{vm.vari[0].DISPLAY_LABEL_SUPPLIER_BEFORE}}
-            </label>
-        </div>
-        <div class="col-sm-12">
+            <div class="col-sm-12">
                 <label>
-                    <input type="checkbox" id="dispSupplierAddress" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showAddressLbl" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
-                    {{vm.vari[0].DISPLAY_LABEL_SUPP_ADDRESS}}
+                    <input type="checkbox" id="dispSupplierBefore" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showSupplierLbl" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                    {{vm.vari[0].DISPLAY_LABEL_SUPPLIER_BEFORE}}
                 </label>
             </div>
-        <div class="col-sm-12">
-            <label>
-            <input type="checkbox" id="showIntroText" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showIntroMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
-                {{vm.vari[0].SHOW_INTRODUCTION}}
-            </label>
-        </div>
-        <div class="col-sm-12 ">
-            <textarea id='introdText' ng-model="vm.introductionService.commAdminMemoData.introText" rows="12" cols="100" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showIntroMtsn == 'F'" ng-readonly="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showIntroMtsn == 'F'" ng-change="vm.updateIntroText()"></textarea>
+            <div class="col-sm-12">
+                    <label>
+                        <input type="checkbox" id="dispSupplierAddress" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showAddressLbl" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                        {{vm.vari[0].DISPLAY_LABEL_SUPP_ADDRESS}}
+                    </label>
+                </div>
+            <div class="col-sm-12">
+                <label>
+                <input type="checkbox" id="showIntroText" ng-disabled="vm.introductionService.isLetterReadOnly" ng-model="vm.introductionService.commAdminData.showIntroMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                    {{vm.vari[0].SHOW_INTRODUCTION}}
+                </label>
+            </div>
+            <div class="col-sm-12 ">
+                <textarea id='introdText' ng-model="vm.introductionService.commAdminMemoData.introText" rows="12" cols="100" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showIntroMtsn == 'F'" ng-readonly="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showIntroMtsn == 'F'" ng-change="vm.updateIntroText()"></textarea>
+            </div>
         </div>
     </div>
 </div>

@@ -118,21 +118,31 @@ class LetterDistributionController extends SupplierManagementController{
     sendRequestForReport(){
         let params = this.prepParamsForReport();
 
-        this.reportObj = this.letterDistributionService.getReport(params)
-        .then(data => {
-            $log.info('Received: ', data);
-            if (data.message) {
-                this.$state.go('error', { data: data.message });                    
-            }
-            this.reportObj = data.report;
-            $log.info('RESULTS: ', this.reportObj);
-        });
+        return this.letterDistributionService.sendReport(params)
+            .then(data => {
+                return data;
+            });
     }
 
     send(){
-        this.sendRequestForReport()
-        .then(//TODO
-        );
+        if(this.validateRequestData()){
+            this.sendRequestForReport()
+                .then(data => {
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            this.warningMessage = this.vari[0]['PERFORMANCE_REPORT_SENT'];
+                            angular.element('#warningMess').modal('show');
+                        }  
+                    }
+                );
+        }
     }
 
     downloadFile(newWindow){
@@ -176,12 +186,11 @@ class LetterDistributionController extends SupplierManagementController{
 
     clear(){
         this.reportObj = null;
-
-        this.month = "";
-        this.year = "";
+        this.month = (new Date()).getMonth() == 0? ((new Date()).getMonth()+1).toString() : ((new Date()).getMonth()).toString();
+        this.year = (new Date()).getFullYear();
         this.limitRating = false;
         this.includeMonth = false;
-        this.useSupplier = false;
+        this.useSupplier = true;
         this.setupType = this.letterSetupTypeList.length > 0 ? this.letterSetupTypeList[0] : "";
         this.siteCodeList = ['<ALL>'];
         this.siteCode = '<ALL>';
