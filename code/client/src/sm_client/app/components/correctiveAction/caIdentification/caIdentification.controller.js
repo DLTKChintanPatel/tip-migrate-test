@@ -768,20 +768,38 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.$state.go('app.auditprocess.auditresult', this.stateParams);
                         }
                         else{
-                            this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
-                            super.setHeaderInfo(this.caRecord, this.parentScope);
-                            this.caIdentificationData.caProcessCodes = data.caProcessCodes;
-                            this.caIdentificationData.caDefectLocation = data.caDefectLocation;
-                            this.caIdentificationData.caCode = data.caCode;
-                            this.caIdentificationData.caCauseCodes = data.caCauseCodes;
-                            this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
-                            this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
-                            this.caIdentificationData.caCategories = data.caCategories;
-                            this.eraseRedBorders();
-                            this.updateViews();
-
-                            this.caRecord.isCaViewOnly = false;
-                            this.domain.setSelectedListRow(this.caRecord);
+                            if(this.caRecord.casn){
+                                this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
+                                super.setHeaderInfo(this.caRecord, this.parentScope);
+                                this.caIdentificationData.caProcessCodes = data.caProcessCodes;
+                                this.caIdentificationData.caDefectLocation = data.caDefectLocation;
+                                this.caIdentificationData.caCode = data.caCode;
+                                this.caIdentificationData.caCauseCodes = data.caCauseCodes;
+                                this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
+                                this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
+                                this.caIdentificationData.caCategories = data.caCategories;
+                                this.eraseRedBorders();
+                                this.updateViews();
+                            }else{
+                                this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
+                                super.setHeaderInfo(this.caRecord, this.parentScope);
+                                this.caIdentificationData.caProcessCodes = data.caProcessCodes;
+                                this.caIdentificationData.caDefectLocation = data.caDefectLocation;
+                                this.caIdentificationData.caCode = data.caCode;
+                                this.caIdentificationData.caCauseCodes = data.caCauseCodes;
+                                this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
+                                this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
+                                this.caIdentificationData.caCategories = data.caCategories;
+                                this.eraseRedBorders();
+                                this.updateViews();
+                                
+                                let CaList = this.domain.getCaGridList();
+                                CaList.push(data.caRecord);
+                                this.domain.setCaGridList(CaList);
+                                this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length); 
+                                this.caRecord.isCaViewOnly = false;
+                                this.domain.setSelectedListRow(this.caRecord);
+                            }
 
                         }
                         // this.domain.setCAList(this.caListGridData);

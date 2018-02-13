@@ -158,7 +158,9 @@ class NcListController extends NonconformanceController {
             $log.info('onRowClick', e);
             if (e.key) {
                 var rowData = e.key;
+                
                 self.domain.setSelectedListRow(rowData);
+                self.changeSelectedRow()
                 super.setHeaderInfo(rowData, self.parentScope);
                 self.domain.setNcType({});
                 self.navigateToIdentificationTab(rowData);

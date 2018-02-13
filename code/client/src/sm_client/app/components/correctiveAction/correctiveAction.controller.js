@@ -193,7 +193,7 @@ class CorrectiveActionController extends ComponentController{
     //navigation
     prevRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCaRecordIndex > 0) {
-            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.unlockCa(this.domain.getSelectedListRow().casn);
             this.domain.currentCaRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
         }
@@ -201,7 +201,7 @@ class CorrectiveActionController extends ComponentController{
 
     nextRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCaRecordIndex < this.domain.currentGridResults.length - 1) {
-            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.unlockCa(this.domain.getSelectedListRow().casn);
             this.domain.currentCaRecordIndex++;
             this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
         }
@@ -210,7 +210,7 @@ class CorrectiveActionController extends ComponentController{
 
     firstRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.unlockCa(this.domain.getSelectedListRow().casn);
             this.domain.currentCaRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
         }
@@ -219,7 +219,7 @@ class CorrectiveActionController extends ComponentController{
 
     lastRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.unlockCa(this.domain.getSelectedListRow().casn);
             this.domain.currentCaRecordIndex = this.domain.currentGridResults.length - 1;
             this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
         };
