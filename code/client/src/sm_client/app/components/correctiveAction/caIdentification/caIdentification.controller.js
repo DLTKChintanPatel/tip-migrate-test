@@ -779,6 +779,10 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.caIdentificationData.caCategories = data.caCategories;
                             this.eraseRedBorders();
                             this.updateViews();
+
+                            this.caRecord.isCaViewOnly = false;
+                            this.domain.setSelectedListRow(this.caRecord);
+
                         }
                         // this.domain.setCAList(this.caListGridData);
                     }
