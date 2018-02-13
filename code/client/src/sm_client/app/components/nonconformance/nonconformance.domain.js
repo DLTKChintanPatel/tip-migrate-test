@@ -31,6 +31,7 @@ class NonconformanceDomain {
         this.setNcList({});
         this.setNcData({});
         this.ncType = {};
+        this.ncData = {};
         this.ncSerailMasterList = {}
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;

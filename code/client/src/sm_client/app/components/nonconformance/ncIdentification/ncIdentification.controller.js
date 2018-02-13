@@ -30,7 +30,8 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByLotDateHeatDisabled = false;
         this.isTraceByNoneDisabled = false;
         this.defaultContacts = [];
-        this.loadData();
+
+        this.loadData(this);
         
         $scope.$on('tip:logout', (event) => {
             $log.info("ncIdent tip:logout");
@@ -45,15 +46,26 @@ class NcIdentificationController extends NonconformanceController {
                 this.springlogout();
             }
         });
+
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+         });
     }
     
-    loadData() {
-        this.getNc(this.domain.getSelectedListRow()).then(data => {
-            this.domain.setNcData(data.data);
-            this.activate();
-            this.initUISortingOptions();
-            this.loadNcIdentificationData();
-        });
+    loadData(self) {
+        if ( !self.domain.getNcType() || !self.domain.getNcType().typeCode ) {
+        self.getNc(self.domain.getSelectedListRow()).then(data => {
+            self.domain.setNcData(data.data);
+            self.activate();
+            self.initUISortingOptions();
+            self.loadNcIdentificationData();
+            });
+        } else {
+            self.activate();
+            self.initUISortingOptions();
+            self.loadNcIdentificationData();
+        }
     }
 
      activate() {
