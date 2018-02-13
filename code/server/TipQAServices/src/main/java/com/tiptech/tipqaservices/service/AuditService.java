@@ -1875,6 +1875,7 @@ public class AuditService {
             }
             AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
             amRecord.setAuditStatus("S");
+            amRecord.setStartedBy(userInfo.getLoginId());
             amRecord.setWhoModified(userInfo.getLoginId());
             amRecord.setDateModified(dateUtils.getCurrentDBDate());
             amRecord.setRevision(amRecord.getRevision() + 1);
