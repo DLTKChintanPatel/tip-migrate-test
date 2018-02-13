@@ -195,7 +195,7 @@ class CorrectiveActionController extends ComponentController{
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCaRecordIndex > 0) {
             this.unlockCa(this.domain.getSelectedListRow.casn);
             this.domain.currentCaRecordIndex--;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope)
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
         }
     }
 
@@ -204,7 +204,6 @@ class CorrectiveActionController extends ComponentController{
             this.unlockCa(this.domain.getSelectedListRow.casn);
             this.domain.currentCaRecordIndex++;
             this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
-            
         }
 
     }
@@ -223,7 +222,7 @@ class CorrectiveActionController extends ComponentController{
             this.unlockCa(this.domain.getSelectedListRow.casn);
             this.domain.currentCaRecordIndex = this.domain.currentGridResults.length - 1;
             this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
-        }
+        };
     }
 
     setRecord(record, scope) {
@@ -253,6 +252,9 @@ class CorrectiveActionController extends ComponentController{
             if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isCaViewOnly == false){
                 canSave = true;
             }
+            if( this.Scope.canumber == "CA-NEW"  ){
+                canSave = true
+            }
         }
         return canSave;
     }
@@ -267,8 +269,8 @@ class CorrectiveActionController extends ComponentController{
     }
 
     cancelChanges() {
-        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
-            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
+        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
             this.scope.$broadcast('CA_RECORD_CHANGED');
         } else {
             this.domain.clear();
@@ -283,14 +285,11 @@ class CorrectiveActionController extends ComponentController{
         this.scope.$broadcast('CA_RECORD_SAVE');
     }
 
-    //delete
+    //no CA delete functionality
     canDeleteCA(){
         return false;
     }
 
-    deleteWarning(){
-        console.log("delete");
-    }
 
 
 
@@ -317,6 +316,7 @@ class CorrectiveActionController extends ComponentController{
         this.navigateToIdentification();
     }
 
+
     caTypeSelectOKClick() {
         $log.info('Submit CA type');
         let newCaRecord = {
@@ -340,11 +340,12 @@ class CorrectiveActionController extends ComponentController{
             this.domain.clear();
             this.domain.setCAList({});
             this.domain.setDomainData({});
-            this.domain.setSelectedListRow = null;
+            this.domain.setSelectedListRow(null);
             this.domain.setCaType(caType);
 
             this.navigateToIdentification();
         }
+        
     }
 
     getCaTypeListGrid() {
