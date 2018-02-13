@@ -842,6 +842,24 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     dataModified(){
+        if(this.ncRecord.ncPo == ""){
+            this.ncRecord.ncPn = "";
+            this.ncRecord.ncSummary = "";
+            this.ncRecord.ncRecNum = "";
+            this.ncRecord.ncSupPn = "";
+            this.ncRecord.ncPnDesc = "";
+            this.ncRecord.mfgPartNumber = "";
+            this.ncRecord.ncCommodity = "";
+            this.ncRecord.ncPnRev = "";
+            this.ncRecord.ncBuyer = "";
+            this.ncRecord.customerNumber = "";
+            this.ncRecord.ncDrawNum = "";
+            this.ncRecord.ncDrawRev = "";
+            this.ncRecord.mslLevel = "";
+            this.ncRecord.ncReferenceDoc = "";
+            this.ncRecord.ncModelNumber = "";
+            this.ncRecord.ncPartCriticality = "";
+        }
         if(this.ncRecord.ncsn){
             this.isNcUpdating = true;
         }
