@@ -34,6 +34,7 @@
             <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancelCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancelCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
     <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
