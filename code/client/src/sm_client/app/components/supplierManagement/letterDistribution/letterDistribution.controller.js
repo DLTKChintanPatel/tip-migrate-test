@@ -137,7 +137,7 @@ class LetterDistributionController extends SupplierManagementController{
                             }
                             angular.element('#warningMess').modal('show');
                         } else {
-                            this.warningMessage = "Report has been sent to email destination.";
+                            this.warningMessage = this.vari[0]['PERFORMANCE_REPORT_SENT'];
                             angular.element('#warningMess').modal('show');
                         }  
                     }
