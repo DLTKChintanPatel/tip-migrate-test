@@ -48,6 +48,17 @@ class CaIdentificationController extends CorrectiveActionController {
             self.saveData();
         });
 
+        $scope.$on('CA_RECORD_CREATE', function(event,arg){
+            self.lookUp = {};
+            self.caRecord = {};
+            self.caIdentificationData = self.domain.getDomainData();
+            self.caPwadmin = self.domain.getCaPwadmin() ? self.domain.getCaPwadmin() : self.caIdentificationData.caPwadmin;
+            self.caType = self.caIdentificationData.caTypes? self.caIdentificationData.caTypes: self.domain.getCaType();
+            self.initUISortingOptions();
+            self.loadCAIdentificationData();
+            
+        });
+       
         this.activate();
         this.initUISortingOptions();
         this.loadCAIdentificationData();
