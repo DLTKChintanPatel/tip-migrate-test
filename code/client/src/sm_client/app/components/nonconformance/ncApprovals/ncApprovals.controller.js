@@ -71,6 +71,25 @@ class NcApprovalsController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
             }
         }
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncClosure tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+         });
     }
 
     loadData(self) {
@@ -643,7 +662,6 @@ class NcApprovalsController extends NonconformanceController {
         return doLogout;
     }  
 
-<<<<<<< .mine
     getDefaultContacts() {
         let params = {
             "supplier": this.ncRecord.ncSupplier,
@@ -720,83 +738,5 @@ class NcApprovalsController extends NonconformanceController {
        super.setHeaderInfo(this.ncRecord, this.parentScope);
    }
 
-=======
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
->>>>>>> .theirs
 }
 export default NcApprovalsController;
