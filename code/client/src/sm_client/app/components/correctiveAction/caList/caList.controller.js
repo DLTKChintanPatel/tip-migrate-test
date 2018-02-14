@@ -16,9 +16,8 @@ class CaListController extends CorrectiveActionController {
         // this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caListgridCanEdit = false;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
+        this.firstLoad = true;
         this.caListGridData = [];
-        this.currentPageNumber = 0;
-        this.samePage = true;
 
 
         this.queryArg = {
@@ -103,11 +102,6 @@ class CaListController extends CorrectiveActionController {
         gridConfig['editing'] =  {
             mode: 'row'
         }
-        gridConfig['paging'] = {
-            pageSize: 10,
-            pageIndex: 0
-        }
-        
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,  
@@ -180,10 +174,13 @@ class CaListController extends CorrectiveActionController {
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self_.domain.setCurrentGridResults(items);
-                            if(this.samePage){
+                            if(!self_.firstLoad){
                                 self_.domain.currentCaRecordIndex = 0;
                              self_.setRecord((self_.domain.getCurrentGridResults()[self_.domain.currentCaRecordIndex]), self_.parentScope);
                               self.changeSelectedRow();
+                            }
+                            else{
+                                self_.firstLoad = false;
                             }
                         });
                     } 
@@ -361,13 +358,6 @@ class CaListController extends CorrectiveActionController {
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.caListGridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
-        if(this.currentPageNumber != this.domain.currentCaRecordIndex / 10){
-            this.samePage = false;
-        }else{
-            this.samePage = true;
-        }
-        dataGrid.pageIndex(Math.floor(this.domain.currentCaRecordIndex / 10));
-        this.currentPageNumber = Math.floor(this.domain.currentCaRecordIndex / 10);
     }
 }
 
