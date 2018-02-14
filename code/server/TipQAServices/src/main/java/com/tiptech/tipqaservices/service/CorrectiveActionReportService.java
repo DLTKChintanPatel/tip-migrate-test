@@ -120,7 +120,7 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caFollowupDataSource = new JRBeanCollectionDataSource(ncFollowupData);
            
         //CA Approval Data        
-        List<CaAppr> approvalRows = correctiveActionDAO.getCaApprovals(caRecord.getCasn(), caRecord.getBusinessUnit());
+        List<CaAppr> approvalRows = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
         fillApprovalData(approvalRows, approvalAttachments, caRecord);
         String approvalComments = (memoService.getMemoText(new MemoRequestDTO("CA", "A", caRecord.getApprovalMtsn()), caRecord.getBusinessUnit()).getText());
@@ -175,7 +175,7 @@ public class CorrectiveActionReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, caRecord.getCanumber()+"_"+"Ca Process Report.pdf");
+        reportService.exportToPdf(jasperPrint, response, caRecord.getCanumber()+"_"+"CA Process Report.pdf");
         
         return response;
     }
@@ -313,6 +313,7 @@ public class CorrectiveActionReportService {
     private void fillApprovalData(List<CaAppr> response, List<String> attachments, Correct caRecord) {
 //        attachments.add("test_attach.abc");
 //        attachments.add("abc.ext");
+           response.addAll(correctiveActionDAO.getCaApprovals(caRecord.getCasn(), caRecord.getBusinessUnit()));
         //Todo add attachments
      }
     

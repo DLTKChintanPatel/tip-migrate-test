@@ -256,7 +256,7 @@ public class SupplierMasterService {
         
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode(userInfo.getBusinessUnit());
         QueryOptionsDTO qop = queryService.processQuery(req.getQueryType(), req.getConditions());
-        if( StringUtils.isEmpty(userInfo.getRestrictSupplier()) ) {
+        if( StringUtils.isNotEmpty(userInfo.getRestrictSupplier()) ) {
                 List supList = userInfo.getSuppliers();
                 if( supList == null ) {
                     throw new IllegalStateException("ERROR: Supplier login setup is incorrect.");
