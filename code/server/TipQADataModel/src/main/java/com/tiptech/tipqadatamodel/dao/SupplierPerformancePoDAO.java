@@ -345,8 +345,8 @@ public class SupplierPerformancePoDAO {
         sql.append("    ) ");
         sql.append(") ");
         sql.append("where (SHIPMENT_QTY > 0) ");
-        sql.append("AND (PO_LINE_STATUS = 'O') ");
-        sql.append("AND (SHIPMENT_QTY > SR_LOT_QTY) ");
+        //sql.append("AND (PO_LINE_STATUS = 'O') ");
+        //sql.append("AND (SHIPMENT_QTY > SR_LOT_QTY) ");
                 
         // Now add limiting conditions to the Outer Select
         
