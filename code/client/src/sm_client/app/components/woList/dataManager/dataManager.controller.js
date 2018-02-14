@@ -125,7 +125,12 @@ class DataManagerController extends ComponentController {
         var isDisabled = !!this.addDataSet.dataSetName &&
                 !!this.addDataSet.dataSource &&
                 !!this.addDataSet.updateFrequency &&
+                !!this.addDataSet.aggregateFunction &&
                 (this.addDataSet.selectedColumns && this.addDataSet.selectedColumns.length) ? false: true;
+
+        if (!isDisabled && (this.addDataSet.aggregateFunction != "count")) {
+            isDisabled =  (this.addDataSet.aggregateColumn == 0);
+        }
 
         if (!isDisabled && this.addDataSet.updateFrequency === 'custom') {
             isDisabled = !!this.addDataSet.customFrequencyType &&
@@ -394,6 +399,7 @@ class DataManagerController extends ComponentController {
             self.addDataSet.selectedColumns = [];
             self.addDataSet.aggregateColumn = 0;
             self.addDataSet.aggregateFunction = '';
+            self.addAggregateColumns();
             return data;
         });
         var promise2 = this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then(function(data) {

@@ -17,6 +17,7 @@ class SourceInspectionDomain {
         this.siRecord = {};
         this.psPwadmin = {};
         this.ncType = {};
+        this.currentSiRecordIndex = 0;
         this.ncSerailMasterList = {}
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
