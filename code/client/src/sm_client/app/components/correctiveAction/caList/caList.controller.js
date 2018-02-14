@@ -202,6 +202,8 @@ class CaListController extends CorrectiveActionController {
                     this.$state.go('error', { data: data.message }); 
                 }else{
                     if(data){
+                        this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                        this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCaRecordIndex];
                         this.domain.setDomainData(data);
                         this.navigateToIdentificationTab(data.caResults);
                     }
