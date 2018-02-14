@@ -223,6 +223,7 @@ class NonconformanceController extends ComponentController {
     prevRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.unlockNc();
+            this.domain.setNcData({});
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
             this.scope.$broadcast('NC_RECORD_CHANGED');
@@ -232,6 +233,7 @@ class NonconformanceController extends ComponentController {
     nextRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.unlockNc();
+            this.domain.setNcData({});
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
             this.scope.$broadcast('NC_RECORD_CHANGED');
@@ -242,6 +244,7 @@ class NonconformanceController extends ComponentController {
     firstRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.unlockNc();
+            this.domain.setNcData({});
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
             this.scope.$broadcast('NC_RECORD_CHANGED');;
@@ -252,6 +255,7 @@ class NonconformanceController extends ComponentController {
     lastRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.unlockNc();
+            this.domain.setNcData({});
             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
             this.scope.$broadcast('NC_RECORD_CHANGED');
