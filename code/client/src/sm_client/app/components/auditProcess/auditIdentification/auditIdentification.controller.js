@@ -266,7 +266,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     updateLocationList(){
-        this.auditIdentificationData.amRecord.locationCodeList = this.domain.locationCodes;
+        this.auditIdentificationData.amRecord.locationCodeList  = this.domain.locationCodes;
     }
 
     updateFactoryCodeList(){
@@ -1042,6 +1042,7 @@ class AuditIdentificationController extends AuditProcessController {
             if(this.auditIdentificationData.amRecord.dateModified){
                 this.auditIdentificationData.amRecord.dateModified = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateModified);
             }
+            this.auditIdentificationData.amRecord.isAuditViewOnly = this.domain.auditIdentificationTabParams.isAuditViewOnly
 
             let params = {
                 amRecord: this.auditIdentificationData.amRecord,
