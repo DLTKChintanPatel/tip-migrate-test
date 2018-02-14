@@ -77,8 +77,8 @@ public class SchedulerService {
 
     // ToDo: We'll probably want to make the schedule run time configurable
     //  for customers, and give them a way of disabling it altogether
-    //  Set a 5 min cycle time for now
-    @Scheduled(fixedDelay = 60000)
+    //  Set a 10 min cycle time for now
+    @Scheduled(fixedDelay = 600000)
     public void scheduleDashboard() {
         LOGGER.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         if (ConnectionStats.USED_DATABASE != null) {
