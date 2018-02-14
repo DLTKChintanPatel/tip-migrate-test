@@ -452,7 +452,7 @@ public class SourceInspectionService {
         return response;
     }
 
-    private SiIdentificationResponseDTO getInspectionRecord(SiIdentificationResponseDTO response, SiIdentificationRequestDTO request, RiSetup riSetup) throws Exception {
+    public SiIdentificationResponseDTO getInspectionRecord(SiIdentificationResponseDTO response, SiIdentificationRequestDTO request, RiSetup riSetup) throws Exception {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         if (response.getPartGroup() == null || response.getCommRefNum() == null) {

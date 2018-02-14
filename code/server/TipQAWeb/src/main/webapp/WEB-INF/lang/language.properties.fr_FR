@@ -543,8 +543,8 @@ PIECES = \FR Pieces
 LOTS = \FR Lots
 QUALITY_WEIGHTING = \FR Quality Weighting
 DELIVERY_WINDOW = \FR Delivery Window
-ALLOWABLE_DAYS_EARLY = \FR Allowable days Early
-ALLOWABLE_LATE = \FR Allowable Late
+ALLOWABLE_DAYS_EARLY = \FR Allowable days early
+ALLOWABLE_LATE = \FR Allowable days late
 DAYS_EARLY_LATE = \FR Days(Early/Late)
 ENTER_PURCHASE_SEP_SEMI_S_O = \FR Enter Purchase Types separated with semicolon e.g. S;O
 
