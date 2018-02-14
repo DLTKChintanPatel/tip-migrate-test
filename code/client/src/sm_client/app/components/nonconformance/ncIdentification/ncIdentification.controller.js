@@ -24,6 +24,8 @@ class NcIdentificationController extends NonconformanceController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
+        this.setCanSave(true);
+        this.setCanCancel(true);
         this.isFromNcUIConfig = false;
         this.isNcViewOnly = false;
         this.isTraceBySerialDisabled = false;
@@ -1274,6 +1276,7 @@ class NcIdentificationController extends NonconformanceController {
                             this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
                         }
                         this.isSaveDisable = true;
+                        this.setCanSave(false);
                         this.ncRecord.ncPn = "";
                         this.ncRecord.ncPnDesc = "";
                         this.ncRecord.mfgPartNumber = "";
@@ -1294,6 +1297,7 @@ class NcIdentificationController extends NonconformanceController {
                         // $("#releaseNum").focus();
                     } else {
                         this.isSaveDisable = false;
+                        this.setCanSave(true);
                         this.ncRecord.ncPn = data.partNumber;
                         this.ncRecord.ncPnDesc = data.partDesc;
                         this.ncRecord.mfgPartNumber = data.mfgPartNumber;
