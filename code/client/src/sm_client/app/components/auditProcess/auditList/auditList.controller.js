@@ -20,8 +20,7 @@ class AuditListController extends AuditProcessController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.parent = AuditProcessController;
         this.auditListGridData = [];
-        this.currentPageNumber = 0;
-        this.samePage = true;
+        this.firstLoad = true;
 
         if (this.vari) {
             this.activate(self);
@@ -41,6 +40,10 @@ class AuditListController extends AuditProcessController {
             autoLoad: this.domain.getAuditList().length > 0? false: true,
             ctx: this
         };
+
+        if(this.internalUser && this.userData.suppliers.length == 0){
+            this.queryArg.autoLoad = false;
+        }
 
         if ( this.domain.lastQuery  && this.domain.getAuditList().length < 0) {
             this.queryArg.autoLoad = false;
@@ -122,8 +125,7 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['columnAutoWidth'] = true;
         this.gridConfig['wordWrapEnabled'] = true;
         this.gridConfig['paging'] = {
-            pageSize: 10,
-            pageIndex: 0
+            pageSize: 10
         }
         this.gridConfig['height'] = 500
         this.gridConfig['onRowClick'] = (e) => {
@@ -180,15 +182,16 @@ class AuditListController extends AuditProcessController {
                     .done(function (items) {
                         $log.info('My filtered datasource', items);
                         self_.domain.setCurrentGridResults(items);
-                        if(this.samePage){
+                        if(!self_.firstLoad){
                             self_.domain.currentAuditRecordIndex = 0;
                             self_.setRecord((self_.domain.getCurrentGridResults()[self_.domain.currentAuditRecordIndex]), self_.parentScope);
                             self.changeSelectedRow();
-                            this.samePage = true;
+                        }
+                        else{
+                            self_.firstLoad = false;
                         }
                     });
-                 
-            }
+                } 
         }   
 
         this.gridConfig['onKeyDown'] = (e) => {
@@ -272,14 +275,6 @@ class AuditListController extends AuditProcessController {
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
-        if(this.currentPageNumber != this.domain.currentAuditRecordIndex / 10){
-            this.samePage = false;
-        }else{
-            this.samePage = true;
-        }
-        dataGrid.pageIndex(Math.floor(this.domain.currentAuditRecordIndex / 10));
-        this.currentPageNumber = Math.floor(this.domain.currentAuditRecordIndex / 10);
-        
     }
 
 }

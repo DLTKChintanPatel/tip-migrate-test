@@ -13,11 +13,11 @@ class ncDispositionController extends NonconformanceController {
         this.name = 'ncDisposition'
         this.ncDispositionService = ncDispositionService;
         this.lookUp = {};
-        this.domain = nonconformancedomain;
-        this.ncData = this.domain.getNcData();
-        this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject?this.ncData.ncTypeObject:this.domain.getNcType();
-        this.userData = this.dataService.getUser().getUserData();
+        this.fromState = this.$state.previousState.url;
+        if ( this.fromState == "/nclist" ) {
+            this.directLoad = true;
+            this.loadData(this);
+        }
         this.standardDispoGridContainer = 'standardDispoGridContainer'
         this.serialAssignGridContainer = 'serialAssignGridContainer';
         this.traceGridContainer = 'traceGridContainer';
@@ -60,11 +60,39 @@ class ncDispositionController extends NonconformanceController {
                 this.springlogout();
             }
         });
+
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+         });
+         
         if(this.ncRecord && this.ncRecord.ncStatus=='WA'){
             this.warningMessage = this.vari[0].NC_AT_WA
             angular.element('#warningMess').modal('show');
         }
-        this.activate();
+        if ( !this.directLoad ) {
+            this.ncData = this.domain.getNcData();
+            this.ncRecord = this.ncData.ncRecord;
+            this.ncType = this.ncData.ncTypeObject?this.ncData.ncTypeObject:this.domain.getNcType();
+            if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
+                this.activate();
+            }
+            else{
+                this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
+                angular.element('#warningMess').modal('show');
+            }
+        }
+    }
+
+    loadData(self) {
+        self.getNc(self.domain.getSelectedListRow()).then(data => {
+            $log.info("getNc data: " + data);
+            self.domain.setNcData(data.data);
+            self.ncData = self.domain.getNcData();
+            self.ncRecord = self.ncData.ncRecord;
+            self.ncType = self.ncData.ncTypeObject?self.ncData.ncTypeObject:self.domain.getNcType();
+            self.activate();
+        });    
     }
 
     activate() {

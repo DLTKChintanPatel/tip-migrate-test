@@ -42,8 +42,8 @@ class ncDiscrepancyController extends NonconformanceController {
         this.assignGridData = [];
         
         if ( !this.directLoad ) {
-            self.ncIdentificationData = self.domain.getNcData();
-            self.ncRecord = self.ncIdentificationData.ncRecord;
+            this.ncIdentificationData = this.domain.getNcData();
+            this.ncRecord = this.ncIdentificationData.ncRecord;
             this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         }
         if(this.userData.restrictSupplier) {
