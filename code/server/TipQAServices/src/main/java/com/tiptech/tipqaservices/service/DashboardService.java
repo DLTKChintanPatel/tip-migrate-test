@@ -396,35 +396,37 @@ public class DashboardService {
         try {
             String clob = record.getDrilldownValue().getSubString(1, (int)record.getDrilldownValue().length());
             LOGGER.info("Clob : " + clob);
-            List<List<Object>> data = new ObjectMapper().readValue(clob, ArrayList.class);
-//            LOGGER.info(data);
+            Map<String, Object> chartData = new ObjectMapper().readValue(clob, HashMap.class);
+            String columnList = chartData.get("columnList").toString();
+            String values = chartData.get("values").toString();
 
-            QField field = queryDAO.getFieldByDBKey(record.getFieldName());
+// TODO: this is WIP, need to be completed. Need to fill response 
+//  DashboardDrillDownDTO with data extracted from G_DASHBOARD_VALUE_WEB correctly
+//  FYI - UX may need some work also..
 
-//            String fieldName = record.getFieldName().split("[.]")[1];
+            // Fill in response.setData() with Values
+            // Fill in response.setHeaders() with columnList
+            // Fill in response.SetDisplayKeys()
 
-            List<Map<String, Object>> entries = Lists.newArrayList();
-            for(List<Object> entry : data) {
-                Map<String, Object> dataMap = Maps.newHashMap();
-                dataMap.put(field.getDisplayKey(), entry.get(0));
-                dataMap.put("Count", entry.get(1));
-
-                entries.add(dataMap);
-            }
-
-            response.setData(entries);
-
-//            response.setData(data.entrySet()
-//                    .stream()
-//                    .map(entry -> Maps.newHashMap(record.getFieldName(), entry.getKey(), "Count", entry.getValue()))
-////                    .map(entry -> Lists.newArrayList(entry.getKey(), String.valueOf(entry.getValue())))
-//                    .collect(Collectors.toList()));
+// Old Code, prior to changes made to the data stored in G_DAHSBOARD_VALUE_WEB.DRILLDOWN_VALUE
 //
-            response.setHeaders(Lists.newArrayList(field.getDisplayKey(), "Count"));
-            response.setDisplayKeys(Lists.newArrayList(field.getDisplayKey(), "Count"));
+//            List<List<Object>> data = new ObjectMapper().readValue(clob, ArrayList.class);
+//            QField field = queryDAO.getFieldByDBKey(record.getFieldName());
+//            List<Map<String, Object>> entries = Lists.newArrayList();
+//            for(List<Object> entry : data) {
+//                Map<String, Object> dataMap = Maps.newHashMap();
+//                dataMap.put(field.getDisplayKey(), entry.get(0));
+//                dataMap.put("Count", entry.get(1));
+//
+//                entries.add(dataMap);
+//            }
+//
+//            response.setData(entries);
+//            response.setHeaders(Lists.newArrayList(field.getDisplayKey(), "Count"));
+//            response.setDisplayKeys(Lists.newArrayList(field.getDisplayKey(), "Count"));
 
         } catch (Exception e) {
-            LOGGER.error("Error ", e);
+            LOGGER.error("Error parsing chart clob ", e);
         }
         return response;
     }

@@ -7,12 +7,17 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
@@ -73,6 +78,31 @@ public class ReportService {
         response.setFilename(outPutFileName);
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
         return success;
+    }
+    
+    public void createLableValuePairForReport(ArrayList<LabelValuePairDTO> objectToFill, Object objectToPrint, HashMap<String,String> lablesToPrint, String screenPrefix) throws IllegalArgumentException, IllegalAccessException{
+        Object fieldValueObject;
+        List<Field> allFields = getAllFields(new ArrayList(), objectToPrint.getClass());
+        for (Field field : allFields){
+            String key = StringHelper.isNullorEmpty(screenPrefix)? field.getName() : screenPrefix+"."+field.getName();
+            if(lablesToPrint.containsKey(key)){
+                field.setAccessible(true);
+                fieldValueObject = field.get(objectToPrint);
+                if (fieldValueObject != null) {
+                   objectToFill.add(new LabelValuePairDTO(lablesToPrint.get(key), fieldValueObject.toString()));
+                } 
+                field.setAccessible(false);
+            }
+        }
+    }
+    
+    private static List<Field> getAllFields(List<Field> fields, Class<?> type) {
+        fields.addAll(Arrays.asList(type.getDeclaredFields()));
+ 
+        if (type.getSuperclass() != null) {
+            fields = getAllFields(fields, type.getSuperclass());
+        }
+        return fields;
     }
     
      public HashMap<String, String> getLabelsForReport(String filePath) throws FileNotFoundException, IOException{ 

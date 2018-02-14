@@ -524,6 +524,15 @@ public class CorrectiveActionDAO extends BaseDAO {
             throw e;
         }
     }
+    
+    public List<CaAging> getCaActionHistory(long casn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaAging.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("casn", casn));
+        List<CaAging> actionHistory = (List<CaAging>) cr.list();
+        return actionHistory;
+    }
 
     public Boolean insertCaAgingRecord(CaAging caAging){
         Transaction tx = null;

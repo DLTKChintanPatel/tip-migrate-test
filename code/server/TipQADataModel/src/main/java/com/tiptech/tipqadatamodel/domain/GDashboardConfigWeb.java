@@ -19,26 +19,30 @@ import javax.persistence.SequenceGenerator;
  */
 public class GDashboardConfigWeb implements Serializable {
 
-    long itemId;
-    String description;
-    long alertHigh;
-    long alertLow;
-    long alarmHigh;
-    long alarmLow;
-    String drillDownTable;
-    long gDashboardConfigWebPk;
-    Clob query;
-    String rStatus;
-    String whoModified;
-    Date dateModified;
-    String scheduleType;
-    String scheduleInterval;
-    String scheduleIntervalTime;
-    Date lastRunTime;
-    Date nextStartTime;
-    String aggregateFunction;
-    String aggregateColumn;
+    private long itemId;
+    private String description;
+    private long alertHigh;
+    private long alertLow;
+    private long alarmHigh;
+    private long alarmLow;
+    private String drillDownTable;
+    private long gDashboardConfigWebPk;
+    private Clob query;
+    private String rStatus;
+    private String whoModified;
+    private Date dateModified;
+    private String scheduleType;
+    private String scheduleInterval;
+    private String scheduleIntervalTime;
+    private Date lastRunTime;
+    private Date nextStartTime;
+    private String aggregateFunction;
+    private String aggregateColumn;
 
+    public GDashboardConfigWeb() {
+        super();
+    }
+    
     public long getItemId() {
         return itemId;
     }
