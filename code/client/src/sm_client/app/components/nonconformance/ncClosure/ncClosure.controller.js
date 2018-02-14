@@ -11,19 +11,18 @@ class ncClosureController extends NonconformanceController {
         this.name = 'ncClosure'
         this.ncClosureService = ncClosureService;
         this.lookUp = {};
-        this.domain = nonconformancedomain;
-        this.ncData = this.domain.getNcData();
-        this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject? this.ncData.ncTypeObject:this.domain.getNcType();
+        this.fromState = this.$state.previousState.url;
+        if ( this.fromState == "/nclist" ) {
+            this.directLoad = true;
+            this.loadData(this);
+        }
         this.parentScope = $scope.$parent.$parent.vm;
-        this.userData = this.dataService.getUser().getUserData();
         this.standardDispoGridContainer = 'standardDispoGridContainer'
         this.serialAssignGridContainer = 'serialAssignGridContainer';
         this.traceGridContainer = 'traceGridContainer';
         this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
         this.serialAssignGridData = [];
-        this.scope = {};
         this.location = $location;
         this.scope = {};
         this.ncLineItem = {};
@@ -53,7 +52,46 @@ class ncClosureController extends NonconformanceController {
                 this.springlogout();
             }
         });
-        this.activate()
+
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+         });
+
+        if ( !this.directLoad ) {
+            this.ncData = this.domain.getNcData();
+            this.ncRecord = this.ncData.ncRecord;
+            this.ncType = this.ncData.ncTypeObject?this.ncData.ncTypeObject:this.domain.getNcType();
+            if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
+                this.activate();
+            }
+            else{
+                this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
+                angular.element('#warningMess').modal('show');
+            }
+        }
+    }
+
+    loadData(self) {
+        this.dataReset();
+        self.getNc(self.domain.getSelectedListRow()).then(data => {
+            $log.info("getNc data: " + data);
+            self.domain.setNcData(data.data);
+            self.ncData = self.domain.getNcData();
+            self.ncRecord = self.ncData.ncRecord;
+            self.ncType = self.ncData.ncTypeObject?self.ncData.ncTypeObject:self.domain.getNcType();
+            self.activate();
+        });    
+    }
+
+    dataReset() {
+        this.ncLineItem = {};
+        this.ncLineItemOrig = {};
+        this.traceGridData = [];
+        this.assignGridData =[];
+        this.serialAssignGridData = [];
+        this.ncSerialMasterListBasedOnLetterForAssign = [];
+        this.ncSerialMasterListBasedOnLetterForTrace  = [];
     }
 
     activate() {
@@ -144,17 +182,15 @@ class ncClosureController extends NonconformanceController {
         if(this.domain.getIsStateFromNcUIConfig() == false && this.ncData && ((this.ncType.activateDis == 'F' && this.ncData.nclines) || (this.ncType.activateDis == 'T' && this.ncData.nclinesD))){
             if(this.ncType.activateDispositionManager == 'T'){
                 this.isTaskPlanEnable = false
-            }
-            else{
-                if(this.ncType.activateDis == 'F'){
+            } else {
+                if(this.ncType.activateDis == 'F') {
                     for(let i=0;i<this.ncData.nclines.length;i++){
                         if(this.ncData.nclines[i].detailTaskPlanReq == 'T'){
                             this.isTaskPlanEnable = true;
                             break;
                         }
                     }
-                }
-                else{
+                } else {
                     for(let i=0;i<this.ncData.nclinesD.length;i++){
                         if(this.ncData.nclinesD[i].detailTaskPlanReq == 'T'){
                             this.isTaskPlanEnable = true;
