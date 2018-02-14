@@ -126,7 +126,8 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['height'] = 500
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
-            self.domain.currentAuditRecordIndex = self.domain.auditResults.indexOf(e.data);
+            self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+            self.domain.setSelectedListRow(self.domain.currentAuditRecordIndex)
             this.navigateBasedOnStatus(e.data, this.fromState);
         }
         /*this.gridConfig['onInitialized'] = (e) =>{

@@ -239,12 +239,30 @@ class CorrectiveActionController extends ComponentController{
             }});
     }
 
-    allowNav() {
-        let allowNav = false;
-        if (this.domain.getCaGridList().length > 0) {
-            allowNav = true;
-        }
-        return allowNav;
+    allowFirst() {
+        let result = (this.domain.currentCaRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowPrev() {
+        let result = (this.domain.currentCaRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentCaRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    allowLast() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentCaRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
     }
 
     canSaveOrCancelCA() {

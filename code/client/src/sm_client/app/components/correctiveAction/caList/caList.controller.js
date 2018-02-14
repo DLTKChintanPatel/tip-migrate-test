@@ -68,7 +68,7 @@ class CaListController extends CorrectiveActionController {
         }        
         this.domain.setIsStateFromCaUIConfig(false);
         if(this.domain.getCaGridList().length > 0){
-            this.caListGridData = this.domain.getCurrentGridResults();
+            this.caListGridData = this.domain.getCaGridList();
             this.mapSource = new DevExpress.data.DataSource({
                 store: this.caListGridData,
                 paginate: false
@@ -202,6 +202,8 @@ class CaListController extends CorrectiveActionController {
                     this.$state.go('error', { data: data.message }); 
                 }else{
                     if(data){
+                        this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                        this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCaRecordIndex];
                         this.domain.setDomainData(data);
                         this.navigateToIdentificationTab(data.caResults);
                     }
