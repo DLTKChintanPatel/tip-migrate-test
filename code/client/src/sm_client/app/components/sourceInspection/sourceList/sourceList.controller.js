@@ -19,6 +19,10 @@ class SourceListController extends SourceInspectionController {
         this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         this.defaultContacts = [];
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.siListGridData,
+            paginate: false
+        });
         if (this.vari) {
             //    $log.info("this.vari", this.vari );
             this.sourceListGridConfig = this.listGridConfig(this.vari);
@@ -66,6 +70,10 @@ class SourceListController extends SourceInspectionController {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
+
+        $scope.$on('SI_RECORD_CHANGED', function(event,arg){
+            self.changeSelectedRow();
+         });
     }
 
     listGridConfig(){
@@ -95,6 +103,7 @@ class SourceListController extends SourceInspectionController {
                 if (!data.message || data.messageType === 'INFO') {  
                         this.domain.setDomainData(data);
                         this.siResultData = data;
+                        this.changeSelectedRow()
                         this.domain.setResultData(this.siResultData);
                         super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
                         this.navigateBasedOnStatus(e.data, this.fromState);            
@@ -109,25 +118,58 @@ class SourceListController extends SourceInspectionController {
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
-            var dataGrid = getGridInstance(this.sourceListGridContainer);
+            var dataGrid = getGridInstance(self.sourceListGridContainer);
+            let filter =  dataGrid.getCombinedFilter();
+            $log.info('filter', filter);
+            let sortOptions =  dataGrid.getDataSource().sort();
+
+            var lastSelectedRow = self.domain.getSelectedListRow();
             var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
+            if(keys.length == 0 && lastSelectedRow == null){
                 e.component.selectRowsByIndexes(0);
-                this.siRowData = e.component.getSelectedRowsData(0)[0];
-                if (this.siRowData) {                   
-                    let defer = this.getSiIdentification(this.siRowData, false);
+                self.siRowData = e.component.getSelectedRowsData(0)[0];
+                self.domain.setSelectedListRow(self.ncRowData);
+                if (self.siRowData) {                   
+                    let defer = self.getSiIdentification(self.siRowData, false);
                     defer.then(data => {
                         $log.info('Received Selected Row Data: ', data);
                         if (!data.message || data.messageType === 'INFO') {  
-                                this.domain.setDomainData(data);
-                                this.siResultData = data;
-                                this.domain.setResultData(this.siResultData);
-                                super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);               
+                            self.domain.setDomainData(data);
+                            self.siResultData = data;
+                            self.domain.setResultData(self.siResultData);
+                                super.setHeaderInfo(self.siResultData.riRecord, self.parentScope);               
                         }
                     });
                 }
-            }   
-        } 
+            } else if (lastSelectedRow){
+                let idx = e.component.getRowIndexByKey(lastSelectedRow);
+                e.component.selectRowsByIndexes(idx);
+                super.setHeaderInfo(lastSelectedRow, self.parentScope);               
+         
+            } 
+
+            self.mapSource.filter(filter ? filter: null);
+            self.mapSource.sort(sortOptions ? sortOptions:null);
+
+            self.domain.setCurrentGridResults(self.mapSource.store()._array);
+
+            let self_ = this;
+            if (filter || sortOptions){
+                self_.mapSource.load()
+                .done(function (items) {
+                    $log.info('My filtered datasource', items);
+                    self_.domain.setCurrentGridResults(items);
+                    if(!self_.firstLoad){
+                        self_.domain.currentRecordIndex = 0;
+                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
+                        self_.changeSelectedRow();
+                    }
+                    else{
+                        self_.firstLoad = false;
+                    }
+                });
+            } 
+        }
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.sourceListGridContainer, this.sourceListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {
@@ -171,6 +213,12 @@ class SourceListController extends SourceInspectionController {
                     this.domain.setSIList(this.siListGridData);
                 }
                 this.siUserAuth = this.domain.getSIAuth();
+                this.mapSource = new DevExpress.data.DataSource({
+                    store: this.siListGridData,
+                    paginate: false
+                });
+                this.domain.currentRecordIndex = 0;
+                this.firstLoad = true;
                 $log.info('RESULTS: ', this.siListGridData, this.riPwadmin);
             });
     }
@@ -183,7 +231,9 @@ class SourceListController extends SourceInspectionController {
 
     //**Get all the data to Initiate SI and store into domain for use in another tabs*/
     getSiIdentification(rowData, lockRecord){
-        return this.sourceListService.getSiIdentificationData(rowData, lockRecord); 
+        if ( rowData ) {
+        return this.sourceListService.getSiIdentificationData(rowData, lockRecord);
+        } 
     }
 
     createSI(){
@@ -562,6 +612,12 @@ class SourceListController extends SourceInspectionController {
     poNumberFindFormGridClickOK(selectedRow){
         angular.element('#poNumberQuery').modal('hide');
         this.poNumber = selectedRow[0].poNumber;
+    }
+
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.sourceListGridContainer);
+        dataGrid.selectRowsByIndexes(dataGrid.getRowIndexByKey(this.domain.selectedListRow));
+        //dataGrid.selectRows(this.domain.selectedListRow, false);
     }
 
     /** Convert all string date into javascript object to display in UI*/
