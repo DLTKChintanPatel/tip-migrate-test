@@ -317,7 +317,7 @@ class NonconformanceController extends ComponentController {
     validateRequestData() {
         let isValid = true;
         //Todo
-        if(!this.ncsn){
+        if(!this.ncsn && !this.userData.businessUnit){
             $log.info("Select Nonconformance before continuing.");
             isValid= false
         }
@@ -357,7 +357,7 @@ class NonconformanceController extends ComponentController {
     prepParamsForReport(){
         let params = {};
         params.ncsn = this.ncsn;
-        params.businessUnit = this.businessUnit;
+        params.businessUnit = this.userData.businessUnit;
         return params;
     }
 
