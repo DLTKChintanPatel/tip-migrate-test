@@ -142,7 +142,6 @@ import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.codehaus.plexus.util.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -268,11 +267,12 @@ public class AuditService {
         MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
         response.setObjCommentText(memoResponse.getText());
         AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), businessUnits);
-        response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
-        response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
-        response.setProcCodeTabVisible("T".equals(amTypeRecord.getShowTabProcessCode()));
-        response.setPartNumTabVisible("T".equals(amTypeRecord.getShowTabPartNumber()));
-        
+        if (amTypeRecord != null) {
+            response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
+            response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
+            response.setProcCodeTabVisible("T".equals(amTypeRecord.getShowTabProcessCode()));
+            response.setPartNumTabVisible("T".equals(amTypeRecord.getShowTabPartNumber()));
+        }
         if(response.getPartGroupTabVisible()){
             List<AmAuditToPgrpTabDTO> pgrpTabDataList = null;
             List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(req.getAmSn(), req.getBusinessUnit());

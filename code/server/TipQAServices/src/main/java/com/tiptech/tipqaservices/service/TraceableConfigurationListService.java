@@ -118,7 +118,7 @@ public class TraceableConfigurationListService {
             respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
             respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());
             respDTO.setUseDevHistRecsOnly(snSetup.getUseDevHistRecsOnly());  //JPC 5/3/16 ID#32538  
-            respDTO.setdeviceApprSkillLevel(snSetup.getdeviceApprSkillLevel());//bk 6/16/2016 ID#32839//
+            respDTO.setdeviceApprSkillLevel(snSetup.getDeviceApprSkillLevel());//bk 6/16/2016 ID#32839//
             respDTO.setAllowDupLl(snSetup.getAllowDupLl());  //JPC 8/2/16 ID#32909
         }
         List<GSkillsToEmp> gSkillsToEmpList
