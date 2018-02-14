@@ -15,6 +15,8 @@ class SourceListController extends SourceInspectionController {
         this.sourceListService = sourceListService;
         this.sourceListGridContainer = 'sourceListGridContainer';
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
+        this.currentPageNumber = 0;
+        this.samePage = true;
         this.queryButton = false;
         this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -83,6 +85,10 @@ class SourceListController extends SourceInspectionController {
         gridConfig['editing'] =  {
             mode: 'row'
         }
+        gridConfig['paging'] = {
+            pageSize: 10,
+            pageIndex: 0
+        }
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
             'editing.allowUpdating': false,  
@@ -100,10 +106,12 @@ class SourceListController extends SourceInspectionController {
             let defer = this.getSiIdentification(e.data, true);
             defer.then(data => {
                 $log.info('Received Selected Row Data: ', data);
-                if (!data.message || data.messageType === 'INFO') {  
+                if (!data.message || data.messageType === 'INFO') {
+                        this.domain.currentSiRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                        this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSiRecordIndex];  
                         this.domain.setDomainData(data);
                         this.siResultData = data;
-                        this.changeSelectedRow()
+                        this.changeSelectedRow();
                         this.domain.setResultData(this.siResultData);
                         super.setHeaderInfo(this.siResultData.riRecord, this.parentScope);
                         this.navigateBasedOnStatus(e.data, this.fromState);            
@@ -159,13 +167,10 @@ class SourceListController extends SourceInspectionController {
                 .done(function (items) {
                     $log.info('My filtered datasource', items);
                     self_.domain.setCurrentGridResults(items);
-                    if(!self_.firstLoad){
-                        self_.domain.currentRecordIndex = 0;
-                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
+                    if(this.samePage){
+                        self_.domain.currentSiRecordIndex = 0;
+                        self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentSiRecordIndex]), self.parentScope);
                         self_.changeSelectedRow();
-                    }
-                    else{
-                        self_.firstLoad = false;
                     }
                 });
             } 
@@ -197,6 +202,7 @@ class SourceListController extends SourceInspectionController {
 
 
     loadSIListGrid(params) {
+        this.domain.currentSiRecordIndex = 0;
         this.domain.lastQuery = params;
         this.dataService.querySIList(params)
             .then(data => {
@@ -217,7 +223,6 @@ class SourceListController extends SourceInspectionController {
                     store: this.siListGridData,
                     paginate: false
                 });
-                this.domain.currentRecordIndex = 0;
                 this.firstLoad = true;
                 $log.info('RESULTS: ', this.siListGridData, this.riPwadmin);
             });
@@ -616,8 +621,15 @@ class SourceListController extends SourceInspectionController {
 
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.sourceListGridContainer);
-        dataGrid.selectRowsByIndexes(dataGrid.getRowIndexByKey(this.domain.selectedListRow));
-        //dataGrid.selectRows(this.domain.selectedListRow, false);
+        dataGrid.selectRows(this.domain.selectedListRow, false);
+        //dataGrid.selectRowsByIndexes(dataGrid.getRowIndexByKey(this.domain.selectedListRow));
+        if(this.currentPageNumber != this.domain.currentSiRecordIndex / 10){
+            this.samePage = false;
+        }else{
+            this.samePage = true;
+        }
+        dataGrid.pageIndex(Math.floor(this.domain.currentSiRecordIndex / 10));
+        this.currentPageNumber = Math.floor(this.domain.currentSiRecordIndex / 10);
     }
 
     /** Convert all string date into javascript object to display in UI*/
