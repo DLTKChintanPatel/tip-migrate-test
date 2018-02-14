@@ -235,7 +235,8 @@ class CorrectiveActionController extends ComponentController{
             if (!data.message || data.messageType === 'INFO') {
                 this.domain.setDomainData(data); 
                 this.scope.$broadcast('CA_RECORD_CHANGED');
-            }});
+            }
+        console.log("breakPoint")});
     }
 
     allowNav() {
