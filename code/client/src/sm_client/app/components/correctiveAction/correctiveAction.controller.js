@@ -343,9 +343,14 @@ class CorrectiveActionController extends ComponentController{
             this.domain.setSelectedListRow(null);
             this.domain.setCaType(caType);
 
-            this.navigateToIdentification();
+            this.navigateToIdentificationCreate();
         }
         
+    }
+
+    navigateToIdentificationCreate() {
+        this.$state.go('app.correctiveaction.caidentification', {});
+        this.scope.$broadcast('CA_RECORD_CREATE');
     }
 
     getCaTypeListGrid() {
@@ -440,7 +445,7 @@ class CorrectiveActionController extends ComponentController{
 
     prepParamsForReport(){
         let params = {};
-        params.casn = 84;
+        params.casn = 286;
         params.businessUnit = 'ORA';
         return params;
     }

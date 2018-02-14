@@ -160,7 +160,7 @@ class NcListController extends NonconformanceController {
                 var rowData = e.key;
                 
                 self.domain.setSelectedListRow(rowData);
-                self.changeSelectedRow()
+                self.changeSelectedRow();
                 super.setHeaderInfo(rowData, self.parentScope);
                 self.domain.setNcType({});
                 self.navigateToIdentificationTab(rowData);
@@ -324,7 +324,9 @@ class NcListController extends NonconformanceController {
 
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.ncListGridContainer);
-        dataGrid.selectRowsByIndexes(dataGrid.getRowIndexByKey(this.domain.selectedListRow));
+        let idx = dataGrid.getRowIndexByKey(this.domain.selectedListRow);
+        this.domain.currentRecordIndex = idx;
+        dataGrid.selectRowsByIndexes(idx);
         //dataGrid.selectRows(this.domain.selectedListRow, false);
     }
 

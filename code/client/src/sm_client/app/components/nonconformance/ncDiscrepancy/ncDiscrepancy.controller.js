@@ -10,17 +10,14 @@ class ncDiscrepancyController extends NonconformanceController {
     constructor(ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
         super('ncDiscrepancy', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.name = 'ncDiscrepancy';
+        this.domain = nonconformancedomain;
         this.ncDiscrepancyService = ncDiscrepancyService;
         this.fromState = this.$state.previousState.url;
-        if(this.fromState == "/sourcenccriteriaselect"){
-            let ncData = this.dataService.getNcData();
-            this.domain.setNcData(ncData);
+        if ( this.fromState == "/nclist" ) {
+            this.directLoad = true;
+            this.loadData(this);
         }
         this.lookUp = {};
-        this.domain = nonconformancedomain;
-        this.ncIdentificationData = this.domain.getNcData();
-        this.ncRecord = this.ncIdentificationData.ncRecord;
-        this.userData = this.dataService.getUser().getUserData();
         this.standardDispoGridContainer = 'standardDispoGridContainer'
         this.serialAssignGridContainer = 'serialAssignGridContainer';
         this.traceGridContainer = 'traceGridContainer';
@@ -40,11 +37,15 @@ class ncDiscrepancyController extends NonconformanceController {
         this.isFromNcUIConfig = false;
         this.creatingNC = false;
         this.userClikedOkayForNcDescWarning =[]
-        this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         this.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
-
+        
+        if ( !this.directLoad ) {
+            self.ncIdentificationData = self.domain.getNcData();
+            self.ncRecord = self.ncIdentificationData.ncRecord;
+            this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
+        }
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
@@ -62,13 +63,35 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         });
 
-        if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
-            this.activate();
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+         });
+
+        if ( !this.directLoad ) {
+            if((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
+                self.activate();
+            } else {
+                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
+                angular.element('#warningMess').modal('show');
+            }
         }
-        else{
-            this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
-            angular.element('#warningMess').modal('show');
-        }
+    }
+
+    loadData(self) {
+        self.getNc(self.domain.getSelectedListRow()).then(data => {
+            self.domain.setNcData(data.data);
+            self.ncIdentificationData = self.domain.getNcData();
+            self.ncRecord = self.ncIdentificationData.ncRecord;
+            self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
+            if((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
+                self.activate();
+            }
+            else{
+                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
+                angular.element('#warningMess').modal('show');
+            }
+        });    
     }
 
     clickOkWarnModal(){
