@@ -61,19 +61,19 @@ class SourceInspectionController extends ComponentController{
 
     
     allowFirst() {
-        let result = (this.domain.currentRecordIndex > 0 ? true : false);
+        let result = (this.domain.currentSiRecordIndex > 0 ? true : false);
         return result;
     }
 
     allowPrev() {
-        let result = (this.domain.currentRecordIndex > 0 ? true : false);
+        let result = (this.domain.currentSiRecordIndex > 0 ? true : false);
         return result;
     }
 
     allowNext() {
         let result = false;
         if ( this.domain.currentGridResults ) {
-            result =  (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+            result =  (this.domain.currentSiRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
         } 
         return result;
     }
@@ -81,25 +81,25 @@ class SourceInspectionController extends ComponentController{
     allowLast() {
         let result = false;
         if ( this.domain.currentGridResults ) {
-            result =  (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+            result =  (this.domain.currentSiRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
         } 
         return result;
     }
 
     prevRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSiRecordIndex > 0) {
             //this.unlockNc();
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.domain.currentSiRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this.Scope);
             this.scope.$broadcast('SI_RECORD_CHANGED');
         }
     }
 
     nextRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSiRecordIndex < this.domain.currentGridResults.length - 1) {
             //this.unlockNc();
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.domain.currentSiRecordIndex++;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this.Scope);
             this.scope.$broadcast('SI_RECORD_CHANGED');
         }
 
@@ -108,8 +108,8 @@ class SourceInspectionController extends ComponentController{
     firstRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             //this.unlockNc();
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.domain.currentSiRecordIndex = 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this.Scope);
             this.scope.$broadcast('SI_RECORD_CHANGED');;
         }
 
@@ -118,8 +118,8 @@ class SourceInspectionController extends ComponentController{
     lastRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             //this.unlockNc();
-            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.domain.currentSiRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this.Scope);
             this.scope.$broadcast('SI_RECORD_CHANGED');
         }
     }

@@ -9,15 +9,10 @@ class NcApprovalsController extends NonconformanceController {
     constructor(ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
         super('ncApprovals', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.location =  $location;
+        this.fromState = $stateParams.fromState;
         this.ncApprovalsService = ncApprovalsService;
         this.ncApprovalsGridContainer = 'ncApprovalsGridContainer';
         this.ncApprovalsGridData = [];
-        this.fromState = this.$state.previousState.url;
-        if ( this.fromState == "/nclist" ) {
-            this.directLoad = true;
-            this.loadData(this);
-        }
-        
         this.curruntRevision = "";
         this.viewOnly = true;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -76,26 +71,6 @@ class NcApprovalsController extends NonconformanceController {
                 angular.element('#warningMess').modal('show');
             }
         }
-
-        $scope.$on('tip:logout', (event) => {
-            $log.info("ncApprovals tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
-        
-        let self = this;
-        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
-            self.loadData(self);
-            });
-        
     }
 
     loadData(self) {
@@ -668,6 +643,7 @@ class NcApprovalsController extends NonconformanceController {
         return doLogout;
     }  
 
+<<<<<<< .mine
     getDefaultContacts() {
         let params = {
             "supplier": this.ncRecord.ncSupplier,
@@ -744,5 +720,83 @@ class NcApprovalsController extends NonconformanceController {
        super.setHeaderInfo(this.ncRecord, this.parentScope);
    }
 
+=======
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+>>>>>>> .theirs
 }
 export default NcApprovalsController;

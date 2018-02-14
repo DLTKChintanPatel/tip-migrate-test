@@ -41,6 +41,10 @@ class AuditListController extends AuditProcessController {
             ctx: this
         };
 
+        if(this.internalUser && this.userData.suppliers.length == 0){
+            this.queryArg.autoLoad = false;
+        }
+
         if ( this.domain.lastQuery  && this.domain.getAuditList().length < 0) {
             this.queryArg.autoLoad = false;
             this.refreshData();
