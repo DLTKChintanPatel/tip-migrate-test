@@ -396,23 +396,22 @@ public class DashboardService {
         try {
             String clob = record.getDrilldownValue().getSubString(1, (int)record.getDrilldownValue().length());
             LOGGER.info("Clob : " + clob);
-            List<List<Object>> data = new ObjectMapper().readValue(clob, ArrayList.class);
-//            LOGGER.info(data);
+            Map<String, Object> chartData = new ObjectMapper().readValue(clob, HashMap.class);
+            String columnList = chartData.get("columnList").toString();
+            String values = chartData.get("values").toString();
+                        
+            Map<String, Object> data = new ObjectMapper().readValue(values, HashMap.class);
 
-            QField field = queryDAO.getFieldByDBKey(record.getFieldName());
-
-//            String fieldName = record.getFieldName().split("[.]")[1];
-
-            List<Map<String, Object>> entries = Lists.newArrayList();
-            for(List<Object> entry : data) {
-                Map<String, Object> dataMap = Maps.newHashMap();
-                dataMap.put(field.getDisplayKey(), entry.get(0));
-                dataMap.put("Count", entry.get(1));
-
-                entries.add(dataMap);
-            }
-
-            response.setData(entries);
+//            QField field = record.getFieldName());
+//            List<Map<String, Object>> entries = Lists.newArrayList();
+//            for(Object entry : data) {
+//                Map<String, Object> dataMap = Maps.newHashMap();
+////                dataMap.put(field.getDisplayKey(), entry.get(0));
+////                dataMap.put("Count", entry.get(1));
+//                entries.add(dataMap);
+//            }
+//
+//            response.setData(entries);
 
 //            response.setData(data.entrySet()
 //                    .stream()
@@ -420,11 +419,11 @@ public class DashboardService {
 ////                    .map(entry -> Lists.newArrayList(entry.getKey(), String.valueOf(entry.getValue())))
 //                    .collect(Collectors.toList()));
 //
-            response.setHeaders(Lists.newArrayList(field.getDisplayKey(), "Count"));
-            response.setDisplayKeys(Lists.newArrayList(field.getDisplayKey(), "Count"));
+//            response.setHeaders(Lists.newArrayList(field.getDisplayKey(), "Count"));
+//            response.setDisplayKeys(Lists.newArrayList(field.getDisplayKey(), "Count"));
 
         } catch (Exception e) {
-            LOGGER.error("Error ", e);
+            LOGGER.error("Error parsing chart clob ", e);
         }
         return response;
     }
