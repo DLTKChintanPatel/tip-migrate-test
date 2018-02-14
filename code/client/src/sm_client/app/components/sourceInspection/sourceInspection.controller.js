@@ -184,6 +184,10 @@ class SourceInspectionController extends ComponentController{
     validateRequestData() {
         let isValid = true;
         //Todo
+        if(!this.risn){
+            $log.info("Select Source Inspection before continue.");
+            isValid= false
+        }
         return isValid;
     }
 
