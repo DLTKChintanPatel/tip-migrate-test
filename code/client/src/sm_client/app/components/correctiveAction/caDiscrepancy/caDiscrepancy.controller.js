@@ -1074,8 +1074,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.warningMessage = '';
         let caType = this.caIdentificationData.caTypes;
         for (let i = 0; i < this.caDiscrepancyData.calineD.length; i++) {
-            //if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caDiscrepancyData.calineD[i].containMtsn)){
-            if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caLineItem.containmentText)){
+            if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caDiscrepancyData.calineD[i].containMtsn)){
+            // if(this.lookUpUIElementById["containmentText"].isRequired && this.isZeroNullOrEmpty(this.caLineItem.containmentText)){
                 this.warningMessage = this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter;
             }
             else if(this.lookUpUIElementById["riskAssessmentLevel"].isRequired && this.isZeroNullOrEmpty(this.caDiscrepancyData.calineD[i].riskAssessmentLevel)){
