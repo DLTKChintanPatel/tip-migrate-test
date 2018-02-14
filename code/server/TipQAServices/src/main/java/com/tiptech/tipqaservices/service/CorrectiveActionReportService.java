@@ -120,7 +120,7 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caFollowupDataSource = new JRBeanCollectionDataSource(ncFollowupData);
            
         //CA Approval Data        
-        List<CaAppr> approvalRows = correctiveActionDAO.getCaApprovals(caRecord.getCasn(), caRecord.getBusinessUnit());
+        List<CaAppr> approvalRows = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
         fillApprovalData(approvalRows, approvalAttachments, caRecord);
         String approvalComments = (memoService.getMemoText(new MemoRequestDTO("CA", "A", caRecord.getApprovalMtsn()), caRecord.getBusinessUnit()).getText());
@@ -313,6 +313,7 @@ public class CorrectiveActionReportService {
     private void fillApprovalData(List<CaAppr> response, List<String> attachments, Correct caRecord) {
 //        attachments.add("test_attach.abc");
 //        attachments.add("abc.ext");
+           response.addAll(correctiveActionDAO.getCaApprovals(caRecord.getCasn(), caRecord.getBusinessUnit()));
         //Todo add attachments
      }
     

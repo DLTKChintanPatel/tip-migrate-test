@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
@@ -1269,6 +1270,15 @@ public class NonconformanceDAO extends BaseDAO {
         cr.addOrder(Order.asc("asmntOrder"));
         List<NcAppr> ncApprovals = (List<NcAppr>) cr.list();
         return ncApprovals;
+    }
+    
+    public List<NcAging> getNcActionHistory(long ncsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcAging.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        List<NcAging> actionHistory = (List<NcAging>) cr.list();
+        return actionHistory;
     }
 }
 
