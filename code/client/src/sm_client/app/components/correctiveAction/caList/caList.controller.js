@@ -68,7 +68,7 @@ class CaListController extends CorrectiveActionController {
         }        
         this.domain.setIsStateFromCaUIConfig(false);
         if(this.domain.getCaGridList().length > 0){
-            this.caListGridData = this.domain.getCurrentGridResults();
+            this.caListGridData = this.domain.getCaGridList();
             this.mapSource = new DevExpress.data.DataSource({
                 store: this.caListGridData,
                 paginate: false
