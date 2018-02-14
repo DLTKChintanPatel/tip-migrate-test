@@ -74,6 +74,18 @@ class NcApprovalsController extends NonconformanceController {
     this.activate();
     
     }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+         });
+    }
 
     loadData(self) {
         self.getNc(self.domain.getSelectedListRow()).then(data => {
