@@ -6,6 +6,7 @@ class SourceInspectionController extends ComponentController{
     constructor(name, dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout){
         super(name, dataService, $state, $q, $scope);
         this.domain = sourceinspectiondomain;
+        this.siscope = $scope;
         this.Scope = $scope.vm;
        // this.siInspection = siInspection;        
         this.$stateParams = $stateParams;
@@ -14,7 +15,15 @@ class SourceInspectionController extends ComponentController{
         this.vari = this.dataService.returnLanguage(); 
         if (!this.vari){
             this.initLanguage($timeout);
-        }         
+        }
+        this.createFlag = false;
+        this.deleteFlag = false;
+        this.saveFlag = false;
+        this.cancelFlag = false;
+        this.createHide = false;
+        this.deleteHide = false;
+        this.saveHide = false;
+        this.cancelHide = false;         
         this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG',function(event,arg){
             this.vari = this.dataService.returnLanguage();
@@ -77,66 +86,82 @@ class SourceInspectionController extends ComponentController{
 
     prevRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.unlockNc();
+            //this.unlockNc();
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
-            this.scope.$broadcast('NC_RECORD_CHANGED');
+            this.scope.$broadcast('SI_RECORD_CHANGED');
         }
     }
 
     nextRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
-            this.unlockNc();
+            //this.unlockNc();
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
-            this.scope.$broadcast('NC_RECORD_CHANGED');
+            this.scope.$broadcast('SI_RECORD_CHANGED');
         }
 
     }
 
     firstRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.unlockNc();
+            //this.unlockNc();
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
-            this.scope.$broadcast('NC_RECORD_CHANGED');;
+            this.scope.$broadcast('SI_RECORD_CHANGED');;
         }
 
     }
 
     lastRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.unlockNc();
+            //this.unlockNc();
             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
-            this.scope.$broadcast('NC_RECORD_CHANGED');
+            this.scope.$broadcast('SI_RECORD_CHANGED');
         }
     }
 
     hideCreate() {
-        return false;
+        return this.createHide;
     }
     hideDelete() {
-        return false;
+        return this.deleteHide;
     }
     hideSave() {
-        return false;
+        return this.saveHide;
     }
     hideCancel() {
-        return false;
+        return this.cancelHide;
     }
 
     canCreate() {
-        return false;
+        var result = (this.createFlag ? true : false);
+        return result;
+    }
+    setCanCreate(val) {
+        this.createFlag = val;
     }
     canDelete() {
-        return false;
+        var result = (this.deleteFlag ? true : false);
+        return result;
+    }
+    setCanDelete(val) {
+        this.deleteFlag = val;
     }
     canSave() {
-        return false;
+        var result = (this.saveFlag ? true : false);
+        return result;
+    }
+    setCanSave(val) {
+        this.saveFlag = val;
     }
     canCancel() {
-        return false;
+        var result = (this.cancelFlag ? true : false);
+        return result;
+    }
+    setCanCancel(val) {
+        this.cancelFlag = val;
     }
 
     setRecord(record, scope) {
