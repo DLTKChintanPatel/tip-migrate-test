@@ -30,6 +30,24 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
+        
+        if ( !this.directLoad ) {
+            this.ncIdentificationData = this.domain.getNcData();
+            this.ncRecord = this.ncIdentificationData.ncRecord;
+            if(this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }    
+            this.ncPwadmin = this.ncIdentificationData.ncPwadminObject
+            this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
+            if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
+                this.activate();
+            }
+            else{
+                this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
+                angular.element('#warningMess').modal('show');
+            }
+        }
+
         $scope.$on('tip:logout', (event) => {
             $log.info("ncCauseCorrective tip:logout");
             this.removeOrAddListeners(false);
@@ -44,6 +62,22 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
         });
         this.activate();
+    }
+
+    loadData(self) {
+        self.getNc(self.domain.getSelectedListRow()).then(data => {
+            $log.info("getNc data: " + data);
+            self.domain.setNcData(data.data);
+            self.ncIdentificationData = self.domain.getNcData();
+            self.ncRecord = self.ncIdentificationData.ncRecord;
+            if(self.userData.restrictSupplier) {
+                self.getDefaultContacts();
+            }   
+            self.ncPwadmin = self.ncIdentificationData.ncPwadminObject
+            self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
+            self.activate();
+            $log.info("loadData");
+        });    
     }
 
     activate() {
@@ -693,7 +727,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord  && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == "V" || this.ncRecord.ncStatus != 'WCA' || this.ncIdentificationData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == "V" || this.ncRecord.ncStatus != 'WCA' || this.ncIdentificationData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }

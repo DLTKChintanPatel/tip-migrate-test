@@ -37,9 +37,6 @@ class ncClosureController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData =[];
 
-        if(this.userData.restrictSupplier) {
-            this.getDefaultContacts();
-        }
         $scope.$on('tip:logout', (event) => {
             $log.info("ncClosure tip:logout");
             this.removeOrAddListeners(false);
@@ -725,7 +722,7 @@ class ncClosureController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }

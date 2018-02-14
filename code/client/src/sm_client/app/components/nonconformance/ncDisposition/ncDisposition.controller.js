@@ -41,9 +41,6 @@ class ncDispositionController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData =[];
 
-        if(this.userData.restrictSupplier) {
-            this.getDefaultContacts();
-        }
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
         // }
@@ -1344,7 +1341,7 @@ class ncDispositionController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier ){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }
@@ -1368,7 +1365,7 @@ class ncDispositionController extends NonconformanceController {
                     // }
 
 
-                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId ) {
                         this.setScreenViewOnly();
                     }
                 }
