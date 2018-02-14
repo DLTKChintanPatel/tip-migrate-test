@@ -63,6 +63,9 @@ class NcApprovalsController extends NonconformanceController {
             this.ncIdentificationData = this.domain.getNcData();
             this.ncPwadmin = this.ncIdentificationData.ncPwadminObject;
             this.ncRecord = this.ncIdentificationData.ncRecord;
+            if(this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }
             this.ncIdentificationData.descriptionText= "";
             this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
             if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
@@ -101,6 +104,9 @@ class NcApprovalsController extends NonconformanceController {
             self.domain.setNcData(data.data);
             self.ncIdentificationData = self.domain.getNcData();
             self.ncRecord = self.ncIdentificationData.ncRecord;
+            if(self.userData.restrictSupplier) {
+                self.getDefaultContacts();
+            }
             self.ncPwadmin = self.ncIdentificationData.ncPwadminObject
             self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
             self.activate();
@@ -661,6 +667,27 @@ class NcApprovalsController extends NonconformanceController {
         }
         return doLogout;
     }  
+
+    getDefaultContacts() {
+        let params = {
+            "supplier": this.ncRecord.ncSupplier,
+            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode)? 'N/A' : this.ncRecord.siteCode,
+            "businessUnit": this.ncRecord.businessUnit
+        }
+        this.dataService.getSupplierDefaultContacts(params).then(data =>{
+            if (data.data.message){
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                angular.element('#warningMess').modal('show');
+            } else {
+                if ( data.data.contactList.length > 0 ) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if ( data.data.contactList[1] ) {
+                        this.defaultContacts[1] = data.data.contactList[1];
+                    }
+                }
+            }
+        });
+    }
 
     reassignNcPrompt(){
         if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
