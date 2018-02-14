@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
+import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
@@ -28,10 +29,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -115,6 +113,7 @@ public class NonconformanceReportService {
            
         //NC Approval Data        
         List<NcAppr> approvalRows = nonconformanceDAO.getNcApprovals(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+        String approvalComments = (memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncRecord.getApprovalMtsn())? 0 : ncRecord.getApprovalMtsn()), ncRecord.getBusinessUnit()).getText());
         List<String> approvalAttachments = new ArrayList<>();
         fillApprovalData(approvalRows, approvalAttachments, ncRecord);
         JRBeanCollectionDataSource ncApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
@@ -144,9 +143,9 @@ public class NonconformanceReportService {
         parameters.put("ncNumber", ncRecord.getNcnumber());
         parameters.put("revision", String.valueOf(ncRecord.getRevision()));
         parameters.put("assignedTo", ncRecord.getNcWhoResp());
-        parameters.put("assignedToName", "Niraj Patel");
+//        parameters.put("assignedToName", "Niraj Patel");
         parameters.put("initiatedBy", ncRecord.getNcInspector());
-        parameters.put("initiatedByName", "Niraj Patel");
+//        parameters.put("initiatedByName", "Niraj Patel");
         parameters.put("status", ncRecord.getNcStatus());
         parameters.put("businessUnit", ncRecord.getBusinessUnit());
         parameters.put("ncQty", ncRecord.getNcQtyNc());
@@ -155,11 +154,11 @@ public class NonconformanceReportService {
         parameters.put("ncIdentificationDataSource", ncIdentificationDataSource);
         parameters.put("ncCreatePredispDataSource", ncCreatePredispDataSource);
         parameters.put("ncDispositionDataSource", ncDispositionDataSource);
-//        //Multiple ncApprovalData
-//        parameters.put("ncApprovalsDataSource", ncApprovalDataSource);
-//        parameters.put("ncApprovalComments", "Everything looks good");
-//        parameters.put("ncApprovalAttachments", approvalAttachments);
-//        //
+        //Multiple ncApprovalData
+        parameters.put("ncApprovalsDataSource", ncApprovalDataSource);
+        parameters.put("ncApprovalComments", approvalComments);
+        parameters.put("ncApprovalAttachments", approvalAttachments);
+        //
         parameters.put("ncCauseCaDataSource", ncCauseCaDataSource);
         parameters.put("ncClosureDataSource", ncClosureDataSource);
         parameters.put("ncActionHistoryDataSource", ncActionHistoryDataSource);
@@ -214,10 +213,18 @@ public class NonconformanceReportService {
             NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
             ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
             reportService.createLableValuePairForReport(letterContent1, ncLine, reportLabels, "discrepancy");
-            letter.setLetterContents1(letterContent1);
-
-            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", ncLine.getNclineMtsn()), ncLine.getBusinessUnit()).getText());
-            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("NC", "A", ncLine.getInvestigationMtsn()), ncLine.getBusinessUnit()).getText());
+            letter.setLetterContents(letterContent1);
+            letter.setLetter(ncLine.getNcLetter());
+            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLine.getNclineMtsn())? 0 : ncLine.getNclineMtsn()), ncLine.getBusinessUnit()).getText());
+            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLine.getInvestigationMtsn())? 0 : ncLine.getInvestigationMtsn()), ncLine.getBusinessUnit()).getText());
+            List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialMasterFromNcSerialCreate(ncRecord.getNcsn(), ncLine.getNcLetter(), ncLine.getBusinessUnit(), true);
+            
+            //Create list for traceable items
+            List<String> traceableItems = new ArrayList<>();
+            for(NcSerialMaster searialItem : ncSerialMasterList){
+                traceableItems.add(searialItem.getSn());
+            }
+            letter.setTraceableItems(traceableItems);
             //Todo attachments
             createPreDispData.add(letter);
         }
@@ -229,17 +236,17 @@ public class NonconformanceReportService {
             NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
             ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
             reportService.createLableValuePairForReport(letterContent1, ncLineC, reportLabels, "cca");
-            letter.setLetterContents1(letterContent1);
-
-            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", ncLineC.getCauseMtsn()), ncLineC.getBusinessUnit()).getText());
-            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("NC", "A", ncLineC.getCorrectMtsn()), ncLineC.getBusinessUnit()).getText());
+            letter.setLetterContents(letterContent1);
+            letter.setLetter(ncLineC.getNcLetter());
+            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineC.getCauseMtsn())? 0 : ncLineC.getCauseMtsn()), ncLineC.getBusinessUnit()).getText());
+            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineC.getCorrectMtsn())? 0 : ncLineC.getCorrectMtsn()), ncLineC.getBusinessUnit()).getText());
             //Todo attachments
             createPreDispData.add(letter);
         }
      }
      
      private void fillApprovalData(List<NcAppr> approvalRows, List<String> attachments, Nonconform ncRecord){
-         
+         //Todo attachments
      }
      
      private void fillDispositionData(ArrayList<NcCreatePreDispReportDTO> dispositionData, Nonconform ncRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException {
@@ -248,10 +255,18 @@ public class NonconformanceReportService {
             NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
             ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
             reportService.createLableValuePairForReport(letterContent1, ncLineD, reportLabels, "disposition");
-            letter.setLetterContents1(letterContent1);
-
-            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", ncLineD.getDispMtsn()), ncLineD.getBusinessUnit()).getText());
-            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("NC", "A", ncLineD.getInvestigationMtsn()), ncLineD.getBusinessUnit()).getText());
+            letter.setLetterContents(letterContent1);
+            letter.setLetter(ncLineD.getNcLetter());
+            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineD.getDispMtsn())? 0 : ncLineD.getDispMtsn()), ncLineD.getBusinessUnit()).getText());
+            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineD.getInvestigationMtsn())? 0 : ncLineD.getInvestigationMtsn()), ncLineD.getBusinessUnit()).getText());
+            List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(ncRecord.getNcsn(), ncLineD.getNcLetter(), ncLineD.getBusinessUnit(), true, ncLineD.getLineNumber());
+            
+            //Create list for traceable items
+            List<String> traceableItems = new ArrayList<>();
+            for(NcSerialMaster searialItem : ncSerialMasterList){
+                traceableItems.add(searialItem.getSn());
+            }
+            letter.setTraceableItems(traceableItems);
             //Todo attachments
             dispositionData.add(letter);
         }
@@ -264,9 +279,9 @@ public class NonconformanceReportService {
             NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
             ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
             reportService.createLableValuePairForReport(letterContent1, nclineCls, reportLabels, "closure");
-            letter.setLetterContents1(letterContent1);
-
-            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", nclineCls.getCloseMtsn()), nclineCls.getBusinessUnit()).getText());
+            letter.setLetterContents(letterContent1);
+            letter.setLetter(nclineCls.getNcLetter());
+            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(nclineCls.getCloseMtsn())? 0 : nclineCls.getCloseMtsn()), nclineCls.getBusinessUnit()).getText());
             //Todo attachments
             closureData.add(letter);
         }
@@ -278,8 +293,8 @@ public class NonconformanceReportService {
         for(NcTaskPlan ncTaskPlan : ncTaskPlansFromDb){
             NcTaskPlanReportDTO row = new NcTaskPlanReportDTO();
             BeanUtils.copyProperties(ncTaskPlan, row);
-            row.setTaskPlanText(memoService.getMemoText(new MemoRequestDTO("NC", "A", ncTaskPlan.getTaskPlanMtsn()), ncRecord.getBusinessUnit()).getText());
-            row.setResultsText(memoService.getMemoText(new MemoRequestDTO("NC", "A", ncTaskPlan.getResultMtsn()), ncRecord.getBusinessUnit()).getText());
+            row.setTaskPlanText(memoService.getMemoText(new MemoRequestDTO("NC", "A",isNull(ncTaskPlan.getTaskPlanMtsn())? 0 : ncTaskPlan.getTaskPlanMtsn()), ncRecord.getBusinessUnit()).getText());
+            row.setResultsText(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncTaskPlan.getResultMtsn())? 0 : ncTaskPlan.getResultMtsn()), ncRecord.getBusinessUnit()).getText());
             //Todo attachments
             //row.setInstructionAttachmentsNames(attachments);
             //row.setResultsAttachmentsNames(attachments);

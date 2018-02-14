@@ -20,7 +20,6 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanReportDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -30,12 +29,11 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -123,7 +121,7 @@ public class CorrectiveActionReportService {
         List<CaAppr> approvalRows = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
         fillApprovalData(approvalRows, approvalAttachments, caRecord);
-        String approvalComments = (memoService.getMemoText(new MemoRequestDTO("CA", "A", caRecord.getApprovalMtsn()), caRecord.getBusinessUnit()).getText());
+        String approvalComments = (memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getApprovalMtsn())? 0 : caRecord.getApprovalMtsn()), caRecord.getBusinessUnit()).getText());
         JRBeanCollectionDataSource caApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
         
         //CA Closure Data        
@@ -208,6 +206,8 @@ public class CorrectiveActionReportService {
         List<CalineD> calineD = calineDDAO.getCalineDForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
         for(CalineD caLetter : calineD){
             CaProcessReportDTO letter = new CaProcessReportDTO();
+            letter.setLetter(caLetter.getCaLetter());
+            
             ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
             reportService.createLableValuePairForReport(letterContent1, caLetter, reportLabels, "discrepancy");
             
@@ -224,10 +224,10 @@ public class CorrectiveActionReportService {
             letter.setLetterContents2(letterContent2);
             letter.setLetterContents3(letterContent3);
             letter.setLetterContents4(letterContent4);
-            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", caLetter.getDiscrepMtsn()), caRecord.getBusinessUnit()).getText());
-            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("CA", "A", caLetter.getEraMtsn()), caRecord.getBusinessUnit()).getText());
-            letter.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", caLetter.getContainMtsn()), caRecord.getBusinessUnit()).getText());
-            letter.setDescriptionText4(memoService.getMemoText(new MemoRequestDTO("CA", "A", caLetter.getRiskMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getDiscrepMtsn())? 0 : caLetter.getDiscrepMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getEraMtsn())? 0 : caLetter.getEraMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getContainMtsn())? 0 : caLetter.getContainMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText4(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getRiskMtsn())? 0 : caLetter.getRiskMtsn()), caRecord.getBusinessUnit()).getText());
             //Todo attachments
             response.add(letter);
         }
@@ -244,6 +244,7 @@ public class CorrectiveActionReportService {
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
         for(CalineCaCo caLetter : calineCaCo){
             CaProcessReportDTO letter = new CaProcessReportDTO();
+            letter.setLetter(caLetter.getCaLetter());
             ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
             reportService.createLableValuePairForReport(letterContent1, caLetter, reportLabels, "cca");
             
@@ -256,9 +257,9 @@ public class CorrectiveActionReportService {
             letter.setLetterContents1(letterContent1);
             letter.setLetterContents2(letterContent2);
             letter.setLetterContents3(letterContent3);
-            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("CA", "A", caLetter.getCauseMtsn()), caRecord.getBusinessUnit()).getText());
-            letter.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", caLetter.getCorrectMtsn()), caRecord.getBusinessUnit()).getText());
-            letter.setDescriptionText4(memoService.getMemoText(new MemoRequestDTO("CA", "A", caLetter.getPreventMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCauseMtsn())? 0 : caLetter.getCauseMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCorrectMtsn())? 0 : caLetter.getCorrectMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText4(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getPreventMtsn())? 0 : caLetter.getPreventMtsn()), caRecord.getBusinessUnit()).getText());
             //Todo attachments
             response.add(letter);
         }
@@ -279,8 +280,8 @@ public class CorrectiveActionReportService {
         followupData.setLetterContents1(section1);
         followupData.setLetterContents2(section2);
         followupData.setLetterContents3(section3);
-        followupData.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", caRecord.getFollowupMtsn()), caRecord.getBusinessUnit()).getText());
-        followupData.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", caRecord.getEffectMtsn()), caRecord.getBusinessUnit()).getText());
+        followupData.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getFollowupMtsn())? 0 : caRecord.getFollowupMtsn()), caRecord.getBusinessUnit()).getText());
+        followupData.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getEffectMtsn())? 0 : caRecord.getEffectMtsn()), caRecord.getBusinessUnit()).getText());
             
         //TODO attachment
         //followupData.setAttachmentNames1(attachments);    
@@ -293,6 +294,7 @@ public class CorrectiveActionReportService {
         List<CalineCls> caClosure = calineClsDAO.getCaClosureForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
         for(CalineCls caLetter : caClosure){
             CaProcessReportDTO letter = new CaProcessReportDTO();
+            letter.setLetter(caLetter.getCaLetter());
             ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
             reportService.createLableValuePairForReport(letterContent1, caLetter, reportLabels, "closure");
             
@@ -301,7 +303,7 @@ public class CorrectiveActionReportService {
             
             letter.setLetterContents1(letterContent1);
             letter.setLetterContents2(letterContent2);
-            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", caLetter.getClosureMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getClosureMtsn())? 0 : caLetter.getClosureMtsn()), caRecord.getBusinessUnit()).getText());
             //Todo attachments
             //letter.setAttachmentNames1(attachments);
             response.add(letter);
@@ -326,8 +328,8 @@ public class CorrectiveActionReportService {
         for(CaTaskPlan caTaskPlan : getCaTaskPlans){
             CaTaskPlanReportDTO row = new CaTaskPlanReportDTO();
             BeanUtils.copyProperties(caTaskPlan, row);
-            row.setTaskPlanText(memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getTaskPlanMtsn()), caRecord.getBusinessUnit()).getText());
-            row.setFollowUpText(memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getFollowupMtsn()), caRecord.getBusinessUnit()).getText());
+            row.setTaskPlanText(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getTaskPlanMtsn())? 0 : caTaskPlan.getTaskPlanMtsn()), caRecord.getBusinessUnit()).getText());
+            row.setFollowUpText(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getFollowupMtsn())? 0 : caTaskPlan.getFollowupMtsn()), caRecord.getBusinessUnit()).getText());
             //Todo attachments
             //row.setTaskPlanAttachmentNames(attachments);
             //row.setFollowUpAttachmentsNames(attachments);

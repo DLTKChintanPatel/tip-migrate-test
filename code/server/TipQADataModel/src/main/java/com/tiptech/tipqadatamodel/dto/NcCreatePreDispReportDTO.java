@@ -13,11 +13,12 @@ import java.util.List;
  */
 public class NcCreatePreDispReportDTO {
     private String letter;
-    private List<LabelValuePairDTO> letterContents1;
+    private List<LabelValuePairDTO> letterContents;
     private String descriptionText1;
     private String descriptionText2;
     private List<String> attachmentNames1;
     private List<String> attachmentNames2;
+    private List<String> traceableItems;
 
     public String getLetter() {
         return letter;
@@ -27,12 +28,20 @@ public class NcCreatePreDispReportDTO {
         this.letter = letter;
     }
 
-    public List<LabelValuePairDTO> getLetterContents1() {
-        return letterContents1;
+    public List<LabelValuePairDTO> getLetterContents() {
+        return letterContents;
     }
 
-    public void setLetterContents1(List<LabelValuePairDTO> letterContents1) {
-        this.letterContents1 = letterContents1;
+    public void setLetterContents(List<LabelValuePairDTO> letterContents) {
+        this.letterContents = letterContents;
+    }
+
+    public List<String> getTraceableItems() {
+        return traceableItems;
+    }
+
+    public void setTraceableItems(List<String> traceableItems) {
+        this.traceableItems = traceableItems;
     }
 
     public String getDescriptionText1() {
