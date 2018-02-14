@@ -143,12 +143,30 @@ class AuditProcessController extends ComponentController {
         return allowScheduling;
     }
 
-    allowNav() {
-        let allowNav = false;
-        if (this.domain.getAuditList().length > 0) {
-            allowNav = true;
-        }
-        return allowNav;
+    allowFirst() {
+        let result = (this.domain.currentAuditRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowPrev() {
+        let result = (this.domain.currentAuditRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    allowLast() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentAuditRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
     }
 
     saveChanges(){
