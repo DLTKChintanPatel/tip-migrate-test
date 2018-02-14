@@ -10,10 +10,13 @@ import java.util.List;
 
 /**
  *
- * @author pkk
+ * @author rjw
+ *   based off of Query.java, with the extra aggregate properties needed for Dashboard
  */
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class GDashboardConfigWebQuery {
+   
     private List<QueryCriteria> conditions;
     private List<Long> columns;    
     //TODO remove this after changes in dashboard frontend to 'columns'
@@ -21,6 +24,7 @@ public class GDashboardConfigWebQuery {
     private String queryType;
     private String aggregateFunction;
     private String aggregateColumn;
+    private String aggregate;
     
     public GDashboardConfigWebQuery() {}
     
@@ -74,6 +78,14 @@ public class GDashboardConfigWebQuery {
 
     public void setAggregateColumn(String aggregateColumn) {
         this.aggregateColumn = aggregateColumn;
+    }
+
+    public String getAggregate() {
+        return aggregate;
+    }
+
+    public void setAggregate(String aggregate) {
+        this.aggregate = aggregate;
     }
     
 }
