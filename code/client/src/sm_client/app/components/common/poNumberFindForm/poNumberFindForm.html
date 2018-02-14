@@ -64,7 +64,7 @@
                             <label >{{vm.lang.SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplier" />
+                            <input ng-disabled="vm.userData.restrictSupplier" type="text" class="form-control input-sm " ng-model="vm.findForm.supplier" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

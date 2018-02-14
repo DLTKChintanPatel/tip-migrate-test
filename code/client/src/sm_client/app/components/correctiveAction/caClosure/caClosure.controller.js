@@ -487,7 +487,8 @@ class CaClosureController extends CorrectiveActionController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.caDomainData.caResults = data.caRecord;
-                    this.$state.go('app.correctiveaction.caclosure', {}, {reload: true});
+                    this.caRecord = data.caRecord;
+                    super.setHeaderInfo(this.caDomainData.caResults, this.parentScope);
                 }
         });
     }

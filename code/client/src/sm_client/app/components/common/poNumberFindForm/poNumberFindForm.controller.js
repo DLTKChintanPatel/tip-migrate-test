@@ -20,6 +20,10 @@ class PoNumberFindFormController{
         this.poNumberListGridData = [];
         this.findForm ={}
         this.isOKDisabled = false
+
+        if(this.userData.restrictSupplier){
+            this.findForm.supplier = this.userData.restrictSupplier;
+        }
     }
 
     isNullOrEmpty(field){
@@ -32,6 +36,9 @@ class PoNumberFindFormController{
     findPoNumberCodes(){
         openTab(event, 'findPoNumberQueryResult')
         this.poNumberListGridData = [];
+        if(this.userData.restrictSupplier){
+            this.findForm.supplier = this.userData.restrictSupplier;
+        }
         let params ={
             poNumber: this.findForm.poNumber,
             releaseNumber: this.findForm.releaseNumber,
@@ -149,6 +156,9 @@ class PoNumberFindFormController{
     clearFields(){
         this.findForm ={}
         this.poNumberRowData = {}
+        if(this.userData.restrictSupplier){
+            this.findForm.supplier = this.userData.restrictSupplier;
+        }
     }
 
 }
