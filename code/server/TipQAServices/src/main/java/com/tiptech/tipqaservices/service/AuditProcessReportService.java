@@ -112,6 +112,7 @@ public class AuditProcessReportService {
    }
     
     private ReportResponseDTO fillJasperReport(String compiledReportFilePath, AmBaseDTO request) throws UnsupportedEncodingException, IOException, IllegalArgumentException, IllegalAccessException, Exception{
+        long start = System.currentTimeMillis();
         ReportResponseDTO response = new ReportResponseDTO();
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
         String webAppContextPath = context.getRealPath("");
@@ -184,10 +185,10 @@ public class AuditProcessReportService {
             parameters.put("partNumberListDataSource", partNumberListDataSource);
         }
         
-               
-        long start = System.currentTimeMillis();
+        logger.info("Time to fetch data for report : "+ (System.currentTimeMillis() - start));       
+        start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        logger.info("Report filling time : "+ (System.currentTimeMillis() - start));
         reportService.exportToPdf(jasperPrint, response, amRecord.getAmsn()+"_"+"AM Process Report.pdf");
         return response;
     }
