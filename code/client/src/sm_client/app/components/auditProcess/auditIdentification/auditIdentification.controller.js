@@ -1055,14 +1055,23 @@ class AuditIdentificationController extends AuditProcessController {
                     angular.element('#warningMess').modal('show');
                 }
                 else{
-                    this.auditIdentificationData = data.auditIdentificationData
-                    this.bindDataToScreen(data.auditIdentificationData);
-                    this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
-                    let auditList = this.domain.getAuditList();
-                    auditList.push(data.auditIdentificationData.amRecord);
-                    this.domain.setAuditList(auditList);
-                    this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
-                    this.domain.currentAuditRecordIndex = (this.domain.getAuditList().length) - 1;
+
+                    if(this.auditIdentificationData.amRecord.amsn){
+                        this.auditIdentificationData = data.auditIdentificationData
+                        this.bindDataToScreen(data.auditIdentificationData);
+                        this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
+                        this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
+                    }else{
+                        this.auditIdentificationData = data.auditIdentificationData
+                        this.bindDataToScreen(data.auditIdentificationData);
+                        this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
+                        this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
+                        let auditList = this.domain.getAuditList();
+                        auditList.push(data.auditIdentificationData.amRecord);
+                        this.domain.setAuditList(auditList);
+                        this.domain.currentAuditRecordIndex = (this.domain.getCurrentGridResults().length); 
+                    }
+
                 }
             })
         }

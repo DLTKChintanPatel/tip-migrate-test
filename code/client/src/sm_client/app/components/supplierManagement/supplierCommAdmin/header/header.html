@@ -1,22 +1,24 @@
-<div>
-</br>
-    <div class="row form-inline">
-        <div class="col-sm-12">
-            <div class="col-sm-3">
-                <label for="headerLines">{{vm.vari[0].BLANK_LINES_IN_HEADER}}</label>
+<div role="tabpanel" class="tab-pane" id="tab_letterHeader" style="margin-bottom: 10%">
+    <div class="white-bk">
+        </br>
+        <div class="row form-inline">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label for="headerLines">{{vm.vari[0].BLANK_LINES_IN_HEADER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input type="number" class="form-control input-sm" id="headerLines" ng-disabled="vm.headerService.isLetterReadOnly" ng-model="vm.headerService.commAdminData.dfltLinesHeader" ng-change="vm.updateField()">
+                </div>
             </div>
-            <div class="col-sm-2">
-                <input type="number" class="form-control input-sm" id="headerLines" ng-disabled="vm.headerService.isLetterReadOnly" ng-model="vm.headerService.commAdminData.dfltLinesHeader" ng-change="vm.updateField()">
+            <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="showAddressLines" ng-disabled="vm.headerService.isLetterReadOnly" ng-model="vm.headerService.commAdminData.showAddressMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                    {{vm.vari[0].SHOW_ADDRESS_LINES}}
+                </label>
             </div>
-        </div>
-        <div class="col-sm-12">
-            <label>
-                <input type="checkbox" id="showAddressLines" ng-disabled="vm.headerService.isLetterReadOnly" ng-model="vm.headerService.commAdminData.showAddressMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
-                {{vm.vari[0].SHOW_ADDRESS_LINES}}
-            </label>
-        </div>
-        <div class="col-sm-12 ">
-            <textarea ng-model="vm.headerService.commAdminMemoData.addressText" id='addressLines' rows="12" cols="100" ng-disabled="vm.headerService.isLetterReadOnly || vm.headerService.commAdminData.showAddressMtsn == 'F'" ng-readonly="vm.headerService.isLetterReadOnly || vm.headerService.commAdminData.showAddressMtsn == 'F'" ng-change="vm.updateAddressText()"></textarea>                
+            <div class="col-sm-12 ">
+                <textarea ng-model="vm.headerService.commAdminMemoData.addressText" id='addressLines' rows="12" cols="100" ng-disabled="vm.headerService.isLetterReadOnly || vm.headerService.commAdminData.showAddressMtsn == 'F'" ng-readonly="vm.headerService.isLetterReadOnly || vm.headerService.commAdminData.showAddressMtsn == 'F'" ng-change="vm.updateAddressText()"></textarea>                
+            </div>
         </div>
     </div>
 </div>

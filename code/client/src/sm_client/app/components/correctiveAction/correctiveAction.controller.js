@@ -13,7 +13,7 @@ class CorrectiveActionController extends ComponentController{
         // this.$stateParams = $stateParams;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caTypeListConfigGenericName = 'catypelist';
-        this.dataService = dataService;   
+        this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
         this.vari = this.dataService.returnLanguage();
@@ -40,6 +40,7 @@ class CorrectiveActionController extends ComponentController{
             thisScope.businessUnit = rowData.businessUnit;
             thisScope.modLinkFrom = rowData.modLinkFrom? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
             thisScope.canumber = rowData.canumber;
+            thisScope.casn = rowData.casn;
         }
     }
 
@@ -193,25 +194,24 @@ class CorrectiveActionController extends ComponentController{
     //navigation
     prevRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCaRecordIndex > 0) {
-            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.unlockCa(this.domain.getSelectedListRow().casn);
             this.domain.currentCaRecordIndex--;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope)
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
         }
     }
 
     nextRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCaRecordIndex < this.domain.currentGridResults.length - 1) {
-            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.unlockCa(this.domain.getSelectedListRow().casn);
             this.domain.currentCaRecordIndex++;
             this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
-            
         }
 
     }
 
     firstRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.unlockCa(this.domain.getSelectedListRow().casn);
             this.domain.currentCaRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
         }
@@ -220,10 +220,10 @@ class CorrectiveActionController extends ComponentController{
 
     lastRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.unlockCa(this.domain.getSelectedListRow.casn);
+            this.unlockCa(this.domain.getSelectedListRow().casn);
             this.domain.currentCaRecordIndex = this.domain.currentGridResults.length - 1;
             this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
-        }
+        };
     }
 
     setRecord(record, scope) {
@@ -239,12 +239,30 @@ class CorrectiveActionController extends ComponentController{
             }});
     }
 
-    allowNav() {
-        let allowNav = false;
-        if (this.domain.getCaGridList().length > 0) {
-            allowNav = true;
-        }
-        return allowNav;
+    allowFirst() {
+        let result = (this.domain.currentCaRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowPrev() {
+        let result = (this.domain.currentCaRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentCaRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    allowLast() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentCaRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
     }
 
     canSaveOrCancelCA() {
@@ -252,6 +270,9 @@ class CorrectiveActionController extends ComponentController{
         if(this.domain.getCaPwadmin().allowDocumentCreation == 'T'){
             if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isCaViewOnly == false){
                 canSave = true;
+            }
+            if( this.Scope.canumber == "CA-NEW"  ){
+                canSave = true
             }
         }
         return canSave;
@@ -267,8 +288,8 @@ class CorrectiveActionController extends ComponentController{
     }
 
     cancelChanges() {
-        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
-            this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
+        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
+            this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
             this.scope.$broadcast('CA_RECORD_CHANGED');
         } else {
             this.domain.clear();
@@ -283,14 +304,11 @@ class CorrectiveActionController extends ComponentController{
         this.scope.$broadcast('CA_RECORD_SAVE');
     }
 
-    //delete
+    //no CA delete functionality
     canDeleteCA(){
         return false;
     }
 
-    deleteWarning(){
-        console.log("delete");
-    }
 
 
 
@@ -317,6 +335,7 @@ class CorrectiveActionController extends ComponentController{
         this.navigateToIdentification();
     }
 
+
     caTypeSelectOKClick() {
         $log.info('Submit CA type');
         let newCaRecord = {
@@ -340,11 +359,17 @@ class CorrectiveActionController extends ComponentController{
             this.domain.clear();
             this.domain.setCAList({});
             this.domain.setDomainData({});
-            this.domain.setSelectedListRow = null;
+            this.domain.setSelectedListRow(null);
             this.domain.setCaType(caType);
 
-            this.navigateToIdentification();
+            this.navigateToIdentificationCreate();
         }
+        
+    }
+
+    navigateToIdentificationCreate() {
+        this.$state.go('app.correctiveaction.caidentification', {});
+        this.scope.$broadcast('CA_RECORD_CREATE');
     }
 
     getCaTypeListGrid() {
@@ -392,6 +417,61 @@ class CorrectiveActionController extends ComponentController{
         return gridConfig;
     }
 
+    downloadReport(){
+        if(this.validateRequestData()){
+            let form = this.constructDownloadForm();
+            form.submit();
+            document.body.removeChild(form);
+        }
+        return;
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        if(!this.canumber){
+            $log.info("Select Corrective Action before continue.");
+            isValid= false
+        }
+        //Todo
+        return isValid;
+    }
+
+    constructDownloadForm() {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'ca/getReport';
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return form;
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+        
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+            
+            form.appendChild(hiddenField);
+        });
+    }
+
+    prepParamsForReport(){
+        let params = {};
+        params.casn = this.casn;
+        params.businessUnit = this.userData.businessUnit;
+        return params;
+    }
 
 }
 

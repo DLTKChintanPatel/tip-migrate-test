@@ -31,7 +31,7 @@ class SourceResultsController extends SourceInspectionController {
     //    CKEDITOR.inline( 'instructionsMemo' );
 
         this.instructionAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: true,
             moduleType: "RI",
             canInsertAttachment: false,
             maxAttachmentSize: 0,

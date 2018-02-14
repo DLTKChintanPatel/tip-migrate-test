@@ -117,32 +117,12 @@ class NcListController extends NonconformanceController {
                 self.ncRowData = e.component.getSelectedRowsData(0)[0];
                 self.domain.setSelectedListRow(self.ncRowData);
                 if (self.ncRowData) {
-                    // TODO: lgh - 1/31/2018: Forcing isNcViewOnly to true since we are only fetching the NC data for the header here and this prevents locking. 
-                    // A better way to handle this might be to return the fields needed for the header to display as part of the list data. 
-                    // That way we don't have to call back to the server in getNc() at all.
-                    // Otherwise a specific locking variable would be clearer.
-                    self.ncRowData.isNcViewOnly = true;
-                    
-                    self.getNc(self.ncRowData).then(data => {
-                        self.domain.setNcData(data);
-                        super.setHeaderInfo(data.ncRecord, self.parentScope);
-                        // TODO: lgh - 1/31/2018: Set isNcViewOnly back to false after getting the NC data. 
-                        // The call to getNc() in the onRowClick will set it correctly so locking will happen as needed.
-                        self.ncRowData.isNcViewOnly = false;
-                    });
+                    super.setHeaderInfo(self.ncRowData, self.parentScope);
                 }
             } else if ( lastSelectedRow ){
                 let idx = e.component.getRowIndexByKey(lastSelectedRow);
                 e.component.selectRowsByIndexes(idx);
-                let vo = lastSelectedRow.isNcViewOnly;
-                lastSelectedRow.isNcViewOnly = true;
-                self.getNc(lastSelectedRow).then(data => {
-                    self.domain.setNcData(data);
-                    super.setHeaderInfo(data.ncRecord, self.parentScope);
-                    // TODO: lgh - 1/31/2018: Set isNcViewOnly back to false after getting the NC data. 
-                    // The call to getNc() in the onRowClick will set it correctly so locking will happen as needed.
-                    lastSelectedRow.isNcViewOnly = vo;
-                });
+                super.setHeaderInfo(lastSelectedRow, self.parentScope);
             } 
 
             self.mapSource.filter(filter ? filter: null);
@@ -176,20 +156,16 @@ class NcListController extends NonconformanceController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            let defer = self.getNc(e.data);
-            defer.then(data => {
-                $log.info('Received Selected Row Data: ', data);
-                // if (data.message) {
-                //     this.$state.go('error', { data: data.message });
-                // } else {
-                if (data) {
-                    self.domain.setNcType({});
-                    self.domain.setNcData(data);
-                    super.setHeaderInfo(data.ncRecord, self.parentScope);
-                    self.navigateToIdentificationTab(data);
-                }
-                // }
-            });
+            if (e.key) {
+                var rowData = e.key;
+                
+                self.domain.setSelectedListRow(rowData);
+                self.changeSelectedRow();
+                super.setHeaderInfo(rowData, self.parentScope);
+                self.domain.setNcType({});
+                self.navigateToIdentificationTab(rowData);
+            }
+            
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
@@ -277,6 +253,8 @@ class NcListController extends NonconformanceController {
                         paginate: false
                     }); 
                     self.ncPwAdmin = data.data.ncPwadmin;
+                    let crflag = (self.ncPwAdmin.allowDocumentCreation == "T" ? true : false);
+                    this.setCanCreate(crflag);
                     self.domain.setNcList(self.ncListGridData);
                     self.domain.currentRecordIndex = 0;
                     self.firstLoad = true;
@@ -288,15 +266,6 @@ class NcListController extends NonconformanceController {
     refreshData() {
         if ( this.domain.lastQuery ) {
             this.loadNcListGrid(this.domain.lastQuery);
-        }
-    }
-
-    getNc(rowData) {
-        if ( rowData ) {
-            if(!rowData.isNcViewOnly){
-                rowData.isNcViewOnly = ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || (this.userData.loginId != rowData.ncWhoResp))? true : false;
-            }
-            return this.ncListService.getNcData(rowData);
         }
     }
 
@@ -343,7 +312,6 @@ class NcListController extends NonconformanceController {
         }
         let params = { ncDTO: rowData, fromState: this.fromState };
         $log.info('navigateToCaIdentification', params);
-        super.setHeaderInfo(rowData.ncRecord, this.parentScope);
         this.navigateToIdentification(params);
     }
 
@@ -354,15 +322,11 @@ class NcListController extends NonconformanceController {
         return false
     }
 
-    canCreate() { 
-        let result = (self.ncPwAdmin.allowDocumentCreation == "T" ? true : false);
-        result = true;
-        return result;
-    }
-    
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.ncListGridContainer);
-        dataGrid.selectRowsByIndexes(dataGrid.getRowIndexByKey(this.domain.selectedListRow));
+        let idx = dataGrid.getRowIndexByKey(this.domain.selectedListRow);
+        this.domain.currentRecordIndex = idx;
+        dataGrid.selectRowsByIndexes(idx);
         //dataGrid.selectRows(this.domain.selectedListRow, false);
     }
 

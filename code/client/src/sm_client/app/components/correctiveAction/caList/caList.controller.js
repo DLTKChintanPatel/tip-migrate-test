@@ -7,7 +7,7 @@ import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridSta
 class CaListController extends CorrectiveActionController {
     constructor(caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('caList', dataService, correctiveactiondomain,caListService, $state, $stateParams, $q, $scope, $timeout, $location);
-        
+        this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.domain.clear();
@@ -19,17 +19,13 @@ class CaListController extends CorrectiveActionController {
         this.firstLoad = true;
         this.caListGridData = [];
 
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.caListGridData,
-            paginate: false
-        });
 
         this.queryArg = {
             queryType: 'CA', 
             accessName: '', 
             useDefault: false, 
             loadFunction: this.loadCAList, 
-            autoLoad: true,
+            autoLoad: this.domain.getCaGridList().length > 0? false: true,
             ctx: this
         };
 
@@ -73,6 +69,10 @@ class CaListController extends CorrectiveActionController {
         this.domain.setIsStateFromCaUIConfig(false);
         if(this.domain.getCaGridList().length > 0){
             this.caListGridData = this.domain.getCaGridList();
+            this.mapSource = new DevExpress.data.DataSource({
+                store: this.caListGridData,
+                paginate: false
+            });
         } else {
             var params;
             if ( this.domain.query ) {
@@ -81,6 +81,8 @@ class CaListController extends CorrectiveActionController {
                 this.loadCAList(params);
             }
         }
+
+
         
         $scope.$on('SEND_QB_PREP', function(event, arg) {
             $log.info("Broadcast for prep_querybuilder");
@@ -200,6 +202,8 @@ class CaListController extends CorrectiveActionController {
                     this.$state.go('error', { data: data.message }); 
                 }else{
                     if(data){
+                        this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                        this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCaRecordIndex];
                         this.domain.setDomainData(data);
                         this.navigateToIdentificationTab(data.caResults);
                     }
@@ -267,6 +271,7 @@ class CaListController extends CorrectiveActionController {
                 }else{
                     $log.info("loadCAList.messageType: " + data.data.messageType);
                     this.caListGridData = data.data.caresponseDTO;
+                    this.domain.setSelectedListRow(null);
                     this.domain.setCaGridList(data.data.caresponseDTO);
                     this.caPwadmin = data.data.caPwadmin;
                     this.domain.setCaPwadmin(this.caPwadmin);

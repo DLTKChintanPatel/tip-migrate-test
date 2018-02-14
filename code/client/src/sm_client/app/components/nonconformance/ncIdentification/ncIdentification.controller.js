@@ -24,15 +24,17 @@ class NcIdentificationController extends NonconformanceController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
+        this.setCanSave(true);
+        this.setCanCancel(true);
         this.isFromNcUIConfig = false;
         this.isNcViewOnly = false;
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
         this.isTraceByNoneDisabled = false;
         this.defaultContacts = [];
-        this.activate();
-        this.initUISortingOptions();
-        this.loadNcIdentificationData();
+
+        this.loadData(this);
+        
         $scope.$on('tip:logout', (event) => {
             $log.info("ncIdent tip:logout");
             this.removeOrAddListeners(false);
@@ -46,6 +48,26 @@ class NcIdentificationController extends NonconformanceController {
                 this.springlogout();
             }
         });
+
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+         });
+    }
+    
+    loadData(self) {
+        if ( !self.domain.getNcType() || !self.domain.getNcType().typeCode ) {
+        self.getNc(self.domain.getSelectedListRow()).then(data => {
+            self.domain.setNcData(data.data);
+            self.activate();
+            self.initUISortingOptions();
+            self.loadNcIdentificationData();
+            });
+        } else {
+            self.activate();
+            self.initUISortingOptions();
+            self.loadNcIdentificationData();
+        }
     }
 
      activate() {
@@ -147,7 +169,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveNcDataToDb(cleanup){
-        if(this.isNcCreating || this.isNcUpdating){
+        if(this.isNcCreating || this.isNcUpdating || cleanup){
             if(this.isSaveDisable){
                 this.warningMessage = this.vari[0].INVALID_PART_NUM;
                 angular.element('#warningMess').modal('show');
@@ -842,6 +864,24 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     dataModified(){
+        if(this.ncRecord.ncPo == ""){
+            this.ncRecord.ncPn = "";
+            this.ncRecord.ncSummary = "";
+            this.ncRecord.ncRecNum = "";
+            this.ncRecord.ncSupPn = "";
+            this.ncRecord.ncPnDesc = "";
+            this.ncRecord.mfgPartNumber = "";
+            this.ncRecord.ncCommodity = "";
+            this.ncRecord.ncPnRev = "";
+            this.ncRecord.ncBuyer = "";
+            this.ncRecord.customerNumber = "";
+            this.ncRecord.ncDrawNum = "";
+            this.ncRecord.ncDrawRev = "";
+            this.ncRecord.mslLevel = "";
+            this.ncRecord.ncReferenceDoc = "";
+            this.ncRecord.ncModelNumber = "";
+            this.ncRecord.ncPartCriticality = "";
+        }
         if(this.ncRecord.ncsn){
             this.isNcUpdating = true;
         }
@@ -1236,6 +1276,7 @@ class NcIdentificationController extends NonconformanceController {
                             this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
                         }
                         this.isSaveDisable = true;
+                        this.setCanSave(false);
                         this.ncRecord.ncPn = "";
                         this.ncRecord.ncPnDesc = "";
                         this.ncRecord.mfgPartNumber = "";
@@ -1256,6 +1297,7 @@ class NcIdentificationController extends NonconformanceController {
                         // $("#releaseNum").focus();
                     } else {
                         this.isSaveDisable = false;
+                        this.setCanSave(true);
                         this.ncRecord.ncPn = data.partNumber;
                         this.ncRecord.ncPnDesc = data.partDesc;
                         this.ncRecord.mfgPartNumber = data.mfgPartNumber;
@@ -1592,6 +1634,10 @@ class NcIdentificationController extends NonconformanceController {
     poNumberFindFormGridClickOK(selectedRow){
         angular.element('#poNumberQuery').modal('hide');
         this.ncRecord.ncPo = selectedRow[0].poNumber;
+    }
+
+    changeSelectedRow(){
+        this.loadData();
     }
 
 }

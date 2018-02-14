@@ -48,6 +48,17 @@ class CaIdentificationController extends CorrectiveActionController {
             self.saveData();
         });
 
+        $scope.$on('CA_RECORD_CREATE', function(event,arg){
+            self.lookUp = {};
+            self.caRecord = {};
+            self.caIdentificationData = self.domain.getDomainData();
+            self.caPwadmin = self.domain.getCaPwadmin() ? self.domain.getCaPwadmin() : self.caIdentificationData.caPwadmin;
+            self.caType = self.caIdentificationData.caTypes? self.caIdentificationData.caTypes: self.domain.getCaType();
+            self.initUISortingOptions();
+            self.loadCAIdentificationData();
+            
+        });
+       
         this.activate();
         this.initUISortingOptions();
         this.loadCAIdentificationData();
@@ -768,17 +779,40 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.$state.go('app.auditprocess.auditresult', this.stateParams);
                         }
                         else{
-                            this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
-                            super.setHeaderInfo(this.caRecord, this.parentScope);
-                            this.caIdentificationData.caProcessCodes = data.caProcessCodes;
-                            this.caIdentificationData.caDefectLocation = data.caDefectLocation;
-                            this.caIdentificationData.caCode = data.caCode;
-                            this.caIdentificationData.caCauseCodes = data.caCauseCodes;
-                            this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
-                            this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
-                            this.caIdentificationData.caCategories = data.caCategories;
-                            this.eraseRedBorders();
-                            this.updateViews();
+                            if(this.caRecord.casn){
+                                this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
+                                super.setHeaderInfo(this.caRecord, this.parentScope);
+                                this.caIdentificationData.caProcessCodes = data.caProcessCodes;
+                                this.caIdentificationData.caDefectLocation = data.caDefectLocation;
+                                this.caIdentificationData.caCode = data.caCode;
+                                this.caIdentificationData.caCauseCodes = data.caCauseCodes;
+                                this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
+                                this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
+                                this.caIdentificationData.caCategories = data.caCategories;
+                                this.eraseRedBorders();
+                                this.updateViews();
+                            }else{
+                                this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
+                                super.setHeaderInfo(this.caRecord, this.parentScope);
+                                this.caIdentificationData.caProcessCodes = data.caProcessCodes;
+                                this.caIdentificationData.caDefectLocation = data.caDefectLocation;
+                                this.caIdentificationData.caCode = data.caCode;
+                                this.caIdentificationData.caCauseCodes = data.caCauseCodes;
+                                this.caIdentificationData.riskAssessmentLevels = data.riskAssessmentLevels;
+                                this.caIdentificationData.subtierSuppliers = data.subtierSuppliers;
+                                this.caIdentificationData.caCategories = data.caCategories;
+                                this.eraseRedBorders();
+                                this.updateViews();
+                                this.caRecord.isCaViewOnly = false;
+
+                                let CaList = this.domain.getCaGridList();
+                                CaList.push(this.caRecord);
+                                this.domain.setCaGridList(CaList);
+                                this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length); 
+                                
+                                this.domain.setSelectedListRow(this.caRecord);
+                            }
+
                         }
                         // this.domain.setCAList(this.caListGridData);
                     }
