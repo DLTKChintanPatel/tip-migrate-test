@@ -40,6 +40,7 @@ class CorrectiveActionController extends ComponentController{
             thisScope.businessUnit = rowData.businessUnit;
             thisScope.modLinkFrom = rowData.modLinkFrom? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
             thisScope.canumber = rowData.canumber;
+            thisScope.casn = rowData.casn;
         }
     }
 
@@ -238,12 +239,30 @@ class CorrectiveActionController extends ComponentController{
             }});
     }
 
-    allowNav() {
-        let allowNav = false;
-        if (this.domain.getCaGridList().length > 0) {
-            allowNav = true;
-        }
-        return allowNav;
+    allowFirst() {
+        let result = (this.domain.currentCaRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowPrev() {
+        let result = (this.domain.currentCaRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentCaRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    allowLast() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentCaRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
     }
 
     canSaveOrCancelCA() {
@@ -409,6 +428,10 @@ class CorrectiveActionController extends ComponentController{
 
     validateRequestData() {
         let isValid = true;
+        if(!this.canumber){
+            $log.info("Select Corrective Action before continue.");
+            isValid= false
+        }
         //Todo
         return isValid;
     }
@@ -445,8 +468,8 @@ class CorrectiveActionController extends ComponentController{
 
     prepParamsForReport(){
         let params = {};
-        params.casn = 286;
-        params.businessUnit = 'ORA';
+        params.casn = this.casn;
+        params.businessUnit = this.userData.businessUnit;
         return params;
     }
 
