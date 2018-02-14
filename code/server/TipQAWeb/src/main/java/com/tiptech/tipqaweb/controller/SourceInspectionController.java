@@ -10,6 +10,7 @@ import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowResponseDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
@@ -38,8 +39,15 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.SourceInspectionReportService;
 import com.tiptech.tipqaservices.service.UserService;
 import javax.servlet.ServletContext;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ModelAttribute;
 
 /**
  *
@@ -54,6 +62,10 @@ public class SourceInspectionController {
     
     @Autowired
     private SourceInspectionService sourceInspectionService;
+    
+    @Autowired
+    private SourceInspectionReportService sourceInspectionReportService;
+    
 
     @Autowired
     private UserService userService;
@@ -271,6 +283,32 @@ public class SourceInspectionController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }        
         return response;   
+    }
+    
+    @RequestMapping(value = "/si/getReport", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadReport(@ModelAttribute SiIdentificationRequestDTO req) {
+        try {
+
+            ReportResponseDTO attachment = sourceInspectionReportService.generateAuditProcessReport(req);
+            
+            byte[] contents = attachment.getAttachment();
+            
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
     }
     
 }

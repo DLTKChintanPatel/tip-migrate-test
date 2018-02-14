@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -118,11 +119,13 @@ public class RiRecordDAO extends BaseDAO{
       Criteria cr = session.createCriteria(RiRecord.class);
       cr.add(Restrictions.eq("risn", risn));
       cr.add(Restrictions.eq("businessUnit", businessUnit));
-      cr.add(Restrictions.eq("supplier", supplier));
+      if(!isNullorEmpty(supplier)){
+          cr.add(Restrictions.eq("supplier", supplier));
+      }
       cr.add(Restrictions.eq("inspOrigin", "S"));
       cr.add(Restrictions.eq("RStatus", "A"));
-      RiRecord siRecords = (RiRecord) cr.uniqueResult();
-      return siRecords;
+      RiRecord siRecord = (RiRecord) cr.uniqueResult();
+      return siRecord;
     }
      
      
