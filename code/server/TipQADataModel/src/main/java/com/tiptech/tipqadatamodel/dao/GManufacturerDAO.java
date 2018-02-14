@@ -31,6 +31,7 @@ public class GManufacturerDAO {
                
        Criteria cr = session.createCriteria(GManufacturer.class);
        cr.add(Restrictions.in("businessUnit", businessUnits));
+       cr.add(Restrictions.in("RStatus", "A"));
        
        List<GManufacturer> manufacturerRecord = cr.list();
        return manufacturerRecord;
