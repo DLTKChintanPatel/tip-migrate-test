@@ -45,6 +45,7 @@ import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardClosureRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardClosureResponseDTO;
@@ -52,6 +53,7 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
+import com.tiptech.tipqaservices.service.NonconformanceReportService;
 import com.tiptech.tipqaservices.service.NonconformanceService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.StandardClosureService;
@@ -64,7 +66,13 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -82,6 +90,9 @@ public class NonconformanceController {
     
     @Autowired
     private NonconformanceService nonconformanceService;
+    
+    @Autowired
+    private NonconformanceReportService nonconformanceReportService;
     
     @Autowired
     private RecordLockingService recordLockingService;
@@ -854,5 +865,32 @@ public class NonconformanceController {
             response.setMessage("Unable to get auto assign information for the next status.");
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/nc/getReport", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+    public ResponseEntity<byte[]> downloadReport(@ModelAttribute NcBaseDTO req) {
+        try {
+
+            ReportResponseDTO attachment = nonconformanceReportService.generateNcReport(req);
+            
+            byte[] contents = attachment.getAttachment();
+            
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            headers.setContentDispositionFormData("attachment", filename);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            
+            return response;
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
     }
 }

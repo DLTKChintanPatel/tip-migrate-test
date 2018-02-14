@@ -175,7 +175,7 @@ public class CorrectiveActionReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, caRecord.getCanumber()+"_"+"Ca Process Report.pdf");
+        reportService.exportToPdf(jasperPrint, response, caRecord.getCanumber()+"_"+"CA Process Report.pdf");
         
         return response;
     }
