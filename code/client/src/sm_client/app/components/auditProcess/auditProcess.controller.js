@@ -522,6 +522,58 @@ class AuditProcessController extends ComponentController {
         }
 
     }
+
+    downloadReport(){
+        if(this.validateRequestData()){
+            let form = this.constructDownloadForm();
+            form.submit();
+            document.body.removeChild(form);
+        }
+        return;
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        //Todo
+        return isValid;
+    }
+
+    constructDownloadForm() {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'am/getReport';
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return form;
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+        
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+            
+            form.appendChild(hiddenField);
+        });
+    }
+
+    prepParamsForReport(){
+        let params = {};
+        params.amsn = this.sequenceNumber;
+        params.businessUnit = this.businessUnit;
+        return params;
+    }
 }
 
 export default AuditProcessController;
