@@ -27,6 +27,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -93,13 +95,13 @@ public class SupplierPerformancePoService {
         private BigDecimal qtyReceivedSum;
         private BigDecimal qtyEarlySum;
         private BigDecimal qtyLateSum;
-        private BigDecimal qtyOrderedSum;
+        private Map<String,BigDecimal> qtyOrderedSumByPONumMap;
 
         public Summary() {
             this.qtyReceivedSum = BigDecimal.ZERO;
             this.qtyEarlySum = BigDecimal.ZERO;
             this.qtyLateSum = BigDecimal.ZERO;
-            this.qtyOrderedSum = BigDecimal.ZERO;
+            this.qtyOrderedSumByPONumMap = new HashMap<>();
         }
 
         @Override
@@ -108,7 +110,7 @@ public class SupplierPerformancePoService {
                     "qtyReceivedSum = " + qtyReceivedSum +
                     ", qtyEarlySum = " + qtyEarlySum +
                     ", qtyLateSum = " + qtyLateSum +
-                    ", qtyOrderedSum = " + qtyOrderedSum +
+                    ", qtyOrderedSumByPONumMap = " + qtyOrderedSumByPONumMap +
                     '}';
         }
     }
@@ -122,10 +124,16 @@ public class SupplierPerformancePoService {
         @Override
         public BiConsumer<Summary, SupplierPODelivery> accumulator() {
             return (summary, po) -> {
+                
                 summary.qtyReceivedSum = summary.qtyReceivedSum.add(po.getQtyReceived());
                 summary.qtyEarlySum = summary.qtyEarlySum.add(po.getQtyEarly());
                 summary.qtyLateSum = summary.qtyLateSum.add(po.getQtyLate());
-                summary.qtyOrderedSum = summary.qtyOrderedSum.add(po.getQtyOrdered());
+                BigDecimal qtyOrderedSumByPONum = summary.qtyOrderedSumByPONumMap.get(po.getPoNumber());
+                if(qtyOrderedSumByPONum == null) {
+                    qtyOrderedSumByPONum = BigDecimal.ZERO;
+                }
+                qtyOrderedSumByPONum = qtyOrderedSumByPONum.add(po.getQtyOrdered());
+                summary.qtyOrderedSumByPONumMap.put(po.getPoNumber(), qtyOrderedSumByPONum);
             };
         }
 
@@ -135,7 +143,16 @@ public class SupplierPerformancePoService {
                 summary.qtyReceivedSum = summary.qtyReceivedSum.add(summary1.qtyReceivedSum);
                 summary.qtyEarlySum = summary.qtyEarlySum.add(summary1.qtyEarlySum);
                 summary.qtyLateSum = summary.qtyLateSum.add(summary1.qtyLateSum);
-                summary.qtyOrderedSum = summary.qtyOrderedSum.add(summary1.qtyOrderedSum);
+                Iterator<Map.Entry<String, BigDecimal>> qtyOrderedSumIter = summary.qtyOrderedSumByPONumMap.entrySet().iterator();
+                String keyPONumber;
+                BigDecimal value;
+                Map.Entry<String, BigDecimal> qtyOrderedSumByPO;
+                while(qtyOrderedSumIter.hasNext()) {
+                    qtyOrderedSumByPO = qtyOrderedSumIter.next();
+                    keyPONumber = qtyOrderedSumByPO.getKey();
+                    value = qtyOrderedSumByPO.getValue().add(summary1.qtyOrderedSumByPONumMap.get(keyPONumber));
+                    summary.qtyOrderedSumByPONumMap.put(keyPONumber, value);
+                }
                 return summary;
             };
         }
