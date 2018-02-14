@@ -9,17 +9,17 @@ class NcApprovalsController extends NonconformanceController {
     constructor(ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
         super('ncApprovals', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.location =  $location;
-        this.fromState = $stateParams.fromState;
         this.ncApprovalsService = ncApprovalsService;
         this.ncApprovalsGridContainer = 'ncApprovalsGridContainer';
         this.ncApprovalsGridData = [];
-        this.ncIdentificationData = this.domain.getNcData();
-        this.ncPwadmin = this.ncIdentificationData.ncPwadminObject;
-        this.ncRecord = this.ncIdentificationData.ncRecord;
-        this.ncIdentificationData.descriptionText= "";
+        this.fromState = this.$state.previousState.url;
+        if ( this.fromState == "/nclist" ) {
+            this.directLoad = true;
+            this.loadData(this);
+        }
+        
         this.curruntRevision = "";
         this.viewOnly = true;
-        this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.ncApprovalsgridCanEdit = false;
@@ -56,23 +56,55 @@ class NcApprovalsController extends NonconformanceController {
             viewingDoc: false
         };
 
-    this.setupAttachBars(this.commentsAttachSettings);
-    this.setupAttachBars(this.updatecommentsAttachSettings);
-    $scope.$on('tip:logout', (event) => {
-        $log.info("ncApprovals tip:logout");
-        this.removeOrAddListeners(false);
-        var doLogout = this.cleanup("tip:logout");
-        if ( angular.isUndefined(doLogout) ) {
-            doLogout = true;
+        this.setupAttachBars(this.commentsAttachSettings);
+        this.setupAttachBars(this.updatecommentsAttachSettings);
+
+        if ( !this.directLoad ) {
+            this.ncIdentificationData = this.domain.getNcData();
+            this.ncPwadmin = this.ncIdentificationData.ncPwadminObject;
+            this.ncRecord = this.ncIdentificationData.ncRecord;
+            this.ncIdentificationData.descriptionText= "";
+            this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
+            if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
+                this.activate();
+            }
+            else{
+                this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
+                angular.element('#warningMess').modal('show');
+            }
         }
-        if (doLogout) {
-            this.logout(true);
-        } else {
-            this.springlogout();
-        }
-    });
-    this.activate();
-    
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncApprovals tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+        
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+            });
+        
+    }
+
+    loadData(self) {
+        self.getNc(self.domain.getSelectedListRow()).then(data => {
+            $log.info("getNc data: " + data);
+            self.domain.setNcData(data.data);
+            self.ncIdentificationData = self.domain.getNcData();
+            self.ncRecord = self.ncIdentificationData.ncRecord;
+            self.ncPwadmin = self.ncIdentificationData.ncPwadminObject
+            self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
+            self.activate();
+        });    
     }
 
     activate() {
