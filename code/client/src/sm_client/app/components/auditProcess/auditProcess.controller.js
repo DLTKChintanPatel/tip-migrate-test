@@ -553,6 +553,10 @@ class AuditProcessController extends ComponentController {
     validateRequestData() {
         let isValid = true;
         //Todo
+        if(!this.sequenceNumber){
+            $log.info("Select Ausdit before continuing.");
+            isValid= false
+        }
         return isValid;
     }
 
