@@ -44,10 +44,10 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( !this.directLoad ) {
             this.ncIdentificationData = this.domain.getNcData();
             this.ncRecord = this.ncIdentificationData.ncRecord;
+            if(this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }    
             this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
-        }
-        if(this.userData.restrictSupplier) {
-            this.getDefaultContacts();
         }
         $scope.$on('tip:logout', (event) => {
             $log.info("ncDiscrepancy tip:logout");
@@ -83,6 +83,9 @@ class ncDiscrepancyController extends NonconformanceController {
             self.domain.setNcData(data.data);
             self.ncIdentificationData = self.domain.getNcData();
             self.ncRecord = self.ncIdentificationData.ncRecord;
+            if(self.userData.restrictSupplier) {
+                self.getDefaultContacts();
+            }    
             self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
             if((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
                 self.activate();
@@ -1556,7 +1559,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus ){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' ||  this.ncIdentificationData.recordAlreadyLocked == true || (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' ||  this.ncIdentificationData.recordAlreadyLocked == true || (this.ncRecord.ncStatus != 'SPR' && this.ncRecord.ncStatus != 'WPD' && this.ncRecord.ncStatus != 'NEW') ){
                         this.setScreenViewOnly();
                     }
                 }
