@@ -40,6 +40,7 @@ class CorrectiveActionController extends ComponentController{
             thisScope.businessUnit = rowData.businessUnit;
             thisScope.modLinkFrom = rowData.modLinkFrom? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
             thisScope.canumber = rowData.canumber;
+            thisScope.casn = rowData.casn;
         }
     }
 
@@ -409,6 +410,9 @@ class CorrectiveActionController extends ComponentController{
 
     validateRequestData() {
         let isValid = true;
+        if(!this.canumber){
+            $log.info("Select Corrective Action before continue.");
+        }
         //Todo
         return isValid;
     }
@@ -445,8 +449,8 @@ class CorrectiveActionController extends ComponentController{
 
     prepParamsForReport(){
         let params = {};
-        params.casn = 286;
-        params.businessUnit = 'ORA';
+        params.casn = this.casn;
+        params.businessUnit = this.userData.businessUnit;
         return params;
     }
 
