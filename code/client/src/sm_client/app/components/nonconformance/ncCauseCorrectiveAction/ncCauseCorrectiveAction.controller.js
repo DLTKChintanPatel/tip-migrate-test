@@ -37,11 +37,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.ncRecord = this.ncIdentificationData.ncRecord;
             this.ncPwadmin = this.ncIdentificationData.ncPwadminObject
             this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
-            if((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
-                self.activate();
+            if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
+                this.activate();
             }
             else{
-                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
+                this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
                 angular.element('#warningMess').modal('show');
             }
         }
