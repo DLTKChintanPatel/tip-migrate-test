@@ -268,5 +268,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/PsPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GStandardText.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardUserWeb.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/CaAging.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>
