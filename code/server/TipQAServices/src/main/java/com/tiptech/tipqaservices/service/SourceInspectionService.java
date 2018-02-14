@@ -347,7 +347,7 @@ public class SourceInspectionService {
 
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        if (siRecord.getPartNumber() != null) {
+        if (siRecord != null && siRecord.getPartNumber() != null) {
             GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
             response.setSiPartRecord(siItem);
         }
