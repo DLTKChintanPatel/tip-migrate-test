@@ -65,6 +65,7 @@ public class LocationService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GLocationCodes> locations = locationDAO.getLocationCodesBasedOnModule(businessUnits, module);
         List<String> locationListOfStrings = getListOfLocdationCodesInString(locations);
+        locationListOfStrings.add("");
         response.setLocationCodesStringList(locationListOfStrings);
         return response;
     }
