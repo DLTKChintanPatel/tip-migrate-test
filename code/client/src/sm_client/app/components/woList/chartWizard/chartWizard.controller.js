@@ -111,6 +111,7 @@ class ChartWizardController extends ComponentController {
         this.loadQueries();
         this.loadChartTypes();
         this.loadXAxisDropdownValues();
+        this.loadYAxisDropdownValues();
     }
 
     setLanguage() {
@@ -197,7 +198,8 @@ class ChartWizardController extends ComponentController {
                     self.addChart.queryId = chartDetails.itemId;
                     // self.addChart.dataSource = chartDetails.queryType;
                     self.addChart.xAxis = "time";
-                    self.addChart.yAxis = chartDetails.yAxisField;
+                    self.addChart.yAxis = 'value';
+                    //self.addChart.yAxis = chartDetails.yAxisField;
                     self.chartModified();
 
                     this
@@ -211,9 +213,9 @@ class ChartWizardController extends ComponentController {
                                 .fetchFieldsForQueryType(queryDetails.queryType)
                                 .then(function (data) {
                                     self.fieldsForQueryType = data.data;
-                                    self.fieldsForYAxisDropDown = self.fieldsForQueryType.filter(function (item) {
-                                        return queryDetails.columnList.indexOf(item.id) !== -1;
-                                    });
+                                    // self.fieldsForYAxisDropDown = self.fieldsForQueryType.filter(function (item) {
+                                    //     return queryDetails.columnList.indexOf(item.id) !== -1;
+                                    // });
                                     angular.element('#AddChartWizardModal').modal('show');
 
                                 });
@@ -274,9 +276,10 @@ class ChartWizardController extends ComponentController {
                     .fetchFieldsForQueryType(queryDetails.queryType)
                     .then(function (data) {
                         self.fieldsForQueryType = data.data;
-                        self.fieldsForYAxisDropDown = self.fieldsForQueryType.filter(function (item) {
-                            return queryDetails.columnList.indexOf(item.id) !== -1;
-                        });
+                        // self.fieldsForYAxisDropDown = self.fieldsForQueryType.filter(function (item) {
+                        //     return queryDetails.columnList.indexOf(item.id) !== -1;
+                        // });
+                        self.chartModified();
                     });
             });
     }
@@ -303,6 +306,15 @@ class ChartWizardController extends ComponentController {
         ];
     }
 
+    loadYAxisDropdownValues() {
+        this.yAxisData = [
+            {
+                value: 'value',
+                displayLabel: 'Value'
+            }
+        ];
+    }
+
     fetchFieldsForQueryType(queryType) {
         return this
             .dataService
@@ -321,7 +333,8 @@ class ChartWizardController extends ComponentController {
             chartName: this.addChart.chartName,
             chartType: this.addChart.chartType,
             queryId: this.addChart.queryId,
-            yAxisColumn: this.addChart.yAxis,
+            yAxisColumn: this.yAxisColumn,
+            // yAxisColumn: this.addChart.yAxis,
         };
 
         var methodToBeCalled = 'saveChart';
@@ -347,12 +360,13 @@ class ChartWizardController extends ComponentController {
         this.addChart.chartType = 'bar';
         this.addChart.dataSource = '';
         this.addChart.xAxis = 'time';
-        this.addChart.yAxis = '';
+        this.addChart.yAxis = 'value';
         this.addChart.queryId = 0;
     }
 
     chartModified() {
-        this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0 && this.addChart.yAxis != "");
+        this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0);
+        // this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0 && this.addChart.yAxis != "");
     }
 
 }
