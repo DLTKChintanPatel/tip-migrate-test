@@ -430,6 +430,7 @@ class CorrectiveActionController extends ComponentController{
         let isValid = true;
         if(!this.canumber){
             $log.info("Select Corrective Action before continue.");
+            isValid= false
         }
         //Todo
         return isValid;
