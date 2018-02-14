@@ -399,26 +399,29 @@ public class DashboardService {
             Map<String, Object> chartData = new ObjectMapper().readValue(clob, HashMap.class);
             String columnList = chartData.get("columnList").toString();
             String values = chartData.get("values").toString();
-                        
-            Map<String, Object> data = new ObjectMapper().readValue(values, HashMap.class);
 
-//            QField field = record.getFieldName());
+// TODO: this is WIP, need to be completed. Need to fill response 
+//  DashboardDrillDownDTO with data extracted from G_DASHBOARD_VALUE_WEB correctly
+//  FYI - UX may need some work also..
+
+            // Fill in response.setData() with Values
+            // Fill in response.setHeaders() with columnList
+            // Fill in response.SetDisplayKeys()
+
+// Old Code, prior to changes made to the data stored in G_DAHSBOARD_VALUE_WEB.DRILLDOWN_VALUE
+//
+//            List<List<Object>> data = new ObjectMapper().readValue(clob, ArrayList.class);
+//            QField field = queryDAO.getFieldByDBKey(record.getFieldName());
 //            List<Map<String, Object>> entries = Lists.newArrayList();
-//            for(Object entry : data) {
+//            for(List<Object> entry : data) {
 //                Map<String, Object> dataMap = Maps.newHashMap();
-////                dataMap.put(field.getDisplayKey(), entry.get(0));
-////                dataMap.put("Count", entry.get(1));
+//                dataMap.put(field.getDisplayKey(), entry.get(0));
+//                dataMap.put("Count", entry.get(1));
+//
 //                entries.add(dataMap);
 //            }
 //
 //            response.setData(entries);
-
-//            response.setData(data.entrySet()
-//                    .stream()
-//                    .map(entry -> Maps.newHashMap(record.getFieldName(), entry.getKey(), "Count", entry.getValue()))
-////                    .map(entry -> Lists.newArrayList(entry.getKey(), String.valueOf(entry.getValue())))
-//                    .collect(Collectors.toList()));
-//
 //            response.setHeaders(Lists.newArrayList(field.getDisplayKey(), "Count"));
 //            response.setDisplayKeys(Lists.newArrayList(field.getDisplayKey(), "Count"));
 
