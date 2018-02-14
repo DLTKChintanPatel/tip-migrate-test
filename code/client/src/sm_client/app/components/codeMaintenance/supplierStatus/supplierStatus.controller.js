@@ -79,7 +79,7 @@ class SupplierStatusController extends CodeMaintenanceController {
                 e.editorOptions.maxLength = 30;
             }
             if (e.parentType == 'dataRow' && e.dataField == 'supplierStatus') {
-                e.editorOptions.maxLength = 3;
+                e.editorOptions.maxLength = 20;
                 e.editorElement.addClass("uppercase"); 
             }
         }
