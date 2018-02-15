@@ -65,13 +65,14 @@ class SupplierQueryController extends SupplierMasterController {
         //this.isQueryBuilderExpanded = false;
         this.populateCodes();
         this.bindDataToScreen();
-        //this.loadUILayout();     
-     
+        
         let self = this;
         
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
                 self.loadGVendor();    
+                let dataGrid = getGridInstance(self.smListGridContainer);
+                dataGrid.selectRows(self.domain.getCurrentSupplier(), false);
            });
 
         $scope.$on('SEND_QB_PREP', function(event, arg) {
@@ -141,32 +142,6 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smListGridContainer, this.smListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smListGridContainer, this.smListGenericName, this.gridConfigList, this.vari[0]);        
         return gridConfig;   
-    }
-
-    loadSMListGrid() {
-         let query = this.domain.getQuery()
-         if(!(Object.keys(query).length === 0 && query.constructor === Object)){
-            this.smListGridData = this.supplierQueryService.getSupplierListData(this.domain.getQuery())
-                .then(data => {
-                    $log.info('loadSMListGrid Received: ', data);
-                    if (data.message) {
-                        this.$state.go('error', { data: data.message });                    
-                    }else{
-                        this.smListGridData = data.supplierListResponseDTO;
-                    // this.caPwadmin = data.caPwadmin;
-                    // this.domain.setCaPwadmin(this.caPwadmin);
-                        // this.domain.setCAList(this.smListGridData); 
-                        this.domain.setDomainData(this.smListGridData);
-                        $log.info("loadSMListGrid smListGridData: " + this.smListGridData.length); 
-                        if (this.smListGridData.length > 0) {
-                            this.domain.setSupplierSelected(true);
-                        } else {
-                            this.domain.setSupplierSelected(false);
-                        }
-                        this.loadUILayout();   
-                    }
-                });
-         }
     }
 
     //**Get all the data to process CA and store into domain for use in another tabs*/
@@ -302,7 +277,6 @@ class SupplierQueryController extends SupplierMasterController {
 
     activate() {
         super.activate();
-        //this.loadSMListGrid();
         this.smRecord = {};
         this.smLineItem = {};
         // this.populateCodes();

@@ -1189,7 +1189,7 @@ class SourceResultsController extends SourceInspectionController {
                 }
                 if (!this.isSerialized && e.key.preloadQtyType === '1') {
                     e.key.measurePassQty = e.key.sampleSize;
-                    //e.key.measurePassQty = '1';
+                    e.key.measurePassQty = '1';
                     if (this.data.riSetup) {
                         if (!e.key.operationStatus) {
                             e.newData.operationStatus = this.data.riSetup.dfltCritStatusOnPass || "";
@@ -1204,7 +1204,7 @@ class SourceResultsController extends SourceInspectionController {
                 e.key.measurePassQty = 0;
                 if (!this.isSerialized && e.key.preloadQtyType === '1') {
                     e.key.measureFailQty = e.key.measureFailQty == 0 ? e.key.sampleSize : e.key.measureFailQty;
-                    //e.key.measureFailQty = '1';
+                    e.key.measureFailQty = '1';
                     if (this.data.riSetup) {
                         if (!e.key.operationStatus) {
                             e.newData.operationStatus = this.data.riSetup.dfltCritStatusOnFail || "";

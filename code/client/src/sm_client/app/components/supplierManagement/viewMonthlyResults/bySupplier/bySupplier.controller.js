@@ -42,6 +42,7 @@ class BySupplierController extends ViewMonthlyResultsController{
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e); 
+            e.component.selectRowsByIndexes(0)
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
