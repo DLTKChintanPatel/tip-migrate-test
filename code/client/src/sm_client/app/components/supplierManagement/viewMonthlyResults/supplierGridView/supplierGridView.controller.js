@@ -14,13 +14,12 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
         this.vari = this.dataService.returnLanguage(); 
         this.fromName = $state.previousState.name;
         $log.info("previous state: " + this.fromName);
-       
+        let self = this;
         this.gridContainer = "supplierGridViewGridView";
         this.supplierViewMonthListGenericName = this.enums.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
@@ -41,29 +40,42 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
             store: this.supplierGridViewService.monthlyResultList,
             paginate: false
         });
+
+        $scope.$on('SELECTED_SUPPLIER_CHANGED',function(event,arg){
+            self.changeSelectedRow();
+         });
     }
 
     listGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        let self = this;
+
         gridConfig['columns'] = this.supplierGridViewService.getSupplierGridViewColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['onContentReady'] = (e) => {    
+        gridConfig['onContentReady'] = (e) => {  
+            let self1 = this;  
             $log.info('onContentReady', e); 
-            var dataGrid = getGridInstance(this.gridContainer);
+
+
+            let dataGrid = getGridInstance(this.gridContainer);
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource().sort();
-
+            if(filter){
+                this.supplierGridViewService.supplierIndex = 0
+                e.component.selectRowsByIndexes(this.supplierGridViewService.supplierIndex);
+            }
+            else if(this.supplierGridViewService.supplierIndex || this.supplierGridViewService.supplierIndex >= 0){
+                e.component.selectRowsByIndexes(this.supplierGridViewService.supplierIndex);
+            }
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
-            self.supplierGridViewService.sortedFilteredSupplierList = this.mapSource.store()._array;
-            self.supplierGridViewService.multipleSuppliers =  self.supplierGridViewService.sortedFilteredSupplierList.length > 1;
+            self1.supplierGridViewService.sortedFilteredSupplierList = this.mapSource.store()._array;
+            // self1.supplierGridViewService.multipleSuppliers =  self1.supplierGridViewService.sortedFilteredSupplierList.length > 0;
             if (filter || sortOptions){
                     this.mapSource.load()
                     .done(function (items) {
-                        self.supplierGridViewService.sortedFilteredSupplierList = items;
-                        self.supplierGridViewService.multipleSuppliers =  self.supplierGridViewService.sortedFilteredSupplierList.length > 1;
+                        self1.supplierGridViewService.sortedFilteredSupplierList = items;
+                        // self1.supplierGridViewService.multipleSuppliers =  self1.supplierGridViewService.sortedFilteredSupplierList.length > 0;
                     });
             }
         }
@@ -74,13 +86,27 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
                 this.supplierGridViewService.resultsFilters.supplierNameHeader = e.selectedRowsData[0].supplierName;  
               //  this.supplierGridViewService.resultsFilters.businessUnitHeader = e.selectedRowsData[0].businessUnit;  
                 this.supplierGridViewService.getSelectedSupplierMonthlyResults(e.selectedRowsData[0].supplier);
-                angular.element('#tabBySupplier').trigger('click');
-                
             }
+        }
+        gridConfig['onRowClick'] = (e) =>{
+            angular.element('#tabBySupplier').trigger('click');
         }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierViewMonthListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierViewMonthListGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;   
+    }
+
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.selectRows(this.supplierGridViewService.currentlySelectedSupplierRow, false);
+    }
+
+    isEmpty(obj) {
+        for(var key in obj) {
+            if(obj.hasOwnProperty(key))
+                return false;
+        }
+        return true;
     }
     
 }

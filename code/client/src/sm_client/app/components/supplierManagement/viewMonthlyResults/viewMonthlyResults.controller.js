@@ -12,7 +12,7 @@ class ViewMonthlyResultsController extends SupplierManagementController{
         this.parent = SupplierManagementController;
         this.service = viewMonthlyResultsService;   
         this.vari = this.dataService.returnLanguage();  
-        
+        this.scope = $scope
         this.currentShipmentIndex = 0;
         this.purchaseData = this.service.purchaseData;
 
@@ -49,23 +49,32 @@ class ViewMonthlyResultsController extends SupplierManagementController{
     }
     moveToFirst(){
         this.service.supplierIndex = 0;
+        this.service.currentlySelectedSupplierRow = this.service.sortedFilteredSupplierList[this.service.supplierIndex];
         this.selectPOLine(this.service.sortedFilteredSupplierList[this.service.supplierIndex]); 
+        this.scope.$broadcast('SELECTED_SUPPLIER_CHANGED');
     }
     movePrev(){
         if (this.service.supplierIndex > 0){
-            this.service.supplierIndex--;            
+            this.service.supplierIndex--;
+            this.service.currentlySelectedSupplierRow = this.service.sortedFilteredSupplierList[this.service.supplierIndex];
+            this.selectPOLine(this.service.sortedFilteredSupplierList[this.service.supplierIndex]);    
+            this.scope.$broadcast('SELECTED_SUPPLIER_CHANGED');          
         }
-        this.selectPOLine(this.service.sortedFilteredSupplierList[this.service.supplierIndex]);                
     }
     moveNext(){
         if (this.service.supplierIndex < this.service.sortedFilteredSupplierList.length-1){
-            this.service.supplierIndex++;            
+            this.service.supplierIndex++;    
+            this.service.currentlySelectedSupplierRow = this.service.sortedFilteredSupplierList[this.service.supplierIndex];        
+            this.selectPOLine(this.service.sortedFilteredSupplierList[this.service.supplierIndex]);
+            this.scope.$broadcast('SELECTED_SUPPLIER_CHANGED');
         }
-        this.selectPOLine(this.service.sortedFilteredSupplierList[this.service.supplierIndex]);        
+                
     }
     moveToLast(){
         this.service.supplierIndex = this.service.sortedFilteredSupplierList.length-1;
+        this.service.currentlySelectedSupplierRow = this.service.sortedFilteredSupplierList[this.service.supplierIndex];
         this.selectPOLine(this.service.sortedFilteredSupplierList[this.service.supplierIndex]); 
+        this.scope.$broadcast('SELECTED_SUPPLIER_CHANGED');
     }
 }
 
