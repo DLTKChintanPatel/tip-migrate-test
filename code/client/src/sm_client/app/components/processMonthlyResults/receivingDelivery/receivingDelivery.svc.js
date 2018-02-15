@@ -14,14 +14,14 @@ class ReceivingDeliveryService {
                 alignment: 'center',
                 dataField: 'daysEarlyLate',
                 caption: lang.DAYS_EARLY_LATE,
-                width: 120
+                width: '55%'
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'scaleFactor',
                 caption: lang.SCALE_FACTOR,
-                width: 90
+                width: '45%'
             }
         ];
         return columns;
