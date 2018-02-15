@@ -465,8 +465,8 @@ class SmAddressController extends SupplierMasterController {
                         this.eraseRedBorders();
                         this.assingViewDataSources(this.criticalView, this.adminDrawerView);
                     }
-                    this.domain.siteCodes = null;
-                    super.getSupplierSites();
+                    //this.domain.siteCodes = null;
+                    //super.getSupplierSites();
                 });
         }else{
             this.drawRedBorders();
