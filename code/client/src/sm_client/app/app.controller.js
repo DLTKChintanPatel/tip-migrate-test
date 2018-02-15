@@ -24,6 +24,7 @@ class AppController extends ComponentController {
             this.$state.go(path);  //'app.woList'
         }
 
+        this.tipQaVersion = ""
         this.$scope = $scope;
         this.userService = userService;
         this.loginId;
@@ -771,6 +772,7 @@ class AppController extends ComponentController {
             }
         });
         */
+        //Get TipQaVersion
     }
 
     updateBU(BU){
@@ -783,7 +785,15 @@ class AppController extends ComponentController {
     }
 
     openAboutModal(){
-        angular.element("#aboutTipQA").modal("show");
+        if(this.tipQaVersion){
+            angular.element("#aboutTipQA").modal("show");
+        }
+        else{
+            this.dataService.getVersionInfo().then(data =>{
+                this.tipQaVersion = data.data.manifestVersion
+                angular.element("#aboutTipQA").modal("show");
+            })
+        }
     }
 }
 

@@ -46,6 +46,10 @@ class DataService {
         return USER.get(this);
     }
 
+    getVersionInfo(){
+        return this.doPut('getVersionInfo',{});
+    }
+
     getSystemDelimiter(){
         if (this.systemDelimiter.length == 0){
             // TODO eventually get this from db settings
