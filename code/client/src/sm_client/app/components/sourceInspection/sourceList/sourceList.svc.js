@@ -196,6 +196,16 @@ class sourceListService {
             {            
                 alignment: 'center',
                 dataField: 'qtyRejected',
+                caption: lang.QUANTITY_RTV
+            },
+            {            
+                alignment: 'center',
+                dataField: 'qtyMrb',
+                caption: lang.QUANTITY_NCR
+            },
+            {            
+                alignment: 'center',
+                dataField: 'qtyDestroyed',
                 caption: lang.QUANTITY_DESTROYED_IN_TEST
             },
             {            
