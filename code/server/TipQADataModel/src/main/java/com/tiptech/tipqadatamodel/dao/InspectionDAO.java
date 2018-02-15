@@ -325,7 +325,7 @@ public class InspectionDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            session.save(riCriteria);
+            session.saveOrUpdate(riCriteria);
             tx.commit();
             session.close();
         } catch (Exception e) {
