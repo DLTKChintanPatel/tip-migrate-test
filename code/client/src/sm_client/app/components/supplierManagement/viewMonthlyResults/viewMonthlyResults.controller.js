@@ -71,10 +71,12 @@ class ViewMonthlyResultsController extends SupplierManagementController{
                 
     }
     moveToLast(){
-        this.service.supplierIndex = this.service.sortedFilteredSupplierList.length-1;
-        this.service.currentlySelectedSupplierRow = this.service.sortedFilteredSupplierList[this.service.supplierIndex];
-        this.selectPOLine(this.service.sortedFilteredSupplierList[this.service.supplierIndex]); 
-        this.scope.$broadcast('SELECTED_SUPPLIER_CHANGED');
+        if(this.service.sortedFilteredSupplierList.length-1 > 0){
+            this.service.supplierIndex = this.service.sortedFilteredSupplierList.length-1;
+            this.service.currentlySelectedSupplierRow = this.service.sortedFilteredSupplierList[this.service.supplierIndex];
+            this.selectPOLine(this.service.sortedFilteredSupplierList[this.service.supplierIndex]); 
+            this.scope.$broadcast('SELECTED_SUPPLIER_CHANGED');
+        }
     }
 }
 

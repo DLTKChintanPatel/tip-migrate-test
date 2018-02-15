@@ -55,8 +55,6 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
         gridConfig['onContentReady'] = (e) => {  
             let self1 = this;  
             $log.info('onContentReady', e); 
-
-
             let dataGrid = getGridInstance(this.gridContainer);
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource().sort();
