@@ -116,6 +116,7 @@ import com.tiptech.tipqaservices.dto.SiSerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import java.lang.reflect.InvocationTargetException;
+import java.util.Iterator;
 import java.util.Objects;
 import org.apache.logging.log4j.Level;
 import org.springframework.util.StringUtils;
@@ -1219,7 +1220,18 @@ public class SourceInspectionService {
             criteriaFroCommodity.addAll(siComnCommCrit);
             criteriaType = "C";
             siCriteriaDTOList.addAll(loadCommonCriteria(criteriaFroCommodity, siInitiateRequestDTO.getLotQty(), criteriaType, riSetup, siInitiateRequestDTO.getBusinessUnit()));
-
+            
+            if(!siCriteriaDTOList.isEmpty()){
+                Iterator itr = siCriteriaDTOList.iterator();
+                while (itr.hasNext())
+                {
+                    SourceInspectionCriteriaDTO siCriteria = (SourceInspectionCriteriaDTO) itr.next();
+                    if("DFLT".equals(siCriteria.getCritCode())){
+                        itr.remove();
+                    }
+                }
+            }  
+            
             if (siCriteriaDTOList.isEmpty()) {
                 if ("T".equals(riSetup.getUseDefIfnoCrit())) {
                     RiCommCritIntfc defaultCriteriaList = criteriaDAO.getDefaultCrit(businessUnits);
