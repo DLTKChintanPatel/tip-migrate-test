@@ -880,7 +880,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 else{
                     this.updateCaRecordFieldAfterReassign(data.data.caRecord);
                     this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#reassignInfo').modal('show');
                 }
             });
         }
@@ -1028,6 +1028,10 @@ class CaFollowUpController extends CorrectiveActionController {
                 break;
         }
         return doLogout;
+    }
+
+    reassignInfoOkClick(){
+        this.$state.go('app.correctiveaction.cafollowup', {}, {reload: 'app.correctiveaction.cafollowup'});
     }
 }
 
