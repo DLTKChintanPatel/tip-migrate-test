@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.dto.CaTypesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierLetterDistributionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
@@ -557,5 +559,19 @@ public class CorrectiveActionController {
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+    }
+    
+    @RequestMapping(value = "/ca/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody caPwAdminResponseDTO getPwadmin(@RequestBody pwAdminRequestDTO request){
+        caPwAdminResponseDTO response = null;
+        try {
+            response = correctiveActionService.getPwadmin(request);
+        } catch (Exception e) {
+            response = new caPwAdminResponseDTO();
+            System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
 }
