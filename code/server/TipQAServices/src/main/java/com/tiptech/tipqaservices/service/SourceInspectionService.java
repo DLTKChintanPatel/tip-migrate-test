@@ -973,14 +973,18 @@ public class SourceInspectionService {
                         }
 
                         ipCriteriaIntfc.setQuantityCount(quantityCount);
-                        Instant instant = periodDate.atZone(ZoneId.systemDefault()).toInstant();
-                        ipCriteriaIntfc.setDateNextLoad(Date.from(instant));
+                        if(periodDate != null){
+                            Instant instant = periodDate.atZone(ZoneId.systemDefault()).toInstant();
+                            ipCriteriaIntfc.setDateNextLoad(Date.from(instant));
+                        }
+                        
 
                         RiCriteria riCriteria = new RiCriteria();
-                        org.apache.commons.beanutils.BeanUtils.copyProperties(riCriteria, ipCriteriaIntfc);
+                        BeanUtils.copyProperties(ipCriteriaIntfc,riCriteria, PropertyHelper.getNullPropertyNames(ipCriteriaIntfc));
+                        //org.apache.commons.beanutils.BeanUtils.copyProperties(riCriteria, ipCriteriaIntfc);            
                         inspectionDAO.saveSiCriteria(riCriteria);
-
-                        org.apache.commons.beanutils.BeanUtils.copyProperties(dto, ipCriteriaIntfc);
+                        BeanUtils.copyProperties(ipCriteriaIntfc,dto, PropertyHelper.getNullPropertyNames(ipCriteriaIntfc));
+                        //org.apache.commons.beanutils.BeanUtils.copyProperties(dto, ipCriteriaIntfc);
                     }
                 }
 
