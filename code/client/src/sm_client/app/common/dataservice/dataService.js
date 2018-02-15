@@ -2273,6 +2273,14 @@ class DataService {
         return this.doPut('find/getPoNumberPerModule', params);
     }
 
+    getNcPwAdmin(params){
+        return this.doPut('nc/pwAdmin', params);
+    }
+
+    getCaPwAdmin(params){
+        return this.doPut('ca/pwAdmin', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

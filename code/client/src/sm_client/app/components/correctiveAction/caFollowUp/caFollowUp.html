@@ -1,4 +1,4 @@
-<div role="tabpanel" class="tab-pane active" id="tab_identification" style="padding-bottom: 50px">
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="CAFollowUpParentId" class="white-bk">
         <tipadminuidrawer  sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsFollowUpView" ng-model="vm.followUpView">
@@ -120,7 +120,21 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardText()">OK</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardText()">{{vm.vari[0].OK }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reassfing Info Modal -->
+<div class="modal" id="reassignInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" ng-click="vm.reassignInfoOkClick()" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

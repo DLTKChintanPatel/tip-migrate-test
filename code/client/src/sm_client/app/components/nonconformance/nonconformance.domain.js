@@ -5,7 +5,7 @@ const NC = new WeakMap();
 class NonconformanceDomain {
     constructor(){
         NC.set(this,{});
-        this.ncResults = {};
+        this.ncResults = [];
         this.ncData = {};
         this.ncType = {};
         this.ncSerailMasterList = {}
@@ -15,6 +15,11 @@ class NonconformanceDomain {
         this.highestLetter = '';
         this.isStateFromNcUIConfig = false;
         this.memoMap = new Map();
+
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+        this.selectedListRow = null;
+        this.pwAdmin = [];
     }
 
     dumpToLog(){
@@ -28,8 +33,8 @@ class NonconformanceDomain {
 
     clear() {
         NC.set(this, {});
-        this.setNcList({});
-        this.setNcData({});
+        // this.setNcList({});
+        // this.setNcData({});
         this.ncType = {};
         this.ncData = {};
         this.ncRecord = {};
@@ -39,6 +44,14 @@ class NonconformanceDomain {
         this.isNcSerialized = false;
         this.highestLetter ='';
         this.clearMemoText();
+    }
+
+    setPwadmin(pwadmin){
+        this.pwAdmin = pwadmin;
+    }
+
+    getPwadmin(){
+        return this.pwAdmin;
     }
 
     setCurrentGridResults(results){
