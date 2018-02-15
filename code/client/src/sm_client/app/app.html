@@ -85,13 +85,13 @@
                     <!-- END NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-user">
-                        <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" aria-expanded="true"
+                        <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
                             id="dropdownAnchor">
-                        <i class="icon-settings icon-dark"></i>
-                        <!--img alt="" class="img-circle" src="../assets/layouts/layout/img/avatar3_small.jpg">
-                        <span class="username username-hide-on-mobile"> Nick </span>
-                        <i class="fa fa-angle-down"></i-->
-                    </a>
+                            <i class="icon-settings icon-dark"></i>
+                            <!--img alt="" class="img-circle" src="../assets/layouts/layout/img/avatar3_small.jpg">
+                            <span class="username username-hide-on-mobile"> Nick </span>
+                            <i class="fa fa-angle-down"></i-->
+                        </a>
                         <ul class="dropdown-menu dropdown-menu-default multi-level">
                             <li>
                                 <a href="#" ng-click="vm.enableLanguage()"> Enable Language </a>
@@ -105,7 +105,7 @@
                                 <ul class="dropdown-menu">
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
                                     <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467 }">
-                                        <a href="#">Code Maintenance</a>
+                                        <a>Code Maintenance</a>
                                         <ul class="dropdown-menu">
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467}">
                                                 <a ng-click="vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
@@ -162,8 +162,10 @@
                                 </ul>
                             </li>
                             <li>
-                                <a href="#" data-toggle="modal" ng-click="vm.changeBU()">Change Business Unit</span>
-                            </a>
+                                <a href="#" data-toggle="modal" ng-click="vm.changeBU()">Change Business Unit</a>
+                            </li>
+                            <li>
+                                <a href="#"  ng-click="vm.openAboutModal()">About</a>
                             </li>
                             <li>
                                 <a href="#" ng-click="vm.logout()"> Log Out </a>
@@ -450,6 +452,46 @@
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="Ok" ng-click="vm.goHome()">
                 <div class="fixed-length" style="width:30px;">Ok</div>
             </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--About Modal-->
+<div class="modal fade" id="aboutTipQA" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content ">
+            <div class="modal-header">  
+                <span> About TIPQA&trade;</span>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12"> 
+                        <img src="images/default.png" alt="" style="width:100%">
+                    </div>
+                </div>
+                <div class="row"  style="margin-top: 20px">
+                    <div class="text-center">   
+                        <span>TIPQA</span>
+                        <span>Version 7.10.1</span>
+                    </div>
+                    <div class="col-sm-12 "  style="margin-top: 20px">
+                        <p>Copyright&copy; 1989-2018 Tip Technologies, Inc. All rights reserved. 
+                            Unpublished -- rights reserved under the copyrights laws of the United States.
+                            TIPQA, a trademark of TIP Technologies, Inc.
+                        </p>
+                        <p>
+                            <b>Notice to Government Users:</b> This is a restricted computer software as defined in 48 C.F.R. 52.227-19.
+                                As provided in 48 C.F.R. 227.7202-3, the rights of the Department of Defence regarding its use, reproduction
+                                and disclosure are as set forth in the Software License agreement between its contractor and TIP.
+                                
+                                This software is subjected to the terms and conditions of the Software License agreement between TIP Technologies, Inc.,
+                                or its agents, and the License to which this Software is Licensed. It is Confidential and proprietary information of TIP Technologies, Inc.
+                                which is legally privileged. This information is not to be distributed, in any manner, to any other party without the prior express
+                                written consent of TIP technologies, Inc.
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
