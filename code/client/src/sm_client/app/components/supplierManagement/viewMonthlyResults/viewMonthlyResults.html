@@ -10,31 +10,26 @@
     </ul>
 </div>
 <h4 class="page-title"><i class="fa fa-maxcdn"></i> {{vm.vari[0].VIEW_MONTHLY_RESULTS}}</h4>
-<div id="">
-    <div class="col-sm-12">
-        <div class="col-sm-9" style="padding:0em">
-            <div class="col-sm-7" style="padding:0em">
-                <div class="col-sm-4">
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-sm-9" >
+            <div class="row" >
+                <div class="col-sm-2">
                     <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="supplier" readonly ng-model="vm.service.resultsFilters.supplierHeader">
+                    <input type="text" class="form-control " id="supplier" readonly ng-model="vm.service.resultsFilters.supplierHeader">
                 </div>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control input-sm" id="supplierName" readonly ng-model="vm.service.resultsFilters.supplierNameHeader">
+                    <input type="text" class="form-control " id="supplierName" readonly ng-model="vm.service.resultsFilters.supplierNameHeader">
                 </div>
-            </div>
-            <div class="col-sm-5" style="padding:0em">
-
             </div>
         </div>
         <div class="col-sm-3">
-            <div class="col-sm-12">
-                <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-                <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-                <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="Last" ng-click="vm.moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            </div>
+            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+            <button class="btn btn-xs" ng-disabled="!vm.service.multipleSuppliers" title="Last" ng-click="vm.moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
     </div>
     <div class="Header-drawable-wrapper">
