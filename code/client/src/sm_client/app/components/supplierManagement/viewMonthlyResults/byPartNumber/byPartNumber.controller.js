@@ -39,10 +39,12 @@ class ByPartNumberController extends ViewMonthlyResultsController{
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.byPartNumberService.getPartNumberGridColumns(this.vari[0]);
+        gridConfig['height'] = 500;
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e); 
+            e.component.selectRowsByIndexes(0)
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
@@ -68,9 +70,9 @@ class ByPartNumberController extends ViewMonthlyResultsController{
     getParamBase(){
         let userData = this.dataService.getUser().getUserData();
         return {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
-                "partNumber" : this.partNumber
+            "loginId" : userData.loginId,
+            "businessUnit" : userData.businessUnit,
+            "partNumber" : this.partNumber
         } 
     }
     

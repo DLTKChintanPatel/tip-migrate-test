@@ -18,14 +18,14 @@ class VmrQueryBuildController extends ViewMonthlyResultsController{
         
         if ( !this.userCanEdit ) {
             this.vmrQueryBuildService.getDefaultResultsData(this.dataService.getUser().getUserData().suppliers);
-            angular.element('#tabSupplierGridView').trigger('click');
+            
         }
                             
     }
 
     getQueryData(){
         this.vmrQueryBuildService.getMonthlyResultsData(); 
-        angular.element('#tabSupplierGridView').trigger('click');
+        // angular.element('#tabSupplierGridView').trigger('click');
     }
 
     clearFields(){
