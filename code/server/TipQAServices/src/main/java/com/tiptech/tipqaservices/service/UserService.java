@@ -192,14 +192,15 @@ public class UserService {
                 if(supplierRel.getIsDefault().equals("T")) {
                     defaultAcIdSupplierRel = supplierRel;
                 }
-                if (supplierRel.getSiteCode() != null) {
-                    if (siteCodesBySupplierNum.containsKey(supplierNumber)) {
-                        siteCodeSet = siteCodesBySupplierNum.get(supplierNumber);
-                    } else {
-                        siteCodeSet = new HashSet<>();
-                        siteCodesBySupplierNum.put(supplierNumber, siteCodeSet);
-                    }
-                    siteCodeSet.add(supplierRel.getSiteCode());
+                //Create map even though sitecode is null
+                if (siteCodesBySupplierNum.containsKey(supplierNumber)) {
+                    siteCodeSet = siteCodesBySupplierNum.get(supplierNumber);
+                } else {
+                    siteCodeSet = new HashSet<>();
+                    siteCodesBySupplierNum.put(supplierNumber, siteCodeSet);
+                }
+                if (supplierRel.getSiteCode() != null){
+                    siteCodeSet.add(supplierRel.getSiteCode());    
                 }
             }
         } else {

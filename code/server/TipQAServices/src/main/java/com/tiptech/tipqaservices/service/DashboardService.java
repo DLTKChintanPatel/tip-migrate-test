@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
+import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
@@ -28,8 +30,13 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
+import com.tiptech.tipqaservices.dto.DashBoardSummaryDTO;
+import com.tiptech.tipqaservices.dto.DashboardSummaryBySupplierDTO;
+import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import static com.tiptech.tipqaservices.service.QueryService.logger;
 
 import java.io.StringReader;
@@ -38,6 +45,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -85,6 +93,9 @@ public class DashboardService {
 
     @Autowired
     QueryDAO queryDAO;
+    
+    @Autowired
+    SupplierPerformanceBlendDAO supplierPerformanceBlendDAO;
 
 //    @Autowired
 //    DashboardDAO dashboardDAO;
@@ -696,5 +707,98 @@ public class DashboardService {
 
         QueryOptionsDTO result = new QueryOptionsDTO(joins, criteria, variables, dates);
         return result;
+    }
+    
+    public SupplierDashboardReponseDTO getDashboardSummary(SupplierDashboardRequestDTO request) throws Exception {
+        
+        SupplierDashboardReponseDTO response = new SupplierDashboardReponseDTO();
+        
+        //Prepare data for getting rating data from db
+        Calendar cal = Calendar.getInstance();
+        int startMonth = cal.get(Calendar.MONTH); // 1 less from current month
+        int startYear  = cal.get(Calendar.YEAR);
+        if(startMonth == (Calendar.DECEMBER - 1)){
+            startYear = startYear-1;
+        }
+        long targetMonths = 12;
+        Date activityDateLimit = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonths));
+        //endYear and endMonth are in the past
+        int endYear = com.tiptech.tipqadatamodel.util.DateUtils.getYearFromDate(activityDateLimit);
+        int endMonth = com.tiptech.tipqadatamodel.util.DateUtils.getMonthFromDate(activityDateLimit);
+        boolean bySiteCode = (request.isActivateSupplierBySiteCode());
+            
+        //Get all supplier sitecode code combination
+        Map<String, Set<String>> suppliers = userInfo.getSiteCodesBySupplierNum();
+        List<DashboardSummaryBySupplierDTO> ratingSummary = new ArrayList<>();
+        long chartId = 0;
+        for (Map.Entry<String, Set<String>> supplierEntry : suppliers.entrySet()) {
+            String supplierNum = supplierEntry.getKey();
+            Set<String> siteCodes = supplierEntry.getValue();
+            
+            //For each supplier, fill DashboardSummaryBySupplierDTO
+            //create list of DashboardSummaryBySupplierDTO
+            //For each DashboardSummaryBySupplierDTO, get quality and delivery performance rating
+            if(!bySiteCode){
+                DashboardSummaryBySupplierDTO ratingSummaryBySupplier = new DashboardSummaryBySupplierDTO();
+                ratingSummaryBySupplier.setSupplier(supplierNum);
+                ratingSummaryBySupplier.setBusinessUnit(request.getBusinessUnit());
+                ratingSummaryBySupplier.setChartId(chartId++);
+                List<DashBoardSummaryDTO> ratingForEachSupplier = getRowForSupplierSite(request.getBusinessUnit(), supplierNum, null, startYear, startMonth, endYear, endMonth, bySiteCode);
+                ratingSummaryBySupplier.setQualDelSummary(ratingForEachSupplier);
+                ratingSummary.add(ratingSummaryBySupplier);
+            }else if(bySiteCode && !siteCodes.isEmpty()){
+                for (String siteCode : siteCodes) {
+                    DashboardSummaryBySupplierDTO ratingSummaryBySupplier = new DashboardSummaryBySupplierDTO();
+                    ratingSummaryBySupplier.setSupplier(supplierNum);
+                    ratingSummaryBySupplier.setSiteCode(siteCode);
+                    ratingSummaryBySupplier.setChartId(chartId++);
+                    ratingSummaryBySupplier.setBusinessUnit(request.getBusinessUnit());
+                    List<DashBoardSummaryDTO> ratingForEachSupplier = getRowForSupplierSite(request.getBusinessUnit(), supplierNum, siteCode, startYear, startMonth, endYear, endMonth, bySiteCode);
+                    ratingSummaryBySupplier.setQualDelSummary(ratingForEachSupplier);
+                    ratingSummary.add(ratingSummaryBySupplier);
+                }
+            }
+            response.setRatingSummary(ratingSummary);   
+        }
+        return response;
+    }
+    
+    private List<DashBoardSummaryDTO> getRowForSupplierSite(String businessUnit,String supplierNum, String siteCode, int startYear, int startMonth, int endYear, int endMonth, boolean bySiteCode) throws Exception {
+        long qtyTotal;  
+        String label;
+        String activity;
+        List<SupplierRating> rateList = supplierPerformanceBlendDAO.getSupplierRatesForBlendRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, 
+            businessUnit, 
+            supplierNum, 
+            siteCode,
+            startYear, 
+            startMonth,
+            endYear, 
+            endMonth, 
+            null, //part number not needed  
+            null, //commodity not needed
+            bySiteCode,
+            null);
+        List<DashBoardSummaryDTO> ratingForEachSupplier = new ArrayList<>();
+        for(SupplierRating rate : rateList) {
+            DashBoardSummaryDTO dto = new DashBoardSummaryDTO();
+//                    qtyTotal = rate.getPiecesTotal().longValue();
+//                    activity = rate.getRiActivity();
+            label = constructLabel(rate.getRatingMonth(), rate.getRatingYear());
+            dto.setLabel(label);
+            dto.setDeliveryRating(rate.getRiDelivery());
+            dto.setQualityRating(rate.getRiQuality());
+            ratingForEachSupplier.add(dto);
+        }
+        return ratingForEachSupplier;
+    }
+    
+    private String constructLabel(long month, long year) throws Exception {
+        String label = Long.toString(month) + "-" + Long.toString(year);
+
+        Date date = new SimpleDateFormat("MM-yyyy").parse(label);
+        label = new SimpleDateFormat("MMM-yy").format(date);
+
+        return label;
     }
 }
