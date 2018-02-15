@@ -2361,7 +2361,7 @@ class SourceResultsController extends SourceInspectionController {
     getStandardTextMemo(selectedRowData) {
         $log.info('getStandardTextMemo()', angular.toJson(selectedRowData));
         let standardTextMemoReqDto = {
-            moduleType: "RI",
+            moduleType: "G",
             rStatus: "A",
             mtsn: selectedRowData.standardTextMtsn,
             businessUnit: selectedRowData.businessUnit

@@ -180,6 +180,20 @@ class SupplierCategoryController extends ComponentController {
                 self.qicWeightsGridConfig = self.getQualitativeScaleFactorsGridConfig(self); //Need to pass this variable to access scope in customizeColumns property
             });
         }
+        
+        $scope.$on('tip:logout', (event) => {
+            $log.info("SupplierCategoryController tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     setLanguageAfterInit() {
