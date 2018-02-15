@@ -11,7 +11,6 @@ class SmStatusUpdateController extends SupplierMasterController {
         
         this.fromState = $stateParams.fromState;
         this.stateName = $state.current.name;
-        this.supplierMasterDomain = suppliermasterdomain;
         this.smStatusUpdateService = smStatusUpdateService;
         this.smSupplierStatusGridContainer = this.enums.SUPPLIER_STATUS_GRID_CONTAINER;
         this.smSupplierStatusGridGenericName = this.enums.SUPPLIER_STATUS_GRID_GENERIC_NAME;
@@ -40,35 +39,15 @@ class SmStatusUpdateController extends SupplierMasterController {
         this.gridCanEdit = !this.isSmStatusUpdateViewOnly;
         this.loadStatusCodeList();
 
-        this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();   
+        this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();   
         if(this.suppliermasterSelectedRow){
             this.loadSupplierStatus();            
         } 
+        this.applyMenuItemAccess(); 
 
         let self = this;
-        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
-            //self variable is a workaround to access scope variable in events
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
-                self.domain.setSupplierReadOnly(true);
-                self.setScreenViewOnly();
-            } else {
-                self.domain.setSupplierReadOnly(false);
-                self.isSmStatusUpdateViewOnly = !self.userCanEdit;
-                if ( self.isSmStatusUpdateViewOnly ) {
-                    self.setScreenViewOnly();
-                } else {
-                    this.gridCanEdit = true;
-                }
-                if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, {reload: self.stateName});
-                }
-            }
-            if(self.suppliermasterSelectedRow){
-                self.loadSupplierStatus();                
-            }
-        });
-
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            self.suppliermasterSelectedRow = self.domain.getCurrentSupplier();   
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit ) {
                 self.domain.setSupplierReadOnly(true);
@@ -79,7 +58,7 @@ class SmStatusUpdateController extends SupplierMasterController {
                 if ( self.isSmStatusUpdateViewOnly ) {
                     self.setScreenViewOnly();
                 } else {
-                    this.gridCanEdit = true;
+                    self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, {reload: self.stateName});
@@ -88,8 +67,9 @@ class SmStatusUpdateController extends SupplierMasterController {
             if(self.suppliermasterSelectedRow){
                 self.loadSupplierStatus();                
             }
+            self.applyMenuItemAccess();
         });
-        this.applyMenuItemAccess();     
+            
     }
     
     getListGridConfig(){
@@ -136,35 +116,9 @@ class SmStatusUpdateController extends SupplierMasterController {
         }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
-            // this.gridInstance = getGridInstance(this.smSupplierStatusGridContainer);
-            // var keys = this.gridInstance.getSelectedRowKeys();
-            // if(keys.length == 0){
-            //     e.component.selectRowsByIndexes(0);
-            //     this.selectedRowIndex = 0;
-            // }
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
-            // let rows = gridGetSelectedRowsDataAll(this.smSupplierStatusGridContainer);
-            // this.selectedRowIndex = gridGetRowIndexByKey(this.smSupplierStatusGridContainer, rows[0]);     
-            
-            // if(e.selectedRowsData.length > 0){
-            //     let currentRow = gridGetRowIndexByKey(this.smSupplierStatusGridContainer, e.selectedRowsData[0]);
-            //     if((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)){
-            //         let dataGrid = getGridInstance(this.smSupplierStatusGridContainer);
-            //         let hasEditData = dataGrid.hasEditData();
-            //         console.log('hasEditDataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ', dataGrid.hasEditData());
-            //         let deferred = gridSaveEditData(this.smSupplierStatusGridContainer);
-            //         deferred.done(function (result) {
-            //             self.saveSupplierStatus(true);
-            //             self.selectedRowIndex = currentRow; 
-            //         });  
-            //         this.updateViews();                    
-            //     }
-            // }
-            // if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
-            //     e.component.selectRowsByIndexes(this.selectedRowIndex);
-            // }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -178,6 +132,7 @@ class SmStatusUpdateController extends SupplierMasterController {
             $log.info('onInitNewRow', e);
             e.data.loginid = this.userData.loginId;                
             e.data.businessUnit = this.userData.businessUnit;
+            e.data.siteCode = this.suppliermasterSelectedRow.siteCode;
             e.data.CDatetime = this.dateToFrmtDate(new Date());  
         }
         gridConfig['onRowInserting'] = (e) => {
@@ -237,6 +192,7 @@ class SmStatusUpdateController extends SupplierMasterController {
     }
 
     saveSupplierStatus(rowData) {
+        $log.info("rowData: " + rowData)
         rowData.VNumber = this.suppliermasterSelectedRow.supplier;
         rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
         let request = {
