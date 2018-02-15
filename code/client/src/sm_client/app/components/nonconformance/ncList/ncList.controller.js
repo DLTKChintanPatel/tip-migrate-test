@@ -55,6 +55,11 @@ class NcListController extends NonconformanceController {
             ctx: this
         };
 
+        if(this.internalUserOrAdmin && this.userData.suppliers.length == 0){
+            this.queryArg.autoLoad = false;
+            this.ncListGridData = [];
+        }
+
         this.ncListgridCanEdit = this.gridCanEdit;
         this.userData = dataService.getUser().getUserData();
         this.domain.setIsStateFromNcUIConfig(false);

@@ -64,6 +64,10 @@ class SourceListController extends SourceInspectionController {
             ctx: this
         };
 
+        if(this.internalUser && this.userData.suppliers.length == 0){
+            this.queryArg.autoLoad = false;
+        }
+
         this.lang = this.vari[0];
 
         var self = this;
