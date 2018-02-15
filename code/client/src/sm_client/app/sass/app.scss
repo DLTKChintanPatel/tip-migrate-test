@@ -3511,3 +3511,8 @@ div[dx-chart] {
     height: 300px;
   }
 }
+
+.anchor-tag-not-active {
+  pointer-events: none;
+  cursor: pointer;
+ }

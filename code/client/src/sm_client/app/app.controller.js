@@ -775,12 +775,15 @@ class AppController extends ComponentController {
 
     updateBU(BU){
         this.newBU = BU;
-
         console.log("NEW BU",this.newBU);
     }
 
     activate(){
         $log.info("Activate");
+    }
+
+    openAboutModal(){
+        angular.element("#aboutTipQA").modal("show");
     }
 }
 
