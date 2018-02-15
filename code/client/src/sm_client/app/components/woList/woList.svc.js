@@ -9,6 +9,10 @@ class WoListService {
         this.dataservice = dataService;
     }
 
+    getSupplierDashboard(params){
+        return this.dataservice.getSupplierDashboard(params).then(result => result.data);
+    }
+
     getData(params) {
         console.log("woList svc called");
         return this.dataservice.woListGet(params).then(result => result.data);
