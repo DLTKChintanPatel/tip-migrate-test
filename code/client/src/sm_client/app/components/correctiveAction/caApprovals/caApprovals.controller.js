@@ -489,7 +489,7 @@ yesMarkAsApproved(){
         caType: this.caType.type,
         businessUnit: this.userData.businessUnit,
         groupId: selectedRowData.presp,
-        caWhoResp: this.ApprUserName,
+        caWhoResp: this.ApprUserName? this.ApprUserName : this.userData.loginId,
         na: "F",
         caApprPk: selectedRowData.caApprPk,
         asmntOrder: selectedRowData.asmntOrder,

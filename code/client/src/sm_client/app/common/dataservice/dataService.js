@@ -46,6 +46,10 @@ class DataService {
         return USER.get(this);
     }
 
+    getVersionInfo(){
+        return this.doPut('getVersionInfo',{});
+    }
+
     getSystemDelimiter(){
         if (this.systemDelimiter.length == 0){
             // TODO eventually get this from db settings
@@ -2271,6 +2275,14 @@ class DataService {
 
     getPoNumberList(params){
         return this.doPut('find/getPoNumberPerModule', params);
+    }
+
+    getNcPwAdmin(params){
+        return this.doPut('nc/pwAdmin', params);
+    }
+
+    getCaPwAdmin(params){
+        return this.doPut('ca/pwAdmin', params);
     }
 
     static factory($q, $http, restService) {

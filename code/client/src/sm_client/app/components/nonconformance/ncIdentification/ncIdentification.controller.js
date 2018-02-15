@@ -12,6 +12,7 @@ class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
         super('ncIdentification', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.name = 'ncIdentification';
+        $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
         this.location =  $location;
         this.userData = this.dataService.getUser().getUserData();
@@ -24,8 +25,6 @@ class NcIdentificationController extends NonconformanceController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
-        this.setCanSave(true);
-        this.setCanCancel(true);
         this.isFromNcUIConfig = false;
         this.isNcViewOnly = false;
         this.isTraceBySerialDisabled = false;

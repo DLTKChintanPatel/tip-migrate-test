@@ -175,6 +175,15 @@ class WoListController extends ComponentController {
         return barChartOptions;
     }
 
+    testNC() {
+        let ncsn = 10;
+        let params = {
+            "ncsn": ncsn,
+            "ncType": null
+        }
+        this.$state.go('app.nonconformance.ncidentification', params);
+    }
+
     getAllCharts() {
         this
             .woListService
