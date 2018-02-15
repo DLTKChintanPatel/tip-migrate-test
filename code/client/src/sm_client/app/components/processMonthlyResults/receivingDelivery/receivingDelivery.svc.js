@@ -13,15 +13,13 @@ class ReceivingDeliveryService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'daysEarlyLate',
-                caption: lang.DAYS_EARLY_LATE,
-                width: 120
+                caption: lang.DAYS_EARLY_LATE
             }, {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'scaleFactor',
-                caption: lang.SCALE_FACTOR,
-                width: 90
+                caption: lang.SCALE_FACTOR
             }
         ];
         return columns;
