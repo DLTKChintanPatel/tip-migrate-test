@@ -116,6 +116,7 @@ import com.tiptech.tipqaservices.dto.SiSerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import java.lang.reflect.InvocationTargetException;
+import java.util.Iterator;
 import java.util.Objects;
 import org.apache.logging.log4j.Level;
 import org.springframework.util.StringUtils;
@@ -973,14 +974,18 @@ public class SourceInspectionService {
                         }
 
                         ipCriteriaIntfc.setQuantityCount(quantityCount);
-                        Instant instant = periodDate.atZone(ZoneId.systemDefault()).toInstant();
-                        ipCriteriaIntfc.setDateNextLoad(Date.from(instant));
+                        if(periodDate != null){
+                            Instant instant = periodDate.atZone(ZoneId.systemDefault()).toInstant();
+                            ipCriteriaIntfc.setDateNextLoad(Date.from(instant));
+                        }
+                        
 
                         RiCriteria riCriteria = new RiCriteria();
-                        org.apache.commons.beanutils.BeanUtils.copyProperties(riCriteria, ipCriteriaIntfc);
+                        BeanUtils.copyProperties(ipCriteriaIntfc,riCriteria, PropertyHelper.getNullPropertyNames(ipCriteriaIntfc));
+                        //org.apache.commons.beanutils.BeanUtils.copyProperties(riCriteria, ipCriteriaIntfc);            
                         inspectionDAO.saveSiCriteria(riCriteria);
-
-                        org.apache.commons.beanutils.BeanUtils.copyProperties(dto, ipCriteriaIntfc);
+                        BeanUtils.copyProperties(ipCriteriaIntfc,dto, PropertyHelper.getNullPropertyNames(ipCriteriaIntfc));
+                        //org.apache.commons.beanutils.BeanUtils.copyProperties(dto, ipCriteriaIntfc);
                     }
                 }
 
@@ -1215,7 +1220,18 @@ public class SourceInspectionService {
             criteriaFroCommodity.addAll(siComnCommCrit);
             criteriaType = "C";
             siCriteriaDTOList.addAll(loadCommonCriteria(criteriaFroCommodity, siInitiateRequestDTO.getLotQty(), criteriaType, riSetup, siInitiateRequestDTO.getBusinessUnit()));
-
+            
+            if(!siCriteriaDTOList.isEmpty()){
+                Iterator itr = siCriteriaDTOList.iterator();
+                while (itr.hasNext())
+                {
+                    SourceInspectionCriteriaDTO siCriteria = (SourceInspectionCriteriaDTO) itr.next();
+                    if("DFLT".equals(siCriteria.getCritCode())){
+                        itr.remove();
+                    }
+                }
+            }  
+            
             if (siCriteriaDTOList.isEmpty()) {
                 if ("T".equals(riSetup.getUseDefIfnoCrit())) {
                     RiCommCritIntfc defaultCriteriaList = criteriaDAO.getDefaultCrit(businessUnits);

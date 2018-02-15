@@ -132,10 +132,6 @@ public interface CriteriaIntfc {
     public BigDecimal getAql();
     
     public void setAql(BigDecimal aql);
-
-    public String getPrvntIfPriorCritIncmp();
-
-    public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp);
     
     public long getAttachmentGrpTemplate();
 

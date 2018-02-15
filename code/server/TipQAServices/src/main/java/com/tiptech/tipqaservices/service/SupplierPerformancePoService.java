@@ -95,13 +95,13 @@ public class SupplierPerformancePoService {
         private BigDecimal qtyReceivedSum;
         private BigDecimal qtyEarlySum;
         private BigDecimal qtyLateSum;
-        private Map<String,BigDecimal> qtyOrderedSumByPONumMap;
+        private BigDecimal qtyOrderedSum;
 
         public Summary() {
             this.qtyReceivedSum = BigDecimal.ZERO;
             this.qtyEarlySum = BigDecimal.ZERO;
             this.qtyLateSum = BigDecimal.ZERO;
-            this.qtyOrderedSumByPONumMap = new HashMap<>();
+            this.qtyOrderedSum = BigDecimal.ZERO;
         }
 
         @Override
@@ -110,7 +110,7 @@ public class SupplierPerformancePoService {
                     "qtyReceivedSum = " + qtyReceivedSum +
                     ", qtyEarlySum = " + qtyEarlySum +
                     ", qtyLateSum = " + qtyLateSum +
-                    ", qtyOrderedSumByPONumMap = " + qtyOrderedSumByPONumMap +
+                    ", qtyOrderedSumByPONumMap = " + qtyOrderedSum +
                     '}';
         }
     }
@@ -128,12 +128,7 @@ public class SupplierPerformancePoService {
                 summary.qtyReceivedSum = summary.qtyReceivedSum.add(po.getQtyReceived());
                 summary.qtyEarlySum = summary.qtyEarlySum.add(po.getQtyEarly());
                 summary.qtyLateSum = summary.qtyLateSum.add(po.getQtyLate());
-                BigDecimal qtyOrderedSumByPONum = summary.qtyOrderedSumByPONumMap.get(po.getPoNumber());
-                if(qtyOrderedSumByPONum == null) {
-                    qtyOrderedSumByPONum = BigDecimal.ZERO;
-                }
-                qtyOrderedSumByPONum = qtyOrderedSumByPONum.add(po.getQtyOrdered());
-                summary.qtyOrderedSumByPONumMap.put(po.getPoNumber(), qtyOrderedSumByPONum);
+                summary.qtyOrderedSum = summary.qtyOrderedSum.add(po.getQtyOrdered());
             };
         }
 
@@ -143,16 +138,7 @@ public class SupplierPerformancePoService {
                 summary.qtyReceivedSum = summary.qtyReceivedSum.add(summary1.qtyReceivedSum);
                 summary.qtyEarlySum = summary.qtyEarlySum.add(summary1.qtyEarlySum);
                 summary.qtyLateSum = summary.qtyLateSum.add(summary1.qtyLateSum);
-                Iterator<Map.Entry<String, BigDecimal>> qtyOrderedSumIter = summary.qtyOrderedSumByPONumMap.entrySet().iterator();
-                String keyPONumber;
-                BigDecimal value;
-                Map.Entry<String, BigDecimal> qtyOrderedSumByPO;
-                while(qtyOrderedSumIter.hasNext()) {
-                    qtyOrderedSumByPO = qtyOrderedSumIter.next();
-                    keyPONumber = qtyOrderedSumByPO.getKey();
-                    value = qtyOrderedSumByPO.getValue().add(summary1.qtyOrderedSumByPONumMap.get(keyPONumber));
-                    summary.qtyOrderedSumByPONumMap.put(keyPONumber, value);
-                }
+                summary.qtyOrderedSum = summary.qtyOrderedSum.add(summary1.qtyOrderedSum);
                 return summary;
             };
         }
@@ -194,7 +180,7 @@ public class SupplierPerformancePoService {
         deliveryPieces.calculateLate();
         deliveryPieces.calculateOnTime();
 
-        //deliveryPieces.setQtyOrdered(summary.qtyOrderedSum); TODO BADRI
+        deliveryPieces.setQtyOrdered(summary.qtyOrderedSum);
         deliveryPieces.calculateOutstanding();
         deliveryPieces.calculateResultOutstanding();
 
@@ -265,8 +251,7 @@ public class SupplierPerformancePoService {
             delivery.setDateMrpPromised(poRec.getDateMrpPromised());
             delivery.setDateOrgPromised(poRec.getDateOrgPromised());
             delivery.setScheduleDate(poRec.getScheduleDate());
-            delivery.setQtyOrdered(poMap.getValue().stream().map(SupplierPORecord::getShipmentQty)
-                                .reduce(BigDecimal.ZERO, BigDecimal::add));
+            delivery.setQtyOrdered(poRec.getShipmentQty());
             delivery.setQtyReceived(poMap.getValue().stream().map(SupplierPORecord::getSrLotQty)
                                 .reduce(BigDecimal.ZERO, BigDecimal::add));
             delivery.setDaysEarly(poMap.getValue().stream().map(SupplierPORecord::getDaysEarly)
@@ -277,8 +262,8 @@ public class SupplierPerformancePoService {
                                 .reduce(BigDecimal.ZERO, BigDecimal::add));
             delivery.setQtyLate(poMap.getValue().stream().map(SupplierPORecord::getQtyLate)
                                 .reduce(BigDecimal.ZERO, BigDecimal::add));
-            delivery.setQtyOutstanding(poMap.getValue().stream().map(SupplierPORecord::getQtyOutstanding)
-                                .reduce(BigDecimal.ZERO, BigDecimal::add));
+
+            delivery.calculateOutstanding();
             delivery.calculatePartialCredit();
 
             poDeliveries.add(delivery);
@@ -288,12 +273,6 @@ public class SupplierPerformancePoService {
             if (!ratingBySite) {
                 poDelivery.setSiteCode("N/A");
             }
-
-            //String excludedProperties = null;
-            //if (!ratingBySite) {
-            //    excludedProperties = "siteCode";
-           // }
-            //BeanUtils.copyProperties(delivery, poDelivery, excludedProperties);
 
             poDeliveryDAO.savePoDelivery(poDelivery);
 
