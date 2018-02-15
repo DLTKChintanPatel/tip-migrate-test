@@ -1268,24 +1268,17 @@ public class CorrectiveActionService {
                 }    
                 break;
             case "WFL":
-               CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
-               List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(req.getCaType(),req.getLocateCode(),req.getEnableApprovalByLocateCode() ,businessUnitList);
-               updateCaRecordObjFields(correctObj, req.getNextState());
-               if(calineCaCoByA.getActionDueDate() != null){        
-                    correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());
-               }else if(caTypeObj.getDfltFollowupDays() != null){
-                   Integer DfltFollowupDays = (int) (long) caTypeObj.getDfltFollowupDays();
-                   correctObj.setCaFlwActionDue(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), DfltFollowupDays, req.getBusinessUnit()));
-               }
-//                if(approvalGroups.isEmpty()){
-                    if("T".equals(caTypeObj.getAutoAssignAuthorWfl())){
-                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
-                    }else{
-                    //If no approval group exist
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getGroupId());
-                    }
-//                }
-                
+                CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
+                updateCaRecordObjFields(correctObj, req.getNextState());
+                if(calineCaCoByA.getActionDueDate() != null){        
+                     correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());
+                }else if(caTypeObj.getDfltFollowupDays() != null){
+                    Integer DfltFollowupDays = (int) (long) caTypeObj.getDfltFollowupDays();
+                    correctObj.setCaFlwActionDue(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), DfltFollowupDays, req.getBusinessUnit()));
+                }
+                if("T".equals(caTypeObj.getAutoAssignAuthorWfl())){
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                }
                 break;
             case "WCL":
                 List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
