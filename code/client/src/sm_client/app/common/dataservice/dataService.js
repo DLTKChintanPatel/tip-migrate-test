@@ -2122,6 +2122,10 @@ class DataService {
         return this.doPut('getMemoText', params);
     }
 
+    getSupplierDashboard(params){
+        return this.doPut('dashboard/getSupplierRatingSummary', params);
+    }
+
     getCharts(params) {
         return this.doPut('dashboard/getCharts', params);
     }

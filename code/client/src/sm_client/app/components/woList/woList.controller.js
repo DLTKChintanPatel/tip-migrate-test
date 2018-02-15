@@ -118,6 +118,61 @@ class WoListController extends ComponentController {
 //        this.onChangeOfUserType();
         // this.loadChartsData(this.currentUserType);
         // this.getAllChartsForUserType(this.currentUserType);
+
+        this.supplierPerformanceChartDataSource = {};
+        this.allSupplierCharts = [];
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            activateSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode == "T" ? true : false,
+            defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
+        }
+        this.woListService.getSupplierDashboard(params).then(data => {
+            let self = this;
+            this.allSupplierCharts = data.ratingSummary;
+            this.allSupplierCharts.forEach(function(item) {
+                self.supplierPerformanceChartDataSource['chart'+item.chartId] = item.qualDelSummary
+              });
+        });      
+    }
+
+    getSupplierPerformanceChartOptions(chartId, typeOfChart, item) {
+        let chartTitle = (typeOfChart =='quality')? 'Quality Performance' : 'Delivery Performance';
+        let caption = item.siteCode? item.siteCode+" - "+item.supplier : item.supplier;
+        let fieldName = (typeOfChart =='quality')? 'qualityRating' : 'deliveryRating';
+        let barChartOptions = {
+            bindingOptions: {
+                dataSource: 'vm.supplierPerformanceChartDataSource.chart'+chartId
+            },
+            commonSeriesSettings: {
+                argumentField: "label",
+                type: "bar",
+                hoverMode: "allArgumentPoints",
+                selectionMode: "allArgumentPoints",
+                label: {
+                    visible: true,
+                    format: {
+                        type: "fixedPoint",
+                        precision: 0
+                    }
+                }
+            },
+            series: [
+                { valueField: "deliveryRating", name: caption }
+            ],
+            title: chartTitle,
+            legend: {
+                verticalAlignment: "bottom",
+                horizontalAlignment: "center"
+            },
+            "export": {
+                enabled: false
+            },
+            onPointClick: function (e) {
+                e.target.select();
+            }
+        };
+        return barChartOptions;
     }
 
     testNC() {
