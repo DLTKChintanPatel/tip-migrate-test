@@ -172,10 +172,6 @@ public class CorrectiveActionDAO extends BaseDAO {
 
         List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
         
-        if ( suppliers == null || suppliers.size() == 0 ) {
-            return response;
-        }
-        
         if (businessUnit != null) {
             StringBuilder sql = new StringBuilder(512);
             sql.append("SELECT CORRECT.SITE_CODE, CORRECT.BUSINESS_UNIT, CORRECT.CA_TYPE, \n");
@@ -193,7 +189,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(" WHERE (CORRECT.CA_TYPE IN (:caTypes))\n");
             sql.append(" AND (CORRECT.CA_STATUS <> 'VD') \n");
             sql.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
-            sql.append(" AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
+            if (suppliers != null && !suppliers.isEmpty()){
+                sql.append(" AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
+            }
             
             for ( String crit : qOptions.getCriteria() ) {
                 sql.append(crit);

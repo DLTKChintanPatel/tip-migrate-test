@@ -42,12 +42,7 @@ public class RiRecordDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public  List<RiRecord> querySiRecords(List<String> suppliers, String businessUnit, QueryOptionsDTO qOptions) {
-        List<RiRecord> siRecords;
-        
-        if ( suppliers == null || suppliers.size() == 0 ) {
-            siRecords = new ArrayList<>();
-            return siRecords;
-        }
+        List<RiRecord> siRecords = new ArrayList<>();
         
         StringBuffer sb = new StringBuffer(8192);
         sb.append("SELECT DISTINCT RI_RECORD.* \n");  // 0-2
@@ -59,7 +54,9 @@ public class RiRecordDAO extends BaseDAO{
         sb.append("WHERE RI_RECORD.BUSINESS_UNIT = :busUnit \n");
         sb.append("AND RI_RECORD.INSP_ORIGIN = 'S' \n");
         sb.append("AND RI_RECORD.R_STATUS = 'A' \n");
-        sb.append("AND RI_RECORD.SUPPLIER in (:supplier) \n");
+        if ((suppliers != null) && !suppliers.isEmpty()){
+            sb.append("AND RI_RECORD.SUPPLIER in (:supplier) \n");
+        }
         for ( String crit : qOptions.getCriteria() ) {
             sb.append(crit);
             sb.append("\n");

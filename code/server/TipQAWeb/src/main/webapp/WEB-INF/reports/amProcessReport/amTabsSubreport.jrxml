@@ -21,7 +21,9 @@
 	<detail>
 		<band height="150" splitType="Immediate">
 			<frame>
-				<reportElement mode="Transparent" x="0" y="0" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="a0591fac-938f-412a-b8f0-7cfaf6bae02c"/>
+				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="555" height="21" uuid="a0591fac-938f-412a-b8f0-7cfaf6bae02c">
+					<property name="ShowOutOfBoundContent" value="false"/>
+				</reportElement>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>

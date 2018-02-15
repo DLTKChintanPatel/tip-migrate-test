@@ -1,10 +1,34 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcCritAttach;
+import com.tiptech.tipqadatamodel.domain.AcGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.AmCritAttach;
 import com.tiptech.tipqadatamodel.domain.AmGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.CaCritAttach;
+import com.tiptech.tipqadatamodel.domain.CaGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.ChCritAttach;
+import com.tiptech.tipqadatamodel.domain.ChGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.DmCritAttach;
+import com.tiptech.tipqadatamodel.domain.DmGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
+import com.tiptech.tipqadatamodel.domain.GCritAttach;
+import com.tiptech.tipqadatamodel.domain.GGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.GtCritAttach;
+import com.tiptech.tipqadatamodel.domain.GtGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.IpCritAttach;
 import com.tiptech.tipqadatamodel.domain.IpGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.NcCritAttach;
+import com.tiptech.tipqadatamodel.domain.NcGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.RiCritAttach;
+import com.tiptech.tipqadatamodel.domain.RiGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.SnCritAttach;
+import com.tiptech.tipqadatamodel.domain.SnGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.SpcCritAttach;
+import com.tiptech.tipqadatamodel.domain.SpcGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.SrCritAttach;
+import com.tiptech.tipqadatamodel.domain.SrGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.TmCritAttach;
+import com.tiptech.tipqadatamodel.domain.TmGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -12,6 +36,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
@@ -52,11 +77,46 @@ public class AttachmentsDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(AttachmentsDAO.class);
     
+    
+    
     public AttachmentsDAO() {
-        attachTableMap.put("IP_GRP_TO_ATTACH", IpGrpToAttach.class);
-        attachTableMap.put("IP_CRIT_ATTACH", IpCritAttach.class);
+        attachTableMap.put("AC_GRP_TO_ATTACH", AcGrpToAttach.class);
+        attachTableMap.put("AC_CRIT_ATTACH", AcCritAttach.class);
         attachTableMap.put("AM_GRP_TO_ATTACH", AmGrpToAttach.class);
         attachTableMap.put("AM_CRIT_ATTACH", AmCritAttach.class);
+        attachTableMap.put("CA_GRP_TO_ATTACH", CaGrpToAttach.class);
+        attachTableMap.put("CA_CRIT_ATTACH", CaCritAttach.class);
+        attachTableMap.put("CH_GRP_TO_ATTACH", ChGrpToAttach.class);
+        attachTableMap.put("CH_CRIT_ATTACH", ChCritAttach.class);
+        attachTableMap.put("DM_GRP_TO_ATTACH", DmGrpToAttach.class);
+        attachTableMap.put("DM_CRIT_ATTACH", DmCritAttach.class);
+        attachTableMap.put("G_CRIT_ATTACH", GCritAttach.class);
+        attachTableMap.put("G_GRP_TO_ATTACH", GGrpToAttach.class);
+        attachTableMap.put("GT_CRIT_ATTACH", GtCritAttach.class);
+        attachTableMap.put("GT_GRP_TO_ATTACH", GtGrpToAttach.class);
+        attachTableMap.put("IP_GRP_TO_ATTACH", IpGrpToAttach.class);
+        attachTableMap.put("IP_CRIT_ATTACH", IpCritAttach.class);
+        attachTableMap.put("NC_GRP_TO_ATTACH", NcGrpToAttach.class);
+        attachTableMap.put("NC_CRIT_ATTACH", NcCritAttach.class);
+        attachTableMap.put("RI_GRP_TO_ATTACH", RiGrpToAttach.class);
+        attachTableMap.put("RI_CRIT_ATTACH", RiCritAttach.class);
+        attachTableMap.put("SN_CRIT_ATTACH", SnCritAttach.class);
+        attachTableMap.put("SN_GRP_TO_ATTACH", SnGrpToAttach.class);
+        attachTableMap.put("SPC_GRP_TO_ATTACH", SpcGrpToAttach.class);
+        attachTableMap.put("SPC_CRIT_ATTACH", SpcCritAttach.class);
+        attachTableMap.put("SR_GRP_TO_ATTACH", SrGrpToAttach.class);
+        attachTableMap.put("SR_CRIT_ATTACH", SrCritAttach.class);
+        attachTableMap.put("TM_GRP_TO_ATTACH", TmGrpToAttach.class);
+        attachTableMap.put("TM_CRIT_ATTACH", TmCritAttach.class);
+        
+    }
+    private boolean isSupportedAttachmentModuleType(String moduleType) {
+        boolean isSupported = false;
+        if(moduleType != null) {
+            isSupported = EnumTypes.SUPPORTED_ATTACHMENT_MODULETYPES.isSupported(moduleType.toUpperCase());
+        }
+        return isSupported;
+        
     }
 
     private long getNextId(String tableName, String businessUnit, String fieldName) {
@@ -76,6 +136,9 @@ public class AttachmentsDAO extends BaseDAO {
     // List should not include the actual attachment itself, that could be 
     //  very large (mutiple mb each)
     public List<AttachmentResponseDTO> getAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
+        if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
+            throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
+        }
         StringBuilder sql = new StringBuilder(200);
         String grpTableName = aRequest.getModuleType() + "_GRP_TO_ATTACH";
         String critTableName = aRequest.getModuleType() + "_CRIT_ATTACH";
@@ -128,6 +191,9 @@ public class AttachmentsDAO extends BaseDAO {
 
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
+        if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
+            throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
+        }
         String critTableName = aRequest.getModuleType() + "_CRIT_ATTACH";
         String critPkFieldName = aRequest.getModuleType() + "_CRIT_ATTACH_PK";
 
@@ -274,6 +340,9 @@ public class AttachmentsDAO extends BaseDAO {
     
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest, long anAttachGrp) throws SQLException {
         AttachmentResponseDTO responseDTO;
+        if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
+            throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
+        }
         String critTableName = aRequest.getModuleType() + "_CRIT_ATTACH";
         String relTableName = aRequest.getModuleType() + "_GRP_TO_ATTACH";
         String businessUnit = aRequest.getBusinessUnit();

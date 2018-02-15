@@ -149,5 +149,36 @@ public final class EnumTypes {
     };
     
 
+    public static enum SUPPORTED_ATTACHMENT_MODULETYPES {
+        AC, AM, CA, CH, DM, G, GT, IP, NC, RI, SN, SPC, SR, TM;
+        public String toString(SUPPORTED_ATTACHMENT_MODULETYPES moduleType) {
+            return moduleType.toString();
+        }
+        public static boolean isSupported(String moduleType) {
+            boolean isSupported =false;
+            String upperCaseModType = moduleType.toUpperCase();
+            switch (upperCaseModType) {
+                case "AC":
+                case "AM":
+                case "CA":
+                case "CH":
+                case "DM":
+                case "G":
+                case "GT":
+                case "IP":
+                case "NC":
+                case "RI":
+                case "SN":
+                case "SPC":
+                case "SR":
+                case "TM":
+                    isSupported = true;
+                default:
+                    break;
+            }
+
+            return isSupported;
+        }
+    }
 
 }

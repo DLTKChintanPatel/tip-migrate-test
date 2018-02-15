@@ -100,6 +100,7 @@ public class AmRecordAndDescriptionDTO {
     // Non Db fields
     private String standardObjectiveText;
     private String customerName;
+    private boolean isAuditViewOnly;
 
     public long getAmRecordPk() {
         return amRecordPk;
@@ -660,6 +661,14 @@ public class AmRecordAndDescriptionDTO {
 
     public void setCustomerName(String customerName) {
         this.customerName = customerName;
+    }
+
+    public boolean isIsAuditViewOnly() {
+        return isAuditViewOnly;
+    }
+
+    public void setIsAuditViewOnly(boolean isAuditViewOnly) {
+        this.isAuditViewOnly = isAuditViewOnly;
     }
     
     

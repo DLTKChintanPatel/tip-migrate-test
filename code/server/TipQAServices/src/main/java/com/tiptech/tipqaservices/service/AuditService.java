@@ -377,6 +377,7 @@ public class AuditService {
                 identificationRequestDTO.setLoginId(userInfo.getLoginId());
                 AuditIdentificationResponseDTO identificationData = getAuditIdentification(identificationRequestDTO);
                 request.setAuditIdentificationData(identificationData);
+                request.getAuditIdentificationData().getAmRecord().setIsAuditViewOnly(req.getAmRecord().isIsAuditViewOnly());
             }
         }else{
             req.setMessage(PropertyUtil.getString("CATYPE_CAREVESION_CASUPPLIER_NOT_BE_BLANK"));

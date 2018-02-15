@@ -85,6 +85,8 @@ public class AmRecord  implements java.io.Serializable {
     private String assignToFullName;
     private String toBeAuditedFullName;
     private String objCommentText;
+    private boolean isAuditViewOnly;
+    
     public AmRecord() {
     }
 
@@ -154,6 +156,8 @@ public class AmRecord  implements java.io.Serializable {
        this.auditApproved = auditApproved;
        this.whoApproved = whoApproved;
        this.dateApproved = dateApproved;
+       
+      
     }
    
     public long getAmRecordPk() {
@@ -553,6 +557,16 @@ public class AmRecord  implements java.io.Serializable {
     public void setObjCommentText(String objCommentText) {
         this.objCommentText = objCommentText;
     }
+
+    public boolean isIsAuditViewOnly() {
+        return isAuditViewOnly;
+    }
+
+    public void setIsAuditViewOnly(boolean isAuditViewOnly) {
+        this.isAuditViewOnly = isAuditViewOnly;
+    }
+
+    
 
     
 
