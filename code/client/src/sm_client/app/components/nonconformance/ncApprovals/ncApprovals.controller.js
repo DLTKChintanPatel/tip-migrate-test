@@ -90,6 +90,7 @@ class NcApprovalsController extends NonconformanceController {
         $scope.$on('NC_RECORD_CHANGED', function(event,arg){
             self.loadData(self);
          });
+
     }
 
     loadData(self) {
@@ -567,7 +568,7 @@ class NcApprovalsController extends NonconformanceController {
                 ncType: this.ncType.type,
                 businessUnit: this.userData.businessUnit,
                 groupId: this.selectedRowData.presp,
-                ncWhoResp: this.userData.loginId,
+                ncWhoResp: this.ApprUserName? this.ApprUserName : this.userData.loginId,
                 na: "F",
                 ncApprPk: this.selectedRowData.ncApprPk,
                 asmntOrder: this.selectedRowData.asmntOrder,

@@ -17,18 +17,15 @@ class NcListController extends NonconformanceController {
         this.internalUserOrAdmin = (this.userData.restrictSupplier == null? true:false);
         this.parentScope = $scope.$parent.$parent.vm;
         this.ncTypeListGridData = [];
+        this.ncPwAdmin = this.domain.pwAdmin;
         // if(this.internalUserOrAdmin){
         //     this.qyeryButton = true;
         // }else{
         //     this.qyeryButton = false;
         // }
         this.firstLoad = true;
-        this.abc = true;
+        
 
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.ncListGridData,
-            paginate: false
-        });
 
         this.qyeryButton = false;
         let self = this;
@@ -59,7 +56,7 @@ class NcListController extends NonconformanceController {
             accessName: '', 
             useDefault: false, 
             loadFunction: this.loadNcListGrid, 
-            autoLoad: true,
+            autoLoad: this.domain.getNcList().length > 0? false: true,
             ctx: this
         };
 
@@ -67,6 +64,22 @@ class NcListController extends NonconformanceController {
             this.queryArg.autoLoad = false;
             this.ncListGridData = [];
         }
+
+        if(this.domain.getNcList().length > 0){
+            this.ncListGridData = this.domain.getNcList();
+            this.mapSource = new DevExpress.data.DataSource({
+                store: this.ncListGridData,
+                paginate: false
+            });
+        } else {
+            var params;
+            if ( this.domain.query ) {
+                this.queryArg.autoLoad = false;
+                params = this.domain.query;
+                this.loadNcListGrid(params);
+            }
+        }
+
 
         this.ncListgridCanEdit = this.gridCanEdit;
         this.userData = dataService.getUser().getUserData();
@@ -111,6 +124,8 @@ class NcListController extends NonconformanceController {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(self.ncListGridContainer);
 
+            if(this.domain.getNcList().length > 0){
+
             let filter =  dataGrid.getCombinedFilter();
             $log.info('filter', filter);
             let sortOptions =  dataGrid.getDataSource().sort();
@@ -125,8 +140,7 @@ class NcListController extends NonconformanceController {
                     super.setHeaderInfo(self.ncRowData, self.parentScope);
                 }
             } else if ( lastSelectedRow ){
-                let idx = e.component.getRowIndexByKey(lastSelectedRow);
-                e.component.selectRowsByIndexes(idx);
+                this.changeSelectedRow();
                 super.setHeaderInfo(lastSelectedRow, self.parentScope);
             } 
 
@@ -152,6 +166,7 @@ class NcListController extends NonconformanceController {
                 });
             } 
         }
+    }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             if (e.currentDeselectedRowKeys.length > 0) {
@@ -257,10 +272,9 @@ class NcListController extends NonconformanceController {
                         store: self.ncListGridData,
                         paginate: false
                     }); 
+                    self.domain.pwAdmin = data.data.ncPwadmin;
                     self.ncPwAdmin = data.data.ncPwadmin;
-                    let crflag = (self.ncPwAdmin.allowDocumentCreation == "T" ? true : false);
-                    this.setCanCreate(crflag);
-                    self.domain.setNcList(self.ncListGridData);
+                    self.domain.setNcList(data.data.ncList);
                     self.domain.currentRecordIndex = 0;
                     self.firstLoad = true;
                 }
@@ -329,10 +343,7 @@ class NcListController extends NonconformanceController {
 
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.ncListGridContainer);
-        let idx = dataGrid.getRowIndexByKey(this.domain.selectedListRow);
-        this.domain.currentRecordIndex = idx;
-        dataGrid.selectRowsByIndexes(idx);
-        //dataGrid.selectRows(this.domain.selectedListRow, false);
+        dataGrid.selectRows(this.domain.selectedListRow, false);
     }
 
 }

@@ -10,7 +10,8 @@ class NonconformanceController extends ComponentController {
         this.ncscope = $scope;
         this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
-		this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.dataService.getUser().getUserData();
+        this.getPwadmin();
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -58,6 +59,24 @@ class NonconformanceController extends ComponentController {
         thisScope.modLinkFrom = "";
         thisScope.ncnumber = "";
         thisScope.ncsn = "";
+    }
+
+    getPwadmin(){
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.getNcPwAdmin(params)
+            .then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                    this.domain.setPwadmin(data.data.ncPwAdmin);
+                }
+
+            });
     }
 
     getPaddedSn(ncsn) {
@@ -226,6 +245,7 @@ class NonconformanceController extends ComponentController {
             this.domain.setNcData({});
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
             this.scope.$broadcast('NC_RECORD_CHANGED');
         }
     }
@@ -236,6 +256,7 @@ class NonconformanceController extends ComponentController {
             this.domain.setNcData({});
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
             this.scope.$broadcast('NC_RECORD_CHANGED');
         }
 
@@ -247,6 +268,7 @@ class NonconformanceController extends ComponentController {
             this.domain.setNcData({});
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
             this.scope.$broadcast('NC_RECORD_CHANGED');;
         }
 
@@ -258,50 +280,49 @@ class NonconformanceController extends ComponentController {
             this.domain.setNcData({});
             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
             this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
             this.scope.$broadcast('NC_RECORD_CHANGED');
         }
     }
 
-    hideCreate() {
-        return this.createHide;
-    }
-    hideDelete() {
-        return this.deleteHide;
-    }
-    hideSave() {
-        return this.saveHide;
-    }
-    hideCancel() {
-        return this.cancelHide;
+    canCreate(){
+        let canCreate = false;
+        if(this.domain.pwAdmin.allowDocumentCreation == 'T'){
+            canCreate = true;
+        }
+        return canCreate;
     }
 
-    canCreate() {
-        var result = (this.createFlag ? true : false);
-        return result;
+    canDelete(){
+        return false;
     }
-    setCanCreate(val) {
-        this.createFlag = val;
+
+    saveOrCancelData(){
+        let canSave = false
+        if(this.domain.pwAdmin.allowDocumentCreation == 'T'){
+            if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false){
+                canSave = true;
+            }
+            // if( this.Scope.canumber == "CA-NEW"  ){
+            //     canSave = true
+            // }
+        }
+        return canSave;
     }
-    canDelete() {
-        var result = (this.deleteFlag ? true : false);
-        return result;
+
+    saveData(){
+
     }
-    setCanDelete(val) {
-        this.deleteFlag = val;
-    }
-    canSave() {
-        var result = (this.saveFlag ? true : false);
-        return result;
-    }
-    setCanSave(val) {
-        this.saveFlag = val;
-    }
-    canCancel() {
-        var result = (this.cancelFlag ? true : false);
-        return result;
-    }
-    setCanCancel(val) {
-        this.cancelFlag = val;
+
+    cancelData(){
+        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex], this.Scope);
+            this.scope.$broadcast('NC_RECORD_CHANGED');
+        } else {
+            this.domain.clear();
+            this.$state.go('app.correctiveaction.calist');
+        }
+
     }
 
     setRecord(record, scope) {

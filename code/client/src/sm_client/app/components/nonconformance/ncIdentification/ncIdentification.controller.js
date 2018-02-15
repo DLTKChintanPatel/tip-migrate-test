@@ -24,8 +24,6 @@ class NcIdentificationController extends NonconformanceController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.traceByLotGridCanEdit = true;
         this.isSaveDisable = false;
-        this.setCanSave(true);
-        this.setCanCancel(true);
         this.isFromNcUIConfig = false;
         this.isNcViewOnly = false;
         this.isTraceBySerialDisabled = false;
