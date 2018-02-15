@@ -181,8 +181,25 @@ public class SupplierPODelivery {
         return qtyOutstanding;
     }
 
-    public void setQtyOutstanding(BigDecimal qtyOutstanding) {
-        this.qtyOutstanding = qtyOutstanding;
+    public static BigDecimal calculateOutstanding(BigDecimal qtyOrdered, BigDecimal qtyReceived) {
+        BigDecimal result = BigDecimal.ZERO;
+        try {
+            if (!isNull(qtyOrdered)) {
+                result = qtyOrdered;
+                if (!isNull(qtyReceived)) {
+                    result = result.subtract(qtyReceived);
+                }
+            }    
+        }
+        catch (ArithmeticException e) {
+            e.printStackTrace();
+            logger.error("Error on calculating Supplier Performance PO Delivery Outstanding Calculation");
+        }
+        return result;
+    }
+
+    public void calculateOutstanding() {
+        this.qtyOutstanding = SupplierPODelivery.calculateOutstanding(this.qtyOrdered, this.qtyReceived);
     }
 
     public BigDecimal getPartialCredit() {

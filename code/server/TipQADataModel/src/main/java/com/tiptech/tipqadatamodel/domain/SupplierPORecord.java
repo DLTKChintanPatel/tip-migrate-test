@@ -37,8 +37,6 @@ public class SupplierPORecord extends SupplierDelivery {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private String poPeriod;
     private Date poDueDate;
-    private BigDecimal qtyOutstanding;
-    
     
     public SupplierPORecord(Object[] queryResult) {
         super(queryResult);
@@ -55,8 +53,6 @@ public class SupplierPORecord extends SupplierDelivery {
         this.dateMrpPromised = (Date)queryResult[21];
         this.processDate = (Date)queryResult[22];
         this.poPeriod = (String)queryResult[23];
-
-        this.qtyOutstanding = SupplierPORecord.calculateOutstanding(this.shipmentQty, super.getSrLotQty());
     }
 
     public String getPoLineStatus() {
@@ -123,31 +119,5 @@ public class SupplierPORecord extends SupplierDelivery {
     public void setPoPeriod(String poPeriod) {
         this.poPeriod = poPeriod;
     }
-
-    public BigDecimal getQtyOutstanding() {
-        return qtyOutstanding;
-    }
-
-    public void setQtyOutstanding(BigDecimal qtyOutstanding) {
-        this.qtyOutstanding = qtyOutstanding;
-    }
-
-    public static BigDecimal calculateOutstanding(BigDecimal qtyOrdered, BigDecimal qtyTotal) {
-        BigDecimal result = BigDecimal.ZERO;
-        try {
-            if (!isNull(qtyOrdered)) {
-                result = qtyOrdered;
-                if (!isNull(qtyTotal)) {
-                    result = result.subtract(qtyTotal);
-                }
-            }    
-        }
-        catch (ArithmeticException e) {
-            e.printStackTrace();
-            logger.error("Error on calculating Supplier Performance PO Delivery Outstanding Calculation");
-        }
-        return result;
-    }
-
 
 }
