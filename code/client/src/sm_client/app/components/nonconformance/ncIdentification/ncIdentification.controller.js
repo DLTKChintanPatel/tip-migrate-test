@@ -393,7 +393,7 @@ class NcIdentificationController extends NonconformanceController {
                         if(this.ncRecord.ncDrawRev || !this.lookUpUIElementById["ncDrawRev"].isRequired){
                             if(this.ncRecord.ncPo || !this.lookUpUIElementById["ncPo"].isRequired){
                                 if(this.ncRecord.ncLn || !this.lookUpUIElementById["ncLn"].isRequired){
-                                    if(this.ncRecord.ncQtyInsp != false || this.ncRecord.ncQtyInsp == 0   || !this.lookUpUIElementById["ncQtyInsp"].isRequired){
+                                    if(this.ncRecord.ncQtyInsp  || !this.lookUpUIElementById["ncQtyInsp"].isRequired){
                                         isValid = true;
                                     }
                                 }
