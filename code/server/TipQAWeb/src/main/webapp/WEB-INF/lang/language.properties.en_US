@@ -593,7 +593,7 @@ QUALITY_WEIGHTING = Quality Weighting
 DELIVERY_WINDOW = Delivery Window
 ALLOWABLE_DAYS_EARLY = Allowable days early
 ALLOWABLE_LATE = Allowable days late
-DAYS_EARLY_LATE = Days(Early/Late)
+DAYS_EARLY_LATE = Days (Early/Late)
 ENTER_PURCHASE_SEP_SEMI_S_O = Enter Purchase Types separated with semicolon e.g. S;O
 
 
