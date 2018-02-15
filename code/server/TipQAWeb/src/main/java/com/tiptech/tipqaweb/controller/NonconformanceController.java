@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
@@ -892,5 +894,18 @@ public class NonconformanceController {
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+    }
+    
+    @RequestMapping(value = "nc/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody ncPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req){
+        ncPwAdminResponseDTO response = null;
+        try {
+            response = nonconformanceService.getPwAdmin(req);
+        } catch (Exception e) {
+            response = new ncPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
 }
