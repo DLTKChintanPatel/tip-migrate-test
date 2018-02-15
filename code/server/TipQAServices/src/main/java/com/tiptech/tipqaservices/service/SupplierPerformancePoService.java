@@ -194,7 +194,7 @@ public class SupplierPerformancePoService {
         deliveryPieces.calculateLate();
         deliveryPieces.calculateOnTime();
 
-        deliveryPieces.setQtyOrdered(summary.qtyOrderedSum);
+        //deliveryPieces.setQtyOrdered(summary.qtyOrderedSum); TODO BADRI
         deliveryPieces.calculateOutstanding();
         deliveryPieces.calculateResultOutstanding();
 
