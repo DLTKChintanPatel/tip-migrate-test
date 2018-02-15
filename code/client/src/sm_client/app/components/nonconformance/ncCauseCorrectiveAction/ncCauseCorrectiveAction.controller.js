@@ -28,13 +28,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.isNcViewOnly = false;
         this.isFromNcUIConfig = false;
         this.defaultContacts = [];
-        if(this.userData.restrictSupplier) {
-            this.getDefaultContacts();
-        }
-
+        
         if ( !this.directLoad ) {
             this.ncIdentificationData = this.domain.getNcData();
             this.ncRecord = this.ncIdentificationData.ncRecord;
+            if(this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }    
             this.ncPwadmin = this.ncIdentificationData.ncPwadminObject
             this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
             if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
@@ -74,6 +74,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             self.domain.setNcData(data.data);
             self.ncIdentificationData = self.domain.getNcData();
             self.ncRecord = self.ncIdentificationData.ncRecord;
+            if(self.userData.restrictSupplier) {
+                self.getDefaultContacts();
+            }   
             self.ncPwadmin = self.ncIdentificationData.ncPwadminObject
             self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
             self.activate();
@@ -728,7 +731,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord  && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == "V" || this.ncRecord.ncStatus != 'WCA' || this.ncIdentificationData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == "V" || this.ncRecord.ncStatus != 'WCA' || this.ncIdentificationData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }

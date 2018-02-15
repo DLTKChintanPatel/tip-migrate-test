@@ -36,9 +36,6 @@ class ncClosureController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData =[];
 
-        if(this.userData.restrictSupplier) {
-            this.getDefaultContacts();
-        }
         $scope.$on('tip:logout', (event) => {
             $log.info("ncClosure tip:logout");
             this.removeOrAddListeners(false);
@@ -61,6 +58,9 @@ class ncClosureController extends NonconformanceController {
         if ( !this.directLoad ) {
             this.ncData = this.domain.getNcData();
             this.ncRecord = this.ncData.ncRecord;
+            if(this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }    
             this.ncType = this.ncData.ncTypeObject?this.ncData.ncTypeObject:this.domain.getNcType();
             if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
                 this.activate();
@@ -79,6 +79,9 @@ class ncClosureController extends NonconformanceController {
             self.domain.setNcData(data.data);
             self.ncData = self.domain.getNcData();
             self.ncRecord = self.ncData.ncRecord;
+            if(self.userData.restrictSupplier) {
+                self.getDefaultContacts();
+            }    
             self.ncType = self.ncData.ncTypeObject?self.ncData.ncTypeObject:self.domain.getNcType();
             self.activate();
         });    
@@ -761,7 +764,7 @@ class ncClosureController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }

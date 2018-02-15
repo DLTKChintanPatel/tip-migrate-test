@@ -13,13 +13,8 @@ class NcApprovalsController extends NonconformanceController {
         this.ncApprovalsService = ncApprovalsService;
         this.ncApprovalsGridContainer = 'ncApprovalsGridContainer';
         this.ncApprovalsGridData = [];
-        this.ncIdentificationData = this.domain.getNcData();
-        this.ncPwadmin = this.ncIdentificationData.ncPwadminObject;
-        this.ncRecord = this.ncIdentificationData.ncRecord;
-        this.ncIdentificationData.descriptionText= "";
         this.curruntRevision = "";
         this.viewOnly = true;
-        this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.ncApprovalsgridCanEdit = false;
@@ -56,23 +51,60 @@ class NcApprovalsController extends NonconformanceController {
             viewingDoc: false
         };
 
-    this.setupAttachBars(this.commentsAttachSettings);
-    this.setupAttachBars(this.updatecommentsAttachSettings);
-    $scope.$on('tip:logout', (event) => {
-        $log.info("ncApprovals tip:logout");
-        this.removeOrAddListeners(false);
-        var doLogout = this.cleanup("tip:logout");
-        if ( angular.isUndefined(doLogout) ) {
-            doLogout = true;
+        this.setupAttachBars(this.commentsAttachSettings);
+        this.setupAttachBars(this.updatecommentsAttachSettings);
+
+        if ( !this.directLoad ) {
+            this.ncIdentificationData = this.domain.getNcData();
+            this.ncPwadmin = this.ncIdentificationData.ncPwadminObject;
+            this.ncRecord = this.ncIdentificationData.ncRecord;
+            if(this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }
+            this.ncIdentificationData.descriptionText= "";
+            this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
+            if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
+                this.activate();
+            }
+            else{
+                this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
+                angular.element('#warningMess').modal('show');
+            }
         }
-        if (doLogout) {
-            this.logout(true);
-        } else {
-            this.springlogout();
-        }
-    });
-    this.activate();
-    
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncClosure tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+         });
+    }
+
+    loadData(self) {
+        self.getNc(self.domain.getSelectedListRow()).then(data => {
+            $log.info("getNc data: " + data);
+            self.domain.setNcData(data.data);
+            self.ncIdentificationData = self.domain.getNcData();
+            self.ncRecord = self.ncIdentificationData.ncRecord;
+            if(self.userData.restrictSupplier) {
+                self.getDefaultContacts();
+            }
+            self.ncPwadmin = self.ncIdentificationData.ncPwadminObject
+            self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
+            self.activate();
+        });    
     }
 
     activate() {
@@ -629,6 +661,82 @@ class NcApprovalsController extends NonconformanceController {
         }
         return doLogout;
     }  
+
+    getDefaultContacts() {
+        let params = {
+            "supplier": this.ncRecord.ncSupplier,
+            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode)? 'N/A' : this.ncRecord.siteCode,
+            "businessUnit": this.ncRecord.businessUnit
+        }
+        this.dataService.getSupplierDefaultContacts(params).then(data =>{
+            if (data.data.message){
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                angular.element('#warningMess').modal('show');
+            } else {
+                if ( data.data.contactList.length > 0 ) {
+                    this.defaultContacts[0] = data.data.contactList[0];
+                    if ( data.data.contactList[1] ) {
+                        this.defaultContacts[1] = data.data.contactList[1];
+                    }
+                }
+            }
+        });
+    }
+
+    reassignNcPrompt(){
+        if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+           if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+               this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+               angular.element('#warningMess').modal('show');
+           } else{
+               angular.element('#reassignModel').modal('show');
+               openReassignModal(this.ncType, this, "NC");
+           }
+        }
+        else{
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST
+            angular.element('#warningMess').modal('show');
+        }
+   }
+
+   reassignNc(newWhoResp){
+       if(!this.isNullOrEmpty(this.ncRecord.ncsn)){
+           let params = {
+               businessUnit: this.userData.businessUnit,
+               supplierNumber: this.ncRecord.ncSupplier,
+               ncsn: this.ncRecord.ncsn,
+               reassignComntText: this.reassignComntText? this.reassignComntText : null,
+               newNcWhoResp: newWhoResp,
+               isSupplier: this.userData.restrictSupplier? true: false
+           }
+           this.dataService.reassignNc(params).then(data =>{
+               if(data.data.message){
+                   this.warningMessage = data.data.message;
+                   angular.element('#warningMess').modal('show');
+               }
+               else{
+                   this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
+                   this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
+                   angular.element('#warningMess').modal('show');
+               }
+           });
+       }
+       else{
+           this.warningMessage = this.vari[0].SAVE_NC_FIRST
+           angular.element('#warningMess').modal('show');
+       }
+   }
+
+   updateNcRecordFieldAfterReassign(ncRecord){
+       this.ncRecord.whoModified = ncRecord.whoModified,
+       this.ncRecord.dateModified = ncRecord.dateModified,
+       this.ncRecord.revision = ncRecord.revision,
+       this.ncRecord.nextEscDate = ncRecord.nextEscDate,
+       this.ncRecord.lastEscLoginId = ncRecord.lastEscLoginId,
+       this.ncRecord.ncWhoResp = ncRecord.ncWhoResp,
+       this.ncRecord.nonconformPk = ncRecord.nonconformPk
+       super.setHeaderInfo(this.ncRecord, this.parentScope);
+   }
 
 }
 export default NcApprovalsController;

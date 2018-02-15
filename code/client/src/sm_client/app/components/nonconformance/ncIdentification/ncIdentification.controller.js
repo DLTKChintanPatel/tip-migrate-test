@@ -59,6 +59,7 @@ class NcIdentificationController extends NonconformanceController {
         if ( !self.domain.getNcType() || !self.domain.getNcType().typeCode ) {
         self.getNc(self.domain.getSelectedListRow()).then(data => {
             self.domain.setNcData(data.data);
+            
             self.activate();
             self.initUISortingOptions();
             self.loadNcIdentificationData();
@@ -415,7 +416,7 @@ class NcIdentificationController extends NonconformanceController {
                         if(this.ncRecord.ncDrawRev || !this.lookUpUIElementById["ncDrawRev"].isRequired){
                             if(this.ncRecord.ncPo || !this.lookUpUIElementById["ncPo"].isRequired){
                                 if(this.ncRecord.ncLn || !this.lookUpUIElementById["ncLn"].isRequired){
-                                    if(this.ncRecord.ncQtyInsp != false || this.ncRecord.ncQtyInsp == 0   || !this.lookUpUIElementById["ncQtyInsp"].isRequired){
+                                    if(this.ncRecord.ncQtyInsp  || !this.lookUpUIElementById["ncQtyInsp"].isRequired){
                                         isValid = true;
                                     }
                                 }
@@ -761,7 +762,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }
@@ -770,7 +771,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId ){
                         this.setScreenViewOnly();
                     }
                 }
@@ -1215,6 +1216,10 @@ class NcIdentificationController extends NonconformanceController {
     bindDataToScreen() {
         this.ncRecord = this.ncIdentificationData.ncRecord? this.ncIdentificationData.ncRecord : this.ncRecord;
         this.populateCodes();
+        // getDefaultContacts
+        if(this.userData.restrictSupplier) {
+            this.getDefaultContacts();
+        }
         if(this.isNcCreating){
             this.ncRecord.ncInspector = this.userData.loginId;
             this.ncRecord.ncDateCreat = this.getCurrentDate();

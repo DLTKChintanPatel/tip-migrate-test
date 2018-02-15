@@ -29,6 +29,10 @@ class CaListController extends CorrectiveActionController {
             ctx: this
         };
 
+        if(this.internalUser && this.userData.suppliers.length == 0){
+            this.queryArg.autoLoad = false;
+        }
+
         // if(this.internalUser){
         //     this.qyeryButton = true;
         // }else{

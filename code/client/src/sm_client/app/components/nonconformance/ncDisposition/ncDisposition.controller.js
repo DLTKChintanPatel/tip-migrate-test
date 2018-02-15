@@ -41,9 +41,6 @@ class ncDispositionController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData =[];
 
-        if(this.userData.restrictSupplier) {
-            this.getDefaultContacts();
-        }
         // if(this.ncRecord.ncLotControlled == 'T'){
         //     this
         // }
@@ -73,6 +70,9 @@ class ncDispositionController extends NonconformanceController {
         if ( !this.directLoad ) {
             this.ncData = this.domain.getNcData();
             this.ncRecord = this.ncData.ncRecord;
+            if(this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }    
             this.ncType = this.ncData.ncTypeObject?this.ncData.ncTypeObject:this.domain.getNcType();
             if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
                 this.activate();
@@ -90,6 +90,9 @@ class ncDispositionController extends NonconformanceController {
             self.domain.setNcData(data.data);
             self.ncData = self.domain.getNcData();
             self.ncRecord = self.ncData.ncRecord;
+            if(self.userData.restrictSupplier) {
+                self.getDefaultContacts();
+            }    
             self.ncType = self.ncData.ncTypeObject?self.ncData.ncTypeObject:self.domain.getNcType();
             self.activate();
         });    
@@ -1372,7 +1375,7 @@ class ncDispositionController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier ){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }
@@ -1396,7 +1399,7 @@ class ncDispositionController extends NonconformanceController {
                     // }
 
 
-                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId){
+                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId ) {
                         this.setScreenViewOnly();
                     }
                 }
