@@ -99,10 +99,11 @@
                         <div class="col-md-2 col-sm-4">
                             <input type="text" size="4" class="form-control input-sm" id="percentLateLots" readonly ng-model="vm.domain.riDelivery.deliveryLots.resultLate">
                         </div>
+                        <hr class="sqm-hr">
                         <div class="col-sm-12">
-                            <div class="col-sm-5"></div>
-                            <div class="col-sm-5"><label style="float:right">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
-                            <div class="col-sm-2">
+                            <div class="col-sm-2"></div>
+                            <div class="col-sm-4"><label style="float:right">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
+                            <div class="col-sm-4">
                                 <input type="text" size="4" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result">
                             </div>
                             
@@ -111,7 +112,7 @@
                     </div>
                 </div>
                 <div class="col-md-5 col-sm-12">         
-                    <div class="col-md-5 col-sm-12">
+                    <div class="col-md-4 col-sm-12">
                         <div class="col-sm-12">
                             <div class="radio">
                                 <label><input type="radio" name="dateTypeRadio" id="useRecDateScheduled" disabled ng-checked="vm.domain.settings.useRecDateScheduled == 'T'" >{{vm.vari[0].DATE_SCHEDULED}}</label>
@@ -136,7 +137,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-7 col-sm-12">
+                    <div class="col-md-8 col-sm-12">
                         <tipgrid gridcontainer="vm.gridDaysEarlyLate" gridconfig="vm.gridConfigEarlyLate" results="vm.domain.settings.srRiScales"
                             gridcanedit='false'></tipgrid>
                     </div>
