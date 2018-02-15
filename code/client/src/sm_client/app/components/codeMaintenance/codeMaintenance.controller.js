@@ -8,7 +8,7 @@ class CodeMaintenanceController extends ComponentController {
 
         $log.info('Code maintenance Constructor for[', name, ']');
         $scope.$on('tip:logout', (event) => {
-            $log.info("sourceinspection tip:logout");
+            $log.info("CodeMaintenanceController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
