@@ -790,7 +790,7 @@ class AppController extends ComponentController {
         }
         else{
             this.dataService.getVersionInfo().then(data =>{
-                this.tipQaVersion = data.data.manifestVersion
+                this.tipQaVersion = data.data.buildNumber;
                 angular.element("#aboutTipQA").modal("show");
             })
         }
