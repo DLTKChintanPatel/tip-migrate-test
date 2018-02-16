@@ -309,7 +309,7 @@ class CorrectiveActionController extends ComponentController{
     cancelChanges() {
         if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
             this.setRecord(this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope);
-            this.scope.$broadcast('CA_RECORD_CHANGED');
+            //this.scope.$broadcast('CA_RECORD_CHANGED');
         } else {
             this.domain.clear();
             this.domain.setCAList({});
