@@ -135,15 +135,15 @@ public class CaTaskPlanDAO extends BaseDAO{
     
     public List<CaTypeTaskPlanTemplateDTO> getTypeTaskPlanTemplate(String caType, String businessUnit){
         String sql = 
-                "SELECT CA_TYPE_TASK_PLAN_TEMPLATE.* \n" +
-                "FROM CA_TYPE_TASK_PLAN_TEMPLATE \n" +
-                "Where \n" +
-                "   (CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = :caType)\n" +
-                "   AND (CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT = :businessUnit)";
+                " SELECT CA_TYPE_TASK_PLAN_TEMPLATE.* \n" +
+                " FROM CA_TYPE_TASK_PLAN_TEMPLATE \n" +
+                " Where \n" +
+               // "   (CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = :caType) AND \n" +
+                "   (CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT = :businessUnit) ";
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
-        query.setParameter("caType", caType);
+        //query.setParameter("caType", caType);
         query.setParameter("businessUnit", businessUnit); 
         List<Object[]> queryResponse = query.list();
         List<CaTypeTaskPlanTemplateDTO> response = new ArrayList<>();
