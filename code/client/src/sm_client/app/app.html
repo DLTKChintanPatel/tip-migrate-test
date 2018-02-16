@@ -407,7 +407,7 @@
         <div class="modal-content" style="height:475px">
             <div class="modal-header text-center">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}">
-                    <div class="fixed-length" style="width: 270px;">Select Data to change Business Unit</div>
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}</div>
                 </h5>
             </div>
             <div class="modal-body">
@@ -418,11 +418,11 @@
                                 <!-- <div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div> -->
                                 <!--Injecting Grid Directive-->
                                 <div style="text-align:left;display:inline-block;margin-left:2%">
-                                    <button id="defaultBUBtn" class="btn btn-md btn-default" type="button" disabled ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT}}"><div class="fixed-length" style="width: 80px;">Set Default</div></button>
+                                    <button id="defaultBUBtn" class="btn btn-md btn-default" type="button" disabled ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT}}"><div class="fixed-length" style="width: 80px;">{{vm.vari[0].SET_DEFAULT}}</div></button>
                                 </div>
                                 <div style="display:inline-block;margin-left:65%;">
-                                    <button class="btn btn-md btn-default" type="button" data-dismiss="modal" ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 55px;">Cancel</div></button>
-                                    <button id="submitBU" class="btn btn-md btn-default" type="button" disabled ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 50px;">Submit</div></button>
+                                    <button class="btn btn-md btn-default" type="button" data-dismiss="modal" ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].CANCEL}}</div></button>
+                                    <button id="submitBU" class="btn btn-md btn-default" type="button" disabled ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].SUBMIT}}</div></button>
                                 </div>
                             </div>
                         </div>
@@ -450,7 +450,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="Ok" ng-click="vm.goHome()">
-                <div class="fixed-length" style="width:30px;">Ok</div>
+                <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
             </button>
             </div>
         </div>
@@ -502,12 +502,12 @@
     <div class="modal-dialog" style="margin-top: 165px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;">
-                Default Business Unit has been chnaged to {{ vm.dataService.getUser().getUserData().defaultBU }}
+                {{vm.vari[0].DEFAULT_BU_CHANGED}}  {{ vm.dataService.getUser().getUserData().defaultBU }}
                 <br/>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="Ok" >
-                    <div class="fixed-length" style="width:30px;">Ok</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" >
+                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
                 </button>
             </div>
         </div>
@@ -519,10 +519,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                Changing Business Unit failed. 
+                {{vm.vari[0].CHNAGING_BU_FAILED}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
