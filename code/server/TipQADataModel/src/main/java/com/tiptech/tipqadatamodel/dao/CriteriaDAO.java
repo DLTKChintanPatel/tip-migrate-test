@@ -214,7 +214,7 @@ public class CriteriaDAO extends BaseDAO{
         return siComnPgrpCrit;
     }
        
-    public List<RiCriteria> getSpecificCritForSourceInspection(List<String> businessUnits, String supplier, String siteCode,String partNumber, long poLine, String poNumber, String partRevision, String ignorePartRev){
+    public List<RiCriteria> getSpecificCritForSourceInspection(List<String> businessUnits, String supplier, String siteCode,String partNumber, long poLine, String poNumber, String partRevision, String ignorePartRev, String criteriaCert){
 
         List<RiCriteria> response = new ArrayList<>();
         if (businessUnits == null) {
@@ -229,6 +229,9 @@ public class CriteriaDAO extends BaseDAO{
             sql.append(" BUSINESS_UNIT IN (:businessUnits) ");
             sql.append(" AND (RI_CRITERIA.CRIT_STATUS = 'A') ");
             sql.append(" AND (RI_CRITERIA.SOURCE_INSP = 'T') ");
+            if(!isNullorEmpty(criteriaCert)){    
+                sql.append(" AND (RI_CRITERIA.APPLIES_TO_CERTIFY = 'T') ");
+            }
 
             if (!isNullorEmpty(partNumber)) {
                 sql.append(" AND ((RI_CRITERIA.PART_NUMBER = :partNumber) ");

@@ -1182,7 +1182,7 @@ public class SourceInspectionService {
             List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(), siInitiateRequestDTO.getSiteCode(),
                     siInitiateRequestDTO.getPartNumber(), siInitiateRequestDTO.getPoLine(),
                     siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPartRevision(),
-                    riSetup.getIgnorePartRev());
+                    riSetup.getIgnorePartRev(), siInitiateRequestDTO.getIsCriteriaCert());
 
             siCriteriaDTOList = filterSpecificCriteria(ipCriteriaList, siInitiateResponseDTO.getLotQty(), riSetup, siInitiateRequestDTO.getBusinessUnit());
 
