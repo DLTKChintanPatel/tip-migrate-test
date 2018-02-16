@@ -384,6 +384,10 @@ class SourceListController extends SourceInspectionController {
 
     }
 
+    setDefaultTraceBySerial(){
+        this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
+    }
+
 
     getDefaultContacts() {
         this.invalidSiteCode = false;
