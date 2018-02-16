@@ -373,6 +373,7 @@ class NonconformanceController extends ComponentController {
     }
 
     setRecord(record, scope){
+        
         this.setHeaderInfo(record, scope);
         this.domain.setSelectedListRow(record);
 
@@ -390,7 +391,7 @@ class NonconformanceController extends ComponentController {
         .then(data => {
             if (!data.message || data.messageType === 'INFO') {
                 this.domain.setNcData(data.data);
-                this.scope.$broadcast('NC_RECORD_CHANGED');
+                this.ncscope.$broadcast('NC_RECORD_CHANGED');
             }});
 
     }

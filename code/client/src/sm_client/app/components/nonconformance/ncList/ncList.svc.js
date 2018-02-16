@@ -25,6 +25,7 @@ class ncListService {
         return this.dataService.getNcTypeList(request).then(result => result.data);
     }
 
+
      getNcData(data) {
         let userData = this.dataService.getUser().getUserData();
         let request = {

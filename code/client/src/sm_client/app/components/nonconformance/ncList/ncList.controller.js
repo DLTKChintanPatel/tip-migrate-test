@@ -183,7 +183,26 @@ class NcListController extends NonconformanceController {
                 self.changeSelectedRow();
                 super.setHeaderInfo(rowData, self.parentScope);
                 self.domain.setNcType({});
-                self.navigateToIdentificationTab(rowData);
+
+                let request = {
+                    loginId: self.userData.loginId,
+                    businessUnit: self.userData.businessUnit,
+                    ncsn: rowData.ncsn,
+                    ncnumber: rowData.ncNumber,
+                    securityGroups: self.userData.securityGroups,
+                    siteCode: self.userData.restrictSupplierSite,
+                    supplierNumber: self.userData.restrictSupplier,
+                    isNcViewOnly: rowData.isNcViewOnly
+                }
+                this.dataService.getNcRecord(request)
+                .then(data => {
+                    if (!data.message || data.messageType === 'INFO') {
+                        self.domain.setNcData(data.data);
+                        self.navigateToIdentificationTab(rowData);
+                    }});
+
+
+                
                 }
             
         }
