@@ -1766,7 +1766,7 @@ public class NonconformanceService {
             nclineReqDTO.setLoginId(req.getLoginId());
             saveDiscrepancyForNc(nclineReqDTO);
             List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), req.getBusinessUnit());
-            if(!isNull(ncSerialMasterList)){
+            if(!isNull(ncSerialMasterList) || ncSerialMasterList.size() > 0){
                 NcSerialCreateListDTO ncSerialCreateListDTOReq = new NcSerialCreateListDTO();
                 List ncCreateList = new ArrayList();
                 for(NcCreateRequestDTO tempObj: req.getSerialCreate()){
@@ -1793,8 +1793,8 @@ public class NonconformanceService {
     public void updateSiForNewNc(Nonconform ncRecord, NcCreateAndUpdateRequestDTO siData) throws Exception {
         //Update RI Serials with NCSN  (ri_transact)
         //Update RI Criteria with NCSN  (ri_Src_result)
-        if(!isNull(siData.getSerialMaster())){
-            for (TraceableElementDTO row: siData.getSerialMaster()) {
+        for (TraceableElementDTO row: siData.getSerialMaster()) {
+            if(!isNull(row.getSerialNumber())){
                 RiTransact riTransact = transactionDAO.getRiTransactbySerial(siData.getBusinessUnit(), row.getSerialNumber(), row.getReceiverNum());
                 riTransact.setRiNcsn(ncRecord.getNcsn());
                 riTransact.setRevision(riTransact.getRevision()+1);
