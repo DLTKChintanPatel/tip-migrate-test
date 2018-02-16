@@ -361,7 +361,7 @@ class SourceIdentificationController extends SourceInspectionController {
             angular.element('#siSerial').modal('show');
         }
     };
-
+    
     yesInitSi(){
         angular.element('#siSerial').modal('show');
     }
