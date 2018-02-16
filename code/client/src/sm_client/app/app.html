@@ -497,7 +497,7 @@
     </div>
 </div>
 
-<!--  -->
+<!-- New default BU Success Modal  -->
 <div class="modal fade" id="successDefaultBU" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="margin-top: 165px;" role="document">
         <div class="modal-content">
@@ -509,6 +509,20 @@
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="Ok" >
                     <div class="fixed-length" style="width:30px;">Ok</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--warning model -->
+<div class="modal" id="buChangeFailed" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                Changing Business Unit failed. 
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
