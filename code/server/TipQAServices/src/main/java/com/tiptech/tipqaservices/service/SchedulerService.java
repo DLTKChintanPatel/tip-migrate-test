@@ -5,7 +5,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.beust.jcommander.internal.Maps;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
@@ -78,7 +77,7 @@ public class SchedulerService {
     // ToDo: We'll probably want to make the schedule run time configurable
     //  for customers, and give them a way of disabling it altogether
     //  Set a 10 min cycle time for now
-    @Scheduled(fixedDelay = 600000)
+    @Scheduled(fixedDelay = 60000)
     public void scheduleDashboard() {
         LOGGER.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         if (ConnectionStats.USED_DATABASE != null) {

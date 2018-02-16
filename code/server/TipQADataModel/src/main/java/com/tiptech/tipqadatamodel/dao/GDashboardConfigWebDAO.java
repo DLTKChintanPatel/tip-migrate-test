@@ -234,8 +234,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 //		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
 //		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
         gDashboardConfigWeb.setrStatus("A");
-        gDashboardConfigWeb.setScheduleInterval(query.getScheduleInterval());
-        gDashboardConfigWeb.setScheduleIntervalTime(String.valueOf(query.getScheduleIntervalTime()));
+        gDashboardConfigWeb.setScheduleInterval(query.getScheduleInterval()); //?
+        gDashboardConfigWeb.setScheduleIntervalTime(String.valueOf(query.getScheduleIntervalTime())); //?
         gDashboardConfigWeb.setScheduleType(query.getScheduleType());
         gDashboardConfigWeb.setDescription(query.getDescription());
         gDashboardConfigWeb.setWhoModified(loginId);
@@ -286,7 +286,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             Date curDate = utilDAO.getDBCurrentDate();
             LOGGER.info("Getting jobs scheduled later than.. " + curDate);
             Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
-                                .add(Restrictions.or(Restrictions.lt("nextStartTime", curDate), Restrictions.isNull("nextStartTime")))
+                                .add(Restrictions.or(Restrictions.lt("nextStartTime", curDate), Restrictions.isNull("nextStartTime"))) ///TODO BADRI
                                 .add(Restrictions.eq("rStatus", "A"));
             return cr.list();
         } catch (Exception e) {

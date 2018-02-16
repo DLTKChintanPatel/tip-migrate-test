@@ -240,8 +240,10 @@ public class DashboardService {
             try {
                 String clob = chart.getSubString(1, (int) chart.length());
                 Map<String, Object> chartClob = new ObjectMapper().configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true).readValue(clob, HashMap.class);
-                Long fieldId = Long.parseLong(chartClob.get("yAxisField").toString());
-                yAxisField = queryDAO.getFieldById(fieldId).getDbField();
+                long fieldId = ((chartClob != null && chartClob.containsKey("yAxisField") &&  chartClob.get("yAxisField") !=null) ? Long.parseLong(chartClob.get("yAxisField").toString()): -1L);
+                if(fieldId >= 0L) {
+                    yAxisField = queryDAO.getFieldById(fieldId).getDbField();
+                }
             } catch (Exception e) {
                 LOGGER.error("Error parsing Chart clob", e);
             }
@@ -299,8 +301,10 @@ public class DashboardService {
         try {
             String chartClob = chart.getChart().getSubString(1, (int)chart.getChart().length());
             Map<String, Object> chartData = new ObjectMapper().readValue(chartClob, HashMap.class);
-            response.setChartType(chartData.get("chartType").toString());
-            response.setyAxisField((int)chartData.get("yAxisField"));
+            String chartType = ((chartData != null && chartData.containsKey("chartType")) ? chartData.get("chartType").toString(): "");
+            response.setChartType(chartType);
+            int yAxisField = ((chartData != null && chartData.containsKey("yAxisField") &&  chartData.get("yAxisField") !=null) ? (int)chartData.get("yAxisField"): -1);
+            response.setyAxisField(yAxisField);
             if (response.getyAxisField() > 0) {
                 response.setyAxisLabel(queryDAO.getFieldById(Long.valueOf(response.getyAxisField())).getDisplayKey());
             }
@@ -355,7 +359,7 @@ public class DashboardService {
         dashboardResponseDTO.setrStatus(gDashBoardConfigWeb.getrStatus());
         dashboardResponseDTO.setgDashboardConfigWebPk(gDashBoardConfigWeb.getgDashboardConfigWebPk());
         dashboardResponseDTO.setScheduleInterval(gDashBoardConfigWeb.getScheduleInterval());
-        dashboardResponseDTO.setScheduleIntervalTime(gDashBoardConfigWeb.getScheduleIntervalTime());
+        dashboardResponseDTO.setScheduleIntervalTime(gDashBoardConfigWeb.getScheduleIntervalTime()); //?
         dashboardResponseDTO.setScheduleType(gDashBoardConfigWeb.getScheduleType());
 
         if (gDashBoardConfigWeb.getQuery() != null) {

@@ -483,7 +483,7 @@ public class AuditDAO extends BaseDAO{
         sql.append("ORDER BY AM_RECORD.AUDIT_TYPE");
         
         Session session = sessionFactory.getCurrentSession();
-        System.out.println(sql.toString());
+        
         SQLQuery query = session.createSQLQuery(sql.toString());
         
         if ((suppliers != null) && !suppliers.isEmpty()){
