@@ -143,7 +143,7 @@ public class CaTaskPlanDAO extends BaseDAO{
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
-        query.setParameter("caType", caType);
+        //query.setParameter("caType", caType);
         query.setParameter("businessUnit", businessUnit); 
         List<Object[]> queryResponse = query.list();
         List<CaTypeTaskPlanTemplateDTO> response = new ArrayList<>();
