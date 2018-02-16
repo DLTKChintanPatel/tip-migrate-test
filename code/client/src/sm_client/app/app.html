@@ -404,7 +404,7 @@
 
 <div class="modal fade" id="selectBU" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
-        <div class="modal-content">
+        <div class="modal-content" style="height:475px">
             <div class="modal-header text-center">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}">
                     <div class="fixed-length" style="width: 270px;">Select Data to change Business Unit</div>
@@ -415,7 +415,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <!--<div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div>-->
+                                <!-- <div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div> -->
                                 <!--Injecting Grid Directive-->
                                 <div style="text-align:left;display:inline-block;margin-left:2%">
                                     <button id="defaultBUBtn" class="btn btn-md btn-default" type="button" disabled ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT}}"><div class="fixed-length" style="width: 80px;">Set Default</div></button>
@@ -492,6 +492,23 @@
                         </p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--  -->
+<div class="modal fade" id="successDefaultBU" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 165px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;">
+                Default Business Unit has been chnaged to {{ vm.dataService.getUser().getUserData().defaultBU }}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="Ok" >
+                    <div class="fixed-length" style="width:30px;">Ok</div>
+                </button>
             </div>
         </div>
     </div>

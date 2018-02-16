@@ -329,7 +329,7 @@ class AppController extends ComponentController {
 
 
         this.changeBU = () =>{
-                angular.element("#selectBU").modal('show');
+                
                 var gridConfig = new GridController().getGridDefaultConfig();
                 var customGridConfig = {
                 dataSource: {
@@ -340,6 +340,7 @@ class AppController extends ComponentController {
                     }
                 },
                 columnAutoWidth: false,
+                height: 200,
                 headerFilter:{visible:false},
                 wordWrapEnabled: false,
                 onRowClick: (info) => {
@@ -430,50 +431,49 @@ class AppController extends ComponentController {
                 this.myConfig = angular.merge({}, gridConfig, customGridConfig);
                 $("#gridContainerBU").dxDataGrid(this.myConfig);
 
-                this.dataService.getBUList({loginId:this.userObj.loginId}).then(result =>{
-
-                    if(result.data.masterBUList.length > 1){
+                this.dataService.getBUList({loginId:this.dataService.getUser().getUserData().loginId}).then(result =>{
+                    let resultData =[];
+                    console.log("Mbu Cbu List ",result);
+                    if(result.data.masterBUList && result.data.masterBUList.length > 1){
                         let userObject = self.dataService.getUser().getUserData();
                         let defaultBU = userObject.defaultBU;
-                        console.log(typeof(defaultBU));
-                        let resultData =[];
-                        var temp = result.data.masterBUList;
+                        
+                        
+                        resultData = result.data.masterBUList;
 
-                        for(var i=0;i<temp.length;i++){
-                            if(temp[i].businessUnit == temp[i].parentBu || temp[i].parentBu == null || temp[i].parentBu == ""){
-                                resultData.push(temp[i]);
+                        // for(var i=0;i<temp.length;i++){
+                        //     if(temp[i].businessUnit == temp[i].parentBu || temp[i].parentBu == null || temp[i].parentBu == ""){
+                        //         resultData.push(temp[i]);
+                        //     }
+                        // }
+
+                        for(var i=0;i<resultData.length;i++){
+                            if(resultData[i].businessUnit == defaultBU/* DEFAULT BU*/){
+                                // console.log(resultData[i].businessUnit);
+                                resultData[i].defaultBU ="Yes"
+                                break
                             }
-                        }
-
-                        temp = resultData
-
-                        for(var i=0;i<temp.length;i++){
-
-                                if(temp[i].businessUnit == defaultBU/* DEFAULT BU*/){
-                                    console.log(temp[i].businessUnit);
-                                    temp[i].defaultBU ="Yes"
-                                }
-                                else{
-                                    for(var j=0;j<temp[i].childBU.length;j++){
-                                    if(temp[i].childBU[j].childBU == defaultBU){
-                                        temp[i].childBU[j].defaultBU ="Yes";
+                            else{
+                                for(var j=0;resultData[i].childBU && j<resultData[i].childBU.length;j++){
+                                    if(resultData[i].childBU[j].childBU == defaultBU){
+                                        resultData[i].childBU[j].defaultBU ="Yes";
                                     }
                                 }
-
                             }
                         }
                     }
                     else{
-                        temp =[];
+                        resultData =[];
                     }
-                    console.log("GOT BULIST",temp);
+                    // console.log("GOT BULIST",resultData);
                     $("#gridContainerBU").dxDataGrid({
                             dataSource: {
                             store: {
-                                data: temp
+                                data: resultData
                             }
                         }
                     });
+                    angular.element("#selectBU").modal('show');
 
             });
         }
@@ -485,7 +485,7 @@ class AppController extends ComponentController {
         }
 
         this.setDefaultBU = () =>{
-            let loginId = this.userObj.loginId;
+            let loginId = this.dataService.getUser().getUserData().loginId;
             let defaultBU = this.newBU;
             console.log("SET DEFAULTdata",defaultBU);
             let obj ={
@@ -495,8 +495,7 @@ class AppController extends ComponentController {
             this.dataService.setDefaultBusinessUnit(obj).then(result =>{
                 console.log("SET DEFAULT",result.data);
                 if(result.data.message == "Success"){
-                    let userObj = self.dataService.getUser().getUserData();
-                    userObj.defaultBU = defaultBU;
+                    self.dataService.getUser().getUserData().defaultBU = defaultBU;
                     console.log(self.dataService.getUser().getUserData());
                     angular.element("#selectBU").modal("hide");
                     document.getElementById("defaultBUBtn").disabled = true;
