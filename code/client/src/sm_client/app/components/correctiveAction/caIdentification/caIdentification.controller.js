@@ -747,6 +747,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.caType = this.caRecord.caType? this.caRecord.caType : this.caIdentificationData.caTypes.type;
             this.caRecord.typeRev = this.caRecord.typeRev? this.caRecord.typeRev : this.caIdentificationData.caTypes.typeRev;
             let coRecordParams = angular.copy(this.caRecord);
+            var siteCodeList = this.caRecord.siteCodeList;
+            var locationCodeList = this.caRecord.locationCodeList;
             if(coRecordParams.dateIdentified){
                 coRecordParams.dateIdentified = this.dateToFrmtDate(coRecordParams.dateIdentified);
             }else{
@@ -782,6 +784,8 @@ class CaIdentificationController extends CorrectiveActionController {
                             if(this.caRecord.casn){
                                 this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
                                 super.setHeaderInfo(this.caRecord, this.parentScope);
+                                this.caRecord.siteCodeList = siteCodeList;
+                                this.caRecord.locationCodeList = locationCodeList;
                                 this.caIdentificationData.caProcessCodes = data.caProcessCodes;
                                 this.caIdentificationData.caDefectLocation = data.caDefectLocation;
                                 this.caIdentificationData.caCode = data.caCode;
@@ -794,6 +798,8 @@ class CaIdentificationController extends CorrectiveActionController {
                             }else{
                                 this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
                                 super.setHeaderInfo(this.caRecord, this.parentScope);
+                                this.caRecord.siteCodeList = siteCodeList;
+                                this.caRecord.locationCodeList = locationCodeList;
                                 this.caIdentificationData.caProcessCodes = data.caProcessCodes;
                                 this.caIdentificationData.caDefectLocation = data.caDefectLocation;
                                 this.caIdentificationData.caCode = data.caCode;
