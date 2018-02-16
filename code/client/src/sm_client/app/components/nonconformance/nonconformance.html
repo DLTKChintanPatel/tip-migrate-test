@@ -25,6 +25,17 @@
         <div class="hidden-xs" style="display: inline-block;">
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
+        <div class="pull-right">
+            <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-hide="vm.hideCreate()" ng-click="vm.createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideSave()" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.hideCancel()" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="Download" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                    
+        </div>
 </h4>
 <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
     <p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.ncsn}}</span></p>            

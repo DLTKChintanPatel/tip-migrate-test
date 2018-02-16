@@ -17,6 +17,8 @@ class CorrectiveActionController extends ComponentController{
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
         this.vari = this.dataService.returnLanguage();
+        this.getPwadmin();
+
         if (!this.vari){
             this.initLanguage($timeout);
         }  
@@ -42,6 +44,23 @@ class CorrectiveActionController extends ComponentController{
             thisScope.canumber = rowData.canumber;
             thisScope.casn = rowData.casn;
         }
+    }
+    getPwadmin(){
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.getCaPwAdmin(params)
+            .then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                    this.domain.setCaPwadmin(data.data.caPwadmin);
+                }
+
+            });
     }
 
     getPaddedSn(casn) {

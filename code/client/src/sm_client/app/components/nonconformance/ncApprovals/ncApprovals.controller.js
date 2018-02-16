@@ -13,13 +13,8 @@ class NcApprovalsController extends NonconformanceController {
         this.ncApprovalsService = ncApprovalsService;
         this.ncApprovalsGridContainer = 'ncApprovalsGridContainer';
         this.ncApprovalsGridData = [];
-        this.ncIdentificationData = this.domain.getNcData();
-        this.ncPwadmin = this.ncIdentificationData.ncPwadminObject;
-        this.ncRecord = this.ncIdentificationData.ncRecord;
-        this.ncIdentificationData.descriptionText= "";
         this.curruntRevision = "";
         this.viewOnly = true;
-        this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.ncApprovalsgridCanEdit = false;
@@ -56,23 +51,61 @@ class NcApprovalsController extends NonconformanceController {
             viewingDoc: false
         };
 
-    this.setupAttachBars(this.commentsAttachSettings);
-    this.setupAttachBars(this.updatecommentsAttachSettings);
-    $scope.$on('tip:logout', (event) => {
-        $log.info("ncApprovals tip:logout");
-        this.removeOrAddListeners(false);
-        var doLogout = this.cleanup("tip:logout");
-        if ( angular.isUndefined(doLogout) ) {
-            doLogout = true;
+        this.setupAttachBars(this.commentsAttachSettings);
+        this.setupAttachBars(this.updatecommentsAttachSettings);
+
+        if ( !this.directLoad ) {
+            this.ncIdentificationData = this.domain.getNcData();
+            this.ncPwadmin = this.ncIdentificationData.ncPwadminObject;
+            this.ncRecord = this.ncIdentificationData.ncRecord;
+            if(this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }
+            this.ncIdentificationData.descriptionText= "";
+            this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
+            if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
+                this.activate();
+            }
+            else{
+                this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST
+                angular.element('#warningMess').modal('show');
+            }
         }
-        if (doLogout) {
-            this.logout(true);
-        } else {
-            this.springlogout();
-        }
-    });
-    this.activate();
-    
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("ncClosure tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+         });
+
+    }
+
+    loadData(self) {
+        self.getNc(self.domain.getSelectedListRow()).then(data => {
+            $log.info("getNc data: " + data);
+            self.domain.setNcData(data.data);
+            self.ncIdentificationData = self.domain.getNcData();
+            self.ncRecord = self.ncIdentificationData.ncRecord;
+            if(self.userData.restrictSupplier) {
+                self.getDefaultContacts();
+            }
+            self.ncPwadmin = self.ncIdentificationData.ncPwadminObject
+            self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
+            self.activate();
+        });    
     }
 
     activate() {
@@ -535,7 +568,7 @@ class NcApprovalsController extends NonconformanceController {
                 ncType: this.ncType.type,
                 businessUnit: this.userData.businessUnit,
                 groupId: this.selectedRowData.presp,
-                ncWhoResp: this.userData.loginId,
+                ncWhoResp: this.ApprUserName? this.ApprUserName : this.userData.loginId,
                 na: "F",
                 ncApprPk: this.selectedRowData.ncApprPk,
                 asmntOrder: this.selectedRowData.asmntOrder,

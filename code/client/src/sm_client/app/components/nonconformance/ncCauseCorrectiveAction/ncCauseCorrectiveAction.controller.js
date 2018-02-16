@@ -11,12 +11,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.name = 'ncCauseCorrectiveAction';
         this.ncCaCoService = ncCauseCorrectiveActionService;
         this.lookUp = {};
-        this.ncIdentificationData = this.domain.getNcData();
-        this.ncPwadmin = this.ncIdentificationData.ncPwadminObject
-        this.ncRecord = this.ncIdentificationData.ncRecord;
-        this.userData = this.dataService.getUser().getUserData();
+        this.fromState = this.$state.previousState.url;
+        if ( this.fromState == "/nclist" ) {
+            this.directLoad = true;
+            this.loadData(this);
+        }
+        
         this.parentScope = $scope.$parent.$parent.vm;
-        this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         this.loginIdContainer = 'loginIdContainer';
         this.scope = {};
         this.location =  $location;
@@ -27,8 +28,17 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.isNcViewOnly = false;
         this.isFromNcUIConfig = false;
         this.defaultContacts = [];
+        
+        if ( !this.directLoad ) {
+            this.ncIdentificationData = this.domain.getNcData();
+            this.ncRecord = this.ncIdentificationData.ncRecord;
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
+            }    
+            this.ncPwadmin = this.ncIdentificationData.ncPwadminObject
+            this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
+            if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
+                this.activate();
         }
         
         if ( !this.directLoad ) {
@@ -61,7 +71,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.springlogout();
             }
         });
-        this.activate();
+
+        let self = this;
+        $scope.$on('NC_RECORD_CHANGED', function(event,arg){
+            self.loadData(self);
+         });
+
+        
     }
 
     loadData(self) {

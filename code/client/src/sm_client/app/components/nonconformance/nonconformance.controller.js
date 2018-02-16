@@ -7,20 +7,31 @@ class NonconformanceController extends ComponentController {
         super(name, dataService, $state, $q, $scope);
         this.domain = nonconformancedomain;
         this.dataService = dataService;
+        this.ncscope = $scope;
+        this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
 		this.userData = this.dataService.getUser().getUserData();
+        this.getPwadmin();
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+        this.createFlag = false;
+        this.deleteFlag = false;
+        this.saveFlag = false;
+        this.cancelFlag = false;
+        this.createHide = false;
+        this.deleteHide = false;
+        this.saveHide = false;
+        this.cancelHide = false;
 
         $scope.$on('UPDATE_LANG', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         });
-
+       
     }
 
     //Set the header information 
-    setHeaderInfo(rowData, thisScope) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
+    setHeaderInfo( rowData, thisScope ) { // need to update the params ::::::::::::::::revision, caStatus, whoModified, dateModified, caWhoResp, businessUnit, canumber
         if(rowData){
             thisScope.revision = rowData.revision;
             thisScope.ncStatus = rowData.ncStatus;
@@ -31,7 +42,7 @@ class NonconformanceController extends ComponentController {
             thisScope.siteCode = rowData.siteCode;
             thisScope.businessUnit = rowData.businessUnit
             thisScope.modLinkFrom = rowData.modLinkFrom? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
-            thisScope.ncnumber = rowData.ncnumber;
+            thisScope.ncnumber = (rowData.ncNumber ? rowData.ncNumber : rowData.ncnumber);
             thisScope.ncsn = rowData.ncsn;
         }
     }
@@ -50,6 +61,24 @@ class NonconformanceController extends ComponentController {
         thisScope.ncsn = "";
     }
 
+    getPwadmin(){
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.getNcPwAdmin(params)
+            .then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                    this.domain.setPwadmin(data.data.ncPwAdmin);
+                }
+
+            });
+    }
+
     getPaddedSn(ncsn) {
         if (ncsn != null) {
             let padding = "00000000";
@@ -66,6 +95,25 @@ class NonconformanceController extends ComponentController {
 
     objectIsEmpty(obj) {
         return Object.keys(obj).length <= 0;
+    }
+
+    getNc(row) {
+        if ( row ) {
+            if(!row.isNcViewOnly){
+                row.isNcViewOnly = ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || (this.userData.loginId != row.ncWhoResp))? true : false;
+            }
+            let request = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                ncsn: row.ncsn,
+                ncnumber: row.ncNumber,
+                securityGroups: this.userData.securityGroups,
+                siteCode: this.userData.restrictSupplierSite,
+                supplierNumber: this.userData.restrictSupplier,
+                isNcViewOnly: row.isNcViewOnly
+            }
+            return this.dataService.getNcRecord(request);
+        }
     }
 
     getNCLine(lines, currentLetter) {

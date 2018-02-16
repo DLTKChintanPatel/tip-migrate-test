@@ -424,12 +424,16 @@ class QueryBuilderController extends ComponentController {
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue
                         break;
                     default:
-                        criteriaField.defaultValue = item.criteriaValue[0];
+                        if ( op.valAllowed == "T") {
+                            criteriaField.defaultValue = item.criteriaValue[0];
+                        } else {
+                            criteriaField.defaultValue = "";
+                        }
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
                 }
                 criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
-                $log.info("criteriaField.length: " + item.criteriaValue.length);
+                if ( item.criteriaValue ) $log.info("criteriaField.length: " + item.criteriaValue.length);
                 
                 self.queryView.push(columnField);
                 self.queryView.push(operationField);

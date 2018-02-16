@@ -312,13 +312,13 @@ class SupplierQueryController extends SupplierMasterController {
                             this.domain.setCurrentSupplier('UNKNOWN'); 
                             this.domain.setSupplierSelected(false);
                         }
+                        this.domain.setDomainData(this.smListGridData); 
                     }
+                    this.loadUILayout();
                     $log.info('loadSupplierList RESULTS: ', this.smListGridData);
                 });
             
             //this.loadUILayout();    
-            this.domain.setDomainData(this.smListGridData); 
-            this.domain.setQuery(query);   
             this.sortableOptionsSMDrawer = {
                 connectWith: '#SMSurveyResultsParentId .tipitem',
                 'ui-floating': true,
@@ -375,8 +375,10 @@ class SupplierQueryController extends SupplierMasterController {
                     this.domain.setSupplierSelected(false);
                 }
             }
+            this.loadUILayout();
             $log.info('loadSupplierList RESULTS: ', this.smListGridData);
         }
+        
     }
 
     defaultUiFields() {
