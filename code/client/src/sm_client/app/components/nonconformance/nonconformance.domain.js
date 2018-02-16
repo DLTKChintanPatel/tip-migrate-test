@@ -16,7 +16,7 @@ class NonconformanceDomain {
         this.isStateFromNcUIConfig = false;
         this.memoMap = new Map();
 
-        this.currentRecordIndex = 0;
+        this.currentNcRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;
         this.pwAdmin = [];

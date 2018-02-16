@@ -6,17 +6,17 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ncList', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('ncList', dataService, nonconformancedomain,ncListService, $state, $stateParams, $q, $scope, $timeout, $location);
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.ncListService = ncListService;
         this.ncListGridContainer = 'ncListGridContainer';
-        this.ncTypeListGridContainer = 'ncTypeListGridContainer';
+        // this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUserOrAdmin = (this.userData.restrictSupplier == null? true:false);
         this.parentScope = $scope.$parent.$parent.vm;
-        this.ncTypeListGridData = [];
+        // this.ncTypeListGridData = [];
         this.ncPwAdmin = this.domain.pwAdmin;
         // if(this.internalUserOrAdmin){
         //     this.qyeryButton = true;
@@ -63,6 +63,21 @@ class NcListController extends NonconformanceController {
         if(this.internalUserOrAdmin && this.userData.suppliers.length == 0){
             this.queryArg.autoLoad = false;
             this.ncListGridData = [];
+        }
+
+        if(this.domain.getNcList().length > 0){
+            this.ncListGridData = this.domain.getNcList();
+            this.mapSource = new DevExpress.data.DataSource({
+                store: this.ncListGridData,
+                paginate: false
+            });
+        } else {
+            var params;
+            if ( this.domain.query ) {
+                this.queryArg.autoLoad = false;
+                params = this.domain.query;
+                this.loadNcListGrid(params);
+            }
         }
 
         this.ncListgridCanEdit = this.gridCanEdit;
@@ -162,7 +177,8 @@ class NcListController extends NonconformanceController {
             $log.info('onRowClick', e);
             if (e.key) {
                 var rowData = e.key;
-                
+                this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
                 self.domain.setSelectedListRow(rowData);
                 self.changeSelectedRow();
                 super.setHeaderInfo(rowData, self.parentScope);
@@ -198,49 +214,49 @@ class NcListController extends NonconformanceController {
         return gridConfig;
     }
 
-    getNcTypeListGridConfigs() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.ncListService.getNcTypeListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] = {
-            mode: 'row'
-        }
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-            var dataGrid = getGridInstance(this.ncTypeListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                // this.caType = e.component.getSelectedRowsData(0)[0];
-                // if(this.caType){
-                //     this.getCA(this.caType);
-                // }
-            }
-        }
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-        }
-        gridConfig['onRowClick'] = (e) => {
-            if ( gridDoubleClick(e) ) {
-                this.ncTypeSelectOkClick();
-            }
-        }
-        gridConfig['onKeyDown'] = (e) => {
-            $log.info('onKeyDown', e.jQueryEvent.key);
-            switch ( e.jQueryEvent.key ) {
-                case "Enter":
-                    e.handled = true;
-                    this.ncTypeSelectOkClick();
-                    break;
-                case "Escape":
-                    e.handled = true;
-                    angular.element('#NcTypeSelect').modal('hide');
-                    break;
-            }
-        }
-        return gridConfig;
-    }
+    // getNcTypeListGridConfigs() {
+    //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+    //     gridConfig['columns'] = this.ncListService.getNcTypeListGridColumns(this.vari[0]);
+    //     gridConfig['columnAutoWidth'] = true;
+    //     gridConfig['wordWrapEnabled'] = true;
+    //     gridConfig['editing'] = {
+    //         mode: 'row'
+    //     }
+    //     gridConfig['onContentReady'] = (e) => {
+    //         $log.info('onContentReady', e);
+    //         var dataGrid = getGridInstance(this.ncTypeListGridContainer);
+    //         var keys = dataGrid.getSelectedRowKeys();
+    //         if (keys.length == 0) {
+    //             e.component.selectRowsByIndexes(0);
+    //             // this.caType = e.component.getSelectedRowsData(0)[0];
+    //             // if(this.caType){
+    //             //     this.getCA(this.caType);
+    //             // }
+    //         }
+    //     }
+    //     gridConfig['onSelectionChanged'] = (e) => {
+    //         $log.info('onSelectionChanged', e);
+    //     }
+    //     gridConfig['onRowClick'] = (e) => {
+    //         if ( gridDoubleClick(e) ) {
+    //             this.ncTypeSelectOkClick();
+    //         }
+    //     }
+    //     gridConfig['onKeyDown'] = (e) => {
+    //         $log.info('onKeyDown', e.jQueryEvent.key);
+    //         switch ( e.jQueryEvent.key ) {
+    //             case "Enter":
+    //                 e.handled = true;
+    //                 this.ncTypeSelectOkClick();
+    //                 break;
+    //             case "Escape":
+    //                 e.handled = true;
+    //                 angular.element('#NcTypeSelect').modal('hide');
+    //                 break;
+    //         }
+    //     }
+    //     return gridConfig;
+    // }
 
     loadNcListGrid(params) {
         this.domain.lastQuery = params;
@@ -272,42 +288,42 @@ class NcListController extends NonconformanceController {
         }
     }
 
-    createNc() {
-        //Clear domain data
-        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        this.ncListService.getNcTypeList()
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
-                } else {
-                    this.ncTypeListGridData = data.ncTypeList;
-                    angular.element('#NcTypeSelect').modal('show');
-                }
+    // createNc() {
+    //     //Clear domain data
+    //     this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
+    //     this.ncListService.getNcTypeList()
+    //         .then(data => {
+    //             $log.info('Received: ', data);
+    //             if (data.message) {
+    //                 this.$state.go('error', { data: data.message });
+    //             } else {
+    //                 this.ncTypeListGridData = data.ncTypeList;
+    //                 angular.element('#NcTypeSelect').modal('show');
+    //             }
 
-            });
-    };
+    //         });
+    // };
 
 
-    ncTypeSelectOkClick() {
-        $log.info('Submit NC type');
-        let dataGrid = getGridInstance(this.ncTypeListGridContainer);
-        let selectedRows = dataGrid.getSelectedRowsData(0);
+    // ncTypeSelectOkClick() {
+    //     $log.info('Submit NC type');
+    //     let dataGrid = getGridInstance(this.ncTypeListGridContainer);
+    //     let selectedRows = dataGrid.getSelectedRowsData(0);
         
-        if(selectedRows.length > 0){
-            if(this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn){
-                super.unlockNc(this.domain.getNcData().ncRecord.ncsn);
-            }
-            if (this.ncPwAdmin.allowViewWdPriorToWcl == 'F') {
-                $('#ncDisposition').hide();
-            }
-            let ncType = selectedRows[0];
-            this.domain.clear();
-            this.domain.setNcType(ncType);
-            angular.element('#NcTypeSelect').modal('hide');
-            this.navigateToIdentification();
-        }
-    }
+    //     if(selectedRows.length > 0){
+    //         if(this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn){
+    //             super.unlockNc(this.domain.getNcData().ncRecord.ncsn);
+    //         }
+    //         if (this.ncPwAdmin.allowViewWdPriorToWcl == 'F') {
+    //             $('#ncDisposition').hide();
+    //         }
+    //         let ncType = selectedRows[0];
+    //         this.domain.clear();
+    //         this.domain.setNcType(ncType);
+    //         angular.element('#NcTypeSelect').modal('hide');
+    //         this.navigateToIdentification();
+    //     }
+    // }
 
     navigateToIdentificationTab(rowData) {
         if(this.ncPwAdmin.allowViewWdPriorToWcl == 'F' && this.isLowerThanWCL(rowData)){

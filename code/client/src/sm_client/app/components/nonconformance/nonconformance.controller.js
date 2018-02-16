@@ -1,17 +1,22 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import GridController from '../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 
 class NonconformanceController extends ComponentController {
-    constructor(name, dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, nonconformancedomain,nonconformanceservice, $state, $stateParams, $q, $scope, $timeout) {
         super(name, dataService, $state, $q, $scope);
         this.domain = nonconformancedomain;
+        this.nonconformanceservice = nonconformanceservice;
         this.dataService = dataService;
         this.ncscope = $scope;
         this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
 		this.userData = this.dataService.getUser().getUserData();
         this.getPwadmin();
+        this.ncTypeListGridContainer = 'ncTypeListGridContainer';
+        this.ncTypeListGridData = [];
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -267,6 +272,208 @@ class NonconformanceController extends ComponentController {
         params.ncsn = this.ncsn;
         params.businessUnit = this.userData.businessUnit;
         return params;
+    }
+
+    //navbar
+
+    allowFirst() {
+        let result = (this.domain.currentNcRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowPrev() {
+        let result = (this.domain.currentNcRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    allowLast() {
+        let result = false;
+        if ( this.domain.currentGridResults ) {
+            result =  (this.domain.currentNcRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+        } 
+        return result;
+    }
+
+    canDelete(){
+        return false;
+    }
+
+    canCreate(){
+        return true;
+    }
+
+    saveOrCancelData() {
+        let canSave = false
+        if(this.domain.getPwadmin().allowDocumentCreation == 'T'){
+            if(this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isNcViewOnly == false){
+                canSave = true;
+            }
+            if(!this.domain.getNcData().ncsn){
+                canSave = true;
+            }
+        }
+        return canSave;
+    }
+
+    cancelChanges() {
+        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
+            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+            this.scope.$broadcast('NC_RECORD_CHANGED');
+        } else {
+            this.domain.clear();
+            this.$state.go('app.nonconformance.nclist');
+        }
+
+    }
+
+    prevRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentNcRecordIndex > 0) {
+            this.unlockNc(this.domain.selectedListRow.ncsn);
+            this.domain.currentNcRecordIndex--;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentNcRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.unlockNc(this.domain.selectedListRow.ncsn);
+            this.domain.currentNcRecordIndex++;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+        }
+
+    }
+
+    firstRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.unlockNc(this.domain.selectedListRow.ncsn);
+            this.domain.currentNcRecordIndex = 0;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+        }
+
+    }
+
+    lastRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.unlockNc(this.domain.selectedListRow.ncsn);
+            this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
+        };
+    }
+
+    saveData(){
+        this.scope.$broadcast('NC_RECORD_SAVE');
+    }
+
+    setRecord(record, scope){
+        this.setHeaderInfo(record, scope);
+        this.domain.setSelectedListRow(record);
+
+        let request = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            ncsn: record.ncsn,
+            ncnumber: record.ncNumber,
+            securityGroups: this.userData.securityGroups,
+            siteCode: this.userData.restrictSupplierSite,
+            supplierNumber: this.userData.restrictSupplier,
+            isNcViewOnly: record.isNcViewOnly
+        }
+        this.dataService.getNcRecord(request)
+        .then(data => {
+            if (!data.message || data.messageType === 'INFO') {
+                this.domain.setNcData(data.data);
+                this.scope.$broadcast('NC_RECORD_CHANGED');
+            }});
+
+    }
+
+    createNc() {
+        //Clear domain data
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
+        this.nonconformanceservice.getNcTypeList()
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                    this.ncTypeListGridData = data.ncTypeList;
+                    angular.element('#NcTypeSelect').modal('show');
+                }
+
+            });
+    };
+
+    getNcTypeListGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.nonconformanceservice.getNcTypeListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['editing'] = {
+            mode: 'row'
+        }
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.ncTypeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                // this.caType = e.component.getSelectedRowsData(0)[0];
+                // if(this.caType){
+                //     this.getCA(this.caType);
+                // }
+            }
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+        }
+        gridConfig['onRowClick'] = (e) => {
+            if ( gridDoubleClick(e) ) {
+                this.ncTypeSelectOkClick();
+            }
+        }
+        gridConfig['onKeyDown'] = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch ( e.jQueryEvent.key ) {
+                case "Enter":
+                    e.handled = true;
+                    this.ncTypeSelectOkClick();
+                    break;
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#NcTypeSelect').modal('hide');
+                    break;
+            }
+        }
+        return gridConfig;
+    }
+
+    ncTypeSelectOkClick() {
+        $log.info('Submit NC type');
+        let dataGrid = getGridInstance(this.ncTypeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
+        
+        if(selectedRows.length > 0){
+            if(this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn){
+                super.unlockNc(this.domain.getNcData().ncRecord.ncsn);
+            }
+            if (this.domain.getPwadmin().allowViewWdPriorToWcl == 'F') {
+                $('#ncDisposition').hide();
+            }
+            let ncType = selectedRows[0];
+            this.domain.setSelectedListRow(null);
+            this.domain.clear();
+            this.domain.setNcType(ncType);
+            angular.element('#NcTypeSelect').modal('hide');
+            this.navigateToIdentification();
+        }
     }
 
 }

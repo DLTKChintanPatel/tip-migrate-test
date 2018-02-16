@@ -7,7 +7,8 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 
 class ncClosureController extends NonconformanceController {
     constructor(ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ncClosure', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('ncClosure', dataService, nonconformancedomain,ncClosureService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.name = 'ncClosure'
         this.ncClosureService = ncClosureService;
         this.lookUp = {};
@@ -52,8 +53,12 @@ class ncClosureController extends NonconformanceController {
 
         let self = this;
         $scope.$on('NC_RECORD_CHANGED', function(event,arg){
-            self.loadData(self);
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
          });
+         $scope.$on('NC_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
 
         if ( !this.directLoad ) {
             this.ncData = this.domain.getNcData();

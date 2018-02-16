@@ -10,7 +10,8 @@ import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFind
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ncIdentification', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('ncIdentification', dataService, nonconformancedomain,ncIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.name = 'ncIdentification';
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
@@ -50,12 +51,13 @@ class NcIdentificationController extends NonconformanceController {
 
         let self = this;
         $scope.$on('NC_RECORD_CHANGED', function(event,arg){
-            self.loadData(self);
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();;
          });
     }
     
     loadData(self) {
-        if ( !self.domain.getNcType() || !self.domain.getNcType().typeCode ) {
+        if ( !self.domain.getNcType() || !self.domain.getNcType().typeCode) {
         self.getNc(self.domain.getSelectedListRow()).then(data => {
             self.domain.setNcData(data.data);
             
@@ -258,6 +260,9 @@ class NcIdentificationController extends NonconformanceController {
                                         super.setHeaderInfo(this.ncRecord, this.parentScope);
                                         this.formatDate();
                                         this.eraseRedBorders();
+
+                                        this.domain.setSelectedListRow(this.ncRecord);
+
                                         if(this.isNcUpdating){
                                             this.updateViews();
                                         }
