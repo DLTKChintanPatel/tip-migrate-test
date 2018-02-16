@@ -121,6 +121,14 @@ class WoListController extends ComponentController {
 
         this.supplierPerformanceChartDataSource = {};
         this.allSupplierCharts = [];
+        if(this.userData.isSupplier){
+            this.loadSupplierPerformanceDashboard();            
+        }
+         
+    }
+
+
+    loadSupplierPerformanceDashboard() {
         let params = {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
@@ -133,7 +141,7 @@ class WoListController extends ComponentController {
             this.allSupplierCharts.forEach(function(item) {
                 self.supplierPerformanceChartDataSource['chart'+item.chartId] = item.qualDelSummary
               });
-        });      
+        });     
     }
 
     getSupplierPerformanceChartOptions(chartId, typeOfChart, item) {
