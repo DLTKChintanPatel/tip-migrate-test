@@ -139,14 +139,14 @@ class ComponentController {
 
     updateUserData(BU) {
 
-        let userDatas = this.dataService.getUser().getUserData();
-        userDatas.businessUnit = BU;
-        this.dataService.getDefaultVNumbers().then(data => {
-            $log.info("vnumbers: " + data.data.vnumbers);
-            userDatas.suppliers = data.data.vnumbers;
-        });
-        console.log("Updated User Data", this.dataService.getUser().getUserData());
-        MYSCOPE.get(this).$broadcast('CLEANGRID');
+        // let userDatas = this.dataService.getUser().getUserData();
+        // userDatas.businessUnit = BU;
+        // this.dataService.getDefaultVNumbers().then(data => {
+        //     $log.info("vnumbers: " + data.data.vnumbers);
+        //     userDatas.suppliers = data.data.vnumbers;
+        // });
+        // console.log("Updated User Data", this.dataService.getUser().getUserData());
+        // MYSCOPE.get(this).$broadcast('CLEANGRID');
     }
 
     updateLang() {

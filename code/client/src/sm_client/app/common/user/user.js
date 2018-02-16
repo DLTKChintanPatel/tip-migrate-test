@@ -43,6 +43,10 @@ class User {
         return USER_DATA.get(this);
     }
 
+    setUserData(newUserData){
+        USER_DATA.set(this, newUserData);
+    }
+
     getUserValue(key){
         return this.getUserData()[key];
     }

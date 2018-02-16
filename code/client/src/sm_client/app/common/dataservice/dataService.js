@@ -1059,6 +1059,10 @@ class DataService {
         return this.doPut('sqm/getUser',{});
     }
 
+    getUserFromServerWhenChangeBusinessUnit(params){
+        return this.doPut('sqm/getUser',params);
+    }
+
     getSnParameter(params){
         return this.doPut('partReplacement/getSNParameter',params);
     }
