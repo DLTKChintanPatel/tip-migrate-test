@@ -167,7 +167,7 @@ public class MemoService {
     }
 
     public long saveMemo(String moduleType, String businessUnit, String text, Long mtsn) {
-        mtsn = memosDAO.updateMemo(moduleType, text, businessUnit, mtsn);
+        mtsn = memosDAO.updateMemo(moduleType, text, businessUnit, (mtsn !=null ? mtsn:0L));
         return mtsn;
     }
 
