@@ -895,6 +895,7 @@ PASS = \FR Pass
 FAIL = \FR Fail
 INSTRUCTIONS = \FR Instructions
 DATE_SCHEDULING = \FR Inspection Due Date
+NON_SERIALIZED_WARN_MSG = Anand is good
 
 
 #SOURCE_INSPECTION_SERIAL

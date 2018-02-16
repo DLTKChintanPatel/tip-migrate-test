@@ -963,7 +963,7 @@ PASS = Pass
 FAIL = Fail
 INSTRUCTIONS = Instructions
 DATE_SCHEDULING = Inspection Due Date
-
+NON_SERIALIZED_WARN_MSG = Anand is good
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers
