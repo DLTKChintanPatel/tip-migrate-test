@@ -397,6 +397,7 @@ class DataManagerController extends ComponentController {
             self.fieldsForQueryType = data.data;
             self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
             self.addDataSet.selectedColumns = [];
+            self.updateSelectedColumns(self, self.addDataSet.remainingColumns);
             self.addDataSet.aggregateColumn = 0;
             self.addDataSet.aggregateFunction = '';
             self.addAggregateColumns();
@@ -409,6 +410,51 @@ class DataManagerController extends ComponentController {
         this.$q.all( [ promise1, promise2 ] ).then(function (result) {
             self.initQueryBuilder();
         });
+    }
+
+    updateSelectedColumns(scope, remainingColumns) {
+        scope.addDataSet.columnsToSelect = [];
+        let uniqueId = 0;
+        if(this.addDataSet.dataSource){
+            uniqueId = scope.getUniqueIdByModule(this.addDataSet.dataSource);
+        }
+        if(uniqueId != 0 ){
+            for (var i = 0; i  < remainingColumns.length; i++) {
+                if(remainingColumns[i].id == uniqueId){
+                    remainingColumns[i].isDisabled = true;
+                    scope.addDataSet.columnsToSelect.push(remainingColumns[i].id);
+                    scope.addToSelectedColumns();
+                }
+            }
+        }
+    }
+
+    getUniqueIdByModule(moduleName){
+        let uniqueId = 0;
+        switch(this.addDataSet.dataSource) {
+            case "NC":
+                uniqueId = 115
+                this.aggregateFunctionDisabled = false;
+                break;
+            case "CA":
+                uniqueId = 53
+                this.aggregateFunctionDisabled = false;
+                break;
+            case "AM":
+                uniqueId = 21
+                this.aggregateFunctionDisabled = false;
+                break;
+            case "SI":
+                this.aggregateFunctionDisabled = false;
+                break;
+            case "SM":
+                this.aggregateFunctionDisabled = false;
+                // this.addDataSet.aggregateFunction = this.aggregateFunctions[0].value;
+                break;
+            default:
+                break;
+        }
+        return uniqueId;
     }
 
     loadDataManagerGrid() {
@@ -966,9 +1012,12 @@ class DataManagerController extends ComponentController {
     onChangeOfAggregateFunction() {
         this.aggregateColumnEnabled = (this.addDataSet.aggregateFunction != 'count');
         if (!this.aggregateColumnEnabled) {
-            this.addDataSet.aggregateColumn = 0;
+            this.addDataSet.aggregateColumn = 0;            
+            if(this.addDataSet){
+                let uniqueId = this.getUniqueIdByModule(this.addDataSet.dataSource);
+                this.addDataSet.aggregateColumn = uniqueId;
+            }
         }
-
                 // this.addDataSet.aggregateColumn = '';
         // this.addDataSet.aggregateFunction = '';
 
