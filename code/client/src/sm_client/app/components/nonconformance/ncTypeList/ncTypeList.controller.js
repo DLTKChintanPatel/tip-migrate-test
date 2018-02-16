@@ -6,7 +6,7 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.contro
 
 class NcTypeListController extends NonconformanceController {
     constructor(ncTypeListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope) {
-        super('ncTypeListService', dataService, nonconformancedomain, $state, $stateParams, $q, $scope);
+        super('ncTypeListService', dataService, nonconformancedomain,ncTypeListService, $state, $stateParams, $q, $scope);
         
         this.ncTypeListGridContainerUI = 'ncTypeListGridContainerUI';
         this.ncTypeListGridConfig = null;

@@ -7,7 +7,8 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
     constructor(ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ncCauseCorrectiveAction', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('ncCauseCorrectiveAction', dataService, nonconformancedomain,ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.name = 'ncCauseCorrectiveAction';
         this.ncCaCoService = ncCauseCorrectiveActionService;
         this.lookUp = {};
@@ -74,7 +75,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
             let self = this;
             $scope.$on('NC_RECORD_CHANGED', function (event, arg) {
-                self.loadData(self);
+                self.$state.go(self.stateName, {}, {reload: self.stateName});
+                self.activate();
+            });
+            $scope.$on('NC_RECORD_SAVE', function(event,arg){
+                self.saveData();
             });
         }
 

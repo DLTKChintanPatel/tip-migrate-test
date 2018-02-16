@@ -18,6 +18,7 @@ import ncDisposition from './ncDisposition/ncDisposition';
 import ncTypeList from './ncTypeList/ncTypeList';
 /// import auditResult from './auditResult/auditResult';
 import nonconformanceDomain from './nonconformance.domain';
+import nonconformanceService from './nonconformance.svc';
 import 'angular-ui-sortable';
 
 let nonconformance = angular.module('app.nonconformance', [
@@ -46,5 +47,6 @@ let nonconformance = angular.module('app.nonconformance', [
             });
     })
 .directive('nonconformance', nonconformanceComponent)
-.factory('nonconformancedomain', nonconformanceDomain.factory);
+.factory('nonconformancedomain', nonconformanceDomain.factory)
+.factory('nonconformanceservice', nonconformanceService.factory);
 export default nonconformance;

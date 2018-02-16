@@ -11,28 +11,20 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-    </div>    
+    </div>
     <div id="" class="white-bk">
-        <tipgrid 
-            gridcontainer="vm.sourceListGridContainer" 
-            gridconfig="vm.sourceListGridConfig" 
-            results="vm.siListGridData" 
-            gridcanedit="vm.sourceListgridCanEdit"
-            stategenericname= "vm.sourceListGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.sourceListGridContainer]" 
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm">
+        <tipgrid gridcontainer="vm.sourceListGridContainer" gridconfig="vm.sourceListGridConfig" results="vm.siListGridData" gridcanedit="vm.sourceListgridCanEdit"
+            stategenericname="vm.sourceListGenericName" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sourceListGridContainer]"
+            lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick"
+            pagescope="vm">
         </tipgrid>
         <div class="fixed-footer-button">
-           <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSI()" ng-show="vm.siUserAuth.recordSourceInsp == 'T' || vm.siUserAuth.allowDocumentCreation == 'T' || vm.psPwadmin.allowCreateSi == 'T'">{{vm.vari[0].CREATE}}</button>
             </div>
         </div>
     </div>
-</div>    
+</div>
 <!-- SI Type Select -->
 <div class="modal" id="siCreate" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -50,22 +42,23 @@
                                 </div>
                                 <div class="col-sm-8" ng-if="!vm.internalUser">
                                     <div ng-if="vm.supplierLength == 1">
-                                        <input  type="text" class="form-control" ng-model="vm.supplier"/>
+                                        <input type="text" class="form-control" ng-model="vm.supplier" />
                                         <br/>
-                                    </div> 
+                                    </div>
                                     <div ng-if="vm.supplierLength > 1">
                                         <select class="form-control" ng-model="vm.supplier" ng-options="suppList for suppList in vm.userData.suppliers" ng-change="vm.updateSiteCode()"></select>
                                         <br/>
-                                    </div>  
-                                </div>    
-                                    <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
+                                    </div>
+                                </div>
+                                <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
                                 <div class="col-sm-8 has-feedback" ng-if="vm.internalUser">
-                                    <input type="text" ng-model="vm.supplier" class="form-control" ng-change="vm.updateSiteCode()"/><span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                                    <input type="text" ng-model="vm.supplier" class="form-control" ng-change="vm.updateSiteCode()" />
+                                    <span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                                     <br/>
                                 </div>
                                 <div ng-show="vm.invalidSupplier" class="alert alert-danger">
                                     <strong>{{vm.vari[0].SUPPLIER_REQUIRED}}</strong>
-                            </div>
+                                </div>
                             </div>
                             <div class="col-sm-12" ng-show="vm.userData.businessUnitObj.activateSupplierBySiteCode == 'T'">
                                 <div class="col-sm-4">
@@ -73,50 +66,52 @@
                                 </div>
                                 <div class="col-sm-8" ng-if="!vm.internalUser">
                                     <div ng-if="vm.supplierLength == 1">
-                                        <input  type="text" class="form-control" ng-model="vm.siteCode"> 
+                                        <input type="text" class="form-control" ng-model="vm.siteCode">
                                         <br/>
                                     </div>
                                     <div ng-if="vm.supplierLength > 1">
-                                        <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]" ng-change="vm.getDefaultContacts()"></select>
+                                        <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]"
+                                            ng-change="vm.getDefaultContacts()"></select>
                                         <br/>
                                     </div>
                                 </div>
-                                <div class="col-sm-8" ng-if="vm.internalUser">    
-                                    <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList" ng-change="vm.getDefaultContacts()"></select> 
+                                <div class="col-sm-8" ng-if="vm.internalUser">
+                                    <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList" ng-change="vm.getDefaultContacts()"></select>
                                     <!-- <input type="text"  ng-value="vm.userData.restrictSupplierSite" class="form-control" disabled> -->
                                     <br/>
                                 </div>
                                 <div ng-show="vm.invalidSiteCode" class="alert alert-danger">
                                     <strong>{{vm.vari[0].SITECODE_REQUIRED}}</strong>
-                            </div>
+                                </div>
                             </div>
                             <div class="col-sm-12">
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].PO_NUMBER}}</label><span class="required">*</span>
                                 </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase"><span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                                <div class="col-sm-8">
+                                    <input type="text" ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase">
+                                    <span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                                     <br/>
                                 </div>
                             </div>
                             <div class="col-sm-12">
-                                    <div class="col-sm-4">
-                                        <label>{{vm.vari[0].RELEASE_NUM}}</label><span ng-show="!vm.siPoLineLock" class="required">*</span>
-                                    </div>
-                                    <div class="col-sm-8">    
-                                        <input type="number"  ng-model="vm.releaseNum" ng-blur="vm.populateFields()" class="form-control uppercase" ng-disabled="vm.siPoLineLock">
-                                        <br/>
-                                    </div>
+                                <div class="col-sm-4">
+                                    <label>{{vm.vari[0].RELEASE_NUM}}</label><span ng-show="!vm.siPoLineLock" class="required">*</span>
                                 </div>
+                                <div class="col-sm-8">
+                                    <input type="number" ng-model="vm.releaseNum" ng-blur="vm.populateFields()" class="form-control uppercase" ng-disabled="vm.siPoLineLock">
+                                    <br/>
+                                </div>
+                            </div>
                             <div class="col-sm-12">
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].PO_LINE_NUMBER}}</label><span ng-show="!vm.siPoLineLock" class="required">*</span>
                                 </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.poLineNumber" ng-blur="vm.populateFields()" class="form-control uppercase" ng-disabled="vm.siPoLineLock">
-                                <div ng-show="vm.invalidPO" class="alert alert-danger">
-                                    <strong>{{vm.vari[0].ENTER_VALID_PO_POLINE}}</strong>
-                                </div>
+                                <div class="col-sm-8">
+                                    <input type="text" ng-model="vm.poLineNumber" ng-blur="vm.populateFields()" class="form-control uppercase" ng-disabled="vm.siPoLineLock">
+                                    <div ng-show="vm.invalidPO" class="alert alert-danger">
+                                        <strong>{{vm.vari[0].ENTER_VALID_PO_POLINE}}</strong>
+                                    </div>
                                     <br/>
                                 </div>
                             </div>
@@ -124,8 +119,8 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].PART_NUMBER}}</label>
                                 </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.siPoPartNumber" class="form-control uppercase" disabled>
+                                <div class="col-sm-8">
+                                    <input type="text" ng-model="vm.siPoPartNumber" class="form-control uppercase" disabled>
                                     <br/>
                                 </div>
                             </div>
@@ -133,8 +128,8 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].PART_REVISION}}</label>
                                 </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.siPoPartRevision" class="form-control uppercase" ng-disabled="!vm.editPartRev">
+                                <div class="col-sm-8">
+                                    <input type="text" ng-model="vm.siPoPartRevision" class="form-control uppercase" ng-disabled="!vm.editPartRev">
                                     <br/>
                                 </div>
                             </div>
@@ -142,7 +137,7 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].INSPQTY}}</label><span class="required">*</span>
                                 </div>
-                                <div class="col-sm-8">    
+                                <div class="col-sm-8">
                                     <input type="number" class="form-control" min="0" ng-model="vm.inspQty" ng-blur="vm.validateInspQty(vm.inspQty)">
                                     <div ng-show="vm.InspQtyError" class="alert alert-danger">
                                         <strong>{{vm.vari[0].INSPQTY_NOT_GT}} {{vm.availableQty}}.</strong>
@@ -155,7 +150,7 @@
                                     </div>
                                     <div ng-show="vm.requiredInspQty" class="alert alert-danger">
                                         <strong>{{vm.vari[0].INSP_QTY_REQ}}.</strong>
-                                    </div>                                    
+                                    </div>
                                     <br/>
                                 </div>
                             </div>
@@ -163,7 +158,7 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].DATE_SCHEDULING}}</label>
                                 </div>
-                                <div class="col-sm-8">    
+                                <div class="col-sm-8">
                                     <input type="date" class="form-control" ng-model="vm.siScheduleDate">
                                     <br/>
                                 </div>
@@ -172,10 +167,10 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].MANUFACTURER}}</label>
                                 </div>
-                                <div class="col-sm-8">    
+                                <div class="col-sm-8">
                                     <select type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-options="temp for temp in vm.Gmanufacturer" ng-disabled="vm.disManDropDown"></select>
                                     <div ng-show="vm.manufactureReq" class="alert alert-danger">
-                                    <strong>{{vm.vari[0].MANUFACTURER_REQ}}.</strong>
+                                        <strong>{{vm.vari[0].MANUFACTURER_REQ}}.</strong>
                                     </div>
                                     <br/>
                                 </div>
@@ -184,8 +179,9 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].SERIALIZED_REC}}</label>
                                 </div>
-                                <div class="col-sm-8">    
-                                    <input type="checkbox" ng-model="vm.siPartTraceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
+                                <div class="col-sm-8">
+                                    <input type="checkbox" ng-model="vm.siPartTraceBySerialNumber" ng-disabled="vm.disPartTraceBySerialNumber" ng-change="vm.updatePartTraceBySerialNum()"
+                                        ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox">
                                     <br/>
                                 </div>
                             </div>
@@ -193,39 +189,41 @@
                                 <div class="col-sm-4">
                                     <label>{{vm.vari[0].ASSIGNED_TO}}</label>
                                 </div>
-                                <div class="col-sm-8">    
-                                    <input type="text"  ng-model="vm.internalContact" class="form-control" maxlength="8">
+                                <div class="col-sm-8">
+                                    <input type="text" ng-model="vm.internalContact" class="form-control" maxlength="8">
                                 </div>
                             </div>
                             <div class="col-sm-12" ng-if="vm.invalidContacts">
                                 <div class="alert alert-danger">
                                     <strong>{{vm.vari[0].NO_INTERNAL_CONTACTS}}</strong>
+                                </div>
+                                <div><button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK }}" ng-click="vm.clearContactsWarning()"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button></div>
+                            </div>
                         </div>
-                                <div><button type="button" class="btn btn-primary"  ng-attr-title="{{vm.lang.OK }}" ng-click="vm.clearContactsWarning()"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button></div>
                     </div>
                 </div>
             </div>
+            <div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm" ng-if="!vm.internalUser" ng-click="vm.getInternalContact()">{{vm.vari[0].ASSI_INT_CONT}}</button>
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.siCreate()" ng-disabled="vm.invalidInput">{{vm.vari[0].CREATE_SI}}</button>
+                    <button type="button" class="btn-sm" ng-click="vm.cancelSI()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 </div>
             </div>
-        <div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" ng-if="!vm.internalUser" ng-click="vm.getInternalContact()">{{vm.vari[0].ASSI_INT_CONT}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.siCreate()" ng-disabled="vm.invalidInput">{{vm.vari[0].CREATE_SI}}</button>
-                <button type="button" class="btn-sm" ng-click="vm.cancelSI()" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
-            </div>
-        </div>
         </div>
     </div>
-</div>  
+</div>
 
-<div class="modal fade" id="modalWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index: 2010;">
+<div class="modal fade" id="modalWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="z-index: 2010;">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{vm.infoMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.setDefaultTraceBySerial()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
     </div>
@@ -239,10 +237,10 @@
                 <h5 class="modal-title text-center">{{vm.lang.DOC_REASSIGNMENTS}}</h5>
             </div>
             <div class="modal-body">
-                <div class="col-sm-4 "> 
-                    <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
+                <div class="col-sm-4 ">
+                    <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"> {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
                 </div>
-                <div class="col-sm-8 has-feedback"> 
+                <div class="col-sm-8 has-feedback">
                     <select ng-model="vm.newWhoResp" class="form-control" ng-options="who.id as who.name for who in vm.defaultContacts"></select>
                 </div>
             </div>
@@ -250,8 +248,9 @@
                 <span><p> </p></span>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.lang.CANCEL }}" data-dismiss="modal" style="z-index: 2000;"><div class="fixed-length" style="width: 55px;">{{ vm.lang.CANCEL }}</div></button>                    
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.lang.OK }}" ng-click="vm.populateInternalContact()" data-dismiss="modal" style="z-index: 2000;"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button>
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CANCEL }}" data-dismiss="modal" style="z-index: 2000;"><div class="fixed-length" style="width: 55px;">{{ vm.lang.CANCEL }}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK }}" ng-click="vm.populateInternalContact()" data-dismiss="modal"
+                    style="z-index: 2000;"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button>
             </div>
         </div>
     </div>
@@ -261,4 +260,4 @@
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
 
 <!-- PO Number Find Form -->
-<tipponumberfindform lang='vm.vari[0]' pagescope='vm' ></tipponumberfindform>
+<tipponumberfindform lang='vm.vari[0]' pagescope='vm'></tipponumberfindform>

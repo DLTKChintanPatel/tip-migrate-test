@@ -26,7 +26,7 @@
 	<div class="row">
 		<div class="col-xs-9 col-sm-9 col-lg-9 col-md-9">
 			<label>{{vm.lang[vm.element.displayLabelID]  || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+			<input type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 		<div class="col-xs-3 col-sm-3 col-lg-3 col-md-3" style="height: 59px; position: relative;">	
 			<div style="position: absolute; bottom: 0px;">
@@ -42,8 +42,8 @@
 	<div class="row">
 		<div class="col-xs-9 col-sm-9 col-lg-9 col-md-9">
 			<label>{{vm.lang[vm.element.displayLabelID]  || '&nbsp;' }}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
-			<input type="date" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+			<input type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+			<input type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 		<div class="col-xs-3 col-sm-3 col-lg-3 col-md-3" style="height: 59px; position: relative;">	
 			<div style="position: absolute; bottom: 0px;">
@@ -246,7 +246,7 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+			<input id="{{vm.element.id}}" type="date"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 	</div>
 </div>
@@ -254,11 +254,11 @@
 	<div class="row">
 		<div class="col-sm-6">
 			<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+			<input id="{{vm.element.id}}" type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 		<div class="col-sm-6">
 			<label>{{vm.lang[vm.element.displayLabelID_2]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+			<input id="{{vm.element.id}}" type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue2]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 	</div>
 </div>
@@ -287,7 +287,7 @@
 	<label>{{vm.lang[vm.element.displayLabelID]}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 	<div class="row no-gutters">
 		<div class="col-xs-6 col-sm-6 col-lg-6 col-md-6">
-			<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
+			<input id="{{vm.element.id}}" type="date" max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>
 		</div>
 		<div class="col-xs-6 col-sm-6 col-lg-6 col-md-6">
 			<!--<input id="{{vm.element.id}}" type="date" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.element.isReadOnly"/>-->

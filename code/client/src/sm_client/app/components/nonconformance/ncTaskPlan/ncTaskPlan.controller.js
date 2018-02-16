@@ -6,7 +6,7 @@ import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditD
 
 class NcTaskPlanController extends NonconformanceController {
     constructor(ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location) {
-        super('ncTaskPlan', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $location);
+        super('ncTaskPlan', dataService, nonconformancedomain,ncTaskPlanService, $state, $stateParams, $q, $scope, $location);
         
         this.fromState = $stateParams.fromState;
         this.ncTaskPlanService = ncTaskPlanService;

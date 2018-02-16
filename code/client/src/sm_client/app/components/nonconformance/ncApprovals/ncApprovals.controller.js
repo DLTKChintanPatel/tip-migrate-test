@@ -7,7 +7,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 
 class NcApprovalsController extends NonconformanceController {
     constructor(ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ncApprovals', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('ncApprovals', dataService, nonconformancedomain,ncApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.ncApprovalsService = ncApprovalsService;
@@ -88,7 +89,8 @@ class NcApprovalsController extends NonconformanceController {
 
         let self = this;
         $scope.$on('NC_RECORD_CHANGED', function(event,arg){
-            self.loadData(self);
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
          });
 
     }

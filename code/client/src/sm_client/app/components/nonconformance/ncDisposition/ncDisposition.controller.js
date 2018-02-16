@@ -9,7 +9,8 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 
 class ncDispositionController extends NonconformanceController {
     constructor(ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ncDisposition', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('ncDisposition', dataService, nonconformancedomain,ncDispositionService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.name = 'ncDisposition'
         this.ncDispositionService = ncDispositionService;
         this.lookUp = {};
@@ -60,8 +61,12 @@ class ncDispositionController extends NonconformanceController {
 
         let self = this;
         $scope.$on('NC_RECORD_CHANGED', function(event,arg){
-            self.loadData(self);
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
          });
+         $scope.$on('NC_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
          
         if(this.ncRecord && this.ncRecord.ncStatus=='WA'){
             this.warningMessage = this.vari[0].NC_AT_WA

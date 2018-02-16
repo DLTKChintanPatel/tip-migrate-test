@@ -8,7 +8,8 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 
 class ncDiscrepancyController extends NonconformanceController {
     constructor(ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ncDiscrepancy', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('ncDiscrepancy', dataService, nonconformancedomain,ncDiscrepancyService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.name = 'ncDiscrepancy';
         this.domain = nonconformancedomain;
         this.ncDiscrepancyService = ncDiscrepancyService;
@@ -65,8 +66,12 @@ class ncDiscrepancyController extends NonconformanceController {
 
         let self = this;
         $scope.$on('NC_RECORD_CHANGED', function(event,arg){
-            self.loadData(self);
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
          });
+         $scope.$on('NC_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
 
         if ( !this.directLoad ) {
             if((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
