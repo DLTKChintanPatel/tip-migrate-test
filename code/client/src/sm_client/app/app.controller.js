@@ -310,21 +310,30 @@ class AppController extends ComponentController {
         }
 
         this.newBUSubmit = () =>{
-            $state.go('app.wolist');
             let buObj ={"businessUnit":this.newBU};
-            this.dataService.getBUObject(buObj).then(result => {
-                console.log("NEW BU OBJ",result.data);
-                self.dataService.getUser().getUserData().businessUnitObj = result.data;
-                console.log(self.dataService.getUser().getUserData());
-                self.setHeaderFooterInfo();
-                super.updateUserData(this.newBU);
+            this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
+                console.log("NEW User Data",result.data);
+                if(result.data.message){
+                    angular.element("#selectBU").modal("hide");
+                    angular.element("#buChangeFailed").modal("hide");
+                }
+                else{
+                    this.dataService.getUser().setUserData(result.data);
+                    console.log("NEW Dataservice user Data",this.dataService.getUser().getUserData());
+                    this.userData = this.dataService.getUser().getUserData()
+                    this.setHeaderFooterInfo();
+                    super.updateUserData(this.newBU);
+                    angular.element("#selectBU").modal("hide");
+                    document.getElementById("defaultBUBtn").disabled = true;
+                    document.getElementById("submitBU").disabled = true;
+                    this.$state.go("app.wolist");
+                }
+                
             });
             $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
             $('#woList').addClass('active');
             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
-            angular.element("#selectBU").modal("hide");
-            document.getElementById("defaultBUBtn").disabled = true;
-            document.getElementById("submitBU").disabled = true;
+
         }
 
 

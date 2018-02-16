@@ -10,7 +10,8 @@ import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFind
 
 class NcIdentificationController extends NonconformanceController {
     constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ncIdentification', dataService, nonconformancedomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('ncIdentification', dataService, nonconformancedomain,ncIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.stateName = $state.current.name;
         this.name = 'ncIdentification';
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
@@ -31,8 +32,10 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByLotDateHeatDisabled = false;
         this.isTraceByNoneDisabled = false;
         this.defaultContacts = [];
+        this.scope = $scope;
+        
 
-        this.loadData(this);
+        //this.loadData(this);
         
         $scope.$on('tip:logout', (event) => {
             $log.info("ncIdent tip:logout");
@@ -50,25 +53,34 @@ class NcIdentificationController extends NonconformanceController {
 
         let self = this;
         $scope.$on('NC_RECORD_CHANGED', function(event,arg){
-            self.loadData(self);
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();;
          });
+         $scope.$on('NC_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
+
+         this.activate();
+         this.initUISortingOptions();
+         this.loadNcIdentificationData();
     }
     
-    loadData(self) {
-        if ( !self.domain.getNcType() || !self.domain.getNcType().typeCode ) {
-        self.getNc(self.domain.getSelectedListRow()).then(data => {
-            self.domain.setNcData(data.data);
+    // loadData(self) {
+    //     if ( !self.domain.getNcType() || !self.domain.getNcType().typeCode) {
+    //         self
+    //     self.getNc(self.domain.getSelectedListRow()).then(data => {
+    //         self.domain.setNcData(data.data);
             
-            self.activate();
-            self.initUISortingOptions();
-            self.loadNcIdentificationData();
-            });
-        } else {
-            self.activate();
-            self.initUISortingOptions();
-            self.loadNcIdentificationData();
-        }
-    }
+    //         self.activate();
+    //         self.initUISortingOptions();
+    //         self.loadNcIdentificationData();
+    //         });
+    //     } else {
+    //         self.activate();
+    //         self.initUISortingOptions();
+    //         self.loadNcIdentificationData();
+    //     }
+    //}
 
      activate() {
         super.activate();
@@ -253,11 +265,45 @@ class NcIdentificationController extends NonconformanceController {
                                         this.warningMessage = ncData.message;
                                         angular.element('#warningMess').modal('show');
                                     }else{
-                                        this.domain.setNcData(ncData);
-                                        this.ncRecord = ncData.ncRecord;
-                                        super.setHeaderInfo(this.ncRecord, this.parentScope);
-                                        this.formatDate();
-                                        this.eraseRedBorders();
+
+                                        if(this.ncRecord.ncsn){
+                                            this.domain.setNcData(ncData);
+                                            this.ncRecord = ncData.ncRecord;
+                                            super.setHeaderInfo(this.ncRecord, this.parentScope);
+                                            this.formatDate();
+                                            this.eraseRedBorders();
+                                        }else{
+                                            this.domain.setNcData(ncData);
+                                            this.ncRecord = ncData.ncRecord;
+                                            super.setHeaderInfo(this.ncRecord, this.parentScope);
+                                            this.formatDate();
+                                            this.eraseRedBorders();
+                                            let row = {
+                                                ncSupplier: this.ncRecord.ncSupplier,
+                                                siteCode:   this.ncRecord.siteCode,
+                                                ncNumber: this.ncRecord.ncnumber,
+                                                ncType: this.ncRecord.ncType,
+                                                ncStatus:   this.ncRecord.ncStatus,
+                                                ncPartNumber:   this.ncRecord.ncPn,
+                                                ncDateCreated: this.ncRecord.ncDateCreat,
+                                                ncDateClosed: this.ncRecord.ncDateCls,
+                                                ncSummary: this.ncRecord.ncSummary,
+                                                ncPo: this.ncRecord.ncPo,
+                                                ncLn: this.ncRecord.ncLn,
+                                                releaseNum: this.ncRecord.releaseNum,
+                                                isNcViewOnly: false
+                                            }
+
+                                            let ncList = this.domain.getNcList();
+                                            ncList.push(row);
+                                            this.domain.setNcList(ncList);
+                                            this.domain.currentNcRecordIndex = (this.domain.getCurrentGridResults().length); 
+                                            this.ncRecord.isNcViewOnly = false;
+                                            this.domain.setSelectedListRow(row);
+                                            
+                                        }
+
+
                                         if(this.isNcUpdating){
                                             this.updateViews();
                                         }
