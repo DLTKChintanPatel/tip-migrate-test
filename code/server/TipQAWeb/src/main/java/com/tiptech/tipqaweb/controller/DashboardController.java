@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
+import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import com.tiptech.tipqaservices.service.DashboardService;
 //import com.tiptech.tipqaservices.service.SchedulerService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -197,6 +199,19 @@ public class DashboardController {
         response.setFieldOperators(fields);
 
         return response;
+    }
+    
+    @RequestMapping(value = "/dashboard/getSupplierRatingSummary", method = RequestMethod.PUT)
+    public @ResponseBody SupplierDashboardReponseDTO getSupplierRatingSummary(@RequestBody SupplierDashboardRequestDTO request) throws Exception {
+        try{
+            SupplierDashboardReponseDTO response= dashboardService.getDashboardSummary(request);
+            return response;
+        } catch (Exception e) {
+            LOGGER.error(e.getMessage(), e);
+            SupplierDashboardReponseDTO response= dashboardService.getDashboardSummary(request);
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
     }
 
 

@@ -68,6 +68,8 @@ import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
+import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -3619,6 +3621,16 @@ public class NonconformanceService {
                 response.setApprovalGroup("");
         }            
         
+        return response;
+    }
+    
+    public ncPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
+        
+        List<NcPwadmin> ncPwadmins = nonconformanceDAO.getNcPwadmins(req.getLoginId(), req.getBusinessUnit());
+        NcPwadmin ncPwadmin = new NcPwadmin();
+        ncPwadmin = PropertyHelper.consolidateSecurityProperties(ncPwadmins, NcPwadmin.class);
+        ncPwAdminResponseDTO response = new ncPwAdminResponseDTO();
+        response.setNcPwAdmin(ncPwadmin);
         return response;
     }
 }            

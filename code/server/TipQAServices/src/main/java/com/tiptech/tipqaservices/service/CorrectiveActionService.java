@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
@@ -89,6 +90,8 @@ import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
@@ -1265,24 +1268,17 @@ public class CorrectiveActionService {
                 }    
                 break;
             case "WFL":
-               CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
-               List<CaApprovals> approvalGroups = correctiveActionDAO.getCaApprovalGroups(req.getCaType(),req.getLocateCode(),req.getEnableApprovalByLocateCode() ,businessUnitList);
-               updateCaRecordObjFields(correctObj, req.getNextState());
-               if(calineCaCoByA.getActionDueDate() != null){        
-                    correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());
-               }else if(caTypeObj.getDfltFollowupDays() != null){
-                   Integer DfltFollowupDays = (int) (long) caTypeObj.getDfltFollowupDays();
-                   correctObj.setCaFlwActionDue(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), DfltFollowupDays, req.getBusinessUnit()));
-               }
-//                if(approvalGroups.isEmpty()){
-                    if("T".equals(caTypeObj.getAutoAssignAuthorWfl())){
-                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
-                    }else{
-                    //If no approval group exist
-                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getGroupId());
-                    }
-//                }
-                
+                CalineCaCo calineCaCoByA = correctiveActionDAO.getCalineCaCoByLetterA(req.getCasn(), req.getBusinessUnit(), "A");
+                updateCaRecordObjFields(correctObj, req.getNextState());
+                if(calineCaCoByA.getActionDueDate() != null){        
+                     correctObj.setCaFlwActionDue(calineCaCoByA.getActionDueDate());
+                }else if(caTypeObj.getDfltFollowupDays() != null){
+                    Integer DfltFollowupDays = (int) (long) caTypeObj.getDfltFollowupDays();
+                    correctObj.setCaFlwActionDue(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), DfltFollowupDays, req.getBusinessUnit()));
+                }
+                if("T".equals(caTypeObj.getAutoAssignAuthorWfl())){
+                    reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                }
                 break;
             case "WCL":
                 List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
@@ -1728,6 +1724,13 @@ public class CorrectiveActionService {
             List<String> factoryCodes = factoryDAO.getFactoryCodeCaTypeRelation(businessUnitList, req.getCaType());
             response.setFactoryCodes(factoryCodes);
             return response;
+    }
+    
+    public caPwAdminResponseDTO getPwadmin(pwAdminRequestDTO request) throws Exception{
+        CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
+        caPwAdminResponseDTO response = new caPwAdminResponseDTO();
+        response.setCaPwadmin(caPwAdmin);
+        return response;
     }
     
 }

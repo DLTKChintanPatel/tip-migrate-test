@@ -16,8 +16,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -305,6 +303,12 @@ public class SupplierPerformancePoDAO {
         sql.append("    AND (S.R_STATUS = 'A') ");
         sql.append("    AND (R.INSP_ORIGIN = 'R') ");
         sql.append("    AND (R.REINSPECT = 'F') ");
+        if (isPriorOutstanding) {
+          sql.append("    AND (R.DATE_REC < :startDateOfMonth) ");
+        }
+        else {
+          sql.append("    AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC <= :endDateOfMonth) ");
+        }
         sql.append("  UNION ");
         sql.append("  SELECT P.BUSINESS_UNIT, ");
         sql.append("    '' as RECEIVER_NUM, ");

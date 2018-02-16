@@ -13,12 +13,18 @@ import org.springframework.stereotype.Component;
 public class VersionInfo {
     
     public Map<String, String> getVersionInfo(String warPath) throws Exception{
-        Scanner sc = new Scanner(new File(warPath + File.separator + "META-INF" + File.separator + "MANIFEST.MF"));   // forward slash "/" works too for both Unix and Windows.
+        File manifestFile = new File(warPath + File.separator + "META-INF" + File.separator + "MANIFEST.MF");
         Map<String, String> response = new HashMap();
-        while (sc.hasNextLine()) {
-            String[] line = sc.nextLine().split(": ");
-            if (line.length < 2) break;
-            response.put(line[0], line[1]);
+        
+        if (manifestFile.exists() && manifestFile.canRead()) {
+            Scanner sc = new Scanner(manifestFile); 
+            while (sc.hasNextLine()) {
+                String[] line = sc.nextLine().split(": ");
+                if (line.length < 2) {
+                    break;
+                }
+                response.put(line[0], line[1]);
+            }
         }
         return response;
     }
