@@ -230,9 +230,11 @@ class NonconformanceController extends ComponentController {
     validateRequestData() {
         let isValid = true;
         //Todo
-        if(!this.ncsn && !this.userData.businessUnit){
-            $log.info("Select Nonconformance before continuing.");
+        if(!this.ncsn || !this.userData.businessUnit){
+            $log.info("Select Nonconformance before continue.");
             isValid= false
+            this.warningMessage = "Select Nonconformance before continuing.";
+            angular.element('#warningMess').modal('show');
         }
         return isValid;
     }
@@ -373,6 +375,7 @@ class NonconformanceController extends ComponentController {
     }
 
     setRecord(record, scope){
+        
         this.setHeaderInfo(record, scope);
         this.domain.setSelectedListRow(record);
 
@@ -390,7 +393,7 @@ class NonconformanceController extends ComponentController {
         .then(data => {
             if (!data.message || data.messageType === 'INFO') {
                 this.domain.setNcData(data.data);
-                this.scope.$broadcast('NC_RECORD_CHANGED');
+                this.ncscope.$broadcast('NC_RECORD_CHANGED');
             }});
 
     }
