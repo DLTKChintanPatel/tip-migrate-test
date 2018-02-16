@@ -135,15 +135,27 @@ public class BusinessUnitDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         
+//        sql.append("SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC \n" +
+//                    "FROM  AC_IDS_BUM A, G_BUSINESS_UNIT B  \n" +
+//                    "WHERE  (A.BUSINESS_UNIT=B.BUSINESS_UNIT (+))  \n" +
+//                    "AND B.BUSINESS_UNIT_REV IN \n" +
+//                    "(SELECT MAX(BUSINESS_UNIT_REV) \n" +
+//                    "FROM  G_BUSINESS_UNIT \n" +
+//                    "WHERE BUSINESS_UNIT = B.BUSINESS_UNIT) \n" +
+//                    "AND  A.LOGINID = :loginId \n" +
+//                    "and B.R_STATUS = 'A'");
+//        
         sql.append("SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC \n" +
-                    "FROM  AC_IDS_BUM A, G_BUSINESS_UNIT B  \n" +
-                    "WHERE  (A.BUSINESS_UNIT=B.BUSINESS_UNIT (+))  \n" +
-                    "AND B.BUSINESS_UNIT_REV IN \n" +
-                    "(SELECT MAX(BUSINESS_UNIT_REV) \n" +
-                    "FROM  G_BUSINESS_UNIT \n" +
-                    "WHERE BUSINESS_UNIT = B.BUSINESS_UNIT) \n" +
-                    "AND  A.LOGINID = :loginId \n" +
-                    "and B.R_STATUS = 'A'");
+                    "FROM AC_IDS_BUM A \n" +
+                    "LEFT JOIN G_BUSINESS_UNIT B ON \n" +
+                    "  A.BUSINESS_UNIT   =B.BUSINESS_UNIT AND \n" +
+                    "  B.BUSINESS_UNIT_REV IN \n" +
+                    "  (SELECT MAX(BUSINESS_UNIT_REV) \n" +
+                    "    FROM G_BUSINESS_UNIT \n" +
+                    "    WHERE BUSINESS_UNIT = B.BUSINESS_UNIT \n" +
+                    "  ) \n" +
+                    "WHERE A.LOGINID  = :loginId \n" +
+                    "AND B.R_STATUS = 'A'");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginId", loginId);
