@@ -9,6 +9,9 @@ class SourceIdentificationController extends SourceInspectionController {
         super('sourceIdentification', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
 
         this.location =  $location;
+        this.stateName = $state.current.name;
+        this.state = $state;
+        self = this;
         this.fromState = $stateParams.fromState;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.siIdentificationData = this.domain.getDomainData();
@@ -23,6 +26,10 @@ class SourceIdentificationController extends SourceInspectionController {
         //this.sourceIdentificationGridConfig = this.listGetGridConfig();
         this.sourceIdentificationgridCanEdit = this.gridCanEdit;
         this.loadSIIdentificationData();
+        $scope.$on('SI_RECORD_CHANGED', function(event,arg){
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
+         });
     }
 
     activate() {

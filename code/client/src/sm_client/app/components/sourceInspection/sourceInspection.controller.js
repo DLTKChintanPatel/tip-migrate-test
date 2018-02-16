@@ -167,8 +167,43 @@ class SourceInspectionController extends ComponentController{
     }
 
     setRecord(record, scope) {
-        this.setHeaderInfo(record, scope);
-        this.domain.setSelectedListRow(record);
+
+        let defer = this.getSiIdentificationData(record, true);
+        defer.then(data => {
+            $log.info('Received Selected Row Data: ', data);
+            if (!data.message || data.messageType === 'INFO') {
+                this.domain.setDomainData(data);
+                this.siResultData = data;
+                //this.changeSelectedRow();
+                this.domain.setResultData(this.siResultData);
+                this.setHeaderInfo(record, scope);
+                this.domain.setSelectedListRow(record);
+                this.scope.$broadcast('SI_RECORD_CHANGED');
+            }
+        });
+    }
+
+    
+    getSiIdentificationData(params, lockRecord){
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            "risn": params.risn,
+            "supplier": params.supplier,
+            "businessUnit": userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit,
+            "lotQty": params.lotQty,
+            "whoModified":userData.loginId,
+            "poNumber": params.poNumber,
+            "poLine": params.lineNumber,
+            "partNumber": params.partNumber,
+            "manufacturer": params.manufacturer,
+            "inspStatus": params.inspStatus,
+            "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
+            "securityGroups": userData.securityGroups,
+            "lockRecord": lockRecord 
+        }
+        
+        return this.dataService.getSiIdentiData(request).then(result => result.data);    
     }
 
     
