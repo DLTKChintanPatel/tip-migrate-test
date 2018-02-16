@@ -21,7 +21,7 @@ public class VersionInfo {
             while (sc.hasNextLine()) {
                 String[] line = sc.nextLine().split(": ");
                 if (line.length < 2) {
-                    break;
+                    continue;
                 }
                 response.put(line[0], line[1]);
             }
