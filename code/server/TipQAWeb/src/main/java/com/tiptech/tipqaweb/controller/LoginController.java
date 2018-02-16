@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
@@ -34,6 +35,7 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.Logger;
@@ -270,7 +272,7 @@ public class LoginController {
    }
    
    @RequestMapping(value = "/sqm/getUser", method = RequestMethod.PUT)
-    public UserLoginResponseDTO sqmGetUser(HttpServletRequest request) {
+    public UserLoginResponseDTO sqmGetUser(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserLoginResponseDTO response = null;
         logger.info("sessionId :"+request.getSession().getId());
@@ -287,6 +289,9 @@ public class LoginController {
         }catch(Exception e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
+            if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){
+                requestDTO.setBusinessUnit(userLoginRequestDTO.getBusinessUnit());
+            }
         }       
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());

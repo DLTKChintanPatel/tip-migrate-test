@@ -326,6 +326,9 @@ public class SourceInspectionService {
         siRecord.setDateModified(dateUtils.getCurrentDBDate());
         siRecord.setQtyDestroyed(BigDecimal.ZERO);
         siRecord.setOrigLotQty(BigDecimal.ZERO);
+        if ( siRecord.getIsSerialized() == null ) {
+            siRecord.setIsSerialized("F");
+        }
 
         boolean isSuccess = riRecordDAO.createSIRecord(siRecord);
         if (isSuccess) {
@@ -848,7 +851,7 @@ public class SourceInspectionService {
             siRecord.setWhoModified(siInitiateResponseDTO.getWhoModified());
             siRecord.setIsAttachmentRevised("F");
             siRecord.setWhoModified(siInitiateResponseDTO.getLoginId());
-            siRecord.setIsSerialized(siInitiateResponseDTO.getIsSerialized());
+            siRecord.setIsSerialized((siInitiateResponseDTO.getIsSerialized()!=null) ? siInitiateResponseDTO.getIsSerialized() : "F");
 
             riRecordDAO.UpdateSIRecord(siRecord);
             org.springframework.beans.BeanUtils.copyProperties(siRecord, siInitiateResponseDTO.getRiRecord());
