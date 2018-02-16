@@ -28,6 +28,9 @@ SPR = Supervisor Review
 WPD = Waiting Predisposition
 WD = Waiting Disposition
 
+DEFAULT_BU_CHANGED = Default Business Unit has been chnaged to
+CHNAGING_BU_FAILED = Changing Business Unit failed. 
+
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
 SAVE_GRID_CONFIG_AS = Save grid config as
