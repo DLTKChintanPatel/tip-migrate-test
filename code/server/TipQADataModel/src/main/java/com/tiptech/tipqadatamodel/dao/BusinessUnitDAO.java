@@ -6,9 +6,14 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
 import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
+import java.util.AbstractList;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
 import org.hibernate.SQLQuery;
@@ -130,42 +135,54 @@ public class BusinessUnitDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         
-        sql.append("select BUSINESS_UNIT, PARENT_BU, BUSINESS_UNIT_DESC, BU_IS_MASTER_BU  from g_business_unit where r_status = 'A' and business_unit in (select business_unit from ac_ids_bum where LOGINID = :loginId and allow_bu_access = 'T')");
+        sql.append("SELECT A.BUSINESS_UNIT, B.BU_IS_MASTER_BU, B.PARENT_BU, B.BUSINESS_UNIT_DESC \n" +
+                    "FROM  AC_IDS_BUM A, G_BUSINESS_UNIT B  \n" +
+                    "WHERE  (A.BUSINESS_UNIT=B.BUSINESS_UNIT (+))  \n" +
+                    "AND B.BUSINESS_UNIT_REV IN \n" +
+                    "(SELECT MAX(BUSINESS_UNIT_REV) \n" +
+                    "FROM  G_BUSINESS_UNIT \n" +
+                    "WHERE BUSINESS_UNIT = B.BUSINESS_UNIT) \n" +
+                    "AND  A.LOGINID = :loginId \n" +
+                    "and B.R_STATUS = 'A'");
+        
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("loginId", loginId);
-        List<Object[]> QueryResult = query.list();
-        MasterBUDTO masterBUList = null;
+        List<Object[]> queryResult = query.list();
         
-        
-        StringBuilder sql_sub_query = new StringBuilder(2048);
-             sql_sub_query.append("select BUSINESS_UNIT, PARENT_BU, BUSINESS_UNIT_DESC, BU_IS_MASTER_BU from g_business_unit where r_status = 'A' and parent_bu = :BU and BU_IS_MASTER_BU = 'F' and business_unit in (select business_unit from ac_ids_bum where LOGINID = :loginId and allow_bu_access = 'T')");
-        
-        
-        for(Object[] record : QueryResult){
-                masterBUList = new MasterBUDTO();
-                masterBUList.updateObject(record);
-                
-                SQLQuery query1 = session.createSQLQuery(sql_sub_query.toString());
-                
-                //Add parameters in:
-                query1.setParameter("BU", record[0]);
-                query1.setParameter("loginId", loginId);
-                
-                List<ChildBUDTO> ChildBUResponse = new ArrayList();
-                
-                List<Object[]> subQueryResponse = query1.list();
-                
-                ChildBUDTO ChildBUList = null;
-                
-                for(Object[] sub_record : subQueryResponse){
-                    ChildBUList = new ChildBUDTO();
-                    ChildBUList.updateObject(sub_record);
-                    ChildBUResponse.add(ChildBUList);
+        HashMap<String, MasterBUDTO> masterBuHashMap = new HashMap<>();
+        for(Object[] record : queryResult){
+            MasterBUDTO masterBUDTO = new MasterBUDTO();
+            if(isNullorEmpty((String)record[2]) || ((String)record[1]).equals("T")){
+                masterBUDTO.setBusinessUnit((String)record[0]);
+                if(isNullorEmpty((String)record[2])){
+                    masterBUDTO.setParentBu("");
                 }
-                
-                masterBUList.setChildBU(ChildBUResponse);
-                
-                response.add(masterBUList);
+                else{
+                    masterBUDTO.setParentBu((String)record[0]);
+                }
+                masterBUDTO.setBusinessUnitDesc((String)record[3]);
+                masterBUDTO.setBuIsMasterBu("T");
+                List<ChildBUDTO> childBUList = new ArrayList<ChildBUDTO>();
+                masterBUDTO.setChildBU(childBUList);
+                masterBuHashMap.put((String)record[0], masterBUDTO);
+            }
+                    
+        }
+        
+        for(Object[] record : queryResult){
+            ChildBUDTO childBUDTO = new ChildBUDTO();
+            if(((String)record[1]).equals("F") && !isNullorEmpty((String)record[2]) && !((String)record[2]).equals((String)record[0])){
+                childBUDTO.setBuIsMasterBu("F");
+                childBUDTO.setBusinessUnitDesc((String)record[3]);
+                childBUDTO.setParentBu((String)record[2]);
+                childBUDTO.setChildBU((String)record[0]);
+                masterBuHashMap.get((String)record[2]).getChildBU().add(childBUDTO);
+            }
+        }
+        
+        for (HashMap.Entry<String, MasterBUDTO> entry : masterBuHashMap.entrySet())
+        {
+            response.add(entry.getValue());
         }
         return response;
         
