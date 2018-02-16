@@ -966,7 +966,7 @@ PASS = Pass
 FAIL = Fail
 INSTRUCTIONS = Instructions
 DATE_SCHEDULING = Inspection Due Date
-
+NON_SERIALIZED_WARN_MSG = The Traceability Method being used requires Serial Numbers for the lot quantity.\n Do you wish to continue?
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers

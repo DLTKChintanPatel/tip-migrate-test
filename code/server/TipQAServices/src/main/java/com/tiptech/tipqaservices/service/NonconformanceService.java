@@ -1766,12 +1766,11 @@ public class NonconformanceService {
             nclineReqDTO.setLoginId(req.getLoginId());
             saveDiscrepancyForNc(nclineReqDTO);
             List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), req.getBusinessUnit());
-            NcSerialCreateListDTO ncSerialCreateListDTOReq = new NcSerialCreateListDTO();
-            
-            List ncCreateList = new ArrayList();
-            for(NcCreateRequestDTO tempObj: req.getSerialCreate()){
-                
-                NcSerialCreateDTO ncSerialCreateReq = new NcSerialCreateDTO();
+            if(!isNull(ncSerialMasterList)){
+                NcSerialCreateListDTO ncSerialCreateListDTOReq = new NcSerialCreateListDTO();
+                List ncCreateList = new ArrayList();
+                for(NcCreateRequestDTO tempObj: req.getSerialCreate()){
+                    NcSerialCreateDTO ncSerialCreateReq = new NcSerialCreateDTO();
                     ncSerialCreateReq.setNcsn(ncRecord.getNcsn());
                     ncSerialCreateReq.setNcLetter(tempObj.getNcLetter());
                     ncSerialCreateReq.setBusinessUnit(tempObj.getBusinessUnit());                      
@@ -1783,22 +1782,24 @@ public class NonconformanceService {
                     ncSerialCreateReq.setQuantity(BigDecimal.ONE);
                     ncCreateList.add(ncSerialCreateReq);
                 }
-            ncSerialCreateListDTOReq.setNcSerailCreateList(ncCreateList);
-            saveNcSerialCreatePerLetterPerTracebility(ncSerialCreateListDTOReq);
-            //Update IP serials and criteria (ip_result) for the new Nonconformance.
-            //Can this be forked into another thread or some kind of async call?  Don't need to wait for this to finish. 
+                    ncSerialCreateListDTOReq.setNcSerailCreateList(ncCreateList);
+                    saveNcSerialCreatePerLetterPerTracebility(ncSerialCreateListDTOReq);
+                //Update IP serials and criteria (ip_result) for the new Nonconformance.
+                //Can this be forked into another thread or some kind of async call?  Don't need to wait for this to finish. 
+            }
             updateSiForNewNc(ncRecord, req);
-         
     }
      
     public void updateSiForNewNc(Nonconform ncRecord, NcCreateAndUpdateRequestDTO siData) throws Exception {
         //Update RI Serials with NCSN  (ri_transact)
         //Update RI Criteria with NCSN  (ri_Src_result)
-        for (TraceableElementDTO row: siData.getSerialMaster()) {
-            RiTransact riTransact = transactionDAO.getRiTransactbySerial(siData.getBusinessUnit(), row.getSerialNumber(), row.getReceiverNum());
-            riTransact.setRiNcsn(ncRecord.getNcsn());
-            riTransact.setRevision(riTransact.getRevision()+1);
-            transactionDAO.saveSiTransact(riTransact);
+        if(!isNull(siData.getSerialMaster())){
+            for (TraceableElementDTO row: siData.getSerialMaster()) {
+                RiTransact riTransact = transactionDAO.getRiTransactbySerial(siData.getBusinessUnit(), row.getSerialNumber(), row.getReceiverNum());
+                riTransact.setRiNcsn(ncRecord.getNcsn());
+                riTransact.setRevision(riTransact.getRevision()+1);
+                transactionDAO.saveSiTransact(riTransact);
+            }
         }
         for (DefectDTO row: siData.getDefects()) {
             RiSrcResult riSrcResult = inspectionDAO.getRiResult(siData.getBusinessUnit(), row.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
@@ -1963,31 +1964,33 @@ public class NonconformanceService {
     
     private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn) throws IllegalAccessException, InvocationTargetException{
         for (TraceableElementDTO element: elements) {
-            boolean isNew = false;
-            NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
-            
-            if (isNull(serialRecord)) {
-                serialRecord = new NcSerialMaster();
-                isNew = true;
+            if(!isNull(element.getSerialNumber())){
+                boolean isNew = false;
+                NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+
+                if (isNull(serialRecord)) {
+                    serialRecord = new NcSerialMaster();
+                    isNew = true;
+                }
+                serialRecord.setBusinessUnit(element.getBusinessUnit());
+                serialRecord.setNcsn(ncsn);
+                serialRecord.setModLinkFrom(element.getModLinkFrom());
+                serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
+                serialRecord.setSn(element.getSerialNumber());
+                serialRecord.setDateCode(element.getDateCode());
+                serialRecord.setLotCode(element.getLotCode());
+                serialRecord.setHeatCode(element.getHeatCode());
+                serialRecord.setQuantity(element.getQuantity());
+
+                if (isNew) {
+                    nonconformanceDAO.saveNcSerialMaster(serialRecord);
+                } else {
+                    nonconformanceDAO.updateNcSerialMaster(serialRecord);
+                }
+
+                BeanUtils.copyProperties(serialRecord, element, PropertyHelper.getNullPropertyNames(serialRecord));
+                element.setTransactSn(serialRecord.getNcTransactSn());
             }
-            serialRecord.setBusinessUnit(element.getBusinessUnit());
-            serialRecord.setNcsn(ncsn);
-            serialRecord.setModLinkFrom(element.getModLinkFrom());
-            serialRecord.setModLinkTransactSn(element.getModLinkTransactSn());
-            serialRecord.setSn(element.getSerialNumber());
-            serialRecord.setDateCode(element.getDateCode());
-            serialRecord.setLotCode(element.getLotCode());
-            serialRecord.setHeatCode(element.getHeatCode());
-            serialRecord.setQuantity(element.getQuantity());
-            
-            if (isNew) {
-                nonconformanceDAO.saveNcSerialMaster(serialRecord);
-            } else {
-                nonconformanceDAO.updateNcSerialMaster(serialRecord);
-            }
-            
-            BeanUtils.copyProperties(serialRecord, element, PropertyHelper.getNullPropertyNames(serialRecord));
-            element.setTransactSn(serialRecord.getNcTransactSn());
         }
     }
     
