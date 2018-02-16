@@ -717,6 +717,7 @@ class AuditResultController extends AuditProcessController {
                         angular.element('#warningMess').modal('show');
 
                         /*Make read only screen when record is locked*/
+                        this.isRecordViewOnly = true
                         this.setScreenViewOnly();
                         this.gridCanEdit = false;
                     }
