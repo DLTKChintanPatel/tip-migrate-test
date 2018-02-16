@@ -230,9 +230,11 @@ class NonconformanceController extends ComponentController {
     validateRequestData() {
         let isValid = true;
         //Todo
-        if(!this.ncsn && !this.userData.businessUnit){
-            $log.info("Select Nonconformance before continuing.");
+        if(!this.ncsn || !this.userData.businessUnit){
+            $log.info("Select Nonconformance before continue.");
             isValid= false
+            this.warningMessage = "Select Nonconformance before continuing.";
+            angular.element('#warningMess').modal('show');
         }
         return isValid;
     }
