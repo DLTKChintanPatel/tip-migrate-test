@@ -90,12 +90,12 @@
                             </div>
                             <div class="col-md-5">
                                 <label for="columnsSelected" class="label-block"> {{ vm.vari[0].DRILLDOWN_COLUMNS}} </label>
-                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsSelected" ng-options="option.id as vm.vari[0][option.displayKey] for option in vm.addDataSet.selectedColumns"></select>
+                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsSelected" ng-options="option.id as vm.vari[0][option.displayKey] disable when option.isDisabled for option in vm.addDataSet.selectedColumns"></select>
                                 <br>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="aggregateFunction" class="label-block"> {{ vm.vari[0].AGGREGATE_FUNCTION}} </label>
-                                        <select class="form-control" ng-change="vm.onChangeOfAggregateFunction()" ng-model="vm.addDataSet.aggregateFunction" ng-options="option.value as option.displayLabel for option in vm.aggregateFunctions"></select>
+                                        <select class="form-control" ng-disabled="vm.aggregateFunctionDisabled" ng-change="vm.onChangeOfAggregateFunction()" ng-model="vm.addDataSet.aggregateFunction" ng-options="option.value as option.displayLabel for option in vm.aggregateFunctions"></select>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="aggregate" class="label-block"> {{ vm.vari[0].AGGREGATE_COLUMN}} </label>

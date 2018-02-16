@@ -222,6 +222,8 @@ class SourceInspectionController extends ComponentController{
         if(!this.risn){
             $log.info("Select Source Inspection before continue.");
             isValid= false
+            this.warningMessage = "Select Source Inspection before continue."
+            angular.element('#warningMess').modal('show');
         }
         return isValid;
     }
