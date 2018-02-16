@@ -1793,11 +1793,13 @@ public class NonconformanceService {
     public void updateSiForNewNc(Nonconform ncRecord, NcCreateAndUpdateRequestDTO siData) throws Exception {
         //Update RI Serials with NCSN  (ri_transact)
         //Update RI Criteria with NCSN  (ri_Src_result)
-        for (TraceableElementDTO row: siData.getSerialMaster()) {
-            RiTransact riTransact = transactionDAO.getRiTransactbySerial(siData.getBusinessUnit(), row.getSerialNumber(), row.getReceiverNum());
-            riTransact.setRiNcsn(ncRecord.getNcsn());
-            riTransact.setRevision(riTransact.getRevision()+1);
-            transactionDAO.saveSiTransact(riTransact);
+        if(!isNull(siData.getSerialMaster())){
+            for (TraceableElementDTO row: siData.getSerialMaster()) {
+                RiTransact riTransact = transactionDAO.getRiTransactbySerial(siData.getBusinessUnit(), row.getSerialNumber(), row.getReceiverNum());
+                riTransact.setRiNcsn(ncRecord.getNcsn());
+                riTransact.setRevision(riTransact.getRevision()+1);
+                transactionDAO.saveSiTransact(riTransact);
+            }
         }
         for (DefectDTO row: siData.getDefects()) {
             RiSrcResult riSrcResult = inspectionDAO.getRiResult(siData.getBusinessUnit(), row.getModLinkSn(), row.getCritCode(), row.getCritSN(), row.getCritType());
