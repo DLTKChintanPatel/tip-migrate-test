@@ -600,37 +600,37 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             }
 
-            this.caRecord.factoryList = [];
-            if(this.caIdentificationData.caTypes.useCaTypeToFactory == "T"){
-                this.caRecord.factoryList = this.caIdentificationData.factoryCodes;
-
-
-                let params = {
-                    caType: this.caIdentificationData.caTypes.type,
-                    loginId: this.userData.loginId,
-                    businessUnit: this.userData.businessUnit,
-                }
-                this.caIdentificationService.getCaFactoryCodes(params)
-                .then(data => {
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.caRecord.factoryList = data.factoryCodes;
-                    }
-                });
-
-            }
-
-
+            this.updateFactoryList();
             this.updateSiteCode();
             this.updateLocationCode();
         }
+    }
+
+    updateFactoryList() {
+        this.caRecord.factoryList = [];
+        
+        let params = {
+            caType: this.caType.type,
+            caTypeRev: this.caType.typeRev,
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+        }
+        this.caIdentificationService.getCaFactoryCodes(params)
+        .then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.caRecord.factoryList = data.factoryCodes;
+            }
+        });
+
+           
     }
 
     updateReleaseNum() {
