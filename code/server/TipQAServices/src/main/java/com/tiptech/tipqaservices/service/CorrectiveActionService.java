@@ -1721,7 +1721,8 @@ public class CorrectiveActionService {
     public CaFactoryCodeResponseDTO getFactoryCodeList(CaFactoryCodeRequestDTO req){
             CaFactoryCodeResponseDTO response = new CaFactoryCodeResponseDTO();
             List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            List<String> factoryCodes = factoryDAO.getFactoryCodeCaTypeRelation(businessUnitList, req.getCaType());
+            CaTypeHist caType = caTypeDAO.getCaType(businessUnitList, req.getCaTypeRev(), req.getCaType());
+            List<String> factoryCodes = factoryDAO.getFactoryCodeCaTypeRelation(businessUnitList, req.getCaType(), caType.getUseCaTypeToFactory());
             response.setFactoryCodes(factoryCodes);
             return response;
     }
