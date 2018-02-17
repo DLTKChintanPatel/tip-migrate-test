@@ -537,6 +537,7 @@ class ComponentController {
         this.configListMap[gridContainer] = {};
         this.dataService.getGridLayoutCofigList(this.getUser(), genericConfigName).then(data => {
             if (data) {
+                this.userData = this.dataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
                 for (var i = 0; i < data.length; i++) {
                     this.gridConfigList[gridContainer].push({ value: data[i].gUserSettingsPk, text: data[i].configName });
