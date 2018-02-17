@@ -11,7 +11,9 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class CaFactoryCodeRequestDTO extends BaseRequestDTO{
     private String caType;
+    private long caTypeRev;
     private String loginId;
+    
 
     public String getCaType() {
         return caType;
@@ -28,6 +30,13 @@ public class CaFactoryCodeRequestDTO extends BaseRequestDTO{
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
-    
+
+    public long getCaTypeRev() {
+        return caTypeRev;
+    }
+
+    public void setCaTypeRev(long caTypeRev) {
+        this.caTypeRev = caTypeRev;
+    }
     
 }

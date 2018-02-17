@@ -82,7 +82,7 @@ public class FactoryDAO {
         return factoryCodes;     
     }
     
-    public List<String> getFactoryCodeCaTypeRelation (List<String> businessUnits, String caType){
+    public List<String> getFactoryCodeCaTypeRelation (List<String> businessUnits, String caType, String useCaTypeToFactory){
         
         StringBuilder sql = new StringBuilder(512);
          sql.append("SELECT G_FACTORY_CODE.FACTORY_CODE \n");
@@ -90,15 +90,19 @@ public class FactoryDAO {
          sql.append("WHERE     (G_FACTORY_CODE.BUSINESS_UNIT IN (:businessUnits)) \n");
          sql.append("AND (APPLIES_TO_CA = 'T') \n");
          sql.append("AND (R_STATUS = 'A') \n");
-         sql.append("AND FACTORY_CODE IN (SELECT FACTORY_CODE \n");
-         sql.append("FROM CA_TYPE_FACTORY_CODE_REL \n");
-         sql.append("WHERE CA_TYPE = :caType AND BUSINESS_UNIT IN (:businessUnits)) \n");
+         if ( "T".equals(useCaTypeToFactory) ) {
+            sql.append("AND FACTORY_CODE IN (SELECT FACTORY_CODE \n");
+            sql.append("FROM CA_TYPE_FACTORY_CODE_REL \n");
+            sql.append("WHERE CA_TYPE = :caType AND BUSINESS_UNIT IN (:businessUnits)) \n");
+         }
          sql.append("ORDER BY FACTORY_CODE \n");
 
          Session session = sessionFactory.getCurrentSession();
          SQLQuery query = session.createSQLQuery(sql.toString());
          query.setParameterList("businessUnits", businessUnits);
-         query.setParameter("caType", caType);
+         if ( "T".equals(useCaTypeToFactory) ) {
+            query.setParameter("caType", caType);
+         }
          
          List<String> queryResponse = query.list();
             
