@@ -7,6 +7,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.beust.jcommander.internal.Lists;
 import com.beust.jcommander.internal.Maps;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
@@ -394,16 +396,31 @@ public class DashboardService {
         return gDashboardChartDAO.saveChart(request, userInfo.getLoginId());
     }
 
+    class DrillDownData {
+
+        private List<List<Object>> values;
+        private List<String> columnList ;
+
+        @JsonCreator
+        public DrillDownData(
+                @JsonProperty("values") List<List<Object>> values,
+                @JsonProperty("columnList") List<String> columnList) {
+            this.values = values;
+            this.columnList = columnList;
+        }
+    }
+    
     public DashboardDrillDownDTO getDrillDownData(Long gDashboardConfigWebPK){
         GDashboardValueWeb record = gDashboardConfigWebDAO.getChartValue(gDashboardConfigWebPK);
         DashboardDrillDownDTO response = new DashboardDrillDownDTO();
         try {
             String clob = record.getDrilldownValue().getSubString(1, (int)record.getDrilldownValue().length());
             LOGGER.info("Clob : " + clob);
-            Map<String, Object> chartData = new ObjectMapper().readValue(clob, HashMap.class);
-            String columnList = chartData.get("columnList").toString();
-            String values = chartData.get("values").toString();
-
+            
+            DrillDownData drillDownDataInfo = new ObjectMapper().readerFor(DrillDownData.class).readValue(clob);
+            response.setHeaders(drillDownDataInfo.columnList);
+            //response.setData(drillDownDataInfo.values); TODO - NJP you have to change the datastructure in DTO. Also where is DISPLAYKEYS and WHAT IS IT ??
+             
 // TODO: this is WIP, need to be completed. Need to fill response 
 //  DashboardDrillDownDTO with data extracted from G_DASHBOARD_VALUE_WEB correctly
 //  FYI - UX may need some work also..
