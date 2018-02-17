@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.util.DrillDownData;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
@@ -52,6 +53,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -395,20 +397,6 @@ public class DashboardService {
     public boolean saveChart(DashboardQueryDTO request) {
         return gDashboardChartDAO.saveChart(request, userInfo.getLoginId());
     }
-
-    class DrillDownData {
-
-        private List<List<Object>> values;
-        private List<String> columnList ;
-
-        @JsonCreator
-        public DrillDownData(
-                @JsonProperty("values") List<List<Object>> values,
-                @JsonProperty("columnList") List<String> columnList) {
-            this.values = values;
-            this.columnList = columnList;
-        }
-    }
     
     public DashboardDrillDownDTO getDrillDownData(Long gDashboardConfigWebPK){
         GDashboardValueWeb record = gDashboardConfigWebDAO.getChartValue(gDashboardConfigWebPK);
@@ -416,36 +404,36 @@ public class DashboardService {
         try {
             String clob = record.getDrilldownValue().getSubString(1, (int)record.getDrilldownValue().length());
             LOGGER.info("Clob : " + clob);
-            
+            QField field = queryDAO.getFieldByDBKey(record.getFieldName());
             DrillDownData drillDownDataInfo = new ObjectMapper().readerFor(DrillDownData.class).readValue(clob);
-            response.setHeaders(drillDownDataInfo.columnList);
-            //response.setData(drillDownDataInfo.values); TODO - NJP you have to change the datastructure in DTO. Also where is DISPLAYKEYS and WHAT IS IT ??
-             
-// TODO: this is WIP, need to be completed. Need to fill response 
-//  DashboardDrillDownDTO with data extracted from G_DASHBOARD_VALUE_WEB correctly
-//  FYI - UX may need some work also..
-
-            // Fill in response.setData() with Values
-            // Fill in response.setHeaders() with columnList
-            // Fill in response.SetDisplayKeys()
-
-// Old Code, prior to changes made to the data stored in G_DAHSBOARD_VALUE_WEB.DRILLDOWN_VALUE
-//
-//            List<List<Object>> data = new ObjectMapper().readValue(clob, ArrayList.class);
-//            QField field = queryDAO.getFieldByDBKey(record.getFieldName());
-//            List<Map<String, Object>> entries = Lists.newArrayList();
-//            for(List<Object> entry : data) {
-//                Map<String, Object> dataMap = Maps.newHashMap();
-//                dataMap.put(field.getDisplayKey(), entry.get(0));
-//                dataMap.put("Count", entry.get(1));
-//
-//                entries.add(dataMap);
-//            }
-//
-//            response.setData(entries);
-//            response.setHeaders(Lists.newArrayList(field.getDisplayKey(), "Count"));
-//            response.setDisplayKeys(Lists.newArrayList(field.getDisplayKey(), "Count"));
-
+            response.setHeaders(drillDownDataInfo.getColumnList());
+            List<Map<String, Object>> entries = Lists.newArrayList();
+            List<List<Object>> data = drillDownDataInfo.getValues();
+            
+            //Build map to get field name by id
+            LinkedHashMap<String, String> columNames = new LinkedHashMap<>();
+            for(int i = 0; i< drillDownDataInfo.getColumnList().size(); i++ ){
+                QField fieldObj = queryDAO.getFieldById(Long.parseLong(drillDownDataInfo.getColumnList().get(i)));
+                columNames.put(String.valueOf(fieldObj.getId()) , fieldObj.getDisplayKey());
+            }
+            List<String> displayKeys = new ArrayList<>();
+            for(List<Object> entry : data) {
+                Map<String, Object> dataMap = Maps.newHashMap();
+                for(int j = 0; j< drillDownDataInfo.getColumnList().size(); j++ ){
+                    dataMap.put(columNames.get(drillDownDataInfo.getColumnList().get(j)), entry.get(j));
+                }
+                entries.add(dataMap);
+                //This is workaround to display right column name with it's values
+                if(displayKeys.isEmpty()){
+                    for (Map.Entry<String, Object> row : dataMap.entrySet()) {
+                            System.out.println("Key : " + row.getKey() + " Value : " + row.getValue());
+                        displayKeys.add(row.getKey());
+                    }
+                }
+            }
+            response.setData(entries);
+            response.setHeaders(displayKeys);
+            response.setDisplayKeys(drillDownDataInfo.getColumnList());
         } catch (Exception e) {
             LOGGER.error("Error parsing chart clob ", e);
         }
