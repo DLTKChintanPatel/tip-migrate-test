@@ -21,6 +21,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
+import static java.util.Objects.isNull;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -134,29 +135,46 @@ public class CaTaskPlanDAO extends BaseDAO{
     }
     
     public List<CaTypeTaskPlanTemplateDTO> getTypeTaskPlanTemplate(String caType, String businessUnit){
+        List<CaTypeTaskPlanTemplateDTO> response = new ArrayList<>(); 
         String sql = 
                 " SELECT CA_TYPE_TASK_PLAN_TEMPLATE.* \n" +
                 " FROM CA_TYPE_TASK_PLAN_TEMPLATE \n" +
                 " Where \n" +
-               // "   (CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = :caType) AND \n" +
+                "   (CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = :caType) AND \n" +
                 "   (CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT = :businessUnit) ";
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
-        //query.setParameter("caType", caType);
+        query.setParameter("caType", caType);
         query.setParameter("businessUnit", businessUnit); 
-        List<Object[]> queryResponse = query.list();
-        List<CaTypeTaskPlanTemplateDTO> response = new ArrayList<>();
-                   
-            for(Object item[] : queryResponse){
+        List<Object[]> queryResponse1 = query.list();
+        
+        if(!isNull(queryResponse1) && !queryResponse1.isEmpty()){
+            for(Object item[] : queryResponse1){
                 CaTypeTaskPlanTemplateDTO task = new CaTypeTaskPlanTemplateDTO();
                 task.setCaType((String)item[0]);
                 task.setTemplateName((String)item[1]);
                 task.setBusinessUnit((String)item[2]);
                 response.add(task);
             }
-           
-   
+        }
+        else{
+            String sql2 = 
+                    " SELECT CA_TASK_PLAN_TEMPLATE_UPPER.* \n" +
+                    " FROM CA_TASK_PLAN_TEMPLATE_UPPER \n" +
+                    " Where \n" +
+                    "   (CA_TASK_PLAN_TEMPLATE_UPPER.BUSINESS_UNIT = :businessUnit) ";
+
+            NativeQuery query2 = session.createNativeQuery(sql2);
+            query2.setParameter("businessUnit", businessUnit); 
+            List<Object[]> queryResponse2 = query2.list();
+            for(Object item[] : queryResponse2){
+                CaTypeTaskPlanTemplateDTO task = new CaTypeTaskPlanTemplateDTO();
+                task.setTemplateName((String)item[1]);
+                task.setBusinessUnit((String)item[3]);
+                response.add(task);
+            }
+        }
         return response;  
     }
     
