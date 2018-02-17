@@ -6,8 +6,11 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -31,6 +34,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashMap;
@@ -68,6 +72,9 @@ public class AuditProcessReportService {
     
     @Autowired
     private AuditService auditService;
+    
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
     
     @Autowired
     private UserInfo userInfo;
@@ -328,11 +335,17 @@ public class AuditProcessReportService {
                 criteriaContents.add(new LabelValuePairDTO(languageMap.get("revisionDate"), criteria.getAmResult().getRevisionDate().toString()));
             }
             criteriaDetailReportRow.setCriteriaDetail(criteriaContents);
+            if(!isNull(criteria.getAmResult().getInstAttachmentGrp()) && (criteria.getAmResult().getInstAttachmentGrp() > 0)){
+                criteriaDetailReportRow.setAttachmentNames1(reportService.getAttachmentFileNameList(criteria.getAmResult().getInstAttachmentGrp(), criteria.getAmResult().getBusinessUnit(), "A", "AM"));
+            }
+            if(!isNull(criteria.getAmResult().getResultAttachmentGrp()) && (criteria.getAmResult().getResultAttachmentGrp() > 0)){
+                criteriaDetailReportRow.setAttachmentNames2(reportService.getAttachmentFileNameList(criteria.getAmResult().getResultAttachmentGrp(), criteria.getAmResult().getBusinessUnit(), "A","AM"));
+            }
             criteriaRows.add(criteriaDetailReportRow);
         }
     }
     
-    private void fillAuditResultData(ArrayList<CriteriaDetailReportDTO> response, AmRecord amRecord, HashMap<String, String> languageMap){
+    private void fillAuditResultData(ArrayList<CriteriaDetailReportDTO> response, AmRecord amRecord, HashMap<String, String> languageMap) throws SQLException{
         CriteriaDetailReportDTO criteriaDetailReport = new CriteriaDetailReportDTO();
         
         if( !isNull(amRecord.getInspMtsn()) && amRecord.getInspMtsn() != 0){
@@ -386,6 +399,9 @@ public class AuditProcessReportService {
             labelValuePair.add(new LabelValuePairDTO(languageMap.get("dateApproved"), amRecord.getDateApproved().toString()));
         }
         criteriaDetailReport.setCriteriaDetail(labelValuePair);
+        if(!isNull(amRecord.getAttachmentGrp()) && (amRecord.getAttachmentGrp() > 0)){
+            criteriaDetailReport.setAttachmentNames1(reportService.getAttachmentFileNameList(amRecord.getAttachmentGrp(), amRecord.getBusinessUnit(), "A","AM"));
+        }
         response.add(criteriaDetailReport);
     }
     
