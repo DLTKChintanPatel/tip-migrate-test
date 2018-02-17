@@ -13,7 +13,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.name = 'ncDiscrepancy';
         this.domain = nonconformancedomain;
         this.ncDiscrepancyService = ncDiscrepancyService;
-        this.fromState = this.$state.previousState.url;
+        this.siState = this.$state.previousState.name;
         if ( this.fromState == "/nclist" ) {
             this.directLoad = true;
             this.loadData(this);
@@ -41,8 +41,11 @@ class ncDiscrepancyController extends NonconformanceController {
         this.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
-        
-        if ( !this.directLoad ) {
+        if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
+            this.domain.setNcData(this.dataService.getNcData());
+            this.tempShow = true;    
+        }
+        if ( !this.directLoad) {
             this.ncIdentificationData = this.domain.getNcData();
             this.ncRecord = this.ncIdentificationData.ncRecord;
         if(this.userData.restrictSupplier) {
@@ -1062,7 +1065,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     checkFromState(){
-        if(this.fromState == "/sourcenccriteriaselect"){
+        if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
             this.$state.go('app.sourceinspection.sourceresults');
         }
     }
@@ -2085,6 +2088,10 @@ class ncDiscrepancyController extends NonconformanceController {
     partNumberFindFormGridClickOK(selectedRow){
         angular.element('#partNumberQuery').modal('hide');
         this.ncLineItem.dispPn = selectedRow[0].partNumber;
+    }
+
+    tempSave(){
+        this.saveData();
     }
 }
 
