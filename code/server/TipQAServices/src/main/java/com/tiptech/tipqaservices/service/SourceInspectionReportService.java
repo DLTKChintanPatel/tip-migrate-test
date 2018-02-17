@@ -176,11 +176,12 @@ public class SourceInspectionReportService {
         if(!isNull(responseDto)){
             for( SourceInspectionCriteriaDTO criteria: responseDto.getSiCriteriaDTO()){
                 CriteriaDetailReportDTO criteriaDetailReportRow = new CriteriaDetailReportDTO();
-                List<String> attachments = new ArrayList<>();
-                attachments.add("test_attach.abc");
-                attachments.add("abc.ext");
-                criteriaDetailReportRow.setAttachmentNames1(attachments); 
-                criteriaDetailReportRow.setAttachmentNames2(attachments); 
+                if(!isNull(criteria.getAttachmentGrp()) && (criteria.getAttachmentGrp() > 0)){
+                    criteriaDetailReportRow.setAttachmentNames1(reportService.getAttachmentFileNameList(criteria.getAttachmentGrp(), criteria.getBusinessUnit(), "A", "RI"));
+                }
+                if(!isNull(criteria.getResultAttachmentGrp()) && (criteria.getResultAttachmentGrp() > 0)){
+                   criteriaDetailReportRow.setAttachmentNames2(reportService.getAttachmentFileNameList(criteria.getResultAttachmentGrp(), criteria.getBusinessUnit(), "A", "RI"));
+                }
                 if(!isNull(criteria.getInstMtsn()) &&  criteria.getInstMtsn() != 0){
                     MemoRequestDTO memoRequest = new MemoRequestDTO();
                     memoRequest.setMtsn(criteria.getInstMtsn());
@@ -237,7 +238,7 @@ public class SourceInspectionReportService {
                     criteriaContents.add(new LabelValuePairDTO(languageMap.get("defectCode"), criteria.getDefectCode()));
                 }         
                 if(!isNullorEmpty(criteria.getPiece())){
-                    criteriaContents.add(new LabelValuePairDTO(languageMap.get("pieces"), criteria.getPiece()));
+                    criteriaContents.add(new LabelValuePairDTO(languageMap.get("piece"), criteria.getPiece()));
                 }   
                 criteriaDetailReportRow.setCriteriaDetail(criteriaContents);
                 criteriaRows.add(criteriaDetailReportRow);

@@ -29,6 +29,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -86,7 +87,7 @@ public class CorrectiveActionReportService {
         return response;
     }
 
-    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, CaBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException {        
+    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, CaBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.properties";
@@ -195,7 +196,7 @@ public class CorrectiveActionReportService {
     }
     
 
-    private void fillCaDiscrepancyData(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException {
+    private void fillCaDiscrepancyData(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
         
         /** Section1 - "General"
          *  Section2 - "ERA"
@@ -228,12 +229,24 @@ public class CorrectiveActionReportService {
             letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getEraMtsn())? 0 : caLetter.getEraMtsn()), caRecord.getBusinessUnit()).getText());
             letter.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getContainMtsn())? 0 : caLetter.getContainMtsn()), caRecord.getBusinessUnit()).getText());
             letter.setDescriptionText4(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getRiskMtsn())? 0 : caLetter.getRiskMtsn()), caRecord.getBusinessUnit()).getText());
-            //Todo attachments
+            //attachments
+            if(!isNull(caLetter.getAttachmentGrp()) && (caLetter.getAttachmentGrp() > 0)){
+                letter.setAttachmentNames1(reportService.getAttachmentFileNameList(caLetter.getAttachmentGrp(), caLetter.getBusinessUnit(), "A", "CA"));
+            }
+            if(!isNull(caLetter.getEraAttachmentGrp()) && (caLetter.getEraAttachmentGrp() > 0)){
+                letter.setAttachmentNames2(reportService.getAttachmentFileNameList(caLetter.getEraAttachmentGrp(), caLetter.getBusinessUnit(), "A", "CA"));
+            }
+            if(!isNull(caLetter.getContainAttachmentGrp()) && (caLetter.getContainAttachmentGrp() > 0)){
+                letter.setAttachmentNames3(reportService.getAttachmentFileNameList(caLetter.getContainAttachmentGrp(), caLetter.getBusinessUnit(), "A", "CA"));
+            }
+            if(!isNull(caLetter.getRiskAttachmentGrp()) && (caLetter.getRiskAttachmentGrp() > 0)){
+                letter.setAttachmentNames4(reportService.getAttachmentFileNameList(caLetter.getRiskAttachmentGrp(), caLetter.getBusinessUnit(), "A", "CA"));
+            }
             response.add(letter);
         }
     }
     
-    private void fillCaCauseCorrectiveData(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException {
+    private void fillCaCauseCorrectiveData(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
         
         /** Section1 - "General"
          *  Section2 - "Root cause analysis/cause description"
@@ -260,12 +273,21 @@ public class CorrectiveActionReportService {
             letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCauseMtsn())? 0 : caLetter.getCauseMtsn()), caRecord.getBusinessUnit()).getText());
             letter.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCorrectMtsn())? 0 : caLetter.getCorrectMtsn()), caRecord.getBusinessUnit()).getText());
             letter.setDescriptionText4(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getPreventMtsn())? 0 : caLetter.getPreventMtsn()), caRecord.getBusinessUnit()).getText());
-            //Todo attachments
+            //attachments
+            if(!isNull(caLetter.getAttachGrpCause()) && (caLetter.getAttachGrpCause() > 0)){
+                letter.setAttachmentNames2(reportService.getAttachmentFileNameList(caLetter.getAttachGrpCause(), caLetter.getBusinessUnit(), "A", "CA"));
+            }
+            if(!isNull(caLetter.getAttachGrpCa()) && (caLetter.getAttachGrpCa() > 0)){
+                letter.setAttachmentNames3(reportService.getAttachmentFileNameList(caLetter.getAttachGrpCa(), caLetter.getBusinessUnit(), "A", "CA"));
+            }
+            if(!isNull(caLetter.getAttachGrpPa()) && (caLetter.getAttachGrpPa() > 0)){
+                letter.setAttachmentNames4(reportService.getAttachmentFileNameList(caLetter.getAttachGrpPa(), caLetter.getBusinessUnit(), "A", "CA"));
+            }
             response.add(letter);
         }
     }
     
-    private void fillFollowUpDate(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException {
+    private void fillFollowUpDate(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
         /** Section1 - "Follow up + Re-inspection result + Effectivity"
          *  Section2 - "Corrective Action Effectivity"
          *  Section3 - "Effectiveness"
@@ -283,13 +305,19 @@ public class CorrectiveActionReportService {
         followupData.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getFollowupMtsn())? 0 : caRecord.getFollowupMtsn()), caRecord.getBusinessUnit()).getText());
         followupData.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getEffectMtsn())? 0 : caRecord.getEffectMtsn()), caRecord.getBusinessUnit()).getText());
             
-        //TODO attachment
+        //attachment
+        if(!isNull(caRecord.getAttachGrpFlw()) && (caRecord.getAttachGrpFlw() > 0)){
+            followupData.setAttachmentNames1(reportService.getAttachmentFileNameList(caRecord.getAttachGrpFlw(), caRecord.getBusinessUnit(), "A", "CA"));
+        }
+        if(!isNull(caRecord.getEffectAttachmentGrp()) && (caRecord.getEffectAttachmentGrp() > 0)){
+            followupData.setAttachmentNames3(reportService.getAttachmentFileNameList(caRecord.getEffectAttachmentGrp(), caRecord.getBusinessUnit(), "A", "CA"));
+        }
         //followupData.setAttachmentNames1(attachments);    
         //followupData.setAttachmentNames3(attachments);       
         response.add(followupData);
     }
      
-    private void fillCaClosure(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException {
+    private void fillCaClosure(ArrayList<CaProcessReportDTO> response, Correct caRecord, HashMap<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {
         
         List<CalineCls> caClosure = calineClsDAO.getCaClosureForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
         for(CalineCls caLetter : caClosure){
@@ -305,6 +333,9 @@ public class CorrectiveActionReportService {
             letter.setLetterContents2(letterContent2);
             letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getClosureMtsn())? 0 : caLetter.getClosureMtsn()), caRecord.getBusinessUnit()).getText());
             //Todo attachments
+            if(!isNull(caLetter.getAttachmentGrp()) && (caLetter.getAttachmentGrp() > 0)){
+                letter.setAttachmentNames1(reportService.getAttachmentFileNameList(caLetter.getAttachmentGrp(), caLetter.getBusinessUnit(), "A", "CA"));
+            }
             //letter.setAttachmentNames1(attachments);
             response.add(letter);
         }
@@ -312,10 +343,13 @@ public class CorrectiveActionReportService {
     
     
         
-    private void fillApprovalData(List<CaAppr> response, List<String> attachments, Correct caRecord) {
+    private void fillApprovalData(List<CaAppr> response, List<String> attachments, Correct caRecord) throws SQLException {
 //        attachments.add("test_attach.abc");
 //        attachments.add("abc.ext");
            response.addAll(correctiveActionDAO.getCaApprovals(caRecord.getCasn(), caRecord.getBusinessUnit()));
+           if(!isNull(caRecord.getAttachGrpAppr()) && (caRecord.getAttachGrpAppr() > 0)){
+                attachments = reportService.getAttachmentFileNameList(caRecord.getAttachGrpAppr(), caRecord.getBusinessUnit(), "A", "CA");
+           }
         //Todo add attachments
      }
     
@@ -323,14 +357,20 @@ public class CorrectiveActionReportService {
         return correctiveActionDAO.getCaActionHistory(caRecord.getCasn(), caRecord.getBusinessUnit());
     }
     
-    private void fillTaskPlanData(ArrayList<CaTaskPlanReportDTO> response, Correct caRecord) {  
+    private void fillTaskPlanData(ArrayList<CaTaskPlanReportDTO> response, Correct caRecord) throws SQLException {  
         List<CaTaskPlan> getCaTaskPlans = caTaskPlanDAO.getCaTaskPlans(caRecord.getBusinessUnit(), caRecord.getCasn(), null);
         for(CaTaskPlan caTaskPlan : getCaTaskPlans){
             CaTaskPlanReportDTO row = new CaTaskPlanReportDTO();
             BeanUtils.copyProperties(caTaskPlan, row);
             row.setTaskPlanText(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getTaskPlanMtsn())? 0 : caTaskPlan.getTaskPlanMtsn()), caRecord.getBusinessUnit()).getText());
             row.setFollowUpText(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getFollowupMtsn())? 0 : caTaskPlan.getFollowupMtsn()), caRecord.getBusinessUnit()).getText());
-            //Todo attachments
+            //attachments
+            if(!isNull(caTaskPlan.getAttachGrpTaskPlan()) && (caTaskPlan.getAttachGrpTaskPlan() > 0)){
+                row.setTaskPlanAttachmentNames(reportService.getAttachmentFileNameList(caTaskPlan.getAttachGrpTaskPlan(), caTaskPlan.getBusinessUnit(), "A", "CA"));
+            }
+            if(!isNull(caTaskPlan.getFollowupMtsn()) && (caTaskPlan.getFollowupMtsn() > 0)){
+                row.setFollowUpAttachmentsNames(reportService.getAttachmentFileNameList(caTaskPlan.getFollowupMtsn(), caTaskPlan.getBusinessUnit(), "A", "CA"));
+            }
             //row.setTaskPlanAttachmentNames(attachments);
             //row.setFollowUpAttachmentsNames(attachments);
             response.add(row);

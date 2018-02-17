@@ -7,6 +7,9 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -16,6 +19,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Enumeration;
@@ -43,6 +47,8 @@ public class ReportService {
     
     final static Logger logger = LogManager.getLogger(ReportService.class);
 
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
     
     /**
      * Convert only one report to pdf stream
@@ -124,6 +130,20 @@ public class ReportService {
             System.out.println(e.getMessage());
             return propertyHasMap;
         }
+   }
+     
+   public List<String> getAttachmentFileNameList(long attachmentGrp, String businessUnit, String rStatus, String moduleType) throws SQLException{
+        List<String> attachmentFileNameList = new ArrayList<>();
+        AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
+        attachRequest.setAttachmentGrp(attachmentGrp);
+        attachRequest.setBusinessUnit(businessUnit);
+        attachRequest.setModuleType(moduleType);
+        attachRequest.setrStatus(rStatus);
+        List<AttachmentResponseDTO> attachmentList = attachmentsDAO.getAttachmentList(attachRequest);
+        for(AttachmentResponseDTO attchment: attachmentList){
+            attachmentFileNameList.add(attchment.getFilename());
+        }
+        return attachmentFileNameList;
    }
 
 }
