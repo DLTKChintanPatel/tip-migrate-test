@@ -305,7 +305,9 @@ class ncClosureController extends NonconformanceController {
 
     loadNCClosureData() {
         this.bindDataToScreen();
-        super.lockNc(this.ncRecord.ncsn);
+        if(this.ncRecord && this.ncRecord.ncsn >0){
+            super.lockNc(this.ncRecord.ncsn);
+        }
     }
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
@@ -757,7 +759,7 @@ class ncClosureController extends NonconformanceController {
             this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);
             let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            if (this.isNullOrEmpty(this.ncData.nclinesD)) {
+            if (this.isNullOrEmpty(this.ncData.nclinesD) && (this.domain.getIsStateFromNcUIConfig() == false)) {
                 this.setScreenViewOnly();
                 this.isFirstLoad = true;
             }
