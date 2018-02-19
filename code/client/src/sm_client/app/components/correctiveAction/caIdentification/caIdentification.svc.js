@@ -26,6 +26,21 @@ class caIdentificationService {
         return this.dataService.getCaFactoryCodes(params).then(result => result.data)
     }
 
+    getCaData(data) {
+        let userData = this.dataService.getUser().getUserData();
+        let request = {
+            supplierNumber: userData.restrictSupplier,
+            siteCode: data.siteCode,
+            businessUnit: userData.businessUnit,
+            casn: data.casn,
+            typeRev: data.typeRev,
+            caType : data.caType,
+            loginId: userData.loginId,
+            isCaViewOnly: data.isCaViewOnly
+        }
+        return this.dataService.getCaRecord(request).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new caIdentificationService(dataService);
     }

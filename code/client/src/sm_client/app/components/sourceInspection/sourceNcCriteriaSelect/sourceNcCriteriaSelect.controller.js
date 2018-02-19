@@ -783,16 +783,18 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
         let serial = this.selectedfailedCritData[i].serialNumber;
         let critCode = this.selectedfailedCritData[i].critCode;
         for(var j=0; j<this.ncRecordParams.ncLineList.length; j++){
-        if(critCode == this.ncRecordParams.ncLineList[j].critCode){
-            var letter = this.ncRecordParams.ncLineList[j].ncLetter;
-        }
-        let param = {
-            "ncsn":this.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "serialNumber": serial,
-            "ncLetter": letter,
-        }
-        this.ncRecordParams.serialCreate.push(param); 
+            if(critCode == this.ncRecordParams.ncLineList[j].critCode){
+                var letter = this.ncRecordParams.ncLineList[j].ncLetter;
+                let param = {
+                    "ncsn":this.ncRecord.ncsn,
+                    "businessUnit": this.userData.businessUnit,
+                    "serialNumber": serial,
+                    "ncLetter": letter,
+                }
+                this.ncRecordParams.serialCreate.push(param);
+                break;
+            }
+
         }
 
     }
