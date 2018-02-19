@@ -492,6 +492,7 @@ class WoListController extends ComponentController {
                 type: chartDetails.chartType || "bar",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
+                color: "#00ced1"
                 // label: {
                 //     visible: true,
                 //     format: {
@@ -528,7 +529,7 @@ class WoListController extends ComponentController {
                 },
             },
             title: chartDetails.chartName || "CHART",
-            palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],
+            //palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],
             // palette: "soft",
             legend: {
                 verticalAlignment: "bottom",
