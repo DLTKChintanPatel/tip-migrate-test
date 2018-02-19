@@ -1832,7 +1832,7 @@ class AuditIdentificationController extends AuditProcessController {
             supplier: this.setParams.supplier,
             siteCode: this.setParams.siteCode,
             project: this.setParams.project,
-            locationCode: this.setParams.location,
+            locationCode: this.setParams.locationCode,
             factoryCode: this.setParams.factoryCode,
             auditType: this.auditIdentificationData.amRecord.auditType,
             typeRev: this.auditIdentificationData.amRecord.auditTypeRev,
