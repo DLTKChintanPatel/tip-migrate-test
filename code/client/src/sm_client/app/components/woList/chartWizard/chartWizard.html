@@ -50,7 +50,7 @@
                         </div>
                     <div class="form-group col-md-4">
                         <label for="dataSource" class="label-block"> {{ vm.vari[0].DATASET }} </label>
-                        <select class="form-control" ng-model="vm.addChart.queryId" ng-change="vm.onChangeOfDataset(option);" ng-options="option.itemId as option.description for option in vm.queries"></select>
+                        <select class="form-control" ng-model="vm.addChart.queryId" ng-change="vm.onChangeOfDataset(option);" ng-options="option.itemId as option.description for option in vm.queries | orderBy:'description' track by option.itemId"></select>
                     </div>
                 </form>
                 <hr/>
