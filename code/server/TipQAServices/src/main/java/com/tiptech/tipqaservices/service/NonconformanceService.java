@@ -1766,7 +1766,7 @@ public class NonconformanceService {
             nclineReqDTO.setLoginId(req.getLoginId());
             saveDiscrepancyForNc(nclineReqDTO);
             List<NcSerialMaster> ncSerialMasterList = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), req.getBusinessUnit());
-            if(!isNull(ncSerialMasterList) || ncSerialMasterList.size() > 0){
+            if(ncSerialMasterList.size() > 0){
                 NcSerialCreateListDTO ncSerialCreateListDTOReq = new NcSerialCreateListDTO();
                 List ncCreateList = new ArrayList();
                 for(NcCreateRequestDTO tempObj: req.getSerialCreate()){

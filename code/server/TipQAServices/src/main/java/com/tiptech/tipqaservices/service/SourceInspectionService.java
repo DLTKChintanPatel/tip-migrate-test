@@ -413,7 +413,7 @@ public class SourceInspectionService {
             if (errorMessage != "") {
                 response.setMessage(response.getMessage() + ". " + errorMessage);
             }
-            BeanUtils.copyProperties(response, siRecord);
+//            BeanUtils.copyProperties(response, siRecord);
             //    inspectionResponseDTO.setIpType(ipRecord.getIptype()); //ipRecord iptype is all lower case and doesn't copy. 
             //If ipTypeDBObj == null return error. 
             //    inspectionResponseDTO.setIpTypeObj(ipTypeDBObj);
