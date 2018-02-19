@@ -217,6 +217,9 @@ public class SchedulerService {
                 query.append(crit)
                      .append("\n");
             }
+            //check for businessUnit
+             query.append(" and BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
+                     .append("\n");
         }
         return query.toString();
     }
@@ -252,7 +255,9 @@ public class SchedulerService {
             query.append(crit.replace(tableName, "qb"));
             query.append("\n");
         }
-
+        //check for businessUnit
+        query.append(" and qb.BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
+                .append("\n");
         return query.toString();
     }
 

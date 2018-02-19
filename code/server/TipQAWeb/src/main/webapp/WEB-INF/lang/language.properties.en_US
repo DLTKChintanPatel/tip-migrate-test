@@ -1705,6 +1705,7 @@ AGGREGATE_COUNT = Count
 AGGREGATE_SUM = Sum
 AGGREGATE_AVG = Average
 CLOSE = Close
+EXECUTE_BUSINESS_UNIT = Execute Business Unit
 
 ##Warning Error Text
 # CA

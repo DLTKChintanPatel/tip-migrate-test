@@ -25,6 +25,7 @@ public class GDashboardConfigWebQuery {
     private String aggregateFunction;
     private String aggregateColumn;
     private String aggregate;
+    private String executeBusinessUnit;
     
     public GDashboardConfigWebQuery() {}
     
@@ -86,6 +87,14 @@ public class GDashboardConfigWebQuery {
 
     public void setAggregate(String aggregate) {
         this.aggregate = aggregate;
+    }
+
+    public String getExecuteBusinessUnit() {
+        return executeBusinessUnit;
+    }
+
+    public void setExecuteBusinessUnit(String executeBusinessUnit) {
+        this.executeBusinessUnit = executeBusinessUnit;
     }
     
 }
