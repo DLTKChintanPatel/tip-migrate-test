@@ -33,7 +33,8 @@ let auditIdentification = angular.module('auditIdentification', [
             .state('app.auditprocess.auditidentification', {
                 url: '/auditidentification',
                 params: { 
-                    auditDTO : null
+                    auditDTO : null,
+                    amsn : null
                 },
                 template: '<auditidentification></auditidentification>'
             });

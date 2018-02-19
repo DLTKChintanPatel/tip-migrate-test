@@ -335,7 +335,7 @@ class SmGeneralController extends SupplierMasterController {
             }
         ];
         this.quantityView = [
-            {
+           /* {
                 id: "mrp_Status",
                 elementType: "input",
                 displayLabelID: "SM_MRP_STATUS",
@@ -356,7 +356,7 @@ class SmGeneralController extends SupplierMasterController {
                 drawRedBorder: false,
                 dataSourceName: "smRecord",
                 bindValue: "supplierStatus",
-            },
+            },*/
             {
                 id: "lastReceipt",
                 elementType: "date",

@@ -19,6 +19,7 @@ class AuditIdentificationController extends AuditProcessController {
         super('auditIdentification', dataService, auditprocessdomain,auditIdentificationService, $state, $stateParams, $q, $scope, $timeout);
         this.name = 'auditIdentification';
         this.auditParams = $stateParams.auditDTO;
+        this.auditamsn = $stateParams.amsn;
         console.log('toStateData', this.auditParams);
         this.auditIdentificationData = "";
         this.parentScope = $scope.$parent.$parent.vm;
@@ -36,6 +37,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.openCommodityFindForm = openCommodityFindForm;
         this.assignVariables();
         
+
 		//Check if fromState is Ui configuration state, if it is, load data without data
         if(this.auditParams){
             this.domain.setAuditIdentificationParams(this.auditParams);
@@ -102,6 +104,14 @@ class AuditIdentificationController extends AuditProcessController {
             if (this.auditParams) {
                 this.loadAuditIdentificationData(this.auditParams);
                 this.domain.setAuditIdentificationParams(this.auditParams);
+            }
+            else if(this.auditamsn){
+                let params = {
+                    amsn: this.auditamsn,
+                    loginId: this.userData.loginId,
+                    businessUnit: this.userData.businessUnit
+                }
+                this.loadAuditIdentificationData(params);
             } else {
                 this.loadAuditIdentificationData(this.domain.getAuditIdentificationParams());
             }
