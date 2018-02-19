@@ -386,7 +386,8 @@ export function openReassignModal(parentType, pageScope, fromModule) {
         defaultContacts = pageScope.defaultContacts;
         selectContact = defaultContacts[0].id;
     } 
-    openTab(event, 'findAssigneeQuery')
+    // openTab(event, 'findAssigneeQuery')
+    angular.element('#approvalGroupQueryTab').trigger('click');
     switch ( fromModuleScreen ) {
         case "NC":
             if ( pageScope.ncType.reasCmntPrmpt != 'T' ) {
@@ -412,8 +413,8 @@ export function openReassignModal(parentType, pageScope, fromModule) {
 export function openPersonApprovalGroupModal(pageScope, fromModule){
     parentScope = pageScope;
     fromModuleScreen = fromModule;
-    openTab(event, 'findAssigneeQuery');
     angular.element('#findAssigneeModel').modal('show');
+    angular.element('#approvalGroupQueryTab').trigger('click');
 }
 
 export default ReassigneeFindFormController;
