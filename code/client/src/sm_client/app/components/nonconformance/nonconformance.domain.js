@@ -7,6 +7,7 @@ class NonconformanceDomain {
         NC.set(this,{});
         this.ncResults = [];
         this.ncData = {};
+        this.siState= null;
         this.ncType = {};
         this.ncSerailMasterList = {}
         this.isNcNonTraceble = false;
@@ -37,6 +38,7 @@ class NonconformanceDomain {
         // this.setNcData({});
         this.ncType = {};
         this.ncData = {};
+        this.siState = null;
         this.ncRecord = {};
         this.ncSerailMasterList = {}
         this.isNcNonTraceble = false;
@@ -85,6 +87,14 @@ class NonconformanceDomain {
 
     getNcData(){
         return this.ncData;
+    }
+
+    setSiStateData(result){
+        this.siState = result;
+    }
+
+    getSiStateData(){
+        return this.siState;
     }
 
     setNcType(type){
