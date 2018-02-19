@@ -1704,6 +1704,7 @@ AGGREGATE_FUNCTION = Aggregate Function
 AGGREGATE_COUNT = Count
 AGGREGATE_SUM = Sum
 AGGREGATE_AVG = Average
+CLOSE = Close
 
 ##Warning Error Text
 # CA
