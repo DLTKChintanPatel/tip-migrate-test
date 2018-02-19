@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
-import {getToolBarConfig, initGridStateStoring, getGridInstance  } from '../../grid/grid.controller';
+import {getToolBarConfig, initGridStateStoring, getGridInstance, gridGetRowIndexByKey, gridDeleteRow  } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller' 
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller' 
@@ -1054,6 +1054,10 @@ class AuditIdentificationController extends AuditProcessController {
     clickSaveIdentification() {
         //phase 2 implementation. 
         if(this.validateFields()){
+            let amAuditToCommList = []
+            let amAuditToPnList =[]
+            let amAuditToPartGrp =[]
+            let amAuditToProcessCode = []
             let isAuditCreating = true;
             if(this.auditIdentificationData.amRecord.amRecordPk && this.auditIdentificationData.amRecord.amRecordPk != 0){
                 isAuditCreating = false
@@ -1061,6 +1065,10 @@ class AuditIdentificationController extends AuditProcessController {
             if(isAuditCreating){
                 this.auditIdentificationData.amRecord.objCommentMtsn = 0
                 this.auditIdentificationData.amRecord.revision = 0
+                amAuditToCommList = this.commodityCodeListData
+                amAuditToPnList = this.partNumberListData
+                amAuditToPartGrp = this.partGroupListData
+                amAuditToProcessCode = this.processCodeListData
             }
             this.auditIdentificationData.amRecord.objCommentText = this.auditIdentificationData.objCommentText
             if(this.auditIdentificationData.amRecord.scheduledDate){
@@ -1086,7 +1094,11 @@ class AuditIdentificationController extends AuditProcessController {
             let params = {
                 amRecord: this.auditIdentificationData.amRecord,
                 isAuditUpdating: !isAuditCreating,
-                isAuditCreating: isAuditCreating
+                isAuditCreating: isAuditCreating,
+                amAuditToCommList: amAuditToCommList,
+                amAuditToPnList: amAuditToPnList,
+                amAuditToPartGrp: amAuditToPartGrp,
+                amAuditToProcessCode: amAuditToProcessCode
             }
 
             this.auditIdentificationService.createOrUpdateAudit(params).then(data =>{
@@ -1243,19 +1255,21 @@ class AuditIdentificationController extends AuditProcessController {
                     this.commodityCodeListData.push(element)
                 }
                 
-                let params = {
-                    amAuditToCommList: this.commodityCodeListData,
-                    amsn: this.auditIdentificationData.amRecord.amsn
-                }
-                
-                this.auditIdentificationService.saveAmAuditToCommodity(params).then(data => {
-                    if(data.message){
-                        this.warningMessage = data.message
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.commodityCodeListData = data.amAuditToCommList
+                if(this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn>0){
+                    let params = {
+                        amAuditToCommList: this.commodityCodeListData,
+                        amsn: this.auditIdentificationData.amRecord.amsn
                     }
-                })
+                    
+                    this.auditIdentificationService.saveAmAuditToCommodity(params).then(data => {
+                        if(data.message){
+                            this.warningMessage = data.message
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            this.commodityCodeListData = data.amAuditToCommList
+                        }
+                    })
+                }
             }
         }
     }
@@ -1264,19 +1278,32 @@ class AuditIdentificationController extends AuditProcessController {
         let dataGrid = getGridInstance(this.gridContainerForCommodityCodeList);
         let selectedRows = dataGrid.getSelectedRowsData();
         if(selectedRows){
-            let params = {
-                amAuditToCommList: selectedRows,
-                amsn: this.auditIdentificationData.amRecord.amsn
+            if(!this.auditIdentificationData.amRecord.amsn){
+                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                let rowKeys = dataGrid.getSelectedRowKeys();
+        
+                let self = this;
+                angular.forEach(rowKeys, (row, key) => {
+                    $log.info('clickDelete row', row);
+                    let rIndex = gridGetRowIndexByKey(self.gridContainerForCommodityCodeList, row);
+                    gridDeleteRow(self.gridContainerForCommodityCodeList, rIndex);
+                });
             }
-            this.auditIdentificationService.deleteAmAuditToCommodity(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#warningMess').modal('show');
+            else{
+                let params = {
+                    amAuditToCommList: selectedRows,
+                    amsn: this.auditIdentificationData.amRecord.amsn
                 }
-                else{
-                    this.commodityCodeListData = data.amAuditToCommList
-                }
-            })
+                this.auditIdentificationService.deleteAmAuditToCommodity(params).then(data =>{
+                    if(data.message){
+                        this.warningMessage = data.message
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.commodityCodeListData = data.amAuditToCommList
+                    }
+                })
+            }
         }
     }
 
@@ -1321,11 +1348,46 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                     this.partNumberListData.push(element)
                 }
+                if(this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn>0){
+                    let params = {
+                        amAuditToPnList: this.partNumberListData,
+                        amsn: this.auditIdentificationData.amRecord.amsn
+                    }
+                    this.auditIdentificationService.saveAmAuditToPartNumber(params).then(data =>{
+                        if(data.message){
+                            this.warningMessage = data.message
+                            angular.element('#warningMess').modal('show');
+                        }
+                        else{
+                            this.partNumberListData = data.amAuditToPnList
+                        }
+                    })
+                }
+            }
+        }
+    }
+    
+    deletePartNumber(){
+        let dataGrid = getGridInstance(this.gridContainerForPartNumberList);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows){
+            if(!this.auditIdentificationData.amRecord.amsn){
+                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                let rowKeys = dataGrid.getSelectedRowKeys();
+        
+                let self = this;
+                angular.forEach(rowKeys, (row, key) => {
+                    $log.info('clickDelete row', row);
+                    let rIndex = gridGetRowIndexByKey(self.gridContainerForPartNumberList, row);
+                    gridDeleteRow(self.gridContainerForPartNumberList, rIndex);
+                });
+            }
+            else{
                 let params = {
-                    amAuditToPnList: this.partNumberListData,
+                    amAuditToPnList: selectedRows,
                     amsn: this.auditIdentificationData.amRecord.amsn
                 }
-                this.auditIdentificationService.saveAmAuditToPartNumber(params).then(data =>{
+                this.auditIdentificationService.deleteAmAuditToPartNumber(params).then(data =>{
                     if(data.message){
                         this.warningMessage = data.message
                         angular.element('#warningMess').modal('show');
@@ -1335,26 +1397,6 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                 })
             }
-        }
-    }
-    
-    deletePartNumber(){
-        let dataGrid = getGridInstance(this.gridContainerForPartNumberList);
-        let selectedRows = dataGrid.getSelectedRowsData();
-        if(selectedRows){
-            let params = {
-                amAuditToPnList: selectedRows,
-                amsn: this.auditIdentificationData.amRecord.amsn
-            }
-            this.auditIdentificationService.deleteAmAuditToPartNumber(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#warningMess').modal('show');
-                }
-                else{
-                    this.partNumberListData = data.amAuditToPnList
-                }
-            })
         }
     }
 
@@ -1412,19 +1454,21 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                     this.partGroupListData.push(element)
                 }
-                let params = {
-                    amAuditToPartGrp: this.partGroupListData,
-                    amsn: this.auditIdentificationData.amRecord.amsn
+                if(this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn>0){
+                    let params = {
+                        amAuditToPartGrp: this.partGroupListData,
+                        amsn: this.auditIdentificationData.amRecord.amsn
+                    }
+                    this.auditIdentificationService.savePartGroupList(params).then(data =>{
+                        if(data.message){
+                            this.warningMessage = data.message
+                            angular.element('#warningMess').modal('show');
+                        }
+                        else{
+                            this.partGroupListData = data.amAuditToPartGrp;
+                        }
+                    })
                 }
-                this.auditIdentificationService.savePartGroupList(params).then(data =>{
-                    if(data.message){
-                        this.warningMessage = data.message
-                        angular.element('#warningMess').modal('show');
-                    }
-                    else{
-                        this.partGroupListData = data.amAuditToPartGrp;
-                    }
-                })
             }
         
 
@@ -1436,19 +1480,32 @@ class AuditIdentificationController extends AuditProcessController {
         let dataGrid = getGridInstance(this.gridContainerForPartGroupList);
         let selectedRows = dataGrid.getSelectedRowsData();
         if(selectedRows){
-            let params = {
-                amAuditToPartGrp: selectedRows,
-                amsn: this.auditIdentificationData.amRecord.amsn
+            if(!this.auditIdentificationData.amRecord.amsn){
+                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                let rowKeys = dataGrid.getSelectedRowKeys();
+        
+                let self = this;
+                angular.forEach(rowKeys, (row, key) => {
+                    $log.info('clickDelete row', row);
+                    let rIndex = gridGetRowIndexByKey(self.gridContainerForPartGroupList, row);
+                    gridDeleteRow(self.gridContainerForPartGroupList, rIndex);
+                });
             }
-            this.auditIdentificationService.deletePartGroupList(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#warningMess').modal('show');
+            else{
+                let params = {
+                    amAuditToPartGrp: selectedRows,
+                    amsn: this.auditIdentificationData.amRecord.amsn
                 }
-                else{
-                    this.partGroupListData = data.amAuditToPartGrp
-                }
-            })
+                this.auditIdentificationService.deletePartGroupList(params).then(data =>{
+                    if(data.message){
+                        this.warningMessage = data.message
+                        angular.element('#warningMess').modal('show');
+                    }
+                    else{
+                        this.partGroupListData = data.amAuditToPartGrp
+                    }
+                })
+            }
         }
     }
 
@@ -1495,11 +1552,50 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                     this.processCodeListData.push(element)
                 }
+                if(this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.amsn>0){
+                    let params = {
+                        amAuditToProcessCode: this.processCodeListData,
+                        amsn: this.auditIdentificationData.amRecord.amsn
+                    }
+                    this.auditIdentificationService.saveProcessCodeList(params).then(data =>{
+                        if(data.message){
+                            this.warningMessage = data.message
+                            angular.element('#warningMess').modal('show');
+                        }
+                        else{
+                            this.processCodeListData = data.amAuditToProcessCode;
+                        }
+                    })
+                }
+            }
+        
+
+        }
+        
+    }
+
+
+    deleteProcessCode(){
+        let dataGrid = getGridInstance(this.gridContainerForProcessCodeList);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if(selectedRows){
+            if(!this.auditIdentificationData.amRecord.amsn){
+                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                let rowKeys = dataGrid.getSelectedRowKeys();
+        
+                let self = this;
+                angular.forEach(rowKeys, (row, key) => {
+                    $log.info('clickDelete row', row);
+                    let rIndex = gridGetRowIndexByKey(self.gridContainerForProcessCodeList, row);
+                    gridDeleteRow(self.gridContainerForProcessCodeList, rIndex);
+                });
+            }
+            else{
                 let params = {
-                    amAuditToProcessCode: this.processCodeListData,
+                    amAuditToProcessCode: selectedRows,
                     amsn: this.auditIdentificationData.amRecord.amsn
                 }
-                this.auditIdentificationService.saveProcessCodeList(params).then(data =>{
+                this.auditIdentificationService.deleteProcessCodeList(params).then(data =>{
                     if(data.message){
                         this.warningMessage = data.message
                         angular.element('#warningMess').modal('show');
@@ -1509,29 +1605,6 @@ class AuditIdentificationController extends AuditProcessController {
                     }
                 })
             }
-        
-
-        }
-        
-    }
-
-    deleteProcessCode(){
-        let dataGrid = getGridInstance(this.gridContainerForProcessCodeList);
-        let selectedRows = dataGrid.getSelectedRowsData();
-        if(selectedRows){
-            let params = {
-                amAuditToProcessCode: selectedRows,
-                amsn: this.auditIdentificationData.amRecord.amsn
-            }
-            this.auditIdentificationService.deleteProcessCodeList(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element('#warningMess').modal('show');
-                }
-                else{
-                    this.processCodeListData = data.amAuditToProcessCode;
-                }
-            })
         }
     }
 

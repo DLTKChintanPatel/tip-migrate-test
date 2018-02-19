@@ -117,9 +117,11 @@ class AuditProcessController extends ComponentController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.warningMessage = data.message
+                    angular.element("#generalWarningModal").modal("show")
                 } else {
                     this.reloadList(data);
+                    angular.element('#audits').trigger('click');
                 }
 
             });
