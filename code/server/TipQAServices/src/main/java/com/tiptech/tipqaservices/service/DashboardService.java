@@ -426,7 +426,6 @@ public class DashboardService {
                 //This is workaround to display right column name with it's values
                 if(displayKeys.isEmpty()){
                     for (Map.Entry<String, Object> row : dataMap.entrySet()) {
-                            System.out.println("Key : " + row.getKey() + " Value : " + row.getValue());
                         displayKeys.add(row.getKey());
                     }
                 }
