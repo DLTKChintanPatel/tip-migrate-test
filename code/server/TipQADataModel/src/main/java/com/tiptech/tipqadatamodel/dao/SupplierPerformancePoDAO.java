@@ -304,10 +304,10 @@ public class SupplierPerformancePoDAO {
         sql.append("    AND (R.INSP_ORIGIN = 'R') ");
         sql.append("    AND (R.REINSPECT = 'F') ");
         if (isPriorOutstanding) {
-          sql.append("    AND (R.DATE_REC < :startDateOfMonth) ");
+          sql.append("    AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC <= :endDateOfMonth) ");
         }
         else {
-          sql.append("    AND (R.DATE_REC >= :startDateOfMonth) AND (R.DATE_REC <= :endDateOfMonth) ");
+          sql.append("    AND (R.DATE_REC <= :endDateOfMonth) ");
         }
         sql.append("  UNION ");
         sql.append("  SELECT P.BUSINESS_UNIT, ");
@@ -383,10 +383,7 @@ public class SupplierPerformancePoDAO {
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
         query.setParameter("SUPPLIER", spSupplierSearch.getSupplier());
         query.setParameter("startDateOfMonth", startDateOfMonth);
-        
-        if (!isPriorOutstanding) {
-            query.setParameter("endDateOfMonth", endDateOfMonth);
-        }
+        query.setParameter("endDateOfMonth", endDateOfMonth);
 
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType()) 
                 && !StringHelper.isNullorEmpty(spSupplierSearch.getPartNumber())) {

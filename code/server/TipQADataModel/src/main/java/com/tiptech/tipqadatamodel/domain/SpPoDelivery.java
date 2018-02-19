@@ -5,7 +5,6 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import com.tiptech.tipqadatamodel.dao.SpPoRate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
