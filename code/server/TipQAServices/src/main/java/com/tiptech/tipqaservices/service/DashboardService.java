@@ -404,7 +404,6 @@ public class DashboardService {
         try {
             String clob = record.getDrilldownValue().getSubString(1, (int)record.getDrilldownValue().length());
             LOGGER.info("Clob : " + clob);
-            QField field = queryDAO.getFieldByDBKey(record.getFieldName());
             DrillDownData drillDownDataInfo = new ObjectMapper().readerFor(DrillDownData.class).readValue(clob);
             response.setHeaders(drillDownDataInfo.getColumnList());
             List<Map<String, Object>> entries = Lists.newArrayList();
