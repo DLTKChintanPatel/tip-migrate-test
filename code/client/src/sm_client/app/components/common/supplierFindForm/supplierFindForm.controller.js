@@ -31,7 +31,7 @@ class SupplierFindFormController{
     }
 
     findSuppliers(){
-        openTab(event, 'findSupplierQueryResult')
+        angular.element('#supplierListTab').trigger('click');
         if(this.findForm.dateLastSurvayedFrom && !this.findForm.dateLastSurvayedTo){
             this.findForm.dateLastSurvayedTo = this.findForm.dateLastSurvayedFrom
         }
@@ -168,7 +168,7 @@ class SupplierFindFormController{
 }
 
 export function openSupplierFindForm(pageScope){
-    openTab(event, 'findSupplierQuery')
+    angular.element('#supplierQueryTab').trigger('click');
     parentScope = pageScope;
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

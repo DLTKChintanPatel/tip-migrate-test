@@ -34,6 +34,7 @@ let caIdentification = angular.module('caIdentification', [
                     caParams : null,
                     caType : null,   //Used on create of new CA
                     amIdentificationParams: null,
+                    casn : null,
                 },
             });
     })

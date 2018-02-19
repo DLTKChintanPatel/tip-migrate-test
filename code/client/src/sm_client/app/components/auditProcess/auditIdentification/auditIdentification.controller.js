@@ -107,11 +107,12 @@ class AuditIdentificationController extends AuditProcessController {
             }
             else if(this.auditamsn){
                 let params = {
-                    amsn: this.auditamsn,
+                    amSn: this.auditamsn,
                     loginId: this.userData.loginId,
-                    businessUnit: this.userData.businessUnit
+                    businessUnit: this.userData.businessUnit,
+                    isAuditReadOnly: true,
                 }
-                this.loadAuditIdentificationData(params);
+                this.loadAuditIdentificationDataFromAmsn(params);
             } else {
                 this.loadAuditIdentificationData(this.domain.getAuditIdentificationParams());
             }
@@ -726,7 +727,7 @@ class AuditIdentificationController extends AuditProcessController {
             lockRecord: !this.isAuditReadOnly
         }
         var self = this;
-        if(request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
+        if(request.amSn && request.loginId && request.businessUnit) {
             this.auditIdentificationService.getAuditIdentificationData(request)
                 .then(data => {
                     $log.info('Received: ', data);
@@ -771,6 +772,34 @@ class AuditIdentificationController extends AuditProcessController {
 
             this.bindDataToScreen(data);
         }
+    }
+    loadAuditIdentificationDataFromAmsn(auditParams) {
+        this.isAuditReadOnly = true;
+        var self = this;
+        this.isAmSchedulingDisabled = true
+        this.auditIdentificationService.getAuditIdentificationData(auditParams)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message && data.messageType == 'ERROR') {
+                    self.$state.go('error', { data: data.message });
+                }else{
+                    self.domain.auditResults = [];
+                    self.domain.currentGridResults = [];
+                    self.domain.amType = [];
+                    self.domain.currentAuditRecordIndex = [];
+                    self.amRecord = data.amRecord;
+                    self.amRecord.isAuditReadOnly = true;
+                    self.amRecord.isAuditViewOnly = true;
+                    self.domain.selectedListRow = self.amRecord;
+                    self.domain.setAuditIdentificationParams(self.amRecord);
+                    super.setHeaderInfo(data.amRecord, self.parentScope);
+                    let passData = data;
+                    passData.amRecord.isAuditViewOnly = true;
+                    self.bindDataToScreen(passData);
+   
+                }
+            });
+ 
     }
     /** bindDataToScreen binds the audit information to the UI: Fields, grids and the Audit Objective attachment bar. */
     bindDataToScreen(data) {
@@ -1648,6 +1677,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.amRecord.revision = rec.revision;
         this.amRecord.assignedTo = rec.assignedTo;
         this.amRecord.assignedToName = rec.assignedToName;
+        this.setHeaderInfo(this.amRecord, this.parentScope)
     }
 
     isNullOrEmpty(field){
