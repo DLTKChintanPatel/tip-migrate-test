@@ -173,7 +173,7 @@ public class BusinessUnitDAO extends BaseDAO {
                     masterBUDTO.setParentBu((String)record[0]);
                 }
                 masterBUDTO.setBusinessUnitDesc((String)record[3]);
-                masterBUDTO.setBuIsMasterBu("T");
+                masterBUDTO.setBuIsMasterBu((String)record[1]);
                 List<ChildBUDTO> childBUList = new ArrayList<ChildBUDTO>();
                 masterBUDTO.setChildBU(childBUList);
                 masterBuHashMap.put((String)record[0], masterBUDTO);
