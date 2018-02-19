@@ -610,7 +610,7 @@ class WoListController extends ComponentController {
                 params.amsn = uniqueSn.SEQUENCE_NUMBER,
                 stateToGo = 'app.auditprocess.auditidentification' 
                 break;
-            case "SA":
+            case "NC":
                 let ncsn = (uniqueSn.NC_NUMBER).substring(2);
                 params.ncsn = parseInt(ncsn),
                 stateToGo = 'app.nonconformance.ncidentification' 
