@@ -3,11 +3,10 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.dao;
+package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -56,29 +55,23 @@ public class SpPoRate {
         this.activity = activity;
     }
     
-    /* formula: result = (percentPieces * weightPieces) / 100) */
-    public static BigDecimal calculate(BigDecimal percentPieces, BigDecimal weightPieces) {
+    /* formula: result=((qtyOrdered-qtyOnTime)/qtyOrdered)*100 */
+    public static BigDecimal calculateResult(BigDecimal qtyOnTime, BigDecimal qtyOrdered) {
         BigDecimal result = BigDecimal.ZERO;
         try {
-            if (!isNull(percentPieces) && !isNull(weightPieces)) {
-                result = percentPieces.multiply(weightPieces);
+            if ((qtyOnTime.compareTo(BigDecimal.ZERO) > 0) && (qtyOrdered.compareTo(BigDecimal.ZERO) > 0) ) {
+                result = (qtyOnTime.divide(qtyOrdered, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
             }
-            if (result.compareTo(BigDecimal.ZERO) > 0) {
-                result = result.divide(BigDecimal.valueOf(100L), 2, BigDecimal.ROUND_HALF_UP);
-            }
-            
-            //result = (percentPieces.multiply(weightPieces)).divide(BigDecimal.valueOf(100L), 2, BigDecimal.ROUND_HALF_UP);
-        }
+        }    
         catch (ArithmeticException e) {
             e.printStackTrace();
-            logger.error("Error on calculating Supplier Performance RI Rate Calculation");
+            logger.error("Error on calculating Supplier Performance PO Rate Calculation");
         }
         return result;
     }
     
-    public BigDecimal calculate(BigDecimal percentPieces) {
-        return this.result = SpPoRate.calculate(percentPieces, this.getWeightPieces());
+    public BigDecimal calculate(BigDecimal qtyOnTime, BigDecimal qtyOrdered) {
+        return this.result = SpPoRate.calculateResult(qtyOnTime, qtyOrdered);
     }
-    
-    
+
 }

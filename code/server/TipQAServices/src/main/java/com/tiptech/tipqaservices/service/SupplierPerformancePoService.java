@@ -86,7 +86,7 @@ public class SupplierPerformancePoService {
         
         /* Prior perid outstanding PO Records (prior months)*/
         poList.addAll(supplierPerformancePoDAO.getSupplierPORecords(spSupplierSearch, srSetup,
-             startDateOfMonth, null, childBusinessUnitList, businessUnitMBUList, whichDueDate, true));
+             startDateOfMonth, endDateOfMonth, childBusinessUnitList, businessUnitMBUList, whichDueDate, true));
         
         return poList;
     }
@@ -186,11 +186,11 @@ public class SupplierPerformancePoService {
 
 
         if (poDeliveries.size() > 0) {
-            poDeliveryRating.setWeightPieces(srSetup.getPoLineDeliveryWeight());
-            poDeliveryRating.calculate(deliveryPieces.getResultOutstanding());
-            //poDeliveryRating.calculate(deliveryPieces.getResultOnTime());
+            poDeliveryRating.calculate(deliveryPieces.getResultOnTime(), deliveryPieces.getQtyOrdered());
+            //poDeliveryRating.setWeightPieces(srSetup.getPoLineDeliveryWeight());
+            //poDeliveryRating.calculate(deliveryPieces.getResultOutstanding());
+            ////poDeliveryRating.calculate(deliveryPieces.getResultOnTime());
         }
-        
     }
 
     /*
