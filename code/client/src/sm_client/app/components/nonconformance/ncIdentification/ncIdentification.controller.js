@@ -16,6 +16,7 @@ class NcIdentificationController extends NonconformanceController {
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
         this.location =  $location;
+        this.ncsn = $stateParams.ncsn;
         this.userData = this.dataService.getUser().getUserData();
         this.ncIdentificationService = ncIdentificationService;
         this.traceByLotGridContainer = 'traceByLotGridContainer';
@@ -61,8 +62,6 @@ class NcIdentificationController extends NonconformanceController {
         });
 
          this.activate();
-         this.initUISortingOptions();
-         this.loadNcIdentificationData();
     }
     
     // loadData(self) {
@@ -96,10 +95,56 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.lookUp = {};
         this.ncRecord = {};
-        this.ncIdentificationData = this.domain.getNcData();
-        this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
         this.serialMaster = [];
         this.serialMasterList = [];
+
+        if(this.ncsn){
+            let request = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                ncsn: this.ncsn,
+                isNcViewOnly: true,
+                securityGroups: this.userData.securityGroups,
+            }
+            this.dataService.getNcRecord(request)
+            .then(data => {
+                if (!data.message || data.messageType === 'INFO') {
+                    this.domain.setNcData(data.data);
+                    this.ncIdentificationData = this.domain.getNcData();
+                    this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
+                    this.ncRecord = this.ncIdentificationData.ncRecord
+                    super.setHeaderInfo(this.ncRecord, this.parentScope);
+                    let row = {
+                        ncSupplier: this.ncRecord.ncSupplier,
+                        siteCode:   this.ncRecord.siteCode,
+                        ncNumber: this.ncRecord.ncnumber,
+                        ncType: this.ncRecord.ncType,
+                        ncStatus:   this.ncRecord.ncStatus,
+                        ncPartNumber:   this.ncRecord.ncPn,
+                        ncDateCreated: this.ncRecord.ncDateCreat,
+                        ncDateClosed: this.ncRecord.ncDateCls,
+                        ncSummary: this.ncRecord.ncSummary,
+                        ncPo: this.ncRecord.ncPo,
+                        ncLn: this.ncRecord.ncLn,
+                        releaseNum: this.ncRecord.releaseNum,
+                        isNcViewOnly: true
+                    }
+
+                   
+                    this.domain.setNcList([]);
+                    this.domain.currentGridResults = []
+                    this.domain.currentNcRecordIndex = 0; 
+                    this.domain.setSelectedListRow(row);
+                    this.initUISortingOptions();
+                    this.loadNcIdentificationData();
+                }});
+        }
+        else{
+            this.ncIdentificationData = this.domain.getNcData();
+            this.ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
+            this.initUISortingOptions();
+            this.loadNcIdentificationData();
+        }
     }
 
      /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -1254,7 +1299,9 @@ class NcIdentificationController extends NonconformanceController {
 
     loadNcIdentificationData() {
         this.bindDataToScreen();
-        super.lockNc(this.ncRecord.ncsn);
+        if(this.ncRecord && this.ncRecord.ncsn >0){
+            super.lockNc(this.ncRecord.ncsn);
+        }
     }
 
      /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */

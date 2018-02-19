@@ -556,8 +556,8 @@ class AuditProcessController extends ComponentController {
         if(!this.sequenceNumber){
             $log.info("Select Audit before continue.");
             isValid= false
-            this.warningMessage = "Select Audit before continue.";
-            angular.element('#warningMess').modal('show');
+            // this.warningMessage = "Select Audit before continue.";
+            // angular.element('#warningMess').modal('show');
         }
         return isValid;
     }

@@ -19,6 +19,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.stateParams = $stateParams;
         this.location =  $location;
         this.caIdentificationService = caIdentificationService;
+        this.casn = $stateParams.casn
         this.isFromCaUIConfig = false;
         this.isCaViewOnly = false;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -60,8 +61,6 @@ class CaIdentificationController extends CorrectiveActionController {
         });
        
         this.activate();
-        this.initUISortingOptions();
-        this.loadCAIdentificationData();
 
     }
     
@@ -71,9 +70,45 @@ class CaIdentificationController extends CorrectiveActionController {
         this.loadDataBasedOnPreviousState()
         this.lookUp = {};
         this.caRecord = {};
-        this.caIdentificationData = this.domain.getDomainData();
-        this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caIdentificationData.caPwadmin;
-        this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
+        if(this.casn){
+            let params = {
+                casn: this.casn,
+                businessUnit: this.userData.businessUnit,
+                loginId: this.userData.loginId,
+                isCaViewOnly: true,
+            }
+            this.caIdentificationService.getCaData(params)
+             .then(data => {
+                if (data.message && data.messageType === 'ERROR') {                    
+                    this.$state.go('error', { data: data.message }); 
+                }else{
+                    if(data){
+                        this.domain.setDomainData(data);
+                        this.caIdentificationData = (data);
+
+                        this.caRecord = this.caIdentificationData.caResults;
+                        super.setHeaderInfo(this.caRecord, this.parentScope);
+
+                        this.domain.setCaGridList([]);
+                        this.domain.currentCaRecordIndex = 0; 
+                        this.domain.setSelectedListRow(this.caRecord)
+                        this.domain.currentGridResults = [];
+
+                        
+                        this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caIdentificationData.caPwadmin;
+                        this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
+                        this.initUISortingOptions();
+                        this.loadCAIdentificationData();
+                    }
+                }});
+        }else{
+            this.caIdentificationData = this.domain.getDomainData();
+            this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caIdentificationData.caPwadmin;
+            this.caType = this.caIdentificationData.caTypes? this.caIdentificationData.caTypes: this.domain.getCaType();
+            this.initUISortingOptions();
+            this.loadCAIdentificationData();
+        }
+        
     }
 
     loadDataBasedOnPreviousState(){
@@ -560,7 +595,9 @@ class CaIdentificationController extends CorrectiveActionController {
 
     loadCAIdentificationData() {   
         this.bindDataToScreen();
-        super.lockCa(this.caRecord.casn);             
+        if(this.caRecord && this.caRecord.casn > 0) {
+            super.lockCa(this.caRecord.casn);   
+        }          
     }
 
     processIdentification( path ) {
@@ -1038,7 +1075,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let caType = this.caRecord.caType
+        let caType = this.caType.type
 
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let quantityView = this.getViewWithoutDataSources(this.quantityView);

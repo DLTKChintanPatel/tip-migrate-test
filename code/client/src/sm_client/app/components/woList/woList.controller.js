@@ -492,6 +492,7 @@ class WoListController extends ComponentController {
                 type: chartDetails.chartType || "bar",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
+                color: "#00ced1"
                 // label: {
                 //     visible: true,
                 //     format: {
@@ -528,7 +529,7 @@ class WoListController extends ComponentController {
                 },
             },
             title: chartDetails.chartName || "CHART",
-            palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],
+            //palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],
             // palette: "soft",
             legend: {
                 verticalAlignment: "bottom",
@@ -558,8 +559,11 @@ class WoListController extends ComponentController {
                         self.drilldownTable.headerFieldNames = data.headers;
                         self.drilldownTable.headerDisplayKeys = data.displayKeys;
                         self.drilldownTable.tableRecords = data.data;
+                        if (data.queryData) {
+                            let queryObj = JSON.parse(data.queryData);
+                            self.drilldownTable.executeBusinessUnit = queryObj.executeBusinessUnit;                            
+                        }
                         self.sortDrillDownTable(0);
-
                         angular.element('#DrillDownModal').modal('show');
                         var chart = $("#drillDownMiniChart").dxChart("instance");
                         var miniChartOptions = self.getBarChartOptions(self.lastClickedChart);

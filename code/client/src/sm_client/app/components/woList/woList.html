@@ -115,8 +115,13 @@
             <!-- <div class="modal-header">
                 <h5 class="modal-title">{{ vm.vari[0].REMOVE_CHART_TITLE }}</h5>
             </div> -->
+            <br/> <b> NOTE: </b>The results below are based on most recent datapoint.<br/>
             <div class="modal-body">
                 <div id="drillDownMiniChart" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(vm.lastClickedChart);"></div>
+                <br/>
+                <div class="col-sm-5 col-xs-5">
+                    <label for="businessUnit">{{vm.vari[0].BUSINESS_UNIT}} :</label>{{vm.drilldownTable.executeBusinessUnit}}
+                </div>
                 <div class="wrap">
                         <table class="head">
                             <tr>

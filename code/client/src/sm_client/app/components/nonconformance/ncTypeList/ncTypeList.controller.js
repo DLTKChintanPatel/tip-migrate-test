@@ -28,7 +28,7 @@ class NcTypeListController extends NonconformanceController {
                     this.$state.go('error', { data: data.message });                    
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
-                    angular.element('#NcTypeSelect').modal('show');
+                    // angular.element('#NcTypeSelect').modal('show');
                 }
                 
             });

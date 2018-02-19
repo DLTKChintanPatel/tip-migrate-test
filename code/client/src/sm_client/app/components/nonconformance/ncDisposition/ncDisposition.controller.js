@@ -204,16 +204,19 @@ class ncDispositionController extends NonconformanceController {
     }
 
     makeScreenReadOnly(){
-        for(let i=0;i<this.generalView.length;i++){
-            this.generalView[i].isReadOnly = true;
+        if(this.domain.getIsStateFromNcUIConfig() == false){
+            for(let i=0;i<this.generalView.length;i++){
+                this.generalView[i].isReadOnly = true;
+            }
+            for(let i =0;i<this.NCDrawerView.length;i++){
+                this.NCDrawerView[i].isReadOnly = true;
+            }
+            this.lookUpUIElementById['lineQty'].isReadOnly = true
+            this.standardView[0].isReadOnly = true;
+            // this.dispositionAttachSettings.isViewOnly = true;
+            // this.dispositionAttachSettings.isViewOnly = true;
         }
-        for(let i =0;i<this.NCDrawerView.length;i++){
-            this.NCDrawerView[i].isReadOnly = true;
-        }
-        this.lookUpUIElementById['lineQty'].isReadOnly = true
-        this.standardView[0].isReadOnly = true;
-        // this.dispositionAttachSettings.isViewOnly = true;
-        // this.dispositionAttachSettings.isViewOnly = true;
+
     }
 
     makeScreenEditable(){
@@ -424,7 +427,9 @@ class ncDispositionController extends NonconformanceController {
 
     loadNCDispositionData() {
         this.bindDataToScreen();
-        super.lockNc(this.ncRecord.ncsn);
+        if(this.ncRecord && this.ncRecord.ncsn >0){
+            super.lockNc(this.ncRecord.ncsn);
+        }
     }
 
      /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
