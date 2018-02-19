@@ -447,9 +447,11 @@ class CorrectiveActionController extends ComponentController{
 
     validateRequestData() {
         let isValid = true;
-        if(!this.canumber){
+        if(!this.canumber || !this.userData.businessUnit){
             $log.info("Select Corrective Action before continue.");
             isValid= false
+            this.warningMessage = "Select Corrective Action before continue.";
+            angular.element('#warningMess').modal('show');
         }
         //Todo
         return isValid;

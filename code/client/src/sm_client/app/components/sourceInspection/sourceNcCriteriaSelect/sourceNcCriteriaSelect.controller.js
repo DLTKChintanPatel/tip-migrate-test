@@ -555,6 +555,7 @@ class SourceNcCriteriaSelectController extends SourceInspectionController {
             this.ncRecord.ncPo = this.entryStateParams.siRecordData.poNumber;
             this.ncRecord.ncLn = this.entryStateParams.siRecordData.lineNumber;
             this.ncRecord.ncSupplier = this.entryStateParams.siRecordData.supplier;
+            this.ncRecord.supplier = this.entryStateParams.siRecordData.supplier;
             this.ncRecord.ncReleaseNum =  this.entryStateParams.siRecordData.releaseNumber;
             this.ncRecord.businessUnit = this.userData.businessUnit;
             this.ncRecord.ncType = this.domain.getNcType().typeCode;

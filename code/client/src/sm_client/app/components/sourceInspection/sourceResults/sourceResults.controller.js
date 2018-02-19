@@ -12,7 +12,9 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
 class SourceResultsController extends SourceInspectionController {
     constructor(sourceResultsService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sourceResults', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
-
+        this.state = $state;
+        this.stateName = $state.current.name;
+        self = this;
         this.sourceResultsService = sourceResultsService;
         this.fromState = this.$state.previousState.url;
         if(this.fromState == "/ncdiscrepancy"){
@@ -198,6 +200,10 @@ class SourceResultsController extends SourceInspectionController {
             }
         }
         this.MAX_MEASUREMENT = 9999999;  //number(13,6)
+        $scope.$on('SI_RECORD_CHANGED', function(event,arg){
+            self.$state.go(self.stateName, {}, {reload: self.stateName});
+            self.activate();
+         });
 
         this.activate();
     }

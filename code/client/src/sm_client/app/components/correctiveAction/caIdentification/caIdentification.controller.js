@@ -600,37 +600,37 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             }
 
-            this.caRecord.factoryList = [];
-            if(this.caIdentificationData.caTypes.useCaTypeToFactory == "T"){
-                this.caRecord.factoryList = this.caIdentificationData.factoryCodes;
-
-
-                let params = {
-                    caType: this.caIdentificationData.caTypes.type,
-                    loginId: this.userData.loginId,
-                    businessUnit: this.userData.businessUnit,
-                }
-                this.caIdentificationService.getCaFactoryCodes(params)
-                .then(data => {
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
-                        } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.caRecord.factoryList = data.factoryCodes;
-                    }
-                });
-
-            }
-
-
+            this.updateFactoryList();
             this.updateSiteCode();
             this.updateLocationCode();
         }
+    }
+
+    updateFactoryList() {
+        this.caRecord.factoryList = [];
+        
+        let params = {
+            caType: this.caType.type,
+            caTypeRev: this.caType.typeRev,
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+        }
+        this.caIdentificationService.getCaFactoryCodes(params)
+        .then(data => {
+            let message = data.message;
+            if (message) {
+                if (message.indexOf("exception") >= 0) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.vari[0][message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.caRecord.factoryList = data.factoryCodes;
+            }
+        });
+
+           
     }
 
     updateReleaseNum() {
@@ -747,6 +747,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.caType = this.caRecord.caType? this.caRecord.caType : this.caIdentificationData.caTypes.type;
             this.caRecord.typeRev = this.caRecord.typeRev? this.caRecord.typeRev : this.caIdentificationData.caTypes.typeRev;
             let coRecordParams = angular.copy(this.caRecord);
+            var siteCodeList = this.caRecord.siteCodeList;
+            var locationCodeList = this.caRecord.locationCodeList;
             if(coRecordParams.dateIdentified){
                 coRecordParams.dateIdentified = this.dateToFrmtDate(coRecordParams.dateIdentified);
             }else{
@@ -782,6 +784,8 @@ class CaIdentificationController extends CorrectiveActionController {
                             if(this.caRecord.casn){
                                 this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
                                 super.setHeaderInfo(this.caRecord, this.parentScope);
+                                this.caRecord.siteCodeList = siteCodeList;
+                                this.caRecord.locationCodeList = locationCodeList;
                                 this.caIdentificationData.caProcessCodes = data.caProcessCodes;
                                 this.caIdentificationData.caDefectLocation = data.caDefectLocation;
                                 this.caIdentificationData.caCode = data.caCode;
@@ -794,6 +798,8 @@ class CaIdentificationController extends CorrectiveActionController {
                             }else{
                                 this.caRecord = this.caIdentificationData.caResults = angular.copy(data.caRecord);
                                 super.setHeaderInfo(this.caRecord, this.parentScope);
+                                this.caRecord.siteCodeList = siteCodeList;
+                                this.caRecord.locationCodeList = locationCodeList;
                                 this.caIdentificationData.caProcessCodes = data.caProcessCodes;
                                 this.caIdentificationData.caDefectLocation = data.caDefectLocation;
                                 this.caIdentificationData.caCode = data.caCode;
