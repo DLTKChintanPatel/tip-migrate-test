@@ -1526,7 +1526,7 @@ class AuditIdentificationController extends AuditProcessController {
             let duplicateGroup = ""
             parentLoop: for(let j=0;j<selectedRows.length;j++){
             childLoop:      for(let i=0;i<this.processCodeListData.length; i++){
-                        if(selectedRows[j].processCode == this.partGroupListData[i].processCode){
+                        if(selectedRows[j].processCode == this.processCodeListData[i].processCode){
                             isProcessCodeExist = true
                             duplicateGroup = selectedRows[j].processCode
                             break parentLoop;
