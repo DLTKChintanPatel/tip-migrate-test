@@ -375,7 +375,8 @@ public class SupplierPerformanceBlendService {
             poDelPc.calculateResultOutstanding();
             
             poDel.setWeightPieces(srSetup.getPoLineDeliveryWeightOverall());
-            poDel.calculate(poDelPc.getResultOutstanding());
+            poDel.calculate(poDelPc.getResultOnTime(), poDelPc.getQtyOrdered());
+            //poDel.calculate(poDelPc.getResultOutstanding());
         }
     }
 

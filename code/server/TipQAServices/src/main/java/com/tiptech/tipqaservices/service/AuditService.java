@@ -266,7 +266,13 @@ public class AuditService {
         memoRequestDTO.setMtsn(objCommentMtsn);
         MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
         response.setObjCommentText(memoResponse.getText());
-        AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), businessUnits);
+        AmType amTypeRecord = new AmType();
+        if(req.getAuditTypeCode() != null){
+            amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), businessUnits);
+        }else{
+            amTypeRecord  = auditDAO.getAmType(mainRecord.getAuditType(), mainRecord.getAuditTypeRev(), businessUnits);
+        }
+        
         if (amTypeRecord != null) {
             response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
             response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));

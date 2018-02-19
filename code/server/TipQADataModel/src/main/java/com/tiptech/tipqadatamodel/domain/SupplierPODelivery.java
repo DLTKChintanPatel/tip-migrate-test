@@ -219,7 +219,7 @@ public class SupplierPODelivery {
                     onTimeQty = onTimeQty.subtract(qtyLate);
                 }
                 if ((qtyOrdered.compareTo(BigDecimal.ZERO) > 0) && (onTimeQty.compareTo(BigDecimal.ZERO) > 0) ) {
-                    result = (onTimeQty.divide(qtyOrdered, 2, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
+                    result = (onTimeQty.divide(qtyOrdered, 4, BigDecimal.ROUND_HALF_UP)).multiply(BigDecimal.valueOf(100L));
                 }
             }    
         }
