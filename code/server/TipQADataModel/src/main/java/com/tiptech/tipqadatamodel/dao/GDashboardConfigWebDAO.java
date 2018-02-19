@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -208,7 +207,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         queryMap.put("columnList", query.getColumnList());
         queryMap.put("aggregateFunction", query.getAggregateFunction());
         queryMap.put("aggregateColumn", query.getAggregateColumn());
-
+        queryMap.put("executeBusinessUnit", query.getBusinessUnit());
         try {
             gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
                     .createClob( new ObjectMapper().writeValueAsString(queryMap)));
@@ -256,7 +255,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         queryMap.put("columnList", query.getColumnList());
         queryMap.put("aggregateFunction", query.getAggregateFunction());
         queryMap.put("aggregateColumn", query.getAggregateColumn());
-
+        queryMap.put("executeBusinessUnit", query.getBusinessUnit());
         try {
             gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
                     .createClob(new ObjectMapper().writeValueAsString(queryMap)));

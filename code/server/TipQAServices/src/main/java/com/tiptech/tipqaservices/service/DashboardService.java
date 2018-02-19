@@ -375,6 +375,7 @@ public class DashboardService {
                 dashboardResponseDTO.setConditions(queryObj.getConditions());
                 dashboardResponseDTO.setAggregateColumn(queryObj.getAggregateColumn());
                 dashboardResponseDTO.setAggregateFunction(queryObj.getAggregateFunction());
+                dashboardResponseDTO.setExecuteBusinessUnit(queryObj.getExecuteBusinessUnit());
             } catch (Exception e) {
                 LOGGER.info("Error reading query", e);
             }
@@ -430,6 +431,11 @@ public class DashboardService {
                     }
                 }
             }
+            
+            GDashboardConfigWeb gDashboardConfigWeb = gDashboardConfigWebDAO.getDashboardQuery(record.getItemId());
+            Clob queryClob = gDashboardConfigWeb.getQuery();
+            String query = queryClob.getSubString(1, (int) queryClob.length());
+            response.setQueryData(query);
             response.setData(entries);
             response.setHeaders(displayKeys);
             response.setDisplayKeys(drillDownDataInfo.getColumnList());
