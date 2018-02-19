@@ -13,7 +13,12 @@ class ncDiscrepancyController extends NonconformanceController {
         this.name = 'ncDiscrepancy';
         this.domain = nonconformancedomain;
         this.ncDiscrepancyService = ncDiscrepancyService;
-        this.siState = this.$state.previousState.name;
+        if(this.domain.getSiStateData()){
+            this.siState =this.domain.getSiStateData();
+        }else{
+            this.siState = this.$state.previousState.name;
+        }
+        
         if ( this.fromState == "/nclist" ) {
             this.directLoad = true;
             this.loadData(this);
@@ -34,6 +39,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.isNcViewOnly = false;
         this.taskPlanEnable = true;
         this.taskPlanHide = false;
+        this.processClick = false;
         this.isProcessVisible = true;
         this.isFromNcUIConfig = false;
         this.creatingNC = false;
@@ -42,7 +48,10 @@ class ncDiscrepancyController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData = [];
         if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
-            this.domain.setNcData(this.dataService.getNcData());
+            this.domain.setNcData(this.dataService.getNcData());    
+            this.domain.setSiStateData(this.siState);
+            this.domain.setSelectedListRow(this.dataService.getNcData().ncRecord);
+            this.domain.selectedListRow.isNcViewOnly = false;
             this.tempShow = true;    
         }
         if ( !this.directLoad) {
@@ -874,6 +883,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
 
     process(){
+        this.processClick = true;
         this.saveData().then(data =>{
             // this.loadMemoTextForLetter().then(data =>{
                 this.validateNclinesData();
@@ -1057,7 +1067,9 @@ class ncDiscrepancyController extends NonconformanceController {
                             this.ncDiscrepancyData.nclines = data.ncLineList;
                             this.ncLineItem = this.getNCLine(this.getLetterFromNumber(this.scope.currentNumber));
                             this.updateViews();
-                            this.checkFromState();
+                            if(!this.processClick){
+                                this.checkFromState();
+                            }       
                         }
                     });
             }

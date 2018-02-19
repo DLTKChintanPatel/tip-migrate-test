@@ -12,6 +12,8 @@ class ncDispositionController extends NonconformanceController {
         super('ncDisposition', dataService, nonconformancedomain,ncDispositionService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.stateName = $state.current.name;
         this.name = 'ncDisposition'
+        this.siState =this.domain.getSiStateData();
+        this.processClick = false;
         this.ncDispositionService = ncDispositionService;
         this.lookUp = {};
         this.fromState = this.$state.previousState.url;
@@ -553,6 +555,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     process(){
+        this.processClick = true;
         this.saveData().then(data =>{
             // this.loadMemoTextForLetter().then(data =>{
                 this.validateNclinesData();
@@ -766,9 +769,18 @@ class ncDispositionController extends NonconformanceController {
                         this.ncData.nclinesD = data.ncLineDList;
                         this.ncLineItem = this.getNCLine(this.ncLineItem.letterAndLine);
                         this.domain.setNcData(this.ncData);
-                        this.updateViews();
+                        if(!this.processClick){
+                            this.checkFromState();
+                        }  
+                        this.updateViews();     
                     }
                 });
+        }
+    }
+
+    checkFromState(){
+        if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
+            this.$state.go('app.sourceinspection.sourceresults');
         }
     }
 
