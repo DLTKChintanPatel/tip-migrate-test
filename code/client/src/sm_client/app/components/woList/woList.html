@@ -117,34 +117,37 @@
             </div> -->
             <div class="modal-body">
                 <div id="drillDownMiniChart" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(vm.lastClickedChart);"></div>
-                <table id="drilldownTable">
-                    <thead>
-                        <tr>
-                            <th
-                                ng-repeat="header in vm.drilldownTable.headerFieldNames"
-                                ng-click="vm.sortDrillDownTable($index);">
-                                {{ vm.vari[0][header] || header }}&nbsp;&nbsp;
-                                <i
-                                class="make-invisible"
-                                ng-class="{
-                                    'fa fa-sort-asc': vm.drilldownTable.currentSortOrder === 'asc',
-                                    'fa fa-sort-desc': vm.drilldownTable.currentSortOrder === 'desc',
-                                    'make-visible': vm.drilldownTable.currentSortColumn === vm.drilldownTable.headerFieldNames[$index] }">
-                                </i>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr ng-repeat = "record in vm.drilldownTable.tableRecords">
-                            <td ng-repeat="(key, value) in record">
-                                {{ value }}
-                             </td>
-                         </tr>
-                    </tbody>
-                 </table>
+                <div class="wrap">
+                        <table class="head">
+                            <tr>
+                                <th
+                                    ng-repeat="header in vm.drilldownTable.headerFieldNames"
+                                    ng-click="vm.sortDrillDownTable($index);">
+                                    {{ vm.vari[0][header] || header }}&nbsp;&nbsp;
+                                    <i
+                                    class="make-invisible"
+                                    ng-class="{
+                                        'fa fa-sort-asc': vm.drilldownTable.currentSortOrder === 'asc',
+                                        'fa fa-sort-desc': vm.drilldownTable.currentSortOrder === 'desc',
+                                        'make-visible': vm.drilldownTable.currentSortColumn === vm.drilldownTable.headerFieldNames[$index] }">
+                                    </i>
+                                </th>
+                            </tr>
+                        </table>
+                        <div class="inner_table">
+                            <table>
+                                <tr ng-repeat = "record in vm.drilldownTable.tableRecords">
+                                    <td ng-repeat="(key, value) in record">
+                                        {{ value }}
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CLOSE}}</button>
             </div>
         </div>
     </div>

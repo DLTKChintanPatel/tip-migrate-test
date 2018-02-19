@@ -3430,53 +3430,22 @@ a.refresh-chart-control {
   font-size: 13px !important;
 }
 
-#drilldownTable {
-  border-collapse: collapse;
+.tip-html-table thead {
+  display: table-header-group;
+}
+
+.wrap {
   width: 100%;
-  user-select: none !important;
+}
 
-  thead, tbody {
-    display: block;
+.wrap table {
+  width: 100%;
+  table-layout: fixed;
+}
 
-    th:first-child, td:first-child {
-      width: 400px;
-    }
-
-    th:last-child, td:last-child {
-      width: 100px;
-    }
-  }
-
-  tbody {
-    height: 210px;
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    tr {
-      &:nth-child(even) {
-        background-color: #f2f2f2;
-      }
-  
-      &:hover {
-        background-color: #307abb;
-        color: white;
-      }
-  
-      /* &:first-child:hover {
-        background-color: transparent !important;
-        color: #333;
-      } */
-    }
-
-    tr:first-child {
-      td {
-        border-top: none;
-      }
-    }
-  }
-
+.wrap {
   td, th {
-    border: 1px solid #ddd;
+    // border: 1px solid #ddd;
     padding: 8px;
   }
 
@@ -3484,6 +3453,35 @@ a.refresh-chart-control {
     padding-top: 12px;
     padding-bottom: 12px;
     text-align: left;
+  }
+}
+
+.inner_table {
+  height: 230px;
+  overflow-y: auto;
+  border-collapse: collapse;
+  user-select: none !important;
+
+  tr {
+    &:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    &:hover {
+      background-color: #307abb;
+      color: white;
+    }
+  }
+
+  tr:first-child {
+    td {
+      border-top: none;
+    }
+  }
+
+  td, th {
+    border: 1px solid #ddd;
+    padding: 8px;
   }
 }
 

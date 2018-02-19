@@ -167,6 +167,9 @@ class DataManagerController extends ComponentController {
         gridConfig['filterRow']= {
             visible: true
         };
+        gridConfig['paging']= {
+            pageSize: 15
+        };
         gridConfig['toolbarOptions'] = {};
         gridConfig['onCellClick'] = function (clickedCell) {
             if (typeof clickedCell.data === "undefined" || (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit")) {

@@ -17,8 +17,7 @@ class DataManagerService {
                 allowFiltering: false,
                 allowSorting: true,
                 caption: lang.STATUS,
-                visible: false,
-                sortOrder: 'desc'
+                visible: true
             },
             {
                 dataField: "actionEdit",
