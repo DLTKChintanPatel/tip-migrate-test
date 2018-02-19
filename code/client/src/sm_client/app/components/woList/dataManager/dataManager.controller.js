@@ -244,6 +244,7 @@ class DataManagerController extends ComponentController {
                         self.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
                         // var selectedColumns = recordDetails.columnList;
                         self.addDataSet.aggregateFunction = recordDetails.aggregateFunction;
+                        self.addDataSet.executeBusinessUnit = recordDetails.executeBusinessUnit;
                         self.addDataSet.aggregateColumn = parseInt(recordDetails.aggregateColumn);
                         self.addAggregateColumns();
                         self.onChangeOfAggregateFunction();
@@ -517,6 +518,9 @@ class DataManagerController extends ComponentController {
             dataToBeSaved['gDashboardConfigWebPk'] =  this.lastClickedCell.data.gDashboardConfigWebPk;
             dataToBeSaved['queryId'] =  this.lastClickedCell.data.itemId;
             methodToBeCalled = 'updateQuery';
+            dataToBeSaved["businessUnit"] = this.addDataSet.executeBusinessUnit;
+        }else{
+            dataToBeSaved["businessUnit"] = this.userData.businessUnit;
         }
 
         this
