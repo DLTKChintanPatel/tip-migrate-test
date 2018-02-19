@@ -1677,6 +1677,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.amRecord.revision = rec.revision;
         this.amRecord.assignedTo = rec.assignedTo;
         this.amRecord.assignedToName = rec.assignedToName;
+        this.setHeaderInfo(this.amRecord, this.parentScope)
     }
 
     isNullOrEmpty(field){
