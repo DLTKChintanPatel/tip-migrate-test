@@ -559,8 +559,11 @@ class WoListController extends ComponentController {
                         self.drilldownTable.headerFieldNames = data.headers;
                         self.drilldownTable.headerDisplayKeys = data.displayKeys;
                         self.drilldownTable.tableRecords = data.data;
+                        if (data.queryData) {
+                            let queryObj = JSON.parse(data.queryData);
+                            self.drilldownTable.executeBusinessUnit = queryObj.executeBusinessUnit;                            
+                        }
                         self.sortDrillDownTable(0);
-
                         angular.element('#DrillDownModal').modal('show');
                         var chart = $("#drillDownMiniChart").dxChart("instance");
                         var miniChartOptions = self.getBarChartOptions(self.lastClickedChart);

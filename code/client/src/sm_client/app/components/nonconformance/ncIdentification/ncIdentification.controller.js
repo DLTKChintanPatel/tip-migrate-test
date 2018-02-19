@@ -1299,7 +1299,9 @@ class NcIdentificationController extends NonconformanceController {
 
     loadNcIdentificationData() {
         this.bindDataToScreen();
-        super.lockNc(this.ncRecord.ncsn);
+        if(this.ncRecord && this.ncRecord.ncsn >0){
+            super.lockNc(this.ncRecord.ncsn);
+        }
     }
 
      /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */

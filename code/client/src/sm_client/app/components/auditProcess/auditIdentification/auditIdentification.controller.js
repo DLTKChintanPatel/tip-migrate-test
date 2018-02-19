@@ -204,8 +204,8 @@ class AuditIdentificationController extends AuditProcessController {
                 //  console.log('After: ' + logEntry);
             }
         }
-		//Disable drag and drop when accessType is 'N' or 'V'
-        if(!this.userData.menuAccessMap.AMfrmAmType472 || this.userData.menuAccessMap.AMfrmAmType472.accessType == 'V'){
+		//Disable drag and drop when user not webAdmin
+        if(!this.userData.isWebAdmin){
             this.sortableOptionsAdminDrawer = {
                 disabled : true
             }

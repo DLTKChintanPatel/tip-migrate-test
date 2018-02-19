@@ -287,7 +287,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
         loadNcDomainData() {
             this.bindDataToScreen();
-            super.lockNc(this.ncRecord.ncsn);
+            if(this.ncRecord && this.ncRecord.ncsn >0){
+                super.lockNc(this.ncRecord.ncsn);
+            }
         }
 
         //  /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
