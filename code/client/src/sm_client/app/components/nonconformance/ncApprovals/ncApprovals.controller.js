@@ -12,6 +12,8 @@ class NcApprovalsController extends NonconformanceController {
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.ncApprovalsService = ncApprovalsService;
+        this.siState =this.domain.getSiStateData();
+        this.processClick = false;
         this.ncApprovalsGridContainer = 'ncApprovalsGridContainer';
         this.ncApprovalsGridData = [];
         this.curruntRevision = "";
@@ -92,6 +94,10 @@ class NcApprovalsController extends NonconformanceController {
             self.$state.go(self.stateName, {}, {reload: self.stateName});
             self.activate();
          });
+        
+         $scope.$on('NC_RECORD_SAVE', function(event,arg){
+            self.saveData();
+        });
 
     }
 
@@ -740,6 +746,16 @@ class NcApprovalsController extends NonconformanceController {
        this.ncRecord.nonconformPk = ncRecord.nonconformPk
        super.setHeaderInfo(this.ncRecord, this.parentScope);
    }
+
+   saveData(){
+        this.checkFromState();
+   }
+
+   checkFromState(){
+        if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
+            this.$state.go('app.sourceinspection.sourceresults');
+        }
+    }
 
 }
 export default NcApprovalsController;

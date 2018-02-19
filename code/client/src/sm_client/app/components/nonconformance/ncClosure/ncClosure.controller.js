@@ -9,6 +9,8 @@ class ncClosureController extends NonconformanceController {
     constructor(ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout) {
         super('ncClosure', dataService, nonconformancedomain,ncClosureService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.stateName = $state.current.name;
+        this.siState = this.domain.getSiStateData();
+        this.processClick = false;
         this.name = 'ncClosure'
         this.ncClosureService = ncClosureService;
         this.lookUp = {};
@@ -17,6 +19,7 @@ class ncClosureController extends NonconformanceController {
             this.directLoad = true;
             this.loadData(this);
         }
+        this.siState =this.domain.getSiStateData();
         this.parentScope = $scope.$parent.$parent.vm;
         this.standardDispoGridContainer = 'standardDispoGridContainer'
         this.serialAssignGridContainer = 'serialAssignGridContainer';
@@ -305,7 +308,9 @@ class ncClosureController extends NonconformanceController {
 
     loadNCClosureData() {
         this.bindDataToScreen();
-        super.lockNc(this.ncRecord.ncsn);
+        if(this.ncRecord && this.ncRecord.ncsn >0){
+            super.lockNc(this.ncRecord.ncsn);
+        }
     }
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
@@ -367,6 +372,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     process() {
+        this.processClick = true;
         this.saveData().then(data => {
             this.validateNclinesData();
         });
@@ -424,9 +430,18 @@ class ncClosureController extends NonconformanceController {
                         this.ncLineItem = this.getNCLine(this.ncLineItem.letterAndLine);
                         this.ncLineItem.lineQty = this.getLineQtyFromNclineD(this.ncLineItem.letterAndLine);
                         this.domain.setNcData(this.ncData);
+                        if(!this.processClick){
+                            this.checkFromState();
+                        }  
                         this.updateViews();
                     }
                 });
+        }
+    }
+
+    checkFromState(){
+        if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
+            this.$state.go('app.sourceinspection.sourceresults');
         }
     }
 
@@ -524,6 +539,9 @@ class ncClosureController extends NonconformanceController {
     changeState() {
         if (this.ncRecord.ncStatus == 'CLS') {
             this.$state.go('app.nonconformance.ncclosure', {}, { reload: true });
+            if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
+                this.$state.go('app.sourceinspection.sourceresults');
+            }
         }
     }
 
@@ -757,7 +775,7 @@ class ncClosureController extends NonconformanceController {
             this.assingViewDataSources(this.generalView, this.standardView, this.NCDrawerView);
             let combinedArrayOfAllSection = [this.generalView, this.standardView, this.NCDrawerView];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            if (this.isNullOrEmpty(this.ncData.nclinesD)) {
+            if (this.isNullOrEmpty(this.ncData.nclinesD) && (this.domain.getIsStateFromNcUIConfig() == false)) {
                 this.setScreenViewOnly();
                 this.isFirstLoad = true;
             }

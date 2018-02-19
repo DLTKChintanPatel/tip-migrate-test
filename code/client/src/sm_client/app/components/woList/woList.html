@@ -115,8 +115,13 @@
             <!-- <div class="modal-header">
                 <h5 class="modal-title">{{ vm.vari[0].REMOVE_CHART_TITLE }}</h5>
             </div> -->
+            <br/> <b> NOTE: </b>The results below are based on most recent datapoint.<br/>
             <div class="modal-body">
                 <div id="drillDownMiniChart" class="pointer-on-bars" dx-chart="vm.getBarChartOptions(vm.lastClickedChart);"></div>
+                <br/>
+                <div class="col-sm-5 col-xs-5">
+                    <label for="businessUnit">{{vm.vari[0].BUSINESS_UNIT}} :</label>{{vm.drilldownTable.executeBusinessUnit}}
+                </div>
                 <div class="wrap">
                         <table class="head">
                             <tr>
@@ -136,7 +141,7 @@
                         </table>
                         <div class="inner_table">
                             <table>
-                                <tr ng-repeat = "record in vm.drilldownTable.tableRecords">
+                                <tr ng-repeat = "record in vm.drilldownTable.tableRecords" ng-click="vm.drilldownToModule(record, vm.drilldownTable)">
                                     <td ng-repeat="(key, value) in record">
                                         {{ value }}
                                     </td>
@@ -148,6 +153,19 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CLOSE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Documents warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>

@@ -112,6 +112,9 @@ class CaListController extends CorrectiveActionController {
             'editing.allowDeleting': false, 
             'editing.allowAdding': false, 
         }
+        gridConfig['paging'] = {
+            pageSize: 10
+        }
         gridConfig['onContentReady'] = (e) => {    
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.caListGridContainer);

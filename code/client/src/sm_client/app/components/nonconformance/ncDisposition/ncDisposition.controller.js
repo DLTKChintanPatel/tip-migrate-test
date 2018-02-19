@@ -12,6 +12,8 @@ class ncDispositionController extends NonconformanceController {
         super('ncDisposition', dataService, nonconformancedomain,ncDispositionService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.stateName = $state.current.name;
         this.name = 'ncDisposition'
+        this.siState =this.domain.getSiStateData();
+        this.processClick = false;
         this.ncDispositionService = ncDispositionService;
         this.lookUp = {};
         this.fromState = this.$state.previousState.url;
@@ -202,16 +204,19 @@ class ncDispositionController extends NonconformanceController {
     }
 
     makeScreenReadOnly(){
-        for(let i=0;i<this.generalView.length;i++){
-            this.generalView[i].isReadOnly = true;
+        if(this.domain.getIsStateFromNcUIConfig() == false){
+            for(let i=0;i<this.generalView.length;i++){
+                this.generalView[i].isReadOnly = true;
+            }
+            for(let i =0;i<this.NCDrawerView.length;i++){
+                this.NCDrawerView[i].isReadOnly = true;
+            }
+            this.lookUpUIElementById['lineQty'].isReadOnly = true
+            this.standardView[0].isReadOnly = true;
+            // this.dispositionAttachSettings.isViewOnly = true;
+            // this.dispositionAttachSettings.isViewOnly = true;
         }
-        for(let i =0;i<this.NCDrawerView.length;i++){
-            this.NCDrawerView[i].isReadOnly = true;
-        }
-        this.lookUpUIElementById['lineQty'].isReadOnly = true
-        this.standardView[0].isReadOnly = true;
-        // this.dispositionAttachSettings.isViewOnly = true;
-        // this.dispositionAttachSettings.isViewOnly = true;
+
     }
 
     makeScreenEditable(){
@@ -422,7 +427,9 @@ class ncDispositionController extends NonconformanceController {
 
     loadNCDispositionData() {
         this.bindDataToScreen();
-        super.lockNc(this.ncRecord.ncsn);
+        if(this.ncRecord && this.ncRecord.ncsn >0){
+            super.lockNc(this.ncRecord.ncsn);
+        }
     }
 
      /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
@@ -553,6 +560,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     process(){
+        this.processClick = true;
         this.saveData().then(data =>{
             // this.loadMemoTextForLetter().then(data =>{
                 this.validateNclinesData();
@@ -766,9 +774,18 @@ class ncDispositionController extends NonconformanceController {
                         this.ncData.nclinesD = data.ncLineDList;
                         this.ncLineItem = this.getNCLine(this.ncLineItem.letterAndLine);
                         this.domain.setNcData(this.ncData);
-                        this.updateViews();
+                        if(!this.processClick){
+                            this.checkFromState();
+                        }  
+                        this.updateViews();     
                     }
                 });
+        }
+    }
+
+    checkFromState(){
+        if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
+            this.$state.go('app.sourceinspection.sourceresults');
         }
     }
 

@@ -117,9 +117,11 @@ class AuditProcessController extends ComponentController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.warningMessage = data.message
+                    angular.element("#generalWarningModal").modal("show")
                 } else {
                     this.reloadList(data);
+                    angular.element('#audits').trigger('click');
                 }
 
             });
@@ -556,8 +558,8 @@ class AuditProcessController extends ComponentController {
         if(!this.sequenceNumber){
             $log.info("Select Audit before continue.");
             isValid= false
-            this.warningMessage = "Select Audit before continue.";
-            angular.element('#warningMess').modal('show');
+            // this.warningMessage = "Select Audit before continue.";
+            // angular.element('#warningMess').modal('show');
         }
         return isValid;
     }

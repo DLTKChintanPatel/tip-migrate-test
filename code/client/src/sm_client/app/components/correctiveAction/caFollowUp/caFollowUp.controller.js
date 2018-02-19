@@ -638,7 +638,7 @@ class CaFollowUpController extends CorrectiveActionController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let caType = this.caRecord.caType
+        let caType = this.caType.type
 
         let followUpView = this.getViewWithoutDataSources(this.followUpView);
         let reinspectionResultView = this.getViewWithoutDataSources(this.reinspectionResultView);

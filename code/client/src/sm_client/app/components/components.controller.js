@@ -705,6 +705,16 @@ class ComponentController {
         }
     }
 
+    isNullOrEmpty(field){
+        if(!field){
+            if(field == 0){
+                return false;
+            }
+            return true;
+        }
+        return false
+    }
+
 }
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;

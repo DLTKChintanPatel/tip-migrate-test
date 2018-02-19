@@ -115,6 +115,18 @@ class AuditResultController extends AuditProcessController {
             }
         }
 
+        if(this.userData.isWebAdmin == false){
+            this.sortableObptions = {
+                disabled : true
+            }
+            this.sortableObptions2 = {
+                disabled : true
+            }
+            this.sortableObptions3 = {
+                disabled : true
+            }
+        }
+
         //If auditTypeCode is present in parameter that means, User is in UI config mode so we do not need to load data
         if (!this.params.auditTypeCode) {
             this.offlineStatus(this.params);

@@ -595,7 +595,9 @@ class CaIdentificationController extends CorrectiveActionController {
 
     loadCAIdentificationData() {   
         this.bindDataToScreen();
-        super.lockCa(this.caRecord.casn);             
+        if(this.caRecord && this.caRecord.casn > 0) {
+            super.lockCa(this.caRecord.casn);   
+        }          
     }
 
     processIdentification( path ) {
@@ -1073,7 +1075,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let caType = this.caRecord.caType
+        let caType = this.caType.type
 
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let quantityView = this.getViewWithoutDataSources(this.quantityView);
