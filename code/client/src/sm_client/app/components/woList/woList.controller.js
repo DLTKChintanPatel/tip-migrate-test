@@ -243,7 +243,7 @@ class WoListController extends ComponentController {
         };
         this.dashboardLayout.push(chartDetails);
         this.assignChartToDashboard();
-        this.getDataForDashboardChart(chartDetails)
+        this.getDataForDashboardChart(chartDetails, false)
         // This timeout is added so that with the change in Angular model - this.dashboardLayout,
         // the view needs to update, which happens after the current function execution finishes.
         // hence, we need a timeout, so that the new chart is added to the view and only then we can scroll to it.
@@ -398,12 +398,12 @@ class WoListController extends ComponentController {
         // /sqm/getQueryDataForDashboardQuery
         this.dashboardLayout.forEach(item => {
             // if (item.queryId === "TON") {
-                self.getDataForDashboardChart(item);
+                self.getDataForDashboardChart(item, true);
             // }
         });
     }
 
-    getDataForDashboardChart(chartDetails) {
+    getDataForDashboardChart(chartDetails, hideLoadPanel) {
         var params = {
             chartId: chartDetails.chartId
         };
@@ -412,7 +412,7 @@ class WoListController extends ComponentController {
         // return;
         this
             .woListService
-            .getDataForDashboardChart(params)
+            .getDataForDashboardChart(params, hideLoadPanel)
             .then(this.refreshChart.bind(this, chartDetails));
     }
 
