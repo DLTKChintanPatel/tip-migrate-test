@@ -35,6 +35,7 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private String queryName;
     private String rStatus;
     private Long gDashboardChartPK;
+    private String executeBusinessUnit;
 
     private List<DashboardFieldDTO> fields;
     private Map<String, List<FieldOperatorDTO>> fieldOperators;
@@ -269,6 +270,14 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
 
     public void setAggregateColumn(String aggregateColumn) {
         this.aggregateColumn = aggregateColumn;
+    }
+
+    public String getExecuteBusinessUnit() {
+        return executeBusinessUnit;
+    }
+
+    public void setExecuteBusinessUnit(String executeBusinessUnit) {
+        this.executeBusinessUnit = executeBusinessUnit;
     }
 
 }

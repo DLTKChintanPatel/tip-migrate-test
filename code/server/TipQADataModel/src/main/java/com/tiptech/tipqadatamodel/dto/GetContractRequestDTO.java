@@ -10,6 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  * @author Dhaivat
  */
 public class GetContractRequestDTO {
+    private String loginId;
      private String project;
      private String contract;
      private String priorityRating;
@@ -91,6 +92,12 @@ public class GetContractRequestDTO {
     public void setContractType(String contractType) {
         this.contractType = contractType;
     }
-     
-     
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
 }

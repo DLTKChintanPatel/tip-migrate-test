@@ -412,7 +412,14 @@ public class CorrectiveActionService {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Correct caRecords = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
-        CaTypeHist caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
+        CaTypeHist caTypes = new CaTypeHist();
+        if(request.getCaType() != null){
+            caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
+        }
+        else{
+           caTypes = caTypeDAO.getCaType(businessUnitList, caRecords.getTypeRev(), caRecords.getCaType()); 
+        }
+        
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
        
         List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
@@ -421,7 +428,13 @@ public class CorrectiveActionService {
         List<GCaCode> caCode = gCaCodeDAO.getCaCodeForCa(businessUnitList, caTypes.getType(), caTypes.getUseCaToCa());
         List<GCauseCodes> caCauseCodes = gCauseCodesDAO.getCaCauseCodesForCa(businessUnitList, caTypes.getType(), caTypes.getUseCaToCc());
         List<GRiskAssessmentLevel> riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(businessUnitList);
-        List<String> subtierSuppliers = gVendorDAO.getSubtierSuppliers(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit());
+        List<String> subtierSuppliers = new ArrayList<>();
+        if(request.getSupplierNumber() != null && request.getSiteCode() != null){
+            subtierSuppliers = gVendorDAO.getSubtierSuppliers(request.getSupplierNumber(), request.getSiteCode(), request.getBusinessUnit());
+        }
+        else{
+            subtierSuppliers = gVendorDAO.getSubtierSuppliers(caRecords.getCaSupplier(), caRecords.getSiteCode(), request.getBusinessUnit());
+        }
         List<CalineD> calineD = calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn());
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn());
 //        List<CaTaskPlan> caTaskPlan = caTaskPlanDAO.getCaTaskPlanForCa(request.getBusinessUnit(), request.getCasn());

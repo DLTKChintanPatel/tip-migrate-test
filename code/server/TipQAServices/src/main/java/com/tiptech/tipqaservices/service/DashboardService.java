@@ -375,6 +375,7 @@ public class DashboardService {
                 dashboardResponseDTO.setConditions(queryObj.getConditions());
                 dashboardResponseDTO.setAggregateColumn(queryObj.getAggregateColumn());
                 dashboardResponseDTO.setAggregateFunction(queryObj.getAggregateFunction());
+                dashboardResponseDTO.setExecuteBusinessUnit(queryObj.getExecuteBusinessUnit());
             } catch (Exception e) {
                 LOGGER.info("Error reading query", e);
             }
@@ -425,11 +426,15 @@ public class DashboardService {
                 //This is workaround to display right column name with it's values
                 if(displayKeys.isEmpty()){
                     for (Map.Entry<String, Object> row : dataMap.entrySet()) {
-                            System.out.println("Key : " + row.getKey() + " Value : " + row.getValue());
                         displayKeys.add(row.getKey());
                     }
                 }
             }
+            
+            GDashboardConfigWeb gDashboardConfigWeb = gDashboardConfigWebDAO.getDashboardQuery(record.getItemId());
+            Clob queryClob = gDashboardConfigWeb.getQuery();
+            String query = queryClob.getSubString(1, (int) queryClob.length());
+            response.setQueryData(query);
             response.setData(entries);
             response.setHeaders(displayKeys);
             response.setDisplayKeys(drillDownDataInfo.getColumnList());

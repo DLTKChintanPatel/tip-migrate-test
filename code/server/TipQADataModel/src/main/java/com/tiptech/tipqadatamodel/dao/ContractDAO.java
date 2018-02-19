@@ -65,7 +65,7 @@ public class ContractDAO extends BaseDAO {
                         sql.append("  (   project NOT IN\n" +
                         "               (SELECT PROJECT\n" +
                         "                      FROM G_PROJECT_ID_REL\n" +
-                        "                     WHERE (LOGINID = 'njp') AND (BUSINESS_UNIT = 'ORA'))\n" +
+                        "                     WHERE (LOGINID = :loginid) AND (BUSINESS_UNIT IN :businessUnits))\n" +
                         "            OR (project IS NULL))\n" );
                         if(!isNullorEmpty(gContract.getContract())){
                             sql.append(" AND (CONTRACT = :contract)\n" );
@@ -89,6 +89,7 @@ public class ContractDAO extends BaseDAO {
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.addEntity(GContract.class);
+            query.setParameter("loginid", gContract.getLoginId());
             query.setParameter("project", gContract.getProject());
             query.setParameter("contract", gContract.getContract());
             query.setParameter("priorityRating", gContract.getPriorityRating());

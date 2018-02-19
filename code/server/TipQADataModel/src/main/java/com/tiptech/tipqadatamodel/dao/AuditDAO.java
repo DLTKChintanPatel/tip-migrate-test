@@ -1507,7 +1507,10 @@ public class AuditDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         //(BigDecimal)temp[3]).longValueExact() : 0
         BigDecimal temp = (BigDecimal) query.uniqueResult();
-        long result = temp.longValue();
+        long result = 0L;
+        if(temp != null) {
+            result = temp.longValue();
+        }
         
         return result;
     }

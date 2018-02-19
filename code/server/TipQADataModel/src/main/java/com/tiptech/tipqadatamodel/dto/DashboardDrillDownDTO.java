@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import java.util.List;
 import java.util.Map;
 
@@ -16,6 +17,7 @@ public class DashboardDrillDownDTO extends BaseDTO {
     List<Map<String, Object>> data;
     List<String> headers;
     List<String> displayKeys;
+    String queryData;
 
     public List<Map<String, Object>> getData() {
         return data;
@@ -40,6 +42,12 @@ public class DashboardDrillDownDTO extends BaseDTO {
     public void setDisplayKeys(List<String> displayKeys) {
         this.displayKeys = displayKeys;
     }
-    
-    
+
+    public String getQueryData() {
+        return queryData;
+    }
+
+    public void setQueryData(String queryData) {
+        this.queryData = queryData;
+    }
 }
