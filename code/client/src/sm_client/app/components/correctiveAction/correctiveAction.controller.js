@@ -200,16 +200,6 @@ class CorrectiveActionController extends ComponentController{
         });
     }
 
-    isNullOrEmpty(field){
-        if(!field){
-            if(field == 0){
-                return false;
-            }
-            return true;
-        }
-        return false
-    }
-
     //navigation
     prevRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCaRecordIndex > 0) {

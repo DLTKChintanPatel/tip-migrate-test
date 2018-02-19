@@ -492,6 +492,7 @@ class WoListController extends ComponentController {
                 type: chartDetails.chartType || "bar",
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
+                color: "#00ced1"
                 // label: {
                 //     visible: true,
                 //     format: {
@@ -528,8 +529,7 @@ class WoListController extends ComponentController {
                 },
             },
             title: chartDetails.chartName || "CHART",
-            palette: ["#00ced1"],
-            // , "#008000", "#ffd700", "#ff7f50"
+            //palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],
             // palette: "soft",
             legend: {
                 verticalAlignment: "bottom",
@@ -561,7 +561,8 @@ class WoListController extends ComponentController {
                         self.drilldownTable.tableRecords = data.data;
                         if (data.queryData) {
                             let queryObj = JSON.parse(data.queryData);
-                            self.drilldownTable.executeBusinessUnit = queryObj.executeBusinessUnit;                            
+                            self.drilldownTable.executeBusinessUnit = queryObj.executeBusinessUnit;     
+                            self.drilldownTable.moduleName = queryObj.queryType;                       
                         }
                         self.sortDrillDownTable(0);
                         angular.element('#DrillDownModal').modal('show');
@@ -591,6 +592,42 @@ class WoListController extends ComponentController {
         }
 
         return barChartOptions;
+    }
+
+    drilldownToModule(uniqueSn, tempData) {
+        if(this.drilldownTable.executeBusinessUnit != this.userData.businessUnit){
+            this.warningMessage = "The logged in business unit does not match record's business unit";
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+        let params = {         
+        }
+        $log.info(this);
+        let moduleName =  this.drilldownTable.moduleName;
+        let stateToGo = "";
+        switch(moduleName){
+            case "AM":
+                params.amsn = uniqueSn.SEQUENCE_NUMBER,
+                stateToGo = 'app.auditprocess.auditidentification' 
+                break;
+            case "NC":
+                let ncsn = (uniqueSn.NC_NUMBER).substring(2);
+                params.ncsn = parseInt(ncsn),
+                stateToGo = 'app.nonconformance.ncidentification' 
+                break;
+            case "CA":
+                let casn = (uniqueSn.CA_NUMBER).substring(2);
+                params.casn = parseInt(casn),
+                stateToGo = 'app.correctiveaction.caidentification' 
+                break;
+            default:
+                this.warningMessage = "Drilldown is not supported for module " + moduleName
+                angular.element('#warningMess').modal('show');
+            break;
+        }
+
+        angular.element('#DrillDownModal').modal('hide');
+        this.$state.go(stateToGo, params);
     }
 
     sortDrillDownTable(index) {

@@ -10,6 +10,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         super('ncCauseCorrectiveAction', dataService, nonconformancedomain,ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.stateName = $state.current.name;
         this.name = 'ncCauseCorrectiveAction';
+        this.siState =this.domain.getSiStateData();
+        this.processClick = false;
         this.ncCaCoService = ncCauseCorrectiveActionService;
         this.lookUp = {};
         this.fromState = this.$state.previousState.url;
@@ -377,8 +379,17 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.scope.currentNumber));
                             // this.updateViews();
                             this.resetMemoTextFlags();
+                            if(!this.processClick){
+                                this.checkFromState();
+                            }       
                         }
                     });
+            }
+        }
+
+        checkFromState(){
+            if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
+                this.$state.go('app.sourceinspection.sourceresults');
             }
         }
 
@@ -555,6 +566,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
 
         process() {
+            this.processClick = true;
             this.saveData().then(data => {
                 if (this.validateNcLinesCaCo()) {
                     this.processToNextNcStatus();
