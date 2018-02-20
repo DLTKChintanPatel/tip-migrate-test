@@ -113,6 +113,7 @@ class PurchasingDetailService {
         params.poNumber = rowData.poNumber;
         params.poLine = rowData.poLine;
         params.releaseNumber = rowData.releaseNumber;
+        params.shipmentNumber = rowData.shipmentNumber
 
         this.currentPOLine = rowData;
         this.newRouteCode = rowData.routeCode;
@@ -155,7 +156,7 @@ class PurchasingDetailService {
                             }
                             angular.element('#warningMess').modal('show');
                         } else {   
-                            $log.info('currentPOLine poLineNotes return data', data);
+                            $log.info('current purchase notes data', data);
                             
                             this.currentPOLine.poLineNotes = data.text;
                             this.origPoLineNotes = data.text;
@@ -172,7 +173,7 @@ class PurchasingDetailService {
                             }
                             angular.element('#warningMess').modal('show');
                         } else {   
-                            $log.info('currentPOLine poHeaderNotes return data', data);
+                            $log.info('current purchase header notes data', data);
                             
                             this.currentPOLine.poHeaderNotes = data.text
                         }

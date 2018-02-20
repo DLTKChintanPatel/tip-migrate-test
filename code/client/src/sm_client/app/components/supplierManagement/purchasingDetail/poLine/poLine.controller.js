@@ -312,6 +312,7 @@ class PoLineController extends PurchasingDetailController{
         params.clauseCode = cc;
         params.poLine = pol;
         params.poNumber = po;
+        params.shipmentNum = this.poLineService.currentPOLine.shipments[0].shipmentNumber
         var response = self.poLineService.createClause(params);
         // save to model
         dataGrid.saveEditData();
