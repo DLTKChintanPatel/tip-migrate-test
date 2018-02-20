@@ -376,6 +376,31 @@ class PurchasingDetailService {
             },
             {
                 alignment: 'center',
+                dataField: 'poNumber',
+                caption: lang.PO_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'poLine',
+                caption: lang.PO_LINE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'releaseNumber',
+                caption: lang.RELEASE_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'shipmentNumber',
+                caption: lang.SHIPMENT_NUMBER,
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateScheduled',
+                caption: lang.DATE_SCHEDULED,
+            },
+            {
+                alignment: 'center',
                 dataField: 'inspRequired',
                 caption: lang.INSPECTION_REQUIRED,
             },
@@ -388,16 +413,6 @@ class PurchasingDetailService {
                 alignment: 'center',
                 dataField: 'transactionStatus',
                 caption: lang.TRANSACTION_STATUS,
-            },
-            {
-                alignment: 'center',
-                dataField: 'poNumber',
-                caption: lang.PO_NUMBER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'poLine',
-                caption: lang.PO_LINE_NUMBER,
             },
             {
                 alignment: 'center',
