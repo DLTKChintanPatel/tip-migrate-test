@@ -1866,7 +1866,13 @@ public class NonconformanceService {
         NonconformanceDTO ncResponse = new NonconformanceDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
         String parentBusinessUnit = userService.getParentBusinessUnit(aRequest.getBusinessUnit());
-        Nonconform nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
+        Nonconform nonconformance = new Nonconform();
+        if(aRequest.getncnumber() != null){
+            nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
+        }
+        else{
+            nonconformance = nonconformanceDAO.getNonconformance(aRequest.getNcsn(), aRequest.getBusinessUnit());
+        }
         BeanUtils.copyProperties(nonconformance, ncResponse, PropertyHelper.getNullPropertyNames(nonconformance));
         
         List<Ncline> nclines = getNclines(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
@@ -1917,7 +1923,14 @@ public class NonconformanceService {
         List<GDefectLocation> ncDefectLocations =  defectLocationDAO.getDefectLocations("NC", businessUnits);
         List<NcTaskCode> ncTaskCodeList = nonconformanceTaskDAO.getNcTaskCodes(businessUnits);
         List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), aRequest.getSecurityGroups());
-        List<String> subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit());
+        List<String> subtierSuppliers = new ArrayList<>();
+        if(aRequest.getSupplierNumber() != null && aRequest.getSiteCode() != null){
+           subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit()); 
+        }
+        else{
+            subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), nonconformance.getSiteCode(), aRequest.getBusinessUnit());
+        }
+        
         List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnits);
         ncResponse.setProcessCodes(ncProcessCodes);
         ncResponse.setNcCauseCodes(ncCauseCodes);

@@ -65,7 +65,7 @@ public class ContractDAO extends BaseDAO {
                         sql.append("  (   project NOT IN\n" +
                         "               (SELECT PROJECT\n" +
                         "                      FROM G_PROJECT_ID_REL\n" +
-                        "                     WHERE (LOGINID = 'njp') AND (BUSINESS_UNIT = 'ORA'))\n" +
+                        "                     WHERE (LOGINID = :loginid) AND (BUSINESS_UNIT IN :businessUnits))\n" +
                         "            OR (project IS NULL))\n" );
                         if(!isNullorEmpty(gContract.getContract())){
                             sql.append(" AND (CONTRACT = :contract)\n" );
@@ -89,6 +89,7 @@ public class ContractDAO extends BaseDAO {
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.addEntity(GContract.class);
+            query.setParameter("loginid", gContract.getLoginId());
             query.setParameter("project", gContract.getProject());
             query.setParameter("contract", gContract.getContract());
             query.setParameter("priorityRating", gContract.getPriorityRating());
@@ -111,22 +112,42 @@ public class ContractDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         
         if(!StringHelper.isNullorEmpty(req.getProject())){
-            cr.add(Restrictions.eq("project", req.getProject()));
+            if(req.getProject().contains("%") || req.getProject().contains("_")){
+                cr.add(Restrictions.like("project", req.getProject()));
+            }else{
+                cr.add(Restrictions.eq("project", req.getProject()));
+            }
         }
         if(!StringHelper.isNullorEmpty(req.getContract())){
-            cr.add(Restrictions.eq("contract", req.getContract()));
+            if(req.getContract().contains("%") || req.getContract().contains("_")){
+                cr.add(Restrictions.like("contract", req.getContract()));
+            }else{
+                cr.add(Restrictions.eq("contract", req.getContract()));
+            }
         }
         
         if(!StringHelper.isNullorEmpty(req.getPriorityRating())){
-            cr.add(Restrictions.eq("priorityRating", req.getPriorityRating()));
+            if(req.getPriorityRating().contains("%") || req.getPriorityRating().contains("_")){
+                cr.add(Restrictions.like("priorityRating", req.getPriorityRating()));
+            }else{
+                cr.add(Restrictions.eq("priorityRating", req.getPriorityRating()));
+            } 
         }
         
-        if(!StringHelper.isNullorEmpty(req.getDescription())){
-            cr.add(Restrictions.eq("projectDesc", req.getDescription()));
+        if(!StringHelper.isNullorEmpty(req.getDescription())){            
+            if(req.getDescription().contains("%") || req.getDescription().contains("_")){
+                cr.add(Restrictions.like("projectDesc", req.getDescription()));
+            }else{
+                cr.add(Restrictions.eq("projectDesc", req.getDescription()));
+            } 
         }
 
         if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
-            cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
+            if(req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains("_")){
+                cr.add(Restrictions.like("appliesToFracas", req.getAppliesToFracas()));
+            }else{
+                cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
+            }
         }
         
         List<GContract> contractCodes = cr.list();

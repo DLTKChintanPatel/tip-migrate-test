@@ -266,7 +266,13 @@ public class AuditService {
         memoRequestDTO.setMtsn(objCommentMtsn);
         MemoResponseDTO memoResponse = getMemoText(memoRequestDTO); 
         response.setObjCommentText(memoResponse.getText());
-        AmType amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), businessUnits);
+        AmType amTypeRecord = new AmType();
+        if(req.getAuditTypeCode() != null){
+            amTypeRecord  = auditDAO.getAmType(req.getAuditTypeCode(), req.getAuditTypeRev(), businessUnits);
+        }else{
+            amTypeRecord  = auditDAO.getAmType(mainRecord.getAuditType(), mainRecord.getAuditTypeRev(), businessUnits);
+        }
+        
         if (amTypeRecord != null) {
             response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
             response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
@@ -363,6 +369,9 @@ public class AuditService {
                 if(request.isIsAuditCreating()){
                     this.initializeAuditRecord(req, amRecord);
                     auditDAO.updateAmRecord(amRecord, true);
+                    if(!isNull(amRecord.getAmsn()) && (amRecord.getAmsn() != 0)){
+                        saveAttachedCodesList(req, amRecord);
+                    }
                 }
                 else if(request.isIsAuditUpdating()){
                     auditDAO.updateAmRecord(amRecord, false);
@@ -395,6 +404,33 @@ public class AuditService {
             amRecord.setAuditedNotified("F");
             amRecord.setAuditApproved("F");
             amRecord.setRStatus("A");
+        }
+    }
+    
+    private void saveAttachedCodesList(CreateOrUpdateAuditRequestDTO request, AmRecord amRecord) throws SQLException{
+        if(!isNull(request.getAmAuditToCommList()) && !request.getAmAuditToCommList().isEmpty()){
+            AmAuditToCommSaveOrDeleteRequestDTO commCodeDTO = new AmAuditToCommSaveOrDeleteRequestDTO();
+            commCodeDTO.setAmAuditToCommList(request.getAmAuditToCommList());
+            commCodeDTO.setAmsn(amRecord.getAmsn());
+            saveAmAuditToComm(commCodeDTO);
+        }
+        if(!isNull(request.getAmAuditToPartGrp()) && !request.getAmAuditToPartGrp().isEmpty()){
+            AmAuditToPartGroupSaveOrDeleteRequestDTO partGrpDTO = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+            partGrpDTO.setAmAuditToPartGrp(request.getAmAuditToPartGrp());
+            partGrpDTO.setAmsn(amRecord.getAmsn());
+            saveAmAuditToPartGroup(partGrpDTO);
+        }
+        if(!isNull(request.getAmAuditToPnList()) && !request.getAmAuditToPnList().isEmpty()){
+            AmAuditToPartNumberSaveOrDeleteRequestDTO partNumberDTO = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
+            partNumberDTO.setAmAuditToPnList(request.getAmAuditToPnList());
+            partNumberDTO.setAmsn(amRecord.getAmsn());
+            saveAmAuditToPartNumber(partNumberDTO);
+        }
+        if(!isNull(request.getAmAuditToProcessCode()) && !request.getAmAuditToProcessCode().isEmpty()){
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO procCodeDTO = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+            procCodeDTO.setAmAuditToProcessCode(request.getAmAuditToProcessCode());
+            procCodeDTO.setAmsn(amRecord.getAmsn());
+            saveAmAuditToProcessCode(procCodeDTO);
         }
     }
     
@@ -1456,6 +1492,7 @@ public class AuditService {
             
             if (isNew){
                 amAuditToCommUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                amAuditToCommUpdate.setAmsn(request.getAmsn());
                 auditDAO.saveAuditToCommodityData(amAuditToCommUpdate);
             }
 //            updatedListOfAmAuditToComm.add(amAuditToCommUpdate);
@@ -1539,6 +1576,7 @@ public class AuditService {
             
             if (isNew){
                 amAuditToPnUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                amAuditToPnUpdate.setAmsn(request.getAmsn());
                 auditDAO.saveAuditToPartNumberData(amAuditToPnUpdate);
             }
         }
@@ -1612,6 +1650,7 @@ public class AuditService {
             
             if (isNew){
                 amAuditToPgrpUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                amAuditToPgrpUpdate.setAmsn(request.getAmsn());
                 auditDAO.saveAuditToPartGroupData(amAuditToPgrpUpdate);
             }
         }
@@ -1685,6 +1724,7 @@ public class AuditService {
             
             if (isNew){
                 amAuditToProcUpdate.setDateModified(dateUtils.getCurrentDBDate());
+                amAuditToProcUpdate.setAmsn(request.getAmsn());
                 auditDAO.saveAuditToProcessCodeData(amAuditToProcUpdate);
             }
         }
