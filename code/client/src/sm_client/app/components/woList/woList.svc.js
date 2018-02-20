@@ -44,7 +44,7 @@ class WoListService {
         return this.dataservice.removeChart(params);
     }
 
-    getDataForDashboardChart(params) {
+    getDataForDashboardChart(params, hideLoadPanel) {
         // var dummyData =  [
         //     {
         //         "xAxisField": 8,
@@ -72,7 +72,7 @@ class WoListService {
         //         cb(dummyData);
         //     }
         // };
-        return this.dataservice.getDataForDashboardChart(params).then(result => result.data);
+        return this.dataservice.getDataForDashboardChart(params, hideLoadPanel).then(result => result.data);
     }
 
     getAllChartsForUserType(params) {
