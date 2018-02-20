@@ -357,6 +357,44 @@ public class LoginController {
         return "Success";
     }
     
+    @RequestMapping(value = "/sqm/callback", method = RequestMethod.POST)
+    public String sqmCallback(String username, String businessUnit, HttpServletRequest request){
+         try {
+          
+            UserLoginRequestDTO login = new UserLoginRequestDTO();
+            login.setLoginId(username);
+            login.setBusinessUnit(businessUnit); 
+            UserLoginResponseDTO response = null;
+            try {
+                login.setRemoteHost(request.getRemoteHost());
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED.toString(), context.getRealPath(""));
+            } catch (Exception e) {
+                e.printStackTrace();
+                throw new AuthenticationServiceException(e.getMessage());
+            }
+            if (Objects.nonNull(response) && response.isIsAuthenticated()) {
+                final List<GrantedAuthority> grantedAuths = new ArrayList<>();
+                grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
+                final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
+                logger.info("Logging in with [{}]", auth.getPrincipal());
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            } else { 
+                String message = "An unspecified error occured while logging in.";
+                if (Objects.nonNull(response)) {
+                    message = response.getMessage();
+                }
+                return response.getMessage();
+            }
+        } catch (Exception e) {
+            System.out.println("username : "+username+", businessUnit :"+businessUnit);
+            SecurityContextHolder.getContext().setAuthentication(null);
+            logger.info("Failure in autoLogin", e);
+            return "Failed";
+        }
+        return "Success";
+    }
+    
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
     public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException{ 
 
