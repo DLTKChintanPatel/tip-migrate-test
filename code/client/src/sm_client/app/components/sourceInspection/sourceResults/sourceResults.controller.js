@@ -2214,15 +2214,9 @@ class SourceResultsController extends SourceInspectionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V") || (this.userData.restrictSupplier && this.siResultsData.inspStatus == "C") ){
+        if((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V") || (this.siResultsData.riRecord && this.siResultsData.riRecord.whoResp != this.userData.loginId) || (this.userData.restrictSupplier && this.siResultsData.inspStatus == "C") ){
             this.setScreenViewOnly();
         }
-        if(this.siResultsData.riRecord){
-            if(this.siResultsData.riRecord.whoResp != this.userData.loginId){
-                this.setScreenViewOnly();
-            }
-        }
-
     }
 
     /**Set screen in view only mode */
