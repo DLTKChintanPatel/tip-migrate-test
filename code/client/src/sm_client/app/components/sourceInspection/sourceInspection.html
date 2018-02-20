@@ -30,7 +30,7 @@
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="" ng-hide="vm.hideCreate()" ng-click="vm.createSI()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="" ng-hide="vm.hideCreate()" ng-click="vm.createSI()" ng-show="vm.siUserAuth.recordSourceInsp == 'T' || vm.siUserAuth.allowDocumentCreation == 'T' || canCreate"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.hideDelete()" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="!vm.canSave()" ng-hide="vm.hideSave()" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-hide="vm.hideCancel()" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
@@ -276,6 +276,21 @@
                     <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CANCEL }}" data-dismiss="modal" style="z-index: 2000;"><div class="fixed-length" style="width: 55px;">{{ vm.lang.CANCEL }}</div></button>
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK }}" ng-click="vm.populateInternalContact()" data-dismiss="modal"
                         style="z-index: 2000;"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+        style="z-index: 2010;">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.infoMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.setDefaultTraceBySerial()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
                 </div>
             </div>
         </div>

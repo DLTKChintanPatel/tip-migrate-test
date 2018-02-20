@@ -11,6 +11,7 @@ class SourceInspectionDomain {
         this.shipmentList = {};
         this.siPoRecord = {};
         this.siPartRecord = {};
+        this.riPwadmin = {};
         this.siConfig = {};
         this.siInitData = {};
         this.siCritData = {};
@@ -311,6 +312,14 @@ class SourceInspectionDomain {
     
     setSelectedListRow(selectedListRow){
         this.selectedListRow = selectedListRow;
+    }
+
+    setRiPwadmin(riPwadmin) {
+        this.riPwadmin = riPwadmin;
+    }
+
+    getRiPwadmin(){
+        return this.riPwadmin;
     }
 
     static factory () {

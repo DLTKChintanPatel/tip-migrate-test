@@ -7,20 +7,24 @@ import { openPoNumberFindForm } from '../common/poNumberFindForm/poNumberFindFor
 class SourceInspectionController extends ComponentController{
     constructor(name, dataService, sourceinspectiondomain, sourceinspectionservice, $state, $stateParams, $q, $scope, $timeout){
         super(name, dataService, $state, $q, $scope);
-        this.domain = sourceinspectiondomain;
+        this.domain = sourceinspectiondomain;   
+        this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.siscope = $scope;
         this.Scope = $scope.vm;
-        this.vari = this.dataService.returnLanguage(); 
+        this.vari = this.dataService.returnLanguage();
+        this.getPwadmin(); 
         this.lang = this.vari[0];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
        // this.siInspection = siInspection;        
         this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
-        this.dataService = dataService;
         this.sourceInspectionService = sourceinspectionservice;
         if (!this.vari){
             this.initLanguage($timeout);
+        }
+        if (this.domain.getSIAuth()) {
+            this.siUserAuth = this.domain.getSIAuth();
         }
         this.Gmanufacturer = [];
         this.defaultContacts = [];
@@ -74,8 +78,27 @@ class SourceInspectionController extends ComponentController{
         thisScope.risn = rowData.risn;
         thisScope.businessUnit = rowData.businessUnit
     }
-    navigateToIdentification(params) {
-       // this.$state.go('app.auditprocess.auditidentification', params);
+
+    getPwadmin(){
+        let params = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.getSiPwAdmin(params)
+            .then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.message) {
+                    this.$state.go('error', { data: data.message });
+                } else {
+                    this.domain.setRiPwadmin(data.data.riPwAdmin);
+                    this.domain.setPsPwadmin(data.data.psPwAdmin);
+                    this.canCreate = false;
+                    if(this.domain.getPsPwadmin().allowCreateSi == 'T'){
+                    this.canCreate = true;
+                    }
+                }
+            });
     }
 
     createSI() {
@@ -419,7 +442,10 @@ class SourceInspectionController extends ComponentController{
                     this.domain.setDomainData(data);
                     this.siResultData = data;
                     this.domain.setResultData(this.siResultData);
-                    this.navigateToIdentificationTab(siRecord);
+                    var params = { auditDTO: siRecord, fromState: this.fromState };
+                    this.setHeaderInfo(siRecord, this.Scope);
+                    $log.info('navigateToAuditIdentification', params);
+                    this.$state.go('app.sourceinspection.sourceidentification', params);
                 }
             }
         });
@@ -431,18 +457,6 @@ class SourceInspectionController extends ComponentController{
         if (rowData) {
             return this.sourceInspectionService.getSiIdentificationData(rowData, lockRecord);
         }
-    }
-
-    navigateToIdentificationTab(rowData) {
-        var params = { auditDTO: rowData, fromState: this.fromState };
-        $log.info('navigateToAuditIdentification', params);
-        super.setHeaderInfo(rowData, this.parentScope);
-        this.navigateToIdentification(params);
-    }
-
-    navigateToIdentification(params) {
-        this.$state.go('app.sourceinspection.sourceidentification', params);
-        this.scope.$broadcast('SI_RECORD_CREATE');
     }
 
     updatePartTraceBySerialNum() {
