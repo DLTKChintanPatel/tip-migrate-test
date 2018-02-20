@@ -122,7 +122,7 @@
                             <runInTerminal>0</runInTerminal>
                             <windowsExec>${installdir}/${uninstallerName}.exe</windowsExec>
                             <windowsExecArgs></windowsExecArgs>
-                            <windowsIcon>${installdir}/icon/TIPSQM.ico</windowsIcon>
+                            <windowsIcon>${installdir}/icon/TIPQA.ico</windowsIcon>
                             <windowsPath>${installdir}</windowsPath>
                         </shortcut>
                     </shortcutList>
@@ -174,7 +174,7 @@
                     <runInTerminal>0</runInTerminal>
                     <windowsExec>${installdir}/${uninstallerName}.exe</windowsExec>
                     <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon>${installdir}/icon/TIPSQM.ico</windowsIcon>
+                    <windowsIcon>${installdir}/icon/TIPQA.ico</windowsIcon>
                     <windowsPath>${installdir}/</windowsPath>
                 </startMenuShortcut>
             </startMenuShortcutList>
@@ -1322,13 +1322,13 @@ The installer found Java at = ${javaw_executable}</text>
     <enableDebugger>1</enableDebugger>
     <enableRollback>1</enableRollback>
     <enableTimestamp>1</enableTimestamp>
-    <productDisplayIcon>sm_installation_root/icon/TIPSQM.ico</productDisplayIcon>
+    <productDisplayIcon>sm_installation_root/icon/TIPQA.ico</productDisplayIcon>
     <requireInstallationByRootUser>1</requireInstallationByRootUser>
     <saveRelativePaths>1</saveRelativePaths>
     <vendor>TIP Technologies, Inc.</vendor>
     <windows64bitMode>1</windows64bitMode>
-    <windowsExecutableIcon>sm_installation_root/icon/TIPSQM.ico</windowsExecutableIcon>
-    <windowsUninstallerExecutableIcon>sm_installation_root/icon/TIPSQM.ico</windowsUninstallerExecutableIcon>
+    <windowsExecutableIcon>sm_installation_root/icon/TIPQA.ico</windowsExecutableIcon>
+    <windowsUninstallerExecutableIcon>sm_installation_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
     <finalPageActionList>
         <showText>
             <progressText>How to Launch TIPSQM</progressText>

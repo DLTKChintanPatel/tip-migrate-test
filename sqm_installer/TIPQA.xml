@@ -157,6 +157,9 @@
                         <distributionFile>
                             <origin>sm_installation_root/security.properties.READ_ME.rtf</origin>
                         </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/oracle_database_users_READ_ME.rtf</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
