@@ -15,6 +15,7 @@ class CorrectiveActionDomain {
          this.caList = [];
          this.mapSource = []
          this.memoMap = new Map();
+         this.isCAFromAM = false
     }
 
     setCaGridList(list){

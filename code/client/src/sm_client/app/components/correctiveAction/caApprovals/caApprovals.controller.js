@@ -441,6 +441,7 @@ markAsApprove(){
 changeAppr(){
 
     if(!this.ApprUserName && !this.ApprPassword){
+        angular.element('#changeApprovalModel').modal('hide');
         this.warningMessage = "Please enter a valid login and Password combination before continuing."
         angular.element('#warningMess').modal('show');
     }else{

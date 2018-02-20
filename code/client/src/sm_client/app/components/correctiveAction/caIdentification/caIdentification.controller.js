@@ -115,6 +115,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if(this.state.previousState.name == "app.auditprocess.auditresult"){
             console.log("Generated Ca Info:", this.stateParams)
             this.domain.setDomainData(this.stateParams.caParams) 
+            this.domain.isCAFromAM = true
             super.setHeaderInfo(this.stateParams.caParams.caResults, this.parentScope);
         }
     }
@@ -608,9 +609,6 @@ class CaIdentificationController extends CorrectiveActionController {
     bindDataToScreen() {
         this.caRecord = this.caIdentificationData.caResults? this.caIdentificationData.caResults : this.caRecord;
 
-
-
-
         this.populateCodes();
         if(!this.caIdentificationData.caResults){
             this.caRecord.caDateCreat = this.dateToFrmtDate(new Date());
@@ -814,7 +812,8 @@ class CaIdentificationController extends CorrectiveActionController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
-                        if(this.state.previousState.name == "app.auditprocess.auditresult"){
+                        if(this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM){
+                            this.domain.isCAFromAM = false
                             this.$state.go('app.auditprocess.auditresult', this.stateParams);
                         }
                         else{
