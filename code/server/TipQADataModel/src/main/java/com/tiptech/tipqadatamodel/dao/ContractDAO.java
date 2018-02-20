@@ -112,22 +112,42 @@ public class ContractDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         
         if(!StringHelper.isNullorEmpty(req.getProject())){
-            cr.add(Restrictions.eq("project", req.getProject()));
+            if(req.getProject().contains("%") || req.getProject().contains("_")){
+                cr.add(Restrictions.like("project", req.getProject()));
+            }else{
+                cr.add(Restrictions.eq("project", req.getProject()));
+            }
         }
         if(!StringHelper.isNullorEmpty(req.getContract())){
-            cr.add(Restrictions.eq("contract", req.getContract()));
+            if(req.getContract().contains("%") || req.getContract().contains("_")){
+                cr.add(Restrictions.like("contract", req.getContract()));
+            }else{
+                cr.add(Restrictions.eq("contract", req.getContract()));
+            }
         }
         
         if(!StringHelper.isNullorEmpty(req.getPriorityRating())){
-            cr.add(Restrictions.eq("priorityRating", req.getPriorityRating()));
+            if(req.getPriorityRating().contains("%") || req.getPriorityRating().contains("_")){
+                cr.add(Restrictions.like("priorityRating", req.getPriorityRating()));
+            }else{
+                cr.add(Restrictions.eq("priorityRating", req.getPriorityRating()));
+            } 
         }
         
-        if(!StringHelper.isNullorEmpty(req.getDescription())){
-            cr.add(Restrictions.eq("projectDesc", req.getDescription()));
+        if(!StringHelper.isNullorEmpty(req.getDescription())){            
+            if(req.getDescription().contains("%") || req.getDescription().contains("_")){
+                cr.add(Restrictions.like("projectDesc", req.getDescription()));
+            }else{
+                cr.add(Restrictions.eq("projectDesc", req.getDescription()));
+            } 
         }
 
         if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
-            cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
+            if(req.getAppliesToFracas().contains("%") || req.getAppliesToFracas().contains("_")){
+                cr.add(Restrictions.like("appliesToFracas", req.getAppliesToFracas()));
+            }else{
+                cr.add(Restrictions.eq("appliesToFracas", req.getAppliesToFracas()));
+            }
         }
         
         List<GContract> contractCodes = cr.list();

@@ -820,6 +820,9 @@ public class SupplierPerformanceService {
                 for(GVendorSites gVendorSite : gVendorSitesList){
                     siteCodes.add(gVendorSite.getSiteCode());
                 }
+                if(!siteCodes.isEmpty()){
+                    siteCodes.add("");
+                }
                 response.setMessage("Supplier Name");
                 response.setSupplierName(gVendor.getVName());
                 response.setBusinessUnit(gVendor.getBusinessUnit());

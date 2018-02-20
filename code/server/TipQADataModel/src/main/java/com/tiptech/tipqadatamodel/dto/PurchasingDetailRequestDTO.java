@@ -16,6 +16,7 @@ public class PurchasingDetailRequestDTO {
     private String businessUnit;
     private String masterBusinessUnit;
     private Long releaseNumber;
+    private long shipmentNumber;
 
     public String getPoNumber() {
         return poNumber;
@@ -56,6 +57,16 @@ public class PurchasingDetailRequestDTO {
     public void setReleaseNumber(Long releaseNumber) {
         this.releaseNumber = releaseNumber;
     }
+
+    public long getShipmentNumber() {
+        return shipmentNumber;
+    }
+
+    public void setShipmentNumber(long shipmentNumber) {
+        this.shipmentNumber = shipmentNumber;
+    }
+    
+    
         
 }
 
