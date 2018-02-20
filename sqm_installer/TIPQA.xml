@@ -1,7 +1,7 @@
 <project>
-    <shortName>TIPQASM</shortName>
-    <fullName>TIPQA SM</fullName>
-    <version>10.0.0-SM.01</version>
+    <shortName>TIPSQM</shortName>
+    <fullName>TIP Supplier Quality Management</fullName>
+    <version>10.0.0-SQM.01</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
@@ -14,11 +14,11 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TipQA SM Launcher</name>
+                    <name>TIPSQM Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>https://localhost:${sslPort}/TipQAWeb/views/home.html</url>
+                    <url>https://localhost:${sslPort}/TipQAWebSQM/sqm/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -35,11 +35,11 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TipQA SM Launcher</name>
+                    <name>TIPSQM Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>https://localhost/TipQAWeb/views/home.html</url>
+                    <url>https://localhost/TipQAWebSQM/sqm/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -55,11 +55,11 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TipQA SM Launcher</name>
+                    <name>TIPSQM Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>http://localhost/TipQAWeb/views/home.html</url>
+                    <url>http://localhost/TipQAWebSQM/sqm/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <compareText>
@@ -75,11 +75,11 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
-                    <name>TipQA SM Launcher</name>
+                    <name>TIPSQM Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
                     <runInTerminal>0</runInTerminal>
-                    <url>http://localhost:${tomcatPort}/TipQAWeb/views/home.html</url>
+                    <url>http://localhost:${tomcatPort}/TipQAWebSQM/sqm/home.html</url>
                     <windowsIcon></windowsIcon>
                     <ruleList>
                         <ruleGroup>
@@ -143,10 +143,10 @@
                             <origin>sm_installation_root/apache-tomcat-8.0.26-windows-x64.zip</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TipQAWeb.war</origin>
+                            <origin>sm_installation_root/TipQAWebSQM.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TIPQAWebInstallationGuide.pdf</origin>
+                            <origin>sm_installation_root/TIPSQMInstallationGuide.pdf</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/weblogic_users_READ_ME.rtf</origin>
@@ -193,7 +193,7 @@
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
-                    <text>Java is required to run TIPQA SM.  An existing installation of Java cannot be found on this system. 
+                    <text>Java is required to run TIPSQM.  An existing installation of Java cannot be found on this system. 
 Please install Java Runtime Environment (JRE) Version - 1.8 update 60 or higher. 
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
@@ -234,7 +234,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariable>
         <showQuestion>
             <default>yes</default>
-            <text>A previous installation of TIPQA SM has been detected.  It will be uninstalled before installing this version of TIPQA SM.  Do you wish to continue?  No will abort this installation process.</text>
+            <text>A previous installation of TIPSQM has been detected.  It will be uninstalled before installing this version of TIPSQM.  Do you wish to continue?  No will abort this installation process.</text>
             <variable>uninstallPreviousVersion</variable>
             <ruleList>
                 <isTrue>
@@ -756,7 +756,7 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
             </ruleList>
         </createDirectory>
         <deleteFile>
-            <path>${catalinaDir}\TipQAWeb.xml</path>
+            <path>${catalinaDir}\TipQAWebSQM.xml</path>
             <ruleList>
                 <ruleGroup>
                     <ruleEvaluationLogic>or</ruleEvaluationLogic>
@@ -776,10 +776,10 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
             </ruleList>
         </deleteFile>
         <addTextToFile>
-            <file>${catalinaDir}\TipQAWeb.xml</file>
+            <file>${catalinaDir}\TipQAWebSQM.xml</file>
             <insertAt>beginning</insertAt>
             <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;Context docBase="${installdir}\TipQAWeb" path="/TipQAWeb"&gt;
+&lt;Context docBase="${installdir}\TipQAWebSQM" path="/TipQAWebSQM"&gt;
 	&lt;Resource name="jdbc/tipqa"
 		auth="Container"
 		type="javax.sql.DataSource"
@@ -819,10 +819,10 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
             </ruleList>
         </addTextToFile>
         <addTextToFile>
-            <file>${catalinaDir}\TipQAWeb.xml</file>
+            <file>${catalinaDir}\TipQAWebSQM.xml</file>
             <insertAt>beginning</insertAt>
             <text>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;Context docBase="${installdir}\TipQAWeb" reloadable="true" path="/TipQAWeb"&gt;
+&lt;Context docBase="${installdir}\TipQAWebSQM" reloadable="true" path="/TipQAWebSQM"&gt;
 	&lt;Resource name="jdbc/tipqa"
 		auth="Container"
 		type="javax.sql.DataSource"
@@ -1092,7 +1092,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
         </substitute>
         <runProgram>
             <program>${tomcatDir}\bin\service.bat</program>
-            <programArguments>install TIPQASMAppServer</programArguments>
+            <programArguments>install TIPSQMAppServer</programArguments>
             <runAs>administrator</runAs>
             <ruleList>
                 <compareValues>
@@ -1105,10 +1105,10 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
         <startWindowsService>
             <delay>15000</delay>
             <displayName></displayName>
-            <serviceName>TIPQASMAppServer</serviceName>
+            <serviceName>TIPSQMAppServer</serviceName>
             <onErrorActionList>
                 <showWarning>
-                    <text>The TIPQA SM windows service could not start.   Please verify the Java 8 installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
+                    <text>The TIPSQM windows service could not start.   Please verify the Java 8 installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
 
 Environment Variable JRE_HOME = ${env(JRE_HOME)}
 Environment Variable JAVA_HOME = ${env(JAVA_HOME)}
@@ -1131,7 +1131,7 @@ The installer found Java at = ${javaw_executable}</text>
             <actionList>
                 <copyFile>
                     <destination>${warFileDumpPath}\</destination>
-                    <origin>${installdir}\TipQAWeb.war</origin>
+                    <origin>${installdir}\TipQAWebSQM.war</origin>
                     <ruleList>
                         <compareValues>
                             <logic>equals</logic>
@@ -1142,7 +1142,7 @@ The installer found Java at = ${javaw_executable}</text>
                 </copyFile>
                 <copyFile>
                     <destination>${warFileAndInstructionDumpPath}\</destination>
-                    <origin>${installdir}\TipQAWeb.war</origin>
+                    <origin>${installdir}\TipQAWebSQM.war</origin>
                     <ruleList>
                         <ruleGroup>
                             <ruleEvaluationLogic>or</ruleEvaluationLogic>
@@ -1232,7 +1232,7 @@ The installer found Java at = ${javaw_executable}</text>
                     <path>${installDir}</path>
                 </deleteFile>
                 <showInfo>
-                    <text>The TipQAWeb.war file has been placed in the ${warFileDumpPath} folder.</text>
+                    <text>The TipQAWebSQM.war file has been placed in the ${warFileDumpPath} folder.</text>
                     <ruleList>
                         <compareValues>
                             <logic>equals</logic>
@@ -1242,7 +1242,7 @@ The installer found Java at = ${javaw_executable}</text>
                     </ruleList>
                 </showInfo>
                 <showInfo>
-                    <text>The TipQAWeb.war file and custom installation instructions have been placed in the ${warFileAndInstructionDumpPath} folder.</text>
+                    <text>The TipQAWebSQM.war file and custom installation instructions have been placed in the ${warFileAndInstructionDumpPath} folder.</text>
                     <ruleList>
                         <ruleGroup>
                             <ruleEvaluationLogic>or</ruleEvaluationLogic>
@@ -1282,32 +1282,32 @@ The installer found Java at = ${javaw_executable}</text>
     <preUninstallationActionList>
         <stopWindowsService>
             <delay>15000</delay>
-            <displayName>TIPQASMAppServer</displayName>
-            <serviceName>TIPQASMAppServer</serviceName>
+            <displayName>TIPSQMAppServer</displayName>
+            <serviceName>TIPSQMAppServer</serviceName>
             <ruleList>
                 <windowsServiceTest>
                     <condition>exists</condition>
-                    <service>TIPQASMAppServer</service>
+                    <service>TIPSQMAppServer</service>
                 </windowsServiceTest>
             </ruleList>
         </stopWindowsService>
         <deleteWindowsService>
-            <displayName>TIPQASMAppServer</displayName>
-            <serviceName>TIPQASMAppServer</serviceName>
+            <displayName>TIPSQMAppServer</displayName>
+            <serviceName>TIPSQMAppServer</serviceName>
             <ruleList>
                 <windowsServiceTest>
                     <condition>exists</condition>
-                    <service>TIPQASMAppServer</service>
+                    <service>TIPSQMAppServer</service>
                 </windowsServiceTest>
             </ruleList>
         </deleteWindowsService>
     </preUninstallationActionList>
     <postUninstallationActionList>
         <deleteFile>
-            <path>${catalinaDir}\TipQAWeb.xml</path>
+            <path>${catalinaDir}\TipQAWebSQM.xml</path>
         </deleteFile>
         <deleteFile>
-            <path>${tomcatDir}\webapps\TipQAWeb</path>
+            <path>${tomcatDir}\webapps\TipQAWebSQM</path>
         </deleteFile>
         <deleteFile>
             <path>${tomcatDir}\TipQA\security.properties.READ_ME.rtf</path>
@@ -1331,9 +1331,9 @@ The installer found Java at = ${javaw_executable}</text>
     <windowsUninstallerExecutableIcon>sm_installation_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
     <finalPageActionList>
         <showText>
-            <progressText>How to Launch TIPQA SM</progressText>
-            <text>TIPQA SM has been installed.  To start TIPQA SM on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/views/home.html</text>
-            <title>Run TIPQA SM</title>
+            <progressText>How to Launch TIPSQM</progressText>
+            <text>TIPSQM has been installed.  To start TIPSQM on this computer use this URL:  https://localhost:${sslPort}/TipQAWebSQM/sqm/home.html</text>
+            <title>Run TIPSQM</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1347,9 +1347,9 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPQA SM</progressText>
-            <text>TIPQA Web has been installed.  To start TIPQA Web on this computer use this URL:  https://localhost/TipQAWeb/views/home.html</text>
-            <title>Run TIPQA SM</title>
+            <progressText>How to Launch TIPSQM</progressText>
+            <text>TIPQA Web has been installed.  To start TIPQA Web on this computer use this URL:  https://localhost/TipQAWebSQM/sqm/home.html</text>
+            <title>Run TIPSQM</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1362,9 +1362,9 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPQA SM</progressText>
-            <text>TIPQA SM has been installed.  To start TIPQA SM on this computer use this URL:  http://localhost/TipQAWeb/views/home.html</text>
-            <title>Run TIPQA SM</title>
+            <progressText>How to Launch TIPSQM</progressText>
+            <text>TIPSQM has been installed.  To start TIPSQM on this computer use this URL:  http://localhost/TipQAWebSQM/sqm/home.html</text>
+            <title>Run TIPSQM</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1377,9 +1377,9 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPQA SM</progressText>
-            <text>TIPQA SM has been installed.  To start TIPQA SM on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/views/home.html</text>
-            <title>Run TIPQA SM</title>
+            <progressText>How to Launch TIPSQM</progressText>
+            <text>TIPSQM has been installed.  To start TIPSQM on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWebSQM/sqm/home.html</text>
+            <title>Run TIPSQM</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1462,7 +1462,7 @@ The installer found Java at = ${javaw_executable}</text>
             <name>warFileAndInstructionDumpPath</name>
             <title>Select a folder</title>
             <description></description>
-            <explanation>Choose a folder to save the WAR file and TIPQA SM installation instruction for existing web server</explanation>
+            <explanation>Choose a folder to save the WAR file and TIPSQM installation instruction for existing web server</explanation>
             <value></value>
             <default>${windows_folder_desktopdirectory}</default>
             <allowEmptyValue>0</allowEmptyValue>
@@ -1680,7 +1680,7 @@ The installer found Java at = ${javaw_executable}</text>
                     <name>sslKeyStorePath</name>
                     <title>Certification Key Store</title>
                     <description>Location of the Certification Key Store</description>
-                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIPQA SM</explanation>
+                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIPSQM</explanation>
                     <value></value>
                     <default></default>
                     <allowEmptyValue>0</allowEmptyValue>

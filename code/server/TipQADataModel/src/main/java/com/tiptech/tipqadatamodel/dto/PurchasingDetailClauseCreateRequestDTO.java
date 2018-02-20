@@ -17,7 +17,7 @@ public class PurchasingDetailClauseCreateRequestDTO extends BaseDTO {
     private String clauseCode;        //  CLAUSE_CODE (1) VARCHAR2(20 CHAR)
     private long poLine;              //  PO_LINE (1) NUMBER(10)
     private String poNumber;          //  PO_NUMBER (1) VARCHAR2(20 CHAR)
-    
+    private long shipmentNum;
     // return RI_PO_LINE_ITEM_CLAUSE_PK (1) NUMBER(10)
     
     public String getrStatus() {
@@ -74,6 +74,14 @@ public class PurchasingDetailClauseCreateRequestDTO extends BaseDTO {
 
     public void setPoNumber(String poNumber) {
         this.poNumber = poNumber;
+    }
+
+    public long getShipmentNum() {
+        return shipmentNum;
+    }
+
+    public void setShipmentNum(long shipmentNum) {
+        this.shipmentNum = shipmentNum;
     }
     
     
