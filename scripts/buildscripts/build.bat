@@ -5,8 +5,7 @@ call mvn install:install-file -Dfile=.\TipQADataModel\lib\com\chilkatsoft\chilka
 call mvn clean && call mvn compile && call mvn install
 
 cd TipQAWeb
-REM call mvn antrun:run
+call mvn antrun:run
 cd ..
 
-REM copy /B TipQAWeb\target\TipQAWeb_obf.war ..\product\TipQAWeb.war
-copy /B TipQAWeb\target\TipQAWeb.war ..\product\TipQAWebSQM.war
+copy /B TipQAWeb\target\TipQAWeb_obf.war ..\product\TipQAWebSQM.war
