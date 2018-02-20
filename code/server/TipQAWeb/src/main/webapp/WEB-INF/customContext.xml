@@ -327,6 +327,7 @@
         <security:intercept-url pattern="/sm/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/callback" access="permitAll"/>
+        <security:intercept-url pattern="/sqm/callback" access="permitAll"/>
         <security:intercept-url pattern="/handheldasset/**" access="permitAll"/>
         <security:intercept-url pattern="/HandHeldAssetManagement/**" access="permitAll"/>
         <security:intercept-url pattern="/AssetManagement/**" access="permitAll"/>
