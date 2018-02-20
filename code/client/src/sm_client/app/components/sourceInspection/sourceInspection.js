@@ -7,12 +7,12 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-// import auditProcessService from './auditProcess.svc';
 import sourceList from './sourceList/sourceList';
 import sourceIdentification from './sourceIdentification/sourceIdentification';
 import sourceResult from './sourceResults/sourceResults';
 import sourceNcCriteriaSelect from './sourceNcCriteriaSelect/sourceNcCriteriaSelect';
 import sourceInspectionDomain from './sourceInspection.domain';
+import sourceInspectionService from './sourceInspection.svc';
 import 'angular-ui-sortable';
 
 let sourceInspection = angular.module('app.sourceinspection', [
@@ -34,6 +34,6 @@ let sourceInspection = angular.module('app.sourceinspection', [
             });
     })
 .directive('sourceinspection', sourceInspectionComponent)
-// .factory('auditProcessService', auditProcessService.factory)
-.factory('sourceinspectiondomain', sourceInspectionDomain.factory);
+.factory('sourceinspectiondomain', sourceInspectionDomain.factory)
+.factory('sourceinspectionservice', sourceInspectionService.factory);
 export default sourceInspection;

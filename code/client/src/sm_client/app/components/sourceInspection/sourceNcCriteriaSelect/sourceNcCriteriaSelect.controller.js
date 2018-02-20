@@ -8,7 +8,7 @@ import { gridSelectAll, gridSelectRows, gridGetSelectedRowKeys, getToolBarConfig
 
 class SourceNcCriteriaSelectController extends SourceInspectionController {
     constructor(sourceNcCriteriaSelectService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout, ncListService) {
-        super('sourceNcCriteriaSelect', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('sourceNcCriteriaSelect', dataService, sourceinspectiondomain, sourceNcCriteriaSelectService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.dataService = dataService;
         this.entryStateParams = $stateParams.data;
         this.sourceNcCriteriaSelectService = sourceNcCriteriaSelectService;

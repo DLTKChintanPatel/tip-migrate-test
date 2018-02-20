@@ -318,9 +318,6 @@ class CorrectiveActionController extends ComponentController{
         return false;
     }
 
-
-
-
     createCorrectiveAction(){
         //Clear domain data
         this.caTypeListGridConfig = this.getCaTypeListGrid();

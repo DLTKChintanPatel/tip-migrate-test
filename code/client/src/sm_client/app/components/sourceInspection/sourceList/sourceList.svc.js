@@ -17,56 +17,6 @@ class sourceListService {
         return this.dataService.getSIList(request).then(result => result.data);
     }
 
-    getSiConfigData(params){
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            "supplier": params.supplier,
-            "businessUnit": userData.businessUnit,
-            "securityGroups": userData.securityGroups
-        }
-        
-        return this.dataService.getSIConfig(request).then(result => result.data);
-    }
-
-    getSIRecordData(requestData){
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            "supplier": requestData.supplier,
-            "businessUnit": userData.businessUnit,
-            "masterBusinessUnit": userData.masterBusinessUnit,
-            "poNumber": requestData.poNumber,
-            "poLine": requestData.poLineNumber,
-            "releaseNum": requestData.releaseNum,
-            "siteCode": requestData.siteCode,
-            "reqPoLineNumSi": requestData.reqPoLineNumSi
-        }
-        
-        return this.dataService.getSIRecord(request).then(result => result.data);
-    }
-
-    setSICreateData(params){
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            "supplier": params.supplier,
-            "businessUnit": userData.businessUnit,
-            "siteCode": params.siteCode,
-            "whoModified":userData.loginId,
-            "inspOrigin":"S",
-            "poNumber": params.poNumber,
-            "dueDate" : params.dueDate,
-            "lineNumber": params.lineNumber,
-            "partNumber": params.partNumber,
-            "partRevision": params.partRevision,
-            "lotQty": params.lotQty,
-            "manufacturer":params.manufacturer,
-            "isSerialized": params.isSerialized,
-            "whoResp": params.whoResp,
-            "releaseNum": params.releaseNum
-        }
-        
-        return this.dataService.setSICreate(request).then(result => result.data);
-    }
-
     getSiIdentificationData(params, lockRecord){
         let userData = this.dataService.getUser().getUserData();
         let request = {
@@ -90,10 +40,6 @@ class sourceListService {
         }
         
         return this.dataService.getSiIdentiData(request).then(result => result.data);    
-    }
-
-    validateSupplier(params){
-        return this.dataService.getSupplierName(params).then(result => result.data);
     }
 
      getListGridColumns(lang){

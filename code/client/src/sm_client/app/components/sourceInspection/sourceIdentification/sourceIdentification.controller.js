@@ -6,7 +6,7 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.contro
 
 class SourceIdentificationController extends SourceInspectionController {
     constructor(sourceIdentificationService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('sourceIdentification', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('sourceIdentification', dataService, sourceinspectiondomain, sourceIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location);
 
         this.location =  $location;
         this.stateName = $state.current.name;

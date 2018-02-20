@@ -11,7 +11,7 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
 
 class SourceResultsController extends SourceInspectionController {
     constructor(sourceResultsService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('sourceResults', dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('sourceResults', dataService, sourceinspectiondomain, sourceResultsService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.state = $state;
         this.stateName = $state.current.name;
         self = this;
