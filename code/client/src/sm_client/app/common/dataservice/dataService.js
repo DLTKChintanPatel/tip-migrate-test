@@ -2243,8 +2243,8 @@ class DataService {
         return this.doPut("dashboard/getCharts", params);
     }
 
-    getDataForDashboardChart(params) {
-        return this.doPut("dashboard/loadChartData", params);
+    getDataForDashboardChart(params, hideLoadPanel) {
+        return this.doPut("dashboard/loadChartData", params, hideLoadPanel);
     }
 
     getDrillDownData(params) {

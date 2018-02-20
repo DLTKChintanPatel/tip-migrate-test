@@ -243,7 +243,7 @@ class WoListController extends ComponentController {
         };
         this.dashboardLayout.push(chartDetails);
         this.assignChartToDashboard();
-        this.getDataForDashboardChart(chartDetails)
+        this.getDataForDashboardChart(chartDetails, false)
         // This timeout is added so that with the change in Angular model - this.dashboardLayout,
         // the view needs to update, which happens after the current function execution finishes.
         // hence, we need a timeout, so that the new chart is added to the view and only then we can scroll to it.
@@ -398,12 +398,12 @@ class WoListController extends ComponentController {
         // /sqm/getQueryDataForDashboardQuery
         this.dashboardLayout.forEach(item => {
             // if (item.queryId === "TON") {
-                self.getDataForDashboardChart(item);
+                self.getDataForDashboardChart(item, true);
             // }
         });
     }
 
-    getDataForDashboardChart(chartDetails) {
+    getDataForDashboardChart(chartDetails, hideLoadPanel) {
         var params = {
             chartId: chartDetails.chartId
         };
@@ -412,7 +412,7 @@ class WoListController extends ComponentController {
         // return;
         this
             .woListService
-            .getDataForDashboardChart(params)
+            .getDataForDashboardChart(params, hideLoadPanel)
             .then(this.refreshChart.bind(this, chartDetails));
     }
 
@@ -561,7 +561,8 @@ class WoListController extends ComponentController {
                         self.drilldownTable.tableRecords = data.data;
                         if (data.queryData) {
                             let queryObj = JSON.parse(data.queryData);
-                            self.drilldownTable.executeBusinessUnit = queryObj.executeBusinessUnit;                            
+                            self.drilldownTable.executeBusinessUnit = queryObj.executeBusinessUnit;     
+                            self.drilldownTable.moduleName = queryObj.queryType;                       
                         }
                         self.sortDrillDownTable(0);
                         angular.element('#DrillDownModal').modal('show');
@@ -591,6 +592,42 @@ class WoListController extends ComponentController {
         }
 
         return barChartOptions;
+    }
+
+    drilldownToModule(uniqueSn, tempData) {
+        if(this.drilldownTable.executeBusinessUnit != this.userData.businessUnit){
+            this.warningMessage = "The logged in business unit does not match record's business unit";
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+        let params = {         
+        }
+        $log.info(this);
+        let moduleName =  this.drilldownTable.moduleName;
+        let stateToGo = "";
+        switch(moduleName){
+            case "AM":
+                params.amsn = uniqueSn.SEQUENCE_NUMBER,
+                stateToGo = 'app.auditprocess.auditidentification' 
+                break;
+            case "NC":
+                let ncsn = (uniqueSn.NC_NUMBER).substring(2);
+                params.ncsn = parseInt(ncsn),
+                stateToGo = 'app.nonconformance.ncidentification' 
+                break;
+            case "CA":
+                let casn = (uniqueSn.CA_NUMBER).substring(2);
+                params.casn = parseInt(casn),
+                stateToGo = 'app.correctiveaction.caidentification' 
+                break;
+            default:
+                this.warningMessage = "Drilldown is not supported for module " + moduleName
+                angular.element('#warningMess').modal('show');
+            break;
+        }
+
+        angular.element('#DrillDownModal').modal('hide');
+        this.$state.go(stateToGo, params);
     }
 
     sortDrillDownTable(index) {
