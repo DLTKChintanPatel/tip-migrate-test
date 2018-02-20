@@ -36,6 +36,7 @@ class SupplierMasterController extends ComponentController{
             }
         });
 
+        //TODO remove retrieval of supplier sites and navigation for sites
         this.getSupplierSites();
         this.moveToFirstSiteCode = () => {
             $log.info('clickFirst');
@@ -264,6 +265,7 @@ class SupplierMasterController extends ComponentController{
         this.scope.$broadcast('SITE_CODE_CHANGED');
     }
 
+    //TODO remove supplier site retrieval
     getCurrentSupplierSites(supplier,businessUnit){
         let params = {
             supplierNumber: supplier,
@@ -286,7 +288,7 @@ class SupplierMasterController extends ComponentController{
             });
     }
 
-
+    //TODO remove supplier site retrieval
     getSupplierSites(){
         if(this.domain.smRecords){
             let selectedRows = this.domain.getSmRecord();

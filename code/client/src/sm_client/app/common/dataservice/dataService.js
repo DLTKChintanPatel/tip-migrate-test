@@ -1785,6 +1785,7 @@ class DataService {
         return this.doPut('supplierMaster/supplierStatus/update', request, hideLoadPanel);
     }
 
+    //TODO remove supplier site retrieval
     getSupplierSites(request){
         return this.doPut('sm/getSupplierSites', request);
     }
