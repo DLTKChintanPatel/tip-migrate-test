@@ -51,8 +51,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.domain.setNcData(this.dataService.getNcData());    
             this.domain.setSiStateData(this.siState);
             this.domain.setSelectedListRow(this.dataService.getNcData().ncRecord);
-            this.domain.selectedListRow.isNcViewOnly = false;
-            this.tempShow = true;    
+            this.domain.selectedListRow.isNcViewOnly = false;  
         }
         if ( !this.directLoad) {
             this.ncIdentificationData = this.domain.getNcData();
@@ -2102,10 +2101,6 @@ class ncDiscrepancyController extends NonconformanceController {
     partNumberFindFormGridClickOK(selectedRow){
         angular.element('#partNumberQuery').modal('hide');
         this.ncLineItem.dispPn = selectedRow[0].partNumber;
-    }
-
-    tempSave(){
-        this.saveData();
     }
 }
 
