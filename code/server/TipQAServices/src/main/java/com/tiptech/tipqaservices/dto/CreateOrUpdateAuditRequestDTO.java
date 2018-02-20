@@ -5,8 +5,13 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.AmAuditToComm;
+import com.tiptech.tipqadatamodel.domain.AmAuditToPgrp;
+import com.tiptech.tipqadatamodel.domain.AmAuditToPn;
+import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
 
 /**
  *
@@ -17,6 +22,10 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
     private boolean isAuditUpdating;
     private boolean isAuditCreating;
     private AuditIdentificationResponseDTO auditIdentificationData;
+    private List<AmAuditToComm> amAuditToCommList;
+    private List<AmAuditToPn> amAuditToPnList;
+    private List<AmAuditToPgrp> amAuditToPartGrp;
+    private List<AmAuditToProc> amAuditToProcessCode;
 
     public AmRecord getAmRecord() {
         return amRecord;
@@ -49,6 +58,37 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
     public void setAuditIdentificationData(AuditIdentificationResponseDTO auditIdentificationData) {
         this.auditIdentificationData = auditIdentificationData;
     }
-    
-    
+
+    public List<AmAuditToComm> getAmAuditToCommList() {
+        return amAuditToCommList;
+    }
+
+    public void setAmAuditToCommList(List<AmAuditToComm> amAuditToCommList) {
+        this.amAuditToCommList = amAuditToCommList;
+    }
+
+    public List<AmAuditToPn> getAmAuditToPnList() {
+        return amAuditToPnList;
+    }
+
+    public void setAmAuditToPnList(List<AmAuditToPn> amAuditToPnList) {
+        this.amAuditToPnList = amAuditToPnList;
+    }
+
+    public List<AmAuditToPgrp> getAmAuditToPartGrp() {
+        return amAuditToPartGrp;
+    }
+
+    public void setAmAuditToPartGrp(List<AmAuditToPgrp> amAuditToPartGrp) {
+        this.amAuditToPartGrp = amAuditToPartGrp;
+    }
+
+    public List<AmAuditToProc> getAmAuditToProcessCode() {
+        return amAuditToProcessCode;
+    }
+
+    public void setAmAuditToProcessCode(List<AmAuditToProc> amAuditToProcessCode) {
+        this.amAuditToProcessCode = amAuditToProcessCode;
+    }
+     
 }
