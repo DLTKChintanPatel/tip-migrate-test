@@ -61,7 +61,7 @@ public class ApprovalGroupService {
         }else{
             //Validate if Login id is same as responsible for approvale. If not then validate if login id is valid member of approval group
             if(req.getResponsibleForAppr().toUpperCase().equals(req.getResponsibleForAppr())){
-                if(!this.validateLoginIdOrApprGrp(req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response) && req.isUserChanged()){
+                if(this.validateLoginIdOrApprGrp(req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response) && req.isUserChanged()){
                    response  = validateLoginIdAndPassword(req, response); 
                 }
             }
