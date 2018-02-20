@@ -78,11 +78,11 @@ public class PurchasingDetailService {
         PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
-        response.setClauses(purchasingDetailDao.getPuchasingDetailClause(request.getPoNumber(), request.getPoLine(), businessUnits));
+        response.setClauses(purchasingDetailDao.getPuchasingDetailClause(request.getPoNumber(), request.getPoLine(), businessUnits, request.getReleaseNumber(), request.getShipmentNumber()));
         response.setReceipts(purchasingDetailDao.getPuchasingDetailReceipts(request.getPoNumber(), request.getPoLine(),
                 request.getBusinessUnit()));
         response.setShipments(purchasingDetailDao.getPuchasingDetailShipment(request.getPoNumber(), request.getPoLine(),
-                request.getReleaseNumber(), request.getBusinessUnit()));
+                request.getReleaseNumber(), request.getBusinessUnit(), request.getShipmentNumber()));
 
         return response;
     }
@@ -97,7 +97,7 @@ public class PurchasingDetailService {
     }
 
     public PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(PurchasingDetailClauseCreateRequestDTO request) {
-        return purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit());
+        return purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit(), request.getShipmentNum());
     }
 
     public PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(PurchasingDetailClauseDeleteRequestDTO request) {

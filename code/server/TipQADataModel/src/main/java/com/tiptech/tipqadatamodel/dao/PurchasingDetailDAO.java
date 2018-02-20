@@ -395,13 +395,13 @@ public class PurchasingDetailDAO extends BaseDAO {
         return resultList;
     }
 
-    public List<PurchasingDetailClause> getPuchasingDetailClause(String poNumber, long poLineNumber, List<String> businessUnits) {
+    public List<PurchasingDetailClause> getPuchasingDetailClause(String poNumber, long poLineNumber, List<String> businessUnits, Long releaseNum, long shipmentNum) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
         sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
         sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
         sql.append("where RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN :businessUnits ");
-        sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine ");
+        sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine and RC.RELEASE_NUM = :releaseNum and RC.SHIPMENT_NUM = :shipmentNum ");
         sql.append("and RC.BUSINESS_UNIT IN :businessUnits ");
         sql.append("order by RC.CLAUSE_CODE");
 
@@ -409,6 +409,8 @@ public class PurchasingDetailDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLineNumber);
+        query.setParameter("releaseNum", releaseNum);
+        query.setParameter("shipmentNum", shipmentNum);
         query.setParameterList("businessUnits", businessUnits);
 
         List<Object[]> qryResponse = query.list();
@@ -424,13 +426,13 @@ public class PurchasingDetailDAO extends BaseDAO {
     }
 
     public List<PurchasingDetailShipment> getPuchasingDetailShipment(String poNumber, long poLineNumber,
-            long releaseNumber, String businessUnit) {
+            long releaseNumber, String businessUnit, long shipmentNumber) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select SHIPMENT_NUM, SHIPMENT_QTY, SCHEDULE_DATE, ");
         sql.append("DATE_MRP_NEEDED, DATE_ORG_PROMISED ");
         sql.append("from RI_PO_LINE_SHIPMENT ");
         sql.append("where PO_NUMBER = :poNumber and PO_LINE = :poLine and RELEASE_NUM = :releaseNum ");
-        sql.append("and BUSINESS_UNIT = :businessUnit ");
+        sql.append("and BUSINESS_UNIT = :businessUnit and SHIPMENT_NUM = :shipmentNumber ");
         sql.append("order by SHIPMENT_NUM");
 
         Session session = sessionFactory.getCurrentSession();
@@ -438,6 +440,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLineNumber);
         query.setParameter("releaseNum", releaseNumber);
+        query.setParameter("shipmentNumber", shipmentNumber);
         query.setParameter("businessUnit", businessUnit);
 
         List<Object[]> qryResponse = query.list();
@@ -456,7 +459,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select CLAUSE_CODE, CLAUSE_DESC, CLAUSE_MTSN, ATTACHMENT_GRP, BUSINESS_UNIT, G_CLAUSE_CODE_PK ");
         sql.append("from G_CLAUSE_CODE ");
-        sql.append("where BUSINESS_UNIT IN :businessUnits");
+        sql.append("where BUSINESS_UNIT IN :businessUnits ");
         sql.append("and R_STATUS = 'A' ");
         sql.append("order by CLAUSE_CODE");
 
@@ -500,7 +503,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return qres;
     } */
 
-    public PurchasingDetailClauseCreateResponseDTO createClause(String businessUnit, String poNum, long poLine, String clause, String origBU) {
+    public PurchasingDetailClauseCreateResponseDTO createClause(String businessUnit, String poNum, long poLine, String clause, String origBU, long shipmentNumber) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
@@ -512,6 +515,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         newClause.setPoLine(poLine);
         newClause.setClauseCode(clause);
         newClause.setOrigBusinessUnit(origBU);
+        newClause.setShipmentNum(shipmentNumber);
         
         session.save(newClause);
         

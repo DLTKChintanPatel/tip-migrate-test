@@ -40,5 +40,10 @@
         <comment>Release Number: Release Number (from Host).</comment>
       </column>
     </property>
+    <property name="shipmentNum" type="long">
+      <column name="SHIPMENT_NUM" not-null="true" precision="10" scale="0">
+        <comment>Shipment Number.</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
