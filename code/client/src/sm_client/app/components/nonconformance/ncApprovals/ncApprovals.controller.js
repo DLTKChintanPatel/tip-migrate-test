@@ -281,11 +281,6 @@ class NcApprovalsController extends NonconformanceController {
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
 
-    apprModelClear(){
-        this.ApprUserName = null;
-        this.ApprPassword = null;
-    }
-
     process(){
         let approvedList = [];
         for(let i=0; i<this.ncApprovalsGridData.length; i++){
@@ -589,6 +584,7 @@ class NcApprovalsController extends NonconformanceController {
                         this.warningMessage = data.message;
                         angular.element('#warningMess').modal('show');                    
                     }else{
+                        this.apprModelClear();
                         this.ncIdentificationData.ncRecord = data.ncRecord;
                         super.setHeaderInfo(this.ncIdentificationData.ncRecord, this.parentScope);
                         this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});    
@@ -610,22 +606,21 @@ class NcApprovalsController extends NonconformanceController {
                 userChanged: true,
                 moduleName: "NC"
             }    
-            this.ApprUserName = null;
-            this.ApprPassword = null;
             this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     angular.element('#changeApprovalModel').modal('hide');
                     this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');                
+                    angular.element('#warningMess').modal('show');   
+                    this.apprModelClear();             
                 }else{
                     if(data.isValid == true){
                         angular.element('#changeApprovalModel').modal('hide');
                         this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to "+ this.selectedRowData.presp +" ?";
                         angular.element('#markAsApproval').modal('show');
                     }else{       
-                        apprModelClear();
+                        this.apprModelClear();
                         angular.element('#changeApprovalModel').modal('show');
                     }
                     

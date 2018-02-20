@@ -897,7 +897,9 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById["mfgPartNumber"].isVisible = ncType.manPartNumValidate === 'D'?  false: true;
             //All the part number related fields use the same validation field to determine visibility
             this.lookUpUIElementById["ncPn"].isVisible = ncType.pnValidate === 'D'?  false: true;
+            this.lookUpUIElementById["ncPn"].isReadOnly = ncType.lockPnFldGen === 'T'?  true: false;
             this.lookUpUIElementById["ncPnDesc"].isVisible = ncType.pnValidate === 'D'?  false: true;
+            this.lookUpUIElementById["ncPnDesc"].isReadOnly = true;
             this.lookUpUIElementById["ncPnRev"].isVisible = ncType.pnValidate === 'D'?  false: true;
             this.lookUpUIElementById["ncModelNumber"].isVisible = ncType.pnValidate === 'D'?  false: true;
             this.lookUpUIElementById["ncCommodity"].isVisible = ncType.pnValidate === 'D'?  false: true;
@@ -1002,7 +1004,7 @@ class NcIdentificationController extends NonconformanceController {
                 displayLabelID: "PART_NUMBER",
                 isVisible: true,
                 drawRedBorder: false,
-                isReadOnly: true,
+                isReadOnly: false,
                 dataSourceName: "ncRecord",
                 bindValue: "ncPn",
                 ngClickEventName: "insertPartNumber",
@@ -1372,8 +1374,7 @@ class NcIdentificationController extends NonconformanceController {
                         } else {
                             this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO ;
                         }
-                        this.isSaveDisable = true;
-                        this.setCanSave(false);
+                        this.isSaveDisable = true
                         this.ncRecord.ncPn = "";
                         this.ncRecord.ncPnDesc = "";
                         this.ncRecord.mfgPartNumber = "";
@@ -1394,7 +1395,6 @@ class NcIdentificationController extends NonconformanceController {
                         // $("#releaseNum").focus();
                     } else {
                         this.isSaveDisable = false;
-                        this.setCanSave(true);
                         this.ncRecord.ncPn = data.partNumber;
                         this.ncRecord.ncPnDesc = data.partDesc;
                         this.ncRecord.mfgPartNumber = data.mfgPartNumber;
