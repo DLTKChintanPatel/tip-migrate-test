@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignSiRequestDTO;
@@ -23,6 +24,7 @@ import com.tiptech.tipqaservices.dto.SiInitiateRequestDTO;
 import com.tiptech.tipqaservices.dto.SiInitiateResponseDTO;
 import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
+import com.tiptech.tipqaservices.dto.SiPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO;
@@ -309,6 +311,19 @@ public class SourceInspectionController {
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+    }
+    
+    @RequestMapping(value = "si/pwAdmin", method = RequestMethod.PUT)
+    public @ResponseBody SiPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req){
+        SiPwAdminResponseDTO response = null;
+        try {
+            response = sourceInspectionService.getPwAdmin(req);
+        } catch (Exception e) {
+            response = new SiPwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
     }
     
 }
