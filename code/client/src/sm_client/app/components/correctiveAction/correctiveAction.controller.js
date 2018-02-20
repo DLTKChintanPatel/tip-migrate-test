@@ -283,6 +283,9 @@ class CorrectiveActionController extends ComponentController{
             if( this.Scope.canumber == "CA-NEW"  ){
                 canSave = true
             }
+            if(this.domain.isCAFromAM){
+                canSave = true
+            }
         }
         return canSave;
     }

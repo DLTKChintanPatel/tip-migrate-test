@@ -306,6 +306,7 @@ class AuditIdentificationController extends AuditProcessController {
             for (var i in this.userData.supplierSiteCodeMap[supplier]) {
                 this.auditIdentificationData.amRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
             }
+            this.auditIdentificationData.amRecord.siteCodeList.push("");
         }
         else{
             this.validateSupplierAndGetSiteCodes()

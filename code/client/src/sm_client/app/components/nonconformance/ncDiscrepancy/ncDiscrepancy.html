@@ -1,4 +1,4 @@
-<div role="tabpanel" class="tab-pane active" id="tab_identification">
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="NCDiscrepancyParentId" class="white-bk">
          <div class="row">
             <div class="col-sm-4">
@@ -48,10 +48,6 @@
             <div style="clear: both;"></div>
         </div>
          <div class="fixed-footer-button" ng-show="!vm.isNcViewOnly">
-             <!-- This button add for temporary use only, Till resolve the nav save functionality-->
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.tempSave()" ng-show="vm.tempShow">Save/Back</button>
-            </div>
             <div class="div-display-inline"> 
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-hide="vm.isNcNonTraceable">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
             </div>
