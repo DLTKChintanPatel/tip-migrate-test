@@ -345,9 +345,15 @@ class SourceIdentificationController extends SourceInspectionController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V") || (this.siIdentificationData.riRecord.whoResp != this.userData.loginId)){
+        if((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V")){
             this.setScreenViewOnly();
         }
+        if(this.siIdentificationData.riRecord){
+            if(this.siIdentificationData.riRecord.whoResp != this.userData.loginId){
+                this.setScreenViewOnly();
+            }
+        }
+
     }
 
     /**Set screen in view only mode */
