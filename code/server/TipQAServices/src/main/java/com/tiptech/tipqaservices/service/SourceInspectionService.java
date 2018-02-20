@@ -62,6 +62,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -111,6 +112,7 @@ import com.tiptech.tipqaservices.dto.SaveSourceInspectionRowResponseDTO;
 import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.SiInspectionSaveCritDTO;
+import com.tiptech.tipqaservices.dto.SiPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SiSerialDTO;
 import com.tiptech.tipqaservices.dto.SiSerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.SiStdLinesRequestDTO;
@@ -1876,6 +1878,16 @@ public class SourceInspectionService {
         List<GStandardText> caStandardTexts = gStandardTextDAO.getStandardText(businessUnitList, req.getAppliesToRiCriteria());
         SiStdLinesResponseDTO response = new SiStdLinesResponseDTO();
         response.setStandardTexts(caStandardTexts);
+        return response;
+    }
+    
+    public SiPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
+        
+        PsPwadmin psPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), PsPwadmin.class);
+        RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
+        SiPwAdminResponseDTO response = new SiPwAdminResponseDTO();
+        response.setPsPwAdmin(psPwadmin);
+        response.setRiPwAdmin(riPwadmin);
         return response;
     }
 

@@ -765,8 +765,16 @@ public class NonconformanceService {
         boolean isStatusFound = false;
         
         while (!isStatusFound) {
+            NonconformanceStatus nextStatus = result.getNext();
             if("T".equals(ncTypeHistObj.getMoveCcaToCls())){
-                if(currentStatus == result.SPR){
+                
+                if(currentStatus == result.NEW){
+                    result = result.getNext();
+                    if(result == result.WCA){
+                        result = result.getNext();
+                    }
+                }
+                else if(currentStatus == result.SPR){
                     result = currentStatus.WCA;
                     result = result.getNext();
 
@@ -778,8 +786,8 @@ public class NonconformanceService {
                     result = currentStatus.SPR;
                     result = result.getNext();
                       if(result.WCA != result){
-                      result = currentStatus.WA;
-                      result = result.getNext();
+                        result = currentStatus.WA;
+                        result = result.getNext();
                       }
                 }else{
                     result = result.getNext();
@@ -792,6 +800,10 @@ public class NonconformanceService {
         
         return result;
     }
+    
+
+    
+    
     
     private Boolean statusIsConfigured(NcType anNcType, NcTypeHist ncTypeHist, NonconformanceStatus aStatus, NcPwadmin ncPwadmin) {
         Boolean isStatusFound;    
