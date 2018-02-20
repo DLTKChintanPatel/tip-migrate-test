@@ -87,11 +87,12 @@ public class ApprovalGroupService {
     private ValidateApprovedGrpResponseDTO validateLoginIdAndPassword(ValidateApprovedGrpRequestDTO req, ValidateApprovedGrpResponseDTO response) throws SQLException{
         //Validate login id and password when approving as another user
                 AcIds acIds = businessUnitDAO.getAcIds(req.getLoginid());
-                if (acIds == null || !req.getLoginid().equals(req.getResponsibleForAppr())) {
-                    response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
-                    response.setIsValid(false);
-                    return response;
-                } else if(!"A".equals(acIds.getRStatus()) || !userService.validate(req.getLoginid(), req.getPasswd(), acIds)){
+//                if (acIds == null || !req.getLoginid().equals(req.getResponsibleForAppr())) {
+//                    response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
+//                    response.setIsValid(false);
+//                    return response;
+//                } else 
+                if(!"A".equals(acIds.getRStatus()) || !userService.validate(req.getLoginid(), req.getPasswd(), acIds)){
                     response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
                     response.setIsValid(false);
                     businessUnitDAO.setLoginSuccess(req.getLoginid(), false);
