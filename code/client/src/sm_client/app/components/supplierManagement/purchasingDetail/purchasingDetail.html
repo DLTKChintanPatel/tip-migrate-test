@@ -9,7 +9,17 @@
         </li>
     </ul>
 </div>
-<h4 class="page-title"><i class="fa fa-dollar"></i> {{vm.vari[0].PURCHASING_DETAIL}}</h4>
+<h4 class="header-contents">
+    <div style="display: inline-block;"><i class="fa fa-dollar"></i>{{vm.vari[0].PURCHASING_DETAIL}}</div>
+    <div class="pull-right">
+        <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn" ng-disabled="!vm.pdService.anyPurchaseOrders" title="Last" ng-click="vm.moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>  
+        <button class="btn" ng-disabled="!vm.pdService.canDelete" title="Delete" ng-click="vm.deletePO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>   
+    </div>
+</h4> 
 <div id="" class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-sm-6">
@@ -43,18 +53,6 @@
                 </div>
                 <div class="col-sm-3">
                     <input type="text" style="width:100%" class="form-control input-sm" id="shipmentNumber" readonly ng-model="vm.purchaseData.shipmentNumber">
-                </div>
-                <div class="col-sm-3">
-                    <button class="btn" ng-disabled="!vm.pdService.canDelete" title="Delete" ng-click="vm.deletePO()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" ng-disabled="!vm.pdService.canSave" title="Save" ng-click="vm.savePO()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-sm-offset-7">
-                    <button class="btn btn-xs" ng-disabled="!vm.pdService.anyPurchaseOrders" title="First" ng-click="vm.moveToFirst()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn btn-xs" ng-disabled="!vm.pdService.anyPurchaseOrders" title="Previous" ng-click="vm.movePrev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-                    <button class="btn btn-xs" ng-disabled="!vm.pdService.anyPurchaseOrders" title="Next" ng-click="vm.moveNext()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-                    <button class="btn btn-xs" ng-disabled="!vm.pdService.anyPurchaseOrders" title="Last" ng-click="vm.moveToLast()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>        
                 </div>
             </div>
             <!-- <div class="col-sm-12">
