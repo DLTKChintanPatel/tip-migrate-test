@@ -144,8 +144,11 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append(query);
-        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());        
-        Long value = ((Number)sqlQuery.uniqueResult()).longValue();
+        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+        LOGGER.debug("Attempting to execute query to get aggregate value :" +query);        
+        Number aggregateValue = (Number)sqlQuery.uniqueResult();
+        
+        Long value = ((aggregateValue!=null) ? aggregateValue.longValue():0L);
         return value;
     }
     
