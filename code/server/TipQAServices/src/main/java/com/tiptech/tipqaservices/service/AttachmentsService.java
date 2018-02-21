@@ -8,8 +8,18 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.SQLException;
 import java.util.List;
+import javax.servlet.ServletContext;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -24,6 +34,11 @@ import org.springframework.stereotype.Service;
 public class AttachmentsService {
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+    
+    @Autowired
+    private ServletContext context;
+    
+    final static Logger logger = LogManager.getLogger(AttachmentsService.class);
     
     public List<AttachmentResponseDTO> getAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
         return attachmentsDAO.getAttachmentList(aRequest);
@@ -99,6 +114,46 @@ public class AttachmentsService {
         }
         
         return attachGrp;
+    }
+    
+    public ReportResponseDTO getUserGuide() throws FileNotFoundException, IOException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        
+        String userGuideFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"userGuide"+File.separator+"TIPSQMUserGuide.pdf";
+        logger.debug("UserGuide path: "+userGuideFilePath);
+        
+        InputStream inputStream = null;
+        byte[] bytes = null;
+        try 
+        {
+            inputStream = new FileInputStream(userGuideFilePath);
+            bytes = readFully(inputStream);
+        } 
+        finally
+        {
+            if (inputStream != null)
+            {
+                inputStream.close();
+            }
+        }
+        response.setAttachment(bytes);
+        response.setFilename("TIPSQM User Guide.pdf");
+        
+        return response;
+    }
+    
+    private static byte[] readFully(InputStream stream) throws IOException
+    {
+        byte[] buffer = new byte[8192];
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+
+        int bytesRead;
+        while ((bytesRead = stream.read(buffer)) != -1)
+        {
+            baos.write(buffer, 0, bytesRead);
+        }
+        return baos.toByteArray();
     }
     
 }
