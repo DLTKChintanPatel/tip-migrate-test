@@ -31,7 +31,6 @@ import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.BidCalculatorService;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
-import static com.tiptech.tipqaweb.controller.SupplierPerformanceController.logger;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -205,7 +204,7 @@ public class SupplierManagementController {
     }      
     
     @RequestMapping(value = "/sqm/downloadUserGuide", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadReport(@ModelAttribute SupplierLetterDistributionRequestDTO req) {
+    public ResponseEntity<byte[]> downloadReport() {
         try {
 
             ReportResponseDTO attachment = attachmentService.getUserGuide();
