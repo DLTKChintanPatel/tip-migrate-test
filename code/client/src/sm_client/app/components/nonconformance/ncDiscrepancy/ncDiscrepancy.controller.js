@@ -794,24 +794,26 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     getDefaultContacts() {
-        let params = {
-            "supplier": this.ncRecord.ncSupplier,
-            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode)? 'N/A' : this.ncRecord.siteCode,
-            "businessUnit": this.ncRecord.businessUnit
-        }
-        this.dataService.getSupplierDefaultContacts(params).then(data =>{
-            if (data.data.message){
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
-                angular.element('#warningMess').modal('show');
-            } else {
-                if ( data.data.contactList.length > 0 ) {
-                    this.defaultContacts[0] = data.data.contactList[0];
-                    if ( data.data.contactList[1] ) {
-                        this.defaultContacts[1] = data.data.contactList[1];
+        if(this.ncRecord){
+            let params = {
+                "supplier": this.ncRecord.ncSupplier,
+                "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode)? 'N/A' : this.ncRecord.siteCode,
+                "businessUnit": this.ncRecord.businessUnit
+            }
+            this.dataService.getSupplierDefaultContacts(params).then(data =>{
+                if (data.data.message){
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if ( data.data.contactList.length > 0 ) {
+                        this.defaultContacts[0] = data.data.contactList[0];
+                        if ( data.data.contactList[1] ) {
+                            this.defaultContacts[1] = data.data.contactList[1];
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
     }
 
     reassignNcPrompt(){
@@ -1510,31 +1512,6 @@ class ncDiscrepancyController extends NonconformanceController {
     //     }
     // }
 
-    // processToWCA(){
-    //     let params = {
-    //         nextState: 'WCA',
-    //         currentState: this.caRecord.caStatus,
-    //         casn: this.caRecord.casn,
-    //         businessUnit: this.userData.businessUnit,
-    //         loginid: this.userData.loginId
-    //     }
-    //     this.processCa(params).then(data => {
-    //             let message = data.message;
-    //             if (message) {
-    //                 if (message.indexOf("exception") >= 0) {
-    //                     this.warningMessage = message;
-    //                 } else {
-    //                     this.warningMessage = this.vari[0][message];
-    //                 }
-    //                 angular.element('#warningMess').modal('show');
-    //             } else {
-    //                 this.caIdentificationData.caResults = data.caRecord;
-    //                 this.caIdentificationData.calineCaCo = data.calineCaCo;
-    //                 this.$state.go('app.correctiveaction.cacausecorrectiveaction', params);
-    //             }
-    //     });
-    // }
-
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(){
         let params = {
@@ -2053,7 +2030,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     super.cleanup();
                     $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
-                    if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
+                    if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn) {
                         super.unlockNc(this.ncRecord.ncsn);
                     } else {
                         this.updateMemosTextForLetter();

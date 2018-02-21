@@ -803,6 +803,26 @@ class AppController extends ComponentController {
             })
         }
     }
+
+    getUserGuide(){
+        let form = this.constructDownloadForm();
+        form.submit();
+        document.body.removeChild(form);
+        return;
+    }
+
+    constructDownloadForm() {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'sqm/downloadUserGuide ';
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+        document.body.appendChild(form);
+
+        return form;
+    }
+
 }
 
 export default AppController;

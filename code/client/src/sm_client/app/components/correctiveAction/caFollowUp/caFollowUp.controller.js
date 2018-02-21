@@ -425,7 +425,7 @@ class CaFollowUpController extends CorrectiveActionController {
     /**Show task plan button if one or more ca line item has task planning enabled*/
     showHideTaskPlanningButton(){
         this.hasTaskPlans = false
-        if(this.isFromCaUIConfig == false){
+        if(this.isFromCaUIConfig == false && this.caDomainData.calineCaCo){
             for(var i = 0; i<this.caDomainData.calineCaCo.length && !this.hasTaskPlans; i++){
                 this.hasTaskPlans = this.caDomainData.calineCaCo[i].detailTaskPlanReq === 'T'? true: false;
             }
