@@ -131,8 +131,8 @@ class SourceInspectionController extends ComponentController{
                         this.editPartRev = false;
                     }
                     if (data.gManufacturer.length > 0) {
-                        if (this.siConfigData.autofillManWSup == "T") {
-                            this.Gmanufacturer.push("9");
+                        if (this.supplier && this.siConfigData.autofillManWSup == "T") {
+                            this.Gmanufacturer.push(this.supplier);
                         } else {
                             this.Gmanufacturer.push("");
                         }
