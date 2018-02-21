@@ -818,8 +818,6 @@ class AppController extends ComponentController {
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm(form);
         document.body.appendChild(form);
 
         return form;
