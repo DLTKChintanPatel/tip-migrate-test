@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow  } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData  } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 
 class SmCommodityController extends SupplierMasterController {
@@ -175,6 +175,8 @@ activate() {
                         }
                     }
                 }
+            }else{
+                e.cancel = false;
             }
         }
 
@@ -190,12 +192,12 @@ activate() {
                         valueExpr: 'supplierStatus',
                         displayExpr: 'supplierStatus'
                     };
-                    col.validationRules = [
-                        {
-                            type: "required",
-                            message: self1.vari[0].SUPPLIER_STATUS_BLANK_WARN
-                        }
-                    ];
+                    // col.validationRules = [
+                    //     {
+                    //         type: "required",
+                    //         message: self1.vari[0].SUPPLIER_STATUS_BLANK_WARN
+                    //     }
+                    // ];
                 }
                 if (col.dataField === 'commRefNum') {
                     col.lookup = {
@@ -203,28 +205,28 @@ activate() {
                         valueExpr: 'commRefNum',
                         displayExpr: 'commRefNum'
                     };
-                    col.validationRules = [
-                        {
-                            type: "required",
-                            message: self1.vari[0].ENTER_COMM_CODE
-                        },
-                        { 
-                            type: "custom", 
-                            context: self1,
-                            validationCallback: self1.checkDupCommCode
-                        }
-                    ];
+                    // col.validationRules = [
+                    //     {
+                    //         type: "required",
+                    //         message: self1.vari[0].ENTER_COMM_CODE
+                    //     },
+                    //     { 
+                    //         type: "custom", 
+                    //         context: self1,
+                    //         validationCallback: self1.checkDupCommCode
+                    //     }
+                    // ];
                 }
-                if (col.dataField === 'commDesc') {
-                    col.calculateCellValue = function(rowData) {
-                        for(let i=0;i<self1.comodityCodeList.length; i++){
-                            if(self1.comodityCodeList[i].commRefNum == rowData.commRefNum)
-                            {
-                                return self1.comodityCodeList[i].commDesc;
-                            }
-                        }
-                    }
-                }
+                // if (col.dataField === 'commDesc') {
+                //     col.calculateCellValue = function(rowData) {
+                //         for(let i=0;i<self1.comodityCodeList.length; i++){
+                //             if(self1.comodityCodeList[i].commRefNum == rowData.commRefNum)
+                //             {
+                //                 return self1.comodityCodeList[i].commDesc;
+                //             }
+                //         }
+                //     }
+                // }
             });
         } 
         gridConfig['onRowRemoving'] = (e) => {
@@ -512,7 +514,7 @@ activate() {
                     this.loadSMCommodityGrid();
                 })
             }
-        angular.element('#massUpdate').modal('hide');
+        angular.element('#massUpdate').modal('hide');   
     }
 
     applyMenuItemAccess() {
