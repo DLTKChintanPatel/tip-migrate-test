@@ -5,8 +5,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dao.GVendorRequestDTO;
-import com.tiptech.tipqadatamodel.dao.GVendorResultDTO;
+import com.tiptech.tipqadatamodel.dto.GVendorRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GVendorResultDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;

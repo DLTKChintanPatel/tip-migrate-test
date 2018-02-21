@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.dao;
+package com.tiptech.tipqadatamodel.dto;
 
 /**
  *

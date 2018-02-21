@@ -38,8 +38,8 @@
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
         <Root level="ALL">
-            <AppenderRef ref="Console" level="DEBUG"/>
-            <AppenderRef ref="RollingFile" level="WARN"/>
+            <AppenderRef ref="Console" level="INFO"/>
+            <AppenderRef ref="RollingFile" level="ERROR"/>
             <AppenderRef ref="HibernateRollingFile" level="ERROR"/>
         </Root>
     </Loggers>
