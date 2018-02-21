@@ -269,7 +269,7 @@ public class SupplierMasterService {
         for (SupplierListResultDTO result : temp) {
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(result.getSupplier(), result.getSiteCode());
             if (hasSite) {
-                if (result.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
+                if ((result.getBusinessUnit()!=null) && result.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
                     result.setIsSupplierViewOnly(false);
                 } else {
                     result.setIsSupplierViewOnly(true);
@@ -282,7 +282,7 @@ public class SupplierMasterService {
 
         response.setSupplierListResponseDTO(supList);
         response.setBusinessUnit(userInfo.getBusinessUnit());
-        response.setActivateSupplierBySiteCode(buInfo.getActivateSupplierBySiteCode());
+        response.setActivateSupplierBySiteCode(((buInfo!=null) ? buInfo.getActivateSupplierBySiteCode(): null));
 
         return response;
     }
@@ -671,7 +671,7 @@ public class SupplierMasterService {
                 BeanUtils.copyProperties(srPCodeDtoOriginal, originalSrPCode);
                 BeanUtils.copyProperties(srPCodeDtoOriginal, srPCode);
                 BeanUtils.copyProperties(supplierCapability, srPCode);
-                String[] excludedProperties = {"srPCodesPk", "addDate", "loginId"};
+                String[] excludedProperties = {"srPCodesPk", "addDate", "loginId", "RStatus"};
                 canSave = (PropertyHelper.isModified(originalSrPCode, srPCode, false, excludedProperties)
                         || (supplierCapability.isCommentsRevised()));
             }

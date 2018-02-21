@@ -162,6 +162,7 @@ public class BusinessUnitDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
         
         HashMap<String, MasterBUDTO> masterBuHashMap = new HashMap<>();
+        MasterBUDTO mstrBUDTO = null;
         for(Object[] record : queryResult){
             MasterBUDTO masterBUDTO = new MasterBUDTO();
             if(isNullorEmpty((String)record[2]) || ((String)record[1]).equals("T")){
@@ -180,15 +181,19 @@ public class BusinessUnitDAO extends BaseDAO {
             }
                     
         }
-        
+        String parentBU = null;
         for(Object[] record : queryResult){
             ChildBUDTO childBUDTO = new ChildBUDTO();
-            if(((String)record[1]).equals("F") && !isNullorEmpty((String)record[2]) && !((String)record[2]).equals((String)record[0])){
+            if (((String) record[1]).equals("F") && !isNullorEmpty((String) record[2]) && !((String) record[2]).equals((String) record[0])) {
                 childBUDTO.setBuIsMasterBu("F");
-                childBUDTO.setBusinessUnitDesc((String)record[3]);
-                childBUDTO.setParentBu((String)record[2]);
-                childBUDTO.setChildBU((String)record[0]);
-                masterBuHashMap.get((String)record[2]).getChildBU().add(childBUDTO);
+                childBUDTO.setBusinessUnitDesc((String) record[3]);
+                parentBU = (String) record[2];
+                childBUDTO.setParentBu(parentBU);
+                childBUDTO.setChildBU((String) record[0]);
+                mstrBUDTO = masterBuHashMap.get(parentBU);
+                if (mstrBUDTO != null && mstrBUDTO.getChildBU() != null) {
+                    mstrBUDTO.getChildBU().add(childBUDTO);
+                }
             }
         }
         

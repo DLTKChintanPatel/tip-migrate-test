@@ -36,7 +36,7 @@ public class StandardDispDAO extends BaseDAO {
             
             query = session.createSQLQuery(sql.toString());
             query.setParameter("factoryCode", factoryCode);
-            query.setParameterList("businessUnit", businessUnits);
+            query.setParameterList("businessUnits", businessUnits);
         } else {
             //Build the query string:
             sql.append("SELECT SHORT_DESC, BUSINESS_UNIT, STAND_DISP_MTSN, ATTACHMENT_GRP, '' as FACTORY_CODE \n");
@@ -49,7 +49,7 @@ public class StandardDispDAO extends BaseDAO {
             query = session.createSQLQuery(sql.toString());
             
             //Add parameters in:
-            query.setParameterList("businessUnit", businessUnits);
+            query.setParameterList("businessUnits", businessUnits);
         }
         
         //Execute query and get response:
