@@ -4,6 +4,7 @@ import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class SmPartStatusController extends SupplierMasterController {
     constructor(smPartStatusService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -421,11 +422,6 @@ class SmPartStatusController extends SupplierMasterController {
             });
     };
 
-    clickAdd() {
-        $log.info('clickAdd');
-        this.gridInstance.addRow(this.smPartStatusGridContainer);
-    }
-
     setDomainData(result) {
         this.smRecords = result;
     }
@@ -640,6 +636,60 @@ class SmPartStatusController extends SupplierMasterController {
         }
         else{
             getGridInstance(this.smPartStatusGridContainer).option('selection.mode', 'single');            
+        }
+    }
+
+    clickAdd() {
+        $log.info('clickAdd');
+        this.gridInstance.addRow(this.smPartStatusGridContainer);
+    }
+
+    insertRow(){
+        if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
+            angular.element('#partNumberQuery').modal('show');
+            openPartNumberFindForm(this);         
+        }else{
+            this.clickAdd();
+        }
+    }
+
+    partNumberFindFormGridClickOK(selectedRows){
+        angular.element('#partNumberQuery').modal('hide');
+        //valid
+        if(selectedRows){
+            let isPartNumberExist = false
+            let duplicatePn = ""
+            parentLoop: for(let j=0;j<selectedRows.length ;j++){
+            childLoop:    for(let i=0;i<this.smPartStatusGridData.length; i++){
+                        if(selectedRows[j].partNumber == this.smPartStatusGridData[i].partNumber){
+                            isPartNumberExist = true
+                            duplicatePn = selectedRows[j].partNumber
+                            break parentLoop;
+                        }
+                    }
+            }
+
+            if(isPartNumberExist){
+                this.warningMessage = "A duplicate Part Number already exist in the database. Please re-enter."
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                // save grid data
+                for(let i =0;i<selectedRows.length;i++){
+                    let element = {
+                        supplierNumber: this.domain.currentSupplierNumber,
+                        siteCode: this.domain.currentSiteCode,
+                        partNumber: selectedRows[i].partNumber,
+                        partDesc: selectedRows[i].partDesc,
+                        commRefNum: selectedRows[i].commRefNum,
+                        hostOrganization: selectedRows[i].hostOrganization,
+                        whoModified: this.userData.loginId,
+                        dateModified: null,
+                        businessUnit: this.userData.businessUnit,
+                    }
+                    this.smPartStatusGridData.push(element)
+                }
+            }
         }
     }
 

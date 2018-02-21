@@ -2,7 +2,7 @@
     <div id="SMPartStatusParentId" class="white-bk">
          <div class="row">
             <div class="col-sm-7">
-                <button class="btn btn-default" ng-disabled="vm.isSmPartStatusViewOnly" ng-click="vm.clickAdd()">
+                <button class="btn btn-default" ng-disabled="vm.isSmPartStatusViewOnly" ng-click="vm.insertRow()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button class="btn btn-default" ng-disabled="vm.isSmPartStatusViewOnly" ng-click="vm.clickDelete()">
@@ -75,3 +75,6 @@
             </div>
         </div>
 </div>
+
+<!-- Part Number Find Form -->
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>

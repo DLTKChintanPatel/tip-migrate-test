@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import smPartStatusComponent from './smPartStatus.component';
 import smPartStatusService from './smPartStatus.svc';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 
 let smPartStatus = angular.module('smPartStatus', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
