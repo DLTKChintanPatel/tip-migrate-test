@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>TipQA SFS</title>
-  <link href="/TipQAWeb/views/images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
+  <title>TIPSFS</title>
+  <link href="/TipQAWeb/views/images/icons/TIPSFS.ico" rel="icon" type="image/x-icon" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv='expires' content='0'>
 <meta http-equiv='pragma' content='no-cache'>
@@ -69,8 +69,8 @@ $(document)
 	 $("#login").click(doLogin);
   
   function doLogin() {	
-		  username = $("#name").val().toLowerCase();
-		  password = $("#word").val();
+		  username = $("#loginid").val().toLowerCase();
+		  password = $("#pwd").val();
        $.ajax('/TipQAWeb/sfs/login', {
             method: 'PUT',
             contentType: 'application/json',
@@ -116,11 +116,11 @@ $(document)
         <div class="col-md-6 col-md-offset-3">
             <div class="form-login">
             <h2>Please Login</h2>
-            <label for="name">Username </label>
-            <input type="text" class="form-control input-sm chat-input" placeholder="username" name="name" id="name"/>
+            <label for="loginid">Username </label>
+            <input type="text" class="form-control input-sm chat-input" placeholder="username" name="name" id="loginid" autocapitalize=off />
             <br/>
-            <label for="name">Password </label>
-            <input type="password" class="form-control input-sm chat-input" placeholder="password" name="word" id="word"/>
+            <label for="pwd">Password </label>
+            <input type="password" class="form-control input-sm chat-input" placeholder="password" name="word" id="pwd" autocapitalize=off />
             <br/>
             <div class="wrapper">
             <span class="group-btn">    
