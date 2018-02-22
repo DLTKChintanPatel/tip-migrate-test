@@ -518,6 +518,5 @@ public class TipQALicenseInfo {
                     + ((overage - (overage - (int)qaLicense.modSeats)) * 60);  //the rest get a 1 min delay.
         }
     }
-
 }
 

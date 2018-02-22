@@ -289,7 +289,9 @@ public class ToolDAO extends BaseDAO {
         query.setParameter("GTYPE", toolType);
         query.setParameter("STOCK_ROOM", stockRoom);
         query.setParameter("BU", businessUnit);
-        BigDecimal count = (BigDecimal) query.uniqueResult();
+        //BigDecimal count = (BigDecimal) query.uniqueResult();
+        Object result = (Number)query.uniqueResult();
+        BigDecimal count = new BigDecimal(result.toString());
         
         return (count.intValue() > 0);
     }

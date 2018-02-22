@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GTransactionAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
@@ -23,7 +24,7 @@ import com.tiptech.tipqaservices.dto.AssetSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageIpSnRequestDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageIpSnResponseListDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageSaveRequestListDTO;
-import com.tiptech.tipqaservices.dto.HanHeldCheckInToolGetBUResponseDTO;
+import com.tiptech.tipqaservices.dto.HandHeldCheckInToolGetBUResponseDTO;
 import com.tiptech.tipqaservices.dto.HandHeldCheckInToolGetBURequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageGetOperationResponseDTO;
@@ -40,12 +41,12 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FilenameFilter;
+import java.io.IOException;
 import java.net.InetAddress;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Date;
-import java.util.Enumeration;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Properties;
@@ -81,13 +82,14 @@ public class HandHeldAssetManagementService {
     @Autowired
     private ValidationService validationService;
     
-    
     @Autowired
     private GTransactionAuditDAO gTransactionAuditDAO;
     
     final static Logger logger = LogManager.getLogger(HandHeldAssetManagementService.class);
     
-    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+    private static Properties parseProperties;
+    
+    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldUpdateLocationAndCheckOutResponseDTO updateLocationAndCheckOutResponseObj = new HandHeldUpdateLocationAndCheckOutResponseDTO();
@@ -112,7 +114,7 @@ public class HandHeldAssetManagementService {
             locationCodeObj.setBusinessUnit(businessUnit);
             isLocationCodeValid = validateLocationCode(locationCodeObj, req.getLocationCode());
             if(!isLocationCodeValid){
-                updateLocationAndCheckOutResponseObj.setMessage("Invalid Location Code");
+                updateLocationAndCheckOutResponseObj.setMessage(String.format("Invalid location code %s", req.getLocationCode()));
                 updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
                 return updateLocationAndCheckOutResponseObj;
             }
@@ -160,7 +162,7 @@ public class HandHeldAssetManagementService {
                 gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
                 gTransactionAuditObj.setMachine(remoteHost);
                 gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
-                Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+                gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
 
             }
             updateLocationAndCheckOutResponseObj.setMessage(assetSaveResponseObj.getMessage());
@@ -175,7 +177,7 @@ public class HandHeldAssetManagementService {
         
     }
     
-    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+    public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(HandHeldUpdateLocationAndCheckOutRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldUpdateLocationAndCheckOutResponseDTO updateLocationAndCheckOutResponseObj = new HandHeldUpdateLocationAndCheckOutResponseDTO();
@@ -199,7 +201,7 @@ public class HandHeldAssetManagementService {
             locationCodeObj.setBusinessUnit(businessUnit);
             isLocationCodeValid = validateLocationCode(locationCodeObj, req.getLocationCode());
             if(!isLocationCodeValid){
-                updateLocationAndCheckOutResponseObj.setMessage("Invalid Location Code");
+                updateLocationAndCheckOutResponseObj.setMessage(String.format("Invalid location code %s", req.getLocationCode()));
                 updateLocationAndCheckOutResponseObj.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
                 return updateLocationAndCheckOutResponseObj;
             }
@@ -247,7 +249,7 @@ public class HandHeldAssetManagementService {
                 gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
                 gTransactionAuditObj.setMachine(remoteHost);
                 gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
-                Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+                gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
 
             }
             updateLocationAndCheckOutResponseObj.setMessage(assetSaveResponseObj.getMessage());
@@ -262,13 +264,14 @@ public class HandHeldAssetManagementService {
     }
     
     
-     public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+     public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         HandHeldToolUsageGetOperationResponseDTO toolUsageGetOperationResponseObj = new HandHeldToolUsageGetOperationResponseDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
+        req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
         String businessUnit,loginId;
         
         if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
@@ -281,16 +284,26 @@ public class HandHeldAssetManagementService {
         loginId = loginUserObj.getLoginId();
         
         toolUsageGetOperationResponseObj = getAssetUsageOperations(req.getWorkOrder(), businessUnit, req.getStepOrder());
-        toolUsageGetOperationResponseObj.setLoginId(loginId);
+        toolUsageGetOperationResponseObj.setLoginId(req.getLoginId());
         toolUsageGetOperationResponseObj.setBusinessUnit(businessUnit);
         
         return toolUsageGetOperationResponseObj;
      }
      
-     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(HandHeldToolUsageUpdateWORequestDTO req, String remoteHost, String absoluteContexPath) throws Exception {
+     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(HandHeldToolUsageUpdateWORequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable {
         HandHeldToolUsageUpdateWOResponseDTO toolUsageUpdateWO = new HandHeldToolUsageUpdateWOResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
+        logger.debug("Request received to update Usage WO is : "+req);
+        
+        UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
+        loginRequestObj.setLoginId(req.getLoginId());
+        loginRequestObj.setRemoteHost(remoteHost);
+        UserLoginResponseDTO loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj, absoluteContexPath);
+
+        req.setLoginId(loginUserObj.getLoginId());
+        req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
+        GWorkOrders gworkOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
         try{
             for(String toolNum : req.getToolNumbers()){
                 AssetRequestDTO assetRequestObj = new AssetRequestDTO();
@@ -314,14 +327,14 @@ public class HandHeldAssetManagementService {
                 toolUsageReqObjTemp.setStepOrder(req.getStepOrder());
                 toolUsageReqObjTemp.setStepOrderSub(req.getStepOrderSub());
                 toolUsageReqObjTemp.setBusinessUnit(req.getBusinessUnit());
-                toolUsageReqObjTemp.setWhoModified(req.getWhoModified());
+                toolUsageReqObjTemp.setWhoModified(req.getLoginId());
                 toolUsageReqObjTemp.setLoginid(req.getLoginId());
-
+                toolUsageReqObjTemp.setPartNumber(gworkOrder != null ? gworkOrder.getPartNumber() : "");
+                toolUsageReqObjTemp.setLocationCode(assetResponseObj.getLocationCode());
                 toolUsageInfoReqObj.add(toolUsageReqObjTemp);
             }
             assetUsageSaveRequestList.setAssetUsages(toolUsageInfoReqObj);
-            AssetSaveResponseDTO assetSaveResponseObj = null;
-            assetSaveResponseObj = assetManagementService.updateAssetUsageWOs(assetUsageSaveRequestList);
+            AssetSaveResponseDTO assetSaveResponseObj = assetManagementService.updateAssetUsageWOs(assetUsageSaveRequestList);
             if(assetSaveResponseObj.getIsAssetUpdated()){
                 GTransactionAudit gTransactionAuditObj =  new GTransactionAudit();
                 gTransactionAuditObj.setLoginId(req.getLoginId());
@@ -331,24 +344,35 @@ public class HandHeldAssetManagementService {
                 gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
                 gTransactionAuditObj.setMachine(remoteHost);
                 gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
-                Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+                gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
 
             }
             toolUsageUpdateWO.setIsAssetUpdated(assetSaveResponseObj.getIsAssetUpdated());
             toolUsageUpdateWO.setMessage(assetSaveResponseObj.getMessage());
             toolUsageUpdateWO.setMessageType(assetSaveResponseObj.getMessageType());
-        }finally{
+        } finally {
             logout(req.getLoginId(), req.getBusinessUnit(),remoteHost,absoluteContexPath);
         }
         
         return toolUsageUpdateWO;
      }
      
-     public AssetSaveResponseDTO updateAssetsUsageIP(HandHeldToolUsageUpdateIPRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception {
+     public AssetSaveResponseDTO updateAssetsUsageIP(HandHeldToolUsageUpdateIPRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable {
         AssetSaveResponseDTO assetSaveResponseObj = new AssetSaveResponseDTO();
         List<RecordToolUsageRequestDTO> toolUsageInfoReqObj = new ArrayList<>();
         AssetUsageSaveRequestListDTO assetUsageSaveRequestList = new AssetUsageSaveRequestListDTO();
-        try{
+        logger.debug("Request received to update Usage IP is : "+req);
+        
+        UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
+        loginRequestObj.setLoginId(req.getLoginId());
+        loginRequestObj.setRemoteHost(remoteHost);
+        UserLoginResponseDTO loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj, absoluteContexPath);
+        
+        req.setLoginId(loginUserObj.getLoginId());
+        req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
+        GWorkOrders gworkOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
+        try {
+            AssetResponseDTO assetResponseObj = null;
             for(int i=0;i<req.getCritCodeList().size();i++){
                 for(String toolNum : req.getToolNumbers()){
                     if(i == 0){
@@ -359,7 +383,7 @@ public class HandHeldAssetManagementService {
                         assetRequestObj.setTransactionType(EnumTypes.ASSET_TRANSACTION_TYPE.NONE);
                         assetRequestObj.setBusinessUnit(req.getBusinessUnit());
                         assetRequestObj.setIsFromHandHeld(true);
-                        AssetResponseDTO assetResponseObj;
+                        
                         assetResponseObj = assetManagementService.getAsset(assetRequestObj);
                         if(!StringHelper.isNullorEmpty(assetResponseObj.getMessage())){
                             assetSaveResponseObj.setMessage(assetResponseObj.getMessage());
@@ -379,10 +403,12 @@ public class HandHeldAssetManagementService {
                     toolUsageReqObjTemp.setCritType(req.getCritTypeList().get(i));
                     toolUsageReqObjTemp.setCritSn(req.getCritSnList().get(i));
                     toolUsageReqObjTemp.setOperation(req.getOperation());
-                    toolUsageReqObjTemp.setWhoModified(req.getWhoModified());
+                    toolUsageReqObjTemp.setWhoModified(req.getLoginId());
                     toolUsageReqObjTemp.setStepOrder(req.getStepOrder());
                     toolUsageReqObjTemp.setStepOrderSub(req.getStepOrderSub());
-
+                    toolUsageReqObjTemp.setPartNumber(gworkOrder != null ? gworkOrder.getPartNumber() : "");
+                    toolUsageReqObjTemp.setLocationCode(assetResponseObj != null ? assetResponseObj.getLocationCode(): "");
+                    
                     toolUsageInfoReqObj.add(toolUsageReqObjTemp);
                 }
             }
@@ -399,22 +425,22 @@ public class HandHeldAssetManagementService {
             gTransactionAuditObj.setTransactionQuantity(req.getToolNumbers().size());
             gTransactionAuditObj.setMachine(remoteHost);
             gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
-            Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
-        }finally{
+            gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+        } finally {
             logout(req.getLoginId(), req.getBusinessUnit(),remoteHost,absoluteContexPath);
         }
         return assetSaveResponseObj;
      }
      
      
-    public HanHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(HandHeldCheckInToolGetBURequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+    public HandHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(HandHeldCheckInToolGetBURequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
-        HanHeldCheckInToolGetBUResponseDTO getBuRequestObj = new HanHeldCheckInToolGetBUResponseDTO();
+        HandHeldCheckInToolGetBUResponseDTO getBuRequestObj = new HandHeldCheckInToolGetBUResponseDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
-        String businessUnit,loginId;
+        String businessUnit;
         
         if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
             getBuRequestObj.setMessage(loginUserObj.getMessage());
@@ -423,9 +449,8 @@ public class HandHeldAssetManagementService {
         }
         
         businessUnit = loginUserObj.getDefaultBU();
-        loginId = loginUserObj.getLoginId();
         
-        getBuRequestObj.setLoginId(loginId);
+        getBuRequestObj.setLoginId(req.getLoginId()); //Always send the original unstripped login Id.
         getBuRequestObj.setBusinessUnit(businessUnit);
         getBuRequestObj.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         
@@ -433,13 +458,14 @@ public class HandHeldAssetManagementService {
     
     }
     
-    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath) throws Exception{
+    public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(HandHeldToolUsageGetOperationRequestDTO req, String remoteHost, String absoluteContexPath) throws Throwable{
         UserLoginResponseDTO loginUserObj;
         UserLoginRequestDTO loginRequestObj = new UserLoginRequestDTO();
         AssetUsageIpSnResponseListDTO toolUsageOperationAndIpSnResponseListObj = new AssetUsageIpSnResponseListDTO();
         loginRequestObj.setLoginId(req.getLoginId());
         loginRequestObj.setRemoteHost(remoteHost);
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
+        req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
         String businessUnit,loginId;
         
         if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
@@ -467,7 +493,7 @@ public class HandHeldAssetManagementService {
         toolUsageOperationAndIpSnResponseListObj  = assetManagementService.getAssetUsageIpSns(assetIpSnRequestObj);
         toolUsageOperationAndIpSnResponseListObj.setOperationCode(toolUsageGetOperationResponseObj.getOperationCode());
         toolUsageOperationAndIpSnResponseListObj.setStepOrderSub(toolUsageGetOperationResponseObj.getStepOrderSub());
-        toolUsageOperationAndIpSnResponseListObj.setLoginId(loginId);
+        toolUsageOperationAndIpSnResponseListObj.setLoginId(req.getLoginId());//Always set the original unstripped login id
         toolUsageOperationAndIpSnResponseListObj.setBusinessUnit(businessUnit);
         
         return toolUsageOperationAndIpSnResponseListObj;
@@ -536,40 +562,64 @@ public class HandHeldAssetManagementService {
         return handHeldToolUsageGetOperationResponseObj;
     }
     
-    private UserLoginResponseDTO  validateLoginIdAndGetUserObj(UserLoginRequestDTO req, String absoluteContexPath) throws Exception{
+    public UserLoginResponseDTO validateLoginIdAndGetUserObj(UserLoginRequestDTO req, String absoluteContexPath) throws Throwable {
+        req.setLoginId(getStrippedLoginId(req.getLoginId(), absoluteContexPath));
+        return (userService.login(req, false, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), absoluteContexPath));
+    }
     
-        UserLoginResponseDTO loginResponseObj;
-        String propFile;
-        String dir = absoluteContexPath+ File.separator+"WEB-INF"+File.separator+"parse"+File.separator;
-        File dirObj = new File(dir);
-        
-        File[] fileList = dirObj.listFiles(new FilenameFilter() { 
-                     public boolean accept(File dirObj, String filename)
-                          { return filename.equals("parsing.properties.en_US"); }
-            } );
-        
-        if(fileList != null){
-            propFile = fileList[0].getName();
-           
+    private static void loadParseProperties(String absoluteContexPath) throws FileNotFoundException, IOException {
+        if (parseProperties == null) {
+            String propFile;
+            String dir = absoluteContexPath + File.separator + "WEB-INF" + File.separator + "parse" + File.separator;
+            File dirObj = new File(dir);
+
+            File[] fileList = dirObj.listFiles(new FilenameFilter() {
+                @Override
+                public boolean accept(File dirObj, String filename) {
+                    return filename.equals("parsing.properties");
+                }
+            });
+            if (fileList != null) {
+                propFile = fileList[0].getAbsolutePath();
+            } else {
+                propFile = dir + "parsing.properties";
+            }
+
+            File file = new File(propFile);
+            logger.debug("Parse properties path is : "+propFile);
+            parseProperties = new Properties();
+            if (file.exists() && file.canRead()) {
+                
+                try (FileInputStream fileInput = new FileInputStream(file)) {
+                    parseProperties.load(fileInput);
+                }
+            } else {
+                logger.debug("We DO NOT have the permission to read the parse property file OR it does NOT exist");
+            }
         }
-        else{
-            propFile = "parsing.properties.en_US";
+    }
+    
+    public String getStrippedLoginId(String loginIdSentFromClient, String absoluteContextPath) throws IOException {
+        String strippedLoginId = loginIdSentFromClient;
+        loadParseProperties(absoluteContextPath);
+        logger.debug("Parse properties available are : "+parseProperties != null ? parseProperties.toString():"null");
+        if(parseProperties != null && parseProperties.containsKey("LOGIN_ID_PREFIX_TO_SKIP")) {
+            int loginIdPrefixToSkip = Integer.parseInt(parseProperties.getProperty("LOGIN_ID_PREFIX_TO_SKIP"));
+            strippedLoginId = loginIdSentFromClient.substring(loginIdPrefixToSkip);
+        }
+        logger.debug("Stripped login ID is : "+strippedLoginId);
+        return strippedLoginId;
+    }
+    
+    private String getStrippedWorkOrderId(String workOrderIdSentFromClient, String absoluteContextPath) throws IOException {
+        String strippedWorkOrderId = workOrderIdSentFromClient;
+        loadParseProperties(absoluteContextPath);
+        if(parseProperties != null && parseProperties.containsKey("WORKORDER_ID_PREFIX_TO_SKIP")) {
+            int workOrderIdPrefixToSkip = Integer.parseInt(parseProperties.getProperty("WORKORDER_ID_PREFIX_TO_SKIP"));
+            strippedWorkOrderId = workOrderIdSentFromClient.substring(workOrderIdPrefixToSkip);
         }
         
-        File file = new File(dir+propFile);
-        Properties properties = new Properties();
-        FileInputStream fileInput = new FileInputStream(file);
-        properties.load(fileInput);
-        
-        Enumeration enuKeys = properties.keys();
-        String key = (String) enuKeys.nextElement();
-        String value = properties.getProperty(key);
-        
-        String originalLoginId = (req.getLoginId()).substring(Integer.parseInt(value));
-        req.setLoginId(originalLoginId);
-        loginResponseObj = userService.login(req, false, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), absoluteContexPath);
-        
-        return loginResponseObj;
+        return strippedWorkOrderId;
     }
             
     private Boolean validateLocationCode(LocationCodeRequestDTO req, String locationCode){

@@ -3,13 +3,13 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 public class RecordToolUsageResponseDTO extends BaseDTO{
-    public Boolean isMasterUdpated;
+    public boolean isMasterUdpated;
 
-    public Boolean getIsMasterUdpated() {
+    public boolean getIsMasterUdpated() {
         return isMasterUdpated;
     }
 
-    public void setIsMasterUdpated(Boolean isMasterUdpated) {
+    public void setIsMasterUdpated(boolean isMasterUdpated) {
         this.isMasterUdpated = isMasterUdpated;
     }    
 }

@@ -130,7 +130,7 @@ public class ToolUsageService {
     
     private void writeNewToolUsageRecord(RecordToolUsageRequestDTO req) throws Exception{
         GtMasterUsage gtMasterUsage = new GtMasterUsage();
-        
+        logger.debug("Tool usage to be recorded is : "+req);
         if (!isNull(req.getModuleSn())) {
             gtMasterUsage.setModuleSn(req.getModuleSn());
         }

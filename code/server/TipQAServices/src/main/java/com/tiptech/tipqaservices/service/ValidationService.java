@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -48,6 +49,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
+import com.tiptech.tipqaservices.dto.AssetResponseDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -531,8 +533,8 @@ public class ValidationService {
         String toolType = tool.getGtype();
         String stockRoom = tool.getStockRoom();
         
-        /** TODO!!!  How do we get Master Business Unit? */
-        GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), null /*asset.getMasetBusinessUnit()*/);
+        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(asset.getBusinessUnit());
+        GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), buObject.getParentBu());
 	
 
         resultPair = validateAssetEmployee(asset, gtType, toolType);
@@ -576,7 +578,7 @@ public class ValidationService {
             }
 
             resultPairs = validateCalibrationCheckOut(asset, tool, gtType);
-            if (!resultPair.isSuccessful) {
+            if (!resultPairs.isEmpty()) {
                 resultPairs.stream().forEach(rp -> sb.append(rp.message));
             }
             
@@ -741,32 +743,32 @@ public class ValidationService {
 	List<ResultAndMessage> resultPairs = new ArrayList();
         
         //CAL_DUE_ON_CK_IN
-        if ("T".equals(gtType.getCalDueOnCkIn()) && !isNull(tool.getCalDueDate()) && tool.getCalDueDate().before(currentDBDate)) {
-            resultPair = new ResultAndMessage();
-            resultPair.isSuccessful = Boolean.FALSE;
-            resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "Calibration", asset.getToolNum(), "");
-            resultPairs.add(resultPair);
-        }
+//        if ("T".equals(gtType.getCalDueOnCkIn()) && !isNull(tool.getCalDueDate()) && tool.getCalDueDate().before(currentDBDate)) {
+//            resultPair = new ResultAndMessage();
+//            resultPair.isSuccessful = Boolean.FALSE;
+//            resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "Calibration", asset.getToolNum(), "");
+//            resultPairs.add(resultPair);
+//        }   
         //PM_DUE_ON_CK_IN
-        if ("T".equals(gtType.getPmDueOnCkIn())) {
-            StringBuffer bMsg = new StringBuffer();
-            String comma = "";
-            List<GtPreventMaintenance> pms = toolDAO.getGtPMs(asset.getToolNum(), asset.getBusinessUnit(), "", "");
-            for(GtPreventMaintenance pm : pms) {
-                if (!isNull(pm.getPmDueDate()) && pm.getPmDueDate().before(currentDBDate)) {
-                    bMsg.append(comma)
-                        .append(pm.getPmType())
-                        .append("Interval".equals(pm.getPmType()) ? " = " + pm.getIntervalType() : "");
-                    comma = ", ";
-                }
-            }
-            if (!(bMsg.toString().isEmpty())) {
-                resultPair = new ResultAndMessage();
-                resultPair.isSuccessful = Boolean.FALSE;
-                resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "PM", asset.getToolNum(), "") + " for " + bMsg;
-                resultPairs.add(resultPair);
-            }
-        }
+//        if ("T".equals(gtType.getPmDueOnCkIn())) {
+//            StringBuffer bMsg = new StringBuffer();
+//            String comma = "";
+//            List<GtPreventMaintenance> pms = toolDAO.getGtPMs(asset.getToolNum(), asset.getBusinessUnit(), "", "");
+//            for(GtPreventMaintenance pm : pms) {
+//                if (!isNull(pm.getPmDueDate()) && pm.getPmDueDate().before(currentDBDate)) {
+//                    bMsg.append(comma)
+//                        .append(pm.getPmType())
+//                        .append("Interval".equals(pm.getPmType()) ? " = " + pm.getIntervalType() : "");
+//                    comma = ", ";
+//                }
+//            }
+//            if (!(bMsg.toString().isEmpty())) {
+//                resultPair = new ResultAndMessage();
+//                resultPair.isSuccessful = Boolean.FALSE;
+//                resultPair.message = String.format(VALIDATE_CALIB_CHECK_IN, "PM", asset.getToolNum(), "") + " for " + bMsg;
+//                resultPairs.add(resultPair);
+//            }
+//        }   
         return resultPairs;
     }
         

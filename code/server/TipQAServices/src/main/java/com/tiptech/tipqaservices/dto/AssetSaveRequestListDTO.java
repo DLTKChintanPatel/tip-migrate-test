@@ -23,5 +23,10 @@ public class AssetSaveRequestListDTO extends BaseDTO {
     public void setSaveRequests(List<AssetSaveRequestDTO> saveRequests) {
         this.saveRequests = saveRequests;
     }
+
+    @Override
+    public String toString() {
+        return "AssetSaveRequestListDTO{" + "saveRequests=" + saveRequests + '}';
+    }
     
 }

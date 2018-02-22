@@ -13,13 +13,13 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class AssetSaveResponseDTO extends BaseDTO {
     
-    private Boolean isAssetUpdated;
+    private boolean isAssetUpdated;
 
-    public Boolean getIsAssetUpdated() {
+    public boolean getIsAssetUpdated() {
         return isAssetUpdated;
     }
 
-    public void setIsAssetUpdated(Boolean isAssetUpdated) {
+    public void setIsAssetUpdated(boolean isAssetUpdated) {
         this.isAssetUpdated = isAssetUpdated;
     }
     

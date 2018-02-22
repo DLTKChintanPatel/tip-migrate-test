@@ -93,6 +93,10 @@ public class HandHeldToolUsageUpdateWORequestDTO {
     public void setToolNumbers(List<String> toolNumbers) {
         this.toolNumbers = toolNumbers;
     }
-    
-    
+
+    @Override
+    public String toString() {
+        return "HandHeldToolUsageUpdateWORequestDTO{" + "workOrder=" + workOrder + ", operation=" + operation + ", stepOrder=" + stepOrder + ", stepOrderSub=" + stepOrderSub + ", businessUnit=" + businessUnit + ", whoModified=" + whoModified + ", loginId=" + loginId + ", requestingEmployee=" + requestingEmployee + ", toolNumbers=" + toolNumbers + '}';
+    }
+
 }
