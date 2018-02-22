@@ -117,6 +117,8 @@ public class AssetManagementService {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
+    @Autowired
+    private BusinessUnitService businessUnitService;
 
     /**
      *
@@ -237,8 +239,9 @@ public class AssetManagementService {
         GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), null, null);
         String toolType = gtMaster.getGtype();
         String stockRoom = gtMaster.getStockRoom();
-        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(asset.getBusinessUnit());
-        GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), asset.getBusinessUnit(), buObject.getParentBu());
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(asset.getBusinessUnit());
+        GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
         
         if (isNullorEmpty(asset.getStockRoomLocation())) {
             asset.setStockRoomLocation(gtMaster.getLocation());
@@ -301,7 +304,8 @@ public class AssetManagementService {
     public GtStatusResponseListDTO getGtStatuses(GtStatusRequestDTO req) {
         GtStatusResponseListDTO response = new GtStatusResponseListDTO();
         GtStatusResponseDTO gtStatusDTO;
-        List<GtStatus> gtStatuses = toolDAO.getGtStatuses(req.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GtStatus> gtStatuses = toolDAO.getGtStatuses(businessUnits);
         List<GtStatusResponseDTO> gtStatusListDTO = new ArrayList(gtStatuses.size());
         for (GtStatus gtStatus : gtStatuses) {
             gtStatusDTO = new GtStatusResponseDTO();
@@ -435,8 +439,9 @@ public class AssetManagementService {
         GtMaster gtMaster = toolDAO.getGtMaster(asset.getToolNum(), asset.getBusinessUnit(), null, null);
         String toolType = gtMaster.getGtype();
         String stockRoom = gtMaster.getStockRoom();
-        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(asset.getBusinessUnit());
-        GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), asset.getBusinessUnit(), buObject.getParentBu());
+
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(asset.getBusinessUnit());
+        GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
         
         if (isNullorEmpty(asset.getStockRoomLocation())) {
             asset.setStockRoomLocation(gtMaster.getLocation());
@@ -472,8 +477,9 @@ public class AssetManagementService {
         if (isNullorEmpty(asset.getGtStatusCode()) || "OE".equalsIgnoreCase(asset.getGtStatusCode())) {
             asset.setGtStatusCode("IE");
         }
-        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(asset.getBusinessUnit());
-        GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), asset.getBusinessUnit(), buObject.getParentBu());
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(asset.getBusinessUnit());
+        GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
 
         //CheckIn=Update
         insertOrUpdateGtToolUse(asset, toolType, stockRoom, EnumTypes.ASSET_TRANSACTION_TYPE.CHECK_IN_EMPLOYEE);

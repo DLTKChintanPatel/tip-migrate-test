@@ -533,9 +533,8 @@ public class ValidationService {
         String toolType = tool.getGtype();
         String stockRoom = tool.getStockRoom();
         
-        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(asset.getBusinessUnit());
-        GtType gtType = toolDAO.getGtType(toolType, asset.getBusinessUnit(), buObject.getParentBu());
-	
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(asset.getBusinessUnit());        
+        GtType gtType = toolDAO.getGtType(toolType, businessUnits);
 
         resultPair = validateAssetEmployee(asset, gtType, toolType);
         if (!resultPair.isSuccessful) {
