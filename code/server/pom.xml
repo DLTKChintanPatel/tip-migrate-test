@@ -96,7 +96,7 @@
         <module>TipQADataModel</module>
         <module>TipQAServices</module>
         <module>TipQAPortal</module>
-        <module>TipQAWebProficy</module>
+        <module>TipQAWeb</module>
     </modules>
     <build>
         <plugins>

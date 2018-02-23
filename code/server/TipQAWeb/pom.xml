@@ -8,11 +8,11 @@
     </parent>
 
     <groupId>com.tiptech</groupId>
-    <artifactId>TipQAWebProficy</artifactId>    
+    <artifactId>TipQAWeb</artifactId>    
     <version>1.0.0</version>
     <packaging>war</packaging>
 
-    <name>TipQAWebProficy</name>
+    <name>TipQAWeb</name>
     <scm>
     <connection>scm:git:ssh://git@10.0.0.35:/~git/iframe.git</connection>
     </scm>

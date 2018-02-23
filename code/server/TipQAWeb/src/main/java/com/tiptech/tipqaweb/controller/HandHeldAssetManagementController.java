@@ -59,11 +59,12 @@ public class HandHeldAssetManagementController {
         HandHeldUpdateLocationAndCheckOutResponseDTO response;
         try {
              response = handHeldAssetManagementService.updateLocations(req , request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HandHeldUpdateLocationAndCheckOutResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -73,11 +74,12 @@ public class HandHeldAssetManagementController {
         HandHeldUpdateLocationAndCheckOutResponseDTO response;
         try {
              response = handHeldAssetManagementService.checkOutTools(req , request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HandHeldUpdateLocationAndCheckOutResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -87,11 +89,12 @@ public class HandHeldAssetManagementController {
         HandHeldToolUsageGetOperationResponseDTO response;
         try {
              response = handHeldAssetManagementService.getHandHeldToolUsageOperation(req , request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HandHeldToolUsageGetOperationResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -101,11 +104,12 @@ public class HandHeldAssetManagementController {
         HandHeldToolUsageUpdateWOResponseDTO response;
         try {
             response = handHeldAssetManagementService.updateAssetsUsageWO(req, request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HandHeldToolUsageUpdateWOResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -116,11 +120,12 @@ public class HandHeldAssetManagementController {
         HanHeldCheckInToolGetBUResponseDTO response;
         try {
              response = handHeldAssetManagementService.getBusinessUnitForCheckIn(req , request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new HanHeldCheckInToolGetBUResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -130,11 +135,12 @@ public class HandHeldAssetManagementController {
         AssetSaveResponseDTO response = null;
         try {
              response = assetManagementService.checkInAssets(req, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -144,11 +150,12 @@ public class HandHeldAssetManagementController {
         AssetUsageIpSnResponseListDTO response;
         try {
              response = handHeldAssetManagementService.getHandHeldToolUsageOperationAndIpSn(req , request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetUsageIpSnResponseListDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -158,11 +165,12 @@ public class HandHeldAssetManagementController {
         AssetSaveResponseDTO response;
         try {
             response = handHeldAssetManagementService.updateAssetsUsageIP(req, request.getRemoteHost(), context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
@@ -176,10 +184,11 @@ public class HandHeldAssetManagementController {
              if(obj != null){
                  response.setIsLogOutSuccess(Boolean.TRUE);
              }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response.setMessage("Exception Occured: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(e.getMessage(), e);
         }
         return response;
     }
