@@ -6,6 +6,7 @@ class AuditListService {
         this.dataService = dataService;
     }
 
+    // TODO remove this call
     getAuditListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {

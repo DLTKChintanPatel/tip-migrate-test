@@ -1094,6 +1094,7 @@ class DataService {
     }
 
     // Audit Management server calls
+    // TODO Remove this call
     getAuditList(params){
         return this.doPut('audit/getAuditList', params);
     }
@@ -1411,6 +1412,7 @@ class DataService {
     }
 
     //Corrective Action
+    // TODO Remove
     getCAList(params){
         return this.doPut('ca/list', params);
     }
@@ -1534,6 +1536,7 @@ class DataService {
     }
 
     //Nonconformance
+    // TODO Remove
     getNcList(params){
         return this.doPut('nc/list',params);
     }
@@ -1711,6 +1714,7 @@ class DataService {
     }
 
      //Source Inspection
+     // TODO Remove
     getSIList(params){
         return this.doPut('Si/list', params);
     }
