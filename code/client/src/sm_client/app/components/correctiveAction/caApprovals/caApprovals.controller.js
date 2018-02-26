@@ -519,7 +519,7 @@ loadCommentMemoText(){
     let descriptionMemoReqDto = {
         moduleType: "CA",
         rStatus: "A",
-        mtsn: this.caRecord.approvalMtsn,
+        mtsn: this.caRecord.approvalMtsn? this.caRecord.approvalMtsn : 0,
         businessUnit: this.userData.businessUnit
     };
     this.caApprovalsService.getMemoText(descriptionMemoReqDto)
