@@ -6,6 +6,7 @@ class ncListService {
         this.dataService = dataService;
     }
 
+    // TODO Remove
     getNcListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {

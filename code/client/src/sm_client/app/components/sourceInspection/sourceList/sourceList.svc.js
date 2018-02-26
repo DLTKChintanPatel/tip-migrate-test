@@ -6,6 +6,7 @@ class sourceListService {
         this.dataService = dataService;
     }
 
+    // TODO Remove
     getSIListData() {
         let userData = this.dataService.getUser().getUserData();
         let request = {
