@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TipQA Asset Management</title>
+  <link href="/TipQAWeb/asset/images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv='expires' content='0'>
+<meta http-equiv='pragma' content='no-cache'>
+<style>
+.bluebar {
+  height: 28px;
+  background: #00215A;
+  color: white;
+  font-size: 11px;
+}
+.LoginBox {
+  background: #DDEBF7;
+}
+.loader {
+  z-index: 1;
+  width: 50px;
+  height: 50px;
+  position:absolute;
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 5px solid #3498db;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+}
+
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+body {
+	background: #eee !important;	
+}
+
+</style>
+<link rel="stylesheet" href="styles/bootstrap.css">
+<script src="scripts/jquery.js"></script>
+<script>
+  $(document).ready(function(){
+	$("#add_err").css('display', 'none', 'important');
+ var $loading = $('#loader').hide();
+$("#loginForm").keyup(function(event){
+    if(event.keyCode == 13){
+      doLogin();
+    }
+}); 
+$(document)
+  .ajaxStart(function () {
+    $loading.show();
+  })
+  .ajaxStop(function () {
+    $loading.hide();
+  });
+	 $("#login").click(doLogin);
+
+  function doLogin() {	
+		  username = $("#name").val();
+		  password = $("#word").val();
+       $.ajax('/TipQAWeb/sfs/login', {
+            method: 'PUT',
+            contentType: 'application/json',
+            xhrFields: {
+                withCredentials: true
+            },
+            beforeSend: function()
+                {
+                  $("#add_err").css('display', 'inline', 'important');
+                  $("#add_err").html("<div class='loader'></div>")
+                  console.log('Waiting...');
+                  // $('#loader').show();
+                },
+            data: JSON.stringify({
+              loginId: username,
+              password: password 
+            })
+        })
+        .then(
+          // $('#loader').hide();
+            function success(result) {
+              console.log('result ',result);
+              if(result.messageType == 'INFO'){
+                  window.location.replace("index.spa.html#/app/assetmanagement/assethome");
+              }else{
+                $("#error").html("Error: "+result.message);
+                  // alert('Login failed. Reason: '+result.message); // Error!
+              }
+            } , function failed(result) {
+              $("#error").html("Error: "+result.statusText);
+              // alert('Login failed. Reason: '+result.statusText); // Error!
+            }
+        );
+	}
+});
+</script>
+</head>
+<body>
+<div style="margin-top:50px" id="TopBlueBar" class="row"><div class="col-md-6 col-md-offset-3 bluebar"></div></div>
+   <form id="loginForm">
+<div style="margin-top:50px; margin-bottom:100px;" class="col-md-6 col-md-offset-3">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="form-login">
+            <h2>Please Login</h2>
+            <label for="name">Username </label>
+            <input type="text" class="form-control input-sm chat-input" placeholder="Username" name="name" id="name"/>
+            <br/>
+            <label for="word">Password </label>
+            <input type="password" class="form-control input-sm chat-input" placeholder="Password" name="word" id="word"/>
+            <br/>
+            <div class="wrapper">
+            <span class="group-btn">    
+            <input type="button" id="login" name="login" value="Login" class="btn btn-primary btn-md"/> 
+            </span><div id ="loader" class="loader"></div><div id ="error" class="error"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</form>
+      <div id="FooterBlueBar"" class="col-md-6 col-md-offset-3 bluebar text-right">&#169; 2016 TIP Technologies - N14 W24200 Tower Place Suite 100 Waukesha, WI 53188 - (262) 544-1211 </div>
+    
+</body>
+
+</html>
