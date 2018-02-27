@@ -1,0 +1,46 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.dto.IPStandardRemarkDTO;
+import java.util.ArrayList;
+import java.util.List;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+@Repository(value = "IPStandardRemarkDAO")
+@Transactional
+public class IPStandardRemarkDAO extends BaseDAO{
+
+    public List<IPStandardRemarkDTO> getStandardRemarks(List<String> businessUnits) throws Exception{
+        if (businessUnits == null){
+            return null;//Malformed input.
+        }
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT SHORT_DESC, BUSINESS_UNIT, STANDARD_TEXT_MTSN, ATTACHMENT_GRP \n");
+        sql.append("FROM G_STANDARD_TEXT \n");
+        sql.append("WHERE APPLIES_TO_IP_CRITERIA = 'T' \n");
+        sql.append("AND R_STATUS = 'A' \n");
+        sql.append("AND BUSINESS_UNIT IN :businessUnits \n");
+        sql.append("ORDER BY SHORT_DESC \n");
+        
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        //Add parameters in:
+        query.setParameterList("businessUnit", businessUnits);
+
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        List<IPStandardRemarkDTO> response = new ArrayList();
+        
+        //Convert query response to return type:
+        for (Object[] queryResponse : queryResponseList) {
+            response.add(new IPStandardRemarkDTO(queryResponse));
+        }
+        return response;
+    }
+}

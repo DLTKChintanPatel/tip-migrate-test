@@ -1,0 +1,145 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.service.iFrame;
+
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.context.annotation.Scope;
+import org.springframework.context.annotation.ScopedProxyMode;
+import org.springframework.stereotype.Component;
+
+/**
+ *
+ * @author lgh
+ */
+
+@Component(value = "UserInfo")
+@Scope(value="session", proxyMode=ScopedProxyMode.TARGET_CLASS)
+public class UserInfo implements Serializable {
+    private boolean isAuthenticated;
+    private String businessUnit;
+    private String masterBusinessUnit;
+    private String restrictCustomer;
+    private String restrictSupplier;
+    private String restrictSupplierSite;
+    private boolean activateSupplierBySiteCode;
+    private String loginId;
+    private String lastName;
+    private String firstName;
+    private Map securityGroupMap;
+    private Map menuAccessMap;
+    private Map allowDenyMap;
+    
+    final static Logger logger = LogManager.getLogger(UserInfo.class);
+    
+    public boolean isIsAuthenticated() {
+        return isAuthenticated;
+    }
+
+    public void setIsAuthenticated(boolean isAuthenticated) {
+        this.isAuthenticated = isAuthenticated;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    public String getRestrictCustomer() {
+        return restrictCustomer;
+    }
+
+    public void setRestrictCustomer(String restrictCustomer) {
+        this.restrictCustomer = restrictCustomer;
+    }
+
+    public String getRestrictSupplier() {
+        return restrictSupplier;
+    }
+
+    public void setRestrictSupplier(String restrictSupplier) {
+        this.restrictSupplier = restrictSupplier;
+    }
+
+    public String getRestrictSupplierSite() {
+        return restrictSupplierSite;
+    }
+
+    public void setRestrictSupplierSite(String restrictSupplierSite) {
+        this.restrictSupplierSite = restrictSupplierSite;
+    }
+
+    public boolean isActivateSupplierBySiteCode() {
+        return activateSupplierBySiteCode;
+    }
+
+    public void setActivateSupplierBySiteCode(boolean activateSupplierBySiteCode) {
+        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public Map getSecurityGroupMap() {
+        return securityGroupMap;
+    }
+
+    public void setSecurityGroupMap(Map securityGroupMap) {
+        this.securityGroupMap = securityGroupMap;
+    }
+
+    public Map getMenuAccessMap() {
+        return menuAccessMap;
+    }
+
+    public void setMenuAccessMap(Map menuAccessMap) {
+        this.menuAccessMap = menuAccessMap;
+    }
+
+    public Map getAllowDenyMap() {
+        return allowDenyMap;
+    }
+
+    public void setAllowDenyMap(Map allowDenyMap) {
+        this.allowDenyMap = allowDenyMap;
+    }
+}
