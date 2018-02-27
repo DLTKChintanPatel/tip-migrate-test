@@ -65,7 +65,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 
-@Service(value = "NonconformanceClosureService")
+@Service(value = "NonconformanceClosureServiceIF")
 @Scope("singleton")
 public class NonconformanceClosureService {
     

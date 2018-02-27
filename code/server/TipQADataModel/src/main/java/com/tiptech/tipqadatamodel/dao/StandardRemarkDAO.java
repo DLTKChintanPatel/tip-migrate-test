@@ -9,12 +9,12 @@ import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-@Repository(value = "IPStandardRemarkDAO")
+@Repository(value = "StandardRemarkDAO")
 @Transactional
 public class StandardRemarkDAO extends BaseDAO{
 
-    public List<StandardRemarkDTO> getStandardRemarks(String businessUnit, String masterBusinessUnit, String moduleType) throws Exception{
-        if (businessUnit == null){
+    public List<StandardRemarkDTO> getStandardRemarks(List<String> businessUnits, String moduleType) throws Exception{
+        if (businessUnits == null){
             return null;//Malformed input.
         }
         //Build the query string:
@@ -29,14 +29,13 @@ public class StandardRemarkDAO extends BaseDAO{
         }
 
         sql.append("AND R_STATUS = 'A' \n");
-        sql.append("AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit) \n");
+        sql.append("AND BUSINESS_UNIT IN :businessUnits \n");
         sql.append("ORDER BY SHORT_DESC \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters in:
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameterList("businessUnit", businessUnits);
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<StandardRemarkDTO> response = new ArrayList();

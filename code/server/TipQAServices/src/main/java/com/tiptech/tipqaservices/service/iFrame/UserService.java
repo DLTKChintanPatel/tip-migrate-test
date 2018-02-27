@@ -58,7 +58,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
-@Service(value = "UserService")
+@Service(value = "UserServiceIF")
 @Scope("singleton")
 public class UserService {
     private Map<String, String> businessUnitToParent;

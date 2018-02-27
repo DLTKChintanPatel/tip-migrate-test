@@ -106,7 +106,7 @@ import java.security.InvalidParameterException;
 import org.zefer.pd4ml.PD4Constants;
 import org.zefer.pd4ml.PD4ML;
 
-@Service(value = "NonconformanceService")
+@Service(value = "NonconformanceServiceIF")
 @Scope("singleton")
 public class NonconformanceService {
 

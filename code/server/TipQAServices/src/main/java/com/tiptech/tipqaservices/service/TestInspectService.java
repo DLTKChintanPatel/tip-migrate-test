@@ -130,7 +130,7 @@ public class TestInspectService {
             responseDTO.setOperationCustomPopup(getOperationCustomPopup(requestDTO.getOperationCode(), requestDTO.getBusinessUnit()));
         }
         
-        responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), "SN"));
+        responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(businessUnits, "SN"));
         
         responseDTO.setSkillsToEmpList(userService.getGSkillsToEmpList(requestDTO.getLoginId(), requestDTO.getBusinessUnit()));
         

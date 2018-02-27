@@ -12,18 +12,18 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController(value = "IPStandardRemarkController")
+@RestController(value = "StandardRemarkController")
 public class StandardRemarkController {
     
     final static Logger logger = LogManager.getLogger(StandardRemarkController.class);
     
     @Autowired
-    StandardRemarkService ipStandardRemarkService;
+    StandardRemarkService standardRemarkService;
     
     @RequestMapping(value = "/getStandardRemarks", method = RequestMethod.PUT)
     public StandardRemarkResponseDTO findPersonOrApprGrp(@RequestBody StandardRemarkRequestDTO request){
         try{
-            StandardRemarkResponseDTO response = ipStandardRemarkService.getStandardRemarks(request);
+            StandardRemarkResponseDTO response = standardRemarkService.getStandardRemarks(request);
             return response;
         } catch (Exception e) {
             System.out.println(request.toString());

@@ -90,7 +90,7 @@ import org.springframework.util.StringUtils;
  *
  * @author lgh
  */
-@Service(value = "ValidationService")
+@Service(value = "ValidationServiceIF")
 @Scope("singleton")
 public class ValidationService {
 
