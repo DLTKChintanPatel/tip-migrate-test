@@ -1,0 +1,136 @@
+//Matthew P. Menze, Saturn Systems - 2016
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
+import java.util.List;
+
+public class TestInspectValidationRequestDTO {
+    
+    private List<String> selectedSerials;
+    private List<TestInspectComponentsDTO> components;
+    private String workOrder;
+    private String operationCode;
+    private Long stepOrder;
+    private Long stepOrderSub;
+    private String businessUnit;
+    private String masterBusinessUnit;
+    private Boolean retestInsp;
+    private String partNumber;
+    private Boolean isPass;
+    private String inspectionPartRev;
+    private List<String> toolNums;
+    private OperationCustomPopupDTO operationCustomPopupDTO;
+
+    public List<String> getSelectedSerials() {
+        return selectedSerials;
+    }
+
+    public void setSelectedSerials(List<String> selectedSerials) {
+        this.selectedSerials = selectedSerials;
+    }
+
+    public List<TestInspectComponentsDTO> getComponents() {
+        return components;
+    }
+
+    public void setComponents(List<TestInspectComponentsDTO> components) {
+        this.components = components;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getMasterBusinessUnit() {
+        return masterBusinessUnit;
+    }
+
+    public void setMasterBusinessUnit(String masterBusinessUnit) {
+        this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    public Boolean getRetestInsp() {
+        return retestInsp;
+    }
+
+    public void setRetestInsp(Boolean retestInsp) {
+        this.retestInsp = retestInsp;
+    }
+
+    public String getPartNumber(){
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber){
+        this.partNumber = partNumber;
+    }
+    
+    public Boolean isIsPass(){
+        return isPass;
+    }
+
+    public void setIsPass(Boolean isPass){
+        this.isPass = isPass;
+    }
+
+    public String getInspectionPartRev() {
+        return inspectionPartRev;
+    }
+
+    public void setInspectionPartRev(String inspectionPartRev) {
+        this.inspectionPartRev = inspectionPartRev;
+    }
+
+    public List<String> getToolNums() {
+        return toolNums;
+    }
+
+    public void setToolNums(List<String> toolNum) {
+        this.toolNums = toolNum;
+    }
+
+    public OperationCustomPopupDTO getOperationCustomPopupDTO(){
+        return operationCustomPopupDTO;
+    }
+
+    public void setOperationCustomPopupDTO(OperationCustomPopupDTO operationCustomPopupDTO){
+        this.operationCustomPopupDTO = operationCustomPopupDTO;
+    }
+
+}

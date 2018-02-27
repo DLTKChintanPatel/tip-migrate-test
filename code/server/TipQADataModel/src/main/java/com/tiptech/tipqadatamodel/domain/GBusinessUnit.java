@@ -155,6 +155,10 @@ public class GBusinessUnit  implements java.io.Serializable {
      private String hostOrganizationAslDefault;
      private String hostOrganizationAslEnabled;
      private String hostOrganizationAslList;
+     private String ipCreateOutboundOnInsert;  //34241/34161
+     private String ipCreateOutboundOnComplete;  //34241/34161
+     private String ipCreateOutboundOnUpdate;  //34241/34161
+     private String usePickListCreateConfig;
 
 
 
@@ -1421,6 +1425,38 @@ public class GBusinessUnit  implements java.io.Serializable {
 
     public void setHostOrganizationAslList(String hostOrganizationAslList) {
         this.hostOrganizationAslList = hostOrganizationAslList;
+    }
+
+    public String getIpCreateOutboundOnInsert() {
+        return ipCreateOutboundOnInsert;
+    }
+
+    public void setIpCreateOutboundOnInsert(String ipCreateOutboundOnInsert) {
+        this.ipCreateOutboundOnInsert = ipCreateOutboundOnInsert;
+    }
+
+    public String getIpCreateOutboundOnComplete() {
+        return ipCreateOutboundOnComplete;
+    }
+
+    public void setIpCreateOutboundOnComplete(String ipCreateOutboundOnComplete) {
+        this.ipCreateOutboundOnComplete = ipCreateOutboundOnComplete;
+    }
+
+    public String getIpCreateOutboundOnUpdate() {
+        return ipCreateOutboundOnUpdate;
+    }
+
+    public void setIpCreateOutboundOnUpdate(String ipCreateOutboundOnUpdate) {
+        this.ipCreateOutboundOnUpdate = ipCreateOutboundOnUpdate;
+    }
+
+    public String getUsePickListCreateConfig() {
+        return usePickListCreateConfig;
+    }
+
+    public void setUsePickListCreateConfig(String usePickListCreateConfig) {
+        this.usePickListCreateConfig = usePickListCreateConfig;
     }
    
 }

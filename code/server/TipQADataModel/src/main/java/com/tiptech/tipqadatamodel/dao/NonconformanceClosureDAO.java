@@ -137,7 +137,7 @@ public class NonconformanceClosureDAO extends BaseDAO{
                 highestLetter = ncLetter.getNcLetter();
             }
             if (highestLetter.compareTo(ncLetter.getNcLetter()) == 0) {
-                if (highestNumber.compareTo(ncLetter.getLineNumber().toString()) < 0){
+                if (ncLetter.getLineNumber() != null && highestNumber.compareTo(ncLetter.getLineNumber().toString()) < 0){
                     highestNumber = ncLetter.getLineNumber().toString();
                 }
             }     
@@ -149,12 +149,12 @@ public class NonconformanceClosureDAO extends BaseDAO{
         if (businessUnit == null || securityGroupsList == null){
             return null;//Malformed input.
         }
-        String securityGroups = "";    
+        StringBuilder securityGroups = new StringBuilder(2048);   
         for (int i=0; i<securityGroupsList.size(); i++){
             if (i<securityGroupsList.size()-1){
-                securityGroups = securityGroups+"'"+securityGroupsList.get(i)+"', ";
+                securityGroups.append("'").append(securityGroupsList.get(i)).append("', ");
             } else {
-                securityGroups = securityGroups+"'"+securityGroupsList.get(i)+"'";
+                securityGroups.append("'").append(securityGroupsList.get(i)).append("'");
             }
         }
         //Build the query string:
@@ -423,6 +423,51 @@ public class NonconformanceClosureDAO extends BaseDAO{
         BigDecimal count = new BigDecimal(result.toString());
         return count;
                 
+    }
+    
+    public List<Object[]> getNcClsSerialDisp(String businessUnit, String masterBusinessUnit, Long ncsn){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" select NC_SERIAL_MASTER.SN, "
+                + " (select MRP_DIS_CODE from G_DISP_CODES where DIS_CODE = NCLINE_D.DISPOSITION and business_unit in (:businessUnit, :masterBusinessUnit) and R_STATUS = 'A') as mrpDisCode \n");
+        sql.append(" from NCLINE_D, NC_SERIAL_CLS, NC_SERIAL_MASTER \n");
+        sql.append(" where NCLINE_D.NCSN = :ncsn  \n");
+        sql.append(" and NCLINE_D.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" and ((NCLINE_D.NCSN = NC_SERIAL_CLS.NCSN) \n");
+        sql.append(" and (NCLINE_D.NC_LETTER = NC_SERIAL_CLS.NC_LETTER) \n");
+        sql.append(" and (NCLINE_D.LINE_NUMBER = NC_SERIAL_CLS.LINE_NUMBER) \n");
+        sql.append(" and (NCLINE_D.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT)) \n");
+        sql.append(" and ((NC_SERIAL_MASTER.NC_TRANSACT_SN = NC_SERIAL_CLS.NC_TRANSACT_SN) \n");
+        sql.append(" and (NC_SERIAL_MASTER.BUSINESS_UNIT = NC_SERIAL_CLS.BUSINESS_UNIT)) \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameter("ncsn", ncsn);
+        
+        return query.list();
+    
+    }//Placeholder
+    
+    public List<Object[]> getNcClsNonserialDisp(String businessUnit, String masterBusinessUnit, Long ncsn){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" select NCLINE_CLS.PHYSICAL_QTY, "
+                + "( select MRP_DIS_CODE from G_DISP_CODES where DIS_CODE = NCLINE_D.DISPOSITION and business_unit in (:businessUnit, :masterBusinessUnit) and R_STATUS = 'A' ) as mrpDisCode \n");
+        sql.append(" from NCLINE_D, NCLINE_CLS \n");
+        sql.append(" where NCLINE_D.NCSN = :ncsn \n");
+        sql.append(" AND NCLINE_D.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND (NCLINE_D.NCSN = NCLINE_CLS.NCSN) \n");
+        sql.append(" AND (NCLINE_D.NC_LETTER = NCLINE_CLS.NC_LETTER) \n");
+        sql.append(" AND (NCLINE_D.LINE_NUMBER = NCLINE_CLS.LINE_NUMBER) \n");
+        sql.append(" AND (NCLINE_D.BUSINESS_UNIT = NCLINE_CLS.BUSINESS_UNIT) \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+        query.setParameter("ncsn", ncsn);
+        
+        return query.list();
     }
 
 }

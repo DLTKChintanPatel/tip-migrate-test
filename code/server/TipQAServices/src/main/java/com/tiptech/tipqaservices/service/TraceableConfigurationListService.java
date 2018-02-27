@@ -4,7 +4,9 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
@@ -14,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
@@ -25,15 +28,25 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationListRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationListResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
-
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -42,6 +55,8 @@ import org.springframework.stereotype.Service;
 @Service(value = "TraceableConfigurationListService")
 @Scope("singleton")
 public class TraceableConfigurationListService {
+    
+    final static Logger logger = LogManager.getLogger(TraceableConfigurationListService.class);
     
     @Autowired
     private UserService userService;
@@ -56,6 +71,9 @@ public class TraceableConfigurationListService {
     private SecurityDAO securityDAO;
 
     @Autowired
+    private DeviceApprovalService deviceApprovalService;
+
+    @Autowired
     private MemosDAO memosDAO;
     
     @Autowired
@@ -67,12 +85,22 @@ public class TraceableConfigurationListService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
+    @Autowired
+    private SnSetupDAO snSetupDAO;
+
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(TraceableConfigurationListRequestDTO request) throws Exception {
+        if (isNull(request)) {
+            throw new IllegalArgumentException(objToString(request, TraceableConfigurationListRequestDTO.class));
+        }
         String businessUnit = request.getBusinessUnit();
+        String masterBusinessUnit = request.getMasterBusinessUnit();
         List<String> businessUnits = null;
         
         String orderNum = request.getOrderNum();
         List<String> serialsList = request.getSerials();
+        Boolean isSerialized = request.getIsSerialized();
+        
+        
         //DAO expects null, not empty parameters.
         if ("".equals(businessUnit)) {
             businessUnit = null;
@@ -83,22 +111,30 @@ public class TraceableConfigurationListService {
         if ("".equals(orderNum)) {
             orderNum = null;
         }
+        TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
+        if(serialsList == null || serialsList.isEmpty()){
+            String workOrderAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(businessUnit);
+            if(workOrderAsLotCode.equals("F")){
+                throw new IllegalStateException("Unsupported : Workorder as Lotcode parameter is turned OFF. Instead it should be ON");
+            }
+        }
         //Convert serialsList to string format expected by DAO:
-        String serials = "";
-        if (serialsList != null) {
+        String serials = null;
+        StringBuffer serialsBuf = new StringBuffer();
+        if (serialsList != null && serialsList.size() > 0) {
             for (int i = 0; i < serialsList.size(); i++) {
                 if (i < serialsList.size() - 1) {
-                    serials = serials + "'" + serialsList.get(i) + "', ";
+                    serialsBuf = serialsBuf.append("'").append(serialsList.get(i)).append("', ");
                 } else {
-                    serials = serials + "'" + serialsList.get(i) + "'";
+                    serialsBuf = serialsBuf.append("'").append(serialsList.get(i)).append("'");
                 }
             }
-        } else {
-            serials = null;
-        }
-        TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
+            serials = serialsBuf.toString();
+        }        
+        
+//        TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
 
-        List<TraceableConfigurationListDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(businessUnits, orderNum, serials);
+        List<TraceableConfigurationListDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(businessUnit, masterBusinessUnit, orderNum, serials, isSerialized);
         if (tcTempList != null) {
             List<TraceableConfigurationListDTO> tcList = new ArrayList();
             for (TraceableConfigurationListDTO traceableConfigurationItem : tcTempList) {
@@ -112,8 +148,11 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableConfigurationSetupResponseDTO getTraceableConfigurationSetup(TraceableConfigurationSetupRequestDTO reqDTO) {
+        if (isNull(reqDTO)) {
+            throw new IllegalArgumentException(objToString(reqDTO, TraceableConfigurationSetupRequestDTO.class));
+        }
         TraceableConfigurationSetupResponseDTO respDTO = new TraceableConfigurationSetupResponseDTO();
-        SnSetup snSetup = itemDAO.getSnSetup(reqDTO.getBusinessUnit());
+        SnSetup snSetup = snSetupDAO.getSnSetup(reqDTO.getBusinessUnit()); 
         if(snSetup != null) {
             respDTO.setLockULConfgCmnt(snSetup.getLockUlConfgCmnt());
             respDTO.setSubstWorkOrder(snSetup.getSubstWorkOrder());
@@ -135,6 +174,12 @@ public class TraceableConfigurationListService {
     //TODO: convert this to use PropertyHelper.consolidateSecurityProperties 
     private void setSecurityFlags(TraceableConfigurationSetupRequestDTO reqDTO, 
         TraceableConfigurationSetupResponseDTO respDTO) {
+        if (isNull(reqDTO)) {
+            throw new IllegalArgumentException(objToString(reqDTO, TraceableConfigurationSetupRequestDTO.class));
+        }
+        if (isNull(respDTO)) {
+            throw new IllegalArgumentException(objToString(respDTO, TraceableConfigurationSetupResponseDTO.class));
+        }
         if (reqDTO.getSecurityGroups() != null) {
             List<SnPwadmin> snPwadminList = securityDAO.getSnPwadminList(reqDTO.getSecurityGroups(), reqDTO.getBusinessUnit());
             respDTO.setAllowChangeNontraceFields("F");
@@ -167,9 +212,12 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableConfigurationGetResponseDTO getTraceableConfiguration(TraceableConfigurationGetRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {
+        if (isNull(requestDTO)) {
+            throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationGetRequestDTO.class));
+        }
         TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
         BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
-        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder(), requestDTO.getIsSerialised(), requestDTO.getUlLotCode());
 
         if (snUpperLevel == null) {
             return traceableConfigurationGetResponseDTO;
@@ -185,10 +233,13 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableConfigurationGetResponseDTO drillUp(TraceableConfigurationGetRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {
+        if (isNull(requestDTO)) {
+            throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationGetRequestDTO.class));
+        }        
         TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = new TraceableConfigurationGetResponseDTO();
         BeanUtils.copyProperties(traceableConfigurationGetResponseDTO, requestDTO);
         //SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
-        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevelDrillUp(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder());
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevelDrillUp(requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), requestDTO.getSerialNumber(), requestDTO.getTraceBySerialNumber(), requestDTO.getWorkOrder(), requestDTO.getSubstWorkOrder(),requestDTO.getUlLotCode());
         
         if (snUpperLevel == null) {
             return traceableConfigurationGetResponseDTO;
@@ -204,6 +255,9 @@ public class TraceableConfigurationListService {
     }
     
     private List<LowerConfigurationDTO> loadLowerLevel(TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO) throws IllegalAccessException, InvocationTargetException {
+        if (isNull(traceableConfigurationGetResponseDTO)) {
+            throw new IllegalArgumentException(objToString(traceableConfigurationGetResponseDTO, TraceableConfigurationGetResponseDTO.class));
+        }
 
         List<LowerLevelResponseDTO> lowerLevelResponseDTOList = itemDAO.getSnLowerLevel(traceableConfigurationGetResponseDTO.getBusinessUnit(), traceableConfigurationGetResponseDTO.getUlsn(), traceableConfigurationGetResponseDTO.getUlRev());
         List<LowerConfigurationDTO> lowerConfigurationDTOList = new ArrayList(lowerLevelResponseDTOList.size());
@@ -217,6 +271,9 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableConfigurationPickListResponseDTO getPickListValues(TraceableConfigurationPickListRequestDTO requestDTO) {
+        if (isNull(requestDTO)) {
+            throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationPickListRequestDTO.class));
+        }
         TraceableConfigurationPickListResponseDTO responseDTO = new TraceableConfigurationPickListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         
@@ -234,6 +291,9 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(TraceableConfigurationApplyChangesRequestDTO requestDTO) throws SQLException, Exception {
+        if (isNull(requestDTO) || isNull(requestDTO.getIsTextRevised()) || isNull(requestDTO.isCompletingConfig()) || isNull(requestDTO.isIsRowDeleted())) {
+            throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationApplyChangesRequestDTO.class));
+        }
         TraceableConfigurationApplyChangesResponseDTO response = new TraceableConfigurationApplyChangesResponseDTO();       
           
         boolean isAttachmentRevised = ("T".equals(requestDTO.getIsAttachmentRevised()));
@@ -252,6 +312,9 @@ public class TraceableConfigurationListService {
                 response.setSuccess("F");
                 response.setErrorMessage("No old upper level found.");
                 return response;
+            }
+            if(isNull(requestDTO.getIsTextRevised())){
+                throw new IllegalArgumentException(objToString(requestDTO, TraceableConfigurationApplyChangesRequestDTO.class));
             }
             BigDecimal UlRev = oldSnUpperLevel.getUlRev();
             oldSnUpperLevel.setRStatus(("I"));
@@ -291,11 +354,21 @@ public class TraceableConfigurationListService {
             itemDAO.saveSnUpperLevel(newSnUpperLevel);
 
             if (requestDTO.getLowerConfigurationList() != null) {
+                /**
+                 * We are about to save the records. Validate, find and remove the serial number, lot code and heat code on duplicate records.
+                 * This is the last line of defense to avoid saving duplicate records.
+                 * TODO : Risk here is a fundamental design flaw where the list is sorted in the natural order of insertion and not in any guaranteed order.
+                 */
+                resetSerialLotAndHeatCodeInformationOnDuplicatePartSerialRecords(requestDTO.getBusinessUnit(), requestDTO.getLowerConfigurationList());
+                
                 List<LowerConfigurationDTO> responseConfigList = new ArrayList();
                 for (LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
                     LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
                     lowerConfigurationDTO.setUlRev(UlRev);
-                    lowerConfigurationDTO.setIsModified(true);            
+                    lowerConfigurationDTO.setIsModified(true);  
+                    if(isNull(lowerConfigurationDTO.isIsDeleted()) || isNull(lowerConfigurationDTO.isIsInserted()) || isNull(lowerConfigurationDTO.isIsModified())){
+                        throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
+                    }
                     if (lowerConfigurationDTO.isIsDeleted()) {
                         memosDAO.deleteMemo("SN", requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn());
                     } else if (lowerConfigurationDTO.isIsInserted()){
@@ -322,9 +395,12 @@ public class TraceableConfigurationListService {
                         newSnLowerLevel.setComponentRev(1);
                         newSnLowerLevel.setQaConfirmed("F");
                         newSnLowerLevel.setCustomerReportable("F");
-                        BeanUtils.copyProperties(newSnLowerLevel, requestDTO);
-                        BeanUtils.copyProperties(newSnLowerLevel, lowerConfigurationDTO);
-
+                        org.springframework.beans.BeanUtils.copyProperties(requestDTO, newSnLowerLevel, PropertyHelper.getNullPropertyNames(requestDTO)); 
+                        org.springframework.beans.BeanUtils.copyProperties(lowerConfigurationDTO, newSnLowerLevel, PropertyHelper.getNullPropertyNames(lowerConfigurationDTO)); 
+                        
+                        if(isNull(lowerConfigurationDTO.isIsTextRevised())){
+                            throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
+                        }
                         if (lowerConfigurationDTO.isIsTextRevised()){
                             newSnLowerLevel.setLlCustMtsn(memosDAO.updateMemo("SN", lowerConfigurationDTO.getLlcustText(), requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlCustMtsn()));
                         }
@@ -343,7 +419,9 @@ public class TraceableConfigurationListService {
                         SnLowerLevel newSnLowerLevel = new SnLowerLevel();
                         BeanUtils.copyProperties(newSnLowerLevel, oldSnLowerLevel);
                         BeanUtils.copyProperties(newSnLowerLevel, lowerConfigurationDTO);
-
+                        if(isNull(lowerConfigurationDTO.isIsTextRevised())){
+                            throw new IllegalArgumentException(objToString(lowerConfigurationDTO, LowerConfigurationDTO.class));
+                        }
                         if (requestDTO.isCompletingConfig()){
                             newSnLowerLevel.setComponentRev(newSnLowerLevel.getComponentRev()+1);
                         }
@@ -373,13 +451,179 @@ public class TraceableConfigurationListService {
             response.setUlRev(newSnUpperLevel.getUlRev());
             response.setUlConfigMTSN(newSnUpperLevel.getUlConfigMtsn());
             response.setWhoModified(newSnUpperLevel.getWhoModified());
+            response.setUlAttachmentGrp(newSnUpperLevel.getAttachmentGrp());
         } else {
             response.setSuccess("T");
             response.setUlRev(requestDTO.getUlRev());
             response.setUlConfigMTSN(requestDTO.getUlConfigMTSN());
             response.setWhoModified(requestDTO.getWhoModified());
-            response.setLowerConfigurationList(requestDTO.getLowerConfigurationList());                        
+            response.setLowerConfigurationList(requestDTO.getLowerConfigurationList());      
+            response.setUlAttachmentGrp(requestDTO.getAttachmentGrp());
         }
         return response;
+    }
+    
+    
+    private void resetSerialLotAndHeatCodeInformationOnDuplicatePartSerialRecords(String businessUnit, List<LowerConfigurationDTO> lowerConfigDTOList) {
+        if (lowerConfigDTOList != null && !lowerConfigDTOList.isEmpty()) {
+            Map<String, TCLowerLevelRecordsDuplicateCheckModel> duplicateLowerLevelRecordsCheckModelMap
+                    = buildDuplicateLowerLevelRecordsCheckModelMap(businessUnit, lowerConfigDTOList);
+            
+            Iterator<Entry<String, TCLowerLevelRecordsDuplicateCheckModel>> duplicateLowerLevelRecordsCheckModelMapIter = duplicateLowerLevelRecordsCheckModelMap.entrySet().iterator();
+            Entry<String, TCLowerLevelRecordsDuplicateCheckModel> duplicateLowerLevelRecordsCheckModelMapEntry;
+            TCLowerLevelRecordsDuplicateCheckModel dupCheckModel;
+            while (duplicateLowerLevelRecordsCheckModelMapIter.hasNext()) {
+                duplicateLowerLevelRecordsCheckModelMapEntry = duplicateLowerLevelRecordsCheckModelMapIter.next();
+                String llPartNumber = duplicateLowerLevelRecordsCheckModelMapEntry.getKey();
+                dupCheckModel = duplicateLowerLevelRecordsCheckModelMapEntry.getValue();
+
+                Iterator<Entry<String, Integer>> numberOfDupRecordsPerSerialPartIter = dupCheckModel.getNoOfDuplicateULLLRecordsAllowedForSerialPartCombination().entrySet().iterator();
+                Entry<String, Integer> numberOfDupRecordsPerSerialPartEntry;
+
+                while (numberOfDupRecordsPerSerialPartIter.hasNext()) {
+                    numberOfDupRecordsPerSerialPartEntry = numberOfDupRecordsPerSerialPartIter.next();
+                    String llSerialNumber = numberOfDupRecordsPerSerialPartEntry.getKey();
+                    int numberOfDuplicateRecordsInDB = numberOfDupRecordsPerSerialPartEntry.getValue();
+                    int numberOfDuplicateRecordsAllowed = ((dupCheckModel.isItemMasterParameterForAllowingLowerLevelDuplicateRecords())
+                            ? (dupCheckModel.getMaximumNumberOfDuplicateRecordsAllowed()) : 1);
+                    int numberOfDuplicateRecordsPresent = numberOfDuplicateRecordsInDB;
+                    List<LowerConfigurationDTO> lowerLevelConfigList = lowerConfigDTOList;
+                    LowerConfigurationDTO lowerLevelConfigRec;
+                    for (int i = 0; i < lowerLevelConfigList.size(); i++) {
+                        lowerLevelConfigRec = lowerLevelConfigList.get(i);
+                        if (llPartNumber.equals(lowerLevelConfigRec.getLlPartNumber())
+                                && llSerialNumber != null
+                                && llSerialNumber.equals(lowerLevelConfigRec.getLlSerialNumber())) {
+                            numberOfDuplicateRecordsPresent++;
+                            if (numberOfDuplicateRecordsPresent > numberOfDuplicateRecordsAllowed) {
+                                logger.debug("Duplicate LL records observed and resetting the Serial Number, Part Number, Lot Code and Heat Code information on them :" + lowerLevelConfigRec);
+                                lowerLevelConfigRec.setLlSerialNumber("");
+                                lowerLevelConfigRec.setLlPartNumber("");
+                                if (lowerLevelConfigRec.getLotCode() != null) {
+                                    lowerLevelConfigRec.setLotCode("");
+                                }
+                                if (lowerLevelConfigRec.getHeatCode() != null) {
+                                    lowerLevelConfigRec.setHeatCode("");
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+    
+    private Map<String, TCLowerLevelRecordsDuplicateCheckModel> buildDuplicateLowerLevelRecordsCheckModelMap(String businessUnit, List<LowerConfigurationDTO> lowerConfigDTOList) {
+        Map<String, TCLowerLevelRecordsDuplicateCheckModel> duplicateLowerLevelRecordsCheckModelMap = new HashMap<>();
+        TCLowerLevelRecordsDuplicateCheckModel duplicateLowerLevelRecordsCheckModel;
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        
+        if (lowerConfigDTOList != null) {
+            for (LowerConfigurationDTO lowerConfigurationDTO : lowerConfigDTOList) {
+                duplicateLowerLevelRecordsCheckModel = duplicateLowerLevelRecordsCheckModelMap.get(lowerConfigurationDTO.getLlPartNumber());
+                if (duplicateLowerLevelRecordsCheckModel == null) {
+                    duplicateLowerLevelRecordsCheckModel = new TCLowerLevelRecordsDuplicateCheckModel(lowerConfigurationDTO.getLlPartNumber());
+                    GItemMaster gItemMaster = itemDAO.getItemMaster(lowerConfigurationDTO.getLlPartNumber(), businessUnits);
+                    if (gItemMaster != null) {
+                        /**
+                         * This parameter can only take a value of "P" or "S" or
+                         * "F". P indicates - Part / Serial Number, S indicates
+                         * - Serial Number Unique and F indicates - Part Family
+                         * !("P".equals(gItemMaster.getSerialNumberUniqueness()) || "F".equals(gItemMaster.getPartFamily()))
+                         */
+                        if (false) {
+                            throw new UnsupportedOperationException("Item master parameter for Part /Serial uniqueness is ONLY supported.");
+                        } else {
+                            duplicateLowerLevelRecordsCheckModel.setItemMasterParameterForAllowingLowerLevelDuplicateRecords(("T".equals(gItemMaster.getAllowDupLlForAQty())));
+                            duplicateLowerLevelRecordsCheckModel.setMaximumNumberOfDuplicateRecordsAllowed(
+                                    ((gItemMaster.getAllowDupLlForQty() != null && gItemMaster.getAllowDupLlForQty() > 0)
+                                    ? Math.toIntExact(gItemMaster.getAllowDupLlForQty())
+                                    : 1)
+                            );
+
+                        }
+                    }
+                    duplicateLowerLevelRecordsCheckModelMap.put(lowerConfigurationDTO.getLlPartNumber(), duplicateLowerLevelRecordsCheckModel);
+                }
+                if (lowerConfigurationDTO.getLlSerialNumber() != null &&
+                        (!duplicateLowerLevelRecordsCheckModel.getNoOfDuplicateULLLRecordsAllowedForSerialPartCombination().containsKey(lowerConfigurationDTO.getLlSerialNumber()))) {
+                    BigDecimal ulLlDupCount = itemDAO.getUlLlDupCount(lowerConfigurationDTO.getLlSerialNumber(), businessUnit, duplicateLowerLevelRecordsCheckModel.getLlPartNumber(), lowerConfigurationDTO.getLlUlsn());
+                    int noOfExistingUpperAndLowerLevelDuplicates = ((ulLlDupCount != null) ? ulLlDupCount.intValue() : 0);
+                    duplicateLowerLevelRecordsCheckModel.getNoOfDuplicateULLLRecordsAllowedForSerialPartCombination().put(lowerConfigurationDTO.getLlSerialNumber(), noOfExistingUpperAndLowerLevelDuplicates);
+                }
+            }
+        }
+        return duplicateLowerLevelRecordsCheckModelMap;
+    }
+
+    public List<String> getCheckNonconform(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) throws Exception {
+        SnUpperLevel snUpperLevel = convertLowerConfigToSnUpper(requestDTO, lowerRec);        
+        List<String> resultList = deviceApprovalService.checkNonconforms(snUpperLevel);
+        return resultList;
+    }
+    
+    public SnUpperLevel convertLowerConfigToSnUpper(ValidateLowerLevelRequestDTO requestDTO, LowerConfigurationDTO lowerRec) {
+        if (isNull(lowerRec)) {
+            throw new IllegalArgumentException(objToString(lowerRec, TraceableConfigurationListRequestDTO.class));
+        }
+
+        SnUpperLevel snUpperLevel = new SnUpperLevel();
+        snUpperLevel.setBusinessUnit(requestDTO.getBusinessUnit());
+        snUpperLevel.setUlPartNumber(lowerRec.getLlPartNumber());
+        snUpperLevel.setUlSerialNumber(lowerRec.getLlSerialNumber());
+        snUpperLevel.setUlsn(lowerRec.getLlUlsn());
+        snUpperLevel.setUlLotCode(lowerRec.getLotCode());        
+        snUpperLevel.setUlHeatCode(lowerRec.getHeatCode());        
+        snUpperLevel.setDeviceApproved(null);
+
+        return snUpperLevel;
+    }
+    
+        
+    private class TCLowerLevelRecordsDuplicateCheckModel {
+        private String llPartNumber;
+        private boolean itemMasterParameterForAllowingLowerLevelDuplicateRecords;
+        private int maximumNumberOfDuplicateRecordsAllowed;
+        private Map<String, Integer> noOfDuplicateULLLRecordsAllowedForSerialPartCombination;
+        
+        public TCLowerLevelRecordsDuplicateCheckModel(String partNumber) {
+            super();
+            this.llPartNumber = partNumber;
+            this.maximumNumberOfDuplicateRecordsAllowed = 1;
+            this.noOfDuplicateULLLRecordsAllowedForSerialPartCombination = new HashMap<>();
+        }
+
+        public String getLlPartNumber() {
+            return llPartNumber;
+        }
+
+        public void setLlPartNumber(String llPartNumber) {
+            this.llPartNumber = llPartNumber;
+        }
+
+        public boolean isItemMasterParameterForAllowingLowerLevelDuplicateRecords() {
+            return itemMasterParameterForAllowingLowerLevelDuplicateRecords;
+        }
+
+        public void setItemMasterParameterForAllowingLowerLevelDuplicateRecords(boolean isItemMasterParameterSetForAllowingLowerLevelDuplicateRecords) {
+            this.itemMasterParameterForAllowingLowerLevelDuplicateRecords = isItemMasterParameterSetForAllowingLowerLevelDuplicateRecords;
+        }
+
+        public int getMaximumNumberOfDuplicateRecordsAllowed() {
+            return maximumNumberOfDuplicateRecordsAllowed;
+        }
+
+        public void setMaximumNumberOfDuplicateRecordsAllowed(int maximumNumberOfDuplicateRecordsAllowed) {
+            this.maximumNumberOfDuplicateRecordsAllowed = maximumNumberOfDuplicateRecordsAllowed;
+        }
+
+        public Map<String, Integer> getNoOfDuplicateULLLRecordsAllowedForSerialPartCombination() {
+            return noOfDuplicateULLLRecordsAllowedForSerialPartCombination;
+        }
+
+        public void setNoOfDuplicateULLLRecordsAllowedForSerialPartCombination(Map<String, Integer> noOfDuplicateULLLRecordsAllowedForSerialPartCombination) {
+            this.noOfDuplicateULLLRecordsAllowedForSerialPartCombination = noOfDuplicateULLLRecordsAllowedForSerialPartCombination;
+        }
     }
 }

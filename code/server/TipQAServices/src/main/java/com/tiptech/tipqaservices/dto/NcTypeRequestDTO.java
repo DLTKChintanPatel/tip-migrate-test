@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.Map;
 
 /**
  *
@@ -13,10 +14,15 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class NcTypeRequestDTO extends BaseDTO {
     private String typeCode;
+    private String defectLocation;
     private Long typeRev;
     private String businessUnit;
     private String loginId;
     private Long ncQty;
+    private Map allowDenyMap;
+    private String useDefToTypRel;
+    private String useDefectLocRel;
+
 
     public String getTypeCode() {
         return typeCode;
@@ -57,5 +63,38 @@ public class NcTypeRequestDTO extends BaseDTO {
     public void setNcQty(Long ncQty) {
         this.ncQty = ncQty;
     }
+
+    public Map getAllowDenyMap() {
+        return allowDenyMap;
+    }
+
+    public void setAllowDenyMap(Map allowDenyMap) {
+        this.allowDenyMap = allowDenyMap;
+    } 
+
+    public String getUseDefToTypRel() {
+        return useDefToTypRel;
+    }
+
+    public void setUseDefToTypRel(String useDefToTypRel) {
+        this.useDefToTypRel = useDefToTypRel;
+    }
+
+    public String getUseDefectLocRel() {
+        return useDefectLocRel;
+    }
+
+    public void setUseDefectLocRel(String useDefectLocRel) {
+        this.useDefectLocRel = useDefectLocRel;
+    }
+
+    public String getDefectLocation() {
+        return defectLocation;
+    }
+
+    public void setDefectLocation(String defectLocation) {
+        this.defectLocation = defectLocation;
+    }
+
     
 }

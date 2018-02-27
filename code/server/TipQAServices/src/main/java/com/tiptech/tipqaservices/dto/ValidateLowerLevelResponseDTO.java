@@ -26,16 +26,16 @@ public class ValidateLowerLevelResponseDTO extends BaseDTO {
         }
     }
     
-    PartNumberValidationResponseDTO partNumberValidationResponseDTO;
+    LowerLevelRowValidationResponseDTO lowerLevelRowValidationResponseDTO;
     String llPartNumber; 
     List<LlCheckRows> llCheckRows;
 
-    public PartNumberValidationResponseDTO getPartNumberValidationResponseDTO() {
-        return partNumberValidationResponseDTO;
+    public LowerLevelRowValidationResponseDTO getLowerLevelRowValidationResponseDTO() {
+        return lowerLevelRowValidationResponseDTO;
     }
 
-    public void setPartNumberValidationResponseDTO(PartNumberValidationResponseDTO partNumberValidationResponseDTO) {
-        this.partNumberValidationResponseDTO = partNumberValidationResponseDTO;
+    public void setLowerLevelRowValidationResponseDTO(LowerLevelRowValidationResponseDTO lowerLevelRowValidationResponseDTO) {
+        this.lowerLevelRowValidationResponseDTO = lowerLevelRowValidationResponseDTO;
     }
     
     public String getLlPartNumber() {

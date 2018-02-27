@@ -6,11 +6,16 @@
 
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
-import java.util.ArrayList;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +29,9 @@ public class WorkOrderService {
     @Autowired
     private SnProcDAO snProcDAO;
     
+    @Autowired
+    private WorkOrderDAO workOrderDAO;    
+    
     final static Logger logger = LogManager.getLogger(WorkOrderService.class);
     
     public WorkOrderSerialsResponseDTO getWOSerials(String workOrder, String business){
@@ -32,4 +40,19 @@ public class WorkOrderService {
         resp.setSerialnum(woSerials);
         return resp; 
     }
+    
+    public WorkOrderHasRepairResponseDTO getWOHasRepairOrder(WorkOrderHasRepairRequestDTO request) {
+        if(isNull(request)){
+            throw new IllegalArgumentException(objToString(request, WorkOrderHasRepairRequestDTO.class));
+        }
+        WorkOrderHasRepairResponseDTO response = new WorkOrderHasRepairResponseDTO();
+        GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getOrderNum(), request.getBusinessUnit()); 
+        if(isNull(gWorkOrder)) {
+            response.setHasRepairOrder(Boolean.FALSE);
+            response.setMessage("Work Order was not found in TIPQA.");
+        } else {
+            response.setHasRepairOrder(!StringHelper.isNullorEmpty(gWorkOrder.getRepairNumber()));                    
+        }
+        return response;
+    }    
 }

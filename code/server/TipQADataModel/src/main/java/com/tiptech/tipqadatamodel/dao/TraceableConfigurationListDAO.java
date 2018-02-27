@@ -22,38 +22,50 @@ import org.springframework.transaction.annotation.Transactional;
 public class TraceableConfigurationListDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(TraceableConfigurationListDAO.class);
     
-    public List<TraceableConfigurationListDTO> getTraceableConfigurationList(List<String> businessUnits, String orderNum, String serials) throws Exception{
-        if (businessUnits == null || orderNum == null || serials == null){
+    public List<TraceableConfigurationListDTO> getTraceableConfigurationList(String businessUnit, String masterBusinessUnit, String orderNum, String serials, Boolean isSerialized) throws Exception{
+        if (businessUnit == null || orderNum == null){
             return null;//Malformed input.
         }
-        serials = serials.trim();
-
+        if(serials != null){
+          serials = serials.trim();  
+        }
+        masterBusinessUnit = ((masterBusinessUnit == null) ? "" : masterBusinessUnit);
         //Build the query string:
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT SN_UPPER_LEVEL.UL_SERIAL_NUMBER, SN_UPPER_LEVEL.UL_OPERATION, SN_UPPER_LEVEL.IS_CONFIG_COMPLETE, SN_UPPER_LEVEL.DEVICE_APPROVED, SN_UPPER_LEVEL.DATE_MODIFIED, SN_UPPER_LEVEL.WHO_MODIFIED, SN_UPPER_LEVEL.UL_PART_NUMBER, G_ITEM_MASTER.PART_DESC \n");
+        sql.append("SELECT SN_UPPER_LEVEL.UL_SERIAL_NUMBER, SN_UPPER_LEVEL.UL_OPERATION, SN_UPPER_LEVEL.IS_CONFIG_COMPLETE, SN_UPPER_LEVEL.DEVICE_APPROVED, SN_UPPER_LEVEL.DATE_MODIFIED, SN_UPPER_LEVEL.WHO_MODIFIED, SN_UPPER_LEVEL.UL_PART_NUMBER, G_ITEM_MASTER.PART_DESC, SN_UPPER_LEVEL.UL_LOT_CODE \n");
         sql.append("FROM SN_UPPER_LEVEL, G_ITEM_MASTER \n");
         sql.append("WHERE (SN_UPPER_LEVEL.UL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n");
-        sql.append("AND (G_ITEM_MASTER.BUSINESS_UNIT IN :businessUnits) \n");
+        sql.append("AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) \n");
         sql.append("AND (SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit) \n");
-        sql.append("AND (SN_UPPER_LEVEL.WORK_ORDER = :orderNum) \n");
-        if (serials.length() > 0) { 
-            sql.append("AND (SN_UPPER_LEVEL.UL_SERIAL_NUMBER IN (").append(serials).append("))");
-        }  
-        sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A')");
-        sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_SERIAL_NUMBER");
-        
+        if(isSerialized){
+            sql.append("AND (SN_UPPER_LEVEL.WORK_ORDER = :orderNum) \n");
+        }
+        else{
+            sql.append("AND (SN_UPPER_LEVEL.UL_LOT_CODE = :orderNum) \n");
+        }
+        if(isSerialized){
+            if (serials.length() > 0) { 
+                sql.append("AND (SN_UPPER_LEVEL.UL_SERIAL_NUMBER IN (").append(serials).append(")) ");
+            }  
+        }
+        sql.append(" AND (SN_UPPER_LEVEL.R_STATUS = 'A') ");
+        if(isSerialized){
+            sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_SERIAL_NUMBER ");
+        }
+        else{
+            sql.append("ORDER BY SN_UPPER_LEVEL.UL_PART_NUMBER, SN_UPPER_LEVEL.UL_LOT_CODE ");
+        }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
         //Add parameters in:
-        query.setParameterList("businessUnits", businessUnits);
-        query.setParameter("businessUnit", businessUnits.get(0));
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
         query.setParameter("orderNum", orderNum);
         
-        logger.log(Level.DEBUG, "The query information is: "+ sql.toString());
+        logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
         logger.log(Level.DEBUG, 
-                " BUSINESS_UNITS = " + businessUnits.toString() + " orderNum = " + orderNum);
+                " BUSINESS_UNIT ==>" + businessUnit + " MBU ==>" + masterBusinessUnit + " orderNum ==>"+ orderNum);
         
         List<Object[]> queryResponse = query.list();
         List<TraceableConfigurationListDTO> response = new ArrayList();
@@ -102,5 +114,22 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         long componentId = zNextIdComponentId.getNextId();
         return componentId;
     }
-    
+
+    public String checkWOasLotCode(String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select WORK_ORDER_AS_LOT_CODE from (select * from G_BUSINESS_UNIT where BUSINESS_UNIT = :businessUnit \n");
+        sql.append("order by BUSINESS_UNIT_REV desc) \n");
+        sql.append("where rownum = 1 \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
+        
+        List<String> workOrderAsLotCode = query.list();
+        String flagValue = (workOrderAsLotCode.size() > 0) ? workOrderAsLotCode.get(0): null;
+        return flagValue;
+        
+    }
+  
 }

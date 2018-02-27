@@ -20,12 +20,14 @@ public class WOTCRecordsDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
+    private String lotCode;
+    private String workOrder;
     
     public WOTCRecordsDTO(){
         super();
     }
     
-    public void updateObject(Object[] queryResponse) {
+    public void updateObject(Object[] queryResponse, Boolean isSerailized) {
         if ((queryResponse == null) || (queryResponse.length < 7)) {
             StringBuffer message = new StringBuffer(500)
                         .append("Expecting a non-null query response array with a length of 7.")
@@ -35,6 +37,7 @@ public class WOTCRecordsDTO {
                         
             throw new IllegalArgumentException(message.toString());
         }
+        
         this.ulSerialNumber = (String)queryResponse[0];
         this.ulPartNumber = (String) queryResponse[1];
         this.isConfigComplete = (String)queryResponse[2];
@@ -42,6 +45,10 @@ public class WOTCRecordsDTO {
         this.ulOperation = (String)queryResponse[4];
         this.dateModified = (Timestamp)queryResponse[5];
         this.whoModified = (String)queryResponse[6];
+        if(!isSerailized){
+            this.lotCode = (String)queryResponse[7];
+        }
+        this.workOrder = (String)queryResponse[8]; 
     }
 
     public String getUlSerialNumber() {
@@ -98,5 +105,21 @@ public class WOTCRecordsDTO {
 
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
     }
 }

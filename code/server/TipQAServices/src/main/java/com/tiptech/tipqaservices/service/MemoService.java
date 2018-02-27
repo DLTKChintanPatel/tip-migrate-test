@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
@@ -14,6 +15,7 @@ import javax.swing.JEditorPane;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.EditorKit;
+import static java.util.Objects.isNull;
 import javax.swing.text.rtf.RTFEditorKit;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.IOUtils;
@@ -44,7 +46,10 @@ public class MemoService {
     
 
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit, boolean useHistory) {
-
+        if (isNull(req)){
+            throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
+        }
+     
         MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory);
         MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
         
@@ -90,7 +95,10 @@ public class MemoService {
     }
     
     public MemoResponseDTO getMemoTextAuditData(MemoRequestDTO req, String businessUnit) {
-
+        if (isNull(req)){
+            throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
+        }
+        
         MemoTextIntfc memoTextIntfc = memosDAO.getMemoTextAuditData(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn());
         MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
         
@@ -172,6 +180,10 @@ public class MemoService {
     }
 
     public MemoResponseDTO getMemoHistText(MemoRequestDTO request) throws Exception {
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, MemoRequestDTO.class));
+        }
+        
         MemoResponseDTO response = new MemoResponseDTO();
         if (request.getMtsn() < 1) {
             response.setText("");

@@ -9,9 +9,13 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.DetachedCriteria;
@@ -109,4 +113,108 @@ public class DefectCodesDAO {
         return defectCodeForNcBasedonDefLoc;
     }
     
+    public List<GDefectCodes> getDefectCodesSN(SnSetup snSetup, String operationCode, String masterBusinessUnit){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append(" SELECT * FROM G_DEFECT_CODES \n");
+        sql.append(" WHERE BUSINESS_UNIT IN (:businessUnitList) and APPLIES_TO_SN = 'T' \n");
+        if("T".equals(snSetup.getUseOperationToDefectRel())){
+                sql.append(" AND DEFECT_CODE IN (  \n");
+                sql.append("     SELECT DEFECTCODE   \n");
+                sql.append("     FROM G_OPERATION_TO_SN_DEFECT   \n");
+                sql.append("     WHERE OPERATION_CODE = :operationCode\n");
+                sql.append("       AND BUSINESS_UNIT IN (:businessUnitList))  \n");            
+        }
+
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(snSetup.getBusinessUnit());
+        if (masterBusinessUnit != null && !masterBusinessUnit.isEmpty()) {
+            businessUnitList.add(masterBusinessUnit);
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        
+        if("T".equals(snSetup.getUseOperationToDefectRel())){
+            query.setParameter("operationCode", operationCode);
+        } 
+        List<Object[]> queryResponse = query.list();
+        List<GDefectCodes> response = new ArrayList();
+        for (Object[] row : queryResponse){
+            response.add(new GDefectCodes(row));
+        }
+        
+        Collections.sort(response, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                assert (o1 != null && o1 instanceof GDefectCodes) : "Unsupported Comparison";
+                assert (o2 != null && o2 instanceof GDefectCodes) : "Unsupported Comparison";
+                GDefectCodes obj1 = (GDefectCodes) o1;
+                GDefectCodes obj2 = (GDefectCodes) o2;
+                return obj1.getDefectCode().compareTo(obj2.getDefectCode());
+            }
+        });
+        return response;
+    }
+    
+    /**
+     *
+     * @param typeCode
+     * @param defectLocation
+     * @param useDefToTypRel
+     * @param useDefLocRel
+     * @param aBusinessUnit
+     * @param aParentBusinessUnit
+     * @return
+     */
+    public List<GDefectCodes> getDefectCodesNC(
+            String typeCode,
+            String defectLocation,
+            String useDefToTypRel,
+            String useDefLocRel,
+            String aBusinessUnit,
+            String aParentBusinessUnit) {
+
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT * FROM G_DEFECT_CODES \n");
+        sql.append("WHERE BUSINESS_UNIT in (:businessUnitList) and (APPLIES_TO_NC = 'T') \n");
+        sql.append(" AND (R_STATUS = 'A') \n");  
+        if ("T".equals(useDefToTypRel)) {
+            sql.append(" AND DEFECT_CODE IN (  \n");
+            sql.append("     SELECT DEFECT_CODE   \n");
+            sql.append("     FROM NC_TYP_DEF_CD_REL   \n");
+            sql.append("     WHERE NC_TYPE = :typeCode \n");
+            sql.append("     AND BUSINESS_UNIT in (:businessUnitList))  \n");
+        }
+        if ("T".equals(useDefLocRel) && defectLocation != null && !defectLocation.isEmpty()) {
+            sql.append(" AND DEFECT_CODE IN (  \n");
+            sql.append("     SELECT DEFECT_CODE   \n");
+            sql.append("     FROM G_DEFECT_LOC_REL   \n");
+            sql.append("     WHERE DEFECT_LOCATION = :defectLocation \n");
+            sql.append("     AND BUSINESS_UNIT in (:businessUnitList))  \n");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        List<String> businessUnitList = new ArrayList();
+        businessUnitList.add(aBusinessUnit);
+        if (aParentBusinessUnit != null && !aParentBusinessUnit.isEmpty()) {
+            businessUnitList.add(aParentBusinessUnit);
+        }
+        query.setParameterList("businessUnitList", businessUnitList);
+        if ("T".equals(useDefToTypRel)) {
+            query.setParameter("typeCode", typeCode);
+        }
+        if ("T".equals(useDefLocRel) && defectLocation != null && !defectLocation.isEmpty()) {
+            query.setParameter("defectLocation", defectLocation);
+        }
+
+        List<Object[]> queryResponse = query.list();
+        List<GDefectCodes> response = new ArrayList();
+        for (Object[] row : queryResponse) {
+            response.add(new GDefectCodes(row));
+        }
+
+        return response;
+    }
 }

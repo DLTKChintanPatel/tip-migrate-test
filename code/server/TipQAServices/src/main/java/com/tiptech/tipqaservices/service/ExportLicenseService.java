@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -71,6 +72,9 @@ public class ExportLicenseService {
         
         Boolean restricted = true;
         Map hm = exportLicense.getPartNumberMap();
+        if (isNull(exportLicense.getCountryCodeMap()) || isNull(exportLicense.getLoginId())) {
+            throw new IllegalArgumentException(exportLicense.toString());
+        }
         
         // If ActivateExportControl is off, we already know user doesn't have Proprietary
         //  security so just check the Part Proprietary flag.

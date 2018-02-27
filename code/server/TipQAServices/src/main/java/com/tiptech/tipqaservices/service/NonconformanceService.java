@@ -252,10 +252,7 @@ public class NonconformanceService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
-    
-    @Autowired
-    private DispositionCodesDAO dispositionCodesDao;
-    
+        
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{          
@@ -1489,7 +1486,7 @@ public class NonconformanceService {
     public List<DispositionCodeResponseDTO> getNcDispositionCodes(SimpleCodeRequestDTO aRequest) {
        List<DispositionCodeResponseDTO> response = new ArrayList();
        
-       List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
+       List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());       
        
        List<GDispCodes> dispositionCodes = dispositionCodesDAO.getDispositionCodes(businessUnits, aRequest.getUseRelation(), aRequest.getTypeCode());
        
@@ -2584,7 +2581,7 @@ public class NonconformanceService {
                             ncAppr.setNcsn(aNonconformance.getNcsn());
                             ncAppr.setPresp(approvalGroups.get(i).getApprovalGroup());
                             if(approvalGroups.get(i).getDisposition() != null){
-                               GDispCodes gDispositionCode = dispositionCodesDao.getDisposition(approvalGroups.get(i).getDisposition(), aNonconformance.getBusinessUnit());
+                               GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(approvalGroups.get(i).getDisposition(), aNonconformance.getBusinessUnit());
                                ncAppr.setMarkNoNaAppr(gDispositionCode.getMarkNoNaAppr());
                             }
                             ncAppr.setRevision(aNonconformance.getNcRev());

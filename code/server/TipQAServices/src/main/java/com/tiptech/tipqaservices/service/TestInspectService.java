@@ -1,0 +1,386 @@
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
+import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
+import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnRefDesignatorDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
+import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
+import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
+import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
+import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.OperationCustomPopup;
+import com.tiptech.tipqaservices.dto.OperationCustomPopupField;
+import com.tiptech.tipqaservices.dto.SerialReworkRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
+import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
+import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+@Service
+@Scope("singleton")
+public class TestInspectService {  
+
+    @Autowired    
+    SnSetupDAO snSetupDAO;
+    
+    @Autowired    
+    OperationDAO operationDAO;
+    
+    @Autowired    
+    WorkOrderDAO workOrderDAO;
+    
+    @Autowired    
+    DefectCodesDAO defectCodesDAO;
+    
+    @Autowired    
+    ItemDAO itemDAO;
+    
+    @Autowired
+    AttachmentsDAO attachmentsDAO;
+    
+    @Autowired
+    StandardRemarkDAO standardRemarkDAO;
+    
+    @Autowired 
+    OperationCustomPopupDAO operationCustomPopupDAO;
+    
+    @Autowired
+    SnSpecInstDAO snSpecInstDAO;
+    
+    @Autowired
+    SerialReworkOrScrapDAO serialReworkOrScrapDAO;
+    
+    @Autowired
+    TestInspectDAO testInspectDAO;
+    
+    @Autowired
+    MemoService memoService;
+    
+    @Autowired
+    UserService userService;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    final static Logger logger = LogManager.getLogger(TestInspectService.class);  
+    
+    public TestInspectCreateSetupResponseDTO getTestInspectSetup(TestInspectCreateSetupRequestDTO requestDTO) throws Exception{
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, TestInspectCreateSetupRequestDTO.class));
+        }
+        TestInspectCreateSetupResponseDTO responseDTO = new TestInspectCreateSetupResponseDTO();
+        
+        responseDTO.setSnSetup(snSetupDAO.getSnSetup(requestDTO.getBusinessUnit()));
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
+        
+        responseDTO.setOperation(operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits));
+        responseDTO.setgWorkOrders(workOrderDAO.getGWorkOrder(requestDTO.getWorkOrder(), requestDTO.getBusinessUnit()));
+
+        if(isNull(responseDTO.getSnSetup()) || isNull(responseDTO.getOperation()) || isNull(responseDTO.getgWorkOrders())){
+            throw new IllegalArgumentException(objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
+        }
+        responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup(), requestDTO.getOperationCode(), requestDTO.getMasterBusinessUnit()));
+        
+        if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getgWorkOrders().getPartNumber() != null){
+            GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getgWorkOrders().getPartNumber(), businessUnits);
+            if(isNull(itemMaster)){
+                throw new IllegalArgumentException(objToString(itemMaster, GItemMaster.class));
+            }
+            responseDTO.setItemMasterPartRev(itemMaster.getPartRevision());
+        }
+
+        if("T".equals(responseDTO.getSnSetup().getUsingSpecInstructions())){
+            createSpecialInstructions(requestDTO, responseDTO);
+        }
+        
+        if("Custom T/I Pop Up".equals(responseDTO.getOperation().getSnPopupType())){
+            responseDTO.setOperationCustomPopup(getOperationCustomPopup(requestDTO.getOperationCode(), requestDTO.getBusinessUnit()));
+        }
+        
+        responseDTO.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), "SN"));
+        
+        responseDTO.setSkillsToEmpList(userService.getGSkillsToEmpList(requestDTO.getLoginId(), requestDTO.getBusinessUnit()));
+        
+        return responseDTO;
+    }
+
+    private void createSpecialInstructions(TestInspectCreateSetupRequestDTO requestDTO, TestInspectCreateSetupResponseDTO responseDTO) throws SQLException {
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, TestInspectCreateSetupRequestDTO.class));
+        }
+        if(isNull(responseDTO)){
+            throw new IllegalArgumentException(objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
+        }
+        List<SnSpecInstructions> specInstList = snSpecInstDAO.getSpecInstructions(requestDTO.getWorkOrder(), responseDTO.getSnSetup().getSubstWorkOrder(), responseDTO.getgWorkOrders().getPartNumber(), responseDTO.getSnSetup().getSubstPartNumber(), requestDTO.getOperationCode(), responseDTO.getgWorkOrders().getPartRevision(), responseDTO.getSnSetup().getSubstPartRevSpecInst(), requestDTO.getStepOrder(), requestDTO.getSubStepOrder(), requestDTO.getBusinessUnit());
+        boolean attachmentGrpFound = false;
+        boolean attachmentGrpViewableFound = false;
+        responseDTO.setSnSpecialInstructionText("");
+        for(int i = 0; i < specInstList.size(); i++){
+
+            SpecInstructionsDTO specInst = new SpecInstructionsDTO();
+            specInst.setSpecInstSn(specInstList.get(i).getSpecInstSn());
+            specInst.setSpecInstRev(specInstList.get(i).getSpecInstRev());
+            responseDTO.getSpecialInstructions().add(specInst);
+
+            MemoRequestDTO memoReq = createMemoRequest(specInstList.get(i)); 
+
+            MemoResponseDTO memo = memoService.getMemoText(memoReq, requestDTO.getBusinessUnit());
+            responseDTO.setSnSpecialInstructionText(responseDTO.getSnSpecialInstructionText() + memo.getText() + (i != specInstList.size()-1 ? "********************" : "") + "\n");
+            responseDTO.setSnSpecialInstructionHtmlText((responseDTO.getSnSpecialInstructionHtmlText() != null ? responseDTO.getSnSpecialInstructionHtmlText():"") + memo.getMemoHtml() + (i != specInstList.size()-1 ? "********************" : "") + "\n");
+
+            if(specInstList.get(i).getAttachmentGrp() > 0 && !attachmentGrpFound){
+                attachmentGrpFound = true;
+                responseDTO.setAttachmentGrp((Long) specInstList.get(i).getAttachmentGrp());
+            }
+
+            if(specInstList.get(i).getAttachmentGrpViewable() > 0 && !attachmentGrpViewableFound){
+                attachmentGrpViewableFound = true;
+                responseDTO.setAttachmentGrpViewable((Long) specInstList.get(i).getAttachmentGrpViewable());
+                AttachmentResponseDTO attachmentResponseDTO = createAttachment(requestDTO, responseDTO);
+                if(attachmentResponseDTO != null){
+                    responseDTO.setAttachment(attachmentResponseDTO.getAttachment());
+                }
+            }
+        }            
+    }
+
+    private MemoRequestDTO createMemoRequest(SnSpecInstructions snSpecInstructions) {
+        if(isNull(snSpecInstructions)){
+            throw new IllegalArgumentException(objToString(snSpecInstructions, SnSpecInstructions.class));
+        }
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setModuleType("SN");
+        memoReq.setMtsn(snSpecInstructions.getSpecInstMtsn());
+        memoReq.setrStatus("A");
+        return memoReq;
+    }
+
+    private AttachmentResponseDTO createAttachment(TestInspectCreateSetupRequestDTO requestDTO, TestInspectCreateSetupResponseDTO responseDTO) throws SQLException{
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, TestInspectCreateSetupRequestDTO.class));
+        }
+        if(isNull(responseDTO)){
+            throw new IllegalArgumentException(objToString(responseDTO, TestInspectCreateSetupResponseDTO.class));
+        }
+        AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+        tempRequest.setModuleType("SN");
+        if(responseDTO.getAttachmentGrpViewable() != null){
+            tempRequest.setAttachmentGrp(responseDTO.getAttachmentGrpViewable());
+        }
+        tempRequest.setBusinessUnit(requestDTO.getBusinessUnit());
+        tempRequest.setrStatus(responseDTO.getgWorkOrders().getRStatus());
+            List<AttachmentResponseDTO> attachList;
+            attachList = attachmentsDAO.getAttachmentList(tempRequest);
+            if(attachList.size() > 0){
+                tempRequest.setAtSn(attachList.get(0).getAtSn());
+                tempRequest.setAtRev(attachList.get(0).getAtRev());
+            }
+            AttachmentResponseDTO tempAttach = attachmentsDAO.getAttachment(tempRequest);
+            return tempAttach;
+    }
+     
+    public SerialReworkScrapResponseDTO getSerialReworkOrScrap(SerialReworkScrapRequestDTO requestDTO){
+        SerialReworkScrapResponseDTO responseDTO = new SerialReworkScrapResponseDTO();
+        setReworkAndScrappedResponse(requestDTO, responseDTO);
+        return responseDTO;
+    }
+    
+    public void setReworkAndScrappedResponse(SerialReworkScrapRequestDTO requestDTO, SerialReworkScrapResponseDTO responseDTO){
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, SerialReworkScrapRequestDTO.class));
+        }
+        if(isNull(responseDTO)){
+            throw new IllegalArgumentException(objToString(responseDTO, SerialReworkScrapResponseDTO.class));
+        }
+
+        SnSetup snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
+        boolean rework = false;
+        boolean scrapped = false;
+        
+        for(String serialNum : requestDTO.getSerialNums()){
+            if(!rework){
+                rework = serialReworkOrScrapDAO.getSerialIsRework(requestDTO.getOperation(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), serialNum, requestDTO.getStepOrder(), requestDTO.getStepOrderSub());
+                responseDTO.setRework(rework);
+            } 
+            if (!scrapped) {
+                scrapped = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), requestDTO.getBusinessUnit(), requestDTO.getPartNumber(), serialNum, snSetup.getSnUniqueOrSnPn());
+                responseDTO.setScrapped(scrapped);
+                responseDTO.setSerialNum(serialNum);
+            }
+            if (rework && scrapped){
+                return;
+            }
+        }
+    }
+    
+    public ComponentRefDesFromBOMResponseDTO getComponentRefDesFromBOM(ComponentRefDesFromBOMRequestDTO requestDTO) {
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, ComponentRefDesFromBOMRequestDTO.class));
+        }
+        List<String> list = new ArrayList<>();
+        ComponentRefDesFromBOMResponseDTO response = new ComponentRefDesFromBOMResponseDTO();
+        list = getRefDesigList(requestDTO.getPartNumber(), requestDTO.getComponent(), requestDTO.getBusinessUnit(), list);
+        if(list != null){
+            for(String refDesignator : list){
+                SnRefDesignatorDTO dto = new SnRefDesignatorDTO();
+                dto.setLlPartNumber(requestDTO.getPartNumber());
+                dto.setLlRefDesignator(refDesignator);
+                response.getSnRefDesignators().add(dto);
+            }
+        }
+        return response;
+    }
+    
+    public List<String> getRefDesigList(String partNumber, String component, String businessUnit, List<String> refDesigArray) {
+        List<SnRefDesignatorDTO> result = testInspectDAO.getRefDesignatorList(partNumber, businessUnit);
+        if(isNull(refDesigArray)){
+            throw new IllegalArgumentException(objToString(refDesigArray,List.class));
+        }
+        // Add all new unique Ref Designator for this level
+        for(SnRefDesignatorDTO record : result){
+            if (record.getLlPartNumber().equals(component) && record.getLlRefDesignator() != null && (!"".equals(record.getLlRefDesignator()))) {
+                if (!refDesigArray.contains(record.getLlRefDesignator())) {
+                    refDesigArray.add(record.getLlRefDesignator());
+                }
+            }
+        }
+        // now recurse for this level, looking for more Ref Designators
+        for(SnRefDesignatorDTO record : result){
+            if(!record.getLlPartNumber().equals(partNumber)){
+                refDesigArray = getRefDesigList(record.getLlPartNumber(), component, businessUnit, refDesigArray);
+            }
+        }
+        return refDesigArray;
+    }
+    
+    public ComponentPartFromBOMResponseDTO getComponentPartFromBOM (ComponentPartFromBOMRequestDTO request){
+        if(isNull(request)){
+            throw new IllegalArgumentException(objToString(request, ComponentPartFromBOMRequestDTO.class));
+        }
+        ComponentPartFromBOMResponseDTO response = new ComponentPartFromBOMResponseDTO();
+        if ("".compareTo(request.getPartRev()) == 0) {
+            request.setPartRev(testInspectDAO.getWOPartRev(request.getSerialnum(), request.getPartNumber(), request.getBusinessUnit()));
+        }
+        response.setComponentParts(testInspectDAO.getSnBomLowerComponents(request.getPartNumber(), request.getBusinessUnit(), request.getPartRev(), request.getRefDesignator()));
+        return response;
+    }
+
+    public SupplierFromReceiverResponseDTO getSupplierFromReceiver(SupplierFromReceiverRequestDTO requestDTO) {
+        if(isNull(requestDTO)){
+            throw new IllegalArgumentException(objToString(requestDTO, SupplierFromReceiverRequestDTO.class));
+        }
+        SupplierFromReceiverResponseDTO response = new SupplierFromReceiverResponseDTO();
+        SupplierSiteDTO resultDTO = testInspectDAO.getSupplierFromReceiver(requestDTO.getSerialnum(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit());
+        if (resultDTO != null) {
+            response.setSupplier(resultDTO.getSupplier());
+            response.setSiteCode(resultDTO.getSiteCode());
+        }
+        return response;
+    }
+    
+    private OperationCustomPopup getOperationCustomPopup(String operationCode, String businessUnit){
+        GOperationCustomPopup gOperationCustomPopup = operationCustomPopupDAO.getOperationCustomPopup(operationCode, businessUnit);
+        OperationCustomPopup operationCustomPopup = new OperationCustomPopup();
+        if(isNull(gOperationCustomPopup)){
+            throw new IllegalArgumentException(objToString(gOperationCustomPopup, GOperationCustomPopup.class));
+        }
+        operationCustomPopup.setEnablePopup(gOperationCustomPopup.getEnablePopup());
+        operationCustomPopup.setPopupDescription(gOperationCustomPopup.getPopupDescription());
+        operationCustomPopup.setRevision(gOperationCustomPopup.getRevision());
+
+        List<OperationCustomPopupField> numFields = new ArrayList<>();
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField1(), gOperationCustomPopup.getLabelNumField1(),1));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField2(), gOperationCustomPopup.getLabelNumField2(),2));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField3(), gOperationCustomPopup.getLabelNumField3(),3));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField4(), gOperationCustomPopup.getLabelNumField4(),4));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField5(), gOperationCustomPopup.getLabelNumField5(),5));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField6(), gOperationCustomPopup.getLabelNumField6(),6));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField7(), gOperationCustomPopup.getLabelNumField7(),7));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField8(), gOperationCustomPopup.getLabelNumField8(),8));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField9(), gOperationCustomPopup.getLabelNumField9(),9));
+        numFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableNumField10(), gOperationCustomPopup.getLabelNumField10(),10));
+        operationCustomPopup.setNumericFields(numFields);
+
+        List<OperationCustomPopupField> textFields = new ArrayList<>();
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField1(), gOperationCustomPopup.getLabelTextField1(),1));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField2(), gOperationCustomPopup.getLabelTextField2(),2));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField3(), gOperationCustomPopup.getLabelTextField3(),3));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField4(), gOperationCustomPopup.getLabelTextField4(),4));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField5(), gOperationCustomPopup.getLabelTextField5(),5));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField6(), gOperationCustomPopup.getLabelTextField6(),6));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField7(), gOperationCustomPopup.getLabelTextField7(),7));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField8(), gOperationCustomPopup.getLabelTextField8(),8));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField9(), gOperationCustomPopup.getLabelTextField9(),9));
+        textFields.add(new OperationCustomPopupField(gOperationCustomPopup.getEnableTextField10(), gOperationCustomPopup.getLabelTextField10(),10));
+        operationCustomPopup.setTextFields(textFields);
+        
+        return operationCustomPopup;
+    }
+    
+    public SerialReworkResponseDTO getReworkResponse(SerialReworkRequestDTO request){
+        SerialReworkResponseDTO response = new SerialReworkResponseDTO();
+        List<String> serialNums = request.getSerialNums();
+        
+        for (String serial : serialNums){
+            Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(request.getOperation(), request.getBusinessUnit(), request.getPartNumber(), serial, request.getStepOrder(), request.getStepOrderSub());
+            if (rework) {
+                response.setRework(true);
+                return response;
+            }
+        }
+        response.setRework(false);
+        return response;
+    }
+    
+    public SerialScrapResponseDTO getScrappedResponse(SerialScrapRequestDTO request){
+        SerialScrapResponseDTO response = new SerialScrapResponseDTO();
+        List<String> serialNums = request.getSerialNums();
+        List<String> scrappedSerials = new ArrayList();
+        SnSetup snSetup = snSetupDAO.getSnSetup(request.getBusinessUnit());
+        
+        response.setScrapped(false);
+        for (String serial : serialNums){
+            Boolean scrapped = serialReworkOrScrapDAO.getSerialIsScrapped(snSetup.getDfltScrapOpCode(), request.getBusinessUnit(), request.getPartNumber(), serial, snSetup.getSnUniqueOrSnPn());
+            if (scrapped) {
+               response.setScrapped(true);
+               scrappedSerials.add(serial);
+            }
+        }
+        response.setSerialNums(scrappedSerials);
+        return response;
+    }
+
+}

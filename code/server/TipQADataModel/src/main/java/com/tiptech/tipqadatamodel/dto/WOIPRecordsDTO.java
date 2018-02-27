@@ -31,6 +31,8 @@ public class WOIPRecordsDTO {
     private String ncNumber;
     private String ncStatus;
     private String ipType;
+    private String operationMethod;
+    private String workOrder;
     
     public WOIPRecordsDTO() {
         super();
@@ -40,7 +42,7 @@ public class WOIPRecordsDTO {
         
         if (queryResponse == null || queryResponse.length < 14) {
             StringBuffer message = new StringBuffer(500)
-                        .append("Expecting a non-null query response array with a length of 14.")
+                        .append("Expecting a non-null query response array with a length of 15.")
                         .append("\nReceived the value :")
                         .append("\n")
                         .append(Arrays.toString(queryResponse));
@@ -70,6 +72,8 @@ public class WOIPRecordsDTO {
         this.ncNumber = (String)queryResponse[12];
         this.ncStatus = (String)queryResponse[13];
         this.ipType = (String)queryResponse[14];
+        this.operationMethod = (String)queryResponse[15];
+        this.workOrder = (String)queryResponse[16];
     }
 
     public String getSerialNum() {
@@ -191,4 +195,20 @@ public class WOIPRecordsDTO {
     public void setIPType(String ipType) {
         this.ipType = ipType;
     }
+
+    public String getOperationMethod() {
+        return operationMethod;
+    }
+
+    public void setOperationMethod(String operationMethod) {
+        this.operationMethod = operationMethod;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }    
 }

@@ -2,12 +2,15 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.util.Date;
+import static java.util.Objects.isNull;
 
-public class InspectionCriteriaDTO {
+public class InspectionCriteriaDTO implements TipQADataModelIF {
 
     private Long critSN;
     private String critCode;
@@ -515,5 +518,31 @@ public class InspectionCriteriaDTO {
 
     public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
+    
+    @Override
+    public String toString() {
+        StringBuilder strBuilder = new StringBuilder(100);
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" STARTS \n");
+        strBuilder.append(super.toString());
+        for (Field field : this.getClass().getDeclaredFields()){
+            try {
+                field.setAccessible(true);
+                strBuilder.append(field.getName());
+                strBuilder.append(" : ");
+                if (!isNull(field.get(this))){
+                    strBuilder.append(field.get(this).toString());
+                } else {
+                    strBuilder.append("null");
+                }
+                strBuilder.append("\n");
+            } catch (IllegalArgumentException | IllegalAccessException e) {
+                //do nothing since this method is only for logging
+            }
+        }
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" ENDS \n");
+        return strBuilder.toString();
     }
 }

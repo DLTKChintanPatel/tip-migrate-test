@@ -15,10 +15,11 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
-import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
@@ -26,8 +27,10 @@ import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.service.DeviceApprovalService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaservices.service.ValidationService;
+import com.tiptech.tipqaservices.service.iFrame.ValidationService;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.util.ArrayList;
+import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
@@ -66,15 +69,15 @@ public class TraceableConfigurationController {
       
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
+        TraceableConfigurationListResponseDTO response = null;
         try {
-            TraceableConfigurationListResponseDTO response = traceableConfigurationListService.getTraceableConfigurationList(request);
-            return response;
+            response = traceableConfigurationListService.getTraceableConfigurationList(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            TraceableConfigurationListResponseDTO response = new TraceableConfigurationListResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new TraceableConfigurationListResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : "+e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/traceableConfiguration/setup", method = RequestMethod.PUT)
@@ -129,18 +132,24 @@ public class TraceableConfigurationController {
             return responseDTO;
         }
     }
-
-    @RequestMapping(value = "/traceableConfiguration/validatePartNumber", method = RequestMethod.PUT)
-    public PartNumberValidationResponseDTO validatePartNumber(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
+    
+    @RequestMapping(value = "/traceableConfiguration/validateLowerLevelRowInputs", method = RequestMethod.PUT)
+    public LowerLevelRowValidationResponseDTO validateLowerLevelRowInputs(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
+        LowerLevelRowValidationResponseDTO responseDTO = null;
         try {
-            PartNumberValidationResponseDTO responseDTO = validationService.validatePartNumber(requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-            return responseDTO;
+            responseDTO = validationService.validateLowerLevelRowInputs(
+                    requestDTO.getPartNumber(),
+                    requestDTO.getSerialNumber(),
+                    requestDTO.getLotCode(),
+                    requestDTO.getBusinessUnit(), 
+                    requestDTO.getMasterBusinessUnit(),
+                    requestDTO.isValidateLotCode());
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            PartNumberValidationResponseDTO responseDTO = new PartNumberValidationResponseDTO();
+            responseDTO = new LowerLevelRowValidationResponseDTO();
             responseDTO.setMessage("Service failed due to unexpected exception.");
-            return responseDTO;
         }
+        return responseDTO;
     }
 
     @RequestMapping(value = "/traceableConfiguration/checkDupSNPNinLL", method = RequestMethod.PUT)
@@ -159,8 +168,9 @@ public class TraceableConfigurationController {
     //Check part numbers and duplicate SN/PN for groups of lower levels.
     @RequestMapping(value = "/traceableConfiguration/validateLowerLevel", method = RequestMethod.PUT)
     public ValidateLowerLevelResponseDTO validateLowerLevel(@RequestBody ValidateLowerLevelRequestDTO requestDTO) throws Exception {
+        ValidateLowerLevelResponseDTO responseDTO = null;
         try {
-            ValidateLowerLevelResponseDTO responseDTO = new ValidateLowerLevelResponseDTO();
+            responseDTO = new ValidateLowerLevelResponseDTO();
             responseDTO.setLlCheckRows(new ArrayList());
             boolean done = false;
             
@@ -169,10 +179,12 @@ public class TraceableConfigurationController {
                 
                 if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
                    //Part Number validation.
-                   PartNumberValidationResponseDTO pnValidateResponse = validationService.validatePartNumber(lowerRec.getLlPartNumber(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit()); 
-                   done = !pnValidateResponse.isIsValid();  //Stop checking if the part is not valid. 
+                   LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(
+                           lowerRec.getLlPartNumber(), lowerRec.getLlSerialNumber(), lowerRec.getLotCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), lowerRec.isValidateLotCode()); 
+                   
+                   done = !llRowInputValidateResponse.isIsValid();  //Stop checking if the part is not valid. 
                    if (done) {
-                       responseDTO.setPartNumberValidationResponseDTO(pnValidateResponse);
+                       responseDTO.setLowerLevelRowValidationResponseDTO(llRowInputValidateResponse);
                        responseDTO.setLlPartNumber(lowerRec.getLlPartNumber());
                    }
                 }                
@@ -190,16 +202,45 @@ public class TraceableConfigurationController {
                     UlLlDupCheckResponseDTO dupCheckResponse = validationService.upperLevelLowerLevelDupCheck(dupCheckRequest);
                     llCheckRow.setUlLlDupCheckResponseDTO(dupCheckResponse);
                     responseDTO.getLlCheckRows().add(llCheckRow);
-                }                
+                }
+                if (!done) {
+                    ResultAndMessage serialNumberValidationResult = validationService.validateLLSerialNumber(lowerRec, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+                    if (!serialNumberValidationResult.isIsSuccessful()) {
+                        done = true;
+                        responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        responseDTO.setMessage(serialNumberValidationResult.getMessage());
+                    }
+                }
+                if (!done) {
+                    List<String> results = traceableConfigurationListService.getCheckNonconform(requestDTO, lowerRec);
+                    if (results.size() > 0) {
+                        done = true;
+                        responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        responseDTO.setMessage(results.toString());                        
+                    }
+                }
             }
-            return responseDTO;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            ValidateLowerLevelResponseDTO responseDTO = new ValidateLowerLevelResponseDTO();
+            responseDTO = new ValidateLowerLevelResponseDTO();
             responseDTO.setMessage("Service failed due to unexpected exception.");
-            return responseDTO;
         }
-    }    
+        return responseDTO;
+    }
+
+    @RequestMapping(value = "/traceableConfiguration/populateLowerLevelLotHeatData", method = RequestMethod.PUT)
+    public TraceableConfigurationLotHeatCodeResponseDTO autoPopulateLowerLevelLotHeatData(@RequestBody TraceableConfigurationLotHeatCodeRequestDTO requestDTO) throws Exception {
+        TraceableConfigurationLotHeatCodeResponseDTO responseDTO;
+        try {
+            responseDTO = validationService.autoPopulateLotAndHeatCode(requestDTO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new TraceableConfigurationLotHeatCodeResponseDTO();
+            responseDTO.setMessage("Service failed due to unexpected exception.");
+        }
+        return responseDTO;
+
+    }
 
     @RequestMapping(value = "/traceableConfiguration/configurationApplyChanges", method = RequestMethod.PUT)
     public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(@RequestBody TraceableConfigurationApplyChangesRequestDTO requestDTO) throws Exception {

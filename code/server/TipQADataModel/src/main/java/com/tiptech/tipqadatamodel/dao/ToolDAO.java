@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -11,9 +12,11 @@ import com.tiptech.tipqadatamodel.domain.GtToolCriticality;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.GtTstStation;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
@@ -25,15 +28,20 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projection;
+import org.hibernate.criterion.ProjectionList;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "ToolDAO")
 @Transactional
 public class ToolDAO extends BaseDAO {
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     final static Logger logger = LogManager.getLogger(ToolDAO.class);
     
@@ -61,7 +69,6 @@ public class ToolDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GtType.class);
         cr.add(Restrictions.in("businessUnit", businessUnits)); 
         cr.add(Restrictions.eq("gtype", gtype));
-        
         GtType gtType = (GtType) cr.uniqueResult();
         return gtType; 
     }
@@ -73,7 +80,6 @@ public class ToolDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits)); 
         cr.add(Restrictions.eq("gtype", gtype));
         cr.add(Restrictions.eq("defaultStockRoom", stockRoom));
-        
         GtType gtType = (GtType) cr.uniqueResult();
         return gtType; 
     }
@@ -105,6 +111,26 @@ public class ToolDAO extends BaseDAO {
         cr.add(Restrictions.eq("pmType", PMTYPE));
         GtPreventMaintenance gtPreventMaintenance = (GtPreventMaintenance) cr.uniqueResult();
         return gtPreventMaintenance;     
+    }
+
+    public void saveToolUsage(SnTransHistTools snTransHistTools) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.save(snTransHistTools);
+            tx.commit();
+            session.close();
+            
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
     
     public void saveGtMasterUsage(GtMasterUsage gtMasterUsage) throws Exception {
@@ -289,9 +315,7 @@ public class ToolDAO extends BaseDAO {
         query.setParameter("GTYPE", toolType);
         query.setParameter("STOCK_ROOM", stockRoom);
         query.setParameter("BU", businessUnit);
-        //BigDecimal count = (BigDecimal) query.uniqueResult();
-        Object result = (Number)query.uniqueResult();
-        BigDecimal count = new BigDecimal(result.toString());
+        BigDecimal count = (BigDecimal) query.uniqueResult();
         
         return (count.intValue() > 0);
     }

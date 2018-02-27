@@ -433,10 +433,11 @@ public class SourceInspectionService {
 
         List<DefectCodeDTO> defectCodeDTOList = new ArrayList();
         for (GDefectCodes dto : gDefectCodeList) {
-            DefectCodeDTO defectCodeDTO = new DefectCodeDTO();
-            defectCodeDTO.setBusinessUnit(dto.getBusinessUnit());
-            defectCodeDTO.setDefectCode(dto.getDefectCode());
-            defectCodeDTO.setDefLongDesc(dto.getDefLongDesc());
+            DefectCodeDTO defectCodeDTO = new DefectCodeDTO(dto);
+//            DefectCodeDTO defectCodeDTO = new DefectCodeDTO();
+//            defectCodeDTO.setBusinessUnit(dto.getBusinessUnit());
+//            defectCodeDTO.setDefectCode(dto.getDefectCode());
+//            defectCodeDTO.setDefLongDesc(dto.getDefLongDesc());
             defectCodeDTOList.add(defectCodeDTO);
         }
         response.setDefectCodeList(defectCodeDTOList);
@@ -756,10 +757,10 @@ public class SourceInspectionService {
 
         List<DefectCodeDTO> defectCodeDTOList = new ArrayList();
         for (GDefectCodes dto : gDefectCodeList) {
-            DefectCodeDTO defectCodeDTO = new DefectCodeDTO();
-            defectCodeDTO.setBusinessUnit(dto.getBusinessUnit());
-            defectCodeDTO.setDefectCode(dto.getDefectCode());
-            defectCodeDTO.setDefLongDesc(dto.getDefLongDesc());
+            DefectCodeDTO defectCodeDTO = new DefectCodeDTO(dto);
+//            defectCodeDTO.setBusinessUnit(dto.getBusinessUnit());
+//            defectCodeDTO.setDefectCode(dto.getDefectCode());
+//            defectCodeDTO.setDefLongDesc(dto.getDefLongDesc());
             defectCodeDTOList.add(defectCodeDTO);
         }
         response.setDefectCodeList(defectCodeDTOList);
@@ -1755,7 +1756,7 @@ public class SourceInspectionService {
 //        long ncsn = nonconform.getNcsn();
 
         SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
-        snProcRequestDTO.setSerialnum(riTransact.getBeginningSn());
+        snProcRequestDTO.getSerialnum().add(riTransact.getBeginningSn());
         snProcRequestDTO.setBusinessUnit(businessUnit);
         snProcRequestDTO.setPartNumber(riRecord.getPartNumber());
         snProcRequestDTO.setWorkOrder(riRecord.getWorkOrder());
@@ -1786,7 +1787,7 @@ public class SourceInspectionService {
         } else {
             snProcRequestDTO.setDefectCode("0");
         }
-        response = snProcService.executeSnProc(snProcRequestDTO);
+        response = snProcService.executeSnProc(snProcRequestDTO, false);
 
         if (response == null) {
             response = new BaseDTO();

@@ -27,10 +27,11 @@ public class LogoutHandler extends SimpleUrlLogoutSuccessHandler {
     public void onLogoutSuccess(HttpServletRequest request, HttpServletResponse response,
         Authentication authentication) throws IOException, ServletException {
  
+        /*
         if (authentication != null) {
             // TODO we can update the G_AUDIT tables
         }
- 
+        */
     //    setDefaultTargetUrl("/views/portal/");
         //below does the 'standard' spring logout handling
         super.onLogoutSuccess(request, response, authentication);       

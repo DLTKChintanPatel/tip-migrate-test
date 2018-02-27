@@ -7,6 +7,8 @@ public class ViewConfigurationRequestDTO {
     private String serialNumber;
     private String workOrder;
     private Boolean includeNCs;
+    private String ulLotCode;
+    private Boolean isSerialised;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -47,4 +49,21 @@ public class ViewConfigurationRequestDTO {
     public void setIncludeNCs(Boolean includeNCs) {
         this.includeNCs = includeNCs;
     }
+
+    public String getUlLotCode() {
+        return ulLotCode;
+    }
+
+    public void setUlLotCode(String ulLotCode) {
+        this.ulLotCode = ulLotCode;
+    }
+
+    public Boolean getIsSerialised() {
+        return isSerialised;
+    }
+
+    public void setIsSerialised(Boolean isSerialised) {
+        this.isSerialised = isSerialised;
+    }
+
 }

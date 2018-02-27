@@ -10,13 +10,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import static java.util.Objects.isNull;
-/**
- *
- * @author Anand
- */
+
 public class DebugUtility {
-    
-        public static String objToString(Object obj, Class objClass) {
+
+    public static String objToString(Object obj, Class objClass) {
         StringBuilder strBuilder = new StringBuilder(100);
         strBuilder.append(objClass.getCanonicalName());
         strBuilder.append(" STARTS \n");   

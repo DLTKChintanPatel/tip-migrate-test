@@ -27,7 +27,7 @@ public class ReceivingInspectionController {
 
     @RequestMapping(value = "/receivingInspection", method = RequestMethod.PUT)
     public @ResponseBody List<ReceivingInspectionDTO> receivingInspection(@RequestBody ReceivingInspectionRequestDTO req) {
-        List<ReceivingInspectionDTO> resp = new ArrayList();
+        List<ReceivingInspectionDTO> resp;
         try {
             resp = receivingInspectionService.getReceivingInspectionRecords(req);
         } catch (Exception e) {

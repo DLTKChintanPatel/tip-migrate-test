@@ -1,0 +1,175 @@
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
+import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
+import com.tiptech.tipqaservices.dto.ComponentPartFromBOMResponseDTO;
+import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
+import com.tiptech.tipqaservices.dto.SupplierSiteCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierSiteCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
+import com.tiptech.tipqaservices.service.SupplierService;
+import com.tiptech.tipqaservices.service.TestInspectSaveService;
+import com.tiptech.tipqaservices.service.TestInspectService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class TestInspectController {
+    final static Logger logger = LogManager.getLogger(StandardDispController.class);    
+    
+    @Autowired
+    TestInspectService testInspectService;
+    
+    @Autowired
+    SupplierService supplierService;
+    
+    @Autowired
+    TestInspectSaveService testInspectSaveService;
+
+    @RequestMapping(value = "/testInspect/getSetup", method = RequestMethod.PUT)
+    public TestInspectCreateSetupResponseDTO getSetup(@RequestBody TestInspectCreateSetupRequestDTO request){
+        TestInspectCreateSetupResponseDTO response;
+        try{
+            response = testInspectService.getTestInspectSetup(request);
+        }
+        catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new TestInspectCreateSetupResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/testInspect/serialReworkScrap", method = RequestMethod.PUT)
+    public SerialReworkScrapResponseDTO getSerialReworkOrScrap(@RequestBody SerialReworkScrapRequestDTO request){
+        SerialReworkScrapResponseDTO response;
+        try{
+            response = testInspectService.getSerialReworkOrScrap(request);
+        }
+        catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new SerialReworkScrapResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/testInspect/serialScrap", method = RequestMethod.PUT)
+    public SerialScrapResponseDTO getSerialScrap(@RequestBody SerialScrapRequestDTO request){
+        SerialScrapResponseDTO response;
+        try {
+            response = testInspectService.getScrappedResponse(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SerialScrapResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/testInspect/serialRework", method = RequestMethod.PUT)
+    public SerialReworkResponseDTO getSerialRework(@RequestBody SerialReworkRequestDTO request){
+        SerialReworkResponseDTO response;
+        try {
+            response = testInspectService.getReworkResponse(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SerialReworkResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/testInspect/getComponentRefDesFromBOM", method = RequestMethod.PUT)
+    public ComponentRefDesFromBOMResponseDTO getComponentRefDesFromBOM(@RequestBody ComponentRefDesFromBOMRequestDTO request){
+        ComponentRefDesFromBOMResponseDTO response;
+        try{
+            response = testInspectService.getComponentRefDesFromBOM(request);
+        }
+        catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new ComponentRefDesFromBOMResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "testInspect/getComponentPartFromBOM", method = RequestMethod.PUT)
+    public ComponentPartFromBOMResponseDTO getComponentPartFromBOM(@RequestBody ComponentPartFromBOMRequestDTO request){
+        ComponentPartFromBOMResponseDTO response;
+        try {
+            response = testInspectService.getComponentPartFromBOM(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e); 
+            response = new ComponentPartFromBOMResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "testInspect/getSupplierFromReceiver", method = RequestMethod.PUT)
+    public SupplierFromReceiverResponseDTO getSupplierFromReceiver(@RequestBody SupplierFromReceiverRequestDTO request){
+        SupplierFromReceiverResponseDTO response;
+        try {
+            response = testInspectService.getSupplierFromReceiver(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e); 
+            response = new SupplierFromReceiverResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "testInspect/getSupplierSiteCodes", method = RequestMethod.PUT)
+    public SupplierSiteCodesResponseDTO getSupplierSiteCodes(@RequestBody SupplierSiteCodesRequestDTO request){
+        SupplierSiteCodesResponseDTO response;
+        try {
+            response = supplierService.getSupplierSiteCodes(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e); 
+            response = new SupplierSiteCodesResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/testInspect/saveTestInspect", method = RequestMethod.PUT)
+    public TestInspectSaveResponseDTO saveTestInspect(@RequestBody TestInspectSaveRequestDTO request){
+        TestInspectSaveResponseDTO response;
+        try{
+            response = testInspectSaveService.saveTestInspect(request);
+        }
+        catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new TestInspectSaveResponseDTO();
+            response.setMessage("Service failed due to unexpected exception");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+}

@@ -36,11 +36,12 @@ public class WorkOrderController {
         try {
             resp = workOrderCompleteService.calculateWorkOrderComplete(req);
         } catch (Exception e) {
-            e.printStackTrace();
             logger.error("Exception occured during WO Complete verification", e);
             
-            StringBuffer sb = new StringBuffer(128);
-            sb.append("This data combination was not found: businessUnit=");
+            StringBuilder sb = new StringBuilder(128);
+            sb.append("Error with Work Order Complete check.  Please check the server logs. Error message: ");
+            sb.append(e.getMessage() == null ? "Null Pointer Error" : e.getMessage());
+            sb.append(".  businessUnit=");
             sb.append(req.getBusinessUnit());
             sb.append(", orderNum=");
             sb.append(req.getOrderNum());

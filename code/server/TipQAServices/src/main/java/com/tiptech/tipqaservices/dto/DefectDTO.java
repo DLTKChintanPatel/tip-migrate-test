@@ -26,6 +26,9 @@ public class DefectDTO {
     private String modLinkFrom;
     private long modLinkSn;
     private List<String> serials;
+    private String componentPart;
+    private String componentSerial;
+    private String refDesignator;
     public String getCritCode() {
         return critCode;
     }
@@ -123,6 +126,30 @@ public class DefectDTO {
 
     public void setModLinkSn(long modLinkSn) {
         this.modLinkSn = modLinkSn;
+    }
+
+    public String getComponentPart(){
+        return componentPart;
+    }
+
+    public void setComponentPart(String componentPart){
+        this.componentPart = componentPart;
+    }
+
+    public String getComponentSerial(){
+        return componentSerial;
+    }
+
+    public void setComponentSerial(String componentSerial){
+        this.componentSerial = componentSerial;
+    }
+
+    public String getRefDesignator(){
+        return refDesignator;
+    }
+
+    public void setRefDesignator(String refDesignator){
+        this.refDesignator = refDesignator;
     }
     
     

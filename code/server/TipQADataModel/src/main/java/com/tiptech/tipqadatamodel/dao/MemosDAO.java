@@ -200,6 +200,7 @@ public class MemosDAO extends BaseDAO {
             resultString.append(resultLine);
             resultString.append(System.getProperty("line.separator"));
         }
+        resultReader.close();
         return resultString.toString();
     }
 }

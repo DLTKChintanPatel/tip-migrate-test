@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -203,6 +204,21 @@ public class UserDAO extends BaseDAO {
         String response = (String)query.uniqueResult();
         return response;
     }
+    
+    public String getPersonnelId(String loginId){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnel.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        TmPersonnel personnel = (TmPersonnel) cr.uniqueResult();
+        if(personnel == null){
+            return "";
+        }
+        else{
+            return personnel.getPersonnelId();
+        }
+    }
+
 
     public boolean setDefaultBU(String loginId, String defaultBU) {
         
@@ -300,43 +316,6 @@ public class UserDAO extends BaseDAO {
         }
         return gUserSettings;
     }
-    
-    /*public List getDataForDashboardQuery(SQMDashboardQueryGetDataDTO reqDTO) {
-        String MODULE = "WEB";
-        String SETTING_TYPE = "7";
-        String GENERIC_NAME = "sqmdashboard";
-        String SPECIFIC_NAME = "SAVED_QUERIES";
-        String SDATA = reqDTO.getQueryId();
-        
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUserSettings.class);
-        cr.add(Restrictions.eq("module", MODULE));
-        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
-        cr.add(Restrictions.eq("genericName", GENERIC_NAME));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
-        cr.add(Restrictions.eq("SData", SDATA));
-        
-        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
-        
-        Clob clob = gUserSettings.getLData();
-        List results = null;
-        try {
-            String queryDetails = clob.getSubString(1, (int) clob.length());
-            
-            ObjectMapper mapper = new ObjectMapper();
-            SQMDashboardQuery queryJSON = mapper.readValue(queryDetails, SQMDashboardQuery.class);
-            SQLQuery query = session.createSQLQuery(queryJSON.getSql());
-            
-            query.setParameter("login", "presup");
-            query.setParameter("Supplier", "9");
-            results = query.list();
-        } catch (Exception ex) {
-            //TODO
-            System.out.print(ex.getMessage());
-            System.out.print(ex.getStackTrace());
-        }
-        return results;
-    }*/
     
     public  List<AcIdSecgrpRel> getSecurityGrp (String loginid, String businessUnit) {
 

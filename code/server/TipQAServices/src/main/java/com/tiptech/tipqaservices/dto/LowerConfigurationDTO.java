@@ -1,6 +1,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public class LowerConfigurationDTO {
 
@@ -27,6 +28,17 @@ public class LowerConfigurationDTO {
     private boolean isDeleted;
     private boolean isModified;
     private boolean isInserted;
+    private BigDecimal totalQuantity;
+    private boolean validateLotCode;
+
+    public boolean isValidateLotCode() {
+        return validateLotCode;
+    }
+
+    public void setValidateLotCode(boolean validateLotCode) {
+        this.validateLotCode = validateLotCode;
+    }
+    
 
     public String getLlSerialNumber() {
         return llSerialNumber;
@@ -209,5 +221,71 @@ public class LowerConfigurationDTO {
     public void setIsInserted(boolean isInserted) {
         this.isInserted = isInserted;
     }
+
+    public BigDecimal getTotalQuantity() {
+        return totalQuantity;
+    }
+
+    public void setTotalQuantity(BigDecimal totalQuantity) {
+        this.totalQuantity = totalQuantity;
+    }
+
+    @Override
+    public String toString() {
+        return "LowerConfigurationDTO{" + "llSerialNumber=" + llSerialNumber + ", lotCode=" + lotCode + ", heatCode=" + heatCode + ", llQuantity=" + llQuantity + ", llPartNumber=" + llPartNumber + ", partDesc=" + partDesc + ", llRefDesignator=" + llRefDesignator + ", llDesignRevision=" + llDesignRevision + ", llCustMtsn=" + llCustMtsn + ", attachmentGrp=" + attachmentGrp + ", llOrder=" + llOrder + ", traceBySerialNumber=" + traceBySerialNumber + ", traceByLotCode=" + traceByLotCode + ", traceByHeatCode=" + traceByHeatCode + ", llUlsn=" + llUlsn + ", llsn=" + llsn + ", ulRev=" + ulRev + ", llcustText=" + llcustText + ", isTextRevised=" + isTextRevised + ", llComponentBomConfigId=" + llComponentBomConfigId + ", isDeleted=" + isDeleted + ", isModified=" + isModified + ", isInserted=" + isInserted + ", totalQuantity=" + totalQuantity + '}';
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 53 * hash + Objects.hashCode(this.llSerialNumber);
+        hash = 53 * hash + Objects.hashCode(this.lotCode);
+        hash = 53 * hash + Objects.hashCode(this.heatCode);
+        hash = 53 * hash + Objects.hashCode(this.llQuantity);
+        hash = 53 * hash + Objects.hashCode(this.llPartNumber);
+        hash = 53 * hash + Objects.hashCode(this.partDesc);
+        hash = 53 * hash + Objects.hashCode(this.llRefDesignator);
+        hash = 53 * hash + Objects.hashCode(this.llDesignRevision);
+        hash = 53 * hash + Objects.hashCode(this.llCustMtsn);
+        hash = 53 * hash + (int) (this.attachmentGrp ^ (this.attachmentGrp >>> 32));
+        hash = 53 * hash + (int) (this.llOrder ^ (this.llOrder >>> 32));
+        hash = 53 * hash + Objects.hashCode(this.traceBySerialNumber);
+        hash = 53 * hash + Objects.hashCode(this.traceByLotCode);
+        hash = 53 * hash + Objects.hashCode(this.traceByHeatCode);
+        hash = 53 * hash + (int) (this.llUlsn ^ (this.llUlsn >>> 32));
+        hash = 53 * hash + (int) (this.llsn ^ (this.llsn >>> 32));
+        hash = 53 * hash + Objects.hashCode(this.ulRev);
+        hash = 53 * hash + Objects.hashCode(this.llcustText);
+        hash = 53 * hash + (this.isTextRevised ? 1 : 0);
+        hash = 53 * hash + Objects.hashCode(this.llComponentBomConfigId);
+        hash = 53 * hash + (this.isDeleted ? 1 : 0);
+        hash = 53 * hash + (this.isModified ? 1 : 0);
+        hash = 53 * hash + (this.isInserted ? 1 : 0);
+        hash = 53 * hash + Objects.hashCode(this.totalQuantity);
+        hash = 53 * hash + (this.validateLotCode ? 1 : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final LowerConfigurationDTO other = (LowerConfigurationDTO) obj;
+        if (!Objects.equals(this.llSerialNumber, other.llSerialNumber)) {
+            return false;
+        }
+        if (!Objects.equals(this.llPartNumber, other.llPartNumber)) {
+            return false;
+        }
+        return true;
+    }
+      
 
 }

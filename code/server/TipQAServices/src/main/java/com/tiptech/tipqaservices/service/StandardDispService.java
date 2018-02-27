@@ -3,6 +3,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqaservices.dto.StandardDispRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardDispResponseDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import static java.util.Objects.isNull;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -19,6 +21,9 @@ public class StandardDispService {
     private BusinessUnitService businessUnitService;    
     
     public StandardDispResponseDTO getStandardDisp(StandardDispRequestDTO request) throws Exception{
+        if(isNull(request) || isNull(request.isUseNcFactoryRelationship())){
+            throw new IllegalArgumentException(objToString(request,StandardDispRequestDTO.class));
+        }
         StandardDispResponseDTO response = new StandardDispResponseDTO();
         String businessUnit = request.getBusinessUnit();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());

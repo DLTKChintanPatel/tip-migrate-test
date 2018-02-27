@@ -335,9 +335,13 @@ public class AttachmentsDAO extends BaseDAO {
     }
 		
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
-        return updateAttachment(aRequest, 0);
+        if (aRequest.getReuseAttachGrp() == true) {
+                return updateAttachment(aRequest, aRequest.getAttachmentGrp());
+        } else {
+                return updateAttachment(aRequest, 0);
+        }
     }
-    
+
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest, long anAttachGrp) throws SQLException {
         AttachmentResponseDTO responseDTO;
         if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
@@ -379,8 +383,12 @@ public class AttachmentsDAO extends BaseDAO {
         //TODO lgh - 2/8/2016: this can end up with CanContinue as false if the attachment group passed in is not zero and has all records set to R_STATUS of 'D'
         //JPC 3/10/16 ID#31955  The condition that lgh describes above happens quite often. If the row count is zero but the operation is insert or moveGroup then do continue. 
         if (aRequest.getAttachmentGrp() != 0) {
-            int rowCount = query.executeUpdate();
-            canContinue = (rowCount != 0) || (aRequest.getUpdateKind() == UpdateKind.Insert || aRequest.getUpdateKind() == UpdateKind.MoveGroup);
+            if (aRequest.getReuseAttachGrp() == true) {
+                canContinue = (aRequest.getUpdateKind() == UpdateKind.Insert) || (aRequest.getUpdateKind() == UpdateKind.Update);
+            } else {
+                int rowCount = query.executeUpdate();
+                canContinue = (rowCount != 0) || (aRequest.getUpdateKind() == UpdateKind.Insert || aRequest.getUpdateKind() == UpdateKind.MoveGroup);
+            }
         } else {
             canContinue = (aRequest.getUpdateKind() == UpdateKind.Insert || aRequest.getUpdateKind() == UpdateKind.MoveGroup);
         }

@@ -1,10 +1,15 @@
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
+import java.lang.reflect.Field;
+import static java.util.Objects.isNull;
+
+
 /**
  *
  * @author rjw
  */
-public class AttachmentRequestDTO implements Cloneable {
+public class AttachmentRequestDTO implements TipQADataModelIF {
     private String moduleType;
     private String rStatus;
     private String businessUnit;
@@ -59,8 +64,7 @@ public class AttachmentRequestDTO implements Cloneable {
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
     }
-
-    
+ 
     public AttachmentRequestDTO clone() {
         AttachmentRequestDTO clone = new AttachmentRequestDTO();
         clone.setAtRev(this.getAtRev());
@@ -71,25 +75,49 @@ public class AttachmentRequestDTO implements Cloneable {
         clone.setrStatus(this.getrStatus());
         return clone;
     }
-    
     @Override
-    public String toString(){
-        StringBuilder strBu = new StringBuilder(100)
-                .append("Class : ")
-                .append(getClass().getCanonicalName())
-                .append("/n moduleType : ")
-                .append(this.moduleType)
-                .append("/n rStatus : ")
-                .append(this.rStatus)
-                .append("/n businessUnit : ")
-                .append(this.businessUnit)
-                .append("/n atSn : ")
-                .append(this.atSn)
-                .append("/n atRev : ")
-                .append(this.atRev)
-                .append("/n attachmentGrp : ")
-                .append(this.attachmentGrp);
-        
-            return strBu.toString(); 
+    public String toString() {
+        StringBuilder strBuilder = new StringBuilder(100);
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" STARTS \n");
+        strBuilder.append(super.toString());
+        for (Field field : this.getClass().getDeclaredFields()){
+            try {
+                field.setAccessible(true);
+                strBuilder.append(field.getName());
+                strBuilder.append(" : ");
+                if (!isNull(field.get(this))){
+                    strBuilder.append(field.get(this).toString());
+                } else {
+                    strBuilder.append("null");
+                }
+                strBuilder.append("\n");
+            } catch (IllegalArgumentException | IllegalAccessException e) {
+                //do nothing since this method is only for logging
+            }
+        }
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" ENDS \n");
+        return strBuilder.toString();
     }
+//    @Override
+//    public String toString(){
+//        StringBuilder strBu = new StringBuilder(100)
+//                .append("Class : ")
+//                .append(getClass().getCanonicalName())
+//                .append("/n moduleType : ")
+//                .append(this.moduleType)
+//                .append("/n rStatus : ")
+//                .append(this.rStatus)
+//                .append("/n businessUnit : ")
+//                .append(this.businessUnit)
+//                .append("/n atSn : ")
+//                .append(this.atSn)
+//                .append("/n atRev : ")
+//                .append(this.atRev)
+//                .append("/n attachmentGrp : ")
+//                .append(this.attachmentGrp);
+//        
+//            return strBu.toString(); 
+//    }
 }

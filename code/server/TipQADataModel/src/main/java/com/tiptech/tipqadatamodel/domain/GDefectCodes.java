@@ -1,6 +1,9 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.math.BigDecimal;
+
+
 
 
 /**
@@ -33,6 +36,30 @@ public class GDefectCodes  implements java.io.Serializable {
     public GDefectCodes() {
     }
 
+	
+    public GDefectCodes(Object[] queryRow) {
+        this.defectCode = (String)queryRow[0];
+        this.defLongDesc = (String)queryRow[1];
+        this.RStatus = (String)queryRow[2];
+        this.excludeFromDpm = (String)queryRow[3];
+        this.businessUnit = (String)queryRow[4];
+        this.appliesToFracas = (String)queryRow[5];
+        this.appliesToNc = (String)queryRow[6];
+        this.appliesToSn = (String)queryRow[7];
+        this.forceFailChain = (String)queryRow[8];
+        this.componentDefect = (String)queryRow[9];
+        this.assembly = (String)queryRow[10];
+        this.operErrorDefect = (String)queryRow[11];
+        this.forceNcCreation = (String)queryRow[12];
+        this.appliesToSpr = (String)queryRow[13];
+        this.useForExcessiveRework = (String)queryRow[14];
+        this.useForExcessiveDelidding = (String)queryRow[15];
+        this.appliesToIp = (String)queryRow[16];
+        this.forceCompDetails = (String)queryRow[17];
+        this.appliesToCh = (String)queryRow[18];
+        if (queryRow[19] != null)   
+            this.GDefectCodesPk = ((BigDecimal)queryRow[19]).longValueExact();
+    }
 	
     public GDefectCodes(long GDefectCodesPk, String defectCode, String RStatus, String excludeFromDpm, String businessUnit, String appliesToFracas, String appliesToNc, String appliesToSn, String forceFailChain, String componentDefect, String assembly, String operErrorDefect, String forceNcCreation, String appliesToSpr, String useForExcessiveRework, String useForExcessiveDelidding, String appliesToIp, String forceCompDetails, String appliesToCh) {
         this.GDefectCodesPk = GDefectCodesPk;

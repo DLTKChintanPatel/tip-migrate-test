@@ -23,18 +23,23 @@ public class IpToolUsageDTO {
     }
     
     public IpToolUsageDTO(Object[] queryResult){
-        this.usageSn = ((BigDecimal)queryResult[0]).longValueExact();;
-        this.ipsn = ((BigDecimal)queryResult[1]).longValueExact();
+        if (queryResult[0] != null)    
+            this.usageSn = ((BigDecimal)queryResult[0]).longValueExact();
+        if (queryResult[1] != null)
+            this.ipsn = ((BigDecimal)queryResult[1]).longValueExact();
         this.toolNum = (String)queryResult[2];
         this.critCode = (String)queryResult[3];
         this.critType = (String)queryResult[4];
-        this.critSn = ((BigDecimal)queryResult[5]).longValueExact();
+        if (queryResult[5] != null)
+            this.critSn = ((BigDecimal)queryResult[5]).longValueExact();
         this.loginid = (String)queryResult[6];
         this.dateUsed = (Date)queryResult[7];
         this.businessUnit = (String)queryResult[8];
-        this.revision = ((BigDecimal)queryResult[9]).longValueExact();
+        if (queryResult[9] != null)
+            this.revision = ((BigDecimal)queryResult[9]).longValueExact();
         this.reasonModified = (String)queryResult[10];
-        this.ipResultToolUsagePk = ((BigDecimal)queryResult[11]).longValueExact();
+        if (queryResult[11] != null)
+            this.ipResultToolUsagePk = ((BigDecimal)queryResult[11]).longValueExact();
         this.toolNumDesc = (String)queryResult[12];
     }    
 

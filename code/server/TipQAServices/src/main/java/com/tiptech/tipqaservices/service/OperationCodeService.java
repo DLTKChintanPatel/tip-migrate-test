@@ -1,0 +1,36 @@
+//Matthew P. Menze, Saturn Systems - 2016
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import static java.util.Objects.isNull;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+@Service
+@Scope("singleton")
+public class OperationCodeService {
+    
+    @Autowired
+    private OperationDAO operationDAO;
+    
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit){
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        
+        GOperation operation = operationDAO.getOperation(operationCode, businessUnits);
+        if(isNull(operation)){
+            throw new IllegalArgumentException(objToString(operation, GOperation.class));
+        }
+        return new OperationCodeResponseDTO(operation);
+    }
+}

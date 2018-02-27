@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -81,7 +82,7 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
         IpRecordAudit ipRecordAudit = new IpRecordAudit();        
-        BeanUtils.copyProperties(ipRecordAudit, ipRecord);
+        PropertyHelper.copyProperties(ipRecord, ipRecordAudit, PropertyHelper.getNullPropertyNames(ipRecord));
         IpRecordAudit auditCheck = getIpRecordAudit(ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getRevision());        
         boolean saveAuditTrail = auditCheck == null;
         if (!saveAuditTrail) {
@@ -192,7 +193,7 @@ public class InspectionDAO extends BaseDAO {
             tx.setTimeout(1000);
 
             IpResultAudit ipResultAudit = new IpResultAudit();
-            BeanUtils.copyProperties(ipResultAudit, ipResult);
+            PropertyHelper.copyProperties(ipResult, ipResultAudit, PropertyHelper.getNullPropertyNames(ipResult)); 
             session.saveOrUpdate(ipResult);
             session.save(ipResultAudit);
             tx.commit();
@@ -676,7 +677,7 @@ public class InspectionDAO extends BaseDAO {
                 sql.append("AND IP.STEP_ORDER_SUB = :SubStepOrder ");
             }
             if(ipType != null){
-                sql.append("AND IP.TYPE_CODE = :IpType");
+                sql.append("AND IP.TYPE_CODE = :IpType ");
             }
 //            sql.append("AND IP.TYPE_CODE = :IpType ");
             //Serials is a list of multiple values, and so can't be added as a parameter.
@@ -831,7 +832,7 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits)); 
         cr.add(Restrictions.eq("appliesToIp", "T"));
 
-        if ("T".equals(allowIpUseCriteriaStatus)) {
+        if ("F".equals(allowIpUseCriteriaStatus)) {
             cr.add(Restrictions.eq("excludeCriteriaReportsIp", "F"));
             cr.add(Restrictions.eq("suppressCriteriaMeasureIp", "F"));
         }

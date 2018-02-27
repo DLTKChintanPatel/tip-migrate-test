@@ -18,7 +18,15 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
     private String traceCode;
     private Boolean checkException;
     private Boolean useDeviceHistoryRecordsOnly;
+    private Boolean isSerialised;
 
+    public DeviceApprovalRequestDTO() {
+        this.checkException = false;
+        this.useDeviceHistoryRecordsOnly = false;
+        this.isSerialised = false;
+        this.masterBusinessUnit = "";
+    }
+    
     public String getLoginId() {
         return loginId;
     }
@@ -115,6 +123,15 @@ public class DeviceApprovalRequestDTO extends BaseDTO {
         this.masterBusinessUnit = masterBusinessUnit;
     }
 
+    public Boolean getIsSerialised() {
+        return isSerialised;
+    }
+
+    public void setIsSerialised(Boolean isSerialised) {
+        this.isSerialised = isSerialised;
+    }
+
+    
     @Override
     public String toString() {
         StringBuffer strBuff = new StringBuffer(200)

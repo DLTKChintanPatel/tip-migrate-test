@@ -6,6 +6,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -24,6 +25,9 @@ public class SnProcRequestDTO extends BaseDTO {
     private String heatCode;
     private String dateCode;
     private String traceCode;
+    private String designate;
+    private String compVend;
+    private String siteCode;    
     private Long OpCodeRevision;
     private Long ncsn;
     private String ncnumber;
@@ -35,7 +39,7 @@ public class SnProcRequestDTO extends BaseDTO {
     private String whoModified;
     private String workCenter;
     private String componentPart;
-    private String serialnum;
+    private List<String> serialnum;
     private String partNumber;
     private String partRevision;
     private String fromHost;
@@ -43,7 +47,23 @@ public class SnProcRequestDTO extends BaseDTO {
     private Boolean reinspect;
     private Boolean accepted;
     private Long dateCodeQuantity;
-            
+    private String ncSummary;
+    private long attachmentGrp;
+    private boolean isAttachmentRevised;
+    private String resultsMemo;
+    private Long failureSn; 
+    private Long failureGrouping; 
+    private Long failureParent;
+    private String loginId;
+    private String snPopupType;
+    private Long customPopupRevision;
+    private String opControlInspection;
+    private String inspectionPartRev;
+    
+    public SnProcRequestDTO () {
+        this.serialnum = new ArrayList(); 
+    }
+    
     public String getOperator() {
         return operator;
     }
@@ -193,7 +213,12 @@ public class SnProcRequestDTO extends BaseDTO {
     }
     
     public void setDefectQty(BigDecimal defectQty) {
-        this.defectQty = defectQty.longValue();
+        if(defectQty != null){
+            this.defectQty = defectQty.longValue();
+        }
+        else{
+            this.defectQty = null;
+        }
     }
 
     public String getWhoModified() {
@@ -220,11 +245,11 @@ public class SnProcRequestDTO extends BaseDTO {
         this.componentPart = componentPart;
     }
 
-    public String getSerialnum() {
+    public List<String> getSerialnum() {
         return serialnum;
     }
 
-    public void setSerialnum(String serialnum) {
+    public void setSerialnum(List<String> serialnum) {
         this.serialnum = serialnum;
     }
 
@@ -303,4 +328,125 @@ public class SnProcRequestDTO extends BaseDTO {
     public void setDateCodeQuantity(BigDecimal dateCodeQuantity) {
         this.dateCodeQuantity = dateCodeQuantity.longValue();
     }    
+
+    public String getNcSummary() {
+        return ncSummary;
+    }
+
+    public void setNcSummary(String ncSummary) {
+        this.ncSummary = ncSummary;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public boolean isIsAttachmentRevised() {
+        return isAttachmentRevised;
+    }
+
+    public void setIsAttachmentRevised(boolean isAttachmentRevised) {
+        this.isAttachmentRevised = isAttachmentRevised;
+    }
+
+    public String getResultsMemo() {
+        return resultsMemo;
+    }
+
+    public void setResultsMemo(String resultsMemo) {
+        this.resultsMemo = resultsMemo;
+    }
+
+    public Long getFailureSn() {
+        return failureSn;
+    }
+
+    public void setFailureSn(Long failureSn) {
+        this.failureSn = failureSn;
+    }
+
+    public Long getFailureGrouping() {
+        return failureGrouping;
+    }
+
+    public void setFailureGrouping(Long failureGrouping) {
+        this.failureGrouping = failureGrouping;
+    }
+
+    public Long getFailureParent() {
+        return failureParent;
+    }
+
+    public void setFailureParent(Long failureParent) {
+        this.failureParent = failureParent;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getDesignate() {
+        return designate;
+    }
+
+    public void setDesignate(String designate) {
+        this.designate = designate;
+    }
+
+    public String getCompVend() {
+        return compVend;
+    }
+
+    public void setCompVend(String compVend) {
+        this.compVend = compVend;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getSnPopupType() {
+        return snPopupType;
+    }
+
+    public void setSnPopupType(String snPopupType) {
+        this.snPopupType = snPopupType;
+    }
+
+    public Long getCustomPopupRevision() {
+        return customPopupRevision;
+    }
+
+    public void setCustomPopupRevision(Long customPopupRevision) {
+        this.customPopupRevision = customPopupRevision;
+    }  
+
+    public String getOpControlInspection() {
+        return opControlInspection;
+    }
+
+    public void setOpControlInspection(String opControlInspection) {
+        this.opControlInspection = opControlInspection;
+    }
+
+    public String getInspectionPartRev() {
+        return inspectionPartRev;
+    }
+
+    public void setInspectionPartRev(String inspectionPartRev) {
+        this.inspectionPartRev = inspectionPartRev;
+    }
+    
 }

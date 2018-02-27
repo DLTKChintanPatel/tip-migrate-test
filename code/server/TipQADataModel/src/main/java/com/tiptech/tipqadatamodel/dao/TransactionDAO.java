@@ -1,5 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
@@ -151,34 +153,6 @@ public class TransactionDAO extends BaseDAO {
         return scrapCount;
     }
 
-/*    
-    public void saveIpTransact(IpRecord ipRecord, List<IpTransact> serialList) throws Exception {
-        Transaction tx = null;
-        Session session = null;
-        for (IpTransact serial : serialList) {
-            try {
-                session = sessionFactory.openSession();
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
-
-                ZNextId ipTransactNext = getNext("IP_TRANSACT", ipRecord.getBusinessUnit(), "IP_TRANSACT_SN", session);
-                serial.setIpTransactSn(ipTransactNext.getNextId());
-                
-                saveNext(ipTransactNext, session);
-                session.save(serial);
-                if (!tx.wasCommitted()) {
-                    tx.commit();
-                }
-                session.close();
-            } catch (IllegalArgumentException e) {
-                tx.rollback();
-                session.close();
-                Exception exception = new Exception(e);
-                throw exception;
-            }
-        }
-    }
-*/
     public void saveIpTransact(IpTransact ipTransact) throws Exception {
         Transaction tx = null;
         ZNextId ipTransactNext = null;
@@ -192,10 +166,7 @@ public class TransactionDAO extends BaseDAO {
                 ipTransact.setIpTransactSn(ipTransactNext.getNextId());
             }
             session.saveOrUpdate(ipTransact);
-            tx.commit(); 
-//            if (!((tx.getStatus()) != TransactionStatus.COMMITTED)) {
-//                tx.commit();
-//            }
+            tx.commit();
             session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();
@@ -233,5 +204,4 @@ public class TransactionDAO extends BaseDAO {
             throw exception;
         }
     }
-
 }

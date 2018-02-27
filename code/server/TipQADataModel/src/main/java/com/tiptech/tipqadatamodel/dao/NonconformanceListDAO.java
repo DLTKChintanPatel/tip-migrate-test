@@ -60,9 +60,9 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("  OR ");
                 sql.append("  (((REWORK_OPERATION_CODE IS NULL OR REWORK_OPERATION_CODE = '') AND (REWORK_STEP_ORDER IS NULL ) AND (REWORK_STEP_ORDER_SUB IS NULL)) ");
                 sql.append("    AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder)))");
-                sql.append("    OR");
+                sql.append("    OR ");
                 sql.append("(NC_STATUS = 'WCA' AND NT.MOVE_CCA_TO_CLS = 'T' AND HOLD_OPERATION_CODE = :operation AND HOLD_STEP_ORDER = :stepOrder AND HOLD_STEP_ORDER_SUB = :subStepOrder) ");
-                sql.append("    OR");
+                sql.append("    OR ");
                 sql.append("(NC_STATUS = 'WCA' AND NT.MOVE_CCA_TO_CLS = 'F' AND ");
                 sql.append("  ((REWORK_OPERATION_CODE = :operation AND REWORK_STEP_ORDER = :stepOrder AND REWORK_STEP_ORDER_SUB = :subStepOrder) ");
                 sql.append("  OR ");
@@ -148,49 +148,54 @@ public class NonconformanceListDAO extends BaseDAO {
         }
         return response;
     }
-
     //mwi 6/6/2016 #31965 - returns a list of open (have not been closed or voided) nonconformances
-    public List<NonconformanceListDTO> getOpenNcData(Long ipsn, List<String> businessUnits) throws Exception {
+    public List<NonconformanceListDTO> getOpenNcData(String businessUnit, String masterBusinessUnit, String orderNum, String serialNumber) throws Exception{
         List<NonconformanceListDTO> response = new ArrayList();
 
-        if (businessUnits != null && ipsn != null) {
+        if (businessUnit != null) {
             //Build the query string:
             StringBuilder sql = new StringBuilder(2048);
-            sql.append(" SELECT ");
+            sql.append("SELECT ");
             sql.append(" S.SN, N.NCNUMBER, N.NC_STATUS, N.OPERATION_CODE, N.STEP_ORDER, N.STEP_ORDER_SUB, N.NC_DATE_CREAT, N.NC_INSPECTOR, N.NC_DATE_CLS, N.WHO_MODIFIED, N.NC_PN, \n");
             sql.append("    (SELECT PART_DESC \n");
             sql.append("    FROM G_ITEM_MASTER \n");
-            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN :businessUnits) AS PART_DESC, \n");
-            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, T.ACTIVATE_DISPOSITION_MANAGER \n");
+            sql.append("    WHERE N.NC_PN = G_ITEM_MASTER.PART_NUMBER AND BUSINESS_UNIT IN (:businessUnit, :masterBusinessUnit)) AS PART_DESC, \n");
+            sql.append(" N.NC_QTY_NC, N.NC_SUMMARY, N.NC_WHO_RESP, N.NCSN, T.ACTIVATE_DISPOSITION_MANAGER \n");  
             sql.append("FROM NONCONFORM N \n");
             sql.append("LEFT OUTER JOIN NC_SERIAL_MASTER S \n");
             sql.append("  ON S.NCSN = N.NCSN \n");
-            sql.append("  AND S.BUSINESS_UNIT = N.BUSINESS_UNIT, \n");
-            sql.append("NC_TYPE T \n");
+            sql.append("  AND S.BUSINESS_UNIT = N.BUSINESS_UNIT, \n"); 
+            sql.append("NC_TYPE T \n");           
             sql.append("WHERE N.BUSINESS_UNIT = :businessUnit \n");
-            sql.append("  AND T.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
-            sql.append(" AND T.TYPE_REV = N.NC_TYPE_REV \n");
-            sql.append(" AND N.NC_TYPE = T.TYPE_CODE \n");
-            sql.append(" AND N.MOD_LINK_FROM = 'IP' \n");
-            sql.append(" AND N.MOD_LINK_SN = :ipsn \n");
-            sql.append(" AND N.NC_STATUS NOT IN ('CLS', 'VD')");
-            sql.append(" ORDER BY N.NCSN \n");
+            sql.append("AND T.BUSINESS_UNIT = N.BUSINESS_UNIT \n");
+            sql.append("AND T.TYPE_REV = N.NC_TYPE_REV \n");
+            sql.append("AND N.NC_TYPE = T.TYPE_CODE \n");
+            sql.append("AND ((N.WORK_ORDER = :orderNum) OR (N.NCSN IN ( \n");
+            sql.append("    SELECT NCSN \n");
+            sql.append("    FROM NC_MULTIPLE_WORK_ORDERS NMWO \n");
+            sql.append("    WHERE NMWO.WORK_ORDER = :orderNum \n");
+            sql.append("    AND NMWO.BUSINESS_UNIT = :businessUnit))) \n");
+            sql.append("AND S.SN = :serialNumber \n");
+            sql.append("AND N.NC_SERIALS = 'T' \n");
+            sql.append("AND N.NC_STATUS NOT IN ('CLS', 'VD') \n");
+            sql.append("AND T.ALLOW_MULTI_IP_POPULATE = 'T' \n");   //Only return nonconformances with NC types which allow multiple IPs.
+            sql.append("ORDER BY N.NCSN \n");
 
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
-            
             //Add parameters in:
-            query.setParameterList("businessUnits", businessUnits);
-            query.setParameter("businessUnit", businessUnits.get(0));
-            query.setParameter("ipsn", ipsn);
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("orderNum", orderNum);
+            query.setParameter("serialNumber", serialNumber);
+            query.setParameter("masterBusinessUnit", masterBusinessUnit);
+                        
+            logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
+            logger.log(Level.DEBUG, 
+                " BUSINESS_UNIT=" + businessUnit + " MASTER_BUSINESS_UNIT =" + masterBusinessUnit);
             
-            logger.log(Level.DEBUG, "The query information is : " + sql.toString());
-            logger.log(Level.DEBUG,
-                    " IPSN = " + ipsn + " BUSINESS_UNITS = " + businessUnits.toString());
-
             List<Object[]> queryResponse = query.list();
-            for (Object[] record : queryResponse) {
+            for (Object[] record : queryResponse){
                 response.add(new NonconformanceListDTO(record));
             }
         }

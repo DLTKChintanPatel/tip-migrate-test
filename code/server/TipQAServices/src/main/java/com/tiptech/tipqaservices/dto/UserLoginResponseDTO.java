@@ -54,7 +54,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     }
     
     public UserLoginResponseDTO() {
-        setIsAuthenticated(false);
+        isAuthenticated = false;
         overageDelayInSeconds = 0;
     }
 

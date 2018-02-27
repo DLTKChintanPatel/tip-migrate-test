@@ -5,6 +5,7 @@ import java.util.List;
 
 public class TraceableConfigurationGetResponseDTO extends UserLoginResponseDTO {
     
+    private String ulLotCode;
     private String ulSerialNumber;
     private String ulPartNumber;
     private String ulOperation;
@@ -15,6 +16,7 @@ public class TraceableConfigurationGetResponseDTO extends UserLoginResponseDTO {
     private String whoModified;
     private long ulConfigMtsn;
     private long attachmentGrp;
+    private BigDecimal ulQuantity;
     private List<LowerConfigurationDTO> lowerConfigurationList;
 
     public String getUlSerialNumber() {
@@ -105,4 +107,21 @@ public class TraceableConfigurationGetResponseDTO extends UserLoginResponseDTO {
         this.lowerConfigurationList = lowerConfigurationList;
     }
 
+    public String getUlLotCode() {
+        return ulLotCode;
+    }
+
+    public void setUlLotCode(String ulLotCode) {
+        this.ulLotCode = ulLotCode;
+    }
+
+    public BigDecimal getUlQuantity() {
+        return ulQuantity;
+    }
+
+    public void setUlQuantity(BigDecimal ulQuantity) {
+        this.ulQuantity = ulQuantity;
+    }
+
+    
 }

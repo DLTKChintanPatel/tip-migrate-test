@@ -27,7 +27,7 @@ public class CorrectiveActionController {
 
     @RequestMapping(value = "/PortalCorrectiveActions", method = RequestMethod.PUT)
     public @ResponseBody List<PortalCorrectiveActionResponseDTO> portalCorrectiveActions(@RequestBody PortalRequestDTO req) {
-        List<PortalCorrectiveActionResponseDTO> resp = new ArrayList();
+        List<PortalCorrectiveActionResponseDTO> resp;
         try {
             resp = correctiveActionService.getPortalCorrectiveActionRecords(req);
         } catch (Exception e) {

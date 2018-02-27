@@ -10,8 +10,10 @@ import com.tiptech.tipqaservices.dto.NcDispositionManagerSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionManagerRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDispositionManagerDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +30,10 @@ public class NonconformanceDispositionManagerService {
     private MemosDAO memosDAO;
     
     public List<NonconformanceDispositionManagerDTO> getDispositionManagerData(NonconformanceGetRequestDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceGetRequestDTO.class));
+        }
+        
         List<NonconformanceDispositionManagerDTO> response = new ArrayList();
         List<NcDispManager> dispositionManager = nonconformanceDispositionManagerDAO.getDispositionManager(aRequest.getNcsn(), aRequest.getBusinessUnit());
         
@@ -41,6 +47,10 @@ public class NonconformanceDispositionManagerService {
     }
     
     public List<NonconformanceDispositionManagerDTO> getDispositionManagerAuditData(NonconformanceGetRequestDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceGetRequestDTO.class));
+        }
+        
         List<NonconformanceDispositionManagerDTO> response = new ArrayList();
         List<NcDispManagerHist> dispositionManagerAudit = nonconformanceDispositionManagerDAO.getDispositionManagerAudit(aRequest.getNcsn(), aRequest.getBusinessUnit());
         
@@ -54,6 +64,10 @@ public class NonconformanceDispositionManagerService {
     }
     
     public List<NonconformanceDispositionManagerDTO> insertDispositionManagerData(NcDispositionManagerSaveRequestDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NcDispositionManagerSaveRequestDTO.class));
+        }
+        
         List<NonconformanceDispositionManagerDTO> response = new ArrayList();
         Long ncsn = aRequest.getNcsn();
         String ncLetter = aRequest.getNcLetter();
@@ -80,6 +94,10 @@ public class NonconformanceDispositionManagerService {
     }
     
     public List<NonconformanceDispositionManagerDTO> saveDispositionManagerData(DispositionManagerRequestDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, DispositionManagerRequestDTO.class));
+        }
+        
         List<NonconformanceDispositionManagerDTO> response = new ArrayList();
         String businessUnit = aRequest.getBusinessUnit();
         Long actionNeededMtsn = aRequest.getActionNeededMtsn() == null ? 0L: aRequest.getActionNeededMtsn(); 
@@ -104,6 +122,10 @@ public class NonconformanceDispositionManagerService {
     }
     
     public List<NonconformanceDispositionManagerDTO> updateDispositionLine(NcDispositionManagerSaveRequestDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NcDispositionManagerSaveRequestDTO.class));
+        }
+        
         List<NonconformanceDispositionManagerDTO> response = new ArrayList();
         Long ncsn = aRequest.getNcsn();
         String ncLetter = aRequest.getNcLetter();
@@ -131,6 +153,10 @@ public class NonconformanceDispositionManagerService {
     }
     
     public boolean insertDisposition(NcDispositionManagerSaveRequestDTO aRequest) throws Exception {
+        if (isNull(aRequest)){
+            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NcDispositionManagerSaveRequestDTO.class));
+        }
+        
         Long ncsn = aRequest.getNcsn();
         String ncLetter = aRequest.getNcLetter();
         Long lineNumber = aRequest.getLineNumber();

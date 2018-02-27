@@ -11,8 +11,10 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +32,9 @@ public class ReceivingInspectionService {
     private ExportLicenseService exportLicenseSvc;
 
     public List<ReceivingInspectionDTO> getReceivingInspectionRecords(ReceivingInspectionRequestDTO dto) throws Exception {
+        if(isNull(dto) || isNull(dto.getActivateSupplierBySiteCode())){
+            throw new IllegalArgumentException(objToString(dto, ReceivingInspectionRequestDTO.class));
+        }
         String businessUnit = null, supplier = null, supplierSite = null;
 //       String custNum, caWhoResp = null, 
 //        RecordStatus recordStatus = null;

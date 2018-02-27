@@ -27,6 +27,10 @@ import com.tiptech.tipqadatamodel.domain.NclineHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
+import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
+import com.tiptech.tipqadatamodel.dto.NcLineDTO;
+import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import java.lang.reflect.InvocationTargetException;
@@ -71,6 +75,9 @@ public class NonconformanceDAO extends BaseDAO {
     
     @Autowired
     private MemosDAO memosDAO;
+
+    @Autowired
+    private UserDAO userDAO;
     
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
     public List<Nonconform> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
@@ -951,6 +958,85 @@ public class NonconformanceDAO extends BaseDAO {
         updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit); 
     }
     
+    public NcApprovalResultListDTO getNcApprovals(Long ncsn, String businessUnit, String ncTypeCode, Boolean enableApprovalRelation){
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = null;
+        StringBuilder sql = null;
+        
+        if (enableApprovalRelation){
+            sql = new StringBuilder(2048);
+            sql.append("SELECT NA.*, GAP.FORCE_LOGINID_USE  \n");
+            sql.append("FROM NC_APPROVALS NA, G_APPR_GROUPS GAP, NCLINE_D ND, NONCONFORM NON  \n");
+            sql.append("WHERE (ND.NCSN = :ncsn)  \n");
+            sql.append("AND (ND.BUSINESS_UNIT = :businessUnit)  \n");
+            sql.append("AND (NON.NCSN = :ncsn)  \n");
+            sql.append("AND (NON.BUSINESS_UNIT = :businessUnit)  \n");
+            sql.append("AND ((NA.LOCATE_CODE IS NULL) OR (NA.LOCATE_CODE = '') OR (NA.LOCATE_CODE = NON.NC_LOCATION))  \n");
+            sql.append("AND (NA.BUSINESS_UNIT = NON.BUSINESS_UNIT)  \n");
+            sql.append("AND (NA.DISPOSITION = ND.DISPOSITION)  \n");
+            sql.append("AND (NA.BUSINESS_UNIT = ND.BUSINESS_UNIT)  \n");
+            sql.append("AND (NA.APPROVAL_GROUP = GAP.APPROVAL_GROUP)  \n");
+            sql.append("AND (NA.BUSINESS_UNIT = GAP.BUSINESS_UNIT)  \n");
+            sql.append("AND (NA.APPLY_TO_WA = 'T')  \n");
+            sql.append("AND (NA.NC_TYPE = :ncTypeCode)  \n");
+            sql.append("ORDER BY NA.ASMNT_ORDER, NA.APPROVAL_GROUP  \n");
+            
+            query = session.createSQLQuery(sql.toString());
+            query.setParameter("ncsn", ncsn);
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("ncTypeCode", ncTypeCode);
+            
+            List<Object[]> queryResponse = query.list();
+            if (!queryResponse.isEmpty()){
+                List<NcApprovalResultDTO> ncApprovalResultList = new ArrayList();
+                for (Object[] queryRow : queryResponse){
+                    ncApprovalResultList.add(new NcApprovalResultDTO(queryRow));
+                }
+                boolean hasLocateCode = false;
+                for (NcApprovalResultDTO ncApprovalResult : ncApprovalResultList){
+                    if (!isNull(ncApprovalResult.getLocateCode()) || !"".equals(ncApprovalResult.getLocateCode())){
+                        //If one element contains a non empty result code, we return the queryResults.
+                        NcApprovalResultListDTO response = new NcApprovalResultListDTO();
+                        response.setNcApprovalResultList(ncApprovalResultList);
+                        return response;
+                    }
+                }  
+            }
+        }
+        
+        sql = new StringBuilder(2048);
+        sql.append("SELECT NA.*, GAP.FORCE_LOGINID_USE  \n");
+        sql.append("FROM NC_APPROVALS NA, G_APPR_GROUPS GAP, NCLINE_D ND  \n");
+        sql.append("WHERE (ND.NCSN = :ncsn)  \n");
+        sql.append("AND (ND.BUSINESS_UNIT = :businessUnit)  \n");
+        sql.append("AND (NA.APPROVAL_GROUP = GAP.APPROVAL_GROUP)  \n");
+        sql.append("AND (NA.BUSINESS_UNIT = GAP.BUSINESS_UNIT)  \n");
+        sql.append("AND (NA.DISPOSITION = ND.DISPOSITION)  \n");
+        sql.append("AND (NA.BUSINESS_UNIT = ND.BUSINESS_UNIT)  \n");
+        sql.append("AND ((NA.LOCATE_CODE IS NULL) or (NA.LOCATE_CODE = ''))  \n");
+        sql.append("AND (NA.APPLY_TO_WA = 'T')  \n");
+        sql.append("AND (NA.NC_TYPE = :ncTypeCode)  \n");
+        sql.append("ORDER BY NA.ASMNT_ORDER, NA.APPROVAL_GROUP \n");
+            
+        query = session.createSQLQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("ncTypeCode", ncTypeCode);
+
+        List<Object[]> queryResponse = query.list();
+        if (!queryResponse.isEmpty()){
+            List<NcApprovalResultDTO> ncApprovalResultList = new ArrayList();
+            for (Object[] queryRow : queryResponse){
+                ncApprovalResultList.add(new NcApprovalResultDTO(queryRow));
+            }
+            NcApprovalResultListDTO response = new NcApprovalResultListDTO();
+            response.setNcApprovalResultList(ncApprovalResultList);
+            return response;
+        }
+        
+        return new NcApprovalResultListDTO();
+    }
+    
     private long updateGHostTrans(Nonconform aNonconformance, String holdStatus) throws SQLException {
         String QtySubSelect = "(SELECT COALESCE(SUM(LINE_QTY), 0) as %s FROM NCLINE_D WHERE NCSN = :NCSN and BUSINESS_UNIT = :BUSINESS_UNIT " +
             " and exists (select 1 from G_DISP_CODES where NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE and G_DISP_CODES.MRP_DIS_CODE = '%s')), ";
@@ -1076,7 +1162,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
         query.setParameter("HOST_ORGANIZATION", hostOrg);
         query.setParameter("ORIG_LOT_QTY", aNonconformance.getNcLotQty());
-        query.setParameter("PERSONNEL_ID", ""); // aNonconformance.getWhoModified()); //TODO: get personnel id instead
+        query.setParameter("PERSONNEL_ID", userDAO.getPersonnelId(aNonconformance.getWhoModified()));
         query.setParameter("OP_CONTROL_INSPECTION", opControlInspection);
         query.setParameter("OP_CONTROL_MANUFACTURING", opControlManufacturing);
         query.setParameter("OP_CONTROL_OSP", opControlOsp);
@@ -1145,9 +1231,10 @@ public class NonconformanceDAO extends BaseDAO {
         if(fromTable.equalsIgnoreCase("NC_SERIAL_DISP")){
             sql.append(" (select MRP_DIS_CODE from G_DISP_CODES where DIS_CODE = ");
             sql.append("  (select DISPOSITION from NCLINE_D where NCLINE_D.NCSN = NC_SERIAL_DISP.NCSN ");
+            sql.append("  and NCLINE_D.BUSINESS_UNIT = NC_SERIAL_DISP.BUSINESS_UNIT ");
             sql.append("  and NCLINE_D.NC_LETTER = NC_SERIAL_DISP.NC_LETTER ");
             sql.append("  and NCLINE_D.LINE_NUMBER = NC_SERIAL_DISP.LINE_NUMBER) ");
-            sql.append("  and G_DISP_CODES.BUSINESS_UNIT in (NC_SERIAL_DISP.BUSINESS_UNIT, :MBU), ");
+            sql.append("  and G_DISP_CODES.BUSINESS_UNIT in (NC_SERIAL_DISP.BUSINESS_UNIT, :MBU)), ");
         } else {
             sql.append(" '',");
         }

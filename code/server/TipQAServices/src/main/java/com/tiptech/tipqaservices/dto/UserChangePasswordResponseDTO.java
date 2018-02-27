@@ -10,7 +10,7 @@ public class UserChangePasswordResponseDTO extends BaseDTO {
     private boolean isSuccess;
 
     public UserChangePasswordResponseDTO() {
-        setIsSuccess(false);
+        isSuccess = false;
     }    
     
     public boolean isIsSuccess() {

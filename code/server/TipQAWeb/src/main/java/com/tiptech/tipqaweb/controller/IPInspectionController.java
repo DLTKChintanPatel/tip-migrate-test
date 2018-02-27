@@ -128,10 +128,9 @@ public class IPInspectionController {
         try {
             inspectionService.saveInspectionRow(req);
         } catch (Throwable th) {
-            System.out.println(req.toString());
-            logger.error(th.getMessage(), th);
+            logger.error("Service failed due to unexpected exception: "+th.getMessage(), th);
             th.printStackTrace();
-            req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessage("Service failed due to unexpected exception: "+th.getMessage()); 
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return req;

@@ -7,12 +7,15 @@ import com.tiptech.tipqadatamodel.dto.WOIPRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;
 import java.util.ArrayList;
 import java.util.List;
+import com.tiptech.tipqadatamodel.dto.WOTIRecordsDTO;
 
 public class WOStatusResponseDTO extends BaseDTO{
     private List<WOIPRecordsDTO> ip;
     private List<WONCRecordsDTO> nc;
     private List<WOTCRecordsDTO> tc;
-
+    private List<WOTIRecordsDTO> ti;
+    private Boolean partIsOnHold;
+    
     public WOStatusResponseDTO() {
         super();
         this.ip = new ArrayList<>();
@@ -42,4 +45,22 @@ public class WOStatusResponseDTO extends BaseDTO{
     public void setTc(List<WOTCRecordsDTO> tc) {
         this.tc = tc;
     }
+
+    public List<WOTIRecordsDTO> getTi() {
+        return ti;
+    }
+
+    public void setTi(List<WOTIRecordsDTO> ti) {
+        this.ti = ti;
+    }
+
+    public Boolean getPartIsOnHold() {
+        return partIsOnHold;
+    }
+
+    public void setPartIsOnHold(Boolean partIsOnHold) {
+        this.partIsOnHold = partIsOnHold;
+    }
+    
+    
 }

@@ -424,8 +424,10 @@ public class NonconformanceClosureService {
             snProcRequestDTO.setDateCodeQuantity(ipTransact.getQuantity());
             snProcRequestDTO.setOperator(ipTransact.getWhoResp());
             snProcRequestDTO.setOperationCode(ipRecord.getOperationCode());
-            snProcRequestDTO.setSerialnum(ipTransact.getSerialNum());
-            
+            if (!"".equals(ipTransact.getSerialNum())) {
+                snProcRequestDTO.getSerialnum().add(ipTransact.getSerialNum());
+            }
+
             if ("N".equals(ipTransact.getMrpStatus())) {
                 List<NCLetterDTO> ncLetters = nonconformanceClosureDAO.getNonconformanceLetterInfo(businessUnits, ncsn);
                 for (NCLetterDTO ncLetter : ncLetters){
@@ -434,7 +436,7 @@ public class NonconformanceClosureService {
                     snProcRequestDTO.setNcLetter(ncLetter.getNcLetter());
                     snProcRequestDTO.setDefectCode(ncLetter.getDefectCode());
                     snProcRequestDTO.setDefectQty(ipTransact.getQuantity());
-                    response = snProcService.executeSnProc(snProcRequestDTO);
+                    response = snProcService.executeSnProc(snProcRequestDTO, false);
                 }
             } else {
                 if ("S".equals(ipTransact.getMrpStatus())) {
@@ -442,7 +444,7 @@ public class NonconformanceClosureService {
                 } else {
                     snProcRequestDTO.setDefectCode("0");
                 }
-                response = snProcService.executeSnProc(snProcRequestDTO);
+                response = snProcService.executeSnProc(snProcRequestDTO, false);
             }
             
             //If the dispCode is M set the mrpStatus to N otherwise set it to the dispCode
@@ -452,7 +454,7 @@ public class NonconformanceClosureService {
             
             nonconformanceClosureDAO.commitChanges(ipTransact);
             
-            inspectionService.WriteSnTestInspectRecord(ipRecord, ipTransact);
+            inspectionService.writeSnTestInspectRecord(ipRecord, ipTransact);
         }
         if (response == null) {
             response = new BaseDTO();

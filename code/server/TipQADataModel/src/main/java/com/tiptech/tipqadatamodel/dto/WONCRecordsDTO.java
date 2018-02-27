@@ -26,7 +26,10 @@ public class WONCRecordsDTO {
     private Date ncDateCls;
     private String whoModified;
     private String partNumber;
-    
+    private String activateDispositionManager;
+    private Long ncsn; 
+    private String workOrder;
+
     public WONCRecordsDTO(){
        super();
     }
@@ -52,6 +55,9 @@ public class WONCRecordsDTO {
         this.ncInspector = (String)queryResponse[6];
         this.ncDateCls = (Timestamp)queryResponse[7];
         this.whoModified = (String)queryResponse[8];
+        this.activateDispositionManager = (String)queryResponse[9];
+        this.ncsn = queryResponse[10] != null ? ((BigDecimal)queryResponse[10]).longValue() : null;
+        this.workOrder = (String) queryResponse[11];
     }
 
     public String getSn() {
@@ -133,4 +139,36 @@ public class WONCRecordsDTO {
     public String getNcPartNumber() {
         return partNumber;
     }
+
+    public String getActivateDispositionManager() {
+        return activateDispositionManager;
+    }
+
+    public void setActivateDispositionManager(String activateDispositionManager) {
+        this.activateDispositionManager = activateDispositionManager;
+    }
+    
+    public Long getNcsn(){
+        return ncsn;
+    }
+
+    public void setNcsn(Long ncsn){
+        this.ncsn = ncsn;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }    
 }

@@ -52,7 +52,7 @@ public class TipAuthenticationProvider implements AuthenticationProvider {
         try {
             login.setRemoteHost("");
             response = userService.login(login, true, "", context.getRealPath(""));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             e.printStackTrace();
             throw new AuthenticationServiceException(e.getMessage());
         }

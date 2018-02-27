@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
+import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.apache.logging.log4j.LogManager;
@@ -313,6 +315,28 @@ public class LicenseService {
         return isAccessAllowed;
     }
     
+    public LicenseResponseDTO verifyLicenseTest(
+            LicenseRequestDTO licenseRequestDTO,
+            String absoluteContextPath) throws Exception {
+        if (Objects.isNull(licenseRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(licenseRequestDTO, LicenseRequestDTO.class));
+        }
+        
+        LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
+        String client = licenseRequestDTO.getClient();
+        String moduleId = licenseRequestDTO.getModuleId();
+        String loginId = licenseRequestDTO.getLoginId();
+        String businessUnit = licenseRequestDTO.getBusinessUnit();
+        String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
+        boolean isLogout = licenseRequestDTO.getIsLogout();
+
+        TipQALicenseInfo licenseInfo = licenseDAO.getLicense(
+                businessUnit, qaVersion, this.isVersionAbove77(qaVersion), absoluteContextPath);
+
+        StringBuilder sb = new StringBuilder();
+        return licenseResponseDTO;
+    }
+
     public Boolean isVersionAbove77(String targetedQaVersion){
         String[] qaVersionArr = targetedQaVersion.split("\\.");
         String qaVersion78 = TipQALicenseInfo.TIPQA_VERSION_78;
