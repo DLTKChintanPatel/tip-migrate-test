@@ -30,7 +30,8 @@ class GridController{
                 allowExportSelectedData: true
             },
             headerFilter: {
-                visible: true
+                visible: true,
+                allowSearch: true
             },
             sorting: {
                 mode: 'multiple'

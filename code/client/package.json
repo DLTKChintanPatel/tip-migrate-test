@@ -98,7 +98,7 @@
   "jspm": {
     "dependencies": {
       "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@^0.9.3",
-      "DevExpress": "github:DevExpress/bower-devextreme@17.1.3",
+      "DevExpress": "github:DevExpress/bower-devextreme@17.2.5",
       "angular": "github:angular/bower-angular@1.6.4",
       "angular-animate": "github:angular/bower-angular-animate@1.6.4",
       "angular-mocks": "npm:angular-mocks@1.6.4",
