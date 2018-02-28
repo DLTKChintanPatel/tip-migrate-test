@@ -37,6 +37,7 @@ import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import com.tiptech.tipqaservices.service.BusinessUnitService;
 import com.tiptech.tipqaservices.service.ExportLicense;
 import com.tiptech.tipqaservices.service.LicenseService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.lang.reflect.InvocationTargetException;
@@ -361,7 +362,7 @@ public class UserService {
         userInfo.setRestrictCustomer(userLoginResponseDTO.getRestrictCustomer());
         userInfo.setRestrictSupplier(userLoginResponseDTO.getRestrictSupplier());
         userInfo.setRestrictSupplierSite(userLoginResponseDTO.getRestrictSupplierSite());
-        userInfo.setSecurityGroupMap(userLoginResponseDTO.getSecurityGroupMap());
+        userInfo.setSecurityGroups(userLoginResponseDTO.getSecurityGroups());
     }
    
     //mob: Added logout to remove GAudit for a loginId

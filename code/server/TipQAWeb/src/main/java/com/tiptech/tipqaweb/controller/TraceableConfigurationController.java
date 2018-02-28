@@ -27,7 +27,7 @@ import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
 import com.tiptech.tipqaservices.service.DeviceApprovalService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaservices.service.iFrame.ValidationService;
+import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.util.ArrayList;
 import java.util.List;

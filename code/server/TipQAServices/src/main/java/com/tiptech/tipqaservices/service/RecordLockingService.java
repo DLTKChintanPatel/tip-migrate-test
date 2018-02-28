@@ -3,6 +3,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -17,6 +19,10 @@ public class RecordLockingService {
     public RecordLockingResponseDTO lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
          Object[] lockedResponse = recordLockingDAO.determineRecordLock(lockSN, moduleCode, loginId, businessUnit);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
+        if(isNull(loginId)){
+            throw new IllegalArgumentException(objToString(loginId, String.class));
+        }
+
         if (lockedResponse == null || loginId.equals(lockedResponse[0])){
             if (lockedResponse == null) {
                 recordLockingDAO.lockRecord(lockSN, moduleCode, loginId, businessUnit);
