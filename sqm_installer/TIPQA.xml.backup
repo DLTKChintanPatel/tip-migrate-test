@@ -157,6 +157,9 @@
                         <distributionFile>
                             <origin>sm_installation_root/security.properties.READ_ME.rtf</origin>
                         </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/oracle_database_users_READ_ME.rtf</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
@@ -369,6 +372,12 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </compareText>
             </ruleList>
         </setInstallerVariable>
+        <setInstallerVariableFromRegEx>
+            <name>escaped_password</name>
+            <pattern>&amp;</pattern>
+            <substitution>niraj</substitution>
+            <text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
     </readyToInstallActionList>
     <postInstallationActionList>
         <addEnvironmentVariable>
@@ -786,7 +795,7 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 		driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
 		url="jdbc:${dbType}://${dbServer}:1433;databaseName=${dbName}"
 		username="${dbUsername}"
-		password="${dbPassword}"
+		password="${escaped_password}"
 		maxTotal="50"
 		maxIdle="10"
 		maxWaitMillis="10000"
@@ -829,7 +838,7 @@ THIRD_PARTY_AUTHENTICATION_URL = ${thirdPartyUrl}
 		driverClassName="oracle.jdbc.driver.OracleDriver"
 		url="jdbc:${dbType}:thin:@${dbServer}:1521:${dbName}"
 		username="${dbUsername}"
-		password="${dbPassword}"
+		password="${escaped_password}"
 		maxTotal="50"
 		maxIdle="10"
 		maxWaitMillis="10000"
