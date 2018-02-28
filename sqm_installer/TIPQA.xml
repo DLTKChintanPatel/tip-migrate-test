@@ -372,6 +372,36 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </compareText>
             </ruleList>
         </setInstallerVariable>
+        <setInstallerVariableFromRegEx>
+            <name>dbPassword</name>
+            <pattern>&amp;</pattern>
+            <substitution>\&amp;amp;</substitution>
+            <text>${dbPassword}</text>
+		</setInstallerVariableFromRegEx>
+		<setInstallerVariableFromRegEx>
+			<name>dbPassword</name>
+			<pattern>&gt;</pattern>
+			<substitution>\&amp;gt;</substitution>
+			<text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
+		<setInstallerVariableFromRegEx>
+			<name>dbPassword</name>
+			<pattern>&lt;</pattern>
+			<substitution>\&amp;lt;</substitution>
+			<text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
+		<setInstallerVariableFromRegEx>
+			<name>dbPassword</name>
+			<pattern>&apos;</pattern>
+			<substitution>\&amp;apos;</substitution>
+			<text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
+		<setInstallerVariableFromRegEx>
+			<name>dbPassword</name>
+			<pattern>&quot;</pattern>
+			<substitution>\&amp;quot;</substitution>
+			<text>${dbPassword}</text>
+        </setInstallerVariableFromRegEx>
     </readyToInstallActionList>
     <postInstallationActionList>
         <addEnvironmentVariable>
