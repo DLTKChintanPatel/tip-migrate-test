@@ -1,1 +1,0 @@
-<div id=menu ng-repeat="aMenu in menu.getMenuItems() track by $index"><a class=menuItem ng-if=aMenu.route ng-link={{aMenu.route}} ng-class="{navnested: aMenu.isNested}">{{aMenu.caption}}</a> <a class=menuItem ng-if=!aMenu.route ng-class="{navnested: aMenu.isNested}">{{aMenu.caption}}</a></div>
