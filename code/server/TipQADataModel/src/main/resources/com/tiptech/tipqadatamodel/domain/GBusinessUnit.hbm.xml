@@ -611,5 +611,14 @@
     <property name="hostOrganizationAslList" type="string">
       <column length="200" name="HOST_ORGANIZATION_ASL_LIST"/>
     </property>
+    <property name="workOrderAsLotCode" type="string">
+      <column length="1" name="WORK_ORDER_AS_LOT_CODE" not-null="true"/>
+    </property>
+    <property name="useCauseCodePaymentDisp" type="string">
+      <column length="1" name="USE_CAUSE_CODE_PAYMENT_DISP" not-null="true"/>
+    </property>
+    <property name="allowMassUpdateItemMaster" type="string">
+      <column length="1" name="ALLOW_MASS_UPDATE_ITEM_MASTER" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

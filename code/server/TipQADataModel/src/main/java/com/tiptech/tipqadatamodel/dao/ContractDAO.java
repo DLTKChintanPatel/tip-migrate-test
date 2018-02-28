@@ -40,12 +40,12 @@ public class ContractDAO extends BaseDAO {
         return gContract;
     }
     
-    public List<GProgramProjectRel> getProgramProjectRel(String aProject, String businessUnit) {
+    public List<GProgramProjectRel> getProgramProjectRel(String aProject, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProgramProjectRel.class);
         
         cr.add(Restrictions.eq("project", aProject));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("businessUnit", businessUnits));        
 
         List<GProgramProjectRel> gProgramProjectRels = cr.list();
         return gProgramProjectRels;

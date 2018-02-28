@@ -83,6 +83,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.InsertCommonCriteriaResponseDTO;
@@ -274,7 +275,10 @@ public class InspectionService {
         LocalDateTime currentDate = LocalDateTime.ofInstant(currentDBDate.toInstant(), ZoneId.systemDefault());
         Boolean isHistorical = null;
 
-        createInspectionAndUpdateResponse(inspectionResponseDTO, inspectionListingRequestDTO, ipType);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(inspectionResponseDTO.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(inspectionResponseDTO.getBusinessUnit());
+        
+        createInspectionAndUpdateResponse(inspectionResponseDTO, inspectionListingRequestDTO, ipType, gBusinessUnit);
         //JPC 3/8/16 If no criteria have been generated then skip creation of the inspection. 
         if (!inspectionResponseDTO.getSpecificCriteriaDTOList().isEmpty()) {
             IpRecord ipRecord = new IpRecord();
@@ -316,27 +320,54 @@ public class InspectionService {
             inspectionResponseDTO.setIpsn(ipRecord.getIpsn());  //Update the response with the newly created IPSN. 
             
             IpTransact ipTransact = null;
-            for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
-                serialDTO.setMrpStatus("O");
+            if (inspectionResponseDTO.getSerialList().size() > 0) {
+                for (SerialDTO serialDTO : inspectionResponseDTO.getSerialList()) {
+                    serialDTO.setMrpStatus("O");
 
-                ipTransact = new IpTransact();
-                ipTransact.setIpsn(ipRecord.getIpsn());
-                ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
-                ipTransact.setQuantity(new BigDecimal(1L));
-                ipTransact.setPartNumber(ipRecord.getPartNumber());
-                ipTransact.setSerialNum(serialDTO.getSerialNum());
-                ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
-                ipTransact.setWhoResp(inspectionResponseDTO.getLoginId());
-                ipTransact.setUidConfirmed("F");
-                ipTransact.setRStatus("A");
-                ipTransact.setMrpStatus("O");
-                ipTransact.setIpTransactSn(0L);
+                    ipTransact = new IpTransact();
+                    ipTransact.setIpsn(ipRecord.getIpsn());
+                    ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
+                    ipTransact.setQuantity(new BigDecimal(1L));
+                    ipTransact.setPartNumber(ipRecord.getPartNumber());
+                    ipTransact.setSerialNum(serialDTO.getSerialNum());
+                    ipTransact.setDateTransact(dateUtils.getCurrentDBDate());
+                    ipTransact.setWhoResp(inspectionResponseDTO.getLoginId());
+                    ipTransact.setUidConfirmed("F");
+                    ipTransact.setRStatus("A");
+                    ipTransact.setMrpStatus("O");
+                    ipTransact.setIpTransactSn(0L);
 
-                transactionDAO.saveIpTransact(ipTransact);
+                    transactionDAO.saveIpTransact(ipTransact);
 
-                serialDTO.setIpTransactSn(ipTransact.getIpTransactSn());
+                    serialDTO.setIpTransactSn(ipTransact.getIpTransactSn());
+                }
             }
-
+            else {
+                if ("T".equals(gBusinessUnit.getAutoCreateConfiguration())
+                        && "T".equals(gBusinessUnit.getWorkOrderAsLotCode())
+                        && !isNullorEmpty(ipRecord.getPartNumber())) {
+                    GItemMaster gItemMaster = itemDAO.getItemMaster(ipRecord.getPartNumber(), businessUnits);
+                    if ("T".equals(gItemMaster.getTraceByLotCode())) {
+                        logger.log(Level.DEBUG, "saveIpTransact Lot-Traceable");
+                        String lotCode = ipRecord.getWorkOrder();
+                        if (!StringHelper.isNullorEmpty(lotCode)) {
+                            ipTransact = new IpTransact();
+                            ipTransact.setIpsn(ipRecord.getIpsn());
+                            ipTransact.setBusinessUnit(ipRecord.getBusinessUnit());
+                            ipTransact.setQuantity(ipRecord.getLotQty());
+                            ipTransact.setPartNumber(ipRecord.getPartNumber());
+                            ipTransact.setLotCode(lotCode);
+                            ipTransact.setDateTransact(currentDBDate);
+                            ipTransact.setWhoResp(inspectionResponseDTO.getLoginId());
+                            ipTransact.setUidConfirmed("F");
+                            ipTransact.setRStatus("A");
+                            ipTransact.setMrpStatus("O");
+                            transactionDAO.saveIpTransact(ipTransact);
+                        }
+                    }
+                }
+            }
+            
             inspectionDAO.saveIpRecordToProc(ipRecord, inspectionResponseDTO.getProcessCodeList());
 
             List<InspectionCriteriaDTO> critList = new ArrayList();
@@ -444,7 +475,6 @@ public class InspectionService {
             }
             inspectionResponseDTO.setSpecificCriteriaDTOList(critList);
 
-            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(inspectionResponseDTO.getBusinessUnit());
             if ("T".equals(gBusinessUnit.getActivateOutboundIpInspect()) && ("T".equals(gBusinessUnit.getIpCreateOutboundOnInsert()))) {
                 saveGHostTrans(inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), null);
             }
@@ -838,7 +868,7 @@ public class InspectionService {
     private InspectionResponseDTO createInspectionAndUpdateResponse(
             InspectionResponseDTO inspectionResponseDTO,
             InspectionListingRequestDTO inspectionListingRequestDTO,
-            IpType ipType) throws Exception {
+            IpType ipType, GBusinessUnit gBusinessUnit) throws Exception {
         if (isNull(inspectionResponseDTO) || isNull(inspectionResponseDTO.getSerialList())){
             throw new IllegalArgumentException(DebugUtility.objToString(inspectionResponseDTO, InspectionResponseDTO.class));
         }
@@ -884,9 +914,11 @@ public class InspectionService {
             inspectionResponseDTO.setWarehouse(inspectionListingRequestDTO.getWarehouse());
         }
         
+        Boolean tracebyLot = false;
         GItemMaster gItemMaster = itemDAO.getItemMaster(gWorkOrders.getPartNumber(), businessUnits);
 
         if (gItemMaster != null) {
+            tracebyLot = "T".equals(gItemMaster.getTraceByLotCode());
             inspectionResponseDTO.setPartGroup(gItemMaster.getPartGroup());
             inspectionResponseDTO.setCommRefNum(gItemMaster.getCommRefNum());
             inspectionResponseDTO.setPartCriticalityCode(gItemMaster.getPartCriticalityCode());
@@ -909,6 +941,7 @@ public class InspectionService {
         inspectionResponseDTO.setInspStatus("S");
         inspectionResponseDTO.setFromHost("F");
         inspectionResponseDTO.setSerializedFrmHst("F");
+            inspectionResponseDTO.setIsSerialized("F");
         inspectionResponseDTO.setIsLotControlled("F");
         inspectionResponseDTO.setLotResultMtsn(0L);
 
@@ -919,18 +952,26 @@ public class InspectionService {
         inspectionResponseDTO.setQtyAccepted(BigDecimal.ZERO);
         inspectionResponseDTO.setQtyMrb(BigDecimal.ZERO);
 
-        inspectionResponseDTO.setIsSerialized("F");
         if (inspectionListingRequestDTO.getSerials() != null
                 && inspectionListingRequestDTO.getSerials().length > 0) {
             inspectionResponseDTO.setIsSerialized("T");
         }
-        SerialDTO serialDTO = null;
-        for (String serialNum : inspectionListingRequestDTO.getSerials()) {
-            serialDTO = new SerialDTO();
-            BeanUtils.copyProperties(serialDTO, inspectionResponseDTO);
-            serialDTO.setSerialNum(serialNum);
-            inspectionResponseDTO.getSerialList().add(serialDTO);
-        }
+            else {
+                if ("T".equals(gBusinessUnit.getAutoCreateConfiguration()) 
+                        && ("T".equals(gBusinessUnit.getWorkOrderAsLotCode())) 
+                        && (!StringHelper.isNullorEmpty(gWorkOrders.getWorkOrder()))
+                        && (tracebyLot)) {
+                    inspectionResponseDTO.setIsLotControlled("T");
+                }
+            }
+
+            SerialDTO serialDTO = null;
+            for (String serialNum : inspectionListingRequestDTO.getSerials()) {
+                serialDTO = new SerialDTO();
+                BeanUtils.copyProperties(serialDTO, inspectionResponseDTO);
+                serialDTO.setSerialNum(serialNum);
+                inspectionResponseDTO.getSerialList().add(serialDTO);
+            }
 
         if (inspectionListingRequestDTO.getProcessCodes() != null) {
             /**

@@ -159,8 +159,9 @@ public class GBusinessUnit  implements java.io.Serializable {
      private String ipCreateOutboundOnComplete;  //34241/34161
      private String ipCreateOutboundOnUpdate;  //34241/34161
      private String usePickListCreateConfig;
-
-
+     private String workOrderAsLotCode;
+     private String useCauseCodePaymentDisp;
+     private String allowMassUpdateItemMaster;
 
     public GBusinessUnit() {
     }
@@ -1459,4 +1460,28 @@ public class GBusinessUnit  implements java.io.Serializable {
         this.usePickListCreateConfig = usePickListCreateConfig;
     }
    
+    public String getWorkOrderAsLotCode() {
+        return workOrderAsLotCode;
+    }
+
+    public void setWorkOrderAsLotCode(String workOrderAsLotCode) {
+        this.workOrderAsLotCode = workOrderAsLotCode;
+    }
+
+    public String getUseCauseCodePaymentDisp() {
+        return useCauseCodePaymentDisp;
+    }
+
+    public void setUseCauseCodePaymentDisp(String useCauseCodePaymentDisp) {
+        this.useCauseCodePaymentDisp = useCauseCodePaymentDisp;
+    }
+
+    public String getAllowMassUpdateItemMaster() {
+        return allowMassUpdateItemMaster;
+    }
+
+    public void setAllowMassUpdateItemMaster(String allowMassUpdateItemMaster) {
+        this.allowMassUpdateItemMaster = allowMassUpdateItemMaster;
+    }
+
 }

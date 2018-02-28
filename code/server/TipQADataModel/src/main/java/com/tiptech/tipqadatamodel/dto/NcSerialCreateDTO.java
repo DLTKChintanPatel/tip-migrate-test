@@ -19,7 +19,8 @@ public class NcSerialCreateDTO {
     private BigDecimal quantity;
     private String serialNumber;
     private long lineNumber;
-
+    private String lotCode;
+	
     public long getNcsn() {
         return ncsn;
     }
@@ -76,5 +77,12 @@ public class NcSerialCreateDTO {
         this.lineNumber = lineNumber;
     }
     
-    
+     public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+       
 }
