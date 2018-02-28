@@ -530,7 +530,11 @@ public class UserService {
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
 //ToDo: Need to set ModuleId from userInfo once we add it
-        licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+        if (!Objects.isNull(userInfo)) {
+            licenseRequestDTO.setModuleId(userInfo.getApplicationId().toString());
+        } else {
+            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+        }
 //         licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString());  		
         licenseRequestDTO.setIsLogout(true);
 
