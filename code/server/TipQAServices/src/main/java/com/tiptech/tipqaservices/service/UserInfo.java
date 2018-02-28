@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import java.io.Serializable;
 import java.util.HashMap;
@@ -45,6 +46,7 @@ public class UserInfo implements Serializable {
     private boolean supplierLogin;
     private Map<String, Set<String>> siteCodesBySupplierNum;
     private byte[] reportHeaderImage;
+    private APPLICATION_ID applicationId;
 
     final static Logger logger = LogManager.getLogger(UserInfo.class);
     
@@ -216,5 +218,13 @@ public class UserInfo implements Serializable {
     public String toString() {
         return "UserInfo{" + "isAuthenticated=" + isAuthenticated + ", businessUnit=" + businessUnit + ", masterBusinessUnit=" + masterBusinessUnit + ", restrictCustomer=" + restrictCustomer + ", restrictSupplier=" + restrictSupplier + ", restrictSupplierSite=" + restrictSupplierSite + ", activateSupplierBySiteCode=" + activateSupplierBySiteCode + ", loginId=" + loginId + ", lastName=" + lastName + ", firstName=" + firstName + ", securityGroups=" + securityGroups + ", menuAccessMap=" + ", allowDenyMap=" + ", deptResp=" + deptResp + ", consolidatedSecurityGroup=" + ", suppliers=" + suppliers + '}';
     }  
+
+    public APPLICATION_ID getApplicationId() {
+        return this.applicationId;
+    }
+    
+    public void setApplicationId(APPLICATION_ID applicationId) {
+        this.applicationId = applicationId;
+    }
     
 }

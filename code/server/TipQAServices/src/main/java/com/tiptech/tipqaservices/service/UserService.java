@@ -45,7 +45,9 @@ import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.enums.AccessPrivilege;
+import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.sql.Clob;
@@ -71,8 +73,6 @@ import org.springframework.util.StringUtils;
 @Scope("singleton")
 public class UserService {
     private Map<String, String> businessUnitToParent;
-    
-    // private List<SQMDashboardQuery> allQueriesJSON;
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -140,7 +140,7 @@ public class UserService {
         return response;
     }
     
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, String appAuthentication, String absoluteContextPath) throws Exception {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, APPLICATION_ID applicationId, String absoluteContextPath) throws Exception {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         
@@ -214,8 +214,8 @@ public class UserService {
                 supplierList.addAll(temp);       
             }
         }
- 
-        if (isPortal || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())) { 
+       
+        if (applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) { 
             if (!"A".equals(acIds.getRStatus()) || !validate(loginId, password, acIds)) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("Invalid login id or password");
@@ -223,7 +223,7 @@ public class UserService {
                 return userLoginResponseDTO;
             }
             //In Supplier Management user would be supplier/internal user
-            if (!appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString()) && ((defaultAcIdSupplierRel == null)
+            if (!applicationId.equals(EnumTypes.APPLICATION_ID.SQM) && ((defaultAcIdSupplierRel == null)
                     || (StringUtils.isEmpty(acIdsBum.getRestrictCustomer()) && StringUtils.isEmpty(defaultAcIdSupplierRel.getSupplierNumber())))) {
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("The login, " + loginId + ", is not associated to a Supplier or Customer.");
@@ -237,8 +237,8 @@ public class UserService {
             } 
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
         } else {
-            if (!appAuthentication.equals(EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED.toString()) || !appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED.toString())) {    //will be called only when SFS Tip Authentication used
-                if(appAuthentication.equals(EnumTypes.APPLICATION_ID.SFS.toString()) || appAuthentication.equals(EnumTypes.APPLICATION_ID.SQM.toString())){               //will not evaluate password during iframe login
+            if (!applicationId.equals(EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED) || !applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) {    //will be called only when SFS Tip Authentication used
+                if(applicationId.equals(EnumTypes.APPLICATION_ID.SFS) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM)){               //will not evaluate password during iframe login
                    if (!validate(loginId, password, acIds)) {
                         System.out.println("Validating password"); 
                         userLoginResponseDTO.setLoginId(loginId);
@@ -273,14 +273,17 @@ public class UserService {
         licenseRequestDTO.setClient(client);  //host name/ip from client
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
+
          //For iFrame, pbly we can set to WEB for now
-        if(appAuthentication.equals(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString())){
+        if (applicationId.equals(EnumTypes.APPLICATION_ID.HANDHELD_ASSET)) {
             licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
-        }
-        else {
+        } else if (applicationId.equals(EnumTypes.APPLICATION_ID.IFRAME)) {
+            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString());
+        } else{
             licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
             licenseRequestDTO.setIsSupplierRestricted(isSupplierRestricted);
         }
+		
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
         LicenseResponseDTO licenseResponseDTO = licenseService.verifyLicense(licenseRequestDTO, absoluteContextPath);
         String resp = licenseResponseDTO.getMessage();
@@ -295,6 +298,9 @@ public class UserService {
         }
 
         BusinessUnitDTO businessUnitDTO = new BusinessUnitDTO();
+        if (Objects.isNull(gBusinessUnit)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(gBusinessUnit, GBusinessUnit.class));
+        }
         PropertyHelper.copyProperties(gBusinessUnit, businessUnitDTO);
         // rjw: copyProperties doesn't seem to be copying blob.. not sure why
 //        if (isPortal) { //JPC only load for portal at this point.  please don't load this for iFrame. 
@@ -386,6 +392,7 @@ public class UserService {
         
         //Update the UserInfo object with UserLoginResponseDTO object
         this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO);
+        userInfo.setApplicationId(applicationId);
         
         // Initialize Export License
         exportLicense.setLoginId(loginId);
@@ -479,6 +486,9 @@ public class UserService {
    
     //mob: Added logout to remove GAudit for a loginId
     public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String moduleId) throws Exception {
+        if(Objects.isNull(userLoginRequestDTO)){
+            throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
+        }
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         String loginId = userLoginRequestDTO.getLoginId();
         String businessUnitName = userLoginRequestDTO.getBusinessUnit();
@@ -519,8 +529,9 @@ public class UserService {
         licenseRequestDTO.setClient(client);
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-//        licenseRequestDTO.setModuleId(moduleId);
+//ToDo: Need to set ModuleId from userInfo once we add it
         licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+//         licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString());  		
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
@@ -650,8 +661,12 @@ public class UserService {
     }
 
     public boolean validate(String user, String password, AcIds acIds) {
+        if(Objects.isNull(acIds)){
+            throw new IllegalArgumentException(DebugUtility.objToString(acIds, AcIds.class));
+        }
         boolean isValid = false;
-        final String hashedPassword = ((acIds.getPasswordSalt() != null) ? getHash(acIds.getPasswordSalt(), password) : getHash(user, password));
+
+		final String hashedPassword = ((acIds.getPasswordSalt() != null) ? getHash(acIds.getPasswordSalt(), password) : getHash(user, password));
         if (hashedPassword.equals(acIds.getPasswd())) {
             isValid = true;
         }
@@ -709,6 +724,10 @@ public class UserService {
     }
     
     public UserChangePasswordResponseDTO changepassword(UserChangePasswordRequestDTO userLoginRequestDTO, boolean isPortal) {
+        if (Objects.isNull(userLoginRequestDTO)) {
+            throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserChangePasswordRequestDTO.class));
+        }
+
         UserChangePasswordResponseDTO userChangePasswordResponseDTO = new UserChangePasswordResponseDTO();
         final String loginId = userLoginRequestDTO.getLoginId();
         final String password = userLoginRequestDTO.getPassword();

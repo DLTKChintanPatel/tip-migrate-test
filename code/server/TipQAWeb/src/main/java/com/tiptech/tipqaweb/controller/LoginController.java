@@ -70,26 +70,27 @@ public class LoginController {
     public LoginController() {
     }
     
-    @RequestMapping(value = "/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
-        try {  //mob: Added HttpServletRequest to get client ipAddress
-            userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true, "PORTAL", context.getRealPath(""));
-            return resp;
-        } catch (Exception e) {
-            System.out.println(userLoginRequestDTO.toString());
-            logger.error(e.getMessage(), e);
-            UserLoginResponseDTO response = new UserLoginResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
-        }
-    }
+    // TODO - rjw, should not be used anywhere, Portal has been removed
+//    @RequestMapping(value = "/login", method = RequestMethod.PUT)
+//    public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
+//        try {  //mob: Added HttpServletRequest to get client ipAddress
+//            userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
+//            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true, "PORTAL", context.getRealPath(""));
+//            return resp;
+//        } catch (Exception e) {
+//            System.out.println(userLoginRequestDTO.toString());
+//            logger.error(e.getMessage(), e);
+//            UserLoginResponseDTO response = new UserLoginResponseDTO();
+//            response.setMessage("Service failed due to unexpected exception.");
+//            return response;
+//        }
+//    }
 
     @RequestMapping(value = "/iframe/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         try {  //mob: Added HttpServletRequest to get client ipAddress
             userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
-            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, "IFRAME", context.getRealPath(""));
+            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, false, EnumTypes.APPLICATION_ID.IFRAME, context.getRealPath(""));
             return resp;
         } catch (Throwable e) {
             System.out.println(userLoginRequestDTO.toString());
@@ -169,7 +170,7 @@ public class LoginController {
         }       
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());
-            response = userService.login(requestDTO, false, "SFS_AUTHENTICATED", context.getRealPath(""));
+            response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""));
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", grantedAuths);     
@@ -197,7 +198,7 @@ public class LoginController {
             
             try {
                 login.setRemoteHost(request.getRemoteHost());
-                response = userService.login(login, false, "SFS", context.getRealPath(""));
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS, context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -241,7 +242,7 @@ public class LoginController {
             try {
                 login.setRemoteHost(request.getRemoteHost());
                 //Todo: Change appplication id when we finalize it for Supplier Management // Using SFS for now
-                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM.toString(), context.getRealPath(""));
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -295,7 +296,7 @@ public class LoginController {
         }       
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());
-            response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED.toString(), context.getRealPath(""));
+            response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", grantedAuths);     
@@ -326,7 +327,7 @@ public class LoginController {
             UserLoginResponseDTO response = null;
             try {
                 login.setRemoteHost(request.getRemoteHost());
-                response = userService.login(login, false, "SFS_AUTHENTICATED", context.getRealPath(""));
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -367,7 +368,7 @@ public class LoginController {
             UserLoginResponseDTO response = null;
             try {
                 login.setRemoteHost(request.getRemoteHost());
-                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED.toString(), context.getRealPath(""));
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
             } catch (Exception e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());

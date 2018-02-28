@@ -74,6 +74,7 @@ import com.tiptech.tipqaservices.service.ExportLicenseService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.NonconformanceClosureService;
 import com.tiptech.tipqaservices.util.DebugUtility;

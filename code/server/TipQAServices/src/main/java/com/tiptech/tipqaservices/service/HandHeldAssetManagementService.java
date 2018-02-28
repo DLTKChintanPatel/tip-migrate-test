@@ -564,7 +564,7 @@ public class HandHeldAssetManagementService {
     
     public UserLoginResponseDTO validateLoginIdAndGetUserObj(UserLoginRequestDTO req, String absoluteContexPath) throws Throwable {
         req.setLoginId(getStrippedLoginId(req.getLoginId(), absoluteContexPath));
-        return (userService.login(req, false, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), absoluteContexPath));
+        return (userService.login(req, false, EnumTypes.APPLICATION_ID.HANDHELD_ASSET, absoluteContexPath));
     }
     
     private static void loadParseProperties(String absoluteContexPath) throws FileNotFoundException, IOException {
