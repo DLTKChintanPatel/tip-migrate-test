@@ -66,21 +66,27 @@ public class UtilService {
     }
     
     public boolean hasSupplierSiteCodeAccess(String supplier, String siteCode) {
-        if ( StringUtils.isEmpty(userInfo.getRestrictSupplier()) ) {
-            return true;
-        }
-        if ( StringUtils.isEmpty(supplier) || StringUtils.isEmpty(siteCode) ) {
-            return false;
-        }
-        Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
-        Set<String> supSites = null;
-        if ( siteCodesBySupplierNum != null ) {
-            supSites = siteCodesBySupplierNum.get(supplier);
-            if ( supSites != null && supSites.contains(siteCode) ) {
-                return true;
+        boolean hasAccess = false;
+        boolean manageBySiteCode = userInfo.isActivateSupplierBySiteCode();
+         
+        if ( StringUtils.isEmpty(userInfo.getRestrictSupplier()) || !manageBySiteCode) {
+            hasAccess = true;
+        }else{
+            if ( StringUtils.isEmpty(supplier) || (StringUtils.isEmpty(siteCode) && manageBySiteCode) ) {
+                return false;
+            }
+            Map<String, Set<String>> siteCodesBySupplierNum = userInfo.getSiteCodesBySupplierNum();
+            Set<String> supSites = null;
+            if ( siteCodesBySupplierNum != null && manageBySiteCode) {
+                supSites = siteCodesBySupplierNum.get(supplier);
+                if ( supSites != null && supSites.contains(siteCode) ) {
+                    hasAccess = true;
+                }
+            }else{
+                hasAccess = true;
             }
         }
-        return false;
+        return hasAccess;
     }
     
 }

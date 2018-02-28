@@ -217,6 +217,7 @@ public class NonconformanceListService {
         return queryList(qOptions);
     }
     
+    // TODO Remove
     public NcSQMListResponseDTO getListNc() throws Exception {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         return queryList(qOptions);

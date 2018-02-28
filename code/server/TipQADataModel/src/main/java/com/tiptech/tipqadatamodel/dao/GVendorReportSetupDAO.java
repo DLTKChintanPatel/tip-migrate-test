@@ -29,13 +29,15 @@ public class GVendorReportSetupDAO extends BaseDAO {
         
 
     
-    public GVendorReportSetup getReportSetupRecord(String businessUnit,String supplier, String siteCode, String RStatus){
+    public GVendorReportSetup getReportSetupRecord(String businessUnit,String supplier, String siteCode, String RStatus, boolean manageBySiteCode){
        
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(GVendorReportSetup.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("supplier", supplier));
+       if(manageBySiteCode){
        cr.add(Restrictions.eq("siteCode", siteCode));
+       }
        cr.add(Restrictions.eq("RStatus", RStatus));
        
        return (GVendorReportSetup) cr.uniqueResult();  

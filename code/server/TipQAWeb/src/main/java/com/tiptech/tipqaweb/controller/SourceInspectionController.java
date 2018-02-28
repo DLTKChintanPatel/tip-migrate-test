@@ -91,6 +91,7 @@ public class SourceInspectionController {
         return response;
     }
     
+    // TODO Remove
     @RequestMapping(value = "/Si/list", method = RequestMethod.PUT)
     public @ResponseBody SiListResponseDTO getSiList(@RequestBody SiListRequestDTO req){
         SiListResponseDTO response = null;

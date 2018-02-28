@@ -729,8 +729,8 @@ public class SupplierMasterService {
 
     public VendorReportSetupResponseDTO getReportSetupRecord(VendorReportSetupRequestDTO req) {
         GVendorReportSetup vendorReportSetup = null;
-
-        vendorReportSetup = gVendorReportSetupDAO.getReportSetupRecord(req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), req.getrStatus());
+        boolean manageBySiteCode = userInfo.isActivateSupplierBySiteCode();
+        vendorReportSetup = gVendorReportSetupDAO.getReportSetupRecord(req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), req.getrStatus(), manageBySiteCode);
         VendorReportSetupResponseDTO vendorReportSetupDTO = new VendorReportSetupResponseDTO(vendorReportSetup);
 
         return vendorReportSetupDTO;
@@ -746,12 +746,13 @@ public class SupplierMasterService {
 
         GVendorReportSetup smRecord = null;
         GVendorReportSetup originalSmRecord = new GVendorReportSetup();
-
+        boolean manageBySiteCode = userInfo.isActivateSupplierBySiteCode();
         if ("T".equalsIgnoreCase(request.getIsSmUpdating())) {
             smRecord = gVendorReportSetupDAO.getReportSetupRecord(request.getBusinessUnit(),
                     request.getSupplier(),
                     request.getSiteCode(),
-                    request.getRStatus());
+                    request.getRStatus(),
+                    manageBySiteCode);
             BeanUtils.copyProperties(smRecord, originalSmRecord);
         } else if ("T".equalsIgnoreCase(request.getIsSmCreating())) {
             smRecord = new GVendorReportSetup();

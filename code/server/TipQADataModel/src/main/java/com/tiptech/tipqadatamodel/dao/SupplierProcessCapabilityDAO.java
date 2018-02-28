@@ -170,7 +170,7 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
             capability.setSupplierNumber((String)process[4]);
             capability.setBusinessUnit((String)process[5]);
             capability.setOrigBusinessUnit((String)process[6]);
-            capability.setProcessMtsn(((BigDecimal)process[7]).longValueExact());
+            capability.setProcessMtsn((process[7] != null )?((BigDecimal)process[7]).longValueExact():0L);
             capability.setRStatus((String)process[8]);
             capability.setSiteCode((String)process[9]);
             capability.setSrPCodesPk(((BigDecimal)process[10]).longValueExact());

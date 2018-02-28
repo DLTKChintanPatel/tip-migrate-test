@@ -67,6 +67,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -508,6 +509,7 @@ public class AuditService {
         return response;
     }
     
+    // TODO Remove
     public AuditListResponseDTO getAuditList() throws Exception {
         AuditListResponseDTO response = new AuditListResponseDTO();
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
@@ -725,9 +727,17 @@ public class AuditService {
             amRecordAndDesc.setWhoModified((String) temp[33]);
             amRecordAndDesc.setDateModified((Date) temp[34]);
             amRecordAndDesc.setAttachmentGrp2((temp[35] != null) ? ((BigDecimal) temp[35]).longValueExact() : 0);
-            amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : 0);
-            amRecordAndDesc.setIsTextRevised((String) temp[37]);
-            amRecordAndDesc.setAuditPerformedBy((String) temp[38]);
+            
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                amRecordAndDesc.setRevision((temp[36] != null) ? ((BigDecimal) temp[36]).longValueExact() : 0);
+                amRecordAndDesc.setIsTextRevised((String) temp[37]);
+                amRecordAndDesc.setAuditPerformedBy((String) temp[38]);
+            }else{
+                amRecordAndDesc.setRevision((temp[37] != null) ? ((BigDecimal) temp[37]).longValueExact() : 0);
+                amRecordAndDesc.setIsTextRevised((String) temp[38]);
+                amRecordAndDesc.setAuditPerformedBy((String) temp[36]);
+            }
+  
             amRecordAndDesc.setProgramCode((String) temp[39]);
             amRecordAndDesc.setCustomerNumber((String) temp[40]);
             amRecordAndDesc.setSiteCode((String) temp[41]);

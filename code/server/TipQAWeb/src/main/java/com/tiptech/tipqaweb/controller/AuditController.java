@@ -152,6 +152,7 @@ public class AuditController {
         return response;
     }
     
+    // TODO Remove
     @RequestMapping(value = "/audit/getAuditList", method = RequestMethod.PUT)
     public @ResponseBody AuditListResponseDTO getAuditList(){
         AuditListResponseDTO response = null;

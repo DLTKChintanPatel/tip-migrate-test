@@ -261,6 +261,7 @@ public class SourceInspectionService {
         return response;
     }
 
+    // TODO Remove
     public SiListResponseDTO getSiList(SiListRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
         List<RiRecord> tempSiResults = riRecordDAO.getSiRecords(userInfo.getBusinessUnit(), userInfo.getSuppliers());
