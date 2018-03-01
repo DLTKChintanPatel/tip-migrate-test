@@ -234,9 +234,28 @@ class ChartWizardController extends ComponentController {
                 if (data.data && data.data.message) {
                     this.$state.go('error', { data: data.data.message });
                 }else{
-                    this.chartWizardGridData = data.data;
+                    this.gridData = data.data;
+                    this.filterRstatus(this.gridData);
                 }
             });
+    }
+
+    filterRstatus(result){
+        var activeStatus = [];
+        if(this.isRstatus){
+            this.chartWizardGridData = result;
+        }else{
+            for(var i=0; i< result.length; i++){
+                if(result[i].rStatus == "A"){
+                    activeStatus.push(result[i]);
+                }
+            }
+            this.chartWizardGridData = activeStatus;
+        }
+    }
+
+    rstatusToggle(){
+        this.filterRstatus(this.gridData);
     }
 
     /* loadDataSources() {

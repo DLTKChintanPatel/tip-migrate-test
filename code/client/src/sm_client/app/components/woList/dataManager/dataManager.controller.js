@@ -106,6 +106,7 @@ class DataManagerController extends ComponentController {
         this.dataManagerGridData = [];
         this.dataManagerConfigGenericName = this.enums.DATAMANAGER_GRID_GENERIC_NAME;
 
+        this.isRstatus = false;
         this.addDataSet = {};
         this.loadDataManagerGrid();
         this.loadDataSources();
@@ -468,12 +469,30 @@ class DataManagerController extends ComponentController {
                 if (data.data && data.data.message) {
                     this.$state.go('error', { data: data.data.message });
                 }else{
-                    this.dataManagerGridData = data.data;
+                    this.gridData = data.data;
+                    this.filterRstatus(this.gridData);
                     }
                 this.normalizeScheduleData(this.dataManagerGridData);
             });
 
+    }
 
+    filterRstatus(result){
+        var activeStatus = [];
+        if(this.isRstatus){
+            this.dataManagerGridData = result;
+        }else{
+            for(var i=0; i< result.length; i++){
+                if(result[i].rStatus == "A"){
+                    activeStatus.push(result[i]);
+                }
+            }
+            this.dataManagerGridData = activeStatus;
+        }
+    }
+
+    rstatusToggle(){
+        this.filterRstatus(this.gridData);
     }
 
     normalizeScheduleData(dataManagerGridData) {
