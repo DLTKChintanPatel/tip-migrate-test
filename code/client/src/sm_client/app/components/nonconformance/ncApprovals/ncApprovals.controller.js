@@ -642,7 +642,7 @@ class NcApprovalsController extends NonconformanceController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();            
-                if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord.ncsn) {
+                if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn) {
                     super.unlockNc(this.ncRecord.ncsn);
                 }
                 doLogout = false;
@@ -667,24 +667,26 @@ class NcApprovalsController extends NonconformanceController {
     }  
 
     getDefaultContacts() {
-        let params = {
-            "supplier": this.ncRecord.ncSupplier,
-            "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode)? 'N/A' : this.ncRecord.siteCode,
-            "businessUnit": this.ncRecord.businessUnit
-        }
-        this.dataService.getSupplierDefaultContacts(params).then(data =>{
-            if (data.data.message){
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
-                angular.element('#warningMess').modal('show');
-            } else {
-                if ( data.data.contactList.length > 0 ) {
-                    this.defaultContacts[0] = data.data.contactList[0];
-                    if ( data.data.contactList[1] ) {
-                        this.defaultContacts[1] = data.data.contactList[1];
+        if(this.ncRecord){
+            let params = {
+                "supplier": this.ncRecord.ncSupplier,
+                "siteCode": this.isNullOrEmpty(this.ncRecord.siteCode)? 'N/A' : this.ncRecord.siteCode,
+                "businessUnit": this.ncRecord.businessUnit
+            }
+            this.dataService.getSupplierDefaultContacts(params).then(data =>{
+                if (data.data.message){
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if ( data.data.contactList.length > 0 ) {
+                        this.defaultContacts[0] = data.data.contactList[0];
+                        if ( data.data.contactList[1] ) {
+                            this.defaultContacts[1] = data.data.contactList[1];
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
     }
 
     reassignNcPrompt(){

@@ -1343,24 +1343,26 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     getDefaultContacts() {
-        let params = {
-            "supplier": this.caRecord.caSupplier,
-            "siteCode": this.caRecord.siteCode,
-            "businessUnit": this.caRecord.businessUnit
-        }
-        this.dataService.getSupplierDefaultContacts(params).then(data =>{
-            if (data.data.message){
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
-                angular.element('#warningMess').modal('show');
-            } else {
-                if ( data.data.contactList.length > 0 ) {
-                    this.defaultContacts[0] = data.data.contactList[0];
-                    if ( data.data.contactList[1] ) {
-                        this.defaultContacts[1] = data.data.contactList[1];
+        if(this.caRecord){
+            let params = {
+                "supplier": this.caRecord.caSupplier,
+                "siteCode": this.caRecord.siteCode,
+                "businessUnit": this.caRecord.businessUnit
+            }
+            this.dataService.getSupplierDefaultContacts(params).then(data =>{
+                if (data.data.message){
+                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if ( data.data.contactList.length > 0 ) {
+                        this.defaultContacts[0] = data.data.contactList[0];
+                        if ( data.data.contactList[1] ) {
+                            this.defaultContacts[1] = data.data.contactList[1];
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
     }
 
     reassignCaPrompt(){
@@ -1433,7 +1435,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();
-                if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn >0) {
+                if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn) {
                     super.unlockCa(this.caRecord.casn);
                 } else {
                     this.updateMemosTextForLetter();
