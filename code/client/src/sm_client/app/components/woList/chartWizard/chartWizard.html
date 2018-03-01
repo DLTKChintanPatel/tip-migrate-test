@@ -4,9 +4,9 @@
             <button class="btn btn-primary btn-md pull-right" type="button" ng-click="vm.addChartMethod()">
                 <i class="fa fa-plus"></i> &nbsp;&nbsp;{{ vm.vari[0].NEW_CHART }}
             </button>
-            <div>
+            <div style="padding-top:8px;">
+                <div class="pull-right" style="margin-right:5px;"> {{ vm.vari[0].INACTIVE_STATUS }}</div>
                 <input type="checkbox"  style="margin-right:5px;" ng-model="vm.isRstatus" ng-change="vm.rstatusToggle()" class="sqm-checkbox pull-right">
-                <label class="pull-right" style="margin-right:5px;"> {{ vm.vari[0].INACTIVE_STATUS }}</label>
             </div>
         </div>
     </div>

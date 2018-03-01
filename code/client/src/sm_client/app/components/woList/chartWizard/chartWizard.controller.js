@@ -104,7 +104,8 @@ class ChartWizardController extends ComponentController {
         this.chartWizardGridContainer = 'chartWizardGridContainer';
         this.chartWizardGridData = [];
         this.chartWizardConfigGenericName = this.enums.CHARTWIZARD_GRID_GENERIC_NAME;
-
+        
+        this.isRstatus = false;
         this.addChart = {};
         this.loadChartWizardGrid();
         // this.loadDataSources();
