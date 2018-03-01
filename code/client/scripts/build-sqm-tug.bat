@@ -1,4 +1,4 @@
-REM build iframe app.js file and copy to source sqm folder for packaging in the WAR file.  Last updated 10/24/16 by jpc.  
+REM build iframe app.js file and copy to server sqm folder for packaging in the WAR file.  Last updated 10/24/16 by jpc.  
 cd ..
 REM Make backups of files that need to change for production build. 
 copy /Y .\src\sm_client\app\app.js .\src\sm_client\app\app.bak.js
@@ -47,11 +47,11 @@ REM Rename app.min.js
 del .\product\temp.js
 
 REM Copy artifacts to java project and build.
-copy /Y product\app.min.js "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
-copy /Y product\styles\app.css "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\styles\"
-copy /Y product\login.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
-copy /Y product\home.html "..\source\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+copy /Y product\app.min.js "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+copy /Y product\styles\app.css "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\styles\"
+copy /Y product\login.html "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
+copy /Y product\home.html "..\server\TipQABase\TipQAWeb\src\main\webapp\sqm\"
 
-cd "..\source\scripts\buildscripts"
+cd "..\server\scripts\buildscripts"
 call build.bat
 cd "..\..\..\iframe"
