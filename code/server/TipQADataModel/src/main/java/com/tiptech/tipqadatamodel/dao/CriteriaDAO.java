@@ -49,8 +49,11 @@ public class CriteriaDAO extends BaseDAO{
             sql.append("SELECT CRIT_CODE, CRIT_DESC, BUSINESS_UNIT, MAX(CRIT_REV) \n");
             sql.append("FROM IP_COMM_CRIT_HIST \n");
             sql.append("WHERE CRIT_CODE IS NOT NULL \n");
-            sql.append("AND BUSINESS_UNIT IN :businessUnits \n");
-            sql.append("AND CRIT_STATUS = 'A' \n");
+            sql.append("  AND BUSINESS_UNIT IN :businessUnits \n");
+            sql.append("  AND CRIT_STATUS = 'A' \n");
+            sql.append("  AND EXISTS (SELECT 1 FROM IP_COMM_CRIT \n"); 
+            sql.append("              WHERE IP_COMM_CRIT.CRIT_CODE = IP_COMM_CRIT_HIST.CRIT_CODE \n"); 
+            sql.append("                AND IP_COMM_CRIT.BUSINESS_UNIT = IP_COMM_CRIT_HIST.BUSINESS_UNIT) \n");
             sql.append("GROUP BY CRIT_CODE, BUSINESS_UNIT, CRIT_DESC ORDER BY CRIT_CODE \n");
             //Get current session and create query:
             Session session = sessionFactory.getCurrentSession();
