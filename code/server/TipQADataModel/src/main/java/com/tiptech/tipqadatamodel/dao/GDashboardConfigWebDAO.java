@@ -113,23 +113,11 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     }
 
     public List<GDashboardConfigWeb> getQueries() {
-
-        //SELECT config.* FROM G_DASHBOARD_USER_WEB AS user
-        //LEFT JOIN G_DASHBOARD_CONFIG_WEB AS config ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_CONFIG_WEB.ITEM_ID
-        // WHERE G_DASHBOARD_USER_WEB.LOGINID = '' AND G_DASHBOARD_USER_WEB.BUSINESS_UNIT = '' ORDER BY DISPLAY_ORDER
-
-//        StringBuilder sql = new StringBuilder(2048);
-//        sql.append("SELECT G_DASHBOARD_CONFIG_WEB.*, " +
-//                    " FROM G_DASHBOARD_USER_WEB " +
-//                    " JOIN G_DASHBOARD_CONFIG_WEB " +
-//                    " ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_CONFIG_WEB.ITEM_ID " +
-//                    " WHERE G_DASHBOARD_USER_WEB.LOGINID = ':loginId'\n" +
-//                    " AND G_DASHBOARD_USER_WEB.BUSINESS_UNIT = :businessUnit \n" +
-//                    " ORDER BY DISPLAY_ORDER");
-
-        //addOrder(Order.asc("rStatus"))
-        return sessionFactory.getCurrentSession().createCriteria(GDashboardConfigWeb.class).list();
-
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDashboardConfigWeb.class);
+            cr.add(Restrictions.eq("rStatus", "A"));
+        return  cr.list();
     }
 
     public List<Object[]> executeQuery(String query) {
