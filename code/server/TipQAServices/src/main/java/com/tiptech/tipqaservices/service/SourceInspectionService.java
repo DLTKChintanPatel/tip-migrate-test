@@ -921,7 +921,7 @@ public class SourceInspectionService {
             }
 
             List<SourceInspectionCriteriaDTO> critList = new ArrayList();
-
+            long rowOrder = 1;
             // Save all criteria codes
             for (SourceInspectionCriteriaDTO dto : siInitiateResponseDTO.getSiCriteriaDTO()) {
                 RiSrcResult riResult = new RiSrcResult();
@@ -1013,6 +1013,8 @@ public class SourceInspectionService {
                     Collections.addAll(serials, siInitiateRequestDTO.getSerials());
                     Collections.sort(serials);
                 }
+                //Add criteria row order
+                dto.setRowOrder(rowOrder++);
                 if (!"H".equals(riResult.getCritType())) {
                     //TIPQA doesn't save hidden criteria in IP_NUM_RESULT
                     critList.addAll(generateRequiredMeasurementRows(dto, serials, siInitiateRequestDTO.getRisn()));
