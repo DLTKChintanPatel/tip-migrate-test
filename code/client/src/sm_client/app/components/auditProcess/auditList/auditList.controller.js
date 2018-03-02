@@ -209,21 +209,19 @@ class AuditListController extends AuditProcessController {
         }*/
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);
         this.gridConfig['onToolbarPreparing'] = (e) => {
-            getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
-            if ( !self.internalUser ) {
-                let mr = {
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        hint: self.vari[0].REFRESH,
-                        icon: "refresh",
-                        onClick: function (e) {
-                            self.refreshData();
-                        }
+            getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);            
+            let mr = {
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    hint: self.vari[0].REFRESH,
+                    icon: "refresh",
+                    onClick: function (e) {
+                        self.refreshData();
                     }
-                };
-                e.toolbarOptions.items.push(mr);
-            }
+                }
+            };
+            e.toolbarOptions.items.push(mr);            
         }
 
        // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
