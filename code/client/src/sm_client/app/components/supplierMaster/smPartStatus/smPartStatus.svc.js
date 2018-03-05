@@ -45,12 +45,14 @@ class smPartStatusService {
          let columns = [
            {
                 allowEditing: false,
+                cssClass: 'readonly', 
                 alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang.SITE_CODE
             },
             {            
                 alignment: 'center',
+                allowEditing: false,
                 dataField: 'partNumber',
                 caption: lang.PART_NUMBER
             }, 
@@ -58,12 +60,14 @@ class smPartStatusService {
                 alignment: 'center',
                 dataField: 'partDesc',
                 allowEditing: false,
+                cssClass: 'readonly', 
                 caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'commRefNum',
                 allowEditing: false,
+                cssClass: 'readonly', 
                 caption: lang.COMMODITY_CODE
             }, 
             {
@@ -91,13 +95,16 @@ class smPartStatusService {
             {            
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                allowEditing: false,
+                cssClass: 'readonly'
             },
             {            
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType: 'date',
                 allowEditing: false,
+                cssClass: 'readonly', 
                 aption: lang.DATE_REVISED
             },
             {            
@@ -112,6 +119,7 @@ class smPartStatusService {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 allowEditing: false,
+                cssClass: 'readonly',
                 caption: lang.BU
             }
         ];
