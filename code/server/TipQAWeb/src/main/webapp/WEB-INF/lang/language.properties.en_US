@@ -28,7 +28,7 @@ SPR = Supervisor Review
 WPD = Waiting Predisposition
 WD = Waiting Disposition
 
-DEFAULT_BU_CHANGED = Default Business Unit has been chnaged to
+DEFAULT_BU_CHANGED = Default Business Unit has been changed to
 CHNAGING_BU_FAILED = Changing Business Unit failed. 
 
 #Grid
