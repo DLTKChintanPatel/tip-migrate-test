@@ -562,7 +562,7 @@ public class SourceInspectionService {
                 //sourceInspectionCriteriaDTO.setPrvntIfPriorCritIncmp(riCriteria.getPrvntIfPriorCritIncmp());
                 sourceInspectionCriteriaDTO.setToolNumbersRequired(riCriteria.getToolNumbersRequired());
                 sourceInspectionCriteriaDTO.setMinimumNumberToolsRequired(riCriteria.getMinimumNumberToolsRequired());
-                sourceInspectionCriteriaDTO.setMinDecimalPrecision(riCriteria.getMinimumDecimalPrecision());
+//                sourceInspectionCriteriaDTO.setMinDecimalPrecision(riCriteria.getMinimumDecimalPrecision());
                 sourceInspectionCriteriaDTO.setClauseGrpOrd(riSetup.getClauseGrpOrd());
                 sourceInspectionCriteriaDTO.setCommGrpOrd(riSetup.getCommGrpOrd());
                 sourceInspectionCriteriaDTO.setPgrpGrpOrd(riSetup.getPgrpGrpOrd());
@@ -942,7 +942,10 @@ public class SourceInspectionService {
                 riResult.setIsTextRevised("F");
                 riResult.setResultMtsn(0L);
                 riResult.setIntCritType("N");
-                riResultDAO.saveRiResult(riResult);
+                if(!"H".equals(riResult.getCritType())){
+                    //TIPQA doesn't save hidden criteria in RI_SRC_RESULT
+                    riResultDAO.saveRiResult(riResult);
+                }
 
                 if (("S".equals(riResult.getCritType()) || "H".equals(riResult.getCritType())) && (!"N".equals(dto.getPeriodType()))) {
                     Map criteriaMap = getInitialCriteria(riResult.getCritSn(), riResult.getBusinessUnit(), riResult.getCritRev());
@@ -1016,7 +1019,7 @@ public class SourceInspectionService {
                 //Add criteria row order
                 dto.setRowOrder(rowOrder++);
                 if (!"H".equals(riResult.getCritType())) {
-                    //TIPQA doesn't save hidden criteria in IP_NUM_RESULT
+                    //TIPQA doesn't save hidden criteria in RI_NUM_RESULT
                     critList.addAll(generateRequiredMeasurementRows(dto, serials, siInitiateRequestDTO.getRisn()));
                 }
             }
