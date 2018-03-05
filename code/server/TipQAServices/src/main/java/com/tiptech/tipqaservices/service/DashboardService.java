@@ -133,7 +133,7 @@ public class DashboardService {
     }
 
     public List<DashboardResponseDTO> getCharts(String loginId, boolean getSupplierCharts, boolean getInternalCharts) {
-        return gDashboardChartDAO.getCharts(false)
+        return gDashboardChartDAO.getCharts(true)
                 .stream()
                 .map(chart -> generateResponseDTO(chart)).collect(Collectors.toList());
     }

@@ -55,7 +55,9 @@ public class AssetManagementController {
     public LocationCodeResponseListDTO getLocationCodes(@RequestBody LocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = null;
         try {
-             response = locationCodeService.getLocationCodes(req);
+            if (req != null && req.validate()) {
+                response = locationCodeService.getLocationCodes(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new LocationCodeResponseListDTO();
@@ -67,9 +69,11 @@ public class AssetManagementController {
     
     @RequestMapping(value = "/AssetManagement/updateLocations", method = RequestMethod.PUT)
     public AssetSaveResponseDTO updateLocations(@RequestBody AssetSaveRequestListDTO req) {
-        AssetSaveResponseDTO response;
+        AssetSaveResponseDTO response = null;
         try {
-             response = assetManagementService.updateAssetLocations(req);
+            if (req != null) {
+                response = assetManagementService.updateAssetLocations(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
@@ -88,7 +92,9 @@ public class AssetManagementController {
     public AssetResponseDTO getAsset(@RequestBody AssetRequestDTO req) {
         AssetResponseDTO response = null;
         try {
-             response = assetManagementService.getAsset(req);
+            if (req != null) {
+                response = assetManagementService.getAsset(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetResponseDTO();
@@ -102,7 +108,9 @@ public class AssetManagementController {
     public AssetSaveResponseDTO checkOutAssets(@RequestBody AssetSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-             response = assetManagementService.checkOutAssets(req);
+            if (req != null) {
+                response = assetManagementService.checkOutAssets(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
@@ -116,7 +124,9 @@ public class AssetManagementController {
     public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-             response = assetManagementService.checkInAssets(req , null , null, null);
+            if (req != null) {
+                response = assetManagementService.checkInAssets(req, null, null, null);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
@@ -130,7 +140,9 @@ public class AssetManagementController {
     public GtStatusResponseListDTO getGtStatuses(@RequestBody GtStatusRequestDTO req) {
         GtStatusResponseListDTO response = null;
         try {
-             response = assetManagementService.getGtStatuses(req);
+            if (req != null) {
+                response = assetManagementService.getGtStatuses(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtStatusResponseListDTO();
@@ -144,7 +156,9 @@ public class AssetManagementController {
     public GtToolCriticalityResponseListDTO getGtToolCriticalities(@RequestBody GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = null;
         try {
-             response = assetManagementService.getGtToolCriticalities(req);
+            if (req != null) {
+                response = assetManagementService.getGtToolCriticalities(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtToolCriticalityResponseListDTO();
@@ -158,7 +172,9 @@ public class AssetManagementController {
     public StockRoomLocationResponseListDTO getStockRoomLocations(@RequestBody StockRoomLocationRequestDTO req) {
         StockRoomLocationResponseListDTO response = null;
         try {
-             response = assetManagementService.getStockRoomLocations(req);
+            if (req != null) {
+                response = assetManagementService.getStockRoomLocations(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new StockRoomLocationResponseListDTO();
@@ -172,14 +188,16 @@ public class AssetManagementController {
     public WorkOrderOperationResponseListDTO getWorkOrderOperations(@RequestBody WorkOrderOperationRequestDTO req) {
         WorkOrderOperationResponseListDTO response = null;
         try {
-             response = assetManagementService.getWorkOrderOperations(req);
-             
-             if (response.getMessageType().equals(MESSAGE_TYPE.ERROR) && !isNullorEmpty(response.getMessage())) {
-                 String workOrder = req.getWorkOrder();
-                 workOrder = workOrder.substring(3); //GE's workOrder bar codes may have 3 char appended, so try again.
-                 req.setWorkOrder(workOrder);
-                 response = assetManagementService.getWorkOrderOperations(req);
-             }
+            if (req != null) {
+                response = assetManagementService.getWorkOrderOperations(req);
+
+                if (response.getMessageType().equals(MESSAGE_TYPE.ERROR) && !isNullorEmpty(response.getMessage())) {
+                    String workOrder = req.getWorkOrder();
+                    workOrder = workOrder.substring(3); //GE's workOrder bar codes may have 3 char appended, so try again.
+                    req.setWorkOrder(workOrder);
+                    response = assetManagementService.getWorkOrderOperations(req);
+                }
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new WorkOrderOperationResponseListDTO();
@@ -193,7 +211,9 @@ public class AssetManagementController {
     public AssetSaveResponseDTO updateAssetsUsageWO(@RequestBody AssetUsageSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-             response = assetManagementService.updateAssetUsageWOs(req);
+            if (req != null) {
+                response = assetManagementService.updateAssetUsageWOs(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
@@ -207,7 +227,9 @@ public class AssetManagementController {
     public AssetUsageIpSnResponseListDTO getAssetUsageIpSns(@RequestBody AssetUsageIpSnRequestDTO req) {
         AssetUsageIpSnResponseListDTO response = null;
         try {
-             response = assetManagementService.getAssetUsageIpSns(req);
+            if (req != null) {
+                response = assetManagementService.getAssetUsageIpSns(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetUsageIpSnResponseListDTO();
@@ -225,7 +247,9 @@ public class AssetManagementController {
     public AssetSaveResponseDTO updateAssetsUsageIP(@RequestBody AssetUsageSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-             response = assetManagementService.updateAssetUsageIPs(req);
+            if (req != null) {
+                response = assetManagementService.updateAssetUsageIPs(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
