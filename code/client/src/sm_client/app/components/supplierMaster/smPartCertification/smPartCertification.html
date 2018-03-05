@@ -2,14 +2,12 @@
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-12">
-                <div class="col-sm-5">
-                    <button class="btn btn-default" ng-disabled="vm.isSmPartCertiViewOnly" ng-click="vm.insertRow()">
-                                <span class="glyphicon glyphicon-plus"></span>
-                            </button>
-                    <button class="btn btn-default" ng-disabled="vm.isSmPartCertiViewOnly" ng-click="vm.clickDelete()">
-                                <span class="glyphicon glyphicon-minus"></span>
-                            </button>
-                </div>
+                <button class="btn btn-default" ng-disabled="vm.isSmPartCertiViewOnly" ng-click="vm.insertRow()">
+                            <span class="glyphicon glyphicon-plus"></span>
+                        </button>
+                <button class="btn btn-default" ng-disabled="vm.isSmPartCertiViewOnly" ng-click="vm.clickDelete()">
+                            <span class="glyphicon glyphicon-minus"></span>
+                        </button>
                 <span ng-hide="vm.isSmPartCertiViewOnly">
                 <button class="btn btn-default" title="{{vm.vari[0].MASS_UPDATE }}" ng-attr-title="{{vm.vari[0].MASS_UPDATE }}" ng-hide="vm.isSmPartCertiViewOnly" ng-click="vm.massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].MASS_UPDATE }}</div></button>
                 <label>
@@ -59,7 +57,7 @@
             <div class="modal-body">
                 <div class="row" ng-if="vm.isMassInsert">
                     <div class="col-sm-4">
-                        <label for="hostOrganization">{{vm.vari[0].HOST_ORGANIZATION}}</label><span class="required">*</span>
+                        <label for="hostOrganization">{{vm.vari[0].HOST_ORGANIZATION}}</label><span class="required" ng-if="vm.buRecord.hostOrganizationAslEnabled == 'T'">*</span>
                     </div>
                     <div class="col-sm-8">
                         <select class="input-sm" id="hostOrganization" ng-model="vm.selectedHostOrganization" ng-options="option.name for option in vm.hostOrganizationList"></select>
@@ -91,7 +89,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.isMassInsert && !vm.selectedHostOrganization"
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.isMassInsert && (!vm.selectedHostOrganization && vm.buRecord.hostOrganizationAslEnabled == 'T')"
                     ng-click="vm.massUpdate()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
                 <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
             </div>
