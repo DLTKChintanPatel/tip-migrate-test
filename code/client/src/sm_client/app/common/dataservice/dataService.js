@@ -2286,6 +2286,12 @@ class DataService {
         return this.doPut('find/getPoNumberPerModule', params);
     }
 
+    getCustomerList(params){
+        return this.doPut('find/CustomerList', params);
+    }
+
+    //PwAdmins
+
     getNcPwAdmin(params){
         return this.doPut('nc/pwAdmin', params);
     }

@@ -1,0 +1,120 @@
+'use strict';
+import $log from 'hlog';
+
+class sfeListService {
+    constructor(dataService) {
+        this.dataService = dataService;
+    }
+
+    // TODO Remove
+    // getNcListData() {
+    //     let userData = this.dataService.getUser().getUserData();
+    //     let request = {
+    //         loginId: userData.loginId,
+    //         suppliers: userData.suppliers,
+    //         businessUnit: userData.businessUnit,
+    //         securityGroups: userData.securityGroups,
+    //     }
+    //     return this.dataService.getNcList(request).then(result => result.data);
+    // }
+
+
+    //  getNcData(data) {
+    //     let userData = this.dataService.getUser().getUserData();
+    //     let request = {
+    //         loginId: userData.loginId,
+    //         businessUnit: userData.businessUnit,
+    //         ncsn: data.ncsn,
+    //         ncnumber: data.ncNumber,
+    //         securityGroups: userData.securityGroups,
+    //         siteCode: userData.restrictSupplierSite,
+    //         supplierNumber: userData.restrictSupplier,
+    //         isNcViewOnly: data.isNcViewOnly
+    //     }
+    //     return this.dataService.getNcRecord(request).then(result => result.data);
+    // }
+
+    getListGridColumns(lang){
+         let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'ncSupplier',
+                caption: lang.SUPPLIER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'siteCode',
+                caption: lang.SITE_CODE
+            },  
+            {
+                alignment: 'center',
+                dataField: 'ncNumber',
+                caption: lang.NC_NUMBER
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'ncType',
+                caption: lang.TYPE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'ncStatus',
+                caption: lang.STATUS
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncPartNumber',
+                caption: lang.PART_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncDateCreated',
+                caption: lang.DATE_CREATED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncDateClosed',
+                caption: lang.NC_DATE_CLOSED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncSummary',
+                caption: lang.NC_SUMMARY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncPo',
+                caption: lang.NC_PO
+            },
+            {            
+                alignment: 'center',
+                dataField: 'ncLn',
+                caption: lang.NC_PO_LN
+            },
+            {            
+                alignment: 'center',
+                dataField: 'releaseNum',
+                caption: lang.RELEASE_NUM
+            },
+            //{            
+             //   alignment: 'center',
+             //   dataField: 'ncTypeRev',
+            //    visible: false
+            //},
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'isNcViewOnly',
+            //     visible: false
+            // },
+        ];
+        return columns;
+    }
+
+    
+    static factory(dataService) {
+        return new sfeListService(dataService);
+    }
+}
+
+sfeListService.factory.$inject = ['dataService'];
+export default sfeListService;
