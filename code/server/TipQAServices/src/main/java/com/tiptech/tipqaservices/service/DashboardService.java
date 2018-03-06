@@ -733,7 +733,7 @@ public class DashboardService {
         if(startMonth == (Calendar.DECEMBER - 1)){
             startYear = startYear-1;
         }
-        long targetMonths = 12;
+        long targetMonths = 48;
         Date activityDateLimit = com.tiptech.tipqadatamodel.util.DateUtils.truncate(com.tiptech.tipqadatamodel.util.DateUtils.addOrSubtractMonths(com.tiptech.tipqadatamodel.util.DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonths));
         //endYear and endMonth are in the past
         int endYear = com.tiptech.tipqadatamodel.util.DateUtils.getYearFromDate(activityDateLimit);

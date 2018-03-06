@@ -258,7 +258,7 @@ order by V.V_NUMBER;
             sql.append("  AND (((VR.R_YR = :START_YEAR) AND (VR.R_MNT <= :START_MONTH)) AND ((VR.R_YR = :END_YEAR) AND (VR.R_MNT >= :END_MONTH))) ");
         }
         else {
-            sql.append("  AND (((VR.R_YR = :START_YEAR) AND (VR.R_MNT < :START_MONTH)) ");
+            sql.append("  AND (((VR.R_YR = :START_YEAR) AND (VR.R_MNT <= :START_MONTH)) ");
             sql.append("       OR ((VR.R_YR <= :START_YEAR_MIN_1) AND (VR.R_YR > :END_YEAR)) ");
             sql.append("       OR ((VR.R_YR = :END_YEAR) AND (VR.R_MNT >= :END_MONTH))) ");
         }
