@@ -32,9 +32,10 @@ import org.springframework.stereotype.Service;
 @Service(value = "SupplierRatingService")
 @Scope("singleton")
 public class SupplierRatingService {
+    
     @Autowired
     private SupplierRatingDAO supplierRatingDAO;
-
+    
     public SupplierRatingDTO getCurrentRating(BaseSupplierRequestDTO request){
         SupplierRatingDTO response = new SupplierRatingDTO();
         if ( request.isManageSupplierBySiteCode() && StringUtils.isEmpty(request.getSiteCode()) ) {
@@ -51,12 +52,12 @@ public class SupplierRatingService {
         monthlyResultRequest.setSupplier(supList);
         monthlyResultRequest.setBusinessUnit(request.getBusinessUnit());
         monthlyResultRequest.setSiteCode(request.getSiteCode());
-
-        List<SupplierRating> ratingResponse = supplierRatingDAO.getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, monthlyResultRequest);
+        
+        List<SupplierRating> ratingResponse = supplierRatingDAO.getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, monthlyResultRequest, request.isManageSupplierBySiteCode());
         if(ratingResponse == null){
             //Get MBU ratings if local BU rating is null
                 monthlyResultRequest.setBusinessUnit(request.getMasterBusinessUnit());
-            ratingResponse = supplierRatingDAO.getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, monthlyResultRequest);
+            ratingResponse = supplierRatingDAO.getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, monthlyResultRequest, request.isManageSupplierBySiteCode());
         }
         if(ratingResponse.size() > 0){
             SupplierRating currentRating = ratingResponse.get(0);
@@ -82,9 +83,7 @@ public class SupplierRatingService {
         monthlyResultRequest.setSupplier(supList);
         monthlyResultRequest.setBusinessUnit(request.getBusinessUnit());
         monthlyResultRequest.setSiteCode(request.getSiteCode());
-
-        List<SupplierRating> ratingResponse = supplierRatingDAO.getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, monthlyResultRequest);
-
+        List<SupplierRating> ratingResponse = supplierRatingDAO.getSupplierRating(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, monthlyResultRequest, request.isManageSupplierBySiteCode());
         for(SupplierRating supplierRating : ratingResponse){
             SupplierRatingDTO ratingDTO = new SupplierRatingDTO();
             PropertyHelper.copyProperties(supplierRating, ratingDTO);
@@ -101,17 +100,21 @@ public class SupplierRatingService {
     private BigDecimal calcPercentage(BigDecimal total, BigDecimal value) {
         BigDecimal percentage = BigDecimal.ZERO;
         BigDecimal pct = new BigDecimal(100);
-
-        if (value.compareTo(BigDecimal.ZERO) > 0 && total.compareTo(BigDecimal.ZERO) > 0) {
-          percentage = value.divide(total, 2, RoundingMode.HALF_UP);
-          percentage = percentage.multiply(pct);
-          percentage.setScale(2, BigDecimal.ROUND_HALF_UP);
+        if(total != null && value != null){
+            if (value.compareTo(BigDecimal.ZERO) > 0 && total.compareTo(BigDecimal.ZERO) > 0) {
+              percentage = value.divide(total, 2, RoundingMode.HALF_UP);
+              percentage = percentage.multiply(pct);
+              percentage.setScale(2, BigDecimal.ROUND_HALF_UP);
+            }
         }
-       return percentage;
+        return percentage;
     }
 
     private BigDecimal calcOnTime(BigDecimal total, BigDecimal value1, BigDecimal value2) {
         BigDecimal calcTotal;
+        value1 = (value1 == null)? BigDecimal.ZERO : value1;
+        value2 = (value2 == null)? BigDecimal.ZERO : value2;
+        total = (total == null)? BigDecimal.ZERO : total;
         calcTotal = value1.add(value2);
         calcTotal = total.subtract(calcTotal);
         return calcPercentage(total, calcTotal);
@@ -121,7 +124,7 @@ public class SupplierRatingService {
         ratingDTO.setQtyPercentEarly(calcPercentage(ratingDTO.getPiecesTotal(), ratingDTO.getPiecesEarly()));
         ratingDTO.setQtyPercentLate(calcPercentage(ratingDTO.getPiecesTotal(), ratingDTO.getPiecesLate()));
         ratingDTO.setQtyPercentOnTime(calcOnTime(ratingDTO.getPiecesTotal(), ratingDTO.getPiecesLate(), ratingDTO.getPiecesEarly()));
-
+        
         ratingDTO.setLotPercentEarly(calcPercentage(ratingDTO.getLotTotal(), ratingDTO.getLotEarly()));
         ratingDTO.setLotPercentLate(calcPercentage(ratingDTO.getLotTotal(), ratingDTO.getLotLate()));
         ratingDTO.setLotPercentOnTime(calcOnTime(ratingDTO.getLotTotal(), ratingDTO.getLotLate(), ratingDTO.getLotEarly()));
