@@ -185,29 +185,34 @@ public class AssetManagementService {
      */
     public AssetSaveResponseDTO updateAssetLocations(AssetSaveRequestListDTO req) throws Exception {
         AssetSaveResponseDTO assetSave = new AssetSaveResponseDTO();
-        for (AssetSaveRequestDTO asset : req.getSaveRequests()) {
-            boolean isNewTool = false;
-            String currentToolStatus = asset.getGtStatusCode();
-            if (("NEW").equals(currentToolStatus)) {
-                isNewTool = true;
-            }
-            if (!isNewTool) {
-                asset.setGtStatusCode("IE");
-                checkInAsset(asset);
-            }
-	    /**
-             * We should not be changing the tool status when the user just
-             * updates the location.
-             */
-            asset.setGtStatusCode(currentToolStatus);
-            UpdateAssetRecordsForUpdateLocationAction(asset);
-        }
 
-        /**
-         * TODO!!! Set the result (Boolean flag and message) from an error if
-         * any during save.
-         */
-        assetSave.setIsAssetUpdated(Boolean.TRUE);
+        if (req != null) {
+            for (AssetSaveRequestDTO asset : req.getSaveRequests()) {
+                boolean isNewTool = false;
+                String currentToolStatus = asset.getGtStatusCode();
+                if (("NEW").equals(currentToolStatus)) {
+                    isNewTool = true;
+                }
+                if (!isNewTool) {
+                    asset.setGtStatusCode("IE");
+                    checkInAsset(asset);
+                }
+                /**
+                 * We should not be changing the tool status when the user just
+                 * updates the location.
+                 */
+                asset.setGtStatusCode(currentToolStatus);
+                UpdateAssetRecordsForUpdateLocationAction(asset);
+            }
+
+            /**
+             * TODO!!! Set the result (Boolean flag and message) from an error
+             * if any during save.
+             */
+            assetSave.setIsAssetUpdated(Boolean.TRUE);
+        } else {
+            assetSave.setIsAssetUpdated(Boolean.FALSE);
+        }
 
         return assetSave;
     }
