@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SupplierPORecord;
 import com.tiptech.tipqadatamodel.dto.PoDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -348,7 +349,10 @@ public class SupplierPerformancePoDAO {
         sql.append("      AND (S.BUSINESS_UNIT = R.BUSINESS_UNIT) ");
         sql.append("    ) ");
         sql.append(") ");
-        sql.append("where (SHIPMENT_QTY > 0) ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            sql.append(" AS PO_DATA ");
+        }
+        sql.append(" where (SHIPMENT_QTY > 0) ");
         //sql.append("AND (PO_LINE_STATUS = 'O') ");
         //sql.append("AND (SHIPMENT_QTY > SR_LOT_QTY) ");
                 

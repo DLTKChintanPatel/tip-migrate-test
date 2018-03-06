@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
+import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -893,7 +894,7 @@ public class InspectionDAO extends BaseDAO {
         return ipType;
     }
 
-    public List<CriteriaIntfc> getSpecificCriteria(
+    public List<IpCriteriaIntfc> getSpecificCriteria(
             String[] processCodes,
             Integer lotQty, 
             List<String> businessUnits, 
@@ -909,7 +910,7 @@ public class InspectionDAO extends BaseDAO {
             String dfltKeyValue,
             String inspectionType) throws Exception {
         
-        List<CriteriaIntfc> specificCriteriaDTOList = new ArrayList();
+        List<IpCriteriaIntfc> specificCriteriaDTOList = new ArrayList();
         String tableName = new String();
         if ("T".equals(reqCritApproval)) {
             tableName = " IP_CRITERIA_HIST ";
@@ -1254,8 +1255,8 @@ public class InspectionDAO extends BaseDAO {
         return query;
     }
 
-    public List<CriteriaIntfc> getDefaultCriteria(String businessUnit, String inspectionType) {
-        List<CriteriaIntfc> criteriaList = new ArrayList();
+    public List<IpCriteriaIntfc> getDefaultCriteria(String businessUnit, String inspectionType) {
+        List<IpCriteriaIntfc> criteriaList = new ArrayList();
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCriteria.class);
         
@@ -1332,11 +1333,11 @@ public class InspectionDAO extends BaseDAO {
         return riCommCrit;
     }
 
-    public CriteriaIntfc getCriteria(long critSn, Long critRev, String businessUnit) {
+    public IpCriteriaIntfc getCriteria(long critSn, Long critRev, String businessUnit) {
         return getCriteria(critSn, critRev, businessUnit, false);
     }
 
-    public CriteriaIntfc getCriteria(long critSn, Long critRev, String businessUnit, boolean useHistory) {
+    public IpCriteriaIntfc getCriteria(long critSn, Long critRev, String businessUnit, boolean useHistory) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = null;
 
@@ -1348,7 +1349,7 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.eq("critSn", critSn));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        CriteriaIntfc ipCriteria = null;
+        IpCriteriaIntfc ipCriteria = null;
         if (useHistory) {
             ipCriteria = (IpCriteriaHist) cr.uniqueResult();
         } else {

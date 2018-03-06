@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
+import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorProcess;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
@@ -945,6 +946,8 @@ public class SupplierMasterService {
             partStatusResponse = this.createOrUpdatePartStatus(record);
             if (!partStatusResponse.isIsSuccess()) {
                 haveFailure = true;
+            }else{
+                this.updateGHostPartStatus(record, false);
             }
             responseRecords.add(partStatusResponse);
         }
@@ -953,6 +956,28 @@ public class SupplierMasterService {
             response.setMessage("Something Failed");
         }
         return response;
+    }
+    
+    private void updateGHostPartStatus(PartStatusSaveRequestDTO partStatus, boolean isDeleting) throws SQLException{                        
+        //get record from G_HOST_VENDOR_PART_STATUS for associated supplier, siteCode, part Number, BU and Host organization
+            //create new record in G_HOST_VENDOR_PART_STATUS if doesn't exist
+	    //If record already exist than update TRANSTAT = 'R'
+             
+        GHostVendorPartStatus gHostVendorPartStatus = srPartNumberStatusDAO.getGHostVendorPartStatus(partStatus.getSupplierNumber(), partStatus.getPartNumber(), partStatus.getBusinessUnit(), partStatus.getSiteCode(), partStatus.getHostOrganization());
+        if(gHostVendorPartStatus == null){
+            gHostVendorPartStatus = new GHostVendorPartStatus();
+            gHostVendorPartStatus.setSupplierNumber(gHostVendorPartStatus.getSupplierNumber());
+        }
+        BeanUtils.copyProperties(partStatus, gHostVendorPartStatus);
+        gHostVendorPartStatus.setHostOrganizationAsl(partStatus.getHostOrganization());
+        gHostVendorPartStatus.setHostOrganizationPart(partStatus.getHostOrganization());
+        if(isDeleting){
+            gHostVendorPartStatus.setTransType("D"); 
+        }else{
+            gHostVendorPartStatus.setTransType("A");
+        }
+        gHostVendorPartStatus.setTranstat("R");
+        srPartNumberStatusDAO.updateGHostVendorPartStatus(gHostVendorPartStatus);
     }
 
     public PartStatusListResponseDTO getPartStatusList(PartStatusRequestDTO req) {
@@ -1014,14 +1039,18 @@ public class SupplierMasterService {
         return supplierMasterDAO.getEffectiveDateFlags(req.getBusinessUnit(), req.getSupplierNumber());
     }
 
-    public Boolean deletePartStatus(PartStatusSaveRequestDTO req) {
+    public Boolean deletePartStatus(PartStatusSaveRequestDTO req) throws SQLException {
 
         SrPartNumberStatus partStatus = srPartNumberStatusDAO.getPartStatusRecord(req.getSupplierNumber(),
                 req.getPartNumber(),
                 req.getSiteCode(),
                 req.getBusinessUnit(),
                 req.getHostOrganization());
-        return supplierMasterDAO.deletePartStatus(partStatus.getSrPartNumberStatusPk());
+        boolean response = supplierMasterDAO.deletePartStatus(partStatus.getSrPartNumberStatusPk());
+        if(response){
+            this.updateGHostPartStatus(req, true);
+        }
+        return response;
 
     }
 

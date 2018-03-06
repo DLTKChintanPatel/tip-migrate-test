@@ -8,6 +8,7 @@ public interface IpCriteriaIntfc extends CriteriaIntfc{
     public String getPrvntIfPriorCritIncmp();
 
     public void setPrvntIfPriorCritIncmp(String prvntIfPriorCritIncmp);
+    
     public Long getMinimumDecimalPrecision();
     
     public void setMinimumDecimalPrecision(Long minDecimalPrecision);
