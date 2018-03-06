@@ -17,13 +17,18 @@ import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
+import org.hamcrest.CoreMatchers;
 import org.junit.AfterClass;
+import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
 
 import static org.junit.Assert.*;
+import static org.junit.Assert.assertThat;
+import static org.hamcrest.CoreMatchers.containsString;
 import org.junit.Rule;
+import org.junit.matchers.JUnitMatchers;
 import org.junit.rules.ExpectedException;
 
 
@@ -60,23 +65,40 @@ public class AssetManagementControllerTest {
             fail("testGetLocationCodes_NullRequest Test failed: " + e);
         }
     }
-    
-    @Test
-    public void testGetLocationCodes_EmptyRequest() {
-        System.out.println("testGetLocationCodes_EmptyRequest");
-
-        LocationCodeRequestDTO req = new LocationCodeRequestDTO();
-        AssetManagementController instance = new AssetManagementController();
-        LocationCodeResponseListDTO expResult = new LocationCodeResponseListDTO();
-        LocationCodeResponseListDTO result = instance.getLocationCodes(req);
-
-        try {
-            assertEquals(expResult, result);
-            System.out.println("testGetLocationCodes_EmptyRequest Test Passed");
-        } catch (AssertionError e) {
-            fail("testGetLocationCodes_EmptyRequest Test failed: " + e);
-        }
-    }
+//    
+//    @Test
+//    public void testGetLocationCodes_EmptyRequest() {
+//        System.out.println("testGetLocationCodes_EmptyRequest");
+//        String expResult = "LocationCode request expects a value for the following";
+//        
+//        LocationCodeRequestDTO req = new LocationCodeRequestDTO();
+//            AssetManagementController instance = new AssetManagementController();
+//            //LocationCodeResponseListDTO expResult = new LocationCodeResponseListDTO();
+//            LocationCodeResponseListDTO result = instance.getLocationCodes(req);
+//            
+//            String resultString = result.toString();
+//            
+//            System.out.println("This is what Result String contains: " + resultString);
+//            //Assert.assertTrue(resultString.contains(expResult));
+//        
+////        try {
+////            LocationCodeRequestDTO req = new LocationCodeRequestDTO();
+////            AssetManagementController instance = new AssetManagementController();
+////            //LocationCodeResponseListDTO expResult = new LocationCodeResponseListDTO();
+////            LocationCodeResponseListDTO result = instance.getLocationCodes(req);
+////            
+////            String resultString = result.toString();
+////            
+////            Assert.assertTrue(resultString.contains(expResult));
+//////            Assert.assertThat(result, CoreMatchers.containsString(expResult));
+////            
+////            //Assert.assertThat(result, JUnitMatchers.containsString(expResult));
+////
+////            System.out.println("testGetLocationCodes_EmptyRequest Test Passed");
+////        } catch (AssertionError e) {
+////            fail("testGetLocationCodes_EmptyRequest Test failed, exception not handled: " + e);
+////        }
+//    }
     
 
     /**
