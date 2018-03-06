@@ -65,10 +65,11 @@ public class AssetManagementControllerTest {
             fail("testGetLocationCodes_NullRequest Test failed: " + e);
         }
     }
-//    
+    
 //    @Test
 //    public void testGetLocationCodes_EmptyRequest() {
 //        System.out.println("testGetLocationCodes_EmptyRequest");
+//
 //        String expResult = "LocationCode request expects a value for the following";
 //        
 //        LocationCodeRequestDTO req = new LocationCodeRequestDTO();
@@ -90,9 +91,9 @@ public class AssetManagementControllerTest {
 ////            String resultString = result.toString();
 ////            
 ////            Assert.assertTrue(resultString.contains(expResult));
-//////            Assert.assertThat(result, CoreMatchers.containsString(expResult));
+////            Assert.assertThat(result, CoreMatchers.containsString(expResult));
 ////            
-////            //Assert.assertThat(result, JUnitMatchers.containsString(expResult));
+////            Assert.assertThat(result, JUnitMatchers.containsString(expResult));
 ////
 ////            System.out.println("testGetLocationCodes_EmptyRequest Test Passed");
 ////        } catch (AssertionError e) {
