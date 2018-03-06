@@ -1727,3 +1727,34 @@ SN_END_MATCH_PATTERN = Ending Serial does not match pattern
 #Letter Distribution
 PERFORMANCE_REPORT_SENT = Report has been sent to email destination.
 SUPPLIER_NOT_FOUND_TO_SEND_REPORT = Can not find any supplier based on your inputs.
+
+
+#Shop Floor
+SHOP_FLOOR = Shop Floor
+LISTING = Listing
+SFE_OPERATIONS = Operations
+SFE_INSTRUCTIONS = Instructions
+SFE_OPERATION_NOTES = Operation Notes
+
+#SFE - Operations
+OPERATION_STATUS = Operation Status
+STEP_ORDER = Step Order
+STEP_ORDER_DESC = Step Order Description
+OPERATION_CODE = Operation Code
+OPERATION_METHOD = Operation Method
+SUB_STEP_ORDER = Sub Step Order
+MFG_COMPLETION_QTY = Mfg Completion Qty
+ACCEPTED_QTY = Accepted Qty
+SCRAPPED_QTY = Scrapped Qty
+NCR_QTY = NCR Qty
+TORAL_QTY = Total Qty
+INSPECTION = Inspection
+OSP = OSP
+REWORK_STEP = Rework Step
+REWORK_TYPE =  Rework Type
+DEPARTMENT_CODE = Department Code
+WORK_CENTER =  Work Center
+OPERATION_HOURS = Operation Hours
+ALTERNATE_OPERATION = Alternate Operation
+PRIORITY_OVERRIDE_TYPE = Priority Override Type
+ORDER_QUANTITY = Order Quantity
