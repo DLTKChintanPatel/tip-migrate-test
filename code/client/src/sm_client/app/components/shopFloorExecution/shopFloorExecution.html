@@ -1,0 +1,73 @@
+<div class="header-contents row" style="margin: 0px;">
+    <div class="col-sm-12">
+        <div class="row">
+            <div class="col-sm-4">
+                <label>{{vm.vari[0].WORK_ORDER}} :</label><span>{{vm.headerWorkOrder}}</span> 
+            </div>
+            <div class="col-sm-4">
+                <label>{{vm.vari[0].ORDER_QUANTITY }} :</label><span>{{vm.headerOrderQuantity}}</span>     
+                <div class="hidden-xs" style="display: inline-block;">
+                    <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+                </div>
+            </div>
+            <div class="col-sm-4 pull-right">
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{vm.vari[0].PART_NUMBER}} :</label><span>{{vm.headerPartNumber}}</span> 
+            </div>
+            <div class="col-sm-3">
+                <span></span>
+            </div>
+            <div class="col-sm-6 col-xs-12">
+                
+            </div>
+        </div>
+    </div>
+</div>
+<div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+<p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.ncsn}}</span></p>            
+<p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span></p>
+<p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.ncStatus}}</span></p>
+<p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span></p>
+<p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span></p>
+<p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.ncWhoResp}}</span></p>
+<p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.ncSupplier}}</span></p>
+<p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span></p>
+<p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span></p>
+<p>{{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span></p>
+</div>
+<div class="Header-drawable-wrapper">
+<ul class="nav nav-tabs" role="tablist">
+    <li id="sfeListing" role="presentation" ui-sref-active="active" style="max-width:6em">
+        <a id="sfe_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfelist"
+            aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].LISTING}}
+            </a>
+    </li>
+    <li id="sfeOperations" role="presentation" ui-sref-active="active" style="max-width:12em">
+        <a id="operations" ng-attr-title="{{vm.vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeoperations"
+            aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].SFE_OPERATIONS}}
+            </a>
+    </li>
+    <li id="sfeInstructions" role="presentation" ui-sref-active="active" style="max-width:12em">
+        <a id="instructions" ng-attr-title="{{vm.vari[0].SFE_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeinstructions"
+            aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].SFE_INSTRUCTIONS}}
+            </a>
+    </li>
+    <li id="sfeOpretationNotes" role="presentation" ui-sref-active="active" style="max-width:19em">
+        <a id="operationNotes" ng-attr-title="{{vm.vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeoperationnotes"
+            aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].SFE_OPERATION_NOTES}}
+            </a>
+    </li>
+</ul>
+<ui-view></ui-view>
+</div>

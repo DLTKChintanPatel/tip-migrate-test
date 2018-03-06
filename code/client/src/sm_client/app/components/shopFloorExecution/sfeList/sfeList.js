@@ -1,0 +1,27 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
+import sfeListComponent from './sfeList.component';
+import sfeListService from './sfeList.svc';
+
+let sfeList = angular.module('sfeList', [
+	'ui.router','dx','ngSanitize','app.common', 'grid'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.shopfloorexecution.sfelist', {
+                url: '/sfelist',
+                template: '<sfelist></sfelist>'
+            });
+    })
+.directive('sfelist', sfeListComponent)
+.factory('sfeListService', sfeListService.factory);
+
+export default sfeList;

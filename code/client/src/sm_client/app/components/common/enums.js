@@ -59,6 +59,10 @@ class Enums {
         this.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME = 'supviewmonthbypart';
         this.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME = 'supviewmonthbycommodity';
 
+        //SFE Grids
+        this.SFE_LIST_GENERIC_NAME = "shopfloorexecutionlist";
+        this.SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist"
+
         /** Dashboard */
         this.DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid';
         this.CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid';

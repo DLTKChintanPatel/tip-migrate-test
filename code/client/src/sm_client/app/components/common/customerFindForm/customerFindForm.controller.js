@@ -1,0 +1,159 @@
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+var moduleType = "";
+
+class CustomerFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'customerFindForm';
+        this.dataService = dataService
+        this.scope = $scope;
+        this.customerListGridContainer = 'customerListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.customerListGridConfig = this.getCustomerListGridConfig();
+        this.customerListGridData = [];
+        this.findForm ={}
+        this.isOKDisabled = false
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findCustomers(){
+        angular.element('#customer_Query').trigger('click');
+        this.customerListGridData = [];
+        let params ={
+            customer: this.findForm.customer? this.findForm.customer.toUpperCase() : this.findForm.customer,
+            customerName: this.findForm.customerName,
+            customerName2: this.findForm.customerName2,
+            city: this.findForm.city,
+            state: this.findForm.state? this.findForm.state.toUpperCase() : this.findForm.state,
+            country: this.findForm.country,
+            hostAddressId: this.findForm.hostAddressId,
+            businessUnit: this.userData.businessUnit,
+        }
+        this.dataService.getCustomerList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#customerQuery').modal('hide');
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.customerListGridData = data.data.customerList;
+                if(!this.customerListGridData || !(this.customerListGridData.length > 0) ){
+                    this.isOKDisabled = true
+                }
+            }
+        });
+    }
+
+    getCustomerListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getCustomerListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {    
+            $log.info('onContentReady', e);  
+            var dataGrid = getGridInstance(this.customerListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.customerRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.customerRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getCustomerListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'customer',
+                caption: lang.CUSTOMER
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'customerName',
+                caption: lang.CUSTOMER_NAME
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'customerName2',
+                caption: lang.CUSTOMER_NAME2
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'city',
+                caption: lang.CITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'state',
+                caption: lang.STATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'country',
+                caption: lang.COUNTRY
+            },
+            {
+                alignment: 'center',
+                dataField: 'hostAddressId',
+                caption: lang.HOST_ADDRESS_ID
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }
+            
+        ];
+        return columns;
+    }
+
+    clickCustomerOkFunction(){
+        let dataGrid = getGridInstance(this.customerListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        parentScope.customerFindFormGridClickOK(selectedRows)
+        
+    }
+
+    customerGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.customerRowData = {}
+    }
+
+}
+
+export function openCustomerFindForm(pageScope, type){
+    
+    openTab(event, 'findCustomerQuery')
+    parentScope = pageScope;
+    moduleType = type;
+    
+}
+
+export default CustomerFindFormController;
