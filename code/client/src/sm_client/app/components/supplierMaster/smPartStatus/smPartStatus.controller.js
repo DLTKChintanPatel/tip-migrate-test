@@ -166,6 +166,9 @@ class SmPartStatusController extends SupplierMasterController {
                 businessUnit: this.userData.businessUnit,
                 siteCode: this.rowToDelete.siteCode,
                 supplierNumber: this.rowToDelete.supplierNumber,
+                supplierStatus: this.rowToDelete.supplierStatus,
+                effectiveFrom: this.rowToDelete.effectiveFrom,
+                effectiveTo: this.rowToDelete.effectiveTo,
                 partNumber: this.rowToDelete.partNumber,
                 hostOrganization: this.rowToDelete.hostOrganization
             }
@@ -184,11 +187,9 @@ class SmPartStatusController extends SupplierMasterController {
             let newRow = {};
             $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
-            e.component.columnOption("businessUnit", "allowEditing", false);
             e.data.whoModified = this.userData.loginId;
-            e.component.columnOption("whoModified", "allowEditing", false);
             e.data.dateModified = new Date();
-            e.component.columnOption("dateModified", "allowEditing", false);
+            e.component.columnOption("partNumber", "allowEditing", true);
             if (this.hostOrganizationList.length == 1) {
                 e.data.hostOrganization = this.hostOrganizationList[0].name;
                 e.component.columnOption("hostOrganization", "allowEditing", false);
@@ -196,7 +197,7 @@ class SmPartStatusController extends SupplierMasterController {
 
             this.newRow = e.data;
             this.newRow.supplierNumber = this.domain.currentSupplierNumber;
-            this.newRow.siteCode = this.domain.currentSiteCode;
+            this.newRow.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;  
             this.newRow.isSmCreating = 'T';
             this.newRow.isSmUpdating = 'F';
             this.newRow.srPartNumberStatusPk = 0;
@@ -239,7 +240,12 @@ class SmPartStatusController extends SupplierMasterController {
                     else{
                         e.cancel = false;
                         e.key.partNumber = e.newData.partNumber;
-                        e.key.partDesc = data.gItemMaster.partDesc
+                        e.key.partDesc = data.gItemMaster.partDesc;
+                        //if ASL is enabled in BU, then it would be one of the choice in the drop-down
+	                    //otherwise HOST_ORGANIZATION_PART = HOST_ORGANIZATION from G_ITEM_MASTER for the part in the grid row 
+                        if(this.buRecord.hostOrganizationAslEnabled == 'F'){
+                            e.key.hostOrganization = data.gItemMaster.hostOrganization;                       
+                        }
                     }
                     
                 })
@@ -252,7 +258,7 @@ class SmPartStatusController extends SupplierMasterController {
         gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             this.newRow.supplierNumber = this.domain.currentSupplierNumber;
-            this.newRow.siteCode = this.domain.currentSiteCode;
+            this.newRow.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             this.newRow.supplierStatus = e.key.supplierStatus;
             this.newRow.businessUnit = e.key.businessUnit;
             this.newRow.partNumber = e.key.partNumber;
@@ -279,6 +285,7 @@ class SmPartStatusController extends SupplierMasterController {
 
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
+            e.component.columnOption("partNumber", "allowEditing", false);
             // this.loadSMPartStatusGrid();
         }
 
@@ -318,7 +325,7 @@ class SmPartStatusController extends SupplierMasterController {
                         angular.element('#warningMess').modal('show');
                     }
                     else{
-                        this.srSetup = data.data
+                        this.srSetup = data.data.srSetup;
                     }
                 });
     }
@@ -382,7 +389,7 @@ class SmPartStatusController extends SupplierMasterController {
             srCategory: this.domain.currentSupplier.srCategory,
             businessUnit: this.domain.currentSupplier.businessUnit,
             supplierNumber: this.domain.currentSupplierNumber,
-            siteCode: this.domain.currentSiteCode
+            siteCode : this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode
         };
         this.smPartStatusGridData = this.dataService.getPartStatusList(partStatusRequestDTO)
             .then(data => {
@@ -458,7 +465,7 @@ class SmPartStatusController extends SupplierMasterController {
                 var massUpdateRecord =
                     {
                         "supplierNumber": this.domain.currentSupplierNumber,
-                        "siteCode": this.domain.currentSiteCode,
+                        "siteCode" : this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
                         "supplierStatus": row.supplierStatus,
                         "businessUnit": row.businessUnit,
                         "partNumber": row.partNumber,
@@ -518,6 +525,11 @@ class SmPartStatusController extends SupplierMasterController {
             }
             if (smRecord.supplierStatus===undefined){
                 this.warningMessage = this.vari[0]['SUPPLIER_STATUS_BLANK_WARN']
+                angular.element('#warningMess').modal('show');
+                return false;
+            }
+            if (this.buRecord && this.buRecord.hostOrganizationAslEnabled == 'T' && !smRecord.hostOrganization){
+                this.warningMessage = this.vari[0]['HOST_ORGANIZATION_BLANK_WARN']
                 angular.element('#warningMess').modal('show');
                 return false;
             }
@@ -678,14 +690,19 @@ class SmPartStatusController extends SupplierMasterController {
                 for(let i =0;i<selectedRows.length;i++){
                     let element = {
                         supplierNumber: this.domain.currentSupplierNumber,
-                        siteCode: this.domain.currentSiteCode,
+                        siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
                         partNumber: selectedRows[i].partNumber,
                         partDesc: selectedRows[i].partDesc,
                         commRefNum: selectedRows[i].commRefNum,
-                        hostOrganization: selectedRows[i].hostOrganization,
+                        hostOrganization : this.hostOrganizationList.length == 0? selectedRows[i].hostOrganization : null,
                         whoModified: this.userData.loginId,
                         dateModified: null,
                         businessUnit: this.userData.businessUnit,
+                    }
+                    //if ASL is enabled in BU, then it would be one of the choice in the drop-down
+	                //otherwise HOST_ORGANIZATION_PART = HOST_ORGANIZATION from G_ITEM_MASTER for the part in the grid row 
+                    if (this.hostOrganizationList.length == 1) {
+                        element.hostOrganization = this.hostOrganizationList[0].name;
                     }
                     this.smPartStatusGridData.push(element)
                 }
