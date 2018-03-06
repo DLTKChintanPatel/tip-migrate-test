@@ -12,18 +12,10 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
 class SourceResultsController extends SourceInspectionController {
     constructor(sourceResultsService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sourceResults', dataService, sourceinspectiondomain, sourceResultsService, $state, $stateParams, $q, $scope, $timeout, $location);
-        this.state = $state;
-        this.stateName = $state.current.name;
+        this.stateName = this.state.current.name;
         self = this;
         this.sourceResultsService = sourceResultsService;
-        this.fromState = this.$state.previousState.url;
-        if(this.fromState == "/ncdiscrepancy"){
-            this.siRecord = sourceinspectiondomain.siCritData.riRecord;
-            this.getSIRecords();
-        }
-
-        this.userData = super.getUser().getUserData();
-        this.siResultsData = this.domain.getDomainData();
+        this.fromState = this.state.previousState.url;
         this.instructions = "";
         this.parentScope = $scope.$parent.$parent.vm;
         this.defaultContacts = [];
@@ -85,13 +77,13 @@ class SourceResultsController extends SourceInspectionController {
         this.dataService = dataService;
         this.defectCodes = [];
         this.operationStatus = [];
-
         this.isSerialized = super.getUser().getIsSerialized();
         this.recordIsViewOnly = false;
         this.recordIsLocked = false;
         this.gridCols = null;
         this.gridCanEdit = null;
         this.sourceResultsGridConfig = this.listGridConfig();
+        this.siResultsData = this.domain.getDomainData();
         $log.info('GridConfiguration: ' + this.listGridConfig);
 
         if (this.vari) {
@@ -106,7 +98,6 @@ class SourceResultsController extends SourceInspectionController {
         }
 
         this.gridLayout = null;
-
         this.siCriteriaDTO = null;
         this.entryStateParameters = null;
         this.data = null;
@@ -121,7 +112,7 @@ class SourceResultsController extends SourceInspectionController {
     //     this.isCollapsed = true;  //Insert Criteria insert instructions box. 
 
         this.location = $location;
-        this.fromState = $stateParams.fromState;
+        //this.fromState = $stateParams.fromState;
 
 
         this.measurePassQty = 0;
@@ -129,11 +120,8 @@ class SourceResultsController extends SourceInspectionController {
         this.sourceResultsGridContainer = 'sourceResultsGridContainer';
 
         this.sourceResultsgridCanEdit = true;
-        this.data = this.domain.getResultData();
         this.sourceinspectiondomain = sourceinspectiondomain;
-        this.loadSICriteriaGrid();
         this.data = null;
-
     //     this.StopNav = false;
          this.criteriaErrorModalAllowsUserToContinue = false;
     //     this.selectedCritCodeDesc = '';
@@ -204,8 +192,13 @@ class SourceResultsController extends SourceInspectionController {
             self.$state.go(self.stateName, {}, {reload: self.stateName});
             self.activate();
          });
-
-        this.activate();
+        if(this.fromState == "/ncdiscrepancy"){
+            this.siRecord = sourceinspectiondomain.siCritData.riRecord;
+            this.getSIRecords();
+        }else{
+            this.loadSICriteriaGrid(); 
+            this.activate();
+        }
     }
 
     cleanup(eventType) {
@@ -1957,6 +1950,8 @@ class SourceResultsController extends SourceInspectionController {
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
+        this.userData = super.getUser().getUserData();
+        this.data = this.domain.getResultData();
     }
 
     getGridAndData() {
@@ -2335,6 +2330,8 @@ class SourceResultsController extends SourceInspectionController {
                     this.domain.setDomainData(data);
                     this.siResultData = data;
                     this.domain.setResultData(this.siResultData);
+                    this.loadSICriteriaGrid(); 
+                    this.activate();
                     super.setHeaderInfo(this.siRecord, this.parentScope);
                 }
             }

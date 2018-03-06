@@ -15,6 +15,7 @@ class SourceInspectionController extends ComponentController{
         this.vari = this.dataService.returnLanguage();
         this.getPwadmin(); 
         this.lang = this.vari[0];
+        this.state = $state;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
        // this.siInspection = siInspection;        
         this.$stateParams = $stateParams;
