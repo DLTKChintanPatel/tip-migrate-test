@@ -23,6 +23,7 @@ import org.junit.Test;
 
 
 import static org.junit.Assert.*;
+import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.rules.ExpectedException;
 
@@ -31,6 +32,7 @@ import org.junit.rules.ExpectedException;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
+//@Ignore
 public class AssetManagementControllerTest {
     
     private String resultValue;
@@ -69,6 +71,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getLocationCodes method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetLocationCodes_NullRequest() {
         
@@ -88,6 +91,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of updateLocations method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testUpdateLocations_NullRequest() {
 
@@ -108,6 +112,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getAsset method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetAsset_NullRequest() {
         
@@ -127,6 +132,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of checkOutAssets method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testCheckOutAssets_NullRequest() {
         
@@ -146,6 +152,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of checkInAssets method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testCheckInAssets_NullRequest() {
         
@@ -165,6 +172,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getGtStatuses method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetGtStatuses_NullRequest() {
 
@@ -184,6 +192,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getGtToolCriticalities method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetGtToolCriticalities_NullRequest() {
         
@@ -203,6 +212,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getStockRoomLocations method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetStockRoomLocations_NullRequest() {
         
@@ -222,6 +232,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getWorkOrderOperations method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetWorkOrderOperations_NullRequest() {
         
@@ -241,6 +252,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of updateAssetsUsageWO method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testUpdateAssetsUsageWO_NullRequest() {
         
@@ -260,6 +272,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getAssetUsageIpSns method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetAssetUsageIpSns_NullRequest() {
         
@@ -279,6 +292,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of updateAssetsUsageIP method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testUpdateAssetsUsageIP_NullRequest() {
         
@@ -298,6 +312,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getLocationCodes method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetLocationCodes_EmptyRequest() {
 
@@ -318,6 +333,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of updateLocations method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testUpdateLocations_EmptyRequest() {
 
@@ -338,6 +354,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getAsset method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetAsset_EmptyRequest() {
 
@@ -358,6 +375,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of checkOutAssets method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testCheckOutAssets_EmptyRequest() {
         
@@ -378,6 +396,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of checkInAssets method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testCheckInAssets_EmptyRequest() {
         
@@ -398,6 +417,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getGtStatuses method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetGtStatuses_EmptyRequest() {
         
@@ -418,6 +438,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getGtToolCriticalities method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetGtToolCriticalities_EmptyRequest() {
         
@@ -438,6 +459,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getStockRoomLocations method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetStockRoomLocations_EmptyRequest() {
         
@@ -458,6 +480,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getWorkOrderOperations method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetWorkOrderOperations_EmptyRequest() {
         
@@ -478,6 +501,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of updateAssetsUsageWO method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testUpdateAssetsUsageWO_EmptyRequest() {
         
@@ -498,6 +522,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of getAssetUsageIpSns method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetAssetUsageIpSns_EmptyRequest() {
         
@@ -518,6 +543,7 @@ public class AssetManagementControllerTest {
     /**
      * Test of updateAssetsUsageIP method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testUpdateAssetsUsageIP_EmptyRequest() {
         
