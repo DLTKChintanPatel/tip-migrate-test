@@ -28,192 +28,238 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author rjw
  */
-
 @Controller(value = "AttachmentController")
 public class AttachmentController {
+
     final static Logger logger = LogManager.getLogger(AttachmentController.class);
 
     @Autowired
     AttachmentsService attachmentsService;
 
     @RequestMapping(value = "/getAttachmentList", method = RequestMethod.PUT)
-    public @ResponseBody List<AttachmentResponseDTO> getAttachmentList(@RequestBody AttachmentRequestDTO req){
+    public @ResponseBody
+    List<AttachmentResponseDTO> getAttachmentList(@RequestBody AttachmentRequestDTO req) {
+        List<AttachmentResponseDTO> response = null;
         try {
-            return attachmentsService.getAttachmentList(req);
+            if (req != null && req.validate()) {
+                return attachmentsService.getAttachmentList(req);
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            List<AttachmentResponseDTO> response = new ArrayList();
+            //List<AttachmentResponseDTO> response = new ArrayList();
+            response = new ArrayList();
             response.add(new AttachmentResponseDTO());
-            response.get(0).setMessage("Service failed due to unexpected exception.");
+            //response.get(0).setMessage("Service failed due to unexpected exception.");
+            response.get(0).setMessage(e.getMessage());
             return response;
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/getAttachment", method = RequestMethod.PUT)
-    public @ResponseBody AttachmentResponseDTO getAttachment(@RequestBody AttachmentRequestDTO req){
+    public @ResponseBody
+    AttachmentResponseDTO getAttachment(@RequestBody AttachmentRequestDTO req) {
+        AttachmentResponseDTO response = null;
         try {
-            return attachmentsService.getAttachment(req);
+            if (req != null && req.validate()) {
+                return attachmentsService.getAttachment(req);
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            AttachmentResponseDTO response = new AttachmentResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            //AttachmentResponseDTO response = new AttachmentResponseDTO();
+            response = new AttachmentResponseDTO();
+            //response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
+            //return response;
         }
+        return response;
     }
-    
+
     //JPC 4/15/16 ID#32377 Changed this method to use a ModelAttribute for the form data instead of RequestParams. http://stackoverflow.com/questions/32769203/spring-mvc-map-json-or-encoded-parameters-to-requestparam    
 //    public ResponseEntity<byte[]> downloadAttachment(@RequestParam String moduleType, @RequestParam long atSn, 
 //                @RequestParam long atRev, @RequestParam String businessUnit) {    
-    @RequestMapping(value="/downloadAttachment", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+    @RequestMapping(value = "/downloadAttachment", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadAttachment(@ModelAttribute AttachmentRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        
         try {
 //            AttachmentRequestDTO req = new AttachmentRequestDTO();
 //            req.setModuleType(moduleType);
 //            req.setAtSn(atSn);
 //            req.setAtRev(atRev);
 //            req.setBusinessUnit(businessUnit);
-            
-            AttachmentResponseDTO attachment = attachmentsService.getAttachment(req);
-            
-            byte[] contents = attachment.getAttachment();
-            
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            //lgh: need a good way to detect type baed on file extension or stream
-            String filename = attachment.getFilename();
+            if (req != null && req.validate()) {
+                AttachmentResponseDTO attachment = attachmentsService.getAttachment(req);
 
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            return response;
-        } catch (SQLException e) {
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                //lgh: need a good way to detect type baed on file extension or stream
+                String filename = attachment.getFilename();
+
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                return response;
+            }
+        //} catch (SQLException e) {
+        } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+        return response;
     }
-    
-    @RequestMapping(value="/downloadDMDocument", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+
+    @RequestMapping(value = "/downloadDMDocument", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadDMDocument(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
+        ResponseEntity<byte[]> response = null;
         try {
+            if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit);
 
-            AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit);
-            
-            byte[] contents = attachment.getAttachment();
-            
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
-            //MediaType myMediaType = new MediaType("application","msword");
-            //headers.setContentType(myMediaType);
-            String filename = attachment.getFilename();
+                byte[] contents = attachment.getAttachment();
 
-            headers.setContentDispositionFormData("attachment", filename);
-            //headers.setContentDispositionFormData("inline", filename);
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
-            return response;
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
+                //MediaType myMediaType = new MediaType("application","msword");
+                //headers.setContentType(myMediaType);
+                String filename = attachment.getFilename();
+
+                headers.setContentDispositionFormData("attachment", filename);
+                //headers.setContentDispositionFormData("inline", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                return response;
+            }
         } catch (Exception e) {
-            System.out.println(" dmsm : "+dmsn+", docRev : "+docRev+", fileName : "+fileName+", businessUnit : "+businessUnit);
+            System.out.println(" dmsm : " + dmsn + ", docRev : " + docRev + ", fileName : " + fileName + ", businessUnit : " + businessUnit);
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+        return response;
     }
-    
-        @RequestMapping(value="sm/DMDocumentGET", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.GET)
+
+    @RequestMapping(value = "sm/DMDocumentGET", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.GET)
     public ResponseEntity<byte[]> DMDocument(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
+        ResponseEntity<byte[]> response = null;
         try {
+            if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
+                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit);
 
-            AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit);
-            
-            byte[] contents = attachment.getAttachment();
-            
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
-            //MediaType myMediaType = new MediaType("application","msword");
-            //headers.setContentType(myMediaType);
-            String filename = attachment.getFilename();
+                byte[] contents = attachment.getAttachment();
 
-            headers.setContentDispositionFormData("attachment", filename);
-            //headers.setContentDispositionFormData("inline", filename);
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
-            return response;
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
+                //MediaType myMediaType = new MediaType("application","msword");
+                //headers.setContentType(myMediaType);
+                String filename = attachment.getFilename();
+
+                headers.setContentDispositionFormData("attachment", filename);
+                //headers.setContentDispositionFormData("inline", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
+                return response;
+            }
         } catch (Exception e) {
-            System.out.println(" dmsm : "+dmsn+", docRev : "+docRev+", fileName : "+fileName+", businessUnit : "+businessUnit);
+            System.out.println(" dmsm : " + dmsn + ", docRev : " + docRev + ", fileName : " + fileName + ", businessUnit : " + businessUnit);
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+        return response;
     }
+
     @RequestMapping(value = "/updateAttachment", method = RequestMethod.PUT)
-    public @ResponseBody AttachmentResponseDTO updateAttachment(@RequestBody AttachmentUpdateRequestDTO req){
+    public @ResponseBody
+    AttachmentResponseDTO updateAttachment(@RequestBody AttachmentUpdateRequestDTO req) {
+        AttachmentResponseDTO response = null;
         try {
-            return attachmentsService.updateAttachment(req);
+            if (req != null && req.validate()) {
+                return attachmentsService.updateAttachment(req);
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            AttachmentResponseDTO response = new AttachmentResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            //AttachmentResponseDTO 
+            response = new AttachmentResponseDTO();
+            response.setMessage(e.getMessage());
             return response;
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/copyAttachments", method = RequestMethod.PUT)
-    public @ResponseBody long copyAttachments(@RequestBody AttachmentCopyRequestDTO request) {
+    public @ResponseBody
+    long copyAttachments(@RequestBody AttachmentCopyRequestDTO req) {
         try {
-            return attachmentsService.copyAttachments(request);
+            if (req != null) {
+                return attachmentsService.copyAttachments(req);
+            }
         } catch (Exception e) {
-            System.out.println(request.toString());
+            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             return 0;
         }
+        return 0;
     }
 
-    @RequestMapping(value="/downloadDMDocumentGET", method=RequestMethod.PUT)
+    @RequestMapping(value = "/downloadDMDocumentGET", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadDMDocumentGET(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
+        ResponseEntity<byte[]> response = null;
         try {
-
+            if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
                 AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit);
-            
-            byte[] contents = attachment.getAttachment();
-            
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
-            String filename = attachment.getFilename();
 
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
-            return response;
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
+                String filename = attachment.getFilename();
+
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
+                return response;
+            }
         } catch (Exception e) {
-            System.out.println(" dmsm : "+dmsn+", docRev : "+docRev+", fileName : "+fileName+", businessUnit : "+businessUnit);
+            System.out.println(" dmsm : " + dmsn + ", docRev : " + docRev + ", fileName : " + fileName + ", businessUnit : " + businessUnit);
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+        return response;
     }
 
 }
