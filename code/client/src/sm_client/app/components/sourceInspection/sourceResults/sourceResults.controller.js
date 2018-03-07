@@ -62,17 +62,17 @@ class SourceResultsController extends SourceInspectionController {
             viewingDoc: false
         };
 
-        // this.standardRemarkAttachSettings = {
-        //     isViewOnly: true,
-        //     moduleType: "G",
-        //     canInsertAttachment: false,
-        //     maxAttachmentSize: 0,
-        //     allowProprietary: false,
-        //     canShowProprietary: false,
-        //     businessUnit: "",
-        //     attachmentGrp: 0,
-        //     viewingDoc: false
-        // };
+        this.ncAttachSettings = {
+            isViewOnly: true,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
         this.sourceResultsService = sourceResultsService;
         this.dataService = dataService;
         this.defectCodes = [];
@@ -282,6 +282,27 @@ class SourceResultsController extends SourceInspectionController {
         // }            
     }
 
+    ncDiscrepancyAttachments(attachmentGrp) {
+        $log.info('ncDiscrepancyAttachments');
+
+        let rows = gridGetSelectedRowsDataAll(this.sourceResultsGridContainer);
+
+        let updatedRow = rows[0];
+
+        updatedRow.ncDiscrepancyAttachmentGrp = attachmentGrp;
+
+        this.saveRow(updatedRow, true);
+
+        //Update all other rows for this criteria in memory.  No need to update the database. 
+        let critList = this.siCriteriaDTO.filter(c => {
+            return (c.critCode === updatedRow.critCode) && (c.critSN === updatedRow.critSN) && (c.critType === updatedRow.critType);
+        });
+        critList.forEach(row => {
+            row.ncDiscrepancyAttachmentGrp = attachmentGrp;
+        });
+        // }            
+    }
+
     activate() {
         super.activate();
         //Do we need to check on three parms for this.
@@ -293,6 +314,7 @@ class SourceResultsController extends SourceInspectionController {
             this.setupAttachBars(this.instructionAttachSettings);
             this.setupAttachBars(this.resultAttachSettings);
             this.setupAttachBars(this.standardTextAttachSettings);
+            this.setupAttachBars(this.ncAttachSettings);
             //this.setupAttachBars(this.standardRemarkAttachSettings);
 
             this.getGridAndData();
@@ -305,7 +327,8 @@ class SourceResultsController extends SourceInspectionController {
       //  }
     }
 
-    saveButtonClick() {
+    saveButtonClick() {   
+        this.appendResultAttachments();
         if (!this.recordIsViewOnly) {
             console.log($("#resultsMemo").val());
             this.saveInspection().then(result => {
@@ -2427,6 +2450,33 @@ class SourceResultsController extends SourceInspectionController {
                     this.resultAttachSettings.isAttachmentRevised = 'T';
                 });
         }
+    }
+
+    appendResultAttachments() {
+        if (this.resultAttachSettings.attachmentGrp != 0) {
+            var copyAttachmentsDTO = {
+                copyFromAttachmentDTO: {},
+                copyToAttachmentDTO: {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.resultAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.resultAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.resultAttachSettings.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.ncAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.ncAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.ncAttachSettings.attachmentGrp;
+
+            this.dataService.copyAttachments(copyAttachmentsDTO)
+                .then(result => {
+                    this.ncAttachSettings.attachmentGrp = this.ncAttachSettings.attachmentGrp = result.data;
+                    this.ncAttachSettings.isAttachmentRevised = 'T';
+                    this.ncDiscrepancyAttachments(this.ncAttachSettings.attachmentGrp);
+                });
+        }
+
     }
 
     //**Get all the data to Initiate SI and store into domain for use in another tabs*/
