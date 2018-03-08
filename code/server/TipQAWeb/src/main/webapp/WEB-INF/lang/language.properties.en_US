@@ -28,7 +28,7 @@ SPR = Supervisor Review
 WPD = Waiting Predisposition
 WD = Waiting Disposition
 
-DEFAULT_BU_CHANGED = Default Business Unit has been changed to
+DEFAULT_BU_CHANGED = Default Business Unit has been chnaged to
 CHNAGING_BU_FAILED = Changing Business Unit failed. 
 
 #Grid
@@ -1212,6 +1212,9 @@ HOST_ID = Host Id
 CAPABILITY_CODE = Capability Code
 PARENT_SUPPLIER = Parent Supplier
 SUPPLIER_SUBTIER_TYPE_WARNING = is currently associated as a sub-tier to other suppliers. The Assoication(s) must be removed before making this change.
+
+#Capability Code Maintenance
+REACTIVATE_CONFIRM = This code is currently inactive, would you like to reactivate?
 
 #smReportSetup.html
 REPORT_SETUP_HINT =
