@@ -21,6 +21,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.currentIndex = 0;
         this.smDomainData =  {};
         this.smDomainData.smLine =  {};
+        this.smAssociatedSubtiersGridData = [];
         this.gridCanEdit = false;
         
         $scope.$on('UPDATE_LANG',function(event,arg){
@@ -213,6 +214,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.subtDel = false;
         this.subtSave = true;
         this.subtCancel = true;
+        this.clickSave();
     }
 
     validateSupplierAndGetSiteCodes(){
@@ -284,7 +286,8 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         var dataGrid = getGridInstance(this.smAssociatedSubtiersGridContainer);
         $log.info('saveSubtier'); 
         // Validate that a supplier number was provided
-        var newNum = dataGrid.cellValue(0, "supplierNumber");
+        let newNum = this.smAssociatedSubtiersGridData.length > 0? this.smAssociatedSubtiersGridData[0].supplierNumber : null;
+        // var newNum = dataGrid.cellValue(0, "supplierNumber");
         if ( ! newNum ) {
             this.warningMessage = this.vari[0].SUPPLIER_NUMBER_REQUIRED;
             angular.element('#warningMess').modal('show');
@@ -306,7 +309,7 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
             return;
         }
         
-        var tierNumber = dataGrid.cellValue(0,"Tier")
+        let tierNumber = this.smAssociatedSubtiersGridData.length > 0? this.smAssociatedSubtiersGridData[0].tier : null;        
         if( tierNumber ){
             return;
         }

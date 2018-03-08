@@ -52,6 +52,11 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
                 console.log('After: ' + logEntry);
             }
         }
+        this.applyMenuItemAccess(this);
+        this.fromState = $state.previousState.url;
+        if(this.fromState == "/smratinghistory" && $stateParams){
+            super.clickCalculate($stateParams);
+        }
     }
 
     listGridConfig(){
@@ -78,6 +83,7 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
         delete gridConfig['columnChooser']; 
         return gridConfig;   
     }
+
 }
 
 export default ReceivingDeliveryController;

@@ -32,7 +32,7 @@ class ReceivingQualityController extends ProcessMonthlyResultsController {
         this.activate(self);
         this.gridCanEdit = false;
         this.isRecordViewOnly = true;
-
+        this.applyMenuItemAccess(this);
         this.sortableOptions = {
             connectWith: '#parentId .tipitem',
             'ui-floating': true,

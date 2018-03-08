@@ -19,7 +19,7 @@ class SixMonthController extends ProcessMonthlyResultsController {
         this.userData = this.dataService.getUser().getUserData();
         
         this.isRecordViewOnly = true;
-        
+        this.applyMenuItemAccess(this);
     }
 }
 

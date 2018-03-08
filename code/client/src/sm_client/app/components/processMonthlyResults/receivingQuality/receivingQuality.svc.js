@@ -7,6 +7,11 @@ class ReceivingQualityService
       this.dataService = dataService;
   }
 
+  getProcessMonthlyResultsData(request) {
+    $log.info('request: ',request);
+    return this.dataService.getProcessMonthlyResultsData(request).then(result => result.data);
+ }
+
   getReceivingQualityGridColumns(lang){
       let columns = [
                 {

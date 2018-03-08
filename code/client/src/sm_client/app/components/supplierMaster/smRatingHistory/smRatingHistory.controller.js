@@ -84,6 +84,20 @@ class SmRatingHistoryController extends SupplierMasterController {
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['scrolling'] = true;
 
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            let params = {
+                ratingBySupplier: true,
+                ratingByPartNumber: false,
+                ratingByCommodityCode: false,
+                supplier: e.data.supplier,
+                ratingMonth: e.data.ratingMonth,
+                ratingYear: e.data.ratingYear,
+                businessUnit: e.data.businessUnit,
+                doNotCalculateRating: true
+            }
+            this.$state.go('app.processmonthlyresults.receivingdelivery', params);
+        }       
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             var dataGrid = getGridInstance(this.smRatingHistoryGridContainer);
