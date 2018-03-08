@@ -29,7 +29,7 @@ WPD = Waiting Predisposition
 WD = Waiting Disposition
 
 DEFAULT_BU_CHANGED = Default Business Unit has been changed to
-CHNAGING_BU_FAILED = Changing Business Unit failed. 
+CHNAGING_BU_FAILED = Changing Business Unit failed.
 
 #Grid
 DUPLICATE_RECORD_IN_GRID = Duplicate record found
@@ -128,7 +128,7 @@ ENGINEERING = Engineering
 MANUFACTURING = Manufacturing
 PHANTOM = Phantom
 SAVE_BEFORE_REASSIGN = Please save your record before reassigning.
-RECORD_REASSIGNED = Record has been reassigned to 
+RECORD_REASSIGNED = Record has been reassigned to
 NO_CONTACT_FOR_REASSIGN = No Customer Internal Contacts have been established. The Reassign function will cancel
 SET_AUDIT_PARAMETERS = Set Audit Parameters
 
@@ -149,7 +149,7 @@ PERCENT_OF_MAX_WEIGHTED_SCORE = % of Max Weighted Score
 TOTAL_PASSED = Total Passed
 TOTAL_FAILED = Total Failed
 REASSIGN_AUDIT = Reassign Audit
-AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = Audit has been reassigned back to 
+AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = Audit has been reassigned back to
 ERROR_SAVING_UI_LAYOUT = Error saving.  The layout was not saved. Error:
 BROWSER_DOESNT_SUPPORT_INDEXDB = Browser doesn't support a stable version of IndexedDB.
 PASS_FAIL_IS_REQUIRED = Pass/Fail value must be selected.
@@ -179,7 +179,7 @@ DATE_APPROVED_TO = Date Approved To
 AUDITED_BY = Audited By
 SELECT_STANDARD_TEXT = Select standard text
 NO_DEFAULT_CONTACT = No Default Contact found.
-FIND_PART_GROUP = Find part group 
+FIND_PART_GROUP = Find part group
 FIND_PROCESS_CODE = Find process code
 REACTIVATE = Reactivate
 PLEASE_SELECT_AM_TYPE = Please Select Am Type
@@ -294,9 +294,9 @@ NEXT = Next
 
 
 #ncclosure.html
-NC_NUMBER = NC Number:
-NC_QTY = NC Qty:
-NC_STATUS = NC Status:
+NC_NUMBER = NC Number
+NC_QTY = NC Qty
+NC_STATUS = NC Status
 REASSIGN = Reassign
 PROCESS = Process
 LETTER = Letter
@@ -705,7 +705,7 @@ TYPE_CLASSIFICATION = Type Classification
 TYPE_STYLE = Type Style
 SELECT_CA_TYPE = Please Select a CA Type
 SAVE_CA_FIRST = Please save corrective action first in order to reassign.
-CA_REASSIGNED_TO = Corrective Action has been reassign to 
+CA_REASSIGNED_TO = Corrective Action has been reassign to
 END_ITEM_SN = End Item Serial Number
 PROD_SUB_GROUP = Product Sub Group
 PROGRAM = Program
@@ -1053,7 +1053,7 @@ FIND_SUPPLIER_NUMBER = Find Supplier Number
 PURCHASING_CONTACT = Purchasing Contact
 QUALITY_CONTACT = Quality Contact
 MRP_STATUS = MRP Status
-PARENT_SUPPLIER_ID = Parent Supplier ID 
+PARENT_SUPPLIER_ID = Parent Supplier ID
 NUMBER = Number
 NAME = Name
 SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY = Supplier Limited To Tool Manufacturing Only
@@ -1375,7 +1375,7 @@ PART_NOT_FOUND_IN_DATABASE = Entered part number does not exist in database.
 MFG_PART_NOT_FOUND_IN_DATABASE = Entered Part Number and Mfg Part Number combination is not valid.
 CLEAR_EXISTING_CERT_CODE = Clear Existing Cert Rev Code
 INSERT_MULTIPLE = Insert Multiple
-DUPLICATE_PART_CERTIFICATION = Can not save duplicate Part Number/Manufacturer Part Number/Host Org/BU combination. 
+DUPLICATE_PART_CERTIFICATION = Can not save duplicate Part Number/Manufacturer Part Number/Host Org/BU combination.
 
 #smPartStatus.html
 PART_STATUS_EFFECTIVE_FROM = Part Status Effective From
@@ -1435,7 +1435,7 @@ OWNER = Owner
 #smQualitativeAnalysis.html
 ENTER_RANK_IN_RANGE = Please enter Rank in between 1 and 100.
 TOTAL_WEIGHT = Total Weight
- 
+
 #smAccociatedTiers.html
 TIER = Tier
 PARENT_TYPE = Parent Type
@@ -1712,7 +1712,7 @@ EXECUTE_BUSINESS_UNIT = Execute Business Unit
 ##Warning Error Text
 # CA
 YOU_ARE_NOT_AUTHORIZED_CA = You are not authorized to access Corrective Action at status 'NEW'.
-ERROR_SAVING_UI_LAYOUT = Error saving UI Layout. The layout was not saved. Error is: 
+ERROR_SAVING_UI_LAYOUT = Error saving UI Layout. The layout was not saved. Error is:
 
 ##Data Sources
 NC = Nonconformance
@@ -1737,6 +1737,31 @@ LISTING = Listing
 SFE_OPERATIONS = Operations
 SFE_INSTRUCTIONS = Instructions
 SFE_OPERATION_NOTES = Operation Notes
+SFE_WO_GROUP = Work Order Group
+SFE_TI_GROUP = Traceable Item Group
+SFE_MACH_GROUP = Machine Group
+PART_NUMBER = Part Number
+DATE_ADDED_TO_SYSTEM = Date Added to System
+WORK_ORDER_TYPE = Work Order Type
+ACCT_CLASS_CODE = Acct Class Code
+REPAIR_NUMBER = Repair Number
+SUBJOB_NUMBER = Subjob Number
+WORKORDER_PRIORITY = Work Order Priority
+WORKORDER_OFFSET = Work Order Offset
+DATE_COMPLETE_SCHED = Date Completion Scheduled
+PRODUCT_GROUP = Product Group
+ROUTING_NUMBER = Routing Number
+ROUTING_TYPE = Routing Type
+LAST_STEP_ORDER = Last Step Order
+LAST_SUB_STEP_ORDER = Last Sub Step Order
+NEXT_OPERATION = Next Operation
+NEXT_STEP_ORDER = Next Step Order
+NEXT_SUB_STEP_ORDER = Next Sub Step Order
+OPERATOR = Operator
+DATE_OPERATION = Date of Operation
+MACHINE_CODE = Machine Code
+
+#SFE Work Order Status
 
 #SFE - Operations
 OPERATION_STATUS = Operation Status
