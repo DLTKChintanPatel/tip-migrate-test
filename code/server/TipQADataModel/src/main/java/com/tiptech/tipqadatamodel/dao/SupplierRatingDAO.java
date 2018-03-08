@@ -33,7 +33,7 @@ public class SupplierRatingDAO {
     private SessionFactory sessionFactory;
 
     public List<SupplierRating> getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType,
-        SupplierMonthlyResultRequestDTO request) {
+        SupplierMonthlyResultRequestDTO request, boolean manageBySiteCode) {
         StringBuilder sql = new StringBuilder(2048);
 
         String targetTable;
@@ -154,7 +154,7 @@ public class SupplierRatingDAO {
         sql.append("WHERE (VR.BUSINESS_UNIT = :BUSINESS_UNIT) ");
         sql.append("AND (VR.V_NUMBER = :SUPPLIER) ");
 
-        if ( !StringUtils.isEmpty(request.getSiteCode()) ) { // Only exclude site_code from select if null, empty means it's a rollup value
+        if ( !StringUtils.isEmpty(request.getSiteCode()) && manageBySiteCode) { // Only exclude site_code from select if null, empty means it's a rollup value
             sql.append(" AND (VR.SITE_CODE = :SITE_CODE) ");
         }
 
@@ -174,7 +174,7 @@ public class SupplierRatingDAO {
 
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
         query.setParameter("SUPPLIER", request.getSupplier().get(0));
-        if ( !StringUtils.isEmpty(request.getSiteCode()) ) { // Only exclude site_code from select if null, empty means it's a rollup value
+        if ( !StringUtils.isEmpty(request.getSiteCode()) && manageBySiteCode ) { // Only exclude site_code from select if null, empty means it's a rollup value
             query.setParameter("SITE_CODE", request.getSiteCode());
         }
 

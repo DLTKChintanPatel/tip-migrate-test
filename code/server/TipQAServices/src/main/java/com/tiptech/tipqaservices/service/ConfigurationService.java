@@ -88,11 +88,20 @@ public class ConfigurationService {
         CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
         List<SrPCodeStatus> capabilities = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        capabilities = processCapabilityDAO.getCapabilityCodesList(businessUnits);
+        capabilities = processCapabilityDAO.getCapabilityCodesList(businessUnits, "A");
         responseDTO.setCapabilityCodes(capabilities);
         return responseDTO;
     }
-
+    
+    public CapabilityCodesListResponseDTO getAllCapabilities(CodeRequestDTO request){
+        CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
+        List<SrPCodeStatus> capabilities = new ArrayList<>();
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        capabilities = processCapabilityDAO.getCapabilityCodesList(businessUnits, null);
+        responseDTO.setCapabilityCodes(capabilities);
+        return responseDTO;    
+    }
+    
     public CodeUpdateResponseDTO createCapabilityCode(CodeCreateRequestDTO request) throws SQLException{
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         
@@ -100,29 +109,94 @@ public class ConfigurationService {
           If current BU is CBU then check code usage in CBU and its MBU*/
         List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         
-        Boolean isAlreadyExist = processCapabilityDAO.isCapabilityCodeExists(request.getCode(), businessUnitList);
+        List<SrPCodeStatus> capabilities = new ArrayList<>();//get list of all codes for businessUnitList
+        capabilities = processCapabilityDAO.isCapabilityCodeExists(request.getCode(), businessUnitList);
+                
         SrPCodeStatus capabilityCode = new SrPCodeStatus();
-        if(!isAlreadyExist){
+        //if there is no existing CapabilityCode, simply add it
+        if(capabilities.isEmpty()){
             capabilityCode.setStatusCode(request.getCode()); 
             capabilityCode.setStatusDesc(request.getDescription());
             capabilityCode.setRStatus("A"); 
             capabilityCode.setBusinessUnit(request.getBusinessUnit());
             capabilityCode.setRevisedBy(request.getLoginId()); 
             capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
-        }else{
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage("Duplicate capability code already exists in the database.");
-            return response;
+        }else{//check if capability is in use
+            boolean isCapabilityCodeUsed = false;
+            boolean wasBusinessCapabilityCreated = false;
+            String currentBusinessUnit = request.getBusinessUnit();
+            
+            for(SrPCodeStatus codeStatus : capabilities)
+            {
+                if(codeStatus.getStatusCode().equals(request.getCode())){
+                    
+                    if(codeStatus.getRStatus().equals("A"))//if code is in use, end loop
+                    {
+                        isCapabilityCodeUsed = true;
+                        break;
+                    }                
+                    if(codeStatus.getBusinessUnit().equals(currentBusinessUnit)){//if code was created previously, mark true;
+                        wasBusinessCapabilityCreated = true;
+                    }
+                }
+            }
+            
+            if(isCapabilityCodeUsed)//if code is in use, send error that code is active                
+            {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Duplicate capability code already active in the database.");
+                return response;
+            }
+            else if(wasBusinessCapabilityCreated){//reaches if all are inactive, but code was created before by this business unit
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("INACTIVE_CAPABILITY_CODE_ACCESSED"); 
+                return response;
+            }
+            else{//reaches if all are inactive, but current business unit never created the code
+                capabilityCode.setStatusCode(request.getCode()); 
+                capabilityCode.setStatusDesc(request.getDescription());
+                capabilityCode.setRStatus("A"); 
+                capabilityCode.setBusinessUnit(request.getBusinessUnit());
+                capabilityCode.setRevisedBy(request.getLoginId()); 
+                capabilityCode.setDateRevised(dateUtils.getCurrentDBDate());
+            }                
         }
+        
         boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         response.setIsSuccess(isSuccess);
         return response;
     }
     
+    public CodeUpdateResponseDTO reactivateCapabilityCode(CodeUpdateRequestDTO request)throws SQLException{                     
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());            
+        List<SrPCodeStatus> capabilities = new ArrayList<>();        
+        capabilities = processCapabilityDAO.isCapabilityCodeExists(request.getCode(), businessUnits);
+        String currentBusinessUnit = request.getBusinessUnit();
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();        
+        for(SrPCodeStatus capabilityCode : capabilities)
+        {
+            if(capabilityCode.getBusinessUnit().equals(currentBusinessUnit))
+            {
+                capabilityCode.setRStatus("A");
+                capabilityCode.setRevisedBy(request.getLoginId());
+                capabilityCode.setDateRevised(dateUtils.getCurrentDBDate()); 
+                boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
+                response.setIsSuccess(isSuccess);
+                response.setSrpCodeStatus(capabilityCode);
+                //response.setMessage(capabilityCode.getStatusDesc());
+                return response;
+            }
+        }
+        response.setIsSuccess(false);
+        response.setMessage("Capability code not found for current unit");
+        return response;
+    }
+    
     public CodeUpdateResponseDTO updateCapabilityCode(CodeUpdateRequestDTO request) throws SQLException{
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        //String currentBusinessUnit = request.getBusinessUnit();
+        //List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        SrPCodeStatus capabilityCode = processCapabilityDAO.getCapabilityCode(request.getCode(), businessUnits);
+        SrPCodeStatus capabilityCode = processCapabilityDAO.getCapabilityCode(request.getCode(), request.getBusinessUnit());
         
                 
         /* If current BU is MBU then check code usage in MBU as well as all CBU. 
@@ -147,8 +221,7 @@ public class ConfigurationService {
         boolean isSuccess = processCapabilityDAO.createOrUpdateCapabilityCode(capabilityCode);
         response.setIsSuccess(isSuccess);
         return response;
-    }
-    
+    }   
     
     public List<String> getBusinessUnitsList(String businessUnit){
         

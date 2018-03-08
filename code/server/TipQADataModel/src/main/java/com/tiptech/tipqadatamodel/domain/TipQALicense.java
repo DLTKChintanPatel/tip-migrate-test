@@ -117,10 +117,13 @@ public class TipQALicense {
     public boolean sQM;
     
     @JsonProperty("SQMSeats")
-    public boolean sQMSeats;
+    public long sQMSeats;
+
+    @JsonProperty("SQMInternal")
+    public long sQMInternal;
     
     @JsonProperty("SFSSeats")
-    public boolean sFSSeats;
+    public long sFSSeats;
     //Additional 7.7 properties and constructor:
     @JsonIgnore
     public String licenseString1;

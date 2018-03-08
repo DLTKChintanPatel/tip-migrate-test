@@ -33,6 +33,7 @@ public class SiInitiateRequestDTO {
     private String inspectionType;
     private String allowRiUseCriteriaStatus;
     private long releaseNum;
+    private String reinspect;
 
     public String getAllowRiUseCriteriaStatus() {
         return allowRiUseCriteriaStatus;
@@ -210,5 +211,12 @@ public class SiInitiateRequestDTO {
     public void setReleaseNum(long releaseNum) {
         this.releaseNum = releaseNum;
     }
-    
+
+    public String getReinspect() {
+        return reinspect;
+    }
+
+    public void setReinspect(String reinspect) {
+        this.reinspect = reinspect;
+    }
 }

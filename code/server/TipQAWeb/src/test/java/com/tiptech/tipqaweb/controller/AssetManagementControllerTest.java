@@ -17,18 +17,14 @@ import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
-import org.hamcrest.CoreMatchers;
 import org.junit.AfterClass;
-import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
 
 import static org.junit.Assert.*;
-import static org.junit.Assert.assertThat;
-import static org.hamcrest.CoreMatchers.containsString;
+import org.junit.Ignore;
 import org.junit.Rule;
-import org.junit.matchers.JUnitMatchers;
 import org.junit.rules.ExpectedException;
 
 
@@ -36,7 +32,30 @@ import org.junit.rules.ExpectedException;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
+//@Ignore
 public class AssetManagementControllerTest {
+    
+    private String resultValue;
+    private final String expValue = "request expects a value for the following";
+    
+    private final String testGetLocationCodes = "testGetLocationCodes";
+    private final String testUpdateLocations = "testUpdateLocations";
+    private final String testGetAsset = "testGetAsset";
+    private final String testCheckOutAssets = "testCheckOutAssets";
+    private final String testCheckInAssets = "testCheckInAssets";
+    private final String testGetGtStatuses = "testGetGtStatuses";
+    private final String testGetGtToolCriticalities = "testGetGtToolCriticalities";
+    private final String testGetStockRoomLocations = "testGetStockRoomLocations";
+    private final String testGetWorkOrderOperations = "testGetWorkOrderOperations";
+    private final String testUpdateAssetsUsageWO = "testUpdateAssetsUsageWO";
+    private final String testGetAssetUsageIpSns = "testGetAssetUsageIpSns";
+    private final String testUpdateAssetsUsageIP = "testUpdateAssetsUsageIP";
+    
+    private final String nullRequest = "_NullRequest";
+    private final String emptyRequest = "_EmptyRequest";
+    
+    private final String testPassed = " Test Passed!";
+    private final String testFailed = " Test Failed! Message: ";
     
     @Rule
     public ExpectedException thrown = ExpectedException.none();
@@ -48,10 +67,13 @@ public class AssetManagementControllerTest {
     @AfterClass
     public static void tearDownClass() {
     }
-
+    
+    /**
+     * Test of getLocationCodes method, of class AssetManagementController.
+     */
+    //@Ignore
     @Test
     public void testGetLocationCodes_NullRequest() {
-        System.out.println("testGetLocationCodes_NullRequest");
         
         LocationCodeRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
@@ -60,54 +82,19 @@ public class AssetManagementControllerTest {
 
         try {
             assertEquals(expResult, result);
-            System.out.println("testGetLocationCodes_NullRequest Test Passed");
+            System.out.println(testGetLocationCodes + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testGetLocationCodes_NullRequest Test failed: " + e);
+            fail(testGetLocationCodes + nullRequest + testFailed + e);
         }
     }
     
-//    @Test
-//    public void testGetLocationCodes_EmptyRequest() {
-//        System.out.println("testGetLocationCodes_EmptyRequest");
-//
-//        String expResult = "LocationCode request expects a value for the following";
-//        
-//        LocationCodeRequestDTO req = new LocationCodeRequestDTO();
-//            AssetManagementController instance = new AssetManagementController();
-//            //LocationCodeResponseListDTO expResult = new LocationCodeResponseListDTO();
-//            LocationCodeResponseListDTO result = instance.getLocationCodes(req);
-//            
-//            String resultString = result.toString();
-//            
-//            System.out.println("This is what Result String contains: " + resultString);
-//            //Assert.assertTrue(resultString.contains(expResult));
-//        
-////        try {
-////            LocationCodeRequestDTO req = new LocationCodeRequestDTO();
-////            AssetManagementController instance = new AssetManagementController();
-////            //LocationCodeResponseListDTO expResult = new LocationCodeResponseListDTO();
-////            LocationCodeResponseListDTO result = instance.getLocationCodes(req);
-////            
-////            String resultString = result.toString();
-////            
-////            Assert.assertTrue(resultString.contains(expResult));
-////            Assert.assertThat(result, CoreMatchers.containsString(expResult));
-////            
-////            Assert.assertThat(result, JUnitMatchers.containsString(expResult));
-////
-////            System.out.println("testGetLocationCodes_EmptyRequest Test Passed");
-////        } catch (AssertionError e) {
-////            fail("testGetLocationCodes_EmptyRequest Test failed, exception not handled: " + e);
-////        }
-//    }
-    
-
     /**
      * Test of updateLocations method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testUpdateLocations_NullRequest() {
-        System.out.println("testUpdateLocations_NullRequest");
+
         AssetSaveRequestListDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         AssetSaveResponseDTO expResult = null;
@@ -115,42 +102,20 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testUpdateLocations_NullRequest Test Passed");
+            System.out.println(testUpdateLocations + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testUpdateLocations_NullRequest Test failed: " + e);
+            fail(testUpdateLocations + nullRequest + testFailed + e);
         }
 
     }
     
-//    /**
-//     * Test of updateLocations method, of class AssetManagementController.
-//     */
-//    @Test
-//    public void testUpdateLocations_EmptyRequest() {
-//        System.out.println("testUpdateLocations_EmptyRequest");
-//
-//        AssetSaveRequestListDTO req = new AssetSaveRequestListDTO();
-//        AssetManagementController instance = new AssetManagementController();
-//        AssetSaveResponseDTO expResult = null;
-//        AssetSaveResponseDTO result = instance.updateLocations(req);
-//        thrown.expect(NullPointerException.class);
-//        thrown.expectMessage(containsString("ERROR AssetManagementController"));
-//        
-//        try {
-//            assertEquals(expResult, result);
-//            System.out.println("Update Location Codes Empty Request Test Passed");
-//        } catch (AssertionError e) {
-//            System.out.println("Update Location Codes Empty Request Test failed: " + e);
-//        }
-//
-//    }
-
     /**
      * Test of getAsset method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetAsset_NullRequest() {
-        System.out.println("testGetAsset_NullRequest");
+        
         AssetRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         AssetResponseDTO expResult = null;
@@ -158,18 +123,19 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testGetAsset_NullRequest Test Passed");
+            System.out.println(testGetAsset + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testGetAsset_NullRequest Test failed: " + e);
+            fail(testGetAsset + nullRequest + testFailed + e);
         }
     }
 
     /**
      * Test of checkOutAssets method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testCheckOutAssets_NullRequest() {
-        System.out.println("testCheckOutAssets_NullRequest");
+        
         AssetSaveRequestListDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         AssetSaveResponseDTO expResult = null;
@@ -177,18 +143,19 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testCheckOutAssets_NullRequest Test Passed");
+            System.out.println(testCheckOutAssets + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testCheckOutAssets_NullRequest Test failed: " + e);
+            fail(testCheckOutAssets + nullRequest + testFailed + e);
         }
     }
 
     /**
      * Test of checkInAssets method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testCheckInAssets_NullRequest() {
-        System.out.println("testCheckInAssets_NullRequest");
+        
         AssetSaveRequestListDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         AssetSaveResponseDTO expResult = null;
@@ -196,18 +163,19 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testCheckInAssets_NullRequest Test Passed");
+            System.out.println(testCheckInAssets + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testCheckInAssets_NullRequest Test failed: " + e);
+            fail(testCheckInAssets + nullRequest + testFailed + e);
         }
     }
 
     /**
      * Test of getGtStatuses method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetGtStatuses_NullRequest() {
-        System.out.println("testGetGtStatuses_NullRequest");
+
         GtStatusRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         GtStatusResponseListDTO expResult = null;
@@ -215,18 +183,19 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testGetGtStatuses_NullRequest Test Passed");
+            System.out.println(testGetGtStatuses + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testGetGtStatuses_NullRequest Test failed: " + e);
+            fail(testGetGtStatuses + nullRequest + testFailed + e);
         }
     }
 
     /**
      * Test of getGtToolCriticalities method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetGtToolCriticalities_NullRequest() {
-        System.out.println("testGetGtToolCriticalities_NullRequest");
+        
         GtToolCriticalityRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         GtToolCriticalityResponseListDTO expResult = null;
@@ -234,18 +203,19 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testGetGtToolCriticalities_NullRequest Test Passed");
+            System.out.println(testGetGtToolCriticalities + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testGetGtToolCriticalities_NullRequest Test failed: " + e);
-        }        
+            fail(testGetGtToolCriticalities + nullRequest + testFailed + e);
+        }    
     }
 
     /**
      * Test of getStockRoomLocations method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetStockRoomLocations_NullRequest() {
-        System.out.println("testGetStockRoomLocations_NullRequest");
+        
         StockRoomLocationRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         StockRoomLocationResponseListDTO expResult = null;
@@ -253,18 +223,19 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testGetStockRoomLocations_NullRequest Test Passed");
+            System.out.println(testGetStockRoomLocations + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testGetStockRoomLocations_NullRequest Test failed: " + e);
-        } 
+            fail(testGetStockRoomLocations + nullRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of getWorkOrderOperations method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetWorkOrderOperations_NullRequest() {
-        System.out.println("testGetWorkOrderOperations_NullRequest");
+        
         WorkOrderOperationRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         WorkOrderOperationResponseListDTO expResult = null;
@@ -272,18 +243,19 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testGetWorkOrderOperations_NullRequest Test Passed");
+            System.out.println(testGetWorkOrderOperations + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testGetWorkOrderOperations_NullRequest Test failed: " + e);
-        } 
+            fail(testGetWorkOrderOperations + nullRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of updateAssetsUsageWO method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testUpdateAssetsUsageWO_NullRequest() {
-        System.out.println("testUpdateAssetsUsageWO_NullRequest");
+        
         AssetUsageSaveRequestListDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         AssetSaveResponseDTO expResult = null;
@@ -291,18 +263,19 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testUpdateAssetsUsageWO_NullRequest Test Passed");
+            System.out.println(testUpdateAssetsUsageWO + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testUpdateAssetsUsageWO_NullRequest Test failed: " + e);
-        } 
+            fail(testUpdateAssetsUsageWO + nullRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of getAssetUsageIpSns method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testGetAssetUsageIpSns_NullRequest() {
-        System.out.println("testGetAssetUsageIpSns_NullRequest");
+        
         AssetUsageIpSnRequestDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         AssetUsageIpSnResponseListDTO expResult = null;
@@ -310,18 +283,19 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testGetAssetUsageIpSns_NullRequest Test Passed");
+            System.out.println(testGetAssetUsageIpSns + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testGetAssetUsageIpSns_NullRequest Test failed: " + e);
-        } 
+            fail(testGetAssetUsageIpSns + nullRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of updateAssetsUsageIP method, of class AssetManagementController.
      */
+    //@Ignore
     @Test
     public void testUpdateAssetsUsageIP_NullRequest() {
-        System.out.println("testUpdateAssetsUsageIP_NullRequest");
+        
         AssetUsageSaveRequestListDTO req = null;
         AssetManagementController instance = new AssetManagementController();
         AssetSaveResponseDTO expResult = null;
@@ -329,10 +303,261 @@ public class AssetManagementControllerTest {
         
         try {
             assertEquals(expResult, result);
-            System.out.println("testUpdateAssetsUsageIP_NullRequest Test Passed");
+            System.out.println(testUpdateAssetsUsageIP + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail("testUpdateAssetsUsageIP_NullRequest Test failed: " + e);
+            fail(testUpdateAssetsUsageIP + nullRequest + testFailed + e);
         }
     }
-    
+
+    /**
+     * Test of getLocationCodes method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testGetLocationCodes_EmptyRequest() {
+
+        LocationCodeRequestDTO req = new LocationCodeRequestDTO();
+        AssetManagementController instance = new AssetManagementController();
+        LocationCodeResponseListDTO result = instance.getLocationCodes(req);
+
+        resultValue = result.getMessage();
+
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetLocationCodes + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetLocationCodes + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of updateLocations method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testUpdateLocations_EmptyRequest() {
+
+        AssetSaveRequestListDTO req = new AssetSaveRequestListDTO();
+        AssetManagementController instance = new AssetManagementController();
+        AssetSaveResponseDTO result = instance.updateLocations(req);
+
+        resultValue = result.getMessage();
+
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testUpdateLocations + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testUpdateLocations + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAsset method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAsset_EmptyRequest() {
+
+        AssetRequestDTO req = new AssetRequestDTO();
+        AssetManagementController instance = new AssetManagementController();
+        AssetResponseDTO result = instance.getAsset(req);
+        
+        resultValue = result.getMessage();
+        
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetAsset + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAsset + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of checkOutAssets method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testCheckOutAssets_EmptyRequest() {
+        
+        AssetSaveRequestListDTO req = new AssetSaveRequestListDTO();
+        AssetManagementController instance = new AssetManagementController();
+        AssetSaveResponseDTO result = instance.checkOutAssets(req);
+        
+        resultValue = result.getMessage();
+        
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testCheckOutAssets + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testCheckOutAssets + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of checkInAssets method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testCheckInAssets_EmptyRequest() {
+        
+        AssetSaveRequestListDTO req = new AssetSaveRequestListDTO();
+        AssetManagementController instance = new AssetManagementController();
+        AssetSaveResponseDTO result = instance.checkInAssets(req);
+        
+        resultValue = result.getMessage();
+        
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testCheckInAssets + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testCheckInAssets + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getGtStatuses method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testGetGtStatuses_EmptyRequest() {
+        
+        GtStatusRequestDTO req = new GtStatusRequestDTO();
+        AssetManagementController instance = new AssetManagementController();
+        GtStatusResponseListDTO result = instance.getGtStatuses(req);
+        
+        resultValue = result.getMessage();
+        
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetGtStatuses + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetGtStatuses + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getGtToolCriticalities method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testGetGtToolCriticalities_EmptyRequest() {
+        
+        GtToolCriticalityRequestDTO req = new GtToolCriticalityRequestDTO();
+        AssetManagementController instance = new AssetManagementController();
+        GtToolCriticalityResponseListDTO result = instance.getGtToolCriticalities(req);
+        
+        resultValue = result.getMessage();
+        
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetGtToolCriticalities + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetGtToolCriticalities + emptyRequest + testFailed + e);
+        }    
+    }
+
+    /**
+     * Test of getStockRoomLocations method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testGetStockRoomLocations_EmptyRequest() {
+        
+        StockRoomLocationRequestDTO req = new StockRoomLocationRequestDTO();
+        AssetManagementController instance = new AssetManagementController();
+        StockRoomLocationResponseListDTO result = instance.getStockRoomLocations(req);
+        
+        resultValue = result.getMessage();
+        
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetStockRoomLocations + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetStockRoomLocations + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getWorkOrderOperations method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testGetWorkOrderOperations_EmptyRequest() {
+        
+        WorkOrderOperationRequestDTO req = new WorkOrderOperationRequestDTO();
+        AssetManagementController instance = new AssetManagementController();
+        WorkOrderOperationResponseListDTO result = instance.getWorkOrderOperations(req);
+        
+        resultValue = result.getMessage();
+        
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetWorkOrderOperations + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetWorkOrderOperations + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of updateAssetsUsageWO method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testUpdateAssetsUsageWO_EmptyRequest() {
+        
+        AssetUsageSaveRequestListDTO req = new AssetUsageSaveRequestListDTO();
+        AssetManagementController instance = new AssetManagementController();
+        AssetSaveResponseDTO result = instance.updateAssetsUsageWO(req);
+        
+        resultValue = result.getMessage();
+        
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testUpdateAssetsUsageWO + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testUpdateAssetsUsageWO + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAssetUsageIpSns method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAssetUsageIpSns_EmptyRequest() {
+        
+        AssetUsageIpSnRequestDTO req = new AssetUsageIpSnRequestDTO();
+        AssetManagementController instance = new AssetManagementController();
+        AssetUsageIpSnResponseListDTO result = instance.getAssetUsageIpSns(req);
+        
+        resultValue = result.getMessage();
+        
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetAssetUsageIpSns + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAssetUsageIpSns + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of updateAssetsUsageIP method, of class AssetManagementController.
+     */
+    //@Ignore
+    @Test
+    public void testUpdateAssetsUsageIP_EmptyRequest() {
+        
+        AssetUsageSaveRequestListDTO req = new AssetUsageSaveRequestListDTO();
+        AssetManagementController instance = new AssetManagementController();
+        AssetSaveResponseDTO result = instance.updateAssetsUsageIP(req);
+        
+        resultValue = result.getMessage();
+        
+        try {
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testUpdateAssetsUsageIP + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testUpdateAssetsUsageIP + emptyRequest + testFailed + e);
+        }
+    }
 }

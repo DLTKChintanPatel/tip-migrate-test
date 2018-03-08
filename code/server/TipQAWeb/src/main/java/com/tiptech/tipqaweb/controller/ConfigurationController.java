@@ -80,6 +80,19 @@ public class ConfigurationController {
         }
         return response;
     }
+    @RequestMapping(value = "/configuration/capability/reactivate", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO ReactivateCapabilityCode(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.reactivateCapabilityCode(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/configuration/capability/delete", method = RequestMethod.PUT)
     public CodeUpdateResponseDTO deleteCapabilityCodeList(@RequestBody CodeUpdateRequestDTO req) {

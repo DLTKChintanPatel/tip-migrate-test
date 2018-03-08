@@ -16,6 +16,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -85,22 +86,24 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         return processCapability;
     }
 
-    public List<SrPCodeStatus> getCapabilityCodesList(List<String> businessUnitList){
+    public List<SrPCodeStatus> getCapabilityCodesList(List<String> businessUnitList, String rStatus){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPCodeStatus.class);
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if(StringUtils.isNotEmpty(rStatus) && rStatus.equals("A")){
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrPCodeStatus> capabilityCodes = cr.list();
         return capabilityCodes;
     }
     
-    public boolean isCapabilityCodeExists(String capabilityCode, List<String> businessUnitList){
+    public List<SrPCodeStatus> isCapabilityCodeExists(String capabilityCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPCodeStatus.class);
         cr.add(Restrictions.eq("statusCode", capabilityCode));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrPCodeStatus> capabilityCodes = cr.list();
-        return capabilityCodes.size()>0? true : false;
+        return capabilityCodes;
     }
     
     public boolean isCapabilityCodeUsed(String capabilityCode, List<String> businessUnitList){
@@ -187,11 +190,11 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         return processCapability;
     }
     
-    public SrPCodeStatus getCapabilityCode(String statusCode, List<String> businessUnitList){
+    public SrPCodeStatus getCapabilityCode(String statusCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPCodeStatus.class);
         cr.add(Restrictions.eq("statusCode", statusCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));        
         SrPCodeStatus capabilityCodes = (SrPCodeStatus) cr.uniqueResult();
         return capabilityCodes;
     }
