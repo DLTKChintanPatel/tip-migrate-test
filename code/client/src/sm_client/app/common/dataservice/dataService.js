@@ -1315,6 +1315,10 @@ class DataService {
         return this.doPut('configuration/capability/delete', params);
     }
 
+    reactivateCapability(params){
+        return this.doPut('configuration/capability/reactivate', params);
+    }
+
     getSupplierType(params){
         return this.doPut('configuration/supplierType/list', params);
     }
