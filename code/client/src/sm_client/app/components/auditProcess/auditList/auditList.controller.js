@@ -213,7 +213,6 @@ class AuditListController extends AuditProcessController {
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditListGenericName);
         this.gridConfig['onToolbarPreparing'] = (e) => {
             getToolBarConfig(e, this, this.gridContainer, this.auditListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
-            if ( !self.internalUser ) {
                 let mr = {
                     location: "after",
                     widget: "dxButton",
@@ -226,7 +225,7 @@ class AuditListController extends AuditProcessController {
                     }
                 };
                 e.toolbarOptions.items.push(mr);
-            }
+        
 
             let pivotbutton = {
                     location: "after",

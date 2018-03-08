@@ -12,6 +12,7 @@ import './nonconformance/nonconformance'
 import './sourceInspection/sourceInspection'
 import './processMonthlyResults/processMonthlyResults'
 import './supplierMaster/supplierMaster'
+import './shopFloorExecution/shopFloorExecution'
 import './supplierManagement/supplierManagement'
 import './woList/dataManager/dataManager'
 import './woList/chartWizard/chartWizard'
@@ -36,6 +37,7 @@ export default angular.module('app.components', [
     'ui.bootstrap',
     'dataManager',
     'chartWizard',
+    'app.shopfloorexecution',
      error.name
     ])
     .filter('startFrom', function () {

@@ -59,8 +59,8 @@
 <div class="modal" id="siSerial" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
-            <div class="modal-header" style="background-color:#3f4f62;">
-                <h5 class="modal-title text-center" style="color:white;">{{vm.vari[0].ADD_SERIAL_NUMBERS}}</h5>
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ADD_SERIAL_NUMBERS}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -127,9 +127,38 @@
             </div>
             <div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.initiateCrit()" data-dismiss="modal" ng-disabled="vm.isDisableCompleteButton()">{{vm.vari[0].COMPLETE}}</button>
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.initiateCrit()" data-dismiss="modal" ng-disabled="vm.invalidInput">{{vm.vari[0].COMPLETE}}</button>
                     <button type="button" class="btn-sm" ng-click="vm.cancleSI()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Warring Model-->
+<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Duplicate Serial model -->
+<div class="modal fade" id="infoMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.infoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.reinspectRecord()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width:55px;">{{vm.vari[0].CANCEL}}</div></button>
             </div>
         </div>
     </div>

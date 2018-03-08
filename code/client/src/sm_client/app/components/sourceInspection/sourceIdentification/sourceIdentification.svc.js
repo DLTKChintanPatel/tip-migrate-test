@@ -22,11 +22,10 @@ class sourceIdentificationService {
             "partRevision": params.riRecord.partRevision,
             "manufacturer":params.riRecord.manufacturer,
             "inspStatus": params.riRecord.inspStatus,
+            "reinspect": params.riRecord.reinspect,
             "lotQty": params.riRecord.lotQty,
             "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
-            //beginningSN
-            //endingSN
-            "serials": params.serials // ["AK2001"] //TODO Need to update
+            "serials": params.serials
 
         }
         return this.dataService.getInitiatedCritData(request).then(result => result.data);

@@ -78,12 +78,7 @@ class CaListController extends CorrectiveActionController {
                 paginate: false
             });
         } else {
-            var params;
-            if ( this.domain.query ) {
-                this.queryArg.autoLoad = false;
-                params = this.domain.query;
-                this.loadCAList(params);
-            }
+           this.refreshData();
         }
 
 
@@ -217,8 +212,21 @@ class CaListController extends CorrectiveActionController {
                 }
             });
         }        
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);                                                    
-        //gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);
+        gridConfig['onToolbarPreparing'] = (e) => {getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+            let mr = {
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    hint: self.vari[0].REFRESH,
+                    icon: "refresh",
+                    onClick: function (e) {
+                        self.refreshData();
+                    }
+                }
+            };
+            e.toolbarOptions.items.push(mr);            
+        }
         return gridConfig;   
     }
 
@@ -290,7 +298,15 @@ class CaListController extends CorrectiveActionController {
                 }
             });
     }
-
+    refreshData(){
+            var params;
+            if ( this.domain.query ) {
+                this.queryArg.autoLoad = false;
+                params = this.domain.query;
+                this.loadCAList(params);
+            }
+    }
+    
     //  loadCAListGrid() {
     //     this.caListGridData = this.caListService.getCAListData()
     //         .then(data => {

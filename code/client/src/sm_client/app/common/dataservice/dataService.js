@@ -1315,6 +1315,10 @@ class DataService {
         return this.doPut('configuration/capability/delete', params);
     }
 
+    reactivateCapability(params){
+        return this.doPut('configuration/capability/reactivate', params);
+    }
+
     getSupplierType(params){
         return this.doPut('configuration/supplierType/list', params);
     }
@@ -2285,6 +2289,12 @@ class DataService {
     getPoNumberList(params){
         return this.doPut('find/getPoNumberPerModule', params);
     }
+
+    getCustomerList(params){
+        return this.doPut('find/CustomerList', params);
+    }
+
+    //PwAdmins
 
     getNcPwAdmin(params){
         return this.doPut('nc/pwAdmin', params);
