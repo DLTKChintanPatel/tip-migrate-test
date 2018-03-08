@@ -3,6 +3,8 @@ import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import PivotGridController from '../../pivotGrid/pivotGrid.controller';
+import { bindChart } from '../../pivotGrid/pivotGrid.controller';
 
 class AuditListController extends AuditProcessController {
     constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
@@ -12,6 +14,7 @@ class AuditListController extends AuditProcessController {
         this.auditListGenericName = this.enums.AUDIT_LIST_GRID_GENERIC_NAME;
         this.gridInstance = null;
         this.gridConfig = null;
+        this.pivotGridConfig =  null;
         this.auditListService = auditListService;
         this.fromState = $stateParams.fromState;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -224,6 +227,19 @@ class AuditListController extends AuditProcessController {
                 };
                 e.toolbarOptions.items.push(mr);
             }
+
+            let pivotbutton = {
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        hint: self.vari[0].PIVOT_GRID,
+                        icon: "toolbox",
+                        onClick: function (e) {
+                            self.openPivot();
+                        }
+                    }
+            };
+            e.toolbarOptions.items.unshift(pivotbutton);
         }
 
        // this.gridConfig['filter'] = ['auditStatus', '!=', 'C'];
@@ -244,6 +260,7 @@ class AuditListController extends AuditProcessController {
                 this.domain.clearAndInitiate();
                 this.domain.setQuery(params);
                 this.auditListGridData = data.data.auditResponseDTO;
+                this.pivotGridConfig = this.setPivotGrid();
                 this.mapSource = new DevExpress.data.DataSource({
                     store: this.auditListGridData,
                     paginate: false
@@ -275,6 +292,24 @@ class AuditListController extends AuditProcessController {
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
+    }
+
+    setPivotGrid(){
+        let pivotConfig = new PivotGridController().getPivotGridDefaultConfig();
+        pivotConfig.gridConfig['dataSource'] = {
+            store: this.auditListGridData
+        };
+
+        return pivotConfig;
+    }
+
+    openPivot(){
+        
+        angular.element('#pivotGrid').modal('show');
+    }
+
+    closePivot(){
+        angular.element('#pivotGrid').modal('hide');
     }
 
 }

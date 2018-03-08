@@ -6,11 +6,12 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
+import PivotGrid from '../../pivotGrid/pivotGrid'
 import auditListComponent from './auditList.component';
 import auditListService from './auditList.svc';
 
 let auditList = angular.module('auditList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid','pivotgrid',
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
