@@ -724,7 +724,7 @@ class SmListController extends SupplierMasterController {
             changeDate: this.dateToFrmtDate(new Date()),
             certificationFlag: this.selectedCertFlag.value? this.selectedCertFlag.value : 'F',
             pnCertRevCode: this.clearExistingCertRev? null : (this.certRevCode ? this.certRevCode : null),
-            hostOrganization: this.hostOrganizationList.length == 1? this.hostOrganizationList[0].name : this.selectedHostOrganization.name
+            hostOrganization: this.hostOrganizationList.length == 1? this.hostOrganizationList[0].name : (this.selectedHostOrganization? this.selectedHostOrganization.name : "")
         }
         let isAlreadyExist = false;
         //check for duplicate partNumber/MfgPartNumber/BU/Host organization combination

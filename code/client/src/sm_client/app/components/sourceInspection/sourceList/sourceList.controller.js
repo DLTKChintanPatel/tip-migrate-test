@@ -203,22 +203,25 @@ class SourceListController extends SourceInspectionController {
                 $log.info('Received: ', data);
                 if (data.data.message) {
                     this.$state.go('error', { data: data.data.message });
-                }
-                this.siListGridData = data.data.siRecords;
-                this.riPwadmin = data.data.riPwadmin;
-                this.domain.setSIAuth(this.riPwadmin);
-                this.psPwadmin = data.data.psPwadmin;
-                this.domain.setPsPwadmin(this.psPwadmin);
-                if (this.siListGridData) {
-                    this.domain.setSIList(this.siListGridData);
-                }
-                this.siUserAuth = this.domain.getSIAuth();
-                this.mapSource = new DevExpress.data.DataSource({
-                    store: this.siListGridData,
-                    paginate: false
-                });
-                this.firstLoad = true;
-                $log.info('RESULTS: ', this.siListGridData, this.riPwadmin);
+                }else{
+                    this.siListGridData = data.data.siRecords;
+                    this.riPwadmin = data.data.riPwadmin;
+                    this.domain.setSIAuth(this.riPwadmin);
+                    this.psPwadmin = data.data.psPwadmin;
+                    this.domain.setPsPwadmin(this.psPwadmin);
+                    this.domain.setSiConfig(data.data.riSetup);
+                    if (this.siListGridData) {
+                        this.domain.setSIList(this.siListGridData);
+                    }
+                    this.siUserAuth = this.domain.getSIAuth();
+                    this.mapSource = new DevExpress.data.DataSource({
+                        store: this.siListGridData,
+                        paginate: false
+                    });
+                    this.firstLoad = true;
+                    $log.info('RESULTS: ', this.siListGridData, this.riPwadmin);
+
+                    }
             });
     }
 

@@ -166,7 +166,7 @@ class WoListController extends ComponentController {
                 }
             },
             series: [
-                { valueField: "deliveryRating", name: caption }
+                { valueField: fieldName, name: caption }
             ],
             title: chartTitle,
             legend: {

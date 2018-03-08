@@ -29,6 +29,12 @@ class GridController{
                 fileName: "DataFile",
                 allowExportSelectedData: true
             },
+            grouping: {
+                autoExpandAll: true,
+            },
+            groupPanel: {
+                visible: true
+            },
             headerFilter: {
                 visible: true,
                 allowSearch: true

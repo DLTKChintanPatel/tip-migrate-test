@@ -6,7 +6,7 @@ import SourceInspectionController from './sourceInspection.controller';
 //This controller is used by the sourceInspection directive.  It just passes the name to SourceInspectionController
 //Place any required functionality for SourceInspection state in SourceInspectionController, not here. 
 class SourceInspectionStateController extends SourceInspectionController{
-      constructor(dataService, sourceinspectiondomain, sourceinspectionservice, $state, $stateParams, $q, $scope, $timeout){
+      constructor(dataService, sourceinspectiondomain, $state, $stateParams, $q, $scope, $timeout, sourceinspectionservice){
         super('sourceInspection', dataService, sourceinspectiondomain, sourceinspectionservice, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.activate();
