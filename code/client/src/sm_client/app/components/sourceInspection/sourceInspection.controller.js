@@ -9,6 +9,7 @@ class SourceInspectionController extends ComponentController{
         super(name, dataService, $state, $q, $scope);
         this.domain = sourceinspectiondomain;   
         this.dataService = dataService;
+        this.sourceInspectionService = sourceinspectionservice;
         this.userData = this.dataService.getUser().getUserData();
         this.siscope = $scope;
         this.Scope = $scope.vm;
@@ -20,7 +21,6 @@ class SourceInspectionController extends ComponentController{
        // this.siInspection = siInspection;        
         this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
-        this.sourceInspectionService = sourceinspectionservice;
         if (!this.vari){
             this.initLanguage($timeout);
         }
@@ -106,7 +106,7 @@ class SourceInspectionController extends ComponentController{
         let params = {
             supplier: this.supplier
         }
-        this.siConfigData = this.sourceInspectionService.getSiConfigData(params)
+        this.sourceInspectionService.getSiConfigData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {

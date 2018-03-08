@@ -15,8 +15,9 @@ class SourceIdentificationController extends SourceInspectionController {
         this.fromState = $stateParams.fromState;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.siIdentificationData = this.domain.getDomainData();
+        this.siConfigData = this.domain.getSiConfig();
         this.recordIsViewOnly = false;
-        this.numberOfSn = 0;
+        this.invalidInput = true;
         this.defaultReadOnly();
         this.sourceIdentificationService = sourceIdentificationService;
         this.activate();
@@ -464,7 +465,10 @@ class SourceIdentificationController extends SourceInspectionController {
             "serialPattern": this.serialPattern,
             "startingSerial": this.startSerialNum,
             "endingSerial": this.endSerialNum,
-            "quantity": this.siRecord.lotQty
+            "quantity": this.siRecord.lotQty,
+            "moduleType": "SI",
+            "checkDupPnSn":this.siConfigData.checkDupPnSn,
+            "businessUnit": this.siRecord.businessUnit
         };
 
         this.dataService.getSerialNumberRange(params).then(data =>{
@@ -484,23 +488,36 @@ class SourceIdentificationController extends SourceInspectionController {
                     case 3:
                         this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
                         break;
+                    case 4:
+                    this.invalidSerialRange = false;
+                        if(this.siConfigData.checkDupPnSn == "M"){
+                            this.invalidInput = false;
+                            this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                            angular.element('#infoMess').modal('show');
+                        }
+                        if(this.siConfigData.checkDupPnSn == "P"){
+                            this.invalidInput = true;
+                            this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                            angular.element('#warningMess').modal('show');
+                        }
+                        break;
                     default:
                         this.invalidSerialRangeMessage = data.data.message;
                 }
 
             } else {
                 this.serialsList = data.data.serialNumbers;
-                this.numberOfSn = this.serialsList.length;
+                this.invalidInput = false;
             }
         });
     }
 
-    setCanInitiateRecord() {
-        this.canInitiateRecord = (this.siRecord.inspStatus == 'W') && (!this.recordIsViewOnly);
+    reinspectRecord(){
+        this.siIdentificationData.riRecord.reinspect = "T";
     }
 
-    isDisableCompleteButton() {
-        return (this.invalidInput || (this.numberOfSn <= 0));
+    setCanInitiateRecord() {
+        this.canInitiateRecord = (this.siRecord.inspStatus == 'W') && (!this.recordIsViewOnly);
     }
 }
 
