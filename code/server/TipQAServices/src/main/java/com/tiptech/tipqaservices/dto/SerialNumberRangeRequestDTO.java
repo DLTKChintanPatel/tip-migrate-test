@@ -9,7 +9,10 @@ public class SerialNumberRangeRequestDTO {
     private String endingSerial;
     private String serialPattern;
     private Integer quantity;
-
+    private String businessUnit;
+    private String moduleType;
+    private String checkDupPnSn;
+    
     public String getStartingSerial() {
         return startingSerial;
     }
@@ -41,4 +44,29 @@ public class SerialNumberRangeRequestDTO {
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
     }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getModuleType() {
+        return moduleType;
+    }
+
+    public void setModuleType(String moduleType) {
+        this.moduleType = moduleType;
+    }
+
+    public String getCheckDupPnSn() {
+        return checkDupPnSn;
+    }
+
+    public void setCheckDupPnSn(String checkDupPnSn) {
+        this.checkDupPnSn = checkDupPnSn;
+    }
+    
 }

@@ -29,4 +29,16 @@ public class AssetSaveRequestListDTO extends BaseDTO {
         return "AssetSaveRequestListDTO{" + "saveRequests=" + saveRequests + '}';
     }
     
+    @Override
+    public boolean validate() throws Exception {
+        boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getSaveRequests() == null) {
+            String message = "AssetSave request expects a value for the following : \nReceived the values :\nSave Request : " + getSaveRequests();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+        
+        return result;
+    }
+        
 }

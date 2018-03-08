@@ -255,8 +255,11 @@ public class SourceInspectionService {
         RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
         //Set PsPwadmin object for SI in response
         PsPwadmin psPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), PsPwadmin.class);
+        //get RiSetup 
+        RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
         response.setRiPwadmin(riPwadmin);
         response.setPsPwadmin(psPwadmin);
+        response.setRiSetup(riSetup);
         response.setSiRecords(siResults);
         return response;
     }
@@ -854,6 +857,7 @@ public class SourceInspectionService {
             siRecord.setStartedBy(siInitiateResponseDTO.getStartedBy());
             siRecord.setWhoModified(siInitiateResponseDTO.getWhoModified());
             siRecord.setIsAttachmentRevised("F");
+            siRecord.setReinspect(siInitiateResponseDTO.getReinspect());
             siRecord.setWhoModified(siInitiateResponseDTO.getLoginId());
             siRecord.setIsSerialized((siInitiateResponseDTO.getIsSerialized()!=null) ? siInitiateResponseDTO.getIsSerialized() : "F");
 
@@ -1183,7 +1187,11 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setWhoModified(siInitiateRequestDTO.getWhoModified());
             siInitiateResponseDTO.setrStatus("A");
             siInitiateResponseDTO.setAttachmentGrp(0L);
-            siInitiateResponseDTO.setReinspect("F");
+            if("T".equals(siInitiateRequestDTO.getReinspect())){
+                siInitiateResponseDTO.setReinspect(siInitiateRequestDTO.getReinspect());
+            }else{
+                siInitiateResponseDTO.setReinspect("F");
+            }
             siInitiateResponseDTO.setUsedInZ14Samp("F");
             siInitiateResponseDTO.setIsKeyDataModified("F");
             siInitiateResponseDTO.setCheckedOut("F");

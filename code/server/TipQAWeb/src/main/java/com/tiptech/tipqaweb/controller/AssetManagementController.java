@@ -71,7 +71,7 @@ public class AssetManagementController {
     public AssetSaveResponseDTO updateLocations(@RequestBody AssetSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = assetManagementService.updateAssetLocations(req);
             }
         } catch (Exception e) {
@@ -92,7 +92,7 @@ public class AssetManagementController {
     public AssetResponseDTO getAsset(@RequestBody AssetRequestDTO req) {
         AssetResponseDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = assetManagementService.getAsset(req);
             }
         } catch (Exception e) {
@@ -108,7 +108,7 @@ public class AssetManagementController {
     public AssetSaveResponseDTO checkOutAssets(@RequestBody AssetSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-            if (req != null) {
+            if (req != null  && req.validate()) {
                 response = assetManagementService.checkOutAssets(req);
             }
         } catch (Exception e) {
@@ -124,7 +124,7 @@ public class AssetManagementController {
     public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = assetManagementService.checkInAssets(req, null, null, null);
             }
         } catch (Exception e) {
@@ -140,7 +140,7 @@ public class AssetManagementController {
     public GtStatusResponseListDTO getGtStatuses(@RequestBody GtStatusRequestDTO req) {
         GtStatusResponseListDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = assetManagementService.getGtStatuses(req);
             }
         } catch (Exception e) {
@@ -156,7 +156,7 @@ public class AssetManagementController {
     public GtToolCriticalityResponseListDTO getGtToolCriticalities(@RequestBody GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = assetManagementService.getGtToolCriticalities(req);
             }
         } catch (Exception e) {
@@ -172,7 +172,7 @@ public class AssetManagementController {
     public StockRoomLocationResponseListDTO getStockRoomLocations(@RequestBody StockRoomLocationRequestDTO req) {
         StockRoomLocationResponseListDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = assetManagementService.getStockRoomLocations(req);
             }
         } catch (Exception e) {
@@ -188,7 +188,7 @@ public class AssetManagementController {
     public WorkOrderOperationResponseListDTO getWorkOrderOperations(@RequestBody WorkOrderOperationRequestDTO req) {
         WorkOrderOperationResponseListDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = assetManagementService.getWorkOrderOperations(req);
 
                 if (response.getMessageType().equals(MESSAGE_TYPE.ERROR) && !isNullorEmpty(response.getMessage())) {
@@ -211,7 +211,7 @@ public class AssetManagementController {
     public AssetSaveResponseDTO updateAssetsUsageWO(@RequestBody AssetUsageSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = assetManagementService.updateAssetUsageWOs(req);
             }
         } catch (Exception e) {
@@ -227,7 +227,7 @@ public class AssetManagementController {
     public AssetUsageIpSnResponseListDTO getAssetUsageIpSns(@RequestBody AssetUsageIpSnRequestDTO req) {
         AssetUsageIpSnResponseListDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = assetManagementService.getAssetUsageIpSns(req);
             }
         } catch (Exception e) {
@@ -247,7 +247,7 @@ public class AssetManagementController {
     public AssetSaveResponseDTO updateAssetsUsageIP(@RequestBody AssetUsageSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
         try {
-            if (req != null) {
+            if (req != null && req.validate()) {
                 response = assetManagementService.updateAssetUsageIPs(req);
             }
         } catch (Exception e) {

@@ -39,6 +39,8 @@ public class SupplierMonthlyResultService {
     @Autowired
     BusinessUnitService businessUnitService;
     
+    @Autowired
+    UserInfo userInfo;        
     
     public SupplierMonthlyResultResponseDTO getMonthlyResults(SupplierMonthlyResultRequestDTO request) throws CloneNotSupportedException {
         SupplierMonthlyResultResponseDTO response = new SupplierMonthlyResultResponseDTO();
@@ -81,19 +83,20 @@ public class SupplierMonthlyResultService {
         if ( supList.size() > 0 ) {
             supplier = supList.get(0);
         }
+        boolean manageBySiteCode = userInfo.isActivateSupplierBySiteCode();
         if (!StringHelper.isNullorEmpty(supplier) && !StringHelper.isNullorEmpty(request.getBusinessUnit())) {
             List<SupplierRating> monthlyResultBySupplier = 
-                    supplierRatingDAO.getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, request);
+                    supplierRatingDAO.getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, request, manageBySiteCode);
             logger.log(Level.DEBUG, "monthlyResultBySupplier size: " + monthlyResultBySupplier.size());
             response.setMonthlyResultBySupplier(monthlyResultBySupplier);
 
             List<SupplierRating> monthlyResultByPart = 
-                    supplierRatingDAO.getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER, request);
+                    supplierRatingDAO.getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER, request, manageBySiteCode);
             logger.log(Level.DEBUG, "monthlyResultByPart size: " + monthlyResultByPart.size());
             response.setMonthlyResultByPart(monthlyResultByPart);
         
             List<SupplierRating> monthlyResultByCommodity = 
-                    supplierRatingDAO.getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY, request);
+                    supplierRatingDAO.getSupplierRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY, request, manageBySiteCode);
             logger.log(Level.DEBUG, "monthlyResultByCommodity size: " + monthlyResultByCommodity.size());
             response.setMonthlyResultByCommodity(monthlyResultByCommodity);
         }
