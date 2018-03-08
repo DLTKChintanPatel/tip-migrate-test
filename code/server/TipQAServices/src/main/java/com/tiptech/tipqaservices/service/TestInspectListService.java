@@ -68,7 +68,7 @@ public class TestInspectListService {
         return response;
     }
         
-    private boolean doesUserHaveSkillLevel(TestInspectListRequestDTO req) {
+    public boolean doesUserHaveSkillLevel(TestInspectListRequestDTO req) {
         boolean userHasSkills = true;
         List<GOperationToSkill> gOperationToSkillList = testInspectListDAO.getGOperationToSkillList(req.getOperationCode(), req.getBusinessUnit(), req.getMasterBusinessUnit());
         if (gOperationToSkillList != null && !gOperationToSkillList.isEmpty()) {

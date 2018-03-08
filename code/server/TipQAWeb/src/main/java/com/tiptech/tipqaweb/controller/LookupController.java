@@ -5,10 +5,10 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
@@ -21,7 +21,6 @@ import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.CustomerListResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
@@ -36,6 +35,7 @@ import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
 import static com.tiptech.tipqaweb.controller.CommonServerCallsController.logger;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -125,13 +125,13 @@ public class LookupController {
     }
     
     @RequestMapping(value = "/find/CustomerList", method = RequestMethod.PUT)
-    public CustomerListResponseDTO findCustomerList(@RequestBody CustomerListRequestDTO req) {
-        CustomerListResponseDTO response = null;
+    public FindFormCustomerListResponseDTO findCustomerList(@RequestBody FindFormCustomerRequestDTO req) {
+        FindFormCustomerListResponseDTO response = null;
         try {
-             response = lookupService.getCustomerList(req);
+            response = lookupService.getCustomerList(req);
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new CustomerListResponseDTO();
+            response = new FindFormCustomerListResponseDTO();
             response.setMessage("Exception Occured: " + e.getMessage());
         }
         return response;

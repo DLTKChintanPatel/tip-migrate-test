@@ -16,12 +16,14 @@ import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.UserChangePasswordResponseDTO;
 import com.tiptech.tipqaservices.dto.UserModuleSkillsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserModuleSkillsResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
 import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
@@ -551,6 +553,20 @@ public class LoginController {
     public List getDataForDashboardQuery(@RequestBody SQMDashboardQueryGetDataDTO reqDTO){
         return userService.getDataForDashboardQuery(reqDTO);
     }*/
+    
+    @RequestMapping(value = "/validateUserSkillLevelForOperation", method = RequestMethod.PUT)
+    public ValidateUserSkillsResponseDTO ifUserHasValidSkillLevelForOperation(@RequestBody TestInspectListRequestDTO request) {
+        try {
+            ValidateUserSkillsResponseDTO resp = userService.ifUserHasSkills(request);
+            return resp;
+        } catch (Exception e) {
+            System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
+            ValidateUserSkillsResponseDTO response = new ValidateUserSkillsResponseDTO();
+            response.setMessage("Service failed due to unexpected exception.");
+            return response;
+        }
+    }
 }
 
 

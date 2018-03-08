@@ -9,9 +9,11 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.List;
@@ -31,6 +33,12 @@ public class WorkOrderService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;    
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;   
+    
+    @Autowired
+    private UserInfo userInfo;  
     
     final static Logger logger = LogManager.getLogger(WorkOrderService.class);
     
@@ -55,4 +63,12 @@ public class WorkOrderService {
         }
         return response;
     }    
+    
+    public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request){
+        WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        response = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList);
+        return response;
+        
+    }
 }

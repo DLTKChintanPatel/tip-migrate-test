@@ -5,9 +5,11 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
@@ -92,5 +94,19 @@ public class WorkOrderController {
          }
 
          return woSerialsAndStatusResponseDTO;
+     }
+     
+    @RequestMapping(value = "/getWorkOrderOperationsList", method = RequestMethod.PUT)
+     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(@RequestBody WorkOrderOperationRequestDTO request){
+         WorkOrderOperationsListResponseDTO response = null;
+         try{
+             response = workOrderService.getWorkOrderOperationsList(request);
+         }catch(Throwable th){
+             response = new WorkOrderOperationsListResponseDTO();
+             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+             logger.error(th.getMessage(), th);
+             response.setMessage("Exception Occured: " + th.getMessage()); 
+         }
+         return response;
      }
 }

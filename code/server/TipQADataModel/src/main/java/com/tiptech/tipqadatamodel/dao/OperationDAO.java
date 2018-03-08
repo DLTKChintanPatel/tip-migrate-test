@@ -26,5 +26,5 @@ public class OperationDAO extends BaseDAO {
 
         return (GOperation) cr.uniqueResult();
     }
-    
+   
 }
