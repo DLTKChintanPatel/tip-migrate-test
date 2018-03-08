@@ -967,6 +967,8 @@ FAIL = Fail
 INSTRUCTIONS = Instructions
 DATE_SCHEDULING = Inspection Due Date
 NON_SERIALIZED_WARN_MSG = The Traceability Method being used requires Serial Numbers for the lot quantity.\n Do you wish to continue?
+DUPLICATE_SERIAL_P = A duplicate Serial Number already exists in the database. Please re-enter.
+DUPLICATE_SERIAL_M = A duplicate Part Number / Serial Number Combination exists on another source inspection. Do you wish to mark this source inspection as a reinspection? 
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers

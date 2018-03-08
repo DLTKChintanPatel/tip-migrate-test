@@ -1,13 +1,18 @@
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
+import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
@@ -16,6 +21,10 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "SerialNumberRangeService")
 public class SerialNumberRangeService {
+    
+    @Autowired
+    private RiSerialsDAO riSerialsDAO;
+    
     private boolean isSuccessful;
     private String errMessage;
     private Integer messageCode;
@@ -39,7 +48,9 @@ public class SerialNumberRangeService {
                 serials = getSerialWithPattern(requestDTO.getSerialPattern(), requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity());
             }
         }
-
+        if(!"N".equals(requestDTO.getCheckDupPnSn())){  
+            validateDuplicateSerial(serials, requestDTO);
+        }
         if (isSuccessful) {
             responseDTO.setSerialNumbers(serials);
         } else {
@@ -298,6 +309,26 @@ public class SerialNumberRangeService {
             }
             return String.valueOf(cars);
         }
+    }
+    
+    private void validateDuplicateSerial(List<String> serials, SerialNumberRangeRequestDTO requestDTO){
+        
+        boolean isContains;
+        Set<String> newSerials = new HashSet<>(serials);
+        
+        if("SI".equals(requestDTO.getModuleType())){
+            List<RiSerial> riSerials= riSerialsDAO.getRiSerialsByBU(requestDTO.getBusinessUnit());
+            for(int i=0; i< riSerials.size(); i++ ){
+                isContains = newSerials.contains(riSerials.get(i).getRiSerialSn());
+                if(isContains){
+                    isSuccessful = false;
+                    messageCode = 4;
+                    errMessage = "Duplicate serial number.";
+                    return;
+                }
+            }
+        }
+
     }
 
 }

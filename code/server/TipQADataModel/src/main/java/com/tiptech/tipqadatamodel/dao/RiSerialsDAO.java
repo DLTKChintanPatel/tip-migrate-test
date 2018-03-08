@@ -2,9 +2,13 @@ package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.RiSerial;
+import java.util.ArrayList;
+import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,6 +40,18 @@ public class RiSerialsDAO extends BaseDAO {
             Exception exception = new Exception(e);
             throw exception;
         }
+    }
+    
+    public  List<RiSerial> getRiSerialsByBU(String businessUnit){
+      List<RiSerial> riSerials = new ArrayList<>();
+      if (businessUnit != null) {
+      Session session = sessionFactory.getCurrentSession();
+      Criteria cr = session.createCriteria(RiSerial.class);
+      cr.add(Restrictions.eq("businessUnit", businessUnit));
+      cr.add(Restrictions.eq("RStatus", "A"));
+      riSerials = (List<RiSerial>)cr.list();
+     } 
+      return riSerials;
     }
     
     
