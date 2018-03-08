@@ -197,7 +197,13 @@ public class SupplierPerformanceService {
         suppliers.addAll(supplierPerformanceQualitativeDAO.getSuppliersForQualitativeRating(
                 request, calcType, businessUnitMBUList));
         
-        List<SpSupplierSearch> distinctSuppliers = suppliers.stream().filter(distinctByKey(s -> s.toString())).collect(Collectors.toList());
+        List<SpSupplierSearch> nonNullSuppliers = new ArrayList<>();
+        for(SpSupplierSearch distinctSupplier : suppliers){
+            if(!StringHelper.isNullorEmpty(distinctSupplier.getSupplier())){
+                nonNullSuppliers.add(distinctSupplier);
+            }
+        }
+        List<SpSupplierSearch> distinctSuppliers = nonNullSuppliers.stream().filter(distinctByKey(s -> s.toString())).collect(Collectors.toList());
 
         return distinctSuppliers;
     }
@@ -235,7 +241,7 @@ public class SupplierPerformanceService {
         Date endDateOfMonth   = DateUtils.getLastDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
         
         List<SpSupplierSearch> suppliers = getSupplierCollection(request, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-        
+        boolean doNotCalculateRating = request.isDoNotCalculateRating();
         if (!Objects.isNull(suppliers)) {
             Boolean firstResultPopulated = false; 
             
@@ -270,7 +276,7 @@ public class SupplierPerformanceService {
                 riDeliveries = supplierPerformanceReceivingService.executeRIDeliveryRating(
                         spSupplierSearch, request, srSetup, spSupplierRatingResult, 
                         srDeliveries, childBusinessUnitList, businessUnitMBUList,
-                        startDateOfMonth, endDateOfMonth);
+                        startDateOfMonth, endDateOfMonth, doNotCalculateRating);
 
                 riQualities = supplierPerformanceRIQualityService.executeRIQualityRating(
                         spSupplierSearch, srSetup, spSupplierRatingResult, 
@@ -296,13 +302,12 @@ public class SupplierPerformanceService {
                 blendRates = supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
                         request, srSetup, spSupplierRatingResult, false, "");
 
-
-                saveVendorRating(spSupplierSearch, request, spSupplierRatingResult, srSetup, null);
-
+                saveVendorRating(spSupplierSearch, request, spSupplierRatingResult, srSetup, null, doNotCalculateRating);
+                
                 /* Qualitative rating can't be updated once insetred */
                 if (!spSupplierSearch.isRatingExists() && !isNull(qualitativeRecords) 
                         && !isNull(spSupplierRatingResult.getBaseVendorRate())
-                        && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber())) {
+                        && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber()) && !doNotCalculateRating) {
                     saveVendorRateQic(qualitativeRecords);                        
                 }
                 /* Supplier Rating end*/
@@ -344,7 +349,7 @@ public class SupplierPerformanceService {
                             supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
                                     request, srSetup, spSiteRatingResult, true, supplierSite.getSiteCode());
 
-                            saveVendorRating(spSupplierSearch, request, spSiteRatingResult, srSetup, supplierSite.getSiteCode());
+                            saveVendorRating(spSupplierSearch, request, spSiteRatingResult, srSetup, supplierSite.getSiteCode(), doNotCalculateRating);
                         }    
                     }
                 }    
@@ -459,15 +464,16 @@ public class SupplierPerformanceService {
     
     private void saveVendorRating(SpSupplierSearch spSupplierSearch, 
             SupplierPerformanceRequestDTO request, SpRatingResult spRatingResult,
-            SrSetup srSetup, String siteCode) throws Exception {
+            SrSetup srSetup, String siteCode, boolean doNotCalculateRating) throws Exception {
 
         //carryOverPriorMonthRating(spSupplierSearch, request, spRatingResult, siteCode);
         
         populateBaseVendorRate(spSupplierSearch, request, spRatingResult, srSetup, siteCode);
         popualateVendorRateActivity(spSupplierSearch, spRatingResult, siteCode);
         populateVendorRateQm(spSupplierSearch, spRatingResult, siteCode);
-        
-        supplierPerformanceDAO.saveVendorRating(spSupplierSearch, spRatingResult);
+        if(!doNotCalculateRating){
+            supplierPerformanceDAO.saveVendorRating(spSupplierSearch, spRatingResult);
+        }
     }
     
     private void populateBaseVendorRate(SpSupplierSearch spSupplierSearch, 

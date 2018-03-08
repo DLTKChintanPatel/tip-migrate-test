@@ -190,7 +190,7 @@ public class SupplierPerformanceReceivingService {
     private List<SupplierRIDelivery> calculateReceivingDelivery(SpSupplierSearch spSupplierSearch,
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult,
             List<SrDelivery> srDeliveries, List<String> childBusinessUnitList, 
-            List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth, boolean doNotCalculateRating) throws Exception {
 
         
         SpRIDelivery riDeliveryRating = spSupplierRatingResult.getRiDelivery();
@@ -207,73 +207,74 @@ public class SupplierPerformanceReceivingService {
         
         String prevReceiverNum = "";
         if (!Objects.isNull(resultList) && !resultList.isEmpty()) {
-
-            for (SupplierRIDelivery dto : resultList) {
-                SrDelivery delivery = new SrDelivery();
                 
-                if (!prevReceiverNum.equals(dto.getReceiverNum())) {
-                    srDeliveryDAO.deleteSrDelivery(dto.getReceiverNum(), dto.getBusinessUnit());
-                }
-                
-//                String excludedProperties = null;
-//                if (!request.getIncludeSiteLevelRating()) {
-//                    excludedProperties = "siteCode";
-//                }
-                BeanUtils.copyProperties(dto, delivery /*, excludedProperties*/);
+                for (SupplierRIDelivery dto : resultList) {
+                    SrDelivery delivery = new SrDelivery();
 
-                delivery.setSrCategory(srSetup.getSrCategory());
-                delivery.setSrCategoryRev(srSetup.getSrCategoryRev());
-
-                Date dateDeadline = null;
-                if (srSetup.getUseRecDateMRP().equals("T")) {
-                    dateDeadline = dto.getDueDate();
-                }
-                else if (srSetup.getUseRecDatePromised().equals("T")) {
-                    dateDeadline = dto.getDateOrgPromised();
-                }
-                else if (srSetup.getUseRecDateScheduled().equals("T")) {
-                    dateDeadline = dto.getScheduleDate();
-                }
-
-                if (Objects.isNull(dateDeadline) && srSetup.getNullDateOntime().equals("T")) {  //treat null date on-time
-                    dateDeadline = dto.getDateRec();
-                }
-
-                if ((dto.getDateRec().compareTo(startDateOfMonth) >= 0) && (dto.getDateRec().before(endDateOfMonth))) {
-                    BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(delivery,
-                            srBaseScales, dateDeadline, dto.getDateRec(), srSetup.getBusinessUnit(), 
-                            srSetup.getSrCategory(), srSetup.getWinOrScaleDel(), srSetup.getEarlyShipDays(), 
-                            srSetup.getLateShipDays());
-                    
-                    delivery.setRatingFactor(scaleFactor);
-
-                    // if daysEarlyLate = 0 then no late or early
-                    if (delivery.getDaysLate().compareTo(BigDecimal.ZERO) > 0) {
-                        delivery.setQtyLate(dto.getSrLotQty().multiply(scaleFactor));
-                        delivery.setLotLate(scaleFactor);  //1*RatingFactor
-                    }
-                    else {
-                        delivery.setQtyLate(BigDecimal.ZERO);
-                        delivery.setLotLate(BigDecimal.ZERO);
+                    if (!prevReceiverNum.equals(dto.getReceiverNum()) && !doNotCalculateRating) {
+                        srDeliveryDAO.deleteSrDelivery(dto.getReceiverNum(), dto.getBusinessUnit());
                     }
 
-                    if (delivery.getDaysEarly().compareTo(BigDecimal.ZERO) > 0) {
-                        delivery.setQtyEarly(dto.getSrLotQty().multiply(scaleFactor));
-                        delivery.setLotEarly(scaleFactor);  //1*RatingFactor
+    //                String excludedProperties = null;
+    //                if (!request.getIncludeSiteLevelRating()) {
+    //                    excludedProperties = "siteCode";
+    //                }
+                    BeanUtils.copyProperties(dto, delivery /*, excludedProperties*/);
+
+                    delivery.setSrCategory(srSetup.getSrCategory());
+                    delivery.setSrCategoryRev(srSetup.getSrCategoryRev());
+
+                    Date dateDeadline = null;
+                    if (srSetup.getUseRecDateMRP().equals("T")) {
+                        dateDeadline = dto.getDueDate();
                     }
-                    else {
-                        delivery.setQtyEarly(BigDecimal.ZERO);
-                        delivery.setLotEarly(BigDecimal.ZERO);
+                    else if (srSetup.getUseRecDatePromised().equals("T")) {
+                        dateDeadline = dto.getDateOrgPromised();
+                    }
+                    else if (srSetup.getUseRecDateScheduled().equals("T")) {
+                        dateDeadline = dto.getScheduleDate();
                     }
 
-                    //populate SR_DELIVERY based on return value.
-                    srDeliveryDAO.saveSrDelivery(delivery);
+                    if (Objects.isNull(dateDeadline) && srSetup.getNullDateOntime().equals("T")) {  //treat null date on-time
+                        dateDeadline = dto.getDateRec();
+                    }
 
-                    srDeliveries.add(delivery);
-                }
-                prevReceiverNum = dto.getReceiverNum();
-                //copy result back to the DTO to send back to UI
-                BeanUtils.copyProperties(delivery, dto);
+                    if ((dto.getDateRec().compareTo(startDateOfMonth) >= 0) && (dto.getDateRec().before(endDateOfMonth))) {
+                        BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(delivery,
+                                srBaseScales, dateDeadline, dto.getDateRec(), srSetup.getBusinessUnit(), 
+                                srSetup.getSrCategory(), srSetup.getWinOrScaleDel(), srSetup.getEarlyShipDays(), 
+                                srSetup.getLateShipDays());
+
+                        delivery.setRatingFactor(scaleFactor);
+
+                        // if daysEarlyLate = 0 then no late or early
+                        if (delivery.getDaysLate().compareTo(BigDecimal.ZERO) > 0) {
+                            delivery.setQtyLate(dto.getSrLotQty().multiply(scaleFactor));
+                            delivery.setLotLate(scaleFactor);  //1*RatingFactor
+                        }
+                        else {
+                            delivery.setQtyLate(BigDecimal.ZERO);
+                            delivery.setLotLate(BigDecimal.ZERO);
+                        }
+
+                        if (delivery.getDaysEarly().compareTo(BigDecimal.ZERO) > 0) {
+                            delivery.setQtyEarly(dto.getSrLotQty().multiply(scaleFactor));
+                            delivery.setLotEarly(scaleFactor);  //1*RatingFactor
+                        }
+                        else {
+                            delivery.setQtyEarly(BigDecimal.ZERO);
+                            delivery.setLotEarly(BigDecimal.ZERO);
+                        }
+
+                        //populate SR_DELIVERY based on return value.
+                        if(!doNotCalculateRating){
+                            srDeliveryDAO.saveSrDelivery(delivery);
+                        }
+                        srDeliveries.add(delivery);
+                    }
+                    prevReceiverNum = dto.getReceiverNum();
+                    //copy result back to the DTO to send back to UI
+                    BeanUtils.copyProperties(delivery, dto);
             }
 
             calculateRIDeliveryResult(srSetup, riDeliveryRating, srDeliveries, resultList);
@@ -312,12 +313,12 @@ public class SupplierPerformanceReceivingService {
     public List<SupplierRIDelivery> executeRIDeliveryRating(SpSupplierSearch spSupplierSearch, 
             SupplierPerformanceRequestDTO request, SrSetup srSetup, SpRatingResult spSupplierRatingResult, 
             List<SrDelivery> srDeliveries, List<String> childBusinessUnitList, List<String> businessUnitMBUList,
-            Date startDateOfMonth, Date endDateOfMonth) throws Exception {
+            Date startDateOfMonth, Date endDateOfMonth, boolean doNotCalculateRating) throws Exception {
                 
         List<SupplierRIDelivery> riDeliveries = calculateReceivingDelivery(
                 spSupplierSearch, request, srSetup, spSupplierRatingResult, 
                 srDeliveries, childBusinessUnitList, businessUnitMBUList,
-                startDateOfMonth, endDateOfMonth);
+                startDateOfMonth, endDateOfMonth, doNotCalculateRating);
 
         return riDeliveries;
     }
