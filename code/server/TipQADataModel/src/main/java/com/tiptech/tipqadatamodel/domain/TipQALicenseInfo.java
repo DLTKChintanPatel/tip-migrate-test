@@ -317,12 +317,12 @@ public class TipQALicenseInfo {
     
     @JsonIgnore
     public boolean hasSFSSeatsLicense() {
-        return this.qaLicense.sFSSeats;
+        return (this.qaLicense.sFSSeats > 0);
     }   
     
     @JsonIgnore
     public boolean hasSQMSeatsLicense() {
-        return this.qaLicense.sQMSeats;
+        return (this.qaLicense.sQMSeats > 0);
     }  
     
     @JsonIgnore

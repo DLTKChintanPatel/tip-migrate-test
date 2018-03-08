@@ -485,7 +485,7 @@ public class UserService {
     }
    
     //mob: Added logout to remove GAudit for a loginId
-    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String moduleId) throws Exception {
+    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String applicationId) throws Exception {
         if(Objects.isNull(userLoginRequestDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
         }
@@ -531,9 +531,14 @@ public class UserService {
         licenseRequestDTO.setBusinessUnit(businessUnitName);
 //ToDo: Need to set ModuleId from userInfo once we add it
         if (!Objects.isNull(userInfo)) {
-            licenseRequestDTO.setModuleId(userInfo.getApplicationId().toString());
+            licenseRequestDTO.setIsSupplierRestricted(userInfo.getSuppliers() != null);
+            if (userInfo.getApplicationId() == EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED) {
+                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+            } else {
+                licenseRequestDTO.setModuleId(userInfo.getApplicationId().toString());        
+            }
         } else {
-            licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
+            licenseRequestDTO.setModuleId(applicationId);
         }
 //         licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString());  		
         licenseRequestDTO.setIsLogout(true);

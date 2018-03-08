@@ -37,7 +37,7 @@ import org.apache.logging.log4j.Logger;
 public class LicenseService {
     
     /** TODO!!! temporary hard code the version until it's coming from a manifest or some sort. */
-    public static final String TARGET_TIPQA_VERSION = "7.10.1"; 
+    public static final String TARGET_TIPQA_VERSION = "7.10.3"; 
     
     final static Logger logger = LogManager.getLogger(LicenseService.class);    
     
@@ -92,6 +92,11 @@ public class LicenseService {
         //UserAlreadyLoggedIn
         licenseInfo.setUserAlreadyLoggedIn(licenseDAO.getUserAlreadyLoggedIn(loginId, client, moduleId));
 
+        // SQM internal license enhancement
+        if (moduleId.equals(EnumTypes.APPLICATION_ID.SQM.toString())) {
+            licenseInfo.qaLicense.modSeats = licenseInfo.qaLicense.sQMInternal;
+        }
+        
         //6. User Count Exceeded
         licenseInfo.setUserCount(licenseDAO.getUserCount(moduleIdFrom));
         if (licenseInfo.isUserCountExceeded()) {  //Error
@@ -132,7 +137,7 @@ public class LicenseService {
         LicenseResponseDTO licenseResponseDTO = new LicenseResponseDTO();
         String client = licenseRequestDTO.getClient();
         String moduleId = licenseRequestDTO.getModuleId();
-        String moduleIdFrom = licenseRequestDTO.getModuleId();
+        String moduleIdFrom = licenseRequestDTO.getModuleId();        
         String loginId = licenseRequestDTO.getLoginId();
         String businessUnit = licenseRequestDTO.getBusinessUnit();
         String qaVersion = TARGET_TIPQA_VERSION;  //licenseRequestDTO.getQaVersion();
@@ -141,6 +146,12 @@ public class LicenseService {
         TipQALicenseInfo licenseInfo = licenseDAO.getLicense(businessUnit, qaVersion, isVersionAbove77, absoluteContextPath);
 
         String resp;
+
+        // SQM_SUPPLIERS are licensed differently, so need to be stored in G_AUDIT 
+        // uniquely so they don't get counted as active users.
+        if (moduleId == EnumTypes.APPLICATION_ID.SQM.toString() && licenseRequestDTO.getIsSupplierRestricted()) {
+            moduleId = EnumTypes.APPLICATION_ID.SQM_SUPPLIER.toString(); 
+        }
         
         //Before removing GAudit, verify License Validity by checking for matching Version and CompanyId. 
         // Also verify Modbit for pre-7.8 version since there is no encryption
