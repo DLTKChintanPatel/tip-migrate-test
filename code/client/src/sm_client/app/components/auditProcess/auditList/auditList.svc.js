@@ -41,7 +41,7 @@ class AuditListService {
             {
                 alignment: 'center',
                 dataField: 'scheduledDate',
-                caption: lang.DATE_AUDIT_DUE // 'Date Audit Due'
+                caption: lang.DATE_OF_NEXT_AUDIT // 'Date Audit Due'
             }, 
             {
                 alignment: 'center',

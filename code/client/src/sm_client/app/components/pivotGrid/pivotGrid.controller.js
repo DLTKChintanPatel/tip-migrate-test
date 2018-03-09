@@ -44,7 +44,7 @@ class PivotGridController{
                     horizontalAlignment: 'left',
                     border: { visible: true }
                 },
-                title:"Grid Chart",
+                title:"",
             } 
 
         }
