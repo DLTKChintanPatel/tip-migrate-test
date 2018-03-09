@@ -1,0 +1,87 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaservices.dto.SFQueryDeleteMachineRequestDTO;
+import com.tiptech.tipqaservices.dto.SFQueryDeleteMachineResponseDTO;
+import com.tiptech.tipqaservices.dto.SFQueryDeleteUserRequestDTO;
+import com.tiptech.tipqaservices.dto.SFQueryDeleteUserResponseDTO;
+import com.tiptech.tipqaservices.dto.SFQueryGetSavedRequestDTO;
+import com.tiptech.tipqaservices.dto.SFQueryGetSavedResponseDTO;
+import com.tiptech.tipqaservices.dto.SFQuerySaveMachineRequestDTO;
+import com.tiptech.tipqaservices.dto.SFQuerySaveMachineResponseDTO;
+import com.tiptech.tipqaservices.dto.SFQuerySaveUserRequestDTO;
+import com.tiptech.tipqaservices.dto.SFQuerySaveUserResponseDTO;
+import com.tiptech.tipqaservices.dto.SFQuerySetupRequestDTO;
+import com.tiptech.tipqaservices.dto.SFQuerySetupResponseDTO;
+import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaservices.service.SFEQueryService;
+import javax.servlet.http.HttpServletRequest;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
+/**
+ *
+ * @author Paul
+ */
+public class SFEQueryController {
+
+    final static Logger logger = LogManager.getLogger( SFEQueryController.class );
+
+    @Autowired
+    private SFEQueryService sfeQueryService;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    @RequestMapping( value = "sfquery/getSetup", method = RequestMethod.PUT )
+    public SFQuerySetupResponseDTO getSetup ( SFQuerySetupRequestDTO req, HttpServletRequest request ) {
+        String remoteHost = request.getRemoteHost();
+        SFQuerySetupResponseDTO response = sfeQueryService.getSetup( remoteHost, req );
+        return response;
+    }
+
+    @RequestMapping( value = "sfquery/saveUserQuery", method = RequestMethod.PUT )
+    public SFQuerySaveUserResponseDTO saveUserQuery ( SFQuerySaveUserRequestDTO req ) {
+        SFQuerySaveUserResponseDTO response;
+        response = sfeQueryService.saveUserQuery( req );
+        return response;
+    }
+
+    @RequestMapping( value = "sfquery/deleteUserQuery", method = RequestMethod.PUT )
+    public SFQueryDeleteUserResponseDTO deleteUserQuery ( SFQueryDeleteUserRequestDTO req ) {
+        SFQueryDeleteUserResponseDTO response;
+        response = sfeQueryService.deleteUserQuery( req );
+        return response;
+    }
+
+    @RequestMapping( value = "sfquery/saveMachineQuery", method = RequestMethod.PUT )
+    public SFQuerySaveMachineResponseDTO saveMachineQuery ( SFQuerySaveMachineRequestDTO req, HttpServletRequest request ) {
+        String machineName = request.getRemoteHost();
+        SFQuerySaveMachineResponseDTO response;
+        response = sfeQueryService.saveMachineQuery( machineName, req );
+        return response;
+    }
+
+    @RequestMapping( value = "sfquery/deleteMachineQuery", method = RequestMethod.PUT )
+    public SFQueryDeleteMachineResponseDTO deleteMachineQuery ( SFQueryDeleteMachineRequestDTO req, HttpServletRequest request ) {
+        String machineName = request.getRemoteHost();
+        SFQueryDeleteMachineResponseDTO response;
+        response = sfeQueryService.deleteMachineQuery( machineName, req );
+        return response;
+    }
+
+    @RequestMapping( value = "sfquery/getSavedQueries", method = RequestMethod.PUT )
+    public SFQueryGetSavedResponseDTO getSavedQueries ( SFQueryGetSavedRequestDTO req, HttpServletRequest request ) {
+        String machineName = request.getRemoteHost();
+        SFQueryGetSavedResponseDTO response;
+        response = sfeQueryService.getSavedQueries( machineName, req );
+        return response;
+    }
+}
