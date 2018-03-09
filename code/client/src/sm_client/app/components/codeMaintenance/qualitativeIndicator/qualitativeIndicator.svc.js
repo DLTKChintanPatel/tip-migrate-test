@@ -19,6 +19,10 @@ class QualitativeIndicatorService
       return this.dataService.updateQICCode(request).then(result => result.data);
   }
 
+  reactivateQICCode(request){
+      return this.dataService.reactivateQICCode(request).then(result =>result.data);
+  }
+
   deleteQICCodes(request) {
       return this.dataService.deleteQICCodes(request).then(result => result.data);
   }

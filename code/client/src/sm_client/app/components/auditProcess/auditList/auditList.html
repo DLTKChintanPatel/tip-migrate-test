@@ -43,26 +43,11 @@
 </div>
 
 <!-- Pivot Grid Modal -->
-<div class="modal fade" id="pivotGrid" tabindex="-1" role="dialog" data-backdrop="static"  style="max-height: 1000px;">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class='col-xs-12'>
-                        <tippivotgrid 
-                        pivotgridcontainer="vm.pivotGridContainer" 
-                        pivotgridconfig="vm.pivotGridConfig.gridConfig" 
-                        pivotchartconfig="vm.pivotGridConfig.chartConfig"
-                        lang= "vm.vari[0]"
-                        pagescope= "vm"></tippivotgrid>     
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<tippivotgrid 
+    pivotgridcontainer="vm.pivotGridContainer" 
+    pivotgridconfig="vm.pivotGridConfig.gridConfig" 
+    pivotchartconfig="vm.pivotGridConfig.chartConfig"
+    lang= "vm.vari[0]"
+    pagescope= "vm">
+</tippivotgrid>
 
