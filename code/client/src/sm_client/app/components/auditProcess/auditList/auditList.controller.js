@@ -303,12 +303,7 @@ class AuditListController extends AuditProcessController {
     }
 
     openPivot(){
-        
         angular.element('#pivotGrid').modal('show');
-    }
-
-    closePivot(){
-        angular.element('#pivotGrid').modal('hide');
     }
 
 }
