@@ -113,6 +113,7 @@ class SupplierQueryController extends SupplierMasterController {
                     super.getSupplierSites();
                     this.domain.setCurrentSupplierNumber(this.smRowData.supplier);
                     this.domain.setSupplierBusinessUnit(this.smRowData.businessUnit);
+                    this.domain.setSupplierReadOnly(this.smRowData.businessUnit == this.userData.businessUnit ? false : true);
                 }
             }         
         }

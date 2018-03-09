@@ -42,7 +42,7 @@ class PODeliveryController extends ProcessMonthlyResultsController {
         
         this.gridCanEdit = false;
         this.isRecordViewOnly = true;
-        
+        this.applyMenuItemAccess(this);
         this.sortableOptions={
             connectWith: '#parentId .tipitem',
             'ui-floating': true,
