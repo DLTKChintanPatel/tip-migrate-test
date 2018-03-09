@@ -18,6 +18,7 @@ public class SiIdentificationRequestDTO {
     private String partNumber;
     private String businessUnit;
     private String supplier;
+    private String siteCode;
     private String inspStatus;
     private String manufacturer;
     private String poNumber;
@@ -174,6 +175,14 @@ public class SiIdentificationRequestDTO {
 
     public void setLockRecord(boolean lockRecord) {
         this.lockRecord = lockRecord;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
 
 }
