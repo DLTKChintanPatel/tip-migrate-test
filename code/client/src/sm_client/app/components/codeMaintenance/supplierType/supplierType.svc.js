@@ -19,6 +19,10 @@ class SupplierTypeService
       return this.dataService.updateSupplierType(request).then(result => result.data);
   }
 
+  reactivateSupplierType(request){
+      return this.dataService.reactivateSupplierType(request).then(result => result.data);
+  }
+
   deleteSupplierType(request) {
       return this.dataService.deleteSupplierType(request).then(result => result.data);
   }

@@ -1335,6 +1335,10 @@ class DataService {
         return this.doPut('configuration/supplierType/update', params);
     }
 
+    reactivateSupplierType(params){
+        return this.doPut('configuration/supplierType/reactivate', params);
+    }
+
     deleteSupplierType(params){
         return this.doPut('configuration/supplierType/delete', params);
     }
