@@ -289,7 +289,7 @@
                             <span class="title">{{vm.vari[0].LETTER_DISTRIBUTION}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmCalcRating3}">
+                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCalcRating3 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.SRfrmCalcRating3)}">
                         <a ui-sref="app.processmonthlyresults.receivingdelivery">
                             <i class="icon-wrench"></i>
                             <span class="title">{{vm.vari[0].PROCESS_MONTHLY_RESULTS}}</span>
