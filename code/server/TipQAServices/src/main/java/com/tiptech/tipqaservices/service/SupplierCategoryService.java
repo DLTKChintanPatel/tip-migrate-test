@@ -127,7 +127,7 @@ public class SupplierCategoryService {
         List<SrNcScale> ncScale = srSetupDao.getNcScale(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrPoScale> poScale = srSetupDao.getPoScale(request.getSupplierCategory(), request.getBusinessUnit());
         List<SrQicWeights> qicWeights = srSetupDao.getQicWeights(request.getSupplierCategory(), request.getBusinessUnit());
-        List<SrQICCodes> qicCodes = srQicCodesDao.getSrQICCodesList(businessUnits);
+        List<SrQICCodes> qicCodes = srQicCodesDao.getSrQICCodesList(businessUnits, "A");
         List<SrSetupHist> srCategoryHist = srSetupDao.getCategoryHistory(request.getSupplierCategory(), request.getBusinessUnit());
         List<GDispCodes> gDispositionCodes = dispositionCodesDao.getAllDispositionCodes(businessUnits);
         List<GDispositionCodeResponseDTO> dispositionCodes = new ArrayList<>();
@@ -177,7 +177,7 @@ public class SupplierCategoryService {
                 List<SrNcScale> ncScale = srSetupDao.getNcScale(request.getSupplierCategory(), request.getBusinessUnit());
                 List<SrPoScale> poScale = srSetupDao.getPoScale(request.getSupplierCategory(), request.getBusinessUnit());
                 List<SrQicWeights> qicWeights = srSetupDao.getQicWeights(request.getSupplierCategory(), request.getBusinessUnit());
-                List<SrQICCodes> qicCodes = srQicCodesDao.getSrQICCodesList(businessUnits);
+                List<SrQICCodes> qicCodes = srQicCodesDao.getSrQICCodesList(businessUnits, "A");
                 List<GDispCodes> gDispositionCodes = dispositionCodesDao.getAllDispositionCodes(businessUnits);
                 List<GDispositionCodeResponseDTO> dispositionCodes = new ArrayList<>();
                 for(GDispCodes dispositionCode : gDispositionCodes){
