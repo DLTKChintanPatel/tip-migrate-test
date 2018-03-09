@@ -305,7 +305,7 @@ class SourceInspectionController extends ComponentController{
     }
 
     getInternalContact() {
-        this.warningMessage = "";
+        this.infoMessage = "";
         if (!this.supplier) {
             this.invalidSupplier = true;
         } else if (!this.siteCode) {
@@ -317,7 +317,7 @@ class SourceInspectionController extends ComponentController{
             }
         } else {
             if (this.defaultContacts.length == 0) {
-                this.warningMessage = this.lang.NO_INTERNAL_CONTACTS;
+                this.infoMessage = this.lang.NO_INTERNAL_CONTACTS;
                 angular.element("#modalWarn").modal('show');
             } else {
                 angular.element("#reassignModel").modal('show');
@@ -326,46 +326,48 @@ class SourceInspectionController extends ComponentController{
     }
 
     siCreate() {
-        if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V") {
-            this.manufactureReq = true;
-        } else if (!this.siPoLineLock && (this.poNumber == null || this.poLineNumber == null)) {
-            this.invalidPO = true;
-        }
-        else if (this.siPoLineLock && this.poNumber == null) {
-            this.invalidPO = true;
-        } else if (this.inspQty == null) {
-            this.requiredInspQty = true;
-        } else {
-            let params = {
-                supplier: this.supplier,
-                siteCode: this.siteCode,
-                poNumber: angular.uppercase(this.poNumber),
-                lineNumber: this.poLineNumber,
-                partNumber: this.siPoPartNumber,
-                dueDate: this.siScheduleDate,
-                partRevision: this.siPoPartRevision,
-                lotQty: this.inspQty,
-                manufacturer: this.siPomfgPartNumber,
-                isSerialized: this.siPartTraceBySerialNumber,
-                whoResp: this.internalContact,
-                releaseNum: this.releaseNum
+            if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V") {
+                this.manufactureReq = true;
+            } else if (!this.siPoLineLock && (this.poNumber == null || this.poLineNumber == null)) {
+                this.invalidPO = true;
             }
-            this.siCreated = this.sourceInspectionService.setSICreateData(params)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    if (data.message) {
-                        // this.$state.go('error', { data: data.message });              
-                    } else {
-                        if (data.isSuccess) {
-                            angular.element("#siCreate").modal('hide');
-                            this.domain.setSIRecord(data);
-                            this.clearModelFields();
-                            this.identificationOnCreate();
+            else if (this.siPoLineLock && this.poNumber == null) {
+                this.invalidPO = true;
+            } else if (this.inspQty == null) {
+                this.requiredInspQty = true;
+            } else {
+                let params = {
+                    supplier: this.supplier,
+                    siteCode: this.siteCode,
+                    poNumber: angular.uppercase(this.poNumber),
+                    lineNumber: this.poLineNumber,
+                    partNumber: this.siPoPartNumber,
+                    dueDate: this.siScheduleDate,
+                    partRevision: this.siPoPartRevision,
+                    lotQty: this.inspQty,
+                    manufacturer: this.siPomfgPartNumber,
+                    isSerialized: this.siPartTraceBySerialNumber,
+                    whoResp: this.internalContact,
+                    releaseNum: this.releaseNum
+                }
+                this.siCreated = this.sourceInspectionService.setSICreateData(params)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        if (data.message) {
+                            this.warningMessage = data.message;
+                            angular.element("#warnMess").modal('show');             
+                        } else {
+                            if (data.isSuccess) {
+                                angular.element("#siCreate").modal('hide');
+                                this.domain.setSIRecord(data);
+                                this.clearModelFields();
+                                this.identificationOnCreate();
+                            }
                         }
-                    }
-                    $log.info('SI CREATE RESULTS: ', this.successCreate);
-                });
-        }
+                        $log.info('SI CREATE RESULTS: ', this.successCreate);
+                    });
+            }
+       
     }
 
     clearModelFields() {
