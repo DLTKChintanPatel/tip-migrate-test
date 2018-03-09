@@ -1367,6 +1367,10 @@ class DataService {
         return this.doPut('configuration/qicCodes/update', params);
     }
 
+    reactivateQICCode(params){
+        return this.doPut('configuration/qicCodes/reactivate', params);
+    }
+
     deleteQICCodes(params){
         return this.doPut('configuration/qicCodes/delete', params);
     }
