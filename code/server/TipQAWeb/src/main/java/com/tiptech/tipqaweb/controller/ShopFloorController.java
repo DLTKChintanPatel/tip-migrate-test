@@ -1,0 +1,47 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
+import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.service.ShopFloorService;
+import com.tiptech.tipqaservices.service.UserInfo;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
+/**
+ *
+ * @author Paul
+ */
+public class ShopFloorController {
+
+    final static Logger logger = LogManager.getLogger( ShopFloorController.class );
+
+    @Autowired
+    private ShopFloorService shopFloorService;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    @RequestMapping( value = "sf/getWorkOrderList", method = RequestMethod.PUT )
+    public SFEWorkOrderListResponseDTO getWorkOrderList ( @RequestBody QueryRequestDTO req ) {
+        SFEWorkOrderListResponseDTO response;
+        response = shopFloorService.getWorkOrderList( req );
+        return response;
+    }
+
+    @RequestMapping( value = "sf/getTraceableItemList", method = RequestMethod.PUT )
+    public SFETraceableItemListResponseDTO getTraceableItemList ( @RequestBody QueryRequestDTO req ) {
+        SFETraceableItemListResponseDTO response;
+        response = shopFloorService.getTraceableItemList( req );
+        return response;
+    }
+}
