@@ -1335,6 +1335,10 @@ class DataService {
         return this.doPut('configuration/supplierType/update', params);
     }
 
+    reactivateSupplierType(params){
+        return this.doPut('configuration/supplierType/reactivate', params);
+    }
+
     deleteSupplierType(params){
         return this.doPut('configuration/supplierType/delete', params);
     }
@@ -1365,6 +1369,10 @@ class DataService {
 
     updateQICCode(params){
         return this.doPut('configuration/qicCodes/update', params);
+    }
+
+    reactivateQICCode(params){
+        return this.doPut('configuration/qicCodes/reactivate', params);
     }
 
     deleteQICCodes(params){
