@@ -1048,7 +1048,7 @@ public class SourceInspectionService {
                    String sequenceNum = generateSequenceNum(i);
                    aTraceCode =  siInitiateResponseDTO.getRiRecord().getBusinessUnit().concat(siInitiateResponseDTO.getRiRecord().getReceiverNum().concat(sequenceNum));
                    siInitiateResponseDTO.getSerialList().get(i-1).setaTraceCode(aTraceCode);
-               }
+                }
                
             }
             // Sort version
@@ -1067,17 +1067,17 @@ public class SourceInspectionService {
                     for(int i=1; i<= siInitiateResponseDTO.getSerialList().size(); i++){
                         a= aTraceCode.toCharArray();
                         if(a[4] < 'Z'){ 
-                            aTraceCode = String.valueOf(a[0]) + String.valueOf(a[1]) + String.valueOf(a[2]) + String.valueOf(a[3]) +  Character.toString((char)(charPosition(a[4]) + 1));;
+                            aTraceCode = String.valueOf(a[0]) + String.valueOf(a[1]) + String.valueOf(a[2]) + String.valueOf(a[3]) +  String.valueOf(charPosition(a[4]));
                         }else if(a[3] < 'Z'){
-                            aTraceCode = String.valueOf(a[0]) + String.valueOf(a[1]) + String.valueOf(a[2]) +  Character.toString((char)(charPosition(a[3]) + 1)) + 'A';
+                            aTraceCode = String.valueOf(a[0]) + String.valueOf(a[1]) + String.valueOf(a[2]) +  String.valueOf(charPosition(a[3])) + 'A';
                         }else if(a[2] < 'Z'){
-                            aTraceCode =  String.valueOf(a[0]) + String.valueOf(a[1]) +  Character.toString((char)(charPosition(a[2]) + 1)) + 'A'+ 'A';
+                            aTraceCode =  String.valueOf(a[0]) + String.valueOf(a[1]) +  String.valueOf(charPosition(a[2])) + 'A'+ 'A';
                         }else if(a[1] < 'Z'){
-                            aTraceCode =  String.valueOf(a[0]) +  Character.toString((char)(charPosition(a[1]) + 1)) + 'A' +'A' +'A';
+                            aTraceCode =  String.valueOf(a[0]) +  String.valueOf(charPosition(a[1])) + 'A' +'A' +'A';
                         }else if(a[0] < 'Z'){
-                            aTraceCode =  Character.toString((char)(charPosition(a[0]) + 1)) + 'A' + 'A' + 'A' + 'A';
+                            aTraceCode =  String.valueOf(charPosition(a[0])) + 'A' + 'A' + 'A' + 'A';
                         }
-                        siInitiateResponseDTO.getSerialList().get(i-1).setaTraceCode(aTraceCode);
+                    siInitiateResponseDTO.getSerialList().get(i-1).setaTraceCode(aTraceCode);
                 }
                 // update RISETUP LastShortValueUsed with the latest last traceCode.
                 riSetup.setLastShortValueUsed(aTraceCode);
@@ -1085,11 +1085,11 @@ public class SourceInspectionService {
             }
     }
     
-    // find char position
-    private int charPosition(char c){
-        int temp = (int)c;
-        int temp_integer = 64; //for upper case
-        return temp - temp_integer;
+    // Find Next char
+    private char charPosition(char c){
+          int temp = (int)c;
+          int temp_integer = temp + 1;
+          return (char)temp_integer;
     
     }
     

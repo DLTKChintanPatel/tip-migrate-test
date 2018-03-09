@@ -332,4 +332,18 @@ public class ConfigurationController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/configuration/qicCodes/reactivate", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO reactivateSrQICCode(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.reactivateSrQICCode(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

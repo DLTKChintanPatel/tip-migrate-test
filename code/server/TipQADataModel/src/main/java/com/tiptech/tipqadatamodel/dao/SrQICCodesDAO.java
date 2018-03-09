@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import java.sql.SQLException;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -29,28 +30,30 @@ public class SrQICCodesDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList) {
+     public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrQICCodes.class);
+        if(StringUtils.isNotEmpty(rStatus) && rStatus.equals("A")){
+            cr.add(Restrictions.eq("rStatus", "A"));
+        }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("rStatus", "A"));
         return (List<SrQICCodes>) cr.list();
     }
         
-    public boolean isSrQICCodeExists(List<String> businessUnitList, String qicCode) {
+    public List<SrQICCodes> isSrQICCodeExists(List<String> businessUnitList, String qicCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrQICCodes.class);
         cr.add(Restrictions.eq("qicCode", qicCode));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrQICCodes> srQICCodeList = cr.list();
-        return srQICCodeList.size() > 0;
+        return srQICCodeList;
     }
     
-    public SrQICCodes getSrQICCode(String qicCode, List<String> businessUnitList){
+    public SrQICCodes getSrQICCode(String qicCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrQICCodes.class);
         cr.add(Restrictions.eq("qicCode", qicCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         SrQICCodes srQICCode = (SrQICCodes) cr.uniqueResult();
         return srQICCode;
     }
