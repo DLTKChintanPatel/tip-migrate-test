@@ -151,6 +151,20 @@ public class ConfigurationController {
         return response;
     }
     
+    @RequestMapping(value = "/configuration/supplierType/reactivate", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO reactivateSupplierType(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.reactivateSupplierType(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/configuration/supplierType/delete", method = RequestMethod.PUT)
     public CodeUpdateResponseDTO deleteSupplierType(@RequestBody CodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;

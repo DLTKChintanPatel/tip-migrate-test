@@ -29,30 +29,33 @@ public class SupplierTypeDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     
-    public List<SrVendorType> getSupplierTypes(List<String> businessUnitList) {
+    public List<SrVendorType> getSupplierTypes(List<String> businessUnitList, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrVendorType.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if(rStatus != null && rStatus.equals("A"))
+        {
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
         return (List<SrVendorType>) cr.list();
     }
         
-    public boolean isSupplierTypeExists(List<String> businessUnitList, String supplierType) {
+    public List<SrVendorType> isSupplierTypeExists(List<String> businessUnitList, String supplierType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrVendorType.class);
         cr.add(Restrictions.eq("vendorType", supplierType));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrVendorType> supplierTypes = cr.list();
-        return supplierTypes.size() > 0 ? true : false;
+        return supplierTypes;
     }
     
-    public SrVendorType getSupplierType(String vendorType, List<String> businessUnitList){
+    public SrVendorType getSupplierType(String vendorType, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrVendorType.class);
         cr.add(Restrictions.eq("vendorType", vendorType));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        SrVendorType capabilityCodes = (SrVendorType) cr.uniqueResult();
-        return capabilityCodes;
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        SrVendorType capabilityCode = (SrVendorType) cr.uniqueResult();
+        return capabilityCode;
     }
     
     public Boolean createOrUpdateSupplierType(SrVendorType srVendorType) throws SQLException{
