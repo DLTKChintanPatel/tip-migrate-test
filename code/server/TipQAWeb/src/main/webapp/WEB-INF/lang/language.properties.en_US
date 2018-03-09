@@ -61,6 +61,7 @@ STARTED = Started
 DESCRIPTION = Description
 MINIMUM = Minimum
 MAXIMUM = Maximum
+DATE_OF_NEXT_AUDIT = Date of Next Audit
 
 #auditTypeList.html
 TYPE_REV = Type Revision
