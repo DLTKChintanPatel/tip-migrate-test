@@ -7,12 +7,16 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
+import com.tiptech.tipqadatamodel.domain.SrQICCodes;
+import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 
 public class CodeUpdateResponseDTO extends BaseDTO{
     private boolean isSuccess;
     private SrPCodeStatus srpCodeStatus;
+    private SrQICCodes srQICCodes;
+    private SrVendorType srVendorType;
     
     public boolean isIsSuccess() {
         return isSuccess;
@@ -30,7 +34,20 @@ public class CodeUpdateResponseDTO extends BaseDTO{
         this.srpCodeStatus = srpCodeStatus;
     }
 
+    public SrQICCodes getSrQICCodes() {
+        return srQICCodes;
+    }
 
+    public void setSrQICCodes(SrQICCodes srQICCodes) {
+        this.srQICCodes = srQICCodes;
+    }
 
-    
+    public SrVendorType getSrVendorType() {
+        return srVendorType;
+    }
+
+    public void setSrVendorType(SrVendorType srVendorType) {
+        this.srVendorType = srVendorType;
+    }
+      
 }

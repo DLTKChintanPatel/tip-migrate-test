@@ -13,7 +13,6 @@ public class CodeUpdateRequestDTO {
     private String businessUnit;
     private boolean doDeleteCode;
     private String loginId;
-    private boolean reactivateCode;
     
     public String getCode() {
         return code;
@@ -63,12 +62,4 @@ public class CodeUpdateRequestDTO {
         this.loginId = loginId;
     }
     
-    public boolean isReactivateCode() {
-        return reactivateCode;
-    }
-
-    public void setReactivateCode(boolean reactivateCode) {
-        this.reactivateCode = reactivateCode;
-    }
-
 }
