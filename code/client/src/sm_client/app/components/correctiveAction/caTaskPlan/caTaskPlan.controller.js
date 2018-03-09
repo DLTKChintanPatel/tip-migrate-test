@@ -196,7 +196,8 @@ class CaTaskPlanController extends CorrectiveActionController {
             }
             gridConfig['onRowUpdating'] = (e) =>{
                 $log.info('onRowUpdating', e);
-                e.cancel = true;
+                let d = $.Deferred();
+                e.cancel = d.promise();
                 if((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo){
                     let params = {
                         loginId: e.newData.assignTo,
@@ -207,19 +208,19 @@ class CaTaskPlanController extends CorrectiveActionController {
                             if(data.message.includes("INVALID")){
                                 e.component.cancelEditData();
                                 this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                                angular.element('#warningMess').modal('show'); 
+                                angular.element('#warningMess').modal('show');
                             }
+                            d.reject();
                         }else{
-                            e.cancel = false;
-                            e.key.assignTo = e.newData.assignTo;
+                            e.key.assignTo = e.newData.assignTo;                            
+                            d.resolve();
                         }
                         
                     })
                 }
                 else{
-                    e.cancel = false;
+                    d.resolve();
                 }
-                
             }
 
             gridConfig['hoverStateEnabled'] = true;
@@ -269,8 +270,11 @@ class CaTaskPlanController extends CorrectiveActionController {
         }
 
         saveAndNavBack() {
-            this.saveTaskPlans().then(data => {
-                this.changeStateOnSaveOrCancel();
+            let dataGrid = getGridInstance(this.caTaskPlanGridContainer); 
+            dataGrid.saveEditData().then(data=> {
+                this.saveTaskPlans().then(data => {
+                    this.changeStateOnSaveOrCancel();
+                })
             })
         }
         
