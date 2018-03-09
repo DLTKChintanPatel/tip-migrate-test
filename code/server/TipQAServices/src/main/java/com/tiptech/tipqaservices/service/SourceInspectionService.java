@@ -880,7 +880,12 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setMessage(errorMessage);
 
             siInitiateResponseDTO.setRisn(siRecord.getRisn());  //Update the response with the newly created RISN. 
-
+            
+            //Generate Trace Code
+            if("T".equals(riSetup.getAllowAutoGenTraceCode())){
+                generateTraceCode(siInitiateResponseDTO, riSetup);
+            }
+            
             // Save Begin and End SN record
             for (SiSerialDTO serialDTO : siInitiateResponseDTO.getSerialList()) {
                 serialDTO.setMrpStatus("O");
@@ -894,6 +899,7 @@ public class SourceInspectionService {
                 riTransact.setDateTransact(dateUtils.getCurrentDBDate());
                 riTransact.setWhoResp(siInitiateRequestDTO.getWhoModified());
                 riTransact.setUidConfirmed("F");
+                riTransact.setTraceCode(serialDTO.getaTraceCode());
                 riTransact.setRStatus("A");
                 riTransact.setQtySn(siInitiateResponseDTO.getRiRecord().getLotQty());
                 riTransact.setAction("O");
@@ -1031,7 +1037,73 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setSiCriteriaDTO(critList);
         }
     }
-
+    
+    // Auto Generation of Trace Code
+    private void generateTraceCode(SiInitiateResponseDTO siInitiateResponseDTO, RiSetup riSetup)throws Exception{
+            String aTraceCode;
+            
+            // Long Version
+            if("L".equals(riSetup.getTraceCodeMethod())){
+               for(int i=1; i<= siInitiateResponseDTO.getSerialList().size(); i++){
+                   String sequenceNum = generateSequenceNum(i);
+                   aTraceCode =  siInitiateResponseDTO.getRiRecord().getBusinessUnit().concat(siInitiateResponseDTO.getRiRecord().getReceiverNum().concat(sequenceNum));
+                   siInitiateResponseDTO.getSerialList().get(i-1).setaTraceCode(aTraceCode);
+                }
+               
+            }
+            // Sort version
+            if("S".equals(riSetup.getTraceCodeMethod())){
+                char[] a = new char[5];
+                aTraceCode = riSetup.getLastShortValueUsed();
+                aTraceCode = aTraceCode.toUpperCase();
+                if("".equals(aTraceCode)){
+                    aTraceCode = "AAAAA";
+                }else if(aTraceCode.length() > 5){
+                    aTraceCode = aTraceCode.trim().substring(0, 4);
+                }else{
+                    aTraceCode = aTraceCode.trim();
+                }
+                
+                    for(int i=1; i<= siInitiateResponseDTO.getSerialList().size(); i++){
+                        a= aTraceCode.toCharArray();
+                        if(a[4] < 'Z'){ 
+                            aTraceCode = String.valueOf(a[0]) + String.valueOf(a[1]) + String.valueOf(a[2]) + String.valueOf(a[3]) +  String.valueOf(charPosition(a[4]));
+                        }else if(a[3] < 'Z'){
+                            aTraceCode = String.valueOf(a[0]) + String.valueOf(a[1]) + String.valueOf(a[2]) +  String.valueOf(charPosition(a[3])) + 'A';
+                        }else if(a[2] < 'Z'){
+                            aTraceCode =  String.valueOf(a[0]) + String.valueOf(a[1]) +  String.valueOf(charPosition(a[2])) + 'A'+ 'A';
+                        }else if(a[1] < 'Z'){
+                            aTraceCode =  String.valueOf(a[0]) +  String.valueOf(charPosition(a[1])) + 'A' +'A' +'A';
+                        }else if(a[0] < 'Z'){
+                            aTraceCode =  String.valueOf(charPosition(a[0])) + 'A' + 'A' + 'A' + 'A';
+                        }
+                    siInitiateResponseDTO.getSerialList().get(i-1).setaTraceCode(aTraceCode);
+                }
+                // update RISETUP LastShortValueUsed with the latest last traceCode.
+                riSetup.setLastShortValueUsed(aTraceCode);
+                riSetupDAO.updateRiSetup(riSetup);
+            }
+    }
+    
+    // Find Next char
+    private char charPosition(char c){
+          int temp = (int)c;
+          int temp_integer = temp + 1;
+          return (char)temp_integer;
+    
+    }
+    
+    //Generate seq number for TraceCode creation.
+    private String generateSequenceNum(int num){
+        String seqNum;        
+        if(num < 99){
+            seqNum = String.format("%03d", num);
+        }else {
+            seqNum = Integer.toString(num);
+        }
+        return seqNum;
+    }
+    
     private List<SiInspectionSaveCritDTO> generateRequiredMeasurementRows(
             SourceInspectionCriteriaDTO inputInspectionCriteriaDTO,
             List<String> serialsList, long risn) throws Exception {

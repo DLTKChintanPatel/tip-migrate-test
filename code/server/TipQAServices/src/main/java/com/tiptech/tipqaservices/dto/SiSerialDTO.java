@@ -20,6 +20,7 @@ public class SiSerialDTO extends BaseDTO{
     private Date dateTransact;
     private Long riTransactSn;
     private Long riNcsn;
+    private String aTraceCode;
 
     public String getSerialNum() {
         return serialNum;
@@ -60,7 +61,15 @@ public class SiSerialDTO extends BaseDTO{
     public void setRiNcsn(Long riNcsn) {
         this.riNcsn = riNcsn;
     }
-    
-    
+
+    public String getaTraceCode() {
+        return aTraceCode;
+    }
+
+    public void setaTraceCode(String aTraceCode) {
+        this.aTraceCode = aTraceCode;
+    }
+
+
     
 }

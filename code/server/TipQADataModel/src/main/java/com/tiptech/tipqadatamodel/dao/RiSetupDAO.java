@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.RiSetup;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
@@ -42,5 +43,27 @@ public class RiSetupDAO extends BaseDAO{
         
         RiSetup siConfig = (RiSetup) cr.uniqueResult();
         return siConfig;
+    }
+    
+        public Boolean updateRiSetup(RiSetup riSetup){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(riSetup); 
+            tx.commit(); 
+            session.close(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
     }
 }

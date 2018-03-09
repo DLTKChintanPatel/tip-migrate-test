@@ -148,8 +148,6 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
         this.whoModified = whoModified;
     }
     
-    
-    
     public String getrStatus() {
         return rStatus;
     }
@@ -222,8 +220,6 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
         this.dateInsp = dateInsp;
     }
     
-    
-    
     public String getIsSerialized() {
         return isSerialized;
     }
@@ -255,9 +251,7 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
     public void setQtyAccepted(BigDecimal qtyAccepted) {
         this.qtyAccepted = qtyAccepted;
     }
-     
-    
-     
+
     public String getInspStatus() {
         return inspStatus;
     }
@@ -298,8 +292,6 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
         this.lotResultMtsn = lotResultMtsn;
     }
     
-    
-     
     public String getFactoryCode() {
         return factoryCode;
     }
@@ -388,7 +380,6 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
         this.riSetup = riSetup;
     }
 
-     
     public GItemMaster getSiPartRecord() {
         return siPartRecord;
     }
@@ -396,5 +387,5 @@ public class SiInitiateResponseDTO extends UserLoginResponseDTO{
     public void setSiPartRecord(GItemMaster siPartRecord) {
         this.siPartRecord = siPartRecord;
     }
-    
+
 }
