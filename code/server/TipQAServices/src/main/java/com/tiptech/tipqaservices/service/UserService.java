@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -943,11 +944,15 @@ public class UserService {
     }
     
     
-    public ValidateUserSkillsResponseDTO ifUserHasSkills(TestInspectListRequestDTO req){
+    public ValidateUserSkillsResponseDTO ifUserHasSkills(TestInspectListRequestDTO req) throws SQLException{
         ValidateUserSkillsResponseDTO response = new ValidateUserSkillsResponseDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         boolean hasSkill = true;
         hasSkill = testInspectListService.doesUserHaveSkillLevel(req);
+        if(!hasSkill){
+            List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequriedSkillLevelList(req.getOperationCode(), req.getBusinessUnit(), req.getLoginid());
+            response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
+        }
         GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);

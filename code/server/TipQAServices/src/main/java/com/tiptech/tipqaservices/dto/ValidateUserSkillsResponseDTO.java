@@ -7,6 +7,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
+import java.util.List;
 
 /**
  *
@@ -15,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 public class ValidateUserSkillsResponseDTO extends BaseDTO{
     private boolean hasSkills;
     private GOperation operationRecord;
+    private List<UserSkillLevelAccessInfo> userRequiredSkillLevelAccessInfo;
 
     public boolean isHasSkills() {
         return hasSkills;
@@ -30,6 +33,14 @@ public class ValidateUserSkillsResponseDTO extends BaseDTO{
 
     public void setOperationRecord(GOperation operationRecord) {
         this.operationRecord = operationRecord;
+    }
+
+    public List<UserSkillLevelAccessInfo> getUserRequiredSkillLevelAccessInfo() {
+        return userRequiredSkillLevelAccessInfo;
+    }
+
+    public void setUserRequiredSkillLevelAccessInfo(List<UserSkillLevelAccessInfo> userRequiredSkillLevelAccessInfo) {
+        this.userRequiredSkillLevelAccessInfo = userRequiredSkillLevelAccessInfo;
     }
 
     

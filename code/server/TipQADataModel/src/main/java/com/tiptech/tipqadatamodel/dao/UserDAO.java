@@ -9,9 +9,12 @@ import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import java.sql.SQLException;
+import java.util.ArrayList;
 
 import java.util.List;
 import java.util.Date;
@@ -340,4 +343,37 @@ public class UserDAO extends BaseDAO {
 
         return getSecurityGrps;
     }
+    
+    public List<UserSkillLevelAccessInfo> getRequriedSkillLevelList(String operationCode, String businessUnit, String loginId) throws SQLException {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT G_OPERATION_TO_SKILL.SKILL_LEVEL,\n" +
+                        "  G_INSP_SKILL_LEVEL.SKILL_DESC,\n" +
+                        "  G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED,\n" +
+                        "  G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES,\n" +
+                        "  G_SKILLS_TO_EMP.DATE_EXTENDED\n" +
+            "FROM G_OPERATION_TO_SKILL\n" +
+            "LEFT JOIN G_SKILLS_TO_EMP\n" +
+            "ON G_OPERATION_TO_SKILL.SKILL_LEVEL    = G_SKILLS_TO_EMP.SKILL_LEVEL\n" +
+            "AND G_OPERATION_TO_SKILL.BUSINESS_UNIT = G_SKILLS_TO_EMP.BUSINESS_UNIT\n" +
+            "AND G_SKILLS_TO_EMP.LOGINID            = :loginId \n" +
+            "LEFT JOIN G_INSP_SKILL_LEVEL\n" +
+            "ON G_OPERATION_TO_SKILL.SKILL_LEVEL      = G_INSP_SKILL_LEVEL.SKILL_LEVEL\n" +
+            "AND G_OPERATION_TO_SKILL.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT\n" +
+            "WHERE G_OPERATION_TO_SKILL.BUSINESS_UNIT = :businessUnit \n" +
+            "AND G_OPERATION_TO_SKILL.OPERATION_CODE  = :operationCode ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("loginId", loginId);
+        List<Object[]> queryResult = query.list(); 
+        Date today =  dateUtils.getCurrentDBDate();
+        List<UserSkillLevelAccessInfo> response = new ArrayList<>();
+        for(Object[] element : queryResult){
+            UserSkillLevelAccessInfo record = new UserSkillLevelAccessInfo(element, today);
+            response.add(record);
+        }
+        return response;
+    }
+    
 }
