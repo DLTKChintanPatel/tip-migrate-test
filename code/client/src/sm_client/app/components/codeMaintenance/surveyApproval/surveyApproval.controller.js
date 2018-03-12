@@ -15,6 +15,8 @@ class SurveyApprovalController extends CodeMaintenanceController {
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();     //Load default config from Grid Component
 
+        this.insertRowData = null;
+
         /*Based on menu item access set following flag*/
         if(!this.userData.menuAccessMap.SRfrmGApprClass467){
             this.gridCanEdit = false;
@@ -114,7 +116,8 @@ class SurveyApprovalController extends CodeMaintenanceController {
             }
             if(e.data.appClass && e.data.appDescription){
                 let defer = $.Deferred();
-                this.insertRow(e.data, defer);
+                this.insertRowData = e;
+                this.insertRow(e.data, defer, e);
                 e.cancel = defer.promise();
             }else{
                 if(!e.data.appClass){
@@ -196,7 +199,7 @@ class SurveyApprovalController extends CodeMaintenanceController {
         });;
     }
 
-    insertRow(row, defer){
+    insertRow(row, defer, e){
         let params = {
             code : row.appClass,
             description : row.appDescription,
@@ -205,13 +208,37 @@ class SurveyApprovalController extends CodeMaintenanceController {
         }
         this.surveyApprovalService.createSurveyApprovalClass(params).then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {  
-                    this.warningMessage = data.message;
-                    defer.reject(this.warningMessage);  
+                if (data.message) {
+                    if(data.message == "INACTIVE_SURVEY_APPROVAL_CLASS_ACCESSED"){                        
+                        $log.info('inactive class message');
+                        angular.element('#confirmMess').modal('show');
+                        defer.reject("Attempting to Reactivate");
+                        e.cancel=true;                        
+                    }
+                    else{
+                        this.warningMessage = data.message;
+                        defer.reject(this.warningMessage);  
+                    }
                 }else{
                     defer.resolve();
                 }
         });;
+    }
+
+    reactivate(){
+        $log.info('reactivating Ccode');
+        let params = {
+            code : this.insertRowData.data.appClass,
+            description : this.insertRowData.data.appDescription,
+            loginId : this.userData.loginId,
+            businessUnit : this.userData.businessUnit
+        }        
+        this.surveyApprovalService.reactivateSurveyApprovalClass(params).then(data =>{            
+            this.insertRowData.data.appDescription = data.gAppClass.appDescription;
+            $log.info('Received: ', data);
+            this.surveyApprovalClassListGridData.splice(this.surveyApprovalClassListGridData.length-1, 0, this.insertRowData.data);
+            getGridInstance(this.gridContainer).refresh();
+        });        
     }
    
 }

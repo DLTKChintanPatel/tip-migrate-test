@@ -1355,6 +1355,10 @@ class DataService {
         return this.doPut('configuration/surveyApproval/update', params);
     }
 
+    reactivateSurveyApprovalClass(params){
+        return this.doPut('configuration/surveyApproval/reactivate', params);
+    }
+
     deleteSurveyApprovalClass(params){
         return this.doPut('configuration/surveyApproval/delete', params);
     }

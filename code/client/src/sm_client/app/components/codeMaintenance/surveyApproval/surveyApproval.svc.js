@@ -19,6 +19,10 @@ class SupplierApprovalService
       return this.dataService.updateSurveyApprovalClass(request).then(result => result.data);
   }
 
+  reactivateSurveyApprovalClass(request){
+      return this.dataService.reactivateSurveyApprovalClass(request).then(result => result.data);
+  }
+
   deleteSurveyApprovalClass(request) {
       return this.dataService.deleteSurveyApprovalClass(request).then(result => result.data);
   }
