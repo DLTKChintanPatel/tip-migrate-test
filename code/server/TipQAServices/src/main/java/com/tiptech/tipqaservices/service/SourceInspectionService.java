@@ -306,10 +306,16 @@ public class SourceInspectionService {
         //get RI Setup
         RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
         //get supplier status
-        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
-        SupplierStatusDTO supplierDetail = status.get(0);
-        String supplierStatus = supplierDetail.getNewStatus();
         boolean notNotify = false;
+        String supplierStatus = null;
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
+        if(status == null){
+            notNotify = false;
+        }else{
+            SupplierStatusDTO supplierDetail = status.get(0);
+            supplierStatus = supplierDetail.getNewStatus();
+        }
+    
         if(siConfig.getSrStatusNotify() == null && siConfig.getSrStatusNotify2() == null && siConfig.getSrStatusNotify3() == null){
            notNotify = true;
         }
