@@ -240,6 +240,10 @@ class SurveyApprovalController extends CodeMaintenanceController {
             getGridInstance(this.gridContainer).refresh();
         });        
     }
+    refreshPage(){
+        $log.info('reactivate cancelled');
+        getGridInstance(this.gridContainer).refresh();
+    }
    
 }
 
