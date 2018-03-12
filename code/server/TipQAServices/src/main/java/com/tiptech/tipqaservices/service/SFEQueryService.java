@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.SFEQueryDAO;
 import com.tiptech.tipqaservices.dto.SFQueryDeleteMachineRequestDTO;
 import com.tiptech.tipqaservices.dto.SFQueryDeleteMachineResponseDTO;
 import com.tiptech.tipqaservices.dto.SFQueryDeleteUserRequestDTO;
@@ -10,8 +11,10 @@ import com.tiptech.tipqaservices.dto.SFQuerySaveMachineRequestDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySaveMachineResponseDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySaveUserRequestDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySaveUserResponseDTO;
-import com.tiptech.tipqaservices.dto.SFQuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SFQuerySetupResponseDTO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +30,17 @@ import org.springframework.stereotype.Service;
 @Service( value = "SFEQueryService" )
 @Scope( "singleton" )
 public class SFEQueryService {
+    
+    final static Logger logger = LogManager.getLogger( SFEQueryService.class );
+    
+    @Autowired
+    private QueryService queryService;
+    
+    @Autowired
+    private SFEQueryDAO sfeQueryDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
 
     public SFQuerySaveUserResponseDTO saveUserQuery ( SFQuerySaveUserRequestDTO req ) {
         return new SFQuerySaveUserResponseDTO();
@@ -36,8 +50,13 @@ public class SFEQueryService {
         return new SFQueryDeleteUserResponseDTO();
     }
 
-    public SFQuerySetupResponseDTO getSetup ( String remoteHost, SFQuerySetupRequestDTO req ) {
-        return new SFQuerySetupResponseDTO();
+    public SFQuerySetupResponseDTO getSetup ( String remoteHost ) throws Exception {
+        SFQuerySetupResponseDTO response = new SFQuerySetupResponseDTO();
+        
+        response.setWoSetup( queryService.getQuerySetup( "SFE_WO" ) );
+        response.setTiSetup( queryService.getQuerySetup( "SFE_TI" ) );
+        
+        return response;
     }
 
     public SFQuerySaveMachineResponseDTO saveMachineQuery ( String remoteHost, SFQuerySaveMachineRequestDTO req ) {

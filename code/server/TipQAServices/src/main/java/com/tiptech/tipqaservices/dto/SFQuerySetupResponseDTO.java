@@ -13,4 +13,26 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class SFQuerySetupResponseDTO extends BaseDTO {
 
+    private QuerySetupDTO woSetup;
+    private QuerySetupDTO tiSetup;
+
+    public SFQuerySetupResponseDTO () {
+    }
+
+    public QuerySetupDTO getWoSetup () {
+        return woSetup;
+    }
+
+    public void setWoSetup ( QuerySetupDTO woSetup ) {
+        this.woSetup = woSetup;
+    }
+
+    public QuerySetupDTO getTiSetup () {
+        return tiSetup;
+    }
+
+    public void setTiSetup ( QuerySetupDTO tiSetup ) {
+        this.tiSetup = tiSetup;
+    }
+
 }

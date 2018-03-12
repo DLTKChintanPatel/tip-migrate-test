@@ -15,7 +15,8 @@
         <res-type>javax.sql.DataSource</res-type>
         <res-auth>Container</res-auth>
     </resource-ref>
-<!--    <filter>
+    <!-- -->
+    <filter>
         <filter-name>CorsFilter</filter-name>
         <filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
         <init-param>
@@ -46,14 +47,14 @@
     <filter-mapping>
         <filter-name>CorsFilter</filter-name>
         <url-pattern>/*</url-pattern>
-    </filter-mapping>-->
+    </filter-mapping><!-- -->
     <!--We will uncomment this once we have login page ready-->
     <context-param>
         <param-name>contextConfigLocation</param-name>
         <param-value>
             /WEB-INF/customContext.xml
         </param-value>
-    </context-param>    
+    </context-param>
     <filter>
         <filter-name>springSecurityFilterChain</filter-name>
         <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
@@ -62,7 +63,7 @@
         <filter-name>springSecurityFilterChain</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
-<!--    <filter>
+    <!--    <filter>
         <filter-name>RequestWrapperFilter</filter-name>
         <filter-class>com.tiptech.tipqaweb.controller.RequestWrapperFilter</filter-class>
     </filter>
@@ -73,12 +74,12 @@
     <listener>
         <listener-class>
             org.springframework.security.web.session.HttpSessionEventPublisher
-        </listener-class>        
-    </listener>    
+        </listener-class>
+    </listener>
     <listener>
- 	<listener-class>
+        <listener-class>
             org.springframework.web.context.request.RequestContextListener
-	</listener-class>
+        </listener-class>
     </listener>
     <listener>
         <listener-class>
