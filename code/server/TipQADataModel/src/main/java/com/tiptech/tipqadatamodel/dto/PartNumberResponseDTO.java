@@ -15,6 +15,8 @@ public class PartNumberResponseDTO extends BaseDTO{
     private String partNumber;
     private String mfgPartNumber;
     private String partDesc;
+    private String supplier;
+    private String siteCode;
     private String commRefNum;
     private String partRevision;
     private String mslLevel;
@@ -152,6 +154,22 @@ public class PartNumberResponseDTO extends BaseDTO{
 
     public void setPartCriticalityCode(String partCriticalityCode) {
         this.partCriticalityCode = partCriticalityCode;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
     
 }

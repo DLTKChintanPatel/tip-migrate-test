@@ -1253,6 +1253,16 @@ public class CorrectiveActionService {
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId());
                         }else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())){
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                        }else if("T".equals(caTypeObj.getActivateParallelEmails())){
+                            //Send parallel emails to all approval rows id enabled 
+                            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+                            Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, approvalGroups.get(i).getGroupId());
+                            if (loginIdsToNotify != null) {
+                                Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
+                                while(loginIdsToNotifyIter.hasNext()) {
+                                    createEmail(loginIdsToNotifyIter.next(), correctObj, req.getBusinessUnit());
+                                }
+                            }
                         }
                         CaAppr caAppr = new CaAppr();
                         caAppr.setCasn(req.getCasn());
