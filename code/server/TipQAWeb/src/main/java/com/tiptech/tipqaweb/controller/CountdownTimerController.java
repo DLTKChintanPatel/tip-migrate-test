@@ -5,8 +5,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaservices.dto.CountDownTimerResponseDTO;
+import com.tiptech.tipqaservices.dto.CountdownRequestDTO;
 import com.tiptech.tipqaservices.service.CountDownTimerService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -30,15 +30,17 @@ public class CountdownTimerController {
     private CountDownTimerService countDownService;
     
     @RequestMapping(value = "/countdowntimer/getCountdownInfo", method = RequestMethod.PUT)
-    public @ResponseBody CountDownTimerResponseDTO getCountdownInfo(@RequestBody BaseDTO req){
+    public @ResponseBody CountDownTimerResponseDTO getCountdownInfo(@RequestBody CountdownRequestDTO req){
         CountDownTimerResponseDTO response = null;
         try {
-            response = countDownService.getCountdownInfo(req);
+            if (req != null && req.validate()) {
+                response = countDownService.getCountdownInfo(req);
+            }
         } catch (Exception e) {
             response = new CountDownTimerResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }

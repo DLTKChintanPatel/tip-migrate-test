@@ -960,6 +960,7 @@ public class AuditService {
         Boolean foundAssignTo = false;
         Boolean isSuccess = false;
         
+        
         AmRecord amRecord = auditDAO.getAmRecord(req.getAmsn(), userInfo.getBusinessUnit());
         if ( req.getAssignTo() != null && req.getAssignTo().length() > 0 ) {
             amRecord.setAssignedTo(req.getAssignTo());

@@ -27,10 +27,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SupplierStatusCodesDAO")
 @Transactional
 public class SupplierStatusCodesDAO extends BaseDAO{
-    public List<SrValidStatus> getSupplierStatusCodesList(List<String> businessUnitList, EnumTypes.STATUS_CODE_TYPE appliesTo){
+    public List<SrValidStatus> getSupplierStatusCodesList(List<String> businessUnitList, EnumTypes.STATUS_CODE_TYPE appliesTo, String rStatus){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrValidStatus.class);
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if(rStatus != null && rStatus.equals("A")){
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         String targetField;
         switch(appliesTo) {
@@ -54,7 +56,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         return supplierStatusCodes;
     }
     
-    public boolean isSupplierStatusCodeExists(String supplierStatusCode, List<String> businessUnitList){
+    public List<SrValidStatus> isSupplierStatusCodeExists(String supplierStatusCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrValidStatus.class);
         /*In past, we allowed codes to be saved in lowercase. 
@@ -63,16 +65,16 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         cr.add(Restrictions.eq("supplierStatus", supplierStatusCode).ignoreCase());
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<SrValidStatus> supplierStatusCodes = cr.list();
-        return supplierStatusCodes.size()>0? true : false;
+        return supplierStatusCodes;
     }
     
-    public SrValidStatus getSupplierStatusCode(String statusCode, List<String> businessUnitList){
+    public SrValidStatus getSupplierStatusCode(String statusCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrValidStatus.class);
         cr.add(Restrictions.eq("supplierStatus", statusCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        SrValidStatus supplierStatusCodes = (SrValidStatus) cr.uniqueResult();
-        return supplierStatusCodes;
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        SrValidStatus supplierStatusCode = (SrValidStatus) cr.uniqueResult();
+        return supplierStatusCode;
     }
     
     public Boolean createOrUpdateSupplierStatusCode(SrValidStatus statusCode){
