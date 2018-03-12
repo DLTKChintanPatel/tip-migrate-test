@@ -34,14 +34,28 @@ public class ShopFloorController {
     @RequestMapping( value = "sf/getWorkOrderList", method = RequestMethod.PUT )
     public SFEWorkOrderListResponseDTO getWorkOrderList ( @RequestBody QueryRequestDTO req ) {
         SFEWorkOrderListResponseDTO response;
-        response = shopFloorService.getWorkOrderList( req );
+        try {
+            response = shopFloorService.getWorkOrderList( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SFEWorkOrderListResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
 
     @RequestMapping( value = "sf/getTraceableItemList", method = RequestMethod.PUT )
     public SFETraceableItemListResponseDTO getTraceableItemList ( @RequestBody QueryRequestDTO req ) {
         SFETraceableItemListResponseDTO response;
-        response = shopFloorService.getTraceableItemList( req );
+        try {
+            response = shopFloorService.getTraceableItemList( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SFETraceableItemListResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
 }

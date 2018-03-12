@@ -1,0 +1,362 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import java.util.Date;
+
+/**
+ *
+ * @author Paul
+ */
+public class SFETraceableItemDTO {
+
+    private String workOrder;
+    private String priority;
+    private Long prioritySequence;
+    private Date schCompleteDate;
+    private String serialnum;
+    private String operator;
+    private Date opdatetime;
+    private String partNumber;
+    private String partRevision;
+    private String lastOperation;
+    private Long stepOrder;
+    private Long stepOrderSub;
+    private String nextOperation;
+    private Long nextOperationStepOrder;
+    private Long nextOperationStepOrderSub;
+    private String workCenter;
+    private String factoryCode;
+    private String locateCode;
+    private String passFail;
+    private Long ncsn;
+    private Long revision;
+    private String whoModified;
+    private Date dateModified;
+    private String storedUid;
+    private String concatenatedUid;
+    private String itemType;
+    private String project;
+    private String templateRouterCodeUsed;
+    private Long templateRouteRevUsed;
+    private String planner;
+    private Date jobdate;
+    private String workOrderStatus;
+    private Long lineQty;
+    private String heatCode;
+    private String dateCode;
+    private String lotCode;
+    private String traceCode;
+    private String partIsOnHold;
+
+    public SFETraceableItemDTO () {
+    }
+
+    public String getWorkOrder () {
+        return workOrder;
+    }
+
+    public void setWorkOrder ( String workOrder ) {
+        this.workOrder = workOrder;
+    }
+
+    public String getPriority () {
+        return priority;
+    }
+
+    public void setPriority ( String priority ) {
+        this.priority = priority;
+    }
+
+    public Long getPrioritySequence () {
+        return prioritySequence;
+    }
+
+    public void setPrioritySequence ( Long prioritySequence ) {
+        this.prioritySequence = prioritySequence;
+    }
+
+    public Date getSchCompleteDate () {
+        return schCompleteDate;
+    }
+
+    public void setSchCompleteDate ( Date schCompleteDate ) {
+        this.schCompleteDate = schCompleteDate;
+    }
+
+    public String getSerialnum () {
+        return serialnum;
+    }
+
+    public void setSerialnum ( String serialnum ) {
+        this.serialnum = serialnum;
+    }
+
+    public String getOperator () {
+        return operator;
+    }
+
+    public void setOperator ( String operator ) {
+        this.operator = operator;
+    }
+
+    public Date getOpdatetime () {
+        return opdatetime;
+    }
+
+    public void setOpdatetime ( Date opdatetime ) {
+        this.opdatetime = opdatetime;
+    }
+
+    public String getPartNumber () {
+        return partNumber;
+    }
+
+    public void setPartNumber ( String partNumber ) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision () {
+        return partRevision;
+    }
+
+    public void setPartRevision ( String partRevision ) {
+        this.partRevision = partRevision;
+    }
+
+    public String getLastOperation () {
+        return lastOperation;
+    }
+
+    public void setLastOperation ( String lastOperation ) {
+        this.lastOperation = lastOperation;
+    }
+
+    public Long getStepOrder () {
+        return stepOrder;
+    }
+
+    public void setStepOrder ( Long stepOrder ) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub () {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub ( Long stepOrderSub ) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getNextOperation () {
+        return nextOperation;
+    }
+
+    public void setNextOperation ( String nextOperation ) {
+        this.nextOperation = nextOperation;
+    }
+
+    public Long getNextOperationStepOrder () {
+        return nextOperationStepOrder;
+    }
+
+    public void setNextOperationStepOrder ( Long nextOperationStepOrder ) {
+        this.nextOperationStepOrder = nextOperationStepOrder;
+    }
+
+    public Long getNextOperationStepOrderSub () {
+        return nextOperationStepOrderSub;
+    }
+
+    public void setNextOperationStepOrderSub ( Long nextOperationStepOrderSub ) {
+        this.nextOperationStepOrderSub = nextOperationStepOrderSub;
+    }
+
+    public String getWorkCenter () {
+        return workCenter;
+    }
+
+    public void setWorkCenter ( String workCenter ) {
+        this.workCenter = workCenter;
+    }
+
+    public String getFactoryCode () {
+        return factoryCode;
+    }
+
+    public void setFactoryCode ( String factoryCode ) {
+        this.factoryCode = factoryCode;
+    }
+
+    public String getLocateCode () {
+        return locateCode;
+    }
+
+    public void setLocateCode ( String locateCode ) {
+        this.locateCode = locateCode;
+    }
+
+    public String getPassFail () {
+        return passFail;
+    }
+
+    public void setPassFail ( String passFail ) {
+        this.passFail = passFail;
+    }
+
+    public Long getNcsn () {
+        return ncsn;
+    }
+
+    public void setNcsn ( Long ncsn ) {
+        this.ncsn = ncsn;
+    }
+
+    public Long getRevision () {
+        return revision;
+    }
+
+    public void setRevision ( Long revision ) {
+        this.revision = revision;
+    }
+
+    public String getWhoModified () {
+        return whoModified;
+    }
+
+    public void setWhoModified ( String whoModified ) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified () {
+        return dateModified;
+    }
+
+    public void setDateModified ( Date dateModified ) {
+        this.dateModified = dateModified;
+    }
+
+    public String getStoredUid () {
+        return storedUid;
+    }
+
+    public void setStoredUid ( String storedUid ) {
+        this.storedUid = storedUid;
+    }
+
+    public String getConcatenatedUid () {
+        return concatenatedUid;
+    }
+
+    public void setConcatenatedUid ( String concatenatedUid ) {
+        this.concatenatedUid = concatenatedUid;
+    }
+
+    public String getItemType () {
+        return itemType;
+    }
+
+    public void setItemType ( String itemType ) {
+        this.itemType = itemType;
+    }
+
+    public String getProject () {
+        return project;
+    }
+
+    public void setProject ( String project ) {
+        this.project = project;
+    }
+
+    public String getTemplateRouterCodeUsed () {
+        return templateRouterCodeUsed;
+    }
+
+    public void setTemplateRouterCodeUsed ( String templateRouterCodeUsed ) {
+        this.templateRouterCodeUsed = templateRouterCodeUsed;
+    }
+
+    public Long getTemplateRouteRevUsed () {
+        return templateRouteRevUsed;
+    }
+
+    public void setTemplateRouteRevUsed ( Long templateRouteRevUsed ) {
+        this.templateRouteRevUsed = templateRouteRevUsed;
+    }
+
+    public String getPlanner () {
+        return planner;
+    }
+
+    public void setPlanner ( String planner ) {
+        this.planner = planner;
+    }
+
+    public Date getJobdate () {
+        return jobdate;
+    }
+
+    public void setJobdate ( Date jobdate ) {
+        this.jobdate = jobdate;
+    }
+
+    public String getWorkOrderStatus () {
+        return workOrderStatus;
+    }
+
+    public void setWorkOrderStatus ( String workOrderStatus ) {
+        this.workOrderStatus = workOrderStatus;
+    }
+
+    public Long getLineQty () {
+        return lineQty;
+    }
+
+    public void setLineQty ( Long lineQty ) {
+        this.lineQty = lineQty;
+    }
+
+    public String getHeatCode () {
+        return heatCode;
+    }
+
+    public void setHeatCode ( String heatCode ) {
+        this.heatCode = heatCode;
+    }
+
+    public String getDateCode () {
+        return dateCode;
+    }
+
+    public void setDateCode ( String dateCode ) {
+        this.dateCode = dateCode;
+    }
+
+    public String getLotCode () {
+        return lotCode;
+    }
+
+    public void setLotCode ( String lotCode ) {
+        this.lotCode = lotCode;
+    }
+
+    public String getTraceCode () {
+        return traceCode;
+    }
+
+    public void setTraceCode ( String traceCode ) {
+        this.traceCode = traceCode;
+    }
+
+    public String getPartIsOnHold () {
+        return partIsOnHold;
+    }
+
+    public void setPartIsOnHold ( String partIsOnHold ) {
+        this.partIsOnHold = partIsOnHold;
+    }
+
+}

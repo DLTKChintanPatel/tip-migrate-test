@@ -54,7 +54,9 @@ public class SFEWorkOrderDTO {
     private String repairNumber;
     private String hostOrganization;
     private String businessUnit;
+    private String routeType;
     private String routeReleased;
+    private String partIsOnHold;
 
     public SFEWorkOrderDTO () {
     }
@@ -379,12 +381,28 @@ public class SFEWorkOrderDTO {
         this.businessUnit = businessUnit;
     }
 
+    public String getRouteType () {
+        return routeType;
+    }
+
+    public void setRouteType ( String routeType ) {
+        this.routeType = routeType;
+    }
+
     public String getRouteReleased () {
         return routeReleased;
     }
 
     public void setRouteReleased ( String routeReleased ) {
         this.routeReleased = routeReleased;
+    }
+
+    public String getPartIsOnHold () {
+        return partIsOnHold;
+    }
+
+    public void setPartIsOnHold ( String partIsOnHold ) {
+        this.partIsOnHold = partIsOnHold;
     }
 
 }
