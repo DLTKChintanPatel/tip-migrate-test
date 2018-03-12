@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
@@ -70,6 +71,7 @@ public class SiIdentificationResponseDTO extends UserLoginResponseDTO{
     private List defectCodeList;
     private List<GOperationStatus> gOperationStatusList;
     private RiPwadmin riPwadmin;
+    private SupplierStatusDTO supplierStatus;
     
     public SiIdentificationResponseDTO() {
         gOperationStatusList = new ArrayList();
@@ -389,6 +391,12 @@ public class SiIdentificationResponseDTO extends UserLoginResponseDTO{
         this.gSkillsToEmpList = gSkillsToEmpList;
     }
 
-   
-    
+    public SupplierStatusDTO getSupplierStatus() {
+        return supplierStatus;
+    }
+
+    public void setSupplierStatus(SupplierStatusDTO supplierStatus) {
+        this.supplierStatus = supplierStatus;
+    }
+
 }

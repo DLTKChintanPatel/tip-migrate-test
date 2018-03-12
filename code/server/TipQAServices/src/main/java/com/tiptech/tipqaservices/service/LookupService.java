@@ -15,9 +15,10 @@ import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
-import com.tiptech.tipqadatamodel.dto.CustomerListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
@@ -32,7 +33,6 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
-import com.tiptech.tipqaservices.dto.CustomerListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindSupplierRecordDataDTO;
@@ -221,10 +221,10 @@ public class LookupService {
         return response;
     }
     
-    public CustomerListResponseDTO getCustomerList(CustomerListRequestDTO req){
-        CustomerListResponseDTO response = new CustomerListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        response.setgCustomerList(customerDAO.getCustomerList(req, businessUnitList));
+    public FindFormCustomerListResponseDTO getCustomerList(FindFormCustomerRequestDTO req){
+        FindFormCustomerListResponseDTO response = new FindFormCustomerListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setCustomerList(customerDAO.getCustomerList(req, businessUnitList));
         return response;
     }
     

@@ -92,35 +92,44 @@ public class LicenseService {
         //UserAlreadyLoggedIn
         licenseInfo.setUserAlreadyLoggedIn(licenseDAO.getUserAlreadyLoggedIn(loginId, client, moduleId));
 
-        // SQM internal license enhancement
-        if (moduleId.equals(EnumTypes.APPLICATION_ID.SQM.toString())) {
-            licenseInfo.qaLicense.modSeats = licenseInfo.qaLicense.sQMInternal;
-        }
-        
+// rjw 03/09/18 : Change in requirements, this is being removed. Leaving for now so
+//  we don't have to generate new license keys for everyone. Remove/reuse when we
+//  do the rest of the Web license changes
+//
+//        // SQM internal license enhancement
+//        if (moduleId.equals(EnumTypes.APPLICATION_ID.SQM.toString())) {
+//            licenseInfo.qaLicense.modSeats = licenseInfo.qaLicense.sQMInternal;
+//        }
+
         //6. User Count Exceeded
-        licenseInfo.setUserCount(licenseDAO.getUserCount(moduleIdFrom));
-        if (licenseInfo.isUserCountExceeded()) {  //Error
-            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            resp = String.format("User Count Exceeded");
-            licenseResponseDTO.setMessage(resp);
-            return licenseResponseDTO;
-        }
-
-        //Get Computer Count for a LoginId
-        licenseInfo.setComputerCount(licenseDAO.getComputerCount(loginId, moduleIdFrom));
-
-        //Get overgae count
-        licenseInfo.setOverageCount(licenseDAO.getOverageCount((int)Math.round(licenseInfo.qaLicense.modSeats * 1.2)));  //20% buffer
+        //   If moduleId = SQM_SUPPLIER, we handle licenses differently. It's 
+        //   to total # of unique suppliers assigned to users, not the # of
+        //   Supplier restricted users that can log into SQM
+        if (!moduleId.equals(EnumTypes.APPLICATION_ID.SQM_SUPPLIER.toString())) { 
+            licenseInfo.setUserCount(licenseDAO.getUserCount(moduleIdFrom));
+            if (licenseInfo.isUserCountExceeded()) {  //Error
+                licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                resp = String.format("User Count Exceeded");
+                licenseResponseDTO.setMessage(resp);
+                return licenseResponseDTO;
+            }
         
-        //6.  The application shall display a warning message for every user that exceeds license count, adding a 3 second delay per user over the license count, up to a 10% buffer
-        //7.  The application shall add a 1 min delay to the warning message per user exceeding the 10% buffer 
-        //8.  The application shall block all users over the licensed user count from entering the system if licensed user count has been exceeded by 20% 3 times in a month (measured in days)
-        if (licenseInfo.isOverageCountExceeded()) {  //Warning with delay count and continue
-            licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
-            resp = String.format("Overage Count Exceeded");
-            licenseResponseDTO.setMessage(resp);
-            licenseResponseDTO.setOverageDelayInSeconds(licenseInfo.getOverageDelayInSeconds());
-            //let it continue with warning and delay
+            //Get Computer Count for a LoginId
+            licenseInfo.setComputerCount(licenseDAO.getComputerCount(loginId, moduleIdFrom));
+
+            //Get overgae count
+            licenseInfo.setOverageCount(licenseDAO.getOverageCount((int)Math.round(licenseInfo.qaLicense.modSeats * 1.2)));  //20% buffer
+
+            //6.  The application shall display a warning message for every user that exceeds license count, adding a 3 second delay per user over the license count, up to a 10% buffer
+            //7.  The application shall add a 1 min delay to the warning message per user exceeding the 10% buffer 
+            //8.  The application shall block all users over the licensed user count from entering the system if licensed user count has been exceeded by 20% 3 times in a month (measured in days)
+            if (licenseInfo.isOverageCountExceeded()) {  //Warning with delay count and continue
+                licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);  //Warning as INFO
+                resp = String.format("Overage Count Exceeded");
+                licenseResponseDTO.setMessage(resp);
+                licenseResponseDTO.setOverageDelayInSeconds(licenseInfo.getOverageDelayInSeconds());
+                //let it continue with warning and delay
+            }
         }
 
         //Sync up the G_AUDIT: Insert org Update on login, Delete on logout

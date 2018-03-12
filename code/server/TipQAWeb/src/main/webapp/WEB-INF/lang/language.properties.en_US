@@ -61,6 +61,7 @@ STARTED = Started
 DESCRIPTION = Description
 MINIMUM = Minimum
 MAXIMUM = Maximum
+DATE_OF_NEXT_AUDIT = Date of Next Audit
 
 #auditTypeList.html
 TYPE_REV = Type Revision
@@ -968,7 +969,7 @@ INSTRUCTIONS = Instructions
 DATE_SCHEDULING = Inspection Due Date
 NON_SERIALIZED_WARN_MSG = The Traceability Method being used requires Serial Numbers for the lot quantity.\n Do you wish to continue?
 DUPLICATE_SERIAL_P = A duplicate Serial Number already exists in the database. Please re-enter.
-DUPLICATE_SERIAL_M = A duplicate Part Number / Serial Number Combination exists on another source inspection. Do you wish to mark this source inspection as a reinspection? 
+DUPLICATE_SERIAL_M = A duplicate Part Number / Serial Number Combination exists on another source inspection. Do you wish to mark this source inspection as a reinspection?
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers
@@ -1763,6 +1764,31 @@ NEXT_SUB_STEP_ORDER = Next Sub Step Order
 OPERATOR = Operator
 DATE_OPERATION = Date of Operation
 MACHINE_CODE = Machine Code
+PRIORITY_SEQ = Priority Sequence
+NC_SEQUENCE = NC Sequence Number
+STORED_UID = Stored UID
+CONCAT_UID = Concatenated UID
+WO_PROJECT = Work Order Project
+ROUTE_TEMPLATE = Routing Template used
+ROUTE_TEMPLATE_REV = Routing Template Revision
+ROUTE_TEMPLATE_NUM = Template Routing Number Used
+ROUTE_HEADER_REV = Routing Header Revision
+ROUTE_REV_BY = Routing Revised By
+ROUTE_REV_DATE = Date Routing Revised
+ROUTE_FROM_HOST = From Host
+ROUTE_RELEASED = Routing Released
+WO_ROUTE_TEMPLATE = Work Order Routing Template used
+WO_ROUTE_TEMPLATE_REV = Work Order Routing Template Revision
+WO_DATE_RELEASED = Work Order Date Released
+WO_TEMPLATE = Work Order Template used
+WO_TEMPLATE_REV = Work Order Template Revision
+MRP_REVISION = MRP Revision
+TRACE_CODE = Trace Code
+ACTUAL_COST = Actual Cost
+TOTAL_INCUR_COST = Total Incurred Cost
+CONF_EFFECTIVE_DATE = Configuration Effective Date
+BOM_CONF_ID = BOM Configuration ID
+ORGANIZATION = Organization
 
 #SFE Work Order Status
 
@@ -1788,3 +1814,14 @@ OPERATION_HOURS = Operation Hours
 ALTERNATE_OPERATION = Alternate Operation
 PRIORITY_OVERRIDE_TYPE = Priority Override Type
 ORDER_QUANTITY = Order Quantity
+USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION = One or more of the Skill Levels required for this Operation (%1%) have not been obtained or have expired.
+COMPLETIONS = Completions
+SHOP_DATA = Shop Data
+VIEW_TIME = View Time
+SUPERVISOR_OVERRIDE = Supervisor Override
+SKILL_LEVEL = Skill Level
+SKILL_DESCRIPTION = Skill Description
+SKILL_CURRENT = Skill Current
+OBTAINED = Obtained?
+EXPIRED = Expired?
+DATE_EXPIRED = Date Expired

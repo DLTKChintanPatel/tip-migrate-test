@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrPnCertDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -62,6 +63,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SourceInspectionCriteriaDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierStatusDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -231,6 +233,9 @@ public class SourceInspectionService {
     @Autowired
     private GStandardTextDAO gStandardTextDAO;
     
+    @Autowired
+    private SupplierStatusCodesDAO supplierStatusCodesDao;
+    
     
     public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
         SiListResponseDTO response = new SiListResponseDTO();
@@ -297,56 +302,84 @@ public class SourceInspectionService {
 
     public SiCreateResponseDTO SiCreate(SiCreateRequestDTO request) throws Exception {
         SiCreateResponseDTO response = new SiCreateResponseDTO();
-
-        RiRecord siRecord = new RiRecord();
-        org.springframework.beans.BeanUtils.copyProperties(request, siRecord);
-        siRecord.setRStatus("A");
-        siRecord.setFromHost("F");
-        siRecord.setInspStatus("W");
-        siRecord.setInspOrigin("S");
-        siRecord.setAttachmentGrp(0);
-        siRecord.setReinspect("F");
-        siRecord.setUsedInZ14Samp("F");
-        siRecord.setUsedInAutoSamp("F");
-        siRecord.setAutoReceiver("F");
-        siRecord.setRevision(0);
-        siRecord.setIsKeyDataModified("F");
-        siRecord.setHasInspectorAttach("F");
-        siRecord.setIsLotControlled("F");
-        siRecord.setPurchDetailViewed("F");
-        siRecord.setPurchAttachmentGrp(0);
-        siRecord.setSerializedDateCd("F");
-        siRecord.setIsLotSerial("F");
-        siRecord.setUsedIn1916Samp("F");
-        siRecord.setInspRequired("T");
-        siRecord.setQtyOpen(request.getLotQty());
-        siRecord.setQtyAccepted(BigDecimal.ZERO);
-        siRecord.setQtyRejected(BigDecimal.ZERO);
-        siRecord.setQtyScrap(BigDecimal.ZERO);
-        siRecord.setQtyMrb(BigDecimal.ZERO);
-        siRecord.setIitype("O");
-        siRecord.setTimeSpent(longValue(0));
-        siRecord.setSrcDateInserted(dateUtils.getCurrentDBDate());
-        siRecord.setSrcTotalQtyRcvd(BigDecimal.ZERO);
-        siRecord.setSrcFullyReceived("F");
-        siRecord.setDateModified(dateUtils.getCurrentDBDate());
-        siRecord.setQtyDestroyed(BigDecimal.ZERO);
-        siRecord.setOrigLotQty(BigDecimal.ZERO);
-        if ( siRecord.getIsSerialized() == null ) {
-            siRecord.setIsSerialized("F");
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //get RI Setup
+        RiSetup siConfig = riSetupDAO.getSiConfig(request.getBusinessUnit());
+        //get supplier status
+        boolean notNotify = false;
+        String supplierStatus = null;
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
+        if(status == null){
+            notNotify = false;
+        }else{
+            SupplierStatusDTO supplierDetail = status.get(0);
+            supplierStatus = supplierDetail.getNewStatus();
         }
-
-        boolean isSuccess = riRecordDAO.createSIRecord(siRecord);
-        if (isSuccess) {
-            BeanUtils.copyProperties(siRecord, response);
+    
+        if(siConfig.getSrStatusNotify() == null && siConfig.getSrStatusNotify2() == null && siConfig.getSrStatusNotify3() == null){
+           notNotify = true;
         }
-        response.setIsSuccess(isSuccess);
+        if(((siConfig.getSrStatusNotify() == null ? supplierStatus != null : !siConfig.getSrStatusNotify().equals(supplierStatus)) && (siConfig.getSrStatusNotify2() == null ? supplierStatus != null : !siConfig.getSrStatusNotify2().equals(supplierStatus)) && (siConfig.getSrStatusNotify3() == null ? supplierStatus != null : !siConfig.getSrStatusNotify3().equals(supplierStatus))) || notNotify){
+            RiRecord siRecord = new RiRecord();
+            org.springframework.beans.BeanUtils.copyProperties(request, siRecord);
+            siRecord.setRStatus("A");
+            siRecord.setFromHost("F");
+            siRecord.setInspStatus("W");
+            siRecord.setInspOrigin("S");
+            siRecord.setAttachmentGrp(0);
+            siRecord.setReinspect("F");
+            siRecord.setUsedInZ14Samp("F");
+            siRecord.setUsedInAutoSamp("F");
+            siRecord.setAutoReceiver("F");
+            siRecord.setRevision(0);
+            siRecord.setIsKeyDataModified("F");
+            siRecord.setHasInspectorAttach("F");
+            siRecord.setIsLotControlled("F");
+            siRecord.setPurchDetailViewed("F");
+            siRecord.setPurchAttachmentGrp(0);
+            siRecord.setSerializedDateCd("F");
+            siRecord.setIsLotSerial("F");
+            siRecord.setUsedIn1916Samp("F");
+            siRecord.setInspRequired("T");
+            siRecord.setQtyOpen(request.getLotQty());
+            siRecord.setQtyAccepted(BigDecimal.ZERO);
+            siRecord.setQtyRejected(BigDecimal.ZERO);
+            siRecord.setQtyScrap(BigDecimal.ZERO);
+            siRecord.setQtyMrb(BigDecimal.ZERO);
+            siRecord.setIitype("O");
+            siRecord.setTimeSpent(longValue(0));
+            siRecord.setSrcDateInserted(dateUtils.getCurrentDBDate());
+            siRecord.setSrcTotalQtyRcvd(BigDecimal.ZERO);
+            siRecord.setSrcFullyReceived("F");
+            siRecord.setDateModified(dateUtils.getCurrentDBDate());
+            siRecord.setQtyDestroyed(BigDecimal.ZERO);
+            siRecord.setOrigLotQty(BigDecimal.ZERO);
+            if ( siRecord.getIsSerialized() == null ) {
+                siRecord.setIsSerialized("F");
+            }
 
-        emailService.createEmailRecord(siRecord.getReceiverNum(), "RI", request.getWhoResp(), "NEW",
-                siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
-                null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
-                null, null, false, false, "", "", "");
+            boolean isSuccess = riRecordDAO.createSIRecord(siRecord);
+            if (isSuccess) {
+                BeanUtils.copyProperties(siRecord, response);
+            }
+            response.setIsSuccess(isSuccess);
 
+            emailService.createEmailRecord(siRecord.getReceiverNum(), "RI", request.getWhoResp(), "NEW",
+                    siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
+                    null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
+                    null, null, false, false, "", "", "");
+        }else{
+            String errorMessage = "";
+            if(!siConfig.getDfltContact1().equals("")){
+                errorMessage = siConfig.getDfltContact1();
+            }
+            if(!siConfig.getDfltContact2().equals("")){
+                errorMessage = errorMessage.concat( siConfig.getDfltContact2());
+                        
+            }
+            response.setMessage(errorMessage);
+        }
+        
         return response;
     }
 
@@ -445,7 +478,12 @@ public class SourceInspectionService {
             defectCodeDTOList.add(defectCodeDTO);
         }
         response.setDefectCodeList(defectCodeDTOList);
-
+        
+        //get supplier status
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
+        SupplierStatusDTO supplierStatus = status.get(0);
+        response.setSupplierStatus(supplierStatus);
+        
         String allowRiUseCriteriaStatus = request.getAllowRiUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
         if(siRecord.getRisn() != 0){  
@@ -771,6 +809,10 @@ public class SourceInspectionService {
 
         String allowRiUseCriteriaStatus = request.getAllowRiUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
+        //get supplier status
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
+        SupplierStatusDTO supplierStatus = status.get(0);
+        response.setSupplierStatus(supplierStatus);
         response.setgOperationStatusList(gOperationStatusList);
         response.setBusinessUnit(request.getBusinessUnit());
         response.setWhoModified(request.getWhoModified());
@@ -900,6 +942,7 @@ public class SourceInspectionService {
                 riTransact.setWhoResp(siInitiateRequestDTO.getWhoModified());
                 riTransact.setUidConfirmed("F");
                 riTransact.setTraceCode(serialDTO.getaTraceCode());
+                riTransact.setManufacturer(siInitiateResponseDTO.getRiRecord().getManufacturer());
                 riTransact.setRStatus("A");
                 riTransact.setQtySn(siInitiateResponseDTO.getRiRecord().getLotQty());
                 riTransact.setAction("O");
@@ -907,7 +950,7 @@ public class SourceInspectionService {
                 riTransact.setUsedInReceipt("F");
                 riTransact.setUidConfirmed("F");
                 //riTransact.setLotCode(lotCode); TODO need to update
-                //riTransact.setHostTransQty(BigDecimal.ONE); TODO need to update
+                riTransact.setHostTransQty(BigDecimal.ZERO);
                 riTransact.setRevision(siInitiateResponseDTO.getRiRecord().getRevision());
                 //riTransact.setHostSerialLotSubKey((0));
                 transactionDAO.saveSiTransact(riTransact);
@@ -1048,7 +1091,7 @@ public class SourceInspectionService {
                    String sequenceNum = generateSequenceNum(i);
                    aTraceCode =  siInitiateResponseDTO.getRiRecord().getBusinessUnit().concat(siInitiateResponseDTO.getRiRecord().getReceiverNum().concat(sequenceNum));
                    siInitiateResponseDTO.getSerialList().get(i-1).setaTraceCode(aTraceCode);
-               }
+                }
                
             }
             // Sort version
@@ -1067,17 +1110,17 @@ public class SourceInspectionService {
                     for(int i=1; i<= siInitiateResponseDTO.getSerialList().size(); i++){
                         a= aTraceCode.toCharArray();
                         if(a[4] < 'Z'){ 
-                            aTraceCode = String.valueOf(a[0]) + String.valueOf(a[1]) + String.valueOf(a[2]) + String.valueOf(a[3]) +  Character.toString((char)(charPosition(a[4]) + 1));;
+                            aTraceCode = String.valueOf(a[0]) + String.valueOf(a[1]) + String.valueOf(a[2]) + String.valueOf(a[3]) +  String.valueOf(charPosition(a[4]));
                         }else if(a[3] < 'Z'){
-                            aTraceCode = String.valueOf(a[0]) + String.valueOf(a[1]) + String.valueOf(a[2]) +  Character.toString((char)(charPosition(a[3]) + 1)) + 'A';
+                            aTraceCode = String.valueOf(a[0]) + String.valueOf(a[1]) + String.valueOf(a[2]) +  String.valueOf(charPosition(a[3])) + 'A';
                         }else if(a[2] < 'Z'){
-                            aTraceCode =  String.valueOf(a[0]) + String.valueOf(a[1]) +  Character.toString((char)(charPosition(a[2]) + 1)) + 'A'+ 'A';
+                            aTraceCode =  String.valueOf(a[0]) + String.valueOf(a[1]) +  String.valueOf(charPosition(a[2])) + 'A'+ 'A';
                         }else if(a[1] < 'Z'){
-                            aTraceCode =  String.valueOf(a[0]) +  Character.toString((char)(charPosition(a[1]) + 1)) + 'A' +'A' +'A';
+                            aTraceCode =  String.valueOf(a[0]) +  String.valueOf(charPosition(a[1])) + 'A' +'A' +'A';
                         }else if(a[0] < 'Z'){
-                            aTraceCode =  Character.toString((char)(charPosition(a[0]) + 1)) + 'A' + 'A' + 'A' + 'A';
+                            aTraceCode =  String.valueOf(charPosition(a[0])) + 'A' + 'A' + 'A' + 'A';
                         }
-                        siInitiateResponseDTO.getSerialList().get(i-1).setaTraceCode(aTraceCode);
+                    siInitiateResponseDTO.getSerialList().get(i-1).setaTraceCode(aTraceCode);
                 }
                 // update RISETUP LastShortValueUsed with the latest last traceCode.
                 riSetup.setLastShortValueUsed(aTraceCode);
@@ -1085,11 +1128,11 @@ public class SourceInspectionService {
             }
     }
     
-    // find char position
-    private int charPosition(char c){
-        int temp = (int)c;
-        int temp_integer = 64; //for upper case
-        return temp - temp_integer;
+    // Find Next char
+    private char charPosition(char c){
+          int temp = (int)c;
+          int temp_integer = temp + 1;
+          return (char)temp_integer;
     
     }
     

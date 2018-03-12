@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
@@ -25,6 +27,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -46,6 +49,8 @@ import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
+import com.tiptech.tipqaservices.dto.TestInspectListRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateUserSkillsResponseDTO;
 import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.nio.charset.StandardCharsets;
@@ -114,7 +119,13 @@ public class UserService {
     private SupplierMasterDAO supplierMasterDAO;
     
     @Autowired
+    private OperationDAO operationDAO;
+    
+    @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private TestInspectListService testInspectListService;
     
     private final AtomicLong loginSession = new AtomicLong(0);
     
@@ -929,6 +940,22 @@ public class UserService {
         
         UserSavedQueryResponseDTO response = new UserSavedQueryResponseDTO();
         response.setGUserSettingsPk(userSettings.getGUserSettingsPk());
+        return response;
+    }
+    
+    
+    public ValidateUserSkillsResponseDTO ifUserHasSkills(TestInspectListRequestDTO req) throws SQLException{
+        ValidateUserSkillsResponseDTO response = new ValidateUserSkillsResponseDTO();
+        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        boolean hasSkill = true;
+        hasSkill = testInspectListService.doesUserHaveSkillLevel(req);
+        if(!hasSkill){
+            List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequriedSkillLevelList(req.getOperationCode(), req.getBusinessUnit(), req.getLoginid());
+            response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
+        }
+        GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);
+        response.setOperationRecord(operationRecord);
+        response.setHasSkills(hasSkill);
         return response;
     }
 }
