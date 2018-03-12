@@ -1093,6 +1093,14 @@ class DataService {
          return this.doPut('uiLayout/saveLayout', params);
     }
 
+    saveUserPref(params){
+        return this.doPut('web/setUserPreferences', params);
+    }
+
+    getUserPref(params){
+        return this.doPut('web/getUserPreferences', params);
+    }
+
     // Audit Management server calls
     // TODO Remove this call
     getAuditList(params){

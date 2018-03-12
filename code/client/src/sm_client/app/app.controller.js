@@ -42,6 +42,8 @@ class AppController extends ComponentController {
         this.pageSize = 50;
         this.allSelected = false;
         this.allowSubmit = false;
+        this.ShowDashboard = false;
+        this.ClockOffCompletingSFEOP = false;
         this.vari;
         this.numberOfPagesSN;
         this.selectedSerialNumbers = [];
@@ -484,6 +486,49 @@ class AppController extends ComponentController {
                     });
                     angular.element("#selectBU").modal('show');
 
+            });
+        }
+
+        this.userPreference = ()=>{
+            let params = {
+                loginId : this.userData.loginId,
+            }
+            $log.info("Get User Preference obj:", params);
+            this.dataService.getUserPref(params).then(result =>{
+                if(result.data.message){
+                    this.warningMessage = result.data.message;
+                    angular.element('#warningMess').modal('show');
+                }else if(result.data.ldata){
+                    
+                    let userPrefdata = JSON.parse(result.data.ldata);
+                    this.ShowDashboard = userPrefdata.ShowDashboard;
+                    this.ClockOffCompletingSFEOP = userPrefdata.ClockOffCompletingSFEOP;
+                }else{
+                    this.ShowDashboard = true;
+                    this.ClockOffCompletingSFEOP = false;
+                }
+            });
+            angular.element("#userPref").modal('show');
+        }
+
+        /** Save user preferences configuration into the database */
+        this.saveUserPreference = ()=>{
+            let ShowDashboard = this.ShowDashboard;
+            let ClockOffCompletingSFEOP = this.ClockOffCompletingSFEOP;
+
+            let userPref = {ShowDashboard: ShowDashboard, ClockOffCompletingSFEOP: ClockOffCompletingSFEOP};
+            let userPreference = angular.toJson(userPref);  //Angular toJson strips out any $$ properties.
+
+            let params = {
+                loginId : this.userData.loginId,
+                lData: userPreference
+            }
+            $log.info("User Preference save obj:", params);
+            this.dataService.saveUserPref(params).then(result =>{
+                if(result.message){
+                    this.warningMessage = result.message;
+                    angular.element('#warningMess').modal('show');
+                }
             });
         }
 
