@@ -16,6 +16,7 @@ import org.springframework.http.ResponseEntity;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
+//@Ignore
 public class AttachmentControllerTest {
 
     private String resultValue;

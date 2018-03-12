@@ -570,6 +570,13 @@ public class CorrectiveActionService {
         if((caTaskPlanDTO.getAssignTo() != null && caTaskPlanOrig.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())){
             caTaskPlanDTO.setLastEscLoginid(null);
         }
+        //set new escalation date on assigned to value change
+        if(caTaskPlanDTO.getAssignTo() != null && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())){
+            if(request.getEscNotifyWfl() != null && caTaskPlanDTO.getDateActionDue() != null && !StringHelper.isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
+                Date indexDate = caTaskPlanDTO.getDateExtended()!= null? caTaskPlanDTO.getDateExtended():caTaskPlanDTO.getDateActionDue();
+                caTaskPlanDTO.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit()));
+            }
+        }
         //Clear escalation fields on clear of assigned to field
         if(StringHelper.isNullorEmpty(caTaskPlanDTO.getAssignTo()) && !StringHelper.isNullorEmpty(caTaskPlanOrig.getAssignTo())){
             caTaskPlanDTO.setLastEscLoginid(null);
@@ -1246,6 +1253,16 @@ public class CorrectiveActionService {
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, approvalGroups.get(i).getGroupId());
                         }else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())){
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                        }else if("T".equals(caTypeObj.getActivateParallelEmails())){
+                            //Send parallel emails to all approval rows id enabled 
+                            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+                            Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(EnumTypes.MODULE_NAME.CA, EnumTypes.EMAIL_TYPE.APPROVALS, buList, approvalGroups.get(i).getGroupId());
+                            if (loginIdsToNotify != null) {
+                                Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
+                                while(loginIdsToNotifyIter.hasNext()) {
+                                    createEmail(loginIdsToNotifyIter.next(), correctObj, req.getBusinessUnit());
+                                }
+                            }
                         }
                         CaAppr caAppr = new CaAppr();
                         caAppr.setCasn(req.getCasn());
@@ -1271,8 +1288,12 @@ public class CorrectiveActionService {
                         if("T".equals(caTypeObj.getAutoAssignAuthorWa())){
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
                         }else{
-                        //If no approval group exist
-                        reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getGroupId());
+                            //If auto assign is off, reassign to selected login id, else assign to author
+                            if(req.getIsCreateApprovalGroup()){
+                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, req.getGroupId());
+                            }else{
+                                reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector());
+                            }
                         }
                     }
                 }else{
@@ -1506,7 +1527,7 @@ public class CorrectiveActionService {
                 }
             }
         }
-       
+        
     }
     
     private void createEmail(String loginId, Correct correctObj, String businessUnit) throws Exception{
@@ -1624,22 +1645,22 @@ public class CorrectiveActionService {
         }
         if(caType.getMustCompleteAssignTo().equals("T") && calineCaCo.size() > 0){
             for(int i =0 ; i< calineCaCo.size() ;i++){
-                List<String> letters  = new ArrayList<>();
-                letters.add(calineCaCo.get(i).getCaLetter());
-                List<CaTaskPlan> taskPlanListPerLetter =  caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), letters);
-                List<String> assignToListPerLetter = null;
-                for(int j=0;j<taskPlanListPerLetter.size();j++){
-                    assignToListPerLetter = new ArrayList<>();
-                    if(!isNullorEmpty(taskPlanListPerLetter.get(j).getAssignTo())){
-                        assignToListPerLetter.add(taskPlanListPerLetter.get(j).getAssignTo());
+                if("T".equals(calineCaCo.get(i).getDetailTaskPlanReq())){
+                    List<String> letters  = new ArrayList<>();
+                    letters.add(calineCaCo.get(i).getCaLetter());
+                    List<CaTaskPlan> taskPlanListPerLetter =  caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), letters);
+                    List<String> assignToListPerLetter = new ArrayList<>();
+                    for(int j=0;j<taskPlanListPerLetter.size();j++){
+                        if(!isNullorEmpty(taskPlanListPerLetter.get(j).getAssignTo())){
+                            assignToListPerLetter.add(taskPlanListPerLetter.get(j).getAssignTo());
+                        }
+                    }
+                    if(assignToListPerLetter == null || assignToListPerLetter.isEmpty()){
+                        response.setMessage("ASSIGN_TO_IS_EMPTY");
+                        return response;
                     }
                 }
-                if(assignToListPerLetter == null || assignToListPerLetter.isEmpty()){
-                    response.setMessage("ASSIGN_TO_IS_EMPTY");
-                    return response;
-                }
             }
-
         }
         return response;
     }

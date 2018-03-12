@@ -233,7 +233,7 @@ public class InspectionListingRequestDTO extends UserLoginResponseDTO implements
              * Lot Qty must be populated if there are no serial numbers. 
              * InspectionType can be either blank, null, "L", "R", or "E".  First Article "F" is not supported. 
              */
-            if ((getBusinessUnit() == null) || (orderNum == null) || (operation == null)
+            if ((getBusinessUnit() == null) || (orderNum == null) || (operation == null) || (getMasterBusinessUnit() == null)
                     || (stepOrder == null) || (subStepOrder == null) //|| (serials == null)
                     || (lotQty == null && (serials == null || serials.length == 0)) || (ipType == null)
                     || ((inspectionType != null) && (!"".equalsIgnoreCase(inspectionType)) && (!"L".equalsIgnoreCase(inspectionType)) && (!"E".equalsIgnoreCase(inspectionType)) && (!"R".equalsIgnoreCase(inspectionType)))) {

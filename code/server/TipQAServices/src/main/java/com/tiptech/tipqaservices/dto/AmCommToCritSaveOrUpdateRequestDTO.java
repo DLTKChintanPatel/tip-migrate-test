@@ -79,7 +79,17 @@ public class AmCommToCritSaveOrUpdateRequestDTO extends BaseDTO{
         this.activateCriterias = activateCriterias;
     }
 
-
+    @Override
+    public boolean validate() throws Exception {
+        boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "AM Comm to Crit Save or Update request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 
     
     

@@ -1,0 +1,2082 @@
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.domain.AmPwadmin;
+import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.AmBaseDTO;
+import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmReverseAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmReverseAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
+import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditInitiateRequestDTO;
+import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditTypesRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetAmPartGroupToCommonCritListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAmPartGroupToCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetAmProcessCodesToCommonCritListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAmProcessCodesToCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetAuditCommonCriteriaListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAuditCommonCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
+import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
+import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
+import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
+import java.util.List;
+import javax.servlet.http.HttpServletRequest;
+import org.junit.AfterClass;
+import org.junit.BeforeClass;
+import org.junit.Test;
+import static org.junit.Assert.*;
+import org.junit.Ignore;
+import org.springframework.http.ResponseEntity;
+import org.springframework.mock.web.MockHttpServletRequest;
+
+/**
+ *
+ * @author Benjamin Holewinski<benh@tiptech.com>
+ */
+//@Ignore
+public class AuditControllerTest {
+
+    private String resultValue;
+    private final String expValue = "request expects a value for the following";
+
+    private final String testGetAuditIdentification = "testGetAuditIdentification";
+    private final String testQueryAuditList = "testQueryAuditList";
+    private final String testGetAuditList = "testGetAuditList";
+    private final String testGetAuditResult = "testGetAuditResult";
+    private final String testUpdateCriteria = "testUpdateCriteria";
+    private final String testSaveAuditRecord = "testSaveAuditRecord";
+    private final String testGetAuditMemoText = "testGetAuditMemoText";
+    private final String testReassignAudit = "testReassignAudit";
+    private final String testGetViewableAuditTypeList = "testGetViewableAuditTypeList";
+    private final String testGetAvailableAuditTypes = "testGetAvailableAuditTypes";
+    private final String testLockAudit = "testLockAudit";
+    private final String testUnlockAudit = "testUnlockAudit";
+    private final String testAuditCleanup = "testAuditCleanup";
+    private final String testAuditUnlockLogout = "testAuditUnlockLogout";
+    private final String testGetCommodityCodeList = "testGetCommodityCodeList";
+    private final String testGetCommodityToCommonCritRelationList = "testGetCommodityToCommonCritRelationList";
+    private final String testGetAMCommonCriteria = "testGetAMCommonCriteria";
+    private final String testGetAmCommonCritRelationList = "testGetAmCommonCritRelationList";
+    private final String testAmCommodityToCommonCritSaveOrUpdate = "testAmCommodityToCommonCritSaveOrUpdate";
+    private final String testGetProcessCodeListForProcessToCommonCritRelation = "testGetProcessCodeListForProcessToCommonCritRelation";
+    private final String testGetProcessToCommonCritRelationList = "testGetProcessToCommonCritRelationList";
+    private final String testAmProcessToCommonCritSaveOrUpdate = "testAmProcessToCommonCritSaveOrUpdate";
+    private final String testGetAuditTypeCommonCriteria = "testGetAuditTypeCommonCriteria";
+    private final String testSaveAuditTypeCommonCriteria = "testSaveAuditTypeCommonCriteria";
+    private final String testGetPartGroupListForPartGroupToCommonCritRelation = "testGetPartGroupListForPartGroupToCommonCritRelation";
+    private final String testGetPartGroupToCommonCritRelationList = "testGetPartGroupToCommonCritRelationList";
+    private final String testAmPartGroupToCommonCritSaveOrUpdate = "testAmPartGroupToCommonCritSaveOrUpdate";
+    private final String testAmSchedulingGetList = "testAmSchedulingGetList";
+    private final String testAmSchedulingTypeSelect = "testAmSchedulingTypeSelect";
+    private final String testGetProcessCodeList = "testGetProcessCodeList";
+    private final String testGetPartGroupList = "testGetPartGroupList";
+    private final String testGetObjectiveComments = "testGetObjectiveComments";
+    private final String testSaveAmAuditToCommodity = "testSaveAmAuditToCommodity";
+    private final String testDeleteAmAuditToCommodity = "testDeleteAmAuditToCommodity";
+    private final String testSaveAmAuditToPartNumber = "testSaveAmAuditToPartNumber";
+    private final String testDeleteAmAuditToPartNumber = "testDeleteAmAuditToPartNumber";
+    private final String testSaveAmAuditToPartGroup = "testSaveAmAuditToPartGroup";
+    private final String testDeleteAmAuditToPartGroup = "testDeleteAmAuditToPartGroup";
+    private final String testSaveAmAuditToProcessCode = "testSaveAmAuditToProcessCode";
+    private final String testDeleteAmAuditToProcessCode = "testDeleteAmAuditToProcessCode";
+    private final String testCreateOrUpdateAudit = "testCreateOrUpdateAudit";
+    private final String testDeleteScheduledAudit = "testDeleteScheduledAudit";
+    private final String testReactivateScheduledAudit = "testReactivateScheduledAudit";
+    private final String testGetAmPwadmin = "testGetAmPwadmin";
+    private final String testAuditInitiate = "testAuditInitiate";
+    private final String testReverseAudit = "testReverseAudit";
+    private final String testDownloadReport = "testDownloadReport";
+
+    private final String nullRequest = "_NullRequest";
+    private final String emptyRequest = "_EmptyRequest";
+
+    private final String testPassed = " Test Passed!";
+    private final String testFailed = " Test Failed! Message: ";
+
+    public AuditControllerTest() {
+    }
+
+    @BeforeClass
+    public static void setUpClass() {
+    }
+
+    @AfterClass
+    public static void tearDownClass() {
+    }
+
+    /**
+     * Test of getAuditIdentification method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAuditIdentification_NullRequest() {
+        try {
+            //Arrange
+            AuditIdentificationRequestDTO req = null;
+            AuditController instance = new AuditController();
+            AuditIdentificationResponseDTO expResult = null;
+
+            //Act
+            AuditIdentificationResponseDTO result = instance.getAuditIdentification(req);
+
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetAuditIdentification + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAuditIdentification + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of queryAuditList method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testQueryAuditList_NullRequest() {
+        try {
+            //Arrange
+            QueryRequestDTO req = null;
+            AuditController instance = new AuditController();
+            AuditListResponseDTO expResult = null;
+
+            //Act
+            AuditListResponseDTO result = instance.queryAuditList(req);
+
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testQueryAuditList + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testQueryAuditList + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAuditResult method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAuditResult_NullRequest() {
+        try {
+            //Arrange
+            SavedCriteriaListRequestDTO req = null;
+            AuditController instance = new AuditController();
+            SavedCriteriaListResponseDTO expResult = null;
+            //Act
+            SavedCriteriaListResponseDTO result = instance.getAuditResult(req);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetAuditResult + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAuditResult + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of updateCriteria method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testUpdateCriteria_NullRequest() {
+        try {
+            //Arrange
+            UpdateCriteriaRequestDTO req = null;
+            HttpServletRequest request = null;
+            AuditController instance = new AuditController();
+            AuditSaveResponseDTO expResult = null;
+            //Act
+            AuditSaveResponseDTO result = instance.updateCriteria(req, request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testUpdateCriteria + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testUpdateCriteria + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of saveAuditRecord method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testSaveAuditRecord_NullRequest() {
+        try {
+            //Arrange
+            SaveAuditRequestDTO req = null;
+            HttpServletRequest request = null;
+            AuditController instance = new AuditController();
+            AuditSaveResponseDTO expResult = null;
+            //Act
+            AuditSaveResponseDTO result = instance.saveAuditRecord(req, request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testSaveAuditRecord + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAuditRecord + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAuditMemoText method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAuditMemoText_NullRequest() {
+        try {
+            //Arrange
+            MemoRequestDTO req = null;
+            AuditController instance = new AuditController();
+            MemoResponseDTO expResult = null;
+            //Act
+            MemoResponseDTO result = instance.getAuditMemoText(req);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetAuditMemoText + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAuditMemoText + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of reassignAudit method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testReassignAudit_NullRequest() {
+        try {
+            //Arrange
+            ReassignAuditRequestDTO req = null;
+            HttpServletRequest httpReq = null;
+            AuditController instance = new AuditController();
+            ReassignAuditResponseDTO expResult = null;
+            //Act
+            ReassignAuditResponseDTO result = instance.reassignAudit(req, httpReq);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testReassignAudit + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testReassignAudit + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAvailableAuditTypes method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAvailableAuditTypes_NullRequest() {
+        try {
+            //Arrange
+            AuditTypesRequestDTO req = null;
+            AuditController instance = new AuditController();
+            AmTypeListResponseDTO expResult = null;
+            //Act
+            AmTypeListResponseDTO result = instance.getAvailableAuditTypes(req);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testDownloadReport + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDownloadReport + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of lockAudit method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testLockAudit_NullRequest() {
+        try {
+            //Arrange
+            AuditIdentificationRequestDTO aRequest = null;
+            AuditController instance = new AuditController();
+            RecordLockingResponseDTO expResult = null;
+            //Act
+            RecordLockingResponseDTO result = instance.lockAudit(aRequest);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testLockAudit + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testLockAudit + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of unlockAudit method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testUnlockAudit_NullRequest() {
+        try {
+            //Arrange
+            AuditIdentificationRequestDTO aRequest = null;
+            AuditController instance = new AuditController();
+            RecordLockingResponseDTO expResult = null;
+            //Act
+            RecordLockingResponseDTO result = instance.unlockAudit(aRequest);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testUnlockAudit + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testUnlockAudit + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of auditCleanup method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAuditCleanup_NullRequest() {
+        try {
+            //Arrange
+            SaveAuditRequestDTO aRequest = null;
+            HttpServletRequest request = null;
+            AuditController instance = new AuditController();
+            AuditSaveResponseDTO expResult = null;
+            
+            //Act
+            AuditSaveResponseDTO result = instance.auditCleanup(aRequest, request);
+
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testAuditCleanup + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAuditCleanup + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of auditUnlockLogout method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAuditUnlockLogout_NullRequest() {
+        try {
+            //Arrange
+            SaveAuditRequestDTO aRequest = null;
+            HttpServletRequest request = null;
+            AuditController instance = new AuditController();
+            AuditSaveResponseDTO expResult = null;
+            //Act
+            AuditSaveResponseDTO result = instance.auditUnlockLogout(aRequest, request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testAuditUnlockLogout + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAuditUnlockLogout + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getCommodityCodeList method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetCommodityCodeList_NullRequest() {
+        try {
+            //Arrange
+            GetCommodityCodesRequestDTO aRequest = null;
+            AuditController instance = new AuditController();
+            GetCommodityCodesResponseDTO expResult = null;
+            //Act
+            GetCommodityCodesResponseDTO result = instance.getCommodityCodeList(aRequest);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetCommodityCodeList + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetCommodityCodeList + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getCommodityToCommonCritRelationList method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetCommodityToCommonCritRelationList_NullRequest() {
+        try {
+            //Arrange
+            GetAmCommodityCodeToCommonCritListRequestDTO request = null;
+            AuditController instance = new AuditController();
+            GetAmCommodityCodeToCommonCritListResponseDTO expResult = null;
+            //Act
+            GetAmCommodityCodeToCommonCritListResponseDTO result = instance.getCommodityToCommonCritRelationList(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetCommodityToCommonCritRelationList + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetCommodityToCommonCritRelationList + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAmCommonCritRelationList method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAmCommonCritRelationList_NullRequest() {
+        try {
+            //Arrange
+            GetAuditCommonCriteriaListRequestDTO request = null;
+            AuditController instance = new AuditController();
+            GetAuditCommonCriteriaListResponseDTO expResult = null;
+            //Act
+            GetAuditCommonCriteriaListResponseDTO result = instance.getAmCommonCritRelationList(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetAmCommonCritRelationList + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAmCommonCritRelationList + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of amCommodityToCommonCritSaveOrUpdate method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAmCommodityToCommonCritSaveOrUpdate_NullRequest() {
+        try {
+            //Arrange
+            AmCommToCritSaveOrUpdateRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmCommToCritSaveOrUpdateRequestDTO expResult = null;
+            //Act
+            AmCommToCritSaveOrUpdateRequestDTO result = instance.amCommodityToCommonCritSaveOrUpdate(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testAmCommodityToCommonCritSaveOrUpdate + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAmCommodityToCommonCritSaveOrUpdate + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getProcessCodeListForProcessToCommonCritRelation method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetProcessCodeListForProcessToCommonCritRelation_NullRequest() {
+        try {
+            //Arrange
+            GetProcessCodesRequestDTO aRequest = null;
+            AuditController instance = new AuditController();
+            GetProcessCodesResponseDTO expResult = null;
+            //Act
+            GetProcessCodesResponseDTO result = instance.getProcessCodeListForProcessToCommonCritRelation(aRequest);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetProcessCodeListForProcessToCommonCritRelation + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetProcessCodeListForProcessToCommonCritRelation + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getProcessToCommonCritRelationList method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetProcessToCommonCritRelationList_NullRequest() {
+        try {
+            //Arrange
+            GetAmProcessCodesToCommonCritListRequestDTO request = null;
+            AuditController instance = new AuditController();
+            GetAmProcessCodesToCommonCritListResponseDTO expResult = null;
+            //Act
+            GetAmProcessCodesToCommonCritListResponseDTO result = instance.getProcessToCommonCritRelationList(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetProcessToCommonCritRelationList + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetProcessToCommonCritRelationList + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of amProcessToCommonCritSaveOrUpdate method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAmProcessToCommonCritSaveOrUpdate_NullRequest() {
+        try {
+            //Arrange
+            AmProcessToCritSaveOrUpdateRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmProcessToCritSaveOrUpdateRequestDTO expResult = null;
+            //Act
+            AmProcessToCritSaveOrUpdateRequestDTO result = instance.amProcessToCommonCritSaveOrUpdate(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testAmProcessToCommonCritSaveOrUpdate + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAmProcessToCommonCritSaveOrUpdate + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAuditTypeCommonCriteria method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAuditTypeCommonCriteria_NullRequest() {
+        try {
+            //Arrange
+            AuditTypeCommonCritRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AuditTypeCommonCritResponseDTO expResult = null;
+            //Act
+            AuditTypeCommonCritResponseDTO result = instance.getAuditTypeCommonCriteria(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetAuditTypeCommonCriteria + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAuditTypeCommonCriteria + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of saveAuditTypeCommonCriteria method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testSaveAuditTypeCommonCriteria_NullRequest() {
+        try {
+            //Arrange
+            AuditTypeCommCritSaveRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AuditTypeCommonCritResponseDTO expResult = null;
+            //Act
+            AuditTypeCommonCritResponseDTO result = instance.saveAuditTypeCommonCriteria(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testSaveAuditTypeCommonCriteria + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAuditTypeCommonCriteria + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getPartGroupListForPartGroupToCommonCritRelation method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetPartGroupListForPartGroupToCommonCritRelation_NullRequest() {
+        try {
+            //Arrange
+            GetPartGroupForAMRequestDTO aRequest = null;
+            AuditController instance = new AuditController();
+            GetPartGroupResponseDTO expResult = null;
+            //Act
+            GetPartGroupResponseDTO result = instance.getPartGroupListForPartGroupToCommonCritRelation(aRequest);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetPartGroupListForPartGroupToCommonCritRelation + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetPartGroupListForPartGroupToCommonCritRelation + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getPartGroupToCommonCritRelationList method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetPartGroupToCommonCritRelationList_NullRequest() {
+        try {
+            //Arrange
+            GetAmPartGroupToCommonCritListRequestDTO request = null;
+            AuditController instance = new AuditController();
+            GetAmPartGroupToCommonCritListResponseDTO expResult = null;
+            //Act
+            GetAmPartGroupToCommonCritListResponseDTO result = instance.getPartGroupToCommonCritRelationList(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetPartGroupToCommonCritRelationList + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetPartGroupToCommonCritRelationList + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of amPartGroupToCommonCritSaveOrUpdate method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAmPartGroupToCommonCritSaveOrUpdate_NullRequest() {
+        try {
+            //Arrange
+            AmPartGroupToCritSaveOrUpdateRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmPartGroupToCritSaveOrUpdateRequestDTO expResult = null;
+            //Act
+            AmPartGroupToCritSaveOrUpdateRequestDTO result = instance.amPartGroupToCommonCritSaveOrUpdate(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testAmPartGroupToCommonCritSaveOrUpdate + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAmPartGroupToCommonCritSaveOrUpdate + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of amSchedulingGetList method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAmSchedulingGetList_NullRequest() {
+        try {
+            //Arrange
+            AuditSchedulingQueryRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AuditSchedulingQueryResponseDTO expResult = null;
+            //Act
+            AuditSchedulingQueryResponseDTO result = instance.amSchedulingGetList(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testAmSchedulingGetList + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAmSchedulingGetList + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of amSchedulingTypeSelect method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAmSchedulingTypeSelect_NullRequest() {
+        try {
+            //Arrange
+            AuditSchedulingTypeRequestDTO request = null;
+            AuditController instance = new AuditController();
+            List<AmType> expResult = null;
+            //Act
+            List<AmType> result = instance.amSchedulingTypeSelect(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testAmSchedulingTypeSelect + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAmSchedulingTypeSelect + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getObjectiveComments method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetObjectiveComments_NullRequest() {
+        try {
+            //Arrange
+            amObjectiveCommentsRequestDTO req = null;
+            AuditController instance = new AuditController();
+            amObjectiveCommentsResponseDTO expResult = null;
+            //Act
+            amObjectiveCommentsResponseDTO result = instance.getObjectiveComments(req);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testGetObjectiveComments + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetObjectiveComments + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of saveAmAuditToCommodity method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testSaveAmAuditToCommodity_NullRequest() {
+        try {
+            //Arrange
+            AmAuditToCommSaveOrDeleteRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmAuditToCommSaveOrDeleteRequestDTO expResult = null;
+            //Act
+            AmAuditToCommSaveOrDeleteRequestDTO result = instance.saveAmAuditToCommodity(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testSaveAmAuditToCommodity + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAmAuditToCommodity + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of deleteAmAuditToCommodity method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testDeleteAmAuditToCommodity_NullRequest() {
+        try {
+            //Arrange
+            AmAuditToCommSaveOrDeleteRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmAuditToCommSaveOrDeleteRequestDTO expResult = null;
+            //Act
+            AmAuditToCommSaveOrDeleteRequestDTO result = instance.deleteAmAuditToCommodity(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testDeleteAmAuditToCommodity + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteAmAuditToCommodity + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of saveAmAuditToPartNumber method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testSaveAmAuditToPartNumber_NullRequest() {
+        try {
+            //Arrange
+            AmAuditToPartNumberSaveOrDeleteRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmAuditToPartNumberSaveOrDeleteRequestDTO expResult = null;
+            //Act
+            AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartNumber(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testSaveAmAuditToPartNumber + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAmAuditToPartNumber + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of deleteAmAuditToPartNumber method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testDeleteAmAuditToPartNumber_NullRequest() {
+        try {
+            //Arrange
+            AmAuditToPartNumberSaveOrDeleteRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmAuditToPartNumberSaveOrDeleteRequestDTO expResult = null;
+            //Act
+            AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartNumber(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testDeleteAmAuditToPartNumber + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteAmAuditToPartNumber + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of saveAmAuditToPartGroup method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testSaveAmAuditToPartGroup_NullRequest() {
+        try {
+            //Arrange
+            AmAuditToPartGroupSaveOrDeleteRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmAuditToPartGroupSaveOrDeleteRequestDTO expResult = null;
+            //Act
+            AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartGroup(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testSaveAmAuditToPartGroup + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAmAuditToPartGroup + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of deleteAmAuditToPartGroup method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testDeleteAmAuditToPartGroup_NullRequest() {
+        try {
+            //Arrange
+            AmAuditToPartGroupSaveOrDeleteRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmAuditToPartGroupSaveOrDeleteRequestDTO expResult = null;
+            //Act
+            AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartGroup(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testDeleteAmAuditToPartGroup + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteAmAuditToPartGroup + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of saveAmAuditToProcessCode method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testSaveAmAuditToProcessCode_NullRequest() {
+        try {
+            //Arrange
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO expResult = null;
+            //Act
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.saveAmAuditToProcessCode(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testSaveAmAuditToProcessCode + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAmAuditToProcessCode + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of deleteAmAuditToProcessCode method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testDeleteAmAuditToProcessCode_NullRequest() {
+        try {
+            //Arrange
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO expResult = null;
+            //Act
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.deleteAmAuditToProcessCode(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testDeleteAmAuditToProcessCode + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteAmAuditToProcessCode + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of createOrUpdateAudit method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testCreateOrUpdateAudit_NullRequest() {
+        try {
+            //Arrange
+            CreateOrUpdateAuditRequestDTO request = null;
+            AuditController instance = new AuditController();
+            CreateOrUpdateAuditRequestDTO expResult = null;
+            //Act
+            CreateOrUpdateAuditRequestDTO result = instance.createOrUpdateAudit(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testCreateOrUpdateAudit + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testCreateOrUpdateAudit + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of deleteScheduledAudit method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testDeleteScheduledAudit_NullRequest() {
+        try {
+            //Arrange
+            AmDeleteScheduledAuditRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AuditListResponseDTO expResult = null;
+            //Act
+            AuditListResponseDTO result = instance.deleteScheduledAudit(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testDeleteScheduledAudit + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteScheduledAudit + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of reactivateScheduledAudit method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testReactivateScheduledAudit_NullRequest() {
+        try {
+            //Arrange
+            AmReactivateScheduledAuditRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AuditListResponseDTO expResult = null;
+            //Act
+            AuditListResponseDTO result = instance.reactivateScheduledAudit(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testReactivateScheduledAudit + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testReactivateScheduledAudit + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of auditInitiate method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAuditInitiate_NullRequest() {
+        try {
+            //Arrange
+            AuditInitiateRequestDTO request = null;
+            AuditController instance = new AuditController();
+            CreateOrUpdateAuditRequestDTO expResult = null;
+            //Act
+            CreateOrUpdateAuditRequestDTO result = instance.auditInitiate(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testAuditInitiate + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAuditInitiate + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of reverseAudit method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testReverseAudit_NullRequest() {
+        try {
+            //Arrange
+            AmReverseAuditRequestDTO request = null;
+            AuditController instance = new AuditController();
+            AmReverseAuditResponseDTO expResult = null;
+            //Act
+            AmReverseAuditResponseDTO result = instance.reverseAudit(request);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testReverseAudit + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testReverseAudit + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of downloadReport method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testDownloadReport_NullRequest() {
+        try {
+            //Arrange
+            AmBaseDTO req = null;
+            AuditController instance = new AuditController();
+            ResponseEntity expResult = null;
+            //Act
+            ResponseEntity result = instance.downloadReport(req);
+            //Assert
+            assertEquals(expResult, result);
+            System.out.println(testDownloadReport + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDownloadReport + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAuditIdentification method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAuditIdentification_EmptyRequest() {
+        try {
+            //Arrange
+            AuditIdentificationRequestDTO req = new AuditIdentificationRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditIdentificationResponseDTO result = instance.getAuditIdentification(req);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetAuditIdentification + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAuditIdentification + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of queryAuditList method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testQueryAuditList_EmptyRequest() {
+        try {
+            //Arrange
+            QueryRequestDTO req = new QueryRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditListResponseDTO result = instance.queryAuditList(req);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testQueryAuditList + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testQueryAuditList + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAuditResult method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAuditResult_EmptyRequest() {
+        try {
+            //Arrange
+            SavedCriteriaListRequestDTO req = new SavedCriteriaListRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            SavedCriteriaListResponseDTO result = instance.getAuditResult(req);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetAuditResult + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAuditResult + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of updateCriteria method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testUpdateCriteria_EmptyRequest() {
+        try {
+            //Arrange
+            UpdateCriteriaRequestDTO req = new UpdateCriteriaRequestDTO();
+            HttpServletRequest request = null;
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditSaveResponseDTO result = instance.updateCriteria(req, request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testUpdateCriteria + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testUpdateCriteria + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of saveAuditRecord method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testSaveAuditRecord_EmptyRequest() {
+        try {
+            //Arrange
+            SaveAuditRequestDTO req = new SaveAuditRequestDTO();
+            HttpServletRequest request = null;
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditSaveResponseDTO result = instance.saveAuditRecord(req, request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testSaveAuditRecord + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAuditRecord + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAuditMemoText method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAuditMemoText_EmptyRequest() {
+        try {
+            //Arrange
+            MemoRequestDTO req = new MemoRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            MemoResponseDTO result = instance.getAuditMemoText(req);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetAuditMemoText + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAuditMemoText + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of reassignAudit method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testReassignAudit_EmptyRequest() {
+        try {
+            //Arrange
+            ReassignAuditRequestDTO req = new ReassignAuditRequestDTO();
+            MockHttpServletRequest httpReq = new MockHttpServletRequest();
+            httpReq.setRemoteHost("test");
+            AuditController instance = new AuditController();
+
+            //Act
+            ReassignAuditResponseDTO result = instance.reassignAudit(req, httpReq);
+            System.out.println("This is the AMSN: " + req.getAmsn());
+            resultValue = result.getMessage();
+
+            System.out.println("This is the result:" + resultValue);
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testReassignAudit + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testReassignAudit + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAvailableAuditTypes method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAvailableAuditTypes_EmptyRequest() {
+        try {
+            //Arrange
+            AuditTypesRequestDTO req = new AuditTypesRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmTypeListResponseDTO result = instance.getAvailableAuditTypes(req);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetAvailableAuditTypes + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAvailableAuditTypes + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of lockAudit method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testLockAudit_EmptyRequest() {
+        try {
+            //Arrange
+            AuditIdentificationRequestDTO aRequest = new AuditIdentificationRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            RecordLockingResponseDTO result = instance.lockAudit(aRequest);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testLockAudit + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testLockAudit + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of unlockAudit method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testUnlockAudit_EmptyRequest() {
+        try {
+            //Arrange
+            AuditIdentificationRequestDTO aRequest = new AuditIdentificationRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            RecordLockingResponseDTO result = instance.unlockAudit(aRequest);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testUnlockAudit + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testUnlockAudit + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of auditCleanup method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAuditCleanup_EmptyRequest() {
+        try {
+            //Arrange
+            SaveAuditRequestDTO aRequest = new SaveAuditRequestDTO();
+            MockHttpServletRequest httpReq = new MockHttpServletRequest();
+            httpReq.setRemoteHost("test");
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditSaveResponseDTO result = instance.auditCleanup(aRequest, httpReq);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testAuditCleanup + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAuditCleanup + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of auditUnlockLogout method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAuditUnlockLogout_EmptyRequest() {
+        try {
+            //Arrange
+            SaveAuditRequestDTO aRequest = new SaveAuditRequestDTO();
+            MockHttpServletRequest httpReq = new MockHttpServletRequest();
+            httpReq.setRemoteHost("test");
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditSaveResponseDTO result = instance.auditUnlockLogout(aRequest, httpReq);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testAuditUnlockLogout + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAuditUnlockLogout + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getCommodityCodeList method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetCommodityCodeList_EmptyRequest() {
+        try {
+            //Arrange
+            GetCommodityCodesRequestDTO aRequest = new GetCommodityCodesRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            GetCommodityCodesResponseDTO result = instance.getCommodityCodeList(aRequest);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetCommodityCodeList + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetCommodityCodeList + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getCommodityToCommonCritRelationList method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetCommodityToCommonCritRelationList_EmptyRequest() {
+        try {
+            //Arrange
+            GetAmCommodityCodeToCommonCritListRequestDTO request = new GetAmCommodityCodeToCommonCritListRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            GetAmCommodityCodeToCommonCritListResponseDTO result = instance.getCommodityToCommonCritRelationList(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetCommodityToCommonCritRelationList + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetCommodityToCommonCritRelationList + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAmCommonCritRelationList method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAmCommonCritRelationList_EmptyRequest() {
+        try {
+            //Arrange
+            GetAuditCommonCriteriaListRequestDTO request = new GetAuditCommonCriteriaListRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            GetAuditCommonCriteriaListResponseDTO result = instance.getAmCommonCritRelationList(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetAmCommonCritRelationList + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAmCommonCritRelationList + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of amCommodityToCommonCritSaveOrUpdate method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAmCommodityToCommonCritSaveOrUpdate_EmptyRequest() {
+        try {
+            //Arrange
+            AmCommToCritSaveOrUpdateRequestDTO request = new AmCommToCritSaveOrUpdateRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmCommToCritSaveOrUpdateRequestDTO result = instance.amCommodityToCommonCritSaveOrUpdate(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testAmCommodityToCommonCritSaveOrUpdate + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAmCommodityToCommonCritSaveOrUpdate + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getProcessCodeListForProcessToCommonCritRelation method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetProcessCodeListForProcessToCommonCritRelation_EmptyRequest() {
+        try {
+            //Arrange
+            GetProcessCodesRequestDTO aRequest = new GetProcessCodesRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            GetProcessCodesResponseDTO result = instance.getProcessCodeListForProcessToCommonCritRelation(aRequest);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetProcessCodeListForProcessToCommonCritRelation + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetProcessCodeListForProcessToCommonCritRelation + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getProcessToCommonCritRelationList method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetProcessToCommonCritRelationList_EmptyRequest() {
+        try {
+            //Arrange
+            GetAmProcessCodesToCommonCritListRequestDTO request = new GetAmProcessCodesToCommonCritListRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            GetAmProcessCodesToCommonCritListResponseDTO result = instance.getProcessToCommonCritRelationList(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetProcessToCommonCritRelationList + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetProcessToCommonCritRelationList + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of amProcessToCommonCritSaveOrUpdate method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAmProcessToCommonCritSaveOrUpdate_EmptyRequest() {
+        try {
+            //Arrange
+            AmProcessToCritSaveOrUpdateRequestDTO request = new AmProcessToCritSaveOrUpdateRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmProcessToCritSaveOrUpdateRequestDTO result = instance.amProcessToCommonCritSaveOrUpdate(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testAmProcessToCommonCritSaveOrUpdate + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAmProcessToCommonCritSaveOrUpdate + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAuditTypeCommonCriteria method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAuditTypeCommonCriteria_EmptyRequest() {
+        try {
+            //Arrange
+            AuditTypeCommonCritRequestDTO request = new AuditTypeCommonCritRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditTypeCommonCritResponseDTO result = instance.getAuditTypeCommonCriteria(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetAuditTypeCommonCriteria + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAuditTypeCommonCriteria + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of saveAuditTypeCommonCriteria method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testSaveAuditTypeCommonCriteria_EmptyRequest() {
+        try {
+            //Arrange
+            AuditTypeCommCritSaveRequestDTO request = new AuditTypeCommCritSaveRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditTypeCommonCritResponseDTO result = instance.saveAuditTypeCommonCriteria(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testSaveAuditTypeCommonCriteria + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAuditTypeCommonCriteria + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getPartGroupListForPartGroupToCommonCritRelation method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetPartGroupListForPartGroupToCommonCritRelation_EmptyRequest() {
+        try {
+            //Arrange
+            GetPartGroupForAMRequestDTO aRequest = new GetPartGroupForAMRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            GetPartGroupResponseDTO result = instance.getPartGroupListForPartGroupToCommonCritRelation(aRequest);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetPartGroupListForPartGroupToCommonCritRelation + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetPartGroupListForPartGroupToCommonCritRelation + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getPartGroupToCommonCritRelationList method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetPartGroupToCommonCritRelationList_EmptyRequest() {
+        try {
+            //Arrange
+            GetAmPartGroupToCommonCritListRequestDTO request = new GetAmPartGroupToCommonCritListRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            GetAmPartGroupToCommonCritListResponseDTO result = instance.getPartGroupToCommonCritRelationList(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetPartGroupToCommonCritRelationList + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetPartGroupToCommonCritRelationList + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of amPartGroupToCommonCritSaveOrUpdate method, of class
+     * AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAmPartGroupToCommonCritSaveOrUpdate_EmptyRequest() {
+        try {
+            //Arrange
+            AmPartGroupToCritSaveOrUpdateRequestDTO request = new AmPartGroupToCritSaveOrUpdateRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmPartGroupToCritSaveOrUpdateRequestDTO result = instance.amPartGroupToCommonCritSaveOrUpdate(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testAmPartGroupToCommonCritSaveOrUpdate + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAmPartGroupToCommonCritSaveOrUpdate + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of amSchedulingGetList method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAmSchedulingGetList_EmptyRequest() {
+        try {
+            //Arrange
+            AuditSchedulingQueryRequestDTO request = new AuditSchedulingQueryRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditSchedulingQueryResponseDTO result = instance.amSchedulingGetList(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testAmSchedulingGetList + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAmSchedulingGetList + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of amSchedulingTypeSelect method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testAmSchedulingTypeSelect_EmptyRequest() {
+        try {
+            //Arrange
+            AuditSchedulingTypeRequestDTO request = new AuditSchedulingTypeRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            List<AmType> result = instance.amSchedulingTypeSelect(request);
+
+            //resultValue = null;
+
+            //Assert
+            //assertTrue(resultValue.contains(expValue));
+            assertNull(result);
+            System.out.println(testAmSchedulingTypeSelect + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAmSchedulingTypeSelect + emptyRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getProcessCodeList method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testGetProcessCodeList_EmptyRequest() {
+        System.out.println("getProcessCodeList");
+        AuditController instance = new AuditController();
+        ProcessCodeListDTO expResult = null;
+        ProcessCodeListDTO result = instance.getProcessCodeList();
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of getPartGroupList method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testGetPartGroupList_EmptyRequest() {
+        System.out.println("getPartGroupList");
+        AuditController instance = new AuditController();
+        GetPartGroupResponseDTO expResult = null;
+        GetPartGroupResponseDTO result = instance.getPartGroupList();
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of getObjectiveComments method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testGetObjectiveComments_EmptyRequest() {
+        System.out.println("getObjectiveComments");
+        amObjectiveCommentsRequestDTO req = null;
+        AuditController instance = new AuditController();
+        amObjectiveCommentsResponseDTO expResult = null;
+        amObjectiveCommentsResponseDTO result = instance.getObjectiveComments(req);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of saveAmAuditToCommodity method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testSaveAmAuditToCommodity_EmptyRequest() {
+        System.out.println("saveAmAuditToCommodity");
+        AmAuditToCommSaveOrDeleteRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AmAuditToCommSaveOrDeleteRequestDTO expResult = null;
+        AmAuditToCommSaveOrDeleteRequestDTO result = instance.saveAmAuditToCommodity(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of deleteAmAuditToCommodity method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testDeleteAmAuditToCommodity_EmptyRequest() {
+        System.out.println("deleteAmAuditToCommodity");
+        AmAuditToCommSaveOrDeleteRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AmAuditToCommSaveOrDeleteRequestDTO expResult = null;
+        AmAuditToCommSaveOrDeleteRequestDTO result = instance.deleteAmAuditToCommodity(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of saveAmAuditToPartNumber method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testSaveAmAuditToPartNumber_EmptyRequest() {
+        System.out.println("saveAmAuditToPartNumber");
+        AmAuditToPartNumberSaveOrDeleteRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AmAuditToPartNumberSaveOrDeleteRequestDTO expResult = null;
+        AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartNumber(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of deleteAmAuditToPartNumber method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testDeleteAmAuditToPartNumber_EmptyRequest() {
+        System.out.println("deleteAmAuditToPartNumber");
+        AmAuditToPartNumberSaveOrDeleteRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AmAuditToPartNumberSaveOrDeleteRequestDTO expResult = null;
+        AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartNumber(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of saveAmAuditToPartGroup method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testSaveAmAuditToPartGroup_EmptyRequest() {
+        System.out.println("saveAmAuditToPartGroup");
+        AmAuditToPartGroupSaveOrDeleteRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AmAuditToPartGroupSaveOrDeleteRequestDTO expResult = null;
+        AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartGroup(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of deleteAmAuditToPartGroup method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testDeleteAmAuditToPartGroup_EmptyRequest() {
+        System.out.println("deleteAmAuditToPartGroup");
+        AmAuditToPartGroupSaveOrDeleteRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AmAuditToPartGroupSaveOrDeleteRequestDTO expResult = null;
+        AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartGroup(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of saveAmAuditToProcessCode method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testSaveAmAuditToProcessCode_EmptyRequest() {
+        System.out.println("saveAmAuditToProcessCode");
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO expResult = null;
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.saveAmAuditToProcessCode(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of deleteAmAuditToProcessCode method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testDeleteAmAuditToProcessCode_EmptyRequest() {
+        System.out.println("deleteAmAuditToProcessCode");
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO expResult = null;
+        AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.deleteAmAuditToProcessCode(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of createOrUpdateAudit method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testCreateOrUpdateAudit_EmptyRequest() {
+        System.out.println("createOrUpdateAudit");
+        CreateOrUpdateAuditRequestDTO request = null;
+        AuditController instance = new AuditController();
+        CreateOrUpdateAuditRequestDTO expResult = null;
+        CreateOrUpdateAuditRequestDTO result = instance.createOrUpdateAudit(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of deleteScheduledAudit method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testDeleteScheduledAudit_EmptyRequest() {
+        System.out.println("deleteScheduledAudit");
+        AmDeleteScheduledAuditRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AuditListResponseDTO expResult = null;
+        AuditListResponseDTO result = instance.deleteScheduledAudit(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of reactivateScheduledAudit method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testReactivateScheduledAudit_EmptyRequest() {
+        System.out.println("reactivateScheduledAudit");
+        AmReactivateScheduledAuditRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AuditListResponseDTO expResult = null;
+        AuditListResponseDTO result = instance.reactivateScheduledAudit(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of getAmPwadmin method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testGetAmPwadmin_EmptyRequest() {
+        System.out.println("getAmPwadmin");
+        AuditController instance = new AuditController();
+        AmPwadmin expResult = null;
+        AmPwadmin result = instance.getAmPwadmin();
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of auditInitiate method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testAuditInitiate_EmptyRequest() {
+        System.out.println("auditInitiate");
+        AuditInitiateRequestDTO request = null;
+        AuditController instance = new AuditController();
+        CreateOrUpdateAuditRequestDTO expResult = null;
+        CreateOrUpdateAuditRequestDTO result = instance.auditInitiate(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of reverseAudit method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testReverseAudit_EmptyRequest() {
+        System.out.println("reverseAudit");
+        AmReverseAuditRequestDTO request = null;
+        AuditController instance = new AuditController();
+        AmReverseAuditResponseDTO expResult = null;
+        AmReverseAuditResponseDTO result = instance.reverseAudit(request);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of downloadReport method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testDownloadReport_EmptyRequest() {
+        System.out.println("downloadReport");
+        AmBaseDTO req = null;
+        AuditController instance = new AuditController();
+        ResponseEntity expResult = null;
+        ResponseEntity result = instance.downloadReport(req);
+        assertEquals(expResult, result);
+        // TODO review the generated test code and remove the default call to fail.
+        fail("The test case is a prototype.");
+    }
+
+    /**
+     * Test of getViewableAuditTypeList method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetViewableAuditTypeList() {
+        try {
+            //Arrange
+            AuditController instance = new AuditController();
+
+            //Act
+            AmTypeListResponseDTO result = instance.getViewableAuditTypeList();
+
+            //Assert
+            assertNotNull(result);
+            //assertEquals(expResult, result);
+            System.out.println(testGetViewableAuditTypeList + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetViewableAuditTypeList + nullRequest + testFailed + e);
+        }
+    }
+    
+    /**
+     * Test of getAMCommonCriteria method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAMCommonCriteria() {
+        try {
+            //Arrange
+            AuditController instance = new AuditController();
+            
+            //Act
+            GetAuditCommonCriteriaListResponseDTO result = instance.getAMCommonCriteria();
+            //Assert
+            assertNotNull(result);
+            //assertEquals(expResult, result);
+            System.out.println(testGetAMCommonCriteria + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAMCommonCriteria + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getProcessCodeList method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testGetProcessCodeList() {
+        try {
+            //Arrange
+            AuditController instance = new AuditController();
+            
+            //Act
+            ProcessCodeListDTO result = instance.getProcessCodeList();
+            
+            //Assert
+            assertNotNull(result);
+            
+            //assertEquals(expResult, result);
+            System.out.println(testGetProcessCodeList + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetProcessCodeList + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getPartGroupList method, of class AuditController.
+     */
+    @Ignore
+    @Test
+    public void testGetPartGroupList() {
+        try {
+            //Arrange
+            AuditController instance = new AuditController();
+            
+            //Act
+            GetPartGroupResponseDTO result = instance.getPartGroupList();
+            
+            //Assert
+            assertNotNull(result);
+            System.out.println(testGetPartGroupList + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetPartGroupList + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAmPwadmin method, of class AuditController.
+     */
+    //@Ignore
+    @Test
+    public void testGetAmPwadmin() {
+        try {
+            //Arrange
+            AuditController instance = new AuditController();
+            
+            //Act
+            AmPwadmin result = instance.getAmPwadmin();
+            
+            //Assert
+            assertNotNull(result);
+            System.out.println(testGetAmPwadmin + nullRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAmPwadmin + nullRequest + testFailed + e);
+        }
+    }
+
+    /**
+     * Test of getAuditList method, of class AuditController. Method set to be
+     * removed
+     */
+    //@Ignore
+    @Test
+    public void testGetAuditList() {
+        try {
+            //Arrange
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditListResponseDTO result = instance.getAuditList();
+
+            //Assert
+            assertNotNull(result);
+            System.out.println(testGetAuditList + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetAuditList + emptyRequest + testFailed + e);
+        }
+    }
+
+
+}

@@ -17,9 +17,6 @@ public class OperationCodeService {
     
     @Autowired
     private OperationDAO operationDAO;
-    
-    @Autowired
-    private UserService userService;
 
     @Autowired
     private BusinessUnitService businessUnitService;

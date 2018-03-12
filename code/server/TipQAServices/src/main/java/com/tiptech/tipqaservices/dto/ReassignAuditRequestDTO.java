@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Dhaivat
@@ -28,5 +30,16 @@ public class ReassignAuditRequestDTO {
 
     public void setAssignTo(String assignTo) {
         this.assignTo = assignTo;
+    }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (isNull(this.getAmsn()) || (this.getAmsn() == 0)) {//if (this.getBusinessUnit() == null) {
+            String message = "Reassign Audit request expects a value for the following : \nReceived the values :\nAMSN : " + getAmsn();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
     }
 }

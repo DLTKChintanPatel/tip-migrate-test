@@ -593,21 +593,21 @@ public class ItemDAO extends BaseDAO {
     public PartNumberResponseDTO getPartNumByPO(List<String> businessUnitList, String poNumber, long poLine, long releaseNum, String supplierNumber){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
-        sql.append("SELECT RI.PO_NUMBER, RI.PO_LINE, RI.BUSINESS_UNIT, RI.PART_NUMBER, RI.MFG_PART_NUMBER, GI.PART_DESC, GI.COMM_REF_NUM, GI.PART_REVISION, GI.MSL_LEVEL, GI.PART_BUYER, GI.TRACE_BY_HEAT_CODE, GI.TRACE_BY_DATE_CODE, GI.TRACE_BY_LOT_CODE, GI.TRACE_BY_SERIAL_NUMBER, GI.MODEL_NUMBER, GI.PART_CRITICALITY_CODE ");
+        sql.append("SELECT RI.PO_NUMBER, RI.PO_LINE, RI.BUSINESS_UNIT, RI.PART_NUMBER, RI.MFG_PART_NUMBER, GI.PART_DESC, GI.COMM_REF_NUM, GI.PART_REVISION, GI.MSL_LEVEL, GI.PART_BUYER, GI.TRACE_BY_HEAT_CODE, GI.TRACE_BY_DATE_CODE, GI.TRACE_BY_LOT_CODE, GI.TRACE_BY_SERIAL_NUMBER, GI.MODEL_NUMBER, GI.PART_CRITICALITY_CODE, RI.SUPPLIER, RI.SITE_CODE  ");
         sql.append("FROM RI_PO_LINE_ITEM RI, G_ITEM_MASTER GI ");
         sql.append("WHERE RI.PART_NUMBER = GI.PART_NUMBER ");
         sql.append("AND RI.BUSINESS_UNIT = GI.BUSINESS_UNIT ");
         sql.append("AND RI.PO_NUMBER = :poNumber ");
         sql.append("AND RI.PO_LINE = :poLine ");
         sql.append("AND RI.RELEASE_NUM = :releaseNum ");
-        sql.append("AND RI.SUPPLIER = :supplierNumber ");
+//        sql.append("AND RI.SUPPLIER = :supplierNumber ");
         sql.append("AND RI.BUSINESS_UNIT IN (:businessUnitList) ");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLine);
         query.setParameter("releaseNum", releaseNum);
-        query.setParameter("supplierNumber", supplierNumber);
+//        query.setParameter("supplierNumber", supplierNumber);
         query.setParameterList("businessUnitList", businessUnitList);
         Object[] queryResult = (Object[]) query.uniqueResult();
         
@@ -630,6 +630,8 @@ public class ItemDAO extends BaseDAO {
             response.setTraceBySerialNumber((String)queryResult[13]);
             response.setModelNumber((String)queryResult[14]);
             response.setPartCriticalityCode((String)queryResult[15]);
+            response.setSupplier((String)queryResult[16]);
+            response.setSiteCode((String)queryResult[17]);
         }
         return response;
       }

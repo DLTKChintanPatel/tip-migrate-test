@@ -23,6 +23,7 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private long ncApprPk;
     Boolean isInternalUser;
     private String revision;
+    private String markNoNaAppr;
 
     public String getNextState() {
         return nextState;
@@ -126,6 +127,14 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
 
     public void setRevision(String revision) {
         this.revision = revision;
+    }
+
+    public void setMarkNoNaAppr(String markNoNaAppr) {
+        this.markNoNaAppr = markNoNaAppr;
+    }
+
+    public String getMarkNoNaAppr() {
+        return markNoNaAppr;
     }
    
 }
