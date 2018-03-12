@@ -42,22 +42,44 @@ public class SFEQueryController {
 
     @RequestMapping( value = "sfquery/getSetup", method = RequestMethod.PUT )
     public SFQuerySetupResponseDTO getSetup ( SFQuerySetupRequestDTO req, HttpServletRequest request ) {
+        SFQuerySetupResponseDTO response;
         String remoteHost = request.getRemoteHost();
-        SFQuerySetupResponseDTO response = sfeQueryService.getSetup( remoteHost, req );
+        try {
+            response = sfeQueryService.getSetup( remoteHost, req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SFQuerySetupResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
 
     @RequestMapping( value = "sfquery/saveUserQuery", method = RequestMethod.PUT )
     public SFQuerySaveUserResponseDTO saveUserQuery ( SFQuerySaveUserRequestDTO req ) {
         SFQuerySaveUserResponseDTO response;
-        response = sfeQueryService.saveUserQuery( req );
+        try {
+            response = sfeQueryService.saveUserQuery( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SFQuerySaveUserResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
 
     @RequestMapping( value = "sfquery/deleteUserQuery", method = RequestMethod.PUT )
     public SFQueryDeleteUserResponseDTO deleteUserQuery ( SFQueryDeleteUserRequestDTO req ) {
         SFQueryDeleteUserResponseDTO response;
-        response = sfeQueryService.deleteUserQuery( req );
+        try {
+            response = sfeQueryService.deleteUserQuery( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SFQueryDeleteUserResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
 
@@ -65,7 +87,14 @@ public class SFEQueryController {
     public SFQuerySaveMachineResponseDTO saveMachineQuery ( SFQuerySaveMachineRequestDTO req, HttpServletRequest request ) {
         String machineName = request.getRemoteHost();
         SFQuerySaveMachineResponseDTO response;
-        response = sfeQueryService.saveMachineQuery( machineName, req );
+        try {
+            response = sfeQueryService.saveMachineQuery( machineName, req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SFQuerySaveMachineResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
 
@@ -73,7 +102,14 @@ public class SFEQueryController {
     public SFQueryDeleteMachineResponseDTO deleteMachineQuery ( SFQueryDeleteMachineRequestDTO req, HttpServletRequest request ) {
         String machineName = request.getRemoteHost();
         SFQueryDeleteMachineResponseDTO response;
-        response = sfeQueryService.deleteMachineQuery( machineName, req );
+        try {
+            response = sfeQueryService.deleteMachineQuery( machineName, req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SFQueryDeleteMachineResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
 
@@ -81,7 +117,14 @@ public class SFEQueryController {
     public SFQueryGetSavedResponseDTO getSavedQueries ( SFQueryGetSavedRequestDTO req, HttpServletRequest request ) {
         String machineName = request.getRemoteHost();
         SFQueryGetSavedResponseDTO response;
-        response = sfeQueryService.getSavedQueries( machineName, req );
+        try {
+            response = sfeQueryService.getSavedQueries( machineName, req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SFQueryGetSavedResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
 }

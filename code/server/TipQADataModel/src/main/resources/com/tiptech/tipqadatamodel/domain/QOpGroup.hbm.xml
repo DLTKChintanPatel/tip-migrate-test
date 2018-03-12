@@ -40,29 +40,14 @@ made subject to such option by the copyright holder.
 Contributor(s):
 -->
 <hibernate-mapping>
-  <class dynamic-insert="false" dynamic-update="false" mutable="false" name="com.tiptech.tipqadatamodel.domain.QOpGroup" optimistic-lock="version" table="Q_OP_GROUP">
-    <id name="name" type="string">
-      <column name="NAME" length="20" />
-    </id>
-    <property name="query" type="string">
-      <column length="4000" name="QUERY" not-null="false">
-        <comment>This will key into the language property file for correct display</comment>
-      </column>
-    </property>
-    <property name="template" type="string">
-      <column length="200" name="TEMPLATE" not-null="false">
-        <comment>replaceable text for sql conversion</comment>
-      </column>
-    </property>
-    <property name="valueType" type="string">
-      <column length="20" name="VALUE_TYPE" not-null="false">
-        <comment>what type of value can be entered for this op?</comment>
-      </column>
-    </property>
-    <property name="valueAllowed" type="string">
-      <column length="1" name="VALUE_ALLOWED" not-null="false">
-        <comment>Can a value be entered for the operation?</comment>
-      </column>
-    </property>
-  </class>
+    <class dynamic-insert="false" dynamic-update="false" mutable="false" name="com.tiptech.tipqadatamodel.domain.QOpGroup" optimistic-lock="version" table="Q_OP_GROUP">
+        <id name="name" type="string">
+            <column name="NAME" length="20" />
+        </id>
+        <property name="query" type="string">
+            <column length="4000" name="QUERY" not-null="false">
+                <comment>This will key into the language property file for correct display</comment>
+            </column>
+        </property>
+    </class>
 </hibernate-mapping>
