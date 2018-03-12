@@ -16,6 +16,7 @@ class SourceIdentificationController extends SourceInspectionController {
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.siIdentificationData = this.domain.getDomainData();
         this.siConfigData = this.domain.getSiConfig();
+        this.siResultsData = this.domain.getDomainData();
         this.recordIsViewOnly = false;
         this.invalidInput = true;
         this.defaultReadOnly();
@@ -27,6 +28,7 @@ class SourceIdentificationController extends SourceInspectionController {
         //this.sourceIdentificationGridConfig = this.listGetGridConfig();
         this.sourceIdentificationgridCanEdit = this.gridCanEdit;
         this.loadSIIdentificationData();
+        this.validateSetUp(); 
         $scope.$on('SI_RECORD_CHANGED', function(event,arg){
             self.$state.go(self.stateName, {}, {reload: self.stateName});
             self.activate();
@@ -518,6 +520,29 @@ class SourceIdentificationController extends SourceInspectionController {
 
     setCanInitiateRecord() {
         this.canInitiateRecord = (this.siRecord.inspStatus == 'W') && (!this.recordIsViewOnly);
+    }
+
+    validateSetUp(){
+        let supplierDetail = this.siResultsData.supplierStatus;
+        if(supplierDetail != null){
+            let supplierStatus = supplierDetail.newStatus;
+            if((this.siConfigData.srStatusPrevent != null && this.siConfigData.srStatusPrevent == supplierStatus) || (this.siConfigData.srStatusPrevent2 != null && this.siConfigData.srStatusPrevent2 == supplierStatus) || (this.siConfigData.srStatusPrevent3 != null && this.siConfigData.srStatusPrevent3 == supplierStatus)){
+                this.notifyUser();
+            }
+        }else{
+            this.notifyUser();
+        }
+    }
+
+    notifyUser(){
+        this.errorMessage = this.vari[0].CONTACT_ADMINISTRATION;
+        if(this.siConfigData.dfltContact1 != ""){
+            this.errorMessage = this.siConfigData.dfltContact1;
+        }
+        if(this.siConfigData.dfltContact2 != ""){
+            this.errorMessage = this.errorMessage + this.siConfigData.dfltContact2;                   
+        }
+        angular.element("#warnMess").modal('show');
     }
 }
 

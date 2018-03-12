@@ -84,6 +84,7 @@ class SourceResultsController extends SourceInspectionController {
         this.gridCanEdit = null;
         this.sourceResultsGridConfig = this.listGridConfig();
         this.siResultsData = this.domain.getDomainData();
+        this.siConfigData = this.domain.getSiConfig();
         $log.info('GridConfiguration: ' + this.listGridConfig);
 
         if (this.vari) {
@@ -318,7 +319,8 @@ class SourceResultsController extends SourceInspectionController {
             //this.setupAttachBars(this.standardRemarkAttachSettings);
 
             this.getGridAndData();
-            this.applyMenuItemAccess(); 
+            this.applyMenuItemAccess();
+            this.validateSetUp(); 
             this.lockInspection();
             //this.getStandardRemarkGridAndData();
             // this.getCommonCriteriaLookup();
@@ -2235,6 +2237,32 @@ class SourceResultsController extends SourceInspectionController {
         if((this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmRIInspect2.accessType == "V") || (this.siResultsData.riRecord && this.siResultsData.riRecord.whoResp != this.userData.loginId) || (this.userData.restrictSupplier && this.siResultsData.inspStatus == "C") ){
             this.setScreenViewOnly();
         }
+    }
+
+    validateSetUp(){
+        let supplierDetail = this.siResultsData.supplierStatus;
+        if(supplierDetail != null){
+            let supplierStatus = supplierDetail.newStatus;
+            if((this.siConfigData.srStatusPrevent != null && this.siConfigData.srStatusPrevent == supplierStatus) || (this.siConfigData.srStatusPrevent2 != null && this.siConfigData.srStatusPrevent2 == supplierStatus) || (this.siConfigData.srStatusPrevent3 != null && this.siConfigData.srStatusPrevent3 == supplierStatus)){
+                this.notifyUser();
+            }
+        }else{
+            this.notifyUser();
+        }
+
+    }
+
+    notifyUser(){
+        this.errorMessage = this.vari[0].CONTACT_ADMINISTRATION;
+        if(this.siConfigData.dfltContact1 != ""){
+            this.errorMessage = this.siConfigData.dfltContact1;
+        }
+        if(this.siConfigData.dfltContact2 != ""){
+            this.errorMessage = this.errorMessage + this.siConfigData.dfltContact2;
+                    
+        }
+        angular.element("#warnMess").modal('show');      
+        this.setScreenViewOnly();
     }
 
     /**Set screen in view only mode */
