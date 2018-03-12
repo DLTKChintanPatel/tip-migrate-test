@@ -239,6 +239,9 @@ class SupplierTypeController extends CodeMaintenanceController {
             getGridInstance(this.gridContainer).refresh();
         });        
     }
+    refreshPage(){
+        getGridInstance(this.gridContainer).refresh();
+    }
 }
 
 export default SupplierTypeController;
