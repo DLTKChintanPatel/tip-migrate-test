@@ -250,7 +250,7 @@ public class ConfigurationService {
         SupplierTypeListingResponseDTO supplierTypeResponse = new SupplierTypeListingResponseDTO();
         List<SrVendorType> tempSrVendorTypeList = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits);
+        tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, "A");
         supplierTypeResponse.setSrVendorTypeList(tempSrVendorTypeList);
 
         return supplierTypeResponse;
@@ -263,18 +263,53 @@ public class ConfigurationService {
           If current BU is CBU then check code usage in CBU and its MBU*/
         List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
-        Boolean isAlreadyExist = supplierTypeDAO.isSupplierTypeExists(businessUnitList, request.getCode());
+        List<SrVendorType> supplierTypes = supplierTypeDAO.isSupplierTypeExists(businessUnitList, request.getCode());
 
-        if (!isAlreadyExist) {
+        if (supplierTypes.isEmpty()) {
             srVendorType.setBusinessUnit(request.getBusinessUnit());
             srVendorType.setRStatus("A");
             srVendorType.setVendorType(request.getCode());
             srVendorType.setVendorTypeDesc(request.getDescription());
             srVendorType.setRevisedBy(request.getLoginId());
-        } else {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage("Duplicate Supplier Type already exists in the database.");
-            return response;
+        } else {//check if SupplierType is in use
+            boolean isSupplierTypeUsed = false;
+            boolean wasSupplierTypeCreated = false;
+            String currentBusinessUnit = request.getBusinessUnit();
+            
+            for(SrVendorType supplierType : supplierTypes)
+            {
+                if(supplierType.getVendorType().equals(request.getCode())){
+                    
+                    if(supplierType.getRStatus().equals("A"))//if code is in use, end loop
+                    {
+                        isSupplierTypeUsed = true;
+                        break;
+                    }                
+                    if(supplierType.getBusinessUnit().equals(currentBusinessUnit)){//if code was created previously, mark true;
+                        wasSupplierTypeCreated = true;
+                    }
+                }
+            }
+            if(isSupplierTypeUsed)
+            {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Duplicate Supplier Type already exists in the database.");
+                return response;
+            }
+            else if(wasSupplierTypeCreated)
+            {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("INACTIVE_SUPPLIER_TYPE_ACCESSED");
+                return response;
+            }
+            else
+            {
+                srVendorType.setBusinessUnit(request.getBusinessUnit());
+                srVendorType.setRStatus("A");
+                srVendorType.setVendorType(request.getCode());
+                srVendorType.setVendorTypeDesc(request.getDescription());
+                srVendorType.setRevisedBy(request.getLoginId());
+            }            
         }
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
         if (isSuccess) {
@@ -287,8 +322,7 @@ public class ConfigurationService {
 
     public CodeUpdateResponseDTO updateSupplierType(CodeUpdateRequestDTO request) throws SQLException {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        SrVendorType srVendorTypeObj = supplierTypeDAO.getSupplierType(request.getCode(), businessUnits);
+        SrVendorType srVendorTypeObj = supplierTypeDAO.getSupplierType(request.getCode(), request.getBusinessUnit());
         srVendorTypeObj.setRevisedBy(request.getLoginId());
 
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
@@ -313,6 +347,27 @@ public class ConfigurationService {
         } else {
             response.setMessage("Update was unsuccessful");
         }
+        return response;
+    }
+        public CodeUpdateResponseDTO reactivateSupplierType(CodeUpdateRequestDTO request) throws SQLException {
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<SrVendorType> vendorTypes = new ArrayList<>();
+        vendorTypes = supplierTypeDAO.isSupplierTypeExists(businessUnits, request.getCode());
+        String currentBusinessUnit = request.getBusinessUnit();
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        for (SrVendorType supplierType : vendorTypes) {
+            if (supplierType.getBusinessUnit().equals(currentBusinessUnit)) {
+                supplierType.setRStatus("A");
+                supplierType.setRevisedBy(request.getLoginId());
+                supplierType.setDateRevised(dateUtils.getCurrentDBDate());
+                boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(supplierType);
+                response.setIsSuccess(isSuccess);
+                response.setSrVendorType(supplierType);
+                return response;
+            }
+        }
+        response.setIsSuccess(false);
+        response.setMessage("Supplier Type not found for current unit");
         return response;
     }
 
