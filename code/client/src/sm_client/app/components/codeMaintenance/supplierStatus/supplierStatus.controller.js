@@ -15,6 +15,8 @@ class SupplierStatusController extends CodeMaintenanceController {
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();      //Load default config from Grid Component
 
+        this.insertDataRow = null; //saves row for reactivate
+
         /*Based on menu item access set following flag*/
         if(!this.userData.menuAccessMap.SRfrmSrStatus467){
             this.gridCanEdit = false;
@@ -129,7 +131,8 @@ class SupplierStatusController extends CodeMaintenanceController {
             }
             if(e.data.supplierStatus && e.data.statusCode){
                 let defer = $.Deferred();
-                this.insertRow(e.data, defer);
+                this.insertRowData = e;
+                this.insertRow(e.data, defer, e);
                 e.cancel = defer.promise();
             }else{
                 if(!e.data.supplierStatus){
@@ -218,7 +221,7 @@ class SupplierStatusController extends CodeMaintenanceController {
         });;
     }
 
-    insertRow(row, defer){
+    insertRow(row, defer, e){
         let params = {
             statusCode : row.statusCode,
             supplierStatus: row.supplierStatus,
@@ -230,16 +233,45 @@ class SupplierStatusController extends CodeMaintenanceController {
             businessUnit : this.userData.businessUnit
         }
         this.supplierStatusService.createSupplierStatus(params).then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {  
-                    this.warningMessage = data.message;
-                    defer.reject(this.warningMessage);  
-                }else{
-                    defer.resolve();
+            $log.info('Received: ', data);
+            if (data.message) {
+                if(data.message == "INACTIVE_SUPPLIER_STATUS_CODE_ACCESSED"){
+                    $log.info('inactive code message');
+                    angular.element('#confirmMess').modal('show');
+                    defer.reject("Attempting to Reactivate");
+                    e.cancel=true;                        
                 }
+                else{
+                    this.warningMessage = data.message;
+                    defer.reject(this.warningMessage);
+                }  
+            }else{
+                defer.resolve();
+            }
         });;
     }
    
+    reactivate(){
+        $log.info('reactivating Ccode');
+        let params = {
+            statusCode : this.insertRowData.data.statusCode,
+            supplierStatus: this.insertRowData.data.supplierStatus,//main value you cannot set
+            statusDesc : this.insertRowData.data.statusDesc,
+            loginId : this.userData.loginId,
+            businessUnit : this.userData.businessUnit
+        }        
+        this.supplierStatusService.reactivateSupplierStatus(params).then(data =>{            
+            this.insertRowData.data.statusCode = data.srValidStatus.statusCode;
+            this.insertRowData.data.statusDesc = data.srValidStatus.statusDesc;
+            this.insertRowData.data.appliesToPart = data.srValidStatus.appliesToPart;
+            this.insertRowData.data.appliesToSupplier = data.srValidStatus.appliesToSupplier;
+            this.insertRowData.data.appliesToCommodity = data.srValidStatus.appliesToCommodity;
+            
+            $log.info('Received: ', data);
+            this.supplierStatusListGridData.splice(this.supplierStatusListGridData.length-1, 0, this.insertRowData.data);
+            getGridInstance(this.gridContainer).refresh();
+        });        
+    }
 }
 
 export default SupplierStatusController;

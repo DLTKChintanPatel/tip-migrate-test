@@ -1333,7 +1333,7 @@ class DataService {
 
     updateSupplierType(params){
         return this.doPut('configuration/supplierType/update', params);
-    }
+    }   
 
     reactivateSupplierType(params){
         return this.doPut('configuration/supplierType/reactivate', params);
@@ -1389,6 +1389,10 @@ class DataService {
 
     updateSupplierStatus(params){
         return this.doPut('configuration/supplierStatus/update', params);
+    }
+
+    reactivateSupplierStatus(params){
+        return this.doPut('configuration/supplierStatus/reactivate', params);
     }
 
     deleteSupplierStatus(params){
