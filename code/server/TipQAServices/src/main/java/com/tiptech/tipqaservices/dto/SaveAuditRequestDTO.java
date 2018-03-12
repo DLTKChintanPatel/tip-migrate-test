@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Dhaivat
@@ -64,5 +66,18 @@ public class SaveAuditRequestDTO {
 
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if ((this.getBusinessUnit() == null) || (this.getLoginId() == null) || (isNull(getAmSn()) || (this.getAmSn() == 0))) {
+            String message = "Save Audit request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() 
+                    + ":\nLogin ID : " + getLoginId()
+                    + ":\nAmSn : " + getAmSn();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
     }
 }

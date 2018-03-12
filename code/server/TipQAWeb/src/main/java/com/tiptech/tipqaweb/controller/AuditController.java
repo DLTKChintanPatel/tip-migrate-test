@@ -72,6 +72,7 @@ import com.tiptech.tipqaservices.service.PartGroupService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
+import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -128,7 +129,9 @@ public class AuditController {
     public @ResponseBody AuditIdentificationResponseDTO getAuditIdentification(@RequestBody AuditIdentificationRequestDTO req){
         AuditIdentificationResponseDTO response = null;
         try {
-            response = auditService.getAuditIdentification(req);
+            if (req != null && req.validate()) {
+                response = auditService.getAuditIdentification(req);
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -142,12 +145,14 @@ public class AuditController {
     public @ResponseBody AuditListResponseDTO queryAuditList(@RequestBody QueryRequestDTO req){
         AuditListResponseDTO response = null;
         try {
-            response = auditService.queryAuditList(req);
+            if (req != null && req.validate()) {
+                response = auditService.queryAuditList(req);
+            }
         } catch (Exception e) {
             response = new AuditListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -157,7 +162,9 @@ public class AuditController {
     public @ResponseBody AuditListResponseDTO getAuditList(){
         AuditListResponseDTO response = null;
         try {
-            response = auditService.getAuditList();
+            
+                response = auditService.getAuditList();
+            
         } catch (Exception e) {
             response = new AuditListResponseDTO();
             System.out.println("AuditController.getAuditList()");
@@ -171,12 +178,14 @@ public class AuditController {
     public @ResponseBody SavedCriteriaListResponseDTO getAuditResult(@RequestBody SavedCriteriaListRequestDTO req){
         SavedCriteriaListResponseDTO response = null;
         try {
-            response = auditService.getCriteria(req);
+            if (req != null && req.validate()) {
+                response = auditService.getCriteria(req);
+            }
         } catch (Exception e) {
             response = new SavedCriteriaListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -185,18 +194,20 @@ public class AuditController {
     public @ResponseBody AuditSaveResponseDTO updateCriteria(@RequestBody UpdateCriteriaRequestDTO req, HttpServletRequest request){
         AuditSaveResponseDTO response = null;
         try {
-            if(req.getAmsn() == 0) {
-                response = new AuditSaveResponseDTO();
-                response.setIsSuccess(Boolean.TRUE);
-            } else {
-            
-                response = auditService.updateCriteria(req, request.getRemoteHost());
+            if (req != null && req.validate()) {
+                if (req.getAmsn() == 0) {
+                    response = new AuditSaveResponseDTO();
+                    response.setIsSuccess(Boolean.TRUE);
+                } else {
+
+                    response = auditService.updateCriteria(req, request.getRemoteHost());
+                }
             }
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -205,12 +216,14 @@ public class AuditController {
     public @ResponseBody AuditSaveResponseDTO saveAuditRecord(@RequestBody SaveAuditRequestDTO req, HttpServletRequest request){
         AuditSaveResponseDTO response = null;
         try {
-            response = auditService.saveAudit(req, request.getRemoteHost());
+            if (req != null && req.validate()) {
+                response = auditService.saveAudit(req, request.getRemoteHost());
+            }
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -219,12 +232,14 @@ public class AuditController {
     public @ResponseBody MemoResponseDTO getAuditMemoText(@RequestBody MemoRequestDTO req){
         MemoResponseDTO response = null;
         try {
-            response = auditService.getMemoText(req);
+            if (req != null && req.validate()) {
+                response = auditService.getMemoText(req);
+            }
         } catch (Exception e) {
             response = new MemoResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -233,12 +248,15 @@ public class AuditController {
     public @ResponseBody ReassignAuditResponseDTO reassignAudit(@RequestBody ReassignAuditRequestDTO req, HttpServletRequest httpReq){
         ReassignAuditResponseDTO response = null;
         try {
-            response = auditService.reassignAudit(req, httpReq.getRemoteHost());
+            if (req != null && req.validate()) {
+                response = auditService.reassignAudit(req, httpReq.getRemoteHost());
+            }
         } catch (Exception e) {
             response = new ReassignAuditResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            //response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -247,12 +265,14 @@ public class AuditController {
     public @ResponseBody AmTypeListResponseDTO getViewableAuditTypeList(){
         AmTypeListResponseDTO response = null;
         try {
+            
             response = auditService.getAvailableAmTypeForView();
+            
         } catch (Exception e) {
             response = new AmTypeListResponseDTO();
             System.out.println("getViewableAuditTypeList");
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception. " + e.getMessage());
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -261,68 +281,91 @@ public class AuditController {
     public @ResponseBody AmTypeListResponseDTO getAvailableAuditTypes(@RequestBody AuditTypesRequestDTO req){
         AmTypeListResponseDTO response = null;
         try {
-            response = auditService.getAvailableAmTypeForEdit(req.getBusinessUnit());
+            if (req != null && req.validate()) {
+                response = auditService.getAvailableAmTypeForEdit(req.getBusinessUnit());
+            }
         } catch (Exception e) {
             response = new AmTypeListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
     
     @RequestMapping(value = "/audit/lock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO lockAudit(@RequestBody AuditIdentificationRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
         try {
-            return recordLockingService.lockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (aRequest != null && aRequest.validate()) {
+                return recordLockingService.lockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            //RecordLockingResponseDTO 
+            response = new RecordLockingResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
-        }        
+        }    
+        return response;
     }
     
     @RequestMapping(value = "/audit/unlock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO unlockAudit(@RequestBody AuditIdentificationRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
         try {
-            return recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (aRequest != null && aRequest.validate()) {
+                return recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response = new RecordLockingResponseDTO();
+            response.setMessage("Service failed due to unexpected exception : \n" + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
-        }        
+        }
+        return response;
     }
     
     @RequestMapping(value = "/audit/cleanup", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO auditCleanup(@RequestBody SaveAuditRequestDTO aRequest, HttpServletRequest request) {
         AuditSaveResponseDTO response = null;
         try {
-            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+            if (aRequest != null && aRequest.validate()) {
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new AuditSaveResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }        
         try {
-            response = auditService.saveAudit(aRequest, request.getRemoteHost());
+            if (aRequest != null && aRequest.validate()) {
+                response = auditService.saveAudit(aRequest, request.getRemoteHost());
+            }
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
+            return response;
         }
         try {
-            recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (aRequest != null && aRequest.validate()) {
+                recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new AuditSaveResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         } 
         
         return response;   
@@ -332,24 +375,30 @@ public class AuditController {
     public @ResponseBody AuditSaveResponseDTO auditUnlockLogout(@RequestBody SaveAuditRequestDTO aRequest, HttpServletRequest request) {
         AuditSaveResponseDTO response = null;
         try {
-            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+            if (aRequest != null && aRequest.validate()) {
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new AuditSaveResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }        
-        
+        }
+
         try {
-            recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (aRequest != null && aRequest.validate()) {
+                recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new AuditSaveResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        } 
-        
+        }
+
         return response;   
     }
     
@@ -357,7 +406,9 @@ public class AuditController {
     public @ResponseBody GetCommodityCodesResponseDTO getCommodityCodeList(@RequestBody GetCommodityCodesRequestDTO aRequest) {
         GetCommodityCodesResponseDTO response = null;
         try {
-            response = auditService.getCommodityCodeList(aRequest);
+            if (aRequest != null && aRequest.validate()) {
+                response = auditService.getCommodityCodeList(aRequest);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetCommodityCodesResponseDTO();
@@ -372,7 +423,9 @@ public class AuditController {
     public @ResponseBody GetAmCommodityCodeToCommonCritListResponseDTO getCommodityToCommonCritRelationList(@RequestBody GetAmCommodityCodeToCommonCritListRequestDTO request) {
         GetAmCommodityCodeToCommonCritListResponseDTO response = null;
         try {
-            response = auditService.getActivatedAndOrDeactivatedCommodityToCommonCritRelList(request);
+            if (request != null && request.validate()) {
+                response = auditService.getActivatedAndOrDeactivatedCommodityToCommonCritRelList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAmCommodityCodeToCommonCritListResponseDTO();
@@ -402,7 +455,9 @@ public class AuditController {
     public @ResponseBody GetAuditCommonCriteriaListResponseDTO getAmCommonCritRelationList(@RequestBody GetAuditCommonCriteriaListRequestDTO request) {
         GetAuditCommonCriteriaListResponseDTO response = null;
         try {
-            response = auditService.getAmCommonCriteriaList(request);
+            if (request != null && request.validate()) {
+                response = auditService.getAmCommonCriteriaList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAuditCommonCriteriaListResponseDTO();
@@ -418,7 +473,9 @@ public class AuditController {
     public @ResponseBody AmCommToCritSaveOrUpdateRequestDTO amCommodityToCommonCritSaveOrUpdate(@RequestBody AmCommToCritSaveOrUpdateRequestDTO request) {
         AmCommToCritSaveOrUpdateRequestDTO response = null;
         try {
-            response = auditService.amCommodityToCommonCritSaveOrUpdate(request);
+            if (request != null && request.validate()) {
+                response = auditService.amCommodityToCommonCritSaveOrUpdate(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmCommToCritSaveOrUpdateRequestDTO();
@@ -432,7 +489,9 @@ public class AuditController {
     public @ResponseBody GetProcessCodesResponseDTO getProcessCodeListForProcessToCommonCritRelation(@RequestBody GetProcessCodesRequestDTO aRequest) {
         GetProcessCodesResponseDTO response = null;
         try {
-            response = auditService.getProcessCodesForProcessToCommonInAudit(aRequest);
+            if (aRequest != null && aRequest.validate()) {
+                response = auditService.getProcessCodesForProcessToCommonInAudit(aRequest);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetProcessCodesResponseDTO();
@@ -447,7 +506,9 @@ public class AuditController {
     public @ResponseBody GetAmProcessCodesToCommonCritListResponseDTO getProcessToCommonCritRelationList(@RequestBody GetAmProcessCodesToCommonCritListRequestDTO request) {
         GetAmProcessCodesToCommonCritListResponseDTO response = null;
         try {
-            response = auditService.getActivatedAndOrDeactivatedProcessToCommonCritRelList(request);
+            if (request != null && request.validate()) {
+                response = auditService.getActivatedAndOrDeactivatedProcessToCommonCritRelList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAmProcessCodesToCommonCritListResponseDTO();
@@ -462,7 +523,9 @@ public class AuditController {
     public @ResponseBody AmProcessToCritSaveOrUpdateRequestDTO amProcessToCommonCritSaveOrUpdate(@RequestBody AmProcessToCritSaveOrUpdateRequestDTO request) {
         AmProcessToCritSaveOrUpdateRequestDTO response = null;
         try {
-            response = auditService.amProcessToCommonCritSaveOrUpdate(request);
+            if (request != null && request.validate()) {
+                response = auditService.amProcessToCommonCritSaveOrUpdate(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmProcessToCritSaveOrUpdateRequestDTO();
@@ -476,7 +539,9 @@ public class AuditController {
     public @ResponseBody AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(@RequestBody AuditTypeCommonCritRequestDTO request) {
         AuditTypeCommonCritResponseDTO response = null;
         try {
-            response = auditService.getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(request);
+            if (request != null && request.validate()) {
+                response = auditService.getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditTypeCommonCritResponseDTO();
@@ -490,7 +555,9 @@ public class AuditController {
     public @ResponseBody AuditTypeCommonCritResponseDTO saveAuditTypeCommonCriteria(@RequestBody AuditTypeCommCritSaveRequestDTO request) {
         AuditTypeCommonCritResponseDTO response = null;
         try {
-            response = auditService.amAuditTypeToCommonCritSaveOrUpdate(request);
+            if (request != null && request.validate()) {
+                response = auditService.amAuditTypeToCommonCritSaveOrUpdate(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditTypeCommonCritResponseDTO();
@@ -504,7 +571,9 @@ public class AuditController {
     public @ResponseBody GetPartGroupResponseDTO getPartGroupListForPartGroupToCommonCritRelation(@RequestBody GetPartGroupForAMRequestDTO aRequest) {
         GetPartGroupResponseDTO response = null;
         try {
-            response = auditService.getPartGroupForPartGroupToCommonInAudit(aRequest);
+            if (aRequest != null && aRequest.validate()) {
+                response = auditService.getPartGroupForPartGroupToCommonInAudit(aRequest);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetPartGroupResponseDTO();
@@ -519,7 +588,9 @@ public class AuditController {
     public @ResponseBody GetAmPartGroupToCommonCritListResponseDTO getPartGroupToCommonCritRelationList(@RequestBody GetAmPartGroupToCommonCritListRequestDTO request) {
         GetAmPartGroupToCommonCritListResponseDTO response = null;
         try {
-            response = auditService.getActivatedAndOrDeactivatedPartGroupToCommonCritRelList(request);
+            if (request != null && request.validate()) {
+                response = auditService.getActivatedAndOrDeactivatedPartGroupToCommonCritRelList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetAmPartGroupToCommonCritListResponseDTO();
@@ -535,7 +606,9 @@ public class AuditController {
     public @ResponseBody AmPartGroupToCritSaveOrUpdateRequestDTO amPartGroupToCommonCritSaveOrUpdate(@RequestBody AmPartGroupToCritSaveOrUpdateRequestDTO request) {
         AmPartGroupToCritSaveOrUpdateRequestDTO response = null;
         try {
-            response = auditService.amPartGroupToCommonCritSaveOrUpdate(request);
+            if (request != null && request.validate()) {
+                response = auditService.amPartGroupToCommonCritSaveOrUpdate(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmPartGroupToCritSaveOrUpdateRequestDTO();
@@ -549,7 +622,9 @@ public class AuditController {
     public @ResponseBody AuditSchedulingQueryResponseDTO amSchedulingGetList(@RequestBody AuditSchedulingQueryRequestDTO request) {
         AuditSchedulingQueryResponseDTO response = null;
         try {
-            response = auditService.getAuditSchedulingList(request);
+            if (request != null && request.validate()) {
+                response = auditService.getAuditSchedulingList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditSchedulingQueryResponseDTO();
@@ -563,7 +638,9 @@ public class AuditController {
     public @ResponseBody List<AmType> amSchedulingTypeSelect(@RequestBody AuditSchedulingTypeRequestDTO request) {
         List<AmType> response = null;
         try {
-            response = auditService.getAuditSchedulingTypeSelect(request);
+            if (request != null && request.validate()) {
+                response = auditService.getAuditSchedulingTypeSelect(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = null;
@@ -606,7 +683,9 @@ public class AuditController {
     public @ResponseBody amObjectiveCommentsResponseDTO getObjectiveComments(@RequestBody amObjectiveCommentsRequestDTO req) {
         amObjectiveCommentsResponseDTO response = null;
         try {
-            response = auditService.getObjectiveComments(req);
+            if (req != null && req.validate()) {
+                response = auditService.getObjectiveComments(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = null;
@@ -621,7 +700,9 @@ public class AuditController {
     public @ResponseBody AmAuditToCommSaveOrDeleteRequestDTO saveAmAuditToCommodity(@RequestBody AmAuditToCommSaveOrDeleteRequestDTO request) {
         AmAuditToCommSaveOrDeleteRequestDTO response = null;
         try {
-            response = auditService.saveAmAuditToComm(request);
+            if (request != null && request.validate()) {
+                response = auditService.saveAmAuditToComm(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToCommSaveOrDeleteRequestDTO();
@@ -635,7 +716,9 @@ public class AuditController {
     public @ResponseBody AmAuditToCommSaveOrDeleteRequestDTO deleteAmAuditToCommodity(@RequestBody AmAuditToCommSaveOrDeleteRequestDTO request) {
         AmAuditToCommSaveOrDeleteRequestDTO response = null;
         try {
-            response = auditService.deleteAmAuditToComm(request);
+            if (request != null && request.validate()) {
+                response = auditService.deleteAmAuditToComm(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToCommSaveOrDeleteRequestDTO();
@@ -649,7 +732,9 @@ public class AuditController {
     public @ResponseBody AmAuditToPartNumberSaveOrDeleteRequestDTO saveAmAuditToPartNumber(@RequestBody AmAuditToPartNumberSaveOrDeleteRequestDTO request) {
         AmAuditToPartNumberSaveOrDeleteRequestDTO response = null;
         try {
-            response = auditService.saveAmAuditToPartNumber(request);
+            if (request != null && request.validate()) {
+                response = auditService.saveAmAuditToPartNumber(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
@@ -663,7 +748,9 @@ public class AuditController {
     public @ResponseBody AmAuditToPartNumberSaveOrDeleteRequestDTO deleteAmAuditToPartNumber(@RequestBody AmAuditToPartNumberSaveOrDeleteRequestDTO request) {
         AmAuditToPartNumberSaveOrDeleteRequestDTO response = null;
         try {
-            response = auditService.deleteAmAuditToPartNumber(request);
+            if (request != null && request.validate()) {
+                response = auditService.deleteAmAuditToPartNumber(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
@@ -677,7 +764,9 @@ public class AuditController {
     public @ResponseBody AmAuditToPartGroupSaveOrDeleteRequestDTO saveAmAuditToPartGroup(@RequestBody AmAuditToPartGroupSaveOrDeleteRequestDTO request) {
         AmAuditToPartGroupSaveOrDeleteRequestDTO response = null;
         try {
-            response = auditService.saveAmAuditToPartGroup(request);
+            if (request != null && request.validate()) {
+                response = auditService.saveAmAuditToPartGroup(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
@@ -691,7 +780,9 @@ public class AuditController {
     public @ResponseBody AmAuditToPartGroupSaveOrDeleteRequestDTO deleteAmAuditToPartGroup(@RequestBody AmAuditToPartGroupSaveOrDeleteRequestDTO request) {
         AmAuditToPartGroupSaveOrDeleteRequestDTO response = null;
         try {
-            response = auditService.deleteAmAuditToPartGroup(request);
+            if (request != null && request.validate()) {
+                response = auditService.deleteAmAuditToPartGroup(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
@@ -705,7 +796,9 @@ public class AuditController {
     public @ResponseBody AmAuditToProcessCodeSaveOrDeleteRequestDTO saveAmAuditToProcessCode(@RequestBody AmAuditToProcessCodeSaveOrDeleteRequestDTO request) {
         AmAuditToProcessCodeSaveOrDeleteRequestDTO response = null;
         try {
-            response = auditService.saveAmAuditToProcessCode(request);
+            if (request != null && request.validate()) {
+                response = auditService.saveAmAuditToProcessCode(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
@@ -719,7 +812,9 @@ public class AuditController {
     public @ResponseBody AmAuditToProcessCodeSaveOrDeleteRequestDTO deleteAmAuditToProcessCode(@RequestBody AmAuditToProcessCodeSaveOrDeleteRequestDTO request) {
         AmAuditToProcessCodeSaveOrDeleteRequestDTO response = null;
         try {
-            response = auditService.deleteAmAuditToProcessCode(request);
+            if (request != null && request.validate()) {
+                response = auditService.deleteAmAuditToProcessCode(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
@@ -733,7 +828,9 @@ public class AuditController {
     public @ResponseBody CreateOrUpdateAuditRequestDTO createOrUpdateAudit(@RequestBody CreateOrUpdateAuditRequestDTO request) {
         CreateOrUpdateAuditRequestDTO response = null;
         try {
-            response = auditService.createOrUpdateAudit(request);
+            if (request != null && request.validate()) {
+                response = auditService.createOrUpdateAudit(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CreateOrUpdateAuditRequestDTO();
@@ -747,8 +844,10 @@ public class AuditController {
     public @ResponseBody AuditListResponseDTO deleteScheduledAudit(@RequestBody AmDeleteScheduledAuditRequestDTO request) {
         AuditListResponseDTO response = null;
         try {
-            recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
-            response = auditService.deleteScheduledAudit(request);
+            if (request != null && request.validate()) {
+                recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
+                response = auditService.deleteScheduledAudit(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditListResponseDTO();
@@ -762,7 +861,9 @@ public class AuditController {
     public @ResponseBody AuditListResponseDTO reactivateScheduledAudit(@RequestBody AmReactivateScheduledAuditRequestDTO request) {
         AuditListResponseDTO response = null;
         try {
-            response = auditService.reactivateScheduledAudit(request);
+            if (request != null && request.validate()) {
+                response = auditService.reactivateScheduledAudit(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditListResponseDTO();
@@ -783,11 +884,14 @@ public class AuditController {
         }   
         return response;
     }
+    
     @RequestMapping(value = "/audit/auditInitiate", method = RequestMethod.PUT)
     public @ResponseBody CreateOrUpdateAuditRequestDTO auditInitiate(@RequestBody AuditInitiateRequestDTO request) {
         CreateOrUpdateAuditRequestDTO response = null;
         try {
-            response = auditService.auditInitiate(request);
+            if (request != null && request.validate()) {
+                response = auditService.auditInitiate(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CreateOrUpdateAuditRequestDTO();
@@ -802,8 +906,10 @@ public class AuditController {
     public @ResponseBody AmReverseAuditResponseDTO reverseAudit(@RequestBody AmReverseAuditRequestDTO request) {
         AmReverseAuditResponseDTO response = null;
         try {
-            //recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
-            response = auditService.reverseAudit(request);
+            if (request != null && request.validate()) {
+                //recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
+                response = auditService.reverseAudit(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmReverseAuditResponseDTO();
@@ -815,28 +921,33 @@ public class AuditController {
     
     @RequestMapping(value = "/am/getReport", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
     public ResponseEntity<byte[]> downloadReport(@ModelAttribute AmBaseDTO req) {
+        ResponseEntity<byte[]> response = null;
         try {
+            if (req != null && req.validate()) {
+                ReportResponseDTO attachment = auditProcessReportService.generateAuditProcessReport(req);
 
-            ReportResponseDTO attachment = auditProcessReportService.generateAuditProcessReport(req);
-            
-            byte[] contents = attachment.getAttachment();
-            
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            return response;
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                return response;
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
+        return response;
     }
 
 }

@@ -124,6 +124,17 @@ public class UpdateCriteriaRequestDTO {
     public String toString() {
         return "UpdateCriteriaRequestDTO{" + "amsn=" + amsn + ", critSn=" + critSn + ", critCode=" + critCode + ", passFailCode=" + passFailCode + ", operationStatus=" + operationStatus + ", caRequired=" + caRequired + ", businessUnit=" + businessUnit + ", critType=" + critType + ", resultMtsn=" + resultMtsn + ", resultMemoText=" + resultMemoText + ", resultAttachmentGrp=" + resultAttachmentGrp + '}';
     }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {//if (this.getBusinessUnit() == null) {
+            String message = "Update Criteria List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 
     
     
