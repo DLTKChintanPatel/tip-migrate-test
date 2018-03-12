@@ -32,7 +32,9 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import com.chilkatsoft.CkCrypt2;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import java.util.ArrayList;
 import org.hibernate.criterion.Criterion;
 
 
@@ -128,7 +130,17 @@ public class LicenseDAO extends BaseDAO {
     public int getUserCount(String moduleId) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAudit.class);
-        cr.add(Restrictions.eq("moduleid", moduleId));
+        if (moduleId.equals(EnumTypes.APPLICATION_ID.SQM.toString())) {
+            // rjw 3/9/18
+            // SQM currently uses the generic "# of users" license, which means
+            //  total users of iFrame, SQM, USM, etc.
+            List<String> modules = new ArrayList();
+            modules.add("SQM_SUPPLIER");
+            modules.add("SFE");
+            cr.add(Restrictions.not(Restrictions.in("moduleid", modules)));
+        } else {
+            cr.add(Restrictions.eq("moduleid", moduleId));
+        }
         cr.setProjection(Projections.projectionList().add(
                 Projections.groupProperty("loginid")).add(Projections.groupProperty("machine")));
         return cr.list().size();

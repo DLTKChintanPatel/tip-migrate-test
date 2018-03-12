@@ -1,0 +1,299 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Paul
+ */
+@Repository( value = "ShopFloorDAO" )
+@Transactional
+public class ShopFloorDAO extends BaseDAO {
+
+    final static Logger logger = LogManager.getLogger( ShopFloorDAO.class );
+
+    public List<SFEWorkOrderDTO> getWorkOrderList ( List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+        List<SFEWorkOrderDTO> response = new ArrayList<>();
+
+        StringBuilder sb = new StringBuilder( 4092 );
+        sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
+        sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
+        sb.append( "SFE_PRIORITY.PRIORITY, \n" );
+        sb.append( "G_WORK_ORDERS.SN_PATTERN, \n" );
+        sb.append( "G_WORK_ORDERS.ADDDATE, \n" );
+        sb.append( "G_WORK_ORDERS.JOBDATE, \n" );
+        sb.append( "G_WORK_ORDERS.PROJECT, \n" );
+        sb.append( "G_WORK_ORDERS.CONTRACT, \n" );
+        sb.append( "G_WORK_ORDERS.ORDER_QTY, \n" );
+        sb.append( "G_WORK_ORDERS.SCH_COMPLETE_DATE, \n" );
+        sb.append( "G_WORK_ORDERS.PLANNER, \n" );
+        sb.append( "G_WORK_ORDERS.SUBJOB_NUM, \n" );
+        sb.append( "G_WORK_ORDERS.CUSTOMER_ID, \n" );
+        sb.append( "G_WORK_ORDERS.WO_OFFSET, \n" );
+        sb.append( "G_WORK_ORDERS.PART_STD_COST, \n" );
+        sb.append( "G_WORK_ORDERS.ACTUAL_COST, \n" );
+        sb.append( "G_WORK_ORDERS.TOTAL_INCURRED_COST, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_TYPE, \n" );
+        sb.append( "G_WORK_ORDERS.ACCT_CLASS_CODE, \n" );
+        sb.append( "G_WORK_ORDERS.CONFIG_EFF_DATE, \n" );
+        sb.append( "G_WORK_ORDERS.BOM_CONFIG_ID, \n" );
+        sb.append( "G_WORK_ORDERS.PRODUCT_GROUP, \n" );
+        sb.append( "G_WORK_ORDERS.PRODUCT_SUBGROUP, \n" );
+        sb.append( "G_WORK_ORDERS.FRACAS_IDENTIFIER, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_SUPERVISOR, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED, \n" );
+        sb.append( "G_WORK_ORDERS.WO_ROUTING_TEMPLATE, \n" );
+        sb.append( "G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n" );
+        sb.append( "G_WORK_ORDERS.DATE_MODIFIED_ROUTING, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTING_FROM_HOST, \n" );
+        sb.append( "G_WORK_ORDERS.MRP_ROUTE_REV, \n" );
+        sb.append( "G_WORK_ORDERS.REPAIR_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.HOST_ORGANIZATION, \n" );
+        sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_TYPE, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_RELEASED, \n" );
+        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD \n" );
+        sb.append( "FROM G_WORK_ORDERS \n" );
+        sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
+        for ( String join : qOptions.getJoins() ) {
+            sb.append( join );
+            sb.append( "\n" );
+        }
+        sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
+        sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT in (:buList) \n" );
+        if ( StringUtils.isNotEmpty( customer ) ) {
+            sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
+        }
+        for ( String crit : qOptions.getCriteria() ) {
+            sb.append( crit );
+            sb.append( "\n" );
+        }
+        sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameterList( "buList", businessUnitList );
+        if ( StringUtils.isNotEmpty( customer ) ) {
+            query.setParameter( "customerId", customer );
+        }
+        Map<String, List> vars = qOptions.getLists();
+        for ( String key : vars.keySet() ) {
+            query.setParameterList( key, vars.get( key ) );
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter( key, dates.get( key ) );
+        }
+
+        List<Object[]> qlist = query.list();
+
+        for ( Object item[] : qlist ) {
+            SFEWorkOrderDTO dto = new SFEWorkOrderDTO();
+            dto.setWorkOrder( (String) item[0] );
+            dto.setPartNumber( (String) item[1] );
+            dto.setPartRevision( (String) item[2] );
+            dto.setWorkOrderStatus( (String) item[3] );
+            dto.setPriority( (String) item[4] );
+            dto.setSnPattern( (String) item[5] );
+            dto.setAdddate( (Date) item[6] );
+            dto.setJobdate( (Date) item[7] );
+            dto.setProject( (String) item[8] );
+            dto.setContract( (String) item[9] );
+            dto.setOrderQty( (BigDecimal) item[10] );
+            dto.setSchCompleteDate( (Date) item[11] );
+            dto.setPlanner( (String) item[12] );
+            dto.setSubjobNum( (String) item[13] );
+            dto.setCustomerId( (String) item[14] );
+            dto.setWoOffset( (BigDecimal) item[15] );
+            dto.setPartStdCost( (BigDecimal) item[16] );
+            dto.setActualCost( (BigDecimal) item[17] );
+            dto.setTotalIncurredCost( (BigDecimal) item[18] );
+            dto.setWorkOrderType( (String) item[19] );
+            dto.setAcctClassCode( (String) item[20] );
+            dto.setConfigEffDate( (Date) item[21] ); //
+            dto.setBomConfigId( (String) item[22] );
+            dto.setProductGroup( (String) item[23] );
+            dto.setProductSubgroup( (String) item[24] );
+            dto.setFracasIdentifier( (String) item[25] );
+            dto.setWorkSupervisor( (String) item[26] );
+            dto.setTemplateRouterCodeUsed( (String) item[27] );
+            dto.setTemplateRouteRevUsed( (Long) item[28] );
+            dto.setTemplateRouteNumberUsed( (Long) item[29] );
+            dto.setWoRoutingTemplate( (String) item[30] );
+            dto.setWoRoutingTemplateRev( (Long) item[31] );
+            dto.setRouteRev( (Long) item[32] );
+            dto.setWhoModifiedRouting( (String) item[33] );
+            dto.setDateModifiedRouting( (Date) item[34] );
+            dto.setRoutingFromHost( (String) item[35] );
+            dto.setMrpRouteRev( (String) item[36] );
+            dto.setRepairNumber( (String) item[37] );
+            dto.setHostOrganization( (String) item[38] );
+            dto.setBusinessUnit( (String) item[39] );
+            dto.setRouteType( (String) item[40] );
+            dto.setRouteReleased( (String) item[41] );
+            dto.setPartIsOnHold( (String) item[42] );
+
+            response.add( dto );
+        }
+        return response;
+    }
+
+    public List<SFETraceableItemDTO> getTraceableItemList ( List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+        List<SFETraceableItemDTO> response = new ArrayList<>();
+
+        StringBuilder sb = new StringBuilder( 4092 );
+        sb.append( "SELECT SN_TRANS_CURR.WORK_ORDER, \n" );
+        sb.append( "SFE_PRIORITY.PRIORITY, \n" );
+        sb.append( "SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE, \n" );
+        sb.append( "G_WORK_ORDER.SCH_COMPLETE_DATE, \n" );
+        sb.append( "SN_TRANS_CURR.SERIALNUM, \n" );
+        sb.append( "SN_TRANS_CURR.OPERATOR, \n" );
+        sb.append( "SN_TRANS_CURR.OPDATETIME, \n" );
+        sb.append( "SN_TRANS_CURR.PART_NUMBER, \n" );
+        sb.append( "SN_TRANS_CURR.PART_REVISION, \n" );
+        sb.append( "SN_TRANS_CURR.LAST_OPERATION, \n" );
+        sb.append( "SN_TRANS_CURR.STEP_ORDER, \n" );
+        sb.append( "SN_TRANS_CURR.STEP_ORDER_SUB, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_OPERATION, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER, \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_OPERATION_STEP_ORDER_SUB, \n" );
+        sb.append( "SN_TRANS_CURR.WORK_CENTER, \n" );
+        sb.append( "SN_TRANS_CURR.FACTORY_CODE, \n" );
+        sb.append( "SN_TRANS_CURR.LOCATE_CODE, \n" );
+        sb.append( "SN_TRANS_CURR.PASS_FAIL, \n" );
+        sb.append( "SN_TRANS_CURR.NCSN, \n" );
+        sb.append( "SN_TRANS_CURR.REVISION, \n" );
+        sb.append( "SN_TRANS_CURR.WHO_MODIFIED, \n" );
+        sb.append( "SN_TRANS_CURR.DATE_MODIFIED, \n" );
+        sb.append( "SN_TRANS_CURR.STORED_UID, \n" );
+        sb.append( "SN_TRANS_CURR.CONCATENATED_UID, \n" );
+        sb.append( "G_ITEM_MASTER.ITEM_TYPE, \n" );
+        sb.append( "G_WORK_ORDER.PROJECT, \n" );
+        sb.append( "G_WORK_ORDER.TEMPLATE_ROUTE_CODE_USED, \n" );
+        sb.append( "G_WORK_ORDER.TEMPLATE_ROUTE_REV_USED,  \n" );
+        sb.append( "G_WORK_ORDER.PLANNER, \n" );
+        sb.append( "G_WORK_ORDER.JOBDATE, \n" );
+        sb.append( "G_WORK_ORDER.WORK_ORDER_STATUS, \n" );
+        sb.append( "SN_TRANS_CURR.LINE_QTY, \n" );
+        sb.append( "SN_TRANS_CURR.HEAT_CODE, \n" );
+        sb.append( "SN_TRANS_CURR.DATE_CODE, \n" );
+        sb.append( "SN_TRANS_CURR.LOT_CODE, \n" );
+        sb.append( "SN_TRANS_CURR.TRACE_CODE, \n" );
+        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD \n" );
+        sb.append( "FROM SN_TRANS_CURR \n" );
+        sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
+        sb.append( "LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT = SFE_PRIORITY.BUSINESS_UNIT \n" );
+        sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
+        for ( String join : qOptions.getJoins() ) {
+            sb.append( join );
+            sb.append( "\n" );
+        }
+        sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
+        sb.append( "AND SN_TRANS_CURR.BUSINESS_UNIT in (:buList) \n" );
+        if ( StringUtils.isNotEmpty( customer ) ) {
+            sb.append( "AND G_WORK_ORDER.CUSTOMER_ID = :customerId \n" );
+        }
+        for ( String crit : qOptions.getCriteria() ) {
+            sb.append( crit );
+            sb.append( "\n" );
+        }
+
+        sb.append( "ORDER BY SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE DESC, G_WORK_ORDERS.SCH_COMPLETE_DATE ASC, G_WORK_ORDERS.WORK_ORDER ASC \n" );
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameterList( "buList", businessUnitList );
+        if ( StringUtils.isNotEmpty( customer ) ) {
+            query.setParameter( "customerId", customer );
+        }
+        Map<String, List> vars = qOptions.getLists();
+        for ( String key : vars.keySet() ) {
+            query.setParameterList( key, vars.get( key ) );
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for ( String key : dates.keySet() ) {
+            query.setParameter( key, dates.get( key ) );
+        }
+
+        List<Object[]> qlist = query.list();
+
+        for ( Object item[] : qlist ) {
+            SFETraceableItemDTO dto = new SFETraceableItemDTO();
+
+            dto.setWorkOrder( (String) item[0] );
+            dto.setPriority( (String) item[1] );
+            dto.setPrioritySequence( (Long) item[2] );
+            dto.setSchCompleteDate( (Date) item[3] );
+            dto.setSerialnum( (String) item[4] );
+            dto.setOperator( (String) item[5] );
+            dto.setOpdatetime( (Date) item[6] );
+            dto.setPartNumber( (String) item[7] );
+            dto.setPartRevision( (String) item[8] );
+            dto.setLastOperation( (String) item[9] );
+            dto.setStepOrder( (Long) item[10] );
+            dto.setStepOrderSub( (Long) item[11] );
+            dto.setNextOperation( (String) item[12] );
+            dto.setNextOperationStepOrder( (Long) item[13] );
+            dto.setNextOperationStepOrderSub( (Long) item[14] );
+            dto.setWorkCenter( (String) item[15] );
+            dto.setFactoryCode( (String) item[16] );
+            dto.setLocateCode( (String) item[17] );
+            dto.setPassFail( (String) item[18] );
+            dto.setNcsn( (Long) item[19] );
+            dto.setRevision( (Long) item[20] );
+            dto.setWhoModified( (String) item[21] );
+            dto.setDateModified( (Date) item[22] );
+            dto.setStoredUid( (String) item[23] );
+            dto.setConcatenatedUid( (String) item[24] );
+            dto.setItemType( (String) item[25] );
+            dto.setProject( (String) item[26] );
+            dto.setTemplateRouterCodeUsed( (String) item[27] );
+            dto.setTemplateRouteRevUsed( (Long) item[28] );
+            dto.setPlanner( (String) item[29] );
+            dto.setJobdate( (Date) item[30] );
+            dto.setWorkOrderStatus( (String) item[31] );
+            dto.setLineQty( (Long) item[32] );
+            dto.setHeatCode( (String) item[33] );
+            dto.setDateCode( (String) item[34] );
+            dto.setLotCode( (String) item[35] );
+            dto.setTraceCode( (String) item[36] );
+            dto.setPartIsOnHold( (String) item[37] );
+
+            response.add( dto );
+        }
+
+        return response;
+    }
+
+}

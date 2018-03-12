@@ -33,7 +33,7 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
     private Boolean debugMode;
     private String businessUnit;
     private String agentType;
-
+    private boolean doNotCalculateRating;
   
     public SupplierPerformanceRequestDTO() {
     }
@@ -210,6 +210,14 @@ public class SupplierPerformanceRequestDTO extends BaseRequestDTO {
 
     public void setAgentType(String agentType) {
         this.agentType = agentType;
+    }
+
+    public boolean isDoNotCalculateRating() {
+        return doNotCalculateRating;
+    }
+
+    public void setDoNotCalculateRating(boolean doNotCalculateRating) {
+        this.doNotCalculateRating = doNotCalculateRating;
     }
 
     @Override

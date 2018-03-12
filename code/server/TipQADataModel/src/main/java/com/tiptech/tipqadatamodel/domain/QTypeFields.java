@@ -12,31 +12,77 @@ import java.io.Serializable;
  * @author Paul
  */
 public class QTypeFields implements Serializable {
+
     private String qType;
     private long qFieldId;
-    
-    public QTypeFields() {
+    private int qOrder;
+    private String groupingKey;
+    private String qOpGroupName;
+    private String mruName;
+    private String modalName;
+
+    public QTypeFields () {
     }
-    
-    public QTypeFields(String qType, long qFieldId) {
+
+    public QTypeFields ( String qType, long qFieldId ) {
         this.qType = qType;
         this.qFieldId = qFieldId;
     }
 
-    public String getqType() {
+    public String getqType () {
         return qType;
     }
 
-    public void setqType(String qType) {
+    public void setqType ( String qType ) {
         this.qType = qType;
     }
 
-    public long getqFieldId() {
+    public long getqFieldId () {
         return qFieldId;
     }
 
-    public void setqFieldId(long qFieldId) {
+    public void setqFieldId ( long qFieldId ) {
         this.qFieldId = qFieldId;
     }
-    
+
+    public int getqOrder () {
+        return qOrder;
+    }
+
+    public void setqOrder ( int qOrder ) {
+        this.qOrder = qOrder;
+    }
+
+    public String getGroupingKey () {
+        return groupingKey;
+    }
+
+    public void setGroupingKey ( String groupingKey ) {
+        this.groupingKey = groupingKey;
+    }
+
+    public String getqOpGroupName () {
+        return qOpGroupName;
+    }
+
+    public void setqOpGroupName ( String qOpGroupName ) {
+        this.qOpGroupName = qOpGroupName;
+    }
+
+    public String getMruName () {
+        return mruName;
+    }
+
+    public void setMruName ( String mruName ) {
+        this.mruName = mruName;
+    }
+
+    public String getModalName () {
+        return modalName;
+    }
+
+    public void setModalName ( String modalName ) {
+        this.modalName = modalName;
+    }
+
 }
