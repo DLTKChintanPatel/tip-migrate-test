@@ -19,6 +19,10 @@ class SupplierStatusService
       return this.dataService.updateSupplierStatus(request).then(result => result.data);
   }
 
+  reactivateSupplierStatus(request) {
+      return this.dataService.reactivateSupplierStatus(request).then(result => result.data);
+  }
+
   deleteSupplierStatus(request) {
       return this.dataService.deleteSupplierStatus(request).then(result => result.data);
   }

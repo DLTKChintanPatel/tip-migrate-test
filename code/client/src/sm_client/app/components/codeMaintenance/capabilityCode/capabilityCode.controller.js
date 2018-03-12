@@ -88,7 +88,6 @@ class CapabilityCodeController extends CodeMaintenanceController {
                 angular.element('#warningMess').modal('show');
             }else{
                 let defer = $.Deferred();
-                this.insertRowData = e.data;
                 this.deleteRow(e.data, defer);
                 e.cancel = defer.promise();
             }
@@ -242,6 +241,10 @@ class CapabilityCodeController extends CodeMaintenanceController {
             this.capabilityListGridData.splice(this.capabilityListGridData.length-1, 0, this.insertRowData.data);
             getGridInstance(this.gridContainer).refresh();
         });        
+    }
+    refreshPage(){
+        $log.info('reactivate cancelled');
+        getGridInstance(this.gridContainer).refresh();
     }
 }
 
