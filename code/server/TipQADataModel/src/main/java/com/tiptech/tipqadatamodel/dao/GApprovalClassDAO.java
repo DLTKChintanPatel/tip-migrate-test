@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GAppClass;
 import java.sql.SQLException;
 import java.util.List;
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -27,28 +28,30 @@ public class GApprovalClassDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<GAppClass> getSurveyApprovalClasses(List<String> businessUnitList) {
+    public List<GAppClass> getSurveyApprovalClasses(List<String> businessUnitList, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAppClass.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if(StringUtils.isNotEmpty(rStatus) && rStatus.equals("A")){
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
         return (List<GAppClass>) cr.list();
     }
         
-    public boolean isSurveyApprovalClassExists(List<String> businessUnitList, String approvalClass) {
+    public List<GAppClass> isSurveyApprovalClassExists(List<String> businessUnitList, String approvalClass) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAppClass.class);
         cr.add(Restrictions.eq("appClass", approvalClass));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<GAppClass> supplierTypes = cr.list();
-        return supplierTypes.size() > 0;
+        List<GAppClass> surveyApprovalClasses = cr.list();
+        return surveyApprovalClasses;
     }
     
-    public GAppClass getSurveyApprovalClass(String approvalClass, List<String> businessUnitList){
+    public GAppClass getSurveyApprovalClass(String approvalClass, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAppClass.class);
         cr.add(Restrictions.eq("appClass", approvalClass));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         GAppClass surveyApprovalClasses = (GAppClass) cr.uniqueResult();
         return surveyApprovalClasses;
     }

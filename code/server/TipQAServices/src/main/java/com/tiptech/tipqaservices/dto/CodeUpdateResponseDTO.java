@@ -6,6 +6,7 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GAppClass;
 import com.tiptech.tipqadatamodel.domain.SrPCodeStatus;
 import com.tiptech.tipqadatamodel.domain.SrQICCodes;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -19,6 +20,7 @@ public class CodeUpdateResponseDTO extends BaseDTO{
     private SrQICCodes srQICCodes;
     private SrVendorType srVendorType;
     private SrValidStatus srValidStatus;
+    private GAppClass gAppClass;
     
     public boolean isIsSuccess() {
         return isSuccess;
@@ -59,5 +61,13 @@ public class CodeUpdateResponseDTO extends BaseDTO{
     public void setSrValidStatus(SrValidStatus srValidStatus) {
         this.srValidStatus = srValidStatus;
     }
-      
+
+    public GAppClass getgAppClass() {
+        return gAppClass;
+    }
+
+    public void setgAppClass(GAppClass gAppClass) {
+        this.gAppClass = gAppClass;
+    }
+         
 }

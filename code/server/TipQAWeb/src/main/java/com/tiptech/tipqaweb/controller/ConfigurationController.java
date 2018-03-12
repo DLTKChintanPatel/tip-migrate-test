@@ -221,6 +221,20 @@ public class ConfigurationController {
         return response;
     }
     
+     @RequestMapping(value = "/configuration/surveyApproval/reactivate", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO reactivateSurveyApproval(@RequestBody CodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.reactivateSurveyApprovalClass(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/configuration/surveyApproval/delete", method = RequestMethod.PUT)
     public CodeUpdateResponseDTO deleteSurveyApproval(@RequestBody CodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;

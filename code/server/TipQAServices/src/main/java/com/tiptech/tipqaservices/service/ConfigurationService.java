@@ -375,7 +375,7 @@ public class ConfigurationService {
         SurveyApprovalListingResponseDTO surveyApprovalResponse = new SurveyApprovalListingResponseDTO();
         List<GAppClass> tempGAppClassList = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits);
+        tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits, "A");
         surveyApprovalResponse.setgAppClass(tempGAppClassList);
 
         return surveyApprovalResponse;
@@ -386,19 +386,56 @@ public class ConfigurationService {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
-        Boolean isAlreadyExist = gApprovalClassDAO.isSurveyApprovalClassExists(businessUnitList, request.getCode());
+        List<GAppClass> surveyApprovalList = new ArrayList<>();
+         surveyApprovalList = gApprovalClassDAO.isSurveyApprovalClassExists(businessUnitList, request.getCode());
 
-        if (!isAlreadyExist) {
+        if (surveyApprovalList.isEmpty()) {
             gAppClass.setBusinessUnit(request.getBusinessUnit());
             gAppClass.setRStatus("A");
             gAppClass.setAppClass(request.getCode());
             gAppClass.setAppDescription(request.getDescription());
             gAppClass.setRevisedBy(request.getLoginId());
-        } else {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage("Duplicate suervey approval class code already exists in the database.");
-            return response;
-        }
+        } else {//check if SurveyClass is in use
+            boolean isSurveyApprovalUsed = false;
+            boolean wasSurveyApprovalCreated = false;
+            String currentBusinessUnit = request.getBusinessUnit();
+            
+            for(GAppClass surveyApprovalClass : surveyApprovalList)
+            {
+                if(surveyApprovalClass.getAppClass().equals(request.getCode()))
+                {
+                    if(surveyApprovalClass.getRStatus().equals("A"))//if code is in use
+                    {
+                        isSurveyApprovalUsed = true;
+                        break;
+                    }
+                    if(surveyApprovalClass.getBusinessUnit().equals(currentBusinessUnit))
+                    {
+                        wasSurveyApprovalCreated = true;
+                    }
+                }
+            }
+            if(isSurveyApprovalUsed)
+            {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Duplicate survey approval class already exists in the database.");
+                return response;
+            }
+            else if(wasSurveyApprovalCreated)
+            {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("INACTIVE_SURVEY_APPROVAL_CLASS_ACCESSED");
+                return response;
+            }
+            else//reaches if all are inactive
+            {
+                gAppClass.setBusinessUnit(request.getBusinessUnit());
+                gAppClass.setRStatus("A");
+                gAppClass.setAppClass(request.getCode());
+                gAppClass.setAppDescription(request.getDescription());
+                gAppClass.setRevisedBy(request.getLoginId());
+            }
+        }        
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -407,11 +444,34 @@ public class ConfigurationService {
         }
         return response;
     }
+    
+    public CodeUpdateResponseDTO reactivateSurveyApprovalClass(CodeUpdateRequestDTO request) throws SQLException {
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<GAppClass> surveyApprovalList = new ArrayList<>();
+        surveyApprovalList = gApprovalClassDAO.isSurveyApprovalClassExists(businessUnits, request.getCode());
+        String currentBusinessUnit = request.getBusinessUnit();
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        for(GAppClass surveyClass : surveyApprovalList)
+        {
+            if(surveyClass.getBusinessUnit().equals(currentBusinessUnit))
+            {
+                surveyClass.setRStatus("A");
+                surveyClass.setRevisedBy(request.getLoginId());
+                surveyClass.setDateRevised(dateUtils.getCurrentDBDate());
+                boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(surveyClass);
+                response.setIsSuccess(isSuccess);
+                response.setgAppClass(surveyClass);
+            }
+        }
+        response.setIsSuccess(false);
+        response.setMessage("Survey not found for current unit");
+        return response;
+    }
 
     public CodeUpdateResponseDTO updateSurveyApprovalClass(CodeUpdateRequestDTO request) throws SQLException {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        GAppClass gAppClass = gApprovalClassDAO.getSurveyApprovalClass(request.getCode(), businessUnits);
+        //List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());        
+        GAppClass gAppClass = gApprovalClassDAO.getSurveyApprovalClass(request.getCode(), request.getBusinessUnit());
         gAppClass.setRevisedBy(request.getLoginId());
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
         List<String> childBusinessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -437,6 +497,7 @@ public class ConfigurationService {
         }
         return response;
     }
+    
 
     public SrQICCodeListingResponseDTO getSrQICCodeList(CodeRequestDTO request) {
         SrQICCodeListingResponseDTO srQICCodeListResponse = new SrQICCodeListingResponseDTO();
@@ -668,7 +729,7 @@ public class ConfigurationService {
             }
         }
         response.setIsSuccess(false);
-        response.setMessage("Capability code not found for current unit");
+        response.setMessage("Supplier Status not found for current unit");
         return response;
     }
 
@@ -691,7 +752,7 @@ public class ConfigurationService {
 
             } else {
                 response.setIsSuccess(false);
-                response.setMessage("Supplier Status code is being used. You can not delete it.");
+                response.setMessage("Supplier Status is being used. You can not delete it.");
                 return response;
             }
         } else {
