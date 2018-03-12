@@ -8,6 +8,23 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
         
     }
 
+    defaultUiFields() {
+        this.adminDrawerView = [
+            {
+                elementType: "attachmentbarWithTextarea",
+                displayLabelID: "OPERATION_NOTES",  
+                isVisible: true,
+                isReadOnly: false,
+                dataSourceName: "",
+                bindValue: "",
+                ngChangeEventName: "",
+                attachmentSettingsName: "",
+                attachmentSaveEventName: ""
+            },
+        ]
+    }
+    
+
 }
 
 export default SfeOperationNotesController;

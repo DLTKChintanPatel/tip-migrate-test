@@ -10,7 +10,8 @@ import * as dx from 'DevExpress';
 import shopFloorExecutionService from './shopFloorExecution.svc';
 import sfeList from './sfeList/sfeList';
 import sfeOperations from './sfeOperations/sfeOperations';
-import sfeOperationNotes from './sfeOperationNotes/sfeOperationNotes'
+import sfeOperationNotes from './sfeOperationNotes/sfeOperationNotes';
+import sfeInstructions from './sfeInstructions/sfeInstructions';
 import shopFloorExecutionDomain from './shopFloorExecution.domain';
 import 'angular-ui-sortable';
 
@@ -19,7 +20,8 @@ let shopFloorExecution = angular.module('app.shopfloorexecution', [
     'ui.bootstrap',
     sfeList.name,
     sfeOperations.name,
-    sfeOperationNotes.name
+    sfeOperationNotes.name,
+    sfeInstructions.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
