@@ -24,8 +24,10 @@ public class IPInspectionListingController {
 
     @RequestMapping(value = "/IPInspectionListing", method = RequestMethod.PUT)
     public @ResponseBody InspectionListingResponseDTO ipInspectionListing(@RequestBody InspectionListingRequestDTO req){
+        InspectionListingResponseDTO response = null;
         try {
-            InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
+            //InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
+            response = inspectionListingService.getIPInspectionListingRecords(
                                         req.getBusinessUnit(),
                                         req.getMasterBusinessUnit(),
                                         req.getOrderNum(), 
@@ -34,14 +36,16 @@ public class IPInspectionListingController {
                                         req.getSubStepOrder(),
                                         req.getIpType(),
                                         req.getSerials());
-            return response;
+            //return response;
         } catch (Throwable e) {
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            InspectionListingResponseDTO response = new InspectionListingResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            //InspectionListingResponseDTO response = new InspectionListingResponseDTO();
+            response = new InspectionListingResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
+        return response;
     }
 }

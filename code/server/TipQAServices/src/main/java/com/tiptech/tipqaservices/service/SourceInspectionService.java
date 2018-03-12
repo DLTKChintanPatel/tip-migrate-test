@@ -809,6 +809,10 @@ public class SourceInspectionService {
 
         String allowRiUseCriteriaStatus = request.getAllowRiUseCriteriaStatus();
         List<GOperationStatus> gOperationStatusList = inspectionDAO.getGOperationStatusForRI(businessUnits, allowRiUseCriteriaStatus);
+        //get supplier status
+        List<SupplierStatusDTO> status = supplierStatusCodesDao.getStatusBySupplier(request.getSupplier(), request.getSiteCode(), request.getBusinessUnit(), businessUnits);
+        SupplierStatusDTO supplierStatus = status.get(0);
+        response.setSupplierStatus(supplierStatus);
         response.setgOperationStatusList(gOperationStatusList);
         response.setBusinessUnit(request.getBusinessUnit());
         response.setWhoModified(request.getWhoModified());

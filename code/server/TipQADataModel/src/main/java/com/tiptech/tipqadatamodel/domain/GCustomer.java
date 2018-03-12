@@ -51,6 +51,10 @@ public class GCustomer  implements java.io.Serializable {
        this.hostOrganization = hostOrganization;
        this.hostLastImportDate = hostLastImportDate;
     }
+    
+    
+    
+    
    
     public long getGCustomerPk() {
         return this.GCustomerPk;

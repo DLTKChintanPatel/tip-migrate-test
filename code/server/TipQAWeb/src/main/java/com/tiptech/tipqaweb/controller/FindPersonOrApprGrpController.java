@@ -22,15 +22,20 @@ public class FindPersonOrApprGrpController {
     
     @RequestMapping(value = "/findPersonOrApprGrp", method = RequestMethod.PUT)
     public FindPersonOrApprGrpResponseDTO findPersonOrApprGrp(@RequestBody FindPersonOrApprGrpRequestDTO request){
+        FindPersonOrApprGrpResponseDTO response = null;
         try{
-            FindPersonOrApprGrpResponseDTO response = findPersonOrApprGrpService.findPersonOrApprGrp(request);
-            return response;
+            if (request != null && request.validate()) {
+                response = findPersonOrApprGrpService.findPersonOrApprGrp(request);
+            }
+            //return response;
         } catch (Exception e) {
             System.out.println(request.toString());
             logger.error(e.getMessage(), e);
-            FindPersonOrApprGrpResponseDTO response = new FindPersonOrApprGrpResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            //FindPersonOrApprGrpResponseDTO response = new FindPersonOrApprGrpResponseDTO();
+            response = new FindPersonOrApprGrpResponseDTO();
+            response.setMessage(e.getMessage());
             return response;
         }
+        return response;
     } 
 }

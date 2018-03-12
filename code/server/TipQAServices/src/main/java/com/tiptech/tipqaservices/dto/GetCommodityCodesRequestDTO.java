@@ -56,6 +56,15 @@ public class GetCommodityCodesRequestDTO {
         this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
     }
     
-    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Get Commodity Codes request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
     
 }

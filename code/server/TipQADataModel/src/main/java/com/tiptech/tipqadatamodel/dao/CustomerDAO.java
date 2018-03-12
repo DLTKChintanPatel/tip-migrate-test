@@ -6,8 +6,10 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCustomer;
-import com.tiptech.tipqadatamodel.dto.CustomerListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -30,38 +32,74 @@ public class CustomerDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<GCustomer> getCustomerList(CustomerListRequestDTO req, List<String> businessUnitList){
+    public List<FindFormCustomerResponseDTO> getCustomerList(FindFormCustomerRequestDTO req, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT  G_CUSTOMER.*, \n");
+        sql.append("SELECT  G_CUSTOMER.CUSTOMER_NUMBER, G_CUSTOMER.CUSTOMER_NAME,  G_CUSTOMER_SITES.CUSTOMER_NAME_2,  \n");
         sql.append("    G_CUSTOMER_SITES.CITY, \n"); 
         sql.append("    G_CUSTOMER_SITES.STATE, \n");
-        sql.append("    G_CUSTOMER_SITES.STATE, \n");
-        sql.append("    G_CUSTOMER_SITES.CUSTOMER_NAME_2 \n");
+        sql.append("    G_CUSTOMER_SITES.COUNTRY, \n");
+        sql.append("    G_CUSTOMER_SITES.HOST_ADDRESS_ID, \n");
+        sql.append("    G_CUSTOMER.BUSINESS_UNIT \n");
         sql.append("    FROM G_CUSTOMER \n");
         sql.append("    LEFT JOIN G_CUSTOMER_SITES ON(G_CUSTOMER.CUSTOMER_NUMBER = G_CUSTOMER_SITES.CUSTOMER_NUMBER) \n");
         sql.append("    AND (G_CUSTOMER.BUSINESS_UNIT = G_CUSTOMER_SITES.BUSINESS_UNIT) \n");
-        sql.append("    WHERE  (G_CUSTOMER.BUSINESS_UNIT = :businessUnit   \n");
+        sql.append("    WHERE  G_CUSTOMER.BUSINESS_UNIT IN (:businessUnit) AND G_CUSTOMER.R_STATUS = 'A' \n");
         
         if(!StringHelper.isNullorEmpty(req.getCustomer())){
-            sql.append("  AND (G_CUSTOMER.CUSTOMER = :customer) \n");
+            if(req.getCustomer().contains("%")){
+                sql.append("  AND (G_CUSTOMER.CUSTOMER_NUMBER like :customer) \n");
+            }
+            else{
+                sql.append("  AND (G_CUSTOMER.CUSTOMER_NUMBER = :customer) \n");
+            }
         }
         if(!StringHelper.isNullorEmpty(req.getCustomerName())){
-            sql.append("  AND (G_CUSTOMER.CUSTOMER_NAME = :customerName) \n");
+            if(req.getCustomerName().contains("%")){
+                sql.append("  AND (G_CUSTOMER.CUSTOMER_NAME like :customerName) \n");
+            }
+            else{
+                sql.append("  AND (G_CUSTOMER.CUSTOMER_NAME = :customerName) \n");
+            }
         }
         if(!StringHelper.isNullorEmpty(req.getCustomerName2())){
-            sql.append("  AND (G_CUSTOMER_SITES.CUSTOMER_NAME_2 = :customerName2) \n");
+            if(req.getCustomerName2().contains("%")){
+                sql.append("  AND (G_CUSTOMER_SITES.CUSTOMER_NAME_2 like :customerName2) \n");
+            }
+            else{
+                sql.append("  AND (G_CUSTOMER_SITES.CUSTOMER_NAME_2 = :customerName2) \n");
+            }
         }
-        if(!StringHelper.isNullorEmpty(req.getCity())){
-            sql.append("  AND (G_CUSTOMER_SITES.CITY = :city) \n");
+        if(!StringHelper.isNullorEmpty(req.getCity())){            
+            if(req.getCity().contains("%")){
+                sql.append("  AND (G_CUSTOMER_SITES.CITY like :city) \n");
+            }
+            else{            
+                sql.append("  AND (G_CUSTOMER_SITES.CITY = :city) \n");
+            }
         }
         if(!StringHelper.isNullorEmpty(req.getState())){
-            sql.append("  AND (G_CUSTOMER_SITES.STATE = :state) \n");
+            if(req.getState().contains("%")){
+                sql.append("  AND (G_CUSTOMER_SITES.STATE like :state) \n");
+            }
+            else{              
+                sql.append("  AND (G_CUSTOMER_SITES.STATE = :state) \n");
+            }
         }
         if(!StringHelper.isNullorEmpty(req.getCountry())){
-            sql.append("  AND (G_CUSTOMER_SITES.COUNTRY = :country) \n");
+            if(req.getCountry().contains("%")){
+                sql.append("  AND (G_CUSTOMER_SITES.COUNTRY like :country) \n");
+            }
+            else{             
+                sql.append("  AND (G_CUSTOMER_SITES.COUNTRY = :country) \n");
+            }
         }
-        if(!StringHelper.isNullorEmpty(req.getHostAddressID())){
-            sql.append("  AND (G_CUSTOMER_SITES.HOST_ADDRESS_ID = :hostAddressId) \n");
+        if(!StringHelper.isNullorEmpty(req.getHostAddressId())){
+            if(req.getHostAddressId().contains("%")){
+                sql.append("  AND (G_CUSTOMER_SITES.HOST_ADDRESS_ID like :hostAddressId) \n");
+            }
+            else{ 
+                sql.append("  AND (G_CUSTOMER_SITES.HOST_ADDRESS_ID = :hostAddressId) \n");
+            }
         }
         if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
             sql.append("  AND (G_CUSTOMER.APPLIES_TO_FRACAS = :appliesToFracas) \n");
@@ -89,14 +127,20 @@ public class CustomerDAO {
         if(!StringHelper.isNullorEmpty(req.getCountry())){
             query.setParameter("country", req.getCountry());
         }
-        if(!StringHelper.isNullorEmpty(req.getHostAddressID())){
-            query.setParameter("hostAddressId", req.getHostAddressID());
+        if(!StringHelper.isNullorEmpty(req.getHostAddressId())){
+            query.setParameter("hostAddressId", req.getHostAddressId());
         }
         if(!StringHelper.isNullorEmpty(req.getAppliesToFracas())){
             query.setParameter("appliesToFracas", req.getAppliesToFracas());
         }
         
-        List<GCustomer> response = query.list();
+        List<Object[]> queryList = query.list();
+        
+        List<FindFormCustomerResponseDTO> response = new ArrayList<>();
+        for(Object[] element : queryList){
+            FindFormCustomerResponseDTO record = new FindFormCustomerResponseDTO(element);
+            response.add(record);
+        }
 
         return response;
     }

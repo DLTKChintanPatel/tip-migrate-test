@@ -54,6 +54,15 @@ public class AuditTypeCommonCritRequestDTO {
         this.getAllRecords = getAllRecords;
     }
     
-    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getrStatus() == null) {
+            String message = "Audit Type to Common Criteria request expects a value for the following : \nReceived the values :\nr Status : " + getrStatus();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
     
 }

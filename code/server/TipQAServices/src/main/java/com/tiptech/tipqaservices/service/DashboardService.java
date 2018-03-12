@@ -216,11 +216,9 @@ public class DashboardService {
             dataPoint.put("key", value.getgDashboardValueWebPk());
             response.add(dataPoint);
         }
-        return response;
-//        return values.stream()
-//                .map(value -> Maps.newHashMap(value.getSnapshotDatetime().toString(), value.getValue()))
-//                .collect(Collectors.toList());
-
+        //Limit the datapoints upto 12. Remove below line if we need to show all data in charts
+        List<Map<String, Object>> visibleDatapoints = response.subList(Math.max(response.size() - 12, 0), response.size());
+        return visibleDatapoints;
     }
 
     public List<Map<String, Object>> loadChartData(long chartId) {
@@ -803,7 +801,9 @@ public class DashboardService {
             dto.setQualityRating(rate.getRiQuality());
             ratingForEachSupplier.add(dto);
         }
-        return ratingForEachSupplier;
+        //Limit the datapoints upto 12. Remove below line if we need to show all data in charts
+        List<DashBoardSummaryDTO> visibleDatapoints = ratingForEachSupplier.subList(Math.max(ratingForEachSupplier.size() - 12, 0), ratingForEachSupplier.size());
+        return visibleDatapoints;
     }
     
     private String constructLabel(long month, long year) throws Exception {
