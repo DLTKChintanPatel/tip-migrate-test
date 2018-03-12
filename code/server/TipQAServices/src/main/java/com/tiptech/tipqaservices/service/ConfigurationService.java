@@ -569,7 +569,7 @@ public class ConfigurationService {
         SupplierStatusCodesListResponseDTO responseDTO = new SupplierStatusCodesListResponseDTO();
         List<SrValidStatus> supplierStatus = new ArrayList<>();
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits, request.getStatusCodeType());
+        supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits, request.getStatusCodeType(), "A");
         responseDTO.setSupplierStatusCodes(supplierStatus);
         return responseDTO;
     }
@@ -581,9 +581,9 @@ public class ConfigurationService {
           If current BU is CBU then check code usage in CBU and its MBU*/
         List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
-        Boolean isAlreadyExist = supplierStatusCodesDAO.isSupplierStatusCodeExists(request.getSupplierStatus(), businessUnitList);
+        List<SrValidStatus> SupplierStatusCodes = supplierStatusCodesDAO.isSupplierStatusCodeExists(request.getSupplierStatus(), businessUnitList);
         SrValidStatus supplierStatusCode = new SrValidStatus();
-        if (!isAlreadyExist) {
+        if (SupplierStatusCodes.isEmpty()) {
             supplierStatusCode.setStatusCode(request.getStatusCode());
             supplierStatusCode.setSupplierStatus(request.getSupplierStatus());
             supplierStatusCode.setStatusDesc(request.getStatusDesc());
@@ -597,19 +597,85 @@ public class ConfigurationService {
             supplierStatusCode.setAppliesToCommodity(request.getAppliesToCommodity());
             supplierStatusCode.setBusinessUnit(request.getBusinessUnit());
         } else {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage("Duplicate supplier status code already exists in the database.");
-            return response;
+            boolean isSrStatusUsed = false;
+            boolean wasSrStatusedCreated = false;
+            String currentBusinessUnit = request.getBusinessUnit();
+            
+            for(SrValidStatus supplierCode : SupplierStatusCodes)
+            {
+                if(supplierCode.getSupplierStatus().equals(request.getSupplierStatus()))
+                {
+                    if(supplierCode.getRStatus().equals("A"))//if code is in use, end loop
+                    {
+                        isSrStatusUsed = true;
+                        break;
+                    }
+                    if(supplierCode.getBusinessUnit().equals(currentBusinessUnit))
+                    {
+                        wasSrStatusedCreated = true;
+                    }
+                }
+            }
+            if(isSrStatusUsed)
+            {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("Duplicate supplier status code already exists in the database.");
+                return response;
+            }
+            else if(wasSrStatusedCreated)
+            {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessage("INACTIVE_SUPPLIER_STATUS_CODE_ACCESSED");
+                return response;
+            }
+            else//reaches if all are inactive, and current business unit never created the code
+            {
+                supplierStatusCode.setStatusCode(request.getStatusCode());
+                supplierStatusCode.setSupplierStatus(request.getSupplierStatus());
+                supplierStatusCode.setStatusDesc(request.getStatusDesc());
+                supplierStatusCode.setRStatus("A");
+                supplierStatusCode.setTipDefault("F");
+                supplierStatusCode.setRevisedBy(request.getLoginId());
+                Date currentDBDate = dateUtils.getCurrentDBDate();
+                supplierStatusCode.setDateRevised(currentDBDate);
+                supplierStatusCode.setAppliesToSupplier(request.getAppliesToSupplier());
+                supplierStatusCode.setAppliesToPart(request.getAppliesToPart());
+                supplierStatusCode.setAppliesToCommodity(request.getAppliesToCommodity());
+                supplierStatusCode.setBusinessUnit(request.getBusinessUnit());
+            }
         }
         boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(supplierStatusCode);
         response.setIsSuccess(isSuccess);
+        return response;
+    }
+    public CodeUpdateResponseDTO reactivateSupplierStatusCode(SupplierStatusCodeUpdateRequestDTO request) throws SQLException{
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());            
+        List<SrValidStatus> SupplierStatusList = new ArrayList<>();        
+        SupplierStatusList = supplierStatusCodesDAO.isSupplierStatusCodeExists(request.getSupplierStatus(), businessUnits);
+        String currentBusinessUnit = request.getBusinessUnit();
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();        
+        for(SrValidStatus supplierStatusCode : SupplierStatusList)
+        {
+            if(supplierStatusCode.getBusinessUnit().equals(currentBusinessUnit))
+            {
+                supplierStatusCode.setRStatus("A");
+                supplierStatusCode.setRevisedBy(request.getLoginId());
+                supplierStatusCode.setDateRevised(dateUtils.getCurrentDBDate()); 
+                boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(supplierStatusCode);
+                response.setIsSuccess(isSuccess);
+                response.setSrValidStatus(supplierStatusCode);
+                return response;
+            }
+        }
+        response.setIsSuccess(false);
+        response.setMessage("Capability code not found for current unit");
         return response;
     }
 
     public CodeUpdateResponseDTO updateSupplierStatusCode(SupplierStatusCodeUpdateRequestDTO request) throws SQLException {
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        SrValidStatus statusCode = supplierStatusCodesDAO.getSupplierStatusCode(request.getSupplierStatus(), businessUnits);
+        SrValidStatus statusCode = supplierStatusCodesDAO.getSupplierStatusCode(request.getSupplierStatus(), request.getBusinessUnit());
 
         /*If current BU is MBU then check code usage in MBU as well as all CBU. 
           If current BU is CBU then check code usage in CBU and its MBU*/

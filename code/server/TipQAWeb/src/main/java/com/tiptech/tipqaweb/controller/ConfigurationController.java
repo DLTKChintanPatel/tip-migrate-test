@@ -277,6 +277,20 @@ public class ConfigurationController {
         return response;
     }
     
+    @RequestMapping(value = "/configuration/supplierStatus/reactivate", method = RequestMethod.PUT)
+    public CodeUpdateResponseDTO reactivateSupplierStatusCode(@RequestBody SupplierStatusCodeUpdateRequestDTO req) {
+        CodeUpdateResponseDTO response;
+        try {
+            response = configurationService.reactivateSupplierStatusCode(req);
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CodeUpdateResponseDTO();
+            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/configuration/supplierStatus/delete", method = RequestMethod.PUT)
     public CodeUpdateResponseDTO deleteSupplierStatusCodeList(@RequestBody SupplierStatusCodeUpdateRequestDTO req) {
         CodeUpdateResponseDTO response;
