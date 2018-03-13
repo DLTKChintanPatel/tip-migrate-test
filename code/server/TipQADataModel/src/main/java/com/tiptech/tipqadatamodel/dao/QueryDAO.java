@@ -10,9 +10,10 @@ import com.tiptech.tipqadatamodel.domain.QJoin;
 import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
-import com.tiptech.tipqadatamodel.domain.QTypeFields;
+import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -21,7 +22,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -40,19 +40,19 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository( value = "QueryDAO" )
 @Transactional
 public class QueryDAO {
-
+    
     final static Logger logger = LogManager.getLogger( QueryDAO.class );
-
+    
     @Autowired
     private SessionFactory sessionFactory;
-
+    
     static Map<Long, QField> allField = new ConcurrentHashMap<>();
     static Map<String, QOperation> allOps = new ConcurrentHashMap<>();
-    static Map<String, List<QField>> fieldMap = new ConcurrentHashMap<>();
+    static Map<String, List<QFieldDTO>> fieldMap = new ConcurrentHashMap<>();
     static Map<String, List<QOperation>> opMap = new ConcurrentHashMap<>();
     static Map<String, QOpGroup> groupMap = new ConcurrentHashMap<>();
     static Map<String, QField> fieldList = new ConcurrentHashMap<>();
-
+    
     private void loadAllFields () {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( QField.class );
@@ -61,14 +61,14 @@ public class QueryDAO {
             if ( !QueryDAO.allField.containsKey( qf.getId() ) ) {
                 QueryDAO.allField.put( qf.getId(), qf );
             }
-
+            
             if ( !QueryDAO.fieldList.containsKey( qf.getDbField() ) ) {
                 QueryDAO.fieldList.put( qf.getDbField(), qf );
             }
         }
-
+        
     }
-
+    
     private void loadStaticOps () {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( QOperation.class );
@@ -79,9 +79,9 @@ public class QueryDAO {
             }
         }
     }
-
-    public List<QField> getQueryFields ( String queryType ) throws Exception {
-        List<QField> response = null;
+    
+    public List<QFieldDTO> getQueryFields ( String queryType ) throws Exception {
+        List<QFieldDTO> response = null;
         if ( QueryDAO.fieldMap != null ) {
             response = QueryDAO.fieldMap.get( queryType );
         } else {
@@ -89,24 +89,45 @@ public class QueryDAO {
         }
         if ( response == null ) {
             Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria( QTypeFields.class );
-            cr.add( Restrictions.eq( "qType", queryType ) );
-            List<QTypeFields> items = (List<QTypeFields>) cr.list();
+            StringBuilder sb = new StringBuilder( 1024 );
+            sb.append( "SELECT Q_FIELD.ID, \n" );
+            sb.append( "Q_FIELD.DISPLAY_KEY, \n" );
+            sb.append( "COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) GROUPING_KEY, \n" );
+            sb.append( "COALESCE(Q_TYPE_FIELDS.Q_OP_GROUP_NAME, Q_FIELD.Q_OP_GROUP_NAME) Q_OP_GROUP_NAME, \n" );
+            sb.append( "Q_TYPE_FIELDS.MRU_NAME, \n" );
+            sb.append( "Q_TYPE_FIELDS.MODAL_NAME \n" );
+            sb.append( "FROM Q_FIELD \n" );
+            sb.append( "INNER JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n" );
+            sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
+            sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
+            
+            logger.debug( sb.toString() );
+            NativeQuery query = session.createNativeQuery( sb.toString() );
+            query.setParameter( "qtype", queryType );
+            
+            List<Object[]> qlist = query.list();
             response = new ArrayList<>();
-            for ( QTypeFields item : items ) {
-                QField qf = getFieldById( item.getqFieldId() );
-                if ( qf != null ) {
-                    response.add( qf );
-                }
+            
+            for ( Object item[] : qlist ) {
+                QFieldDTO dto = new QFieldDTO();
+                dto.setId( ( (BigDecimal) item[0] ).longValue() );
+                dto.setDisplayKey( (String) item[1] );
+                dto.setGroupingKey( (String) item[2] );
+                dto.setqOpGroupName( (String) item[3] );
+                dto.setMruName( (String) item[4] );
+                dto.setModalName( (String) item[5] );
+                
+                response.add( dto );
             }
+            
             QueryDAO.fieldMap.put( queryType, response );
         }
         return response;
     }
-
+    
     public List<QOperation> getQueryOps ( Set<String> needed ) throws Exception {
         List<QOperation> response = new ArrayList<>();
-
+        
         for ( String name : needed ) {
             QOpGroup grp = getOpGroup( name );
             if ( grp == null ) {
@@ -125,7 +146,7 @@ public class QueryDAO {
         }
         return response;
     }
-
+    
     public List<QueryOperationDTO> getQueryOperations ( Set<String> needed, List<String> buList ) throws Exception {
         List<QueryOperationDTO> response = new ArrayList<>();
         // Iterate types needed
@@ -143,7 +164,7 @@ public class QueryDAO {
                 temp = (List<QOperation>) cr.list();
                 QueryDAO.opMap.put( name, temp );
             }
-
+            
             String sql = grp.getQuery();
             List<QueryChoiceDTO> choices = null;
             if ( sql != null ) {
@@ -183,7 +204,7 @@ public class QueryDAO {
                             tmp.setName( (String) line[1] );
                             choices.add( tmp );
                         }
-
+                        
                     }
                     qop.setChoices( choices );
                 }
@@ -192,7 +213,7 @@ public class QueryDAO {
         }
         return response;
     }
-
+    
     public QOpGroup getOpGroup ( String name ) {
         QOpGroup response = QueryDAO.groupMap.get( name );
         if ( response == null ) {
@@ -204,7 +225,7 @@ public class QueryDAO {
         }
         return response;
     }
-
+    
     public List<QSavedQuery> getSavedQueries ( String login, String qType ) {
         logger.debug( "login: " + login );
         logger.debug( "qType: " + qType );
@@ -213,23 +234,23 @@ public class QueryDAO {
         Criteria cr = session.createCriteria( QSavedQuery.class );
         cr.add( Restrictions.eq( "ownerId", login ) );
         cr.add( Restrictions.eq( "qType", qType ) );
-
+        
         response = (List<QSavedQuery>) cr.list();
         logger.debug( "getSavedQueries count = " + response.size() );
         return response;
     }
-
+    
     public QSavedQuery getDefaultQuery ( String login, String qType ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( QSavedQuery.class );
         cr.add( Restrictions.eq( "ownerId", login ) );
         cr.add( Restrictions.eq( "qType", qType ) );
         cr.add( Restrictions.eq( "qDefault", "T" ) );
-
+        
         QSavedQuery response = (QSavedQuery) cr.uniqueResult();
         return response;
     }
-
+    
     public int clearDefaultQuery ( String login, String qType ) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );
@@ -245,14 +266,14 @@ public class QueryDAO {
         int changeCnt = query.executeUpdate();
         return changeCnt;
     }
-
+    
     public QSavedQuery saveQuery ( String login, Long id, String name, String qType, String qDefault, String conditions ) {
         Session session = sessionFactory.getCurrentSession();
         if ( "T".equals( qDefault ) ) {
             int changeCnt = clearDefaultQuery( login, qType );
             logger.debug( "QueryDAO.saveQuery.changeCnt: " + changeCnt );
         }
-
+        
         if ( id == null || id == 0 ) {
             // new query to save
             QSavedQuery newq = new QSavedQuery();
@@ -276,7 +297,7 @@ public class QueryDAO {
             return myq;
         }
     }
-
+    
     public QSavedQuery getQueryById ( long id ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( QSavedQuery.class );
@@ -284,7 +305,7 @@ public class QueryDAO {
         QSavedQuery userQuery = (QSavedQuery) cr.uniqueResult();
         return userQuery;
     }
-
+    
     public boolean deleteUserQuery ( QSavedQuery userQuery ) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -306,7 +327,7 @@ public class QueryDAO {
         }
         return isSuccess;
     }
-
+    
     public QField getFieldById ( Long id ) {
         QField response = QueryDAO.allField.get( id );
         if ( response == null ) {
@@ -315,7 +336,7 @@ public class QueryDAO {
         }
         return response;
     }
-
+    
     public QField getFieldByDBKey ( String dbKey ) {
         QField response = QueryDAO.fieldList.get( dbKey );
         if ( response == null ) {
@@ -324,17 +345,17 @@ public class QueryDAO {
         }
         return response;
     }
-
+    
     public QOperation getOpById ( String id ) {
         QOperation qop = QueryDAO.allOps.get( id );
         if ( qop == null ) {
             loadStaticOps();
             qop = QueryDAO.allOps.get( id );
         }
-
+        
         return qop;
     }
-
+    
     public String getJoin ( String queryType, String tableName ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( QJoin.class );
@@ -347,5 +368,5 @@ public class QueryDAO {
             return "";
         }
     }
-
+    
 }

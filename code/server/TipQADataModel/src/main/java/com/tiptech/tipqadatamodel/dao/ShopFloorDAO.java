@@ -17,7 +17,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,6 +32,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class ShopFloorDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger( ShopFloorDAO.class );
+    
+    @Autowired
+    private SessionFactory sessionFactory;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
@@ -145,11 +150,19 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setFracasIdentifier( (String) item[25] );
             dto.setWorkSupervisor( (String) item[26] );
             dto.setTemplateRouterCodeUsed( (String) item[27] );
-            dto.setTemplateRouteRevUsed( (Long) item[28] );
-            dto.setTemplateRouteNumberUsed( (Long) item[29] );
+            if ( item[28] != null ) {
+                dto.setTemplateRouteRevUsed( ( (BigDecimal) item[28] ).longValue() );
+            }
+            if ( item[29] != null ) {
+                dto.setTemplateRouteNumberUsed( ( (BigDecimal) item[29] ).longValue() );
+            }
             dto.setWoRoutingTemplate( (String) item[30] );
-            dto.setWoRoutingTemplateRev( (Long) item[31] );
-            dto.setRouteRev( (Long) item[32] );
+            if ( item[31] != null ) {
+                dto.setWoRoutingTemplateRev( ( (BigDecimal) item[31] ).longValue() );
+            }
+            if ( item[32] != null ) {
+                dto.setRouteRev( ( (BigDecimal) item[32] ).longValue() );
+            }
             dto.setWhoModifiedRouting( (String) item[33] );
             dto.setDateModifiedRouting( (Date) item[34] );
             dto.setRoutingFromHost( (String) item[35] );
@@ -253,7 +266,9 @@ public class ShopFloorDAO extends BaseDAO {
 
             dto.setWorkOrder( (String) item[0] );
             dto.setPriority( (String) item[1] );
-            dto.setPrioritySequence( (Long) item[2] );
+            if ( item[2] != null ) {
+                dto.setPrioritySequence( ( (BigDecimal) item[2] ).longValue() );
+            }
             dto.setSchCompleteDate( (Date) item[3] );
             dto.setSerialnum( (String) item[4] );
             dto.setOperator( (String) item[5] );
@@ -261,17 +276,29 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartNumber( (String) item[7] );
             dto.setPartRevision( (String) item[8] );
             dto.setLastOperation( (String) item[9] );
-            dto.setStepOrder( (Long) item[10] );
-            dto.setStepOrderSub( (Long) item[11] );
+            if ( item[10] != null ) {
+                dto.setStepOrder( ( (BigDecimal) item[10] ).longValue() );
+            }
+            if ( item[11] != null ) {
+                dto.setStepOrderSub( ( (BigDecimal) item[11] ).longValue() );
+            }
             dto.setNextOperation( (String) item[12] );
-            dto.setNextOperationStepOrder( (Long) item[13] );
-            dto.setNextOperationStepOrderSub( (Long) item[14] );
+            if ( item[13] != null ) {
+                dto.setNextOperationStepOrder( ( (BigDecimal) item[13] ).longValue() );
+            }
+            if ( item[14] != null ) {
+                dto.setNextOperationStepOrderSub( ( (BigDecimal) item[14] ).longValue() );
+            }
             dto.setWorkCenter( (String) item[15] );
             dto.setFactoryCode( (String) item[16] );
             dto.setLocateCode( (String) item[17] );
             dto.setPassFail( (String) item[18] );
-            dto.setNcsn( (Long) item[19] );
-            dto.setRevision( (Long) item[20] );
+            if ( item[19] != null ) {
+                dto.setNcsn( ( (BigDecimal) item[19] ).longValue() );
+            }
+            if ( item[20] != null ) {
+                dto.setRevision( ( (BigDecimal) item[20] ).longValue() );
+            }
             dto.setWhoModified( (String) item[21] );
             dto.setDateModified( (Date) item[22] );
             dto.setStoredUid( (String) item[23] );
@@ -279,11 +306,15 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setItemType( (String) item[25] );
             dto.setProject( (String) item[26] );
             dto.setTemplateRouterCodeUsed( (String) item[27] );
-            dto.setTemplateRouteRevUsed( (Long) item[28] );
+            if ( item[28] != null ) {
+                dto.setTemplateRouteRevUsed( ( (BigDecimal) item[28] ).longValue() );
+            }
             dto.setPlanner( (String) item[29] );
             dto.setJobdate( (Date) item[30] );
             dto.setWorkOrderStatus( (String) item[31] );
-            dto.setLineQty( (Long) item[32] );
+            if ( item[32] != null ) {
+                dto.setLineQty( ( (BigDecimal) item[32] ).longValue() );
+            }
             dto.setHeatCode( (String) item[33] );
             dto.setDateCode( (String) item[34] );
             dto.setLotCode( (String) item[35] );

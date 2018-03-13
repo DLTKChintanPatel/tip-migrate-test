@@ -23,6 +23,7 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 
@@ -55,7 +56,7 @@ public class SFEQueryController {
     }
 
     @RequestMapping( value = "sfquery/saveUserQuery", method = RequestMethod.PUT )
-    public SFQuerySaveUserResponseDTO saveUserQuery ( SFQuerySaveUserRequestDTO req ) {
+    public SFQuerySaveUserResponseDTO saveUserQuery ( @RequestBody SFQuerySaveUserRequestDTO req ) {
         SFQuerySaveUserResponseDTO response;
         try {
             response = sfeQueryService.saveUserQuery( req );
@@ -69,7 +70,7 @@ public class SFEQueryController {
     }
 
     @RequestMapping( value = "sfquery/deleteUserQuery", method = RequestMethod.PUT )
-    public SFQueryDeleteUserResponseDTO deleteUserQuery ( SFQueryDeleteUserRequestDTO req ) {
+    public SFQueryDeleteUserResponseDTO deleteUserQuery ( @RequestBody SFQueryDeleteUserRequestDTO req ) {
         SFQueryDeleteUserResponseDTO response;
         try {
             response = sfeQueryService.deleteUserQuery( req );
@@ -83,7 +84,7 @@ public class SFEQueryController {
     }
 
     @RequestMapping( value = "sfquery/saveMachineQuery", method = RequestMethod.PUT )
-    public SFQuerySaveMachineResponseDTO saveMachineQuery ( SFQuerySaveMachineRequestDTO req, HttpServletRequest request ) {
+    public SFQuerySaveMachineResponseDTO saveMachineQuery ( @RequestBody SFQuerySaveMachineRequestDTO req, HttpServletRequest request ) {
         String machineName = request.getRemoteHost();
         SFQuerySaveMachineResponseDTO response;
         try {
@@ -98,7 +99,7 @@ public class SFEQueryController {
     }
 
     @RequestMapping( value = "sfquery/deleteMachineQuery", method = RequestMethod.PUT )
-    public SFQueryDeleteMachineResponseDTO deleteMachineQuery ( SFQueryDeleteMachineRequestDTO req, HttpServletRequest request ) {
+    public SFQueryDeleteMachineResponseDTO deleteMachineQuery ( @RequestBody SFQueryDeleteMachineRequestDTO req, HttpServletRequest request ) {
         String machineName = request.getRemoteHost();
         SFQueryDeleteMachineResponseDTO response;
         try {
@@ -113,13 +114,12 @@ public class SFEQueryController {
     }
 
     @RequestMapping( value = "sfquery/getSavedQueries", method = RequestMethod.PUT )
-    public SFQueryGetSavedResponseDTO getSavedQueries ( SFQueryGetSavedRequestDTO req, HttpServletRequest request ) {
+    public SFQueryGetSavedResponseDTO getSavedQueries ( HttpServletRequest request ) {
         String machineName = request.getRemoteHost();
         SFQueryGetSavedResponseDTO response;
         try {
-            response = sfeQueryService.getSavedQueries( machineName, req );
+            response = sfeQueryService.getSavedQueries( machineName );
         } catch ( Exception e ) {
-            System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
             response = new SFQueryGetSavedResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );

@@ -41,12 +41,19 @@ Contributor(s):
 -->
 <hibernate-mapping>
     <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.QSavedMachine" optimistic-lock="version" polymorphism="implicit" select-before-update="false">
-        <id name="ownerId" type="string">
-            <column name="OWNER_ID" length="100" />
-        </id>
-        <property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT" not-null="true">
-                <comment>This will be the business unit</comment>
+        <composite-id>
+            <key-property name="ownerId" type="string">
+                <column length="100" name="OWNER_ID" not-null="true">
+                    <comment>This is the qType used by all query pieces to indicate a particular query type</comment>
+                </column>
+            </key-property>
+            <key-property name="businessUnit" type="strung">
+                <column length="3" name="BUSINESS_UNIT" not-null="true" />
+            </key-property>
+        </composite-id>
+        <property name="name" type="string">
+            <column length="54" name="NAME" not-null="true">
+                <comment>This will be the name with (M) at the end</comment>
             </column>
         </property>
         <property name="dateModified" type="timestamp">
