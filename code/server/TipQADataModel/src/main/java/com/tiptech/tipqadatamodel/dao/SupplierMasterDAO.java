@@ -318,12 +318,12 @@ public class SupplierMasterDAO {
         
         Object[]  item = (Object[]) query.uniqueResult();
         
-        SiteDetailsResultDTO siteDetails = new SiteDetailsResultDTO();
+        SiteDetailsResultDTO siteDetails = null;
         
         if ( item == null) {
             return siteDetails;
         } else {
-         
+            siteDetails = new SiteDetailsResultDTO();
             siteDetails.setVNumber((String)item[0]);
             siteDetails.setSiteCode((String)item[1]);
             siteDetails.setBusinessUnit((String)item[2]);
