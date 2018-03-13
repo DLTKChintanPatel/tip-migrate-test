@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import sfeListComponent from './sfeList.component';
 import sfeListService from './sfeList.svc';
+import SFEQueryPopup from '../../common/sfeQueryPopup/sfeQueryPopup';
 
 let sfeList = angular.module('sfeList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'sfequerypopup'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
