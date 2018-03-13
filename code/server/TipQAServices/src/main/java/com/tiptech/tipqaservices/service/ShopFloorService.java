@@ -5,10 +5,15 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
@@ -41,6 +46,9 @@ public class ShopFloorService {
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Exception {
 
@@ -96,6 +104,14 @@ public class ShopFloorService {
         SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
         response.setList( pass );
 
+        return response;
+    }
+    
+    public sfePwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
+        
+        SfePwadmin sfePwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), SfePwadmin.class);
+        sfePwAdminResponseDTO response = new sfePwAdminResponseDTO();
+        response.setSfePwAdmin(sfePwadmin);
         return response;
     }
 }
