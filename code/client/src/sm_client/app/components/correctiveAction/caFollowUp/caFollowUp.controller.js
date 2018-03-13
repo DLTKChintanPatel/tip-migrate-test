@@ -808,7 +808,7 @@ class CaFollowUpController extends CorrectiveActionController {
         else if(this.caRecord.pcaEffectivityVerified === 'F'  && this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T'){
             this.warningMessage = this.vari[0].CHECK_PCA_VERIFIED_WARN;
         }
-        else if(!this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && caType.effectiveness === 'T'){
+        else if(!this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T'){
             this.warningMessage = this.vari[0].ENTER_EFFECTIVENESS_TEXT_WARN;
         }
         if(this.warningMessage){
