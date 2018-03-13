@@ -1086,6 +1086,14 @@ class DataService {
          return this.doPut('uiLayout/saveLayout', params);
     }
 
+    saveUserPref(params){
+        return this.doPut('web/setUserPreferences', params);
+    }
+
+    getUserPref(params){
+        return this.doPut('web/getUserPreferences', params);
+    }
+
     // Audit Management server calls
     // TODO Remove this call
     getAuditList(params){
@@ -1326,7 +1334,7 @@ class DataService {
 
     updateSupplierType(params){
         return this.doPut('configuration/supplierType/update', params);
-    }
+    }   
 
     reactivateSupplierType(params){
         return this.doPut('configuration/supplierType/reactivate', params);
@@ -1346,6 +1354,10 @@ class DataService {
 
     updateSurveyApprovalClass(params){
         return this.doPut('configuration/surveyApproval/update', params);
+    }
+
+    reactivateSurveyApprovalClass(params){
+        return this.doPut('configuration/surveyApproval/reactivate', params);
     }
 
     deleteSurveyApprovalClass(params){
@@ -1382,6 +1394,10 @@ class DataService {
 
     updateSupplierStatus(params){
         return this.doPut('configuration/supplierStatus/update', params);
+    }
+
+    reactivateSupplierStatus(params){
+        return this.doPut('configuration/supplierStatus/reactivate', params);
     }
 
     deleteSupplierStatus(params){
