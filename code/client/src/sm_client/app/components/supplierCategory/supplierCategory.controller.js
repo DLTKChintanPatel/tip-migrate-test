@@ -952,7 +952,7 @@ class SupplierCategoryController extends ComponentController {
             rca: this.rca,
             rriQual: this.rriQual,
             defaultInternalContact1: this.defaultInternalContact1,
-            defaultInternalContact2: this.defaultInternalContact12
+            defaultInternalContact2: this.defaultInternalContact2
         }
 
         let isValidSrCategory = this.validateSrcategorySetup();
