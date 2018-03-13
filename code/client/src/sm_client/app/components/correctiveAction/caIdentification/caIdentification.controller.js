@@ -1158,7 +1158,7 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         this.dataService.getSupplierDefaultContacts(params).then(data =>{
             if (data.data.message){
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                this.warningMessage = data.data.message
                 angular.element('#warningMess').modal('show');
             } else {
                 if ( data.data.contactList.length > 0 ) {

@@ -29,14 +29,14 @@ class ShopFloorExecutionDomain {
     }
 
     getQueryType() {
-        return this.currentInfo.queryType;
+        return this.current.queryType;
     }
 
     setQueryType(qt) {
         if ( qt == "WOQuery" ) {
-            this.currentInfo = this.infoWO;
+            this.current = this.infoWO;
         } else {
-            this.currentInfo = this.infoTI;
+            this.current = this.infoTI;
         }
     }
 
