@@ -47,7 +47,7 @@ Contributor(s):
                     <comment>This is the qType used by all query pieces to indicate a particular query type</comment>
                 </column>
             </key-property>
-            <key-property name="businessUnit" type="strung">
+            <key-property name="businessUnit" type="string">
                 <column length="3" name="BUSINESS_UNIT" not-null="true" />
             </key-property>
         </composite-id>

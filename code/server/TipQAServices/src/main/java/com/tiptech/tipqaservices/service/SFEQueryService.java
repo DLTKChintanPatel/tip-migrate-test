@@ -22,6 +22,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -67,17 +68,20 @@ public class SFEQueryService {
         return response;
     }
     
-    public SFQuerySaveMachineResponseDTO saveMachineQuery ( String remoteHost, SFQuerySaveMachineRequestDTO req ) {
-        
+    public SFQuerySaveMachineResponseDTO saveMachineQuery ( String remoteHost, SFQuerySaveMachineRequestDTO req ) throws Exception {
         SFQuerySaveMachineResponseDTO response = new SFQuerySaveMachineResponseDTO();
+        if ( StringUtils.isEmpty( req.getName() )) {
+            
+        }
         String name = req.getName();
         if ( !name.endsWith( "(M)") ) {
             name = name + " (M)";
         }
         
-        boolean result = sfeQueryDAO.saveMachineQuery( remoteHost, name, userInfo.getLoginId(), userInfo.getBusinessUnit(), req.getConditions() )
+        boolean result = sfeQueryDAO.saveMachineQuery( remoteHost, name, userInfo.getLoginId(), userInfo.getBusinessUnit(), req.getConditions() );
+        response.setSuccess( result );
         
-        return new SFQuerySaveMachineResponseDTO();
+        return response;
     }
     
     public SFQueryDeleteMachineResponseDTO deleteMachineQuery ( String remoteHost, SFQueryDeleteMachineRequestDTO req ) {
