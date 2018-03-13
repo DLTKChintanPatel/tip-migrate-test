@@ -777,7 +777,7 @@ CHECK_VERIFIED_WARN = Please mark the Verified checkbox before processing.
 CHECK_EFFECTIVNESS_VERIFIED_WARN = Please mark the Effectiveness Verified checkbox before processing.
 ENTER_EFFECTIVITY_TEXT_WARN = Please enter Effectivity Comment before continuing.
 CHECK_PCA_VERIFIED_WARN  = Please mark the Corrective Action Effectivity Verified checkbox before processing.
-ENTER_EFFECTIVENESS_TEXT_WARN = lease enter Effectiveness Comment before continuing.
+ENTER_EFFECTIVENESS_TEXT_WARN = Please enter Effectiveness Comment before continuing.
 CA_EFFECTIVENESS_VERIFIED = CA Effectiveness Verified
 
 #caClosure.html
