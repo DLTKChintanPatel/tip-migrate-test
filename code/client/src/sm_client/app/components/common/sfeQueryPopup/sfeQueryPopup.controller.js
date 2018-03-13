@@ -56,9 +56,11 @@ class SFEQueryPopupController {
             } else {
                 this.setupWO = data.woSetup;
                 this.setupTI = data.tiSetup;
+                let this_ = this;
                 
-                for ( var item of this.setupWO.fields ) {
-                    var newc = { "id": item.id,
+                // WO
+                for ( let item of this.setupWO.fields ) {
+                    let newc = { "id": item.id,
                              "name": this.lang[item.displayKey],
                              "group": this.lang[item.groupingKey],
                              "opGroup": item.qOpGroupName
@@ -66,8 +68,8 @@ class SFEQueryPopupController {
                     this.colsrcWO.columns.push(newc);
                 }
                 
-                for ( var item2 of this.setupWO.operations ) {
-                    var newo = { "id": item2.id,
+                for ( let item2 of this.setupWO.operations ) {
+                    let newo = { "id": item2.id,
                              "name": item2.displayKey,
                              "opGroup": item2.qOpGroupName,
                              "valAllowed": item2.valueAllowed,
@@ -82,8 +84,8 @@ class SFEQueryPopupController {
                     if ( item2.choices ) {
                         let myOptName = "op" + item2.id;
                         let choices = [];
-                        for ( var choice of item2.choices ) {
-                            var newSelect = {
+                        for ( let choice of item2.choices ) {
+                            let newSelect = {
                                 "id": choice.id
                             }
                             if ( choice.name && choice.name.length > 0 ) {
@@ -97,15 +99,14 @@ class SFEQueryPopupController {
                     }
                 }
                 //push the maps into opsrc
-                let this_ = this;
                 this.ops.forEach(function(val, key, map){
                     let name = "op" + key;
                     this_.opsrcWO[name] = val;
                 });
          
-                
-                for ( var item of this.setupTI.fields ) {
-                    var newc = { "id": item.id,
+                // TI
+                for ( let item of this.setupTI.fields ) {
+                    let newc = { "id": item.id,
                              "name": this.lang[item.displayKey],
                              "group": this.lang[item.groupingKey],
                              "opGroup": item.qOpGroupName
@@ -113,8 +114,8 @@ class SFEQueryPopupController {
                     this.colsrcTI.columns.push(newc);
                 }
                 
-                for ( var item2 of this.setupTI.operations ) {
-                    var newo = { "id": item2.id,
+                for ( let item2 of this.setupTI.operations ) {
+                    let newo = { "id": item2.id,
                              "name": item2.displayKey,
                              "opGroup": item2.qOpGroupName,
                              "valAllowed": item2.valueAllowed,
@@ -129,8 +130,8 @@ class SFEQueryPopupController {
                     if ( item2.choices ) {
                         let myOptName = "op" + item2.id;
                         let choices = [];
-                        for ( var choice of item2.choices ) {
-                            var newSelect = {
+                        for ( let choice of item2.choices ) {
+                            let newSelect = {
                                 "id": choice.id
                             }
                             if ( choice.name && choice.name.length > 0 ) {
@@ -144,7 +145,6 @@ class SFEQueryPopupController {
                     }
                 }
                 //push the maps into opsrc
-                let this_ = this;
                 this.ops.forEach(function(val, key, map){
                     let name = "op" + key;
                     this_.opsrcTI[name] = val;
