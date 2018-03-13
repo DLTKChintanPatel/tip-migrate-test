@@ -2328,6 +2328,10 @@ class DataService {
         return this.doPut('sfquery/getSetup');
     }
 
+    getSFSavedQueries() {
+        return this.doPut('sfquery/getSavedQueries');
+    }
+
 }
 
 DataService.factory.$inject = ['$q', '$http', 'restService'];
