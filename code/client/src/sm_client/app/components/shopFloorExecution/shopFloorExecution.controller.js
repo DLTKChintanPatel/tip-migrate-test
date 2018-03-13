@@ -28,6 +28,21 @@ class ShopFloorExecutionController extends ComponentController{
             self.vari = self.dataService.returnLanguage();
         });
         
+        this.headerWorkOrder = '';
+        this.headerOrderQuantity = '';
+        this.headerPartNumber = '';
+    }
+
+    setHeader(wo, qty, pn) {
+        this.headerWorkOrder = wo;
+        this.headerOrderQuantity = qty;
+        this.headerPartNumber = pn;
+    }
+
+    clearHeader() {
+        this.headerWorkOrder = '';
+        this.headerOrderQuantity = '';
+        this.headerPartNumber = '';
     }
 
 }
