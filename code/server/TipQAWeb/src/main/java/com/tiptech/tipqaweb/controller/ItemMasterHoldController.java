@@ -21,14 +21,19 @@ public class ItemMasterHoldController {
 
     @RequestMapping(value = "/getItemMasterOnHold", method = RequestMethod.PUT)
     public @ResponseBody ItemMasterHoldResponseDTO getItemMasterOnHold(@RequestBody ItemMasterHoldRequestDTO req){
+        ItemMasterHoldResponseDTO response = null;
         try {
-            return itemMasterHoldService.getItemMasterOnHold(req);
+            if (req != null && req.validate()) {
+                return itemMasterHoldService.getItemMasterOnHold(req);
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            ItemMasterHoldResponseDTO response = new ItemMasterHoldResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            //ItemMasterHoldResponseDTO response = new ItemMasterHoldResponseDTO();
+            response = new ItemMasterHoldResponseDTO();
+            response.setMessage(e.getMessage());
             return response;
         }
+        return response;
     }    
 }
