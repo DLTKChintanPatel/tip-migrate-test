@@ -96,24 +96,24 @@ class QueryBuilderController extends ComponentController {
                             };
                     this.columns.push(newc);
                 }
-                let newName;
-                for ( var item of this.setup.operations ) {
-                    var newo = { "id": item.id,
-                             "name": /^\d/.test(item.id) ? this.lang[item.displayKey] : item.displayKey,
-                             "opGroup": item.qOpGroupName,
-                             "valAllowed": item.valueAllowed,
-                             "valType": item.valueType
+                
+                for ( var item2 of this.setup.operations ) {
+                    var newo = { "id": item2.id,
+                             "name": /^\d/.test(item2.id) ? this.lang[item2.displayKey] : item2.displayKey,
+                             "opGroup": item2.qOpGroupName,
+                             "valAllowed": item2.valueAllowed,
+                             "valType": item2.valueType
                             };
-                    if ( this.ops.get(item.qOpGroupName) ) {
-                        this.ops.get(item.qOpGroupName).push(newo);
+                    if ( this.ops.get(item2.qOpGroupName) ) {
+                        this.ops.get(item2.qOpGroupName).push(newo);
                     } else {
-                        this.ops.set(item.qOpGroupName, [newo]);
+                        this.ops.set(item2.qOpGroupName, [newo]);
                     }
                     // push selection choices into valsrc
-                    if ( item.choices ) {
-                        let myOptName = "op" + item.id;
+                    if ( item2.choices ) {
+                        let myOptName = "op" + item2.id;
                         let choices = [];
-                        for ( var choice of item.choices ) {
+                        for ( var choice of item2.choices ) {
                             var newSelect = {
                                 "id": choice.id
                             }
@@ -848,12 +848,10 @@ class QueryBuilderController extends ComponentController {
         $log.info("validate dateRegExp: " + dateRegExp);
         try {   
             
-            var columnname;
             let queryConditions = this.captureConditions();
             let columnValue;
             let operationValue;
             let criteriaValue;
-            let indexModulo3;
             $log.info("queryConditions.length: " + queryConditions.length);
             validate:
             for (let i = 0; i < queryConditions.length; i++) {
@@ -945,7 +943,7 @@ class QueryBuilderController extends ComponentController {
                                 isValid = false;
                                 break validate;
                             }
-                            for ( var i = 0; i < criteriaValue.length; i++ ) {
+                            for ( let i = 0; i < criteriaValue.length; i++ ) {
                                 if ( !(typeof criteriaValue[i] === 'string' || criteriaValue[i] instanceof String) ) {
                                     isValid = false;
                                     break validate;
