@@ -747,10 +747,9 @@ public class CorrectiveActionService {
             caRecord.setCaInspector(req.getLoginId());
             caRecord.setCaFlwOk("F");
             caRecord.setPopupCompleteFlw("F");
-            if(!isNull(caType.getDfltRespDays())){
-                caRecord.setCaDateReq(dateUtils.addOrSubtractBusinessDays(dateUtils.getCurrentDBDate(),caType.getDfltRespDays().intValue()));
+            if(caType.getDfltRespDays() != null){
+                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
             }
-
             //Set next escalation date
             if(caType.getEscNotifyNew() != null){
                 caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit()));
@@ -1468,6 +1467,7 @@ public class CorrectiveActionService {
     private void reassignCa(Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo) throws SQLException, Exception{
         
         correctObj.setCaWhoResp(assignedTo);
+        correctObj.setLastEscLoginid("");
         
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         if("T".equals(caTypeObj.getResetEscIfReassign())){
@@ -1479,9 +1479,7 @@ public class CorrectiveActionService {
                 }
                 createEmail(userInfo.getLoginId(), correctObj, businessUnit); //ASSIGN
             }
-            if("WA".equals(correctObj.getCaStatus())){
-                correctObj.setLastEscLoginid(null);
-                
+            if("WA".equals(correctObj.getCaStatus())){           
                 Integer escNotifyWa = caTypeObj.getEscNotifyWa();
                 if(escNotifyWa != null && "T".equals(caTypeObj.getResetEscIfReassign())){
                     Date dateToday = dateUtils.getCurrentDBDate();

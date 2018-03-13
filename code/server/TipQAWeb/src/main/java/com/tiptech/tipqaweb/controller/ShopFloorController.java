@@ -5,9 +5,11 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.apache.logging.log4j.LogManager;
@@ -60,4 +62,19 @@ public class ShopFloorController {
         }
         return response;
     }
+    
+    @RequestMapping( value = "/supervisorValidate", method = RequestMethod.PUT )
+    public BaseDTO supervisorValidation( @RequestBody SupervisorAuthenticateRequestDTO req ) {
+        BaseDTO response = null;
+        try {
+            response = shopFloorService.validateSupervisor(req);
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new BaseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
 }
