@@ -518,7 +518,9 @@ NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD = New password did not match confirm
 SO_MANY_WORK_ORDER_WARNING = There are more than 1000 records. Please refine your search criteria.
 AM_COMMODITY_TO_COMMON_CRITERIA = Commodity to Common Criteria
 AUDIT_ADMINISTRATION =  Audit Administration
-
+USER_PREFERENCE = User Preference
+SHOW_DASHBOARD = Show Dashboard
+CLOCK_OFF_SFE_COMPLETE = Clock off when completing a SFE operation
 LOGIN_EXPIRED_RELOGIN = Your login session has expired.
 
 #SRCAT General screen
@@ -970,6 +972,7 @@ DATE_SCHEDULING = Inspection Due Date
 NON_SERIALIZED_WARN_MSG = The Traceability Method being used requires Serial Numbers for the lot quantity.\n Do you wish to continue?
 DUPLICATE_SERIAL_P = A duplicate Serial Number already exists in the database. Please re-enter.
 DUPLICATE_SERIAL_M = A duplicate Part Number / Serial Number Combination exists on another source inspection. Do you wish to mark this source inspection as a reinspection?
+CONTACT_ADMINISTRATION = Please contact your system Administration.
 
 #SOURCE_INSPECTION_SERIAL
 TOTAL_SN = Total Serial Numbers
@@ -1467,6 +1470,10 @@ DELETE_QUERY_MODAL_TITLE = Delete Query
 DELETE_QUERY_MODAL_DESC = Are you sure you want to delete the selected query?
 MARK_AS_DEFAULT = Mark as default
 DEFAULT_QUERY = Default Query
+USER_DEFAULT_Q = User Default Query
+MACH_DEFAULT_Q = Machine Query
+QUERY_BY_WO = Query by Work Order
+QUERY_BY_TI = Query by Traceable Item
 PART_NUMBER_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_PART_NUMBER_STATUS, G_VENDOR, G_VENDOR_SITES WHERE pnsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_PART_NUMBER_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_PART_NUMBER_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
 COMMODITY_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_COMMODITY_STATUS, G_VENDOR, G_VENDOR_SITES WHERE ccsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_COMMODITY_STATUS.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_COMMODITY_STATUS.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_COMMODITY_STATUS.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
 PROCESS_CODE_CLAUSE =	G_VENDOR.V_NUMBER  IN (SELECT SUPPLIER_NUMBER FROM SR_P_CODES, G_VENDOR, G_VENDOR_SITES WHERE pcsnip AND G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT AND SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER AND SR_P_CODES.SITE_CODE = G_VENDOR_SITES.SITE_CODE AND SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT )
@@ -1715,7 +1722,11 @@ EXECUTE_BUSINESS_UNIT = Execute Business Unit
 
 ##Warning Error Text
 # CA
-YOU_ARE_NOT_AUTHORIZED_CA = You are not authorized to access Corrective Action at status 'NEW'.
+NOT_AUTHORIZED_CA_NEW = You are not authorized to access Corrective Action at status 'NEW'.
+NOT_AUTHORIZED_CA_WCA = You are not authorized to access Corrective Action at status 'Waiting Corrective Action'.
+NOT_AUTHORIZED_CA_WA = You are not authorized to access Corrective Action at status 'Waiting Approval'.
+NOT_AUTHORIZED_CA_WFL = You are not authorized to access Corrective Action at status 'Waiting Followup'.
+NOT_AUTHORIZED_CA_CLS = You are not authorized to access Corrective Action at status 'Waiting Closure' or 'Closed'.
 ERROR_SAVING_UI_LAYOUT = Error saving UI Layout. The layout was not saved. Error is:
 
 ##Data Sources
@@ -1734,6 +1745,10 @@ SN_END_MATCH_PATTERN = Ending Serial does not match pattern
 PERFORMANCE_REPORT_SENT = Report has been sent to email destination.
 SUPPLIER_NOT_FOUND_TO_SEND_REPORT = Can not find any supplier based on your inputs.
 
+#Query Builder
+COLUMN_ELEMENT = Query Element
+OP_ELEMENT = Qualifier
+VALUE_ELEMENT = Value
 
 #Shop Floor
 SHOP_FLOOR = Shop Floor

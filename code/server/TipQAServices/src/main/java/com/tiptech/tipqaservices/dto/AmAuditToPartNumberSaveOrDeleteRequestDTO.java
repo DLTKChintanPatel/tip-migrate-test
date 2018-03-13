@@ -33,5 +33,16 @@ public class AmAuditToPartNumberSaveOrDeleteRequestDTO extends BaseDTO{
         this.amsn = amsn;
     }
     
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getAmAuditToPnList() == null) {
+            String message = "Audit Identification request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getAmAuditToPnList();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
     
 }

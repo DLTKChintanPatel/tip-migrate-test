@@ -33,4 +33,16 @@ public class AmAuditToProcessCodeSaveOrDeleteRequestDTO  extends BaseDTO{
         this.amsn = amsn;
     }
     
+    @Override
+    public boolean validate() throws Exception {
+        boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getAmAuditToProcessCode() == null) {
+            String message = "AM Audit to Process Code Save or Delete request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getAmAuditToProcessCode();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
+    
 }

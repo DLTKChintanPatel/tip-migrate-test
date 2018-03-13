@@ -31,7 +31,7 @@ public class SFEQueryDAO {
         return false;
     }
 
-    public QSavedQuery getMachineQuery ( String machineName, String login, String businessUnit ) {
+    public QSavedQuery getMachineQuery ( String machineName, String businessUnit ) {
         //
         String qType = "SFE_TI";
 

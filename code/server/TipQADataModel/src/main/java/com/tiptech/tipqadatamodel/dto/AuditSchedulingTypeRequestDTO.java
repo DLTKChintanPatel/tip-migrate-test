@@ -30,6 +30,16 @@ public class AuditSchedulingTypeRequestDTO {
         this.businessUnit = businessUnit;
     }
        
-    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getLoginID() == null) {
+            String message = "Audit Scheduling Type request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() 
+                    + ":\nLogin ID : " + getLoginID();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
     
 }

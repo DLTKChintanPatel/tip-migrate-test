@@ -41,13 +41,12 @@ public class SFEQueryController {
     private UserInfo userInfo;
 
     @RequestMapping( value = "sfquery/getSetup", method = RequestMethod.PUT )
-    public SFQuerySetupResponseDTO getSetup ( SFQuerySetupRequestDTO req, HttpServletRequest request ) {
+    public SFQuerySetupResponseDTO getSetup ( HttpServletRequest request ) {
         SFQuerySetupResponseDTO response;
         String remoteHost = request.getRemoteHost();
         try {
-            response = sfeQueryService.getSetup( remoteHost, req );
+            response = sfeQueryService.getSetup( remoteHost );
         } catch ( Exception e ) {
-            System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
             response = new SFQuerySetupResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );

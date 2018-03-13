@@ -468,9 +468,9 @@ NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD = \FR New password did not match con
 SO_MANY_WORK_ORDER_WARNING = \FR There are more than 1000 records. Please refine your search criteria.
 AM_COMMODITY_TO_COMMON_CRITERIA = \FR Commodity to Common Criteria
 AUDIT_ADMINISTRATION = \FR  Audit Administration
-
-
-LOGIN_EXPIRED_RELOGIN= \FR Your login session has expired.
+SHOW_DASHBOARD = \FR Show Dashboard
+CLOCK_OFF_SFE_COMPLETE = \FR Clock off when completing a SFE operation
+LOGIN_EXPIRED_RELOGIN = \FR Your login session has expired.
 
 #SRCAT General screen
 ACTIVE = \FR Active
@@ -897,7 +897,8 @@ INSTRUCTIONS = \FR Instructions
 DATE_SCHEDULING = \FR Inspection Due Date
 NON_SERIALIZED_WARN_MSG = \FR The Traceability Method being used requires Serial Numbers for the lot quantity.\n Do you wish to continue?
 DUPLICATE_SERIAL_P = \FR A duplicate Serial Number already exists in the database. Please re-enter.
-DUPLICATE_SERIAL_M = \FR 
+DUPLICATE_SERIAL_M = \FR A duplicate Part Number / Serial Number Combination exists on another receiver. Do you wish to mark this receiver as a reinspection?
+CONTACT_ADMINISTRATION = \FR Please contact your system Administration.
 
 
 #SOURCE_INSPECTION_SERIAL
@@ -1589,7 +1590,11 @@ AGGREGATE_AVG = \FR Average
 
 ##Warning Error Text
 # CA
-YOU_ARE_NOT_AUTHORIZED_CA = \FR You are not authorized to access Corrective Action at status 'NEW'.
+NOT_AUTHORIZED_CA_NEW = \FR You are not authorized to access Corrective Action at status 'NEW'.
+NOT_AUTHORIZED_CA_WCA = \FR You are not authorized to access Corrective Action at status 'Waiting Corrective Action'.
+NOT_AUTHORIZED_CA_WA = \FR You are not authorized to access Corrective Action at status 'Waiting Approval'.
+NOT_AUTHORIZED_CA_WFL = \FR You are not authorized to access Corrective Action at status 'Waiting Followup'.
+NOT_AUTHORIZED_CA_CLS = \FR You are not authorized to access Corrective Action at status 'Waiting Closure' or 'Closed'.
 ERROR_SAVING_UI_LAYOUT = \FR Error saving UI Layout. The layout was not saved. Error is: 
 
 ## Serial Number Range
