@@ -59,6 +59,8 @@ class SupplierCategoryController extends ComponentController {
         this.qicWeightsGridCanEdit = this.gridCanEdit;
         this.ncScaleGridCanEdit = this.gridCanEdit;
 
+        this.errorWindowDirector = null;
+
         //Check for duplicate fields in column when inserting or editing grid.
         this.checkForDupInNcScale = (options) => {
             var rowOptions = options.validator.element().parent().data('options');
@@ -773,27 +775,50 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
             e.component.columnOption("qicCode", "allowEditing", false);
+            // let dataGrid = getGridInstance(this.qicWeightsGridContainer);
+            // dataGrid.saveEditData();
+            // dataGrid.refresh();
         }
-        qualitativeGridConfig['onRowUpdated'] = (e) => {
-            $log.info('onRowUpdated', e);
+        qualitativeGridConfig['onRowUpdating'] = (e) => {
+            $log.info('onRowUpdating', e);
             self.qualitativeTotal(self.qicWeightsData);
             this.isQicWeightsUpdating = true;
         }
+        qualitativeGridConfig['onRowUpdated'] = (e) => {
+            $log.info('onRowUpdated', e);
+        }
+        qualitativeGridConfig['onRowRemoving'] = (e) => {
+            //using direct calculation on removing instead of qualitativeTotal
+            //reason explained in comment block for "onRowInserting" AEF 3/13/2018
+            $log.info('onRowRemoving', e);
+            this.qiTotal -= e.data.qicWeight;
+            this.isQicWeightsUpdating = true;
+        } 
         qualitativeGridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);
-            self.qualitativeTotal(self.qicWeightsData);
-        }
+        }        
         qualitativeGridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
             e.component.columnOption("qicCode", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.srCategory = angular.uppercase(this.srCategory);
         }
-        qualitativeGridConfig['onRowInserted'] = (e) => {
-            $log.info('onRowInserted', e);
-            this.qicWeightsData.length == 0 ? this.qicWeightsData.push(e.data) : this.qicWeightsData;
+        qualitativeGridConfig['onRowInserting'] = (e) => {
+            $log.info('onRowInserting', e);
+            //there was a bug as followed: onRowInserted and onRowRemoved handler events were firing at awkward times
+            //instead of ALL the time.
+            //this code allows the total to be calculated properly regardless, since inserting and removing always fired.
+            //the actual "rowInserted" which is hidden in the grid will always "push" the data into qicWeightsData
+            //AEF 3/13/2018
+            this.qicWeightsData.push(e.data)
             self.qualitativeTotal(self.qicWeightsData);
             this.isQicWeightsUpdating = true;
+            if(this.qicWeightsData.length >=1){
+                this.qicWeightsData.pop();
+            }
+        }
+        qualitativeGridConfig['onRowInserted'] = (e) => {
+            $log.info('onRowInserted', e);
         }
 
         return qualitativeGridConfig;
@@ -1040,7 +1065,57 @@ class SupplierCategoryController extends ComponentController {
         if (this.warningMessage == "") {
             return true;
         } else {
+            this.errorWindowDirector = this.warningMessage;
             return false;
+        }
+    }
+    processError(){
+        var test = this.errorWindowDirector;
+        switch(this.errorWindowDirector){
+            case this.vari[0].GENERAL_SET_RADIO_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, general);
+			break;
+            case this.vari[0].GENERAL_RATING_REQUIRED_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, general);
+			break;            
+            case this.vari[0].GENERAL_SR_CATEGORY_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, 'general');
+			break;
+            case this.vari[0].RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, 'blendedRating');
+			break;
+            case this.vari[0].RECEIVING_QUALITY_WEIGHTS_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, 'blendedRating');
+			break;
+            case this.vari[0].NONCONFORMANCE_WEIGHTS_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, 'nonconformance');
+			break;
+            case this.vari[0].BLENDING_RATING_DELIVERY_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, 'blendedRating');
+			break;
+            case this.vari[0].BLENDING_RATING_QUALITY_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, 'blendedRating');
+			break;
+            case this.vari[0].BLENDING_RATING_OVERALL_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, 'blendedRating');
+			break;
+            case this.vari[0].PO_DELIVERY_WEIGHTS_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, 'po');
+            break;
+            case this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE:
+            this.warningMessage = "";
+            openTab(event, 'qualitative');
+            break;
         }
     }
 
