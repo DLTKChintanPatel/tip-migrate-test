@@ -68,9 +68,6 @@ public class ShopFloorService {
 
     @Autowired
     private UserInfo userInfo;
-    
-    @Autowired
-    private SecurityDAO securityDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Exception {
 

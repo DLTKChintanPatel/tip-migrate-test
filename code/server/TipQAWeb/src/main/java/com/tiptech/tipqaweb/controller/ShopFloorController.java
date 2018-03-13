@@ -79,9 +79,9 @@ public class ShopFloorController {
         }
         return response;
     }
-
-	@RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
-    public @ResponseBody sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req){
+    
+    @RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
+    public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req){
         sfePwAdminResponseDTO response = null;
         try {
             response = shopFloorService.getPwAdmin(req);
