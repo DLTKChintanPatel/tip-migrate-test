@@ -54,9 +54,13 @@ public class ApprovalGroupService {
     public ValidateApprovedGrpResponseDTO validateApprovedGrp(ValidateApprovedGrpRequestDTO req) throws Exception{ 
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
         
-        if (req.getLoginid().equals(req.getResponsibleForAppr()) && !req.isUserChanged()){
+        if (req.getLoginid().equals(req.getResponsibleForAppr())){
             /** Handles the scenario where the approver is same as the person logged in */
-            response.setIsValid(true);
+            if (!req.isUserChanged()) {
+                response.setIsValid(true);
+            } else {
+                response = validateLoginIdAndPassword(req, response);
+            }
             return response;
         }else{
             //Validate if Login id is same as responsible for approvale. If not then validate if login id is valid member of approval group
@@ -64,17 +68,6 @@ public class ApprovalGroupService {
                 if(this.validateLoginIdOrApprGrp(req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response) && req.isUserChanged()){
                    response  = validateLoginIdAndPassword(req, response); 
                 }
-            }
-            else if(!(req.getResponsibleForAppr().toUpperCase().equals(req.getResponsibleForAppr())) && req.isUserChanged()){
-                response  = validateLoginIdAndPassword(req, response);
-//                /**
-//                 * Logic to handle login id
-//                 */
-//                String loginIdToNotify = getLoginIdToNotify(req.getModuleName(), req.getResponsibleForAppr());
-//                Set<String> emailAddressesToNotify = new HashSet<String>();
-//                if (loginIdToNotify != null) {
-//                    emailAddressesToNotify.add(loginIdToNotify);
-//                }
             }
             else{
                 response.setIsValid(Boolean.FALSE);
