@@ -72,7 +72,8 @@ public class NcTaskPlanDTO {
     private String isResultTextRevised;
     private String skillLevel;
     private Long escsn;
-
+    private String preventPriorTaskEditSeq;
+    
     public int getIndex() {
         return index;
     }
@@ -401,6 +402,12 @@ public class NcTaskPlanDTO {
         this.taskPlanType = taskPlanType;
     }
 
-    
+    public String getPreventPriorTaskEditSeq() {
+        return preventPriorTaskEditSeq;
+    }
+
+    public void setPreventPriorTaskEditSeq(String preventPriorTaskEditSeq) {
+        this.preventPriorTaskEditSeq = preventPriorTaskEditSeq;
+    }   
     
 }
