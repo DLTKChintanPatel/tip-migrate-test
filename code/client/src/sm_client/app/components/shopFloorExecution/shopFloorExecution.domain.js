@@ -25,6 +25,7 @@ class ShopFloorExecutionDomain {
         }
 
         this.current = this.infoWO;
+        this.sfePwAdmin = {};
     }
 
     getQueryType() {
@@ -37,6 +38,14 @@ class ShopFloorExecutionDomain {
         } else {
             this.currentInfo = this.infoTI;
         }
+    }
+
+    setSfePwadmin(pwadmin){
+        this.sfePwAdmin = pwadmin;
+    }
+
+    getSfePwadmin(){
+        return this.sfePwAdmin;
     }
 
     static factory () {

@@ -2309,6 +2309,10 @@ class DataService {
         return this.doPut('si/pwAdmin', params);
     }
 
+    getSFEPwAdmin(params){
+        return this.doPut('sf/pwAdmin', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
