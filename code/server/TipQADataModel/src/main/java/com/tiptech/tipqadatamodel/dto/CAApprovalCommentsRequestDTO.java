@@ -7,7 +7,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
  * @author Anand
  */
 public class CAApprovalCommentsRequestDTO {
-    
+
     private long casn;
     private String businessUnit;
     private String approvalDescription;
@@ -53,5 +53,15 @@ public class CAApprovalCommentsRequestDTO {
     public void setCaRecord(Correct caRecord) {
         this.caRecord = caRecord;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Get AM Commodity Code to Common Criteria List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

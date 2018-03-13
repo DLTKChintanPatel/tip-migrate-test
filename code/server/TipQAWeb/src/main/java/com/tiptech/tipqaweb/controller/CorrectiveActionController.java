@@ -79,499 +79,604 @@ import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VAL
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
-
 /**
  *
  * @author Anand
  */
 @RestController(value = "CorrectiveActionController")
 public class CorrectiveActionController {
-    
+
     final static Logger logger = LogManager.getLogger(CorrectiveActionController.class);
-    
+
     @Autowired
     private CorrectiveActionService correctiveActionService;
-    
+
     @Autowired
     private CorrectiveActionReportService correctiveActionReportService;
-    
+
     @Autowired
     ServletContext context;
-    
+
     @Autowired
     private UserService userService;
-    
+
     @Autowired
     private RecordLockingService recordLockingService;
-    
+
     @Autowired
     private ApprovalGroupService approvalGroupService;
-    
+
     @RequestMapping(value = "/ca/queryCAList", method = RequestMethod.PUT)
-    public @ResponseBody CaListResponseDTO queryCAList(@RequestBody QueryRequestDTO req){
+    public @ResponseBody
+    CaListResponseDTO queryCAList(@RequestBody QueryRequestDTO req) {
         CaListResponseDTO response = null;
         try {
-            response = correctiveActionService.queryCAList(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.queryCAList(req);
+            }
         } catch (Exception e) {
             response = new CaListResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     // TODO Remove
     @RequestMapping(value = "/ca/list", method = RequestMethod.PUT)
-    public @ResponseBody CaListResponseDTO getCAList(@RequestBody CaListRequestDTO req){
+    public @ResponseBody
+    CaListResponseDTO getCAList(@RequestBody CaListRequestDTO req) {
         CaListResponseDTO response = null;
         try {
-            response = correctiveActionService.getCAList(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCAList(req);
+            }
         } catch (Exception e) {
             response = new CaListResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ca/ApprovalsList", method = RequestMethod.PUT)
-    public @ResponseBody CaApprovalsListResponseDTO getCAApprovalsList(@RequestBody CaApprovalsListRequestDTO req){
+    public @ResponseBody
+    CaApprovalsListResponseDTO getCAApprovalsList(@RequestBody CaApprovalsListRequestDTO req) {
         CaApprovalsListResponseDTO response = null;
         try {
-            response = correctiveActionService.getCAApprovalsList(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCAApprovalsList(req);
+            }
         } catch (Exception e) {
             response = new CaApprovalsListResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/get", method = RequestMethod.PUT)
-    public @ResponseBody CorrectiveActionResponseDTO getCA(@RequestBody CorrectiveActionRequestDTO req){
+    public @ResponseBody
+    CorrectiveActionResponseDTO getCA(@RequestBody CorrectiveActionRequestDTO req) {
         CorrectiveActionResponseDTO response = null;
         try {
-            response = correctiveActionService.getCorrectiveAction(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCorrectiveAction(req);
+            }
         } catch (Exception e) {
             response = new CorrectiveActionResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/getCaTypes", method = RequestMethod.PUT)
-    public @ResponseBody CaTypesResponseDTO getCaTypes(@RequestBody CaTypesRequestDTO req){
+    public @ResponseBody
+    CaTypesResponseDTO getCaTypes(@RequestBody CaTypesRequestDTO req) {
         CaTypesResponseDTO response = null;
         try {
-            response = correctiveActionService.getCaTypesToCreate(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCaTypesToCreate(req);
+            }
         } catch (Exception e) {
             response = new CaTypesResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/getCATypesToGenerateCAFromAM", method = RequestMethod.PUT)
-    public @ResponseBody CaTypesResponseDTO getCATypesToGenerateCAFromAM(@RequestBody CaTypesForAmRequestDTO req){
+    public @ResponseBody
+    CaTypesResponseDTO getCATypesToGenerateCAFromAM(@RequestBody CaTypesForAmRequestDTO req) {
         CaTypesResponseDTO response = null;
         try {
-            response = correctiveActionService.getCATypesToGenerateCAFromAM(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCATypesToGenerateCAFromAM(req);
+            }
         } catch (Exception e) {
             response = new CaTypesResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/getCaTaskPlan", method = RequestMethod.PUT)
-    public @ResponseBody CaTaskPlanListDTO getCaTaskPlan(@RequestBody CaTaskPlanRequestDTO req){
+    public @ResponseBody
+    CaTaskPlanListDTO getCaTaskPlan(@RequestBody CaTaskPlanRequestDTO req) {
         CaTaskPlanListDTO response = null;
         try {
-            response = correctiveActionService.getCaTaskPlan(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCaTaskPlan(req);
+            }
         } catch (Exception e) {
             response = new CaTaskPlanListDTO();
-            System.out.println(req.toString());
-            logger.error(e.getMessage(),e);
-            response.setMessage("Service failed due to unexpected exception.");
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/getCaTaskPlanTemplate", method = RequestMethod.PUT)
-    public @ResponseBody CaTaskPlanTemplateDTO getCaTaskPlanTemplate(@RequestBody CaTaskPlanTemplateRequestDTO req){
-        CaTaskPlanTemplateDTO response = new CaTaskPlanTemplateDTO();
-        List<CaTaskPlanTemplateResponseDTO> taskPlans = null;
+    public @ResponseBody
+    CaTaskPlanTemplateDTO getCaTaskPlanTemplate(@RequestBody CaTaskPlanTemplateRequestDTO req) {
+        //CaTaskPlanTemplateDTO response = new CaTaskPlanTemplateDTO();
+        CaTaskPlanTemplateDTO response = null;
+        //List<CaTaskPlanTemplateResponseDTO> taskPlans = null;
         try {
-            taskPlans = correctiveActionService.getTaskPlanTemplate(req);
-            response.setTaskPlanTemplates(taskPlans);
+            if (req != null && req.validate()) {
+                List<CaTaskPlanTemplateResponseDTO> taskPlans;
+                taskPlans = correctiveActionService.getTaskPlanTemplate(req);
+                response = new CaTaskPlanTemplateDTO();
+                response.setTaskPlanTemplates(taskPlans);
+            }
         } catch (Exception e) {
             response = new CaTaskPlanTemplateDTO();
-            System.out.println(req.toString());
-            logger.error(e.getMessage(),e);
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/validateAndGetPart", method = RequestMethod.PUT)
-    public @ResponseBody PartNumberResponseDTO getCaPartNumber(@RequestBody PartNumberRequestDTO req){
+    public @ResponseBody
+    PartNumberResponseDTO getCaPartNumber(@RequestBody PartNumberRequestDTO req) {
         PartNumberResponseDTO response = null;
         try {
-            response = correctiveActionService.getPartNumber(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getPartNumber(req);
+            }
         } catch (Exception e) {
             response = new PartNumberResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/createOrUpdate", method = RequestMethod.PUT)
-    public @ResponseBody CaCreateOrUpdateResponseDTO createOrUpdate(@RequestBody CaCreateOrUpdateRequestDTO req){
+    public @ResponseBody
+    CaCreateOrUpdateResponseDTO createOrUpdate(@RequestBody CaCreateOrUpdateRequestDTO req) {
         CaCreateOrUpdateResponseDTO response = null;
         try {
-            response = correctiveActionService.createOrUpdate(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.createOrUpdate(req);
+            }
         } catch (Exception e) {
             response = new CaCreateOrUpdateResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/saveDiscrepancy", method = RequestMethod.PUT)
-    public @ResponseBody CalineDListDTO saveDiscrepancy(@RequestBody CalineDListDTO req){
+    public @ResponseBody
+    CalineDListDTO saveDiscrepancy(@RequestBody CalineDListDTO req) {
         CalineDListDTO response = null;
         try {
-            response = correctiveActionService.saveDiscrepancy(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.saveDiscrepancy(req);
+            }
         } catch (Exception e) {
             response = new CalineDListDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/saveTaskPlans", method = RequestMethod.PUT)
-    public @ResponseBody CaTaskPlanListDTO saveTaskPlans(@RequestBody CaTaskPlanUpdateDTO req){
+    public @ResponseBody
+    CaTaskPlanListDTO saveTaskPlans(@RequestBody CaTaskPlanUpdateDTO req) {
         CaTaskPlanListDTO response = null;
         try {
-            response = correctiveActionService.updateCaTaskPlan(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.updateCaTaskPlan(req);
+            }
         } catch (Exception e) {
             response = new CaTaskPlanListDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/saveCauseCorrectiveAction", method = RequestMethod.PUT)
-    public @ResponseBody CalineCaCoListDTO saveCauseCorrectiveAction(@RequestBody CalineCaCoListDTO req){
+    public @ResponseBody
+    CalineCaCoListDTO saveCauseCorrectiveAction(@RequestBody CalineCaCoListDTO req) {
         CalineCaCoListDTO response = null;
         try {
-            response = correctiveActionService.saveCauseCorrectiveAction(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.saveCauseCorrectiveAction(req);
+            }
         } catch (Exception e) {
             response = new CalineCaCoListDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/saveClosure", method = RequestMethod.PUT)
-    public @ResponseBody CalineClsListDTO saveClosure(@RequestBody CalineClsListDTO req){
+    public @ResponseBody
+    CalineClsListDTO saveClosure(@RequestBody CalineClsListDTO req) {
         CalineClsListDTO response = null;
         try {
-            response = correctiveActionService.saveClosure(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.saveClosure(req);
+            }
         } catch (Exception e) {
             response = new CalineClsListDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/processCa", method = RequestMethod.PUT)
-    public @ResponseBody CaProcessResponseDTO processToNextCaState(@RequestBody CaProcessRequestDTO req){
+    public @ResponseBody
+    CaProcessResponseDTO processToNextCaState(@RequestBody CaProcessRequestDTO req) {
         CaProcessResponseDTO response = null;
         try {
-            response = correctiveActionService.processToNextCaState(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.processToNextCaState(req);
+            }
         } catch (Exception e) {
             response = new CaProcessResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/validateApprovedGrp", method = RequestMethod.PUT)
-    public @ResponseBody ValidateApprovedGrpResponseDTO validateApprovedGrp(@RequestBody ValidateApprovedGrpRequestDTO req){
+    public @ResponseBody
+    ValidateApprovedGrpResponseDTO validateApprovedGrp(@RequestBody ValidateApprovedGrpRequestDTO req) {
         ValidateApprovedGrpResponseDTO response = null;
         try {
-            response = approvalGroupService.validateApprovedGrp(req);
+            if (req != null && req.validate()) {
+                response = approvalGroupService.validateApprovedGrp(req);
+            }
         } catch (Exception e) {
             response = new ValidateApprovedGrpResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/createOrUpdateApproval", method = RequestMethod.PUT)
-    public @ResponseBody CaProcessResponseDTO createNewCAApproval(@RequestBody CaProcessRequestDTO req){
+    public @ResponseBody
+    CaProcessResponseDTO createNewCAApproval(@RequestBody CaProcessRequestDTO req) {
         CaProcessResponseDTO response = null;
         try {
-            response = correctiveActionService.createNewCAApproval(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.createNewCAApproval(req);
+            }
         } catch (Exception e) {
             response = new CaProcessResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/reassigCorrectiveAction", method = RequestMethod.PUT)
-    public @ResponseBody ReassignCaResponseDTO reassignCaRecord(@RequestBody ReassignCaRequestDTO request){
+    public @ResponseBody
+    ReassignCaResponseDTO reassignCaRecord(@RequestBody ReassignCaRequestDTO request) {
         ReassignCaResponseDTO response = null;
         try {
-            response = correctiveActionService.reassignCaRecord(request);
+            if (request != null && request.validate()) {
+                response = correctiveActionService.reassignCaRecord(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ReassignCaResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/standardText", method = RequestMethod.PUT)
-    public @ResponseBody CaStdLinesResponseDTO reassignCorrectiveAction(@RequestBody CaStdLinesRequestDTO req){
+    public @ResponseBody
+    CaStdLinesResponseDTO reassignCorrectiveAction(@RequestBody CaStdLinesRequestDTO req) {
         CaStdLinesResponseDTO response = null;
         try {
-            response = correctiveActionService.getStandardText(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getStandardText(req);
+            }
         } catch (Exception e) {
             response = new CaStdLinesResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ca/saveUpdateApprovalComments", method = RequestMethod.PUT)
-    public @ResponseBody CAApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody CAApprovalCommentsRequestDTO req){
+    public @ResponseBody
+    CAApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody CAApprovalCommentsRequestDTO req) {
         CAApprovalCommentsResponseDTO response = null;
         try {
-            response = correctiveActionService.saveUpdateApprovalComments(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.saveUpdateApprovalComments(req);
+            }
         } catch (Exception e) {
             response = new CAApprovalCommentsResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "ca/sortApprovals", method = RequestMethod.PUT)
-    public @ResponseBody CASortApprovalResponseDTO sortApprovals(@RequestBody CASortApprovalRequestDTO req){
+    public @ResponseBody
+    CASortApprovalResponseDTO sortApprovals(@RequestBody CASortApprovalRequestDTO req) {
         CASortApprovalResponseDTO response = null;
         try {
-            response = correctiveActionService.sortApprovals(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.sortApprovals(req);
+            }
         } catch (Exception e) {
             response = new CASortApprovalResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/unlock", method = RequestMethod.PUT)
-    public @ResponseBody RecordLockingResponseDTO unlockCorrectiveAction(@RequestBody RecordLockingRequestDTO aRequest) {
+    public @ResponseBody
+    RecordLockingResponseDTO unlockCorrectiveAction(@RequestBody RecordLockingRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
         try {
-            return recordLockingService.unLockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (aRequest != null && aRequest.validate()) {
+                return recordLockingService.unLockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
-        }        
+            //return response;
+        }
+        return response;
     }
-   
+
     @RequestMapping(value = "/ca/lock", method = RequestMethod.PUT)
-    public @ResponseBody RecordLockingResponseDTO lockCorrectiveAction(@RequestBody RecordLockingRequestDTO aRequest) {
+    public @ResponseBody
+    RecordLockingResponseDTO lockCorrectiveAction(@RequestBody RecordLockingRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
         try {
-            return recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (aRequest != null && aRequest.validate()) {
+                return recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
-        }        
+            //return response;
+        }
+        return response;
     }
-    
+
     @RequestMapping(value = "/ca/cleanup", method = RequestMethod.PUT)
-    public @ResponseBody CaCreateOrUpdateResponseDTO correctiveActionCleanup(@RequestBody CorrectiveActionCleanupRequestDTO aRequest, HttpServletRequest request) {
+    public @ResponseBody
+    CaCreateOrUpdateResponseDTO correctiveActionCleanup(@RequestBody CorrectiveActionCleanupRequestDTO aRequest, HttpServletRequest request) {
         CaCreateOrUpdateResponseDTO response = null;
-        
+
         //Do logout
         try {
-            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+            if (aRequest != null && aRequest.validate()) {
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new CaCreateOrUpdateResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }  
-        
+        }
+
         //Save corrective action
         try {
-            CaCreateOrUpdateRequestDTO caSaveRequest = new CaCreateOrUpdateRequestDTO();
-            BeanUtils.copyProperties(aRequest, caSaveRequest);
-            correctiveActionService.createOrUpdate(caSaveRequest);
+            if (aRequest != null && aRequest.validate()) {
+                CaCreateOrUpdateRequestDTO caSaveRequest = new CaCreateOrUpdateRequestDTO();
+                BeanUtils.copyProperties(aRequest, caSaveRequest);
+                correctiveActionService.createOrUpdate(caSaveRequest);
+            }
         } catch (Exception e) {
             response = new CaCreateOrUpdateResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
-        
+
         //Save discrepancy data
         try {
-            if(aRequest.getCaLineDList() != null){
-                CalineDListDTO saveDiscripanyRequest = new CalineDListDTO();
-                BeanUtils.copyProperties(aRequest, saveDiscripanyRequest);
-                correctiveActionService.saveDiscrepancy(saveDiscripanyRequest);
+            if (aRequest != null && aRequest.validate()) {
+                if (aRequest.getCaLineDList() != null) {
+                    CalineDListDTO saveDiscripanyRequest = new CalineDListDTO();
+                    BeanUtils.copyProperties(aRequest, saveDiscripanyRequest);
+                    correctiveActionService.saveDiscrepancy(saveDiscripanyRequest);
+                }
             }
         } catch (Exception e) {
             response = new CaCreateOrUpdateResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
-        
+
         //Save cause/corrective action data
         try {
-            if(aRequest.getCalineCaCoList() != null){
-                CalineCaCoListDTO saveCauseCaRequest = new CalineCaCoListDTO();
-                BeanUtils.copyProperties(aRequest, saveCauseCaRequest);
-                correctiveActionService.saveCauseCorrectiveAction(saveCauseCaRequest);
+            if (aRequest != null && aRequest.validate()) {
+                if (aRequest.getCalineCaCoList() != null) {
+                    CalineCaCoListDTO saveCauseCaRequest = new CalineCaCoListDTO();
+                    BeanUtils.copyProperties(aRequest, saveCauseCaRequest);
+                    correctiveActionService.saveCauseCorrectiveAction(saveCauseCaRequest);
+                }
             }
         } catch (Exception e) {
             response = new CaCreateOrUpdateResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
-        
+
         //Save closure data
         try {
-            if(aRequest.getCalineClsList()!= null){
-                CalineClsListDTO saveCaClosureRequest = new CalineClsListDTO();
-                BeanUtils.copyProperties(aRequest, saveCaClosureRequest);
-                correctiveActionService.saveClosure(saveCaClosureRequest);
+            if (aRequest != null && aRequest.validate()) {
+                if (aRequest.getCalineClsList() != null) {
+                    CalineClsListDTO saveCaClosureRequest = new CalineClsListDTO();
+                    BeanUtils.copyProperties(aRequest, saveCaClosureRequest);
+                    correctiveActionService.saveClosure(saveCaClosureRequest);
+                }
             }
         } catch (Exception e) {
             response = new CaCreateOrUpdateResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
-        
+
         //Unlock the CA record
         try {
-            recordLockingService.unLockRecord(aRequest.getCasn(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (aRequest != null && aRequest.validate()) {
+                recordLockingService.unLockRecord(aRequest.getCasn(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new CaCreateOrUpdateResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
-        return response;   
+
+        return response;
     }
-    
+
     @RequestMapping(value = "/ca/createLinkedCA", method = RequestMethod.PUT)
-    public @ResponseBody CorrectiveActionResponseDTO createLinkedCa(@RequestBody CreateLinkedCAFromAMRequestDTO req){
+    public @ResponseBody
+    CorrectiveActionResponseDTO createLinkedCa(@RequestBody CreateLinkedCAFromAMRequestDTO req) {
         CorrectiveActionResponseDTO response = null;
         try {
-            response = correctiveActionService.createLinkedCA(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.createLinkedCA(req);
+            }
         } catch (Exception e) {
             response = new CorrectiveActionResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ca/factoryCodeList", method = RequestMethod.PUT)
-    public @ResponseBody CaFactoryCodeResponseDTO getFactoryCodeList(@RequestBody CaFactoryCodeRequestDTO req){
+    public @ResponseBody
+    CaFactoryCodeResponseDTO getFactoryCodeList(@RequestBody CaFactoryCodeRequestDTO req) {
         CaFactoryCodeResponseDTO response = null;
         try {
-            response = correctiveActionService.getFactoryCodeList(req);
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getFactoryCodeList(req);
+            }
         } catch (Exception e) {
             response = new CaFactoryCodeResponseDTO();
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
-    
-    @RequestMapping(value = "/ca/getReport", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+
+    @RequestMapping(value = "/ca/getReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadReport(@ModelAttribute CaBaseDTO req) {
+        ResponseEntity<byte[]> response = null;
         try {
 
             ReportResponseDTO attachment = correctiveActionReportService.generateCorrectiveActionReport(req);
-            
+
             byte[] contents = attachment.getAttachment();
-            
+
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
             String filename = attachment.getFilename();
             headers.setContentDispositionFormData("attachment", filename);
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
+            //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
             return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
-            ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
             return response;
         }
     }
-    
+
     @RequestMapping(value = "/ca/pwAdmin", method = RequestMethod.PUT)
-    public @ResponseBody caPwAdminResponseDTO getPwadmin(@RequestBody pwAdminRequestDTO request){
+    public @ResponseBody
+    caPwAdminResponseDTO getPwadmin(@RequestBody pwAdminRequestDTO request) {
         caPwAdminResponseDTO response = null;
         try {
-            response = correctiveActionService.getPwadmin(request);
+            if (request != null && request.validate()) {
+                response = correctiveActionService.getPwadmin(request);
+            }
         } catch (Exception e) {
             response = new caPwAdminResponseDTO();
-            System.out.println(request.toString());
+            //System.out.println(request.toString());
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }

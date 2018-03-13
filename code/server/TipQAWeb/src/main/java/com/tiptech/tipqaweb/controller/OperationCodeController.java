@@ -24,12 +24,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/getOperationCode", method = RequestMethod.PUT)
     public OperationCodeResponseDTO getOperationCode(@RequestBody OperationCodeRequestDTO request){
         OperationCodeResponseDTO operationCodeResponseDTO = null;
-        try{
-            operationCodeResponseDTO = operationCodeService.getOperationCode(request.getOperation(), request.getBusinessUnit());
+        try {
+            if (request != null && request.validate()) {
+                operationCodeResponseDTO = operationCodeService.getOperationCode(request.getOperation(), request.getBusinessUnit());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             operationCodeResponseDTO = new OperationCodeResponseDTO();
-            operationCodeResponseDTO.setMessage("Service failed due to unexpected exception.");
+            operationCodeResponseDTO.setMessage(e.getMessage());
             operationCodeResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return operationCodeResponseDTO;

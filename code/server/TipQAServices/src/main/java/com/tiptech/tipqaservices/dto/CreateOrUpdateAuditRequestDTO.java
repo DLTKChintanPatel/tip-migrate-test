@@ -90,5 +90,17 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
     public void setAmAuditToProcessCode(List<AmAuditToProc> amAuditToProcessCode) {
         this.amAuditToProcessCode = amAuditToProcessCode;
     }
+    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getAmAuditToProcessCode() == null) {
+            String message = "Create or Update Audit request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getAmAuditToProcessCode();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
      
 }
