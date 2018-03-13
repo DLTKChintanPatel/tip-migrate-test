@@ -509,18 +509,18 @@ class CaFollowUpController extends CorrectiveActionController {
             // This was pointing to a non existent field, causing an exception.
             // Changed it to userData.restrictSupplier from restrictSupplier.restrictSupplier
             if(!this.userData.restrictSupplier){
-                if(!this.userData.menuAccessMap.CAfrmCaProcess1){
-                    // this.warningMessage = "You are not authorized to access Followup Tab";
-                    // this.$state.go('error', { data: this.warningMessage });
-                } else if( this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                if(!this.userData.menuAccessMap.CAtsFollowup336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WFL;
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if( this.userData.menuAccessMap.CAtsFollowup336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
             else if(this.userData.restrictSupplier){
-                if(!this.userData.menuAccessMap.PSfrmCaProcess1){
-                    // this.warningMessage = "You are not authorized to access Followup Tab";
-                    // this.$state.go('error', { data: this.warningMessage });
-                } else if( this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                if(!this.userData.menuAccessMap.PStsFollowup336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WFL;
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if( this.userData.menuAccessMap.PStsFollowup336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }

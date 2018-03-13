@@ -849,18 +849,18 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
           For accessType == "E" default permissions will apply*/
           if(this.isFromCaUIConfig == false){
             if(!this.userData.restrictSupplier){
-                if(!this.userData.menuAccessMap.CAfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Cause/Corrective Action";
+                if(!this.userData.menuAccessMap.CAtsCauseCorrect336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WCA;
                     this.$state.go('error', { data: this.warningMessage });
-                } else if( this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                } else if( this.userData.menuAccessMap.CAtsCauseCorrect336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
             else if(this.userData.restrictSupplier){
-                if(!this.userData.menuAccessMap.PSfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Cause/Corrective Action";
+                if(!this.userData.menuAccessMap.PStsCauseCorrect336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WCA;
                     this.$state.go('error', { data: this.warningMessage });
-                } else if( this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                } else if( this.userData.menuAccessMap.PStsCauseCorrect336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
