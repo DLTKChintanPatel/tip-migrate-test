@@ -157,7 +157,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                 }
 
                 if(e.data){
-                    if (e.data.dateActionDue && (e.column.dataField == 'daysRequired')) {
+                    if (e.data.daysRequired && (e.data.daysRequired > 0) && (e.column.dataField == 'dateActionDue')) {
                         e.cancel = true;
                     }
                 }
