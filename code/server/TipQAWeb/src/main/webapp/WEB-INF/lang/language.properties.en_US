@@ -777,7 +777,7 @@ CHECK_VERIFIED_WARN = Please mark the Verified checkbox before processing.
 CHECK_EFFECTIVNESS_VERIFIED_WARN = Please mark the Effectiveness Verified checkbox before processing.
 ENTER_EFFECTIVITY_TEXT_WARN = Please enter Effectivity Comment before continuing.
 CHECK_PCA_VERIFIED_WARN  = Please mark the Corrective Action Effectivity Verified checkbox before processing.
-ENTER_EFFECTIVENESS_TEXT_WARN = lease enter Effectiveness Comment before continuing.
+ENTER_EFFECTIVENESS_TEXT_WARN = Please enter Effectiveness Comment before continuing.
 CA_EFFECTIVENESS_VERIFIED = CA Effectiveness Verified
 
 #caClosure.html
@@ -1844,3 +1844,11 @@ SKILL_CURRENT = Skill Current
 OBTAINED = Obtained?
 EXPIRED = Expired?
 DATE_EXPIRED = Date Expired
+SUPERVISOR_SKILL_LEVEL_OVERRIDE = Supervisor Skill Level Override
+AUTHENTICATE = Authenticate
+OVERRIDE_COMMENTS = Override Comments
+INVALID_LOGIN_PASS = Please enter a valid Login ID and Password Combination before continuing
+CONTACT_SYSTEM_ADMIN = You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator
+SUPPERVISOR_COMMENT_WARNING = Please enter a Comment to support the  Supervisor Override
+PASSWORD = Password
+INVALID_LOGIN_FOR_OVERRIDE = The User ID entered is not allowed to perform Supervisor Override.

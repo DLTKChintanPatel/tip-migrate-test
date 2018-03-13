@@ -5,9 +5,17 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqadatamodel.domain.QSavedMachine;
+import com.tiptech.tipqadatamodel.dto.QSavedQueryDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,9 +29,43 @@ public class SFEQueryDAO {
 
     final static Logger logger = LogManager.getLogger( SFEQueryDAO.class );
 
-    public boolean saveMachineQuery ( String machineName, String login, String businessUnit, String conditions ) {
-        //
-        return false;
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public boolean saveMachineQuery ( String machineName, String name, String login, String businessUnit, String conditions ) throws Exception {
+        boolean isSuccess = false;
+
+        QSavedMachine sm = new QSavedMachine();
+        
+        sm.setOwnerId( machineName );
+        sm.setBusinessUnit( businessUnit );
+        sm.setName( name );
+        sm.setWhoModified( login );
+        sm.setDateModified( dateUtils.getCurrentDBDate() );
+        sm.setConditions( conditions );
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( sm );
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
     }
 
     public boolean deleteMachineQuery ( String machineName, String login, String businessUnit, String conditions ) {
@@ -31,11 +73,27 @@ public class SFEQueryDAO {
         return false;
     }
 
-    public QSavedQuery getMachineQuery ( String machineName, String businessUnit ) {
+    public QSavedQueryDTO getMachineQuery ( String machineName, String businessUnit ) {
         //
         String qType = "SFE_TI";
 
-        return null;
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( QSavedMachine.class );
+        cr.add( Restrictions.eq( "ownerId", machineName ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        QSavedMachine qres = (QSavedMachine) cr.uniqueResult();
+        QSavedQueryDTO dto = null;
+        if ( qres != null ) {
+            dto = new QSavedQueryDTO();
+            dto.setId( 0 );
+            dto.setName( qres.getName() );
+            dto.setqMachine( "T" );
+            dto.setqDefault( "F" );
+            dto.setqType( qType );
+            dto.setConditions( qres.getConditions() );
+        }
+
+        return dto;
     }
 
     // public List<QSavedQuery> getMachineQueries( String login, String businessUnit )
