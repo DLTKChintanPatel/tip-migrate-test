@@ -6,19 +6,7 @@ class sfeListService {
         this.dataService = dataService;
     }
 
-    // TODO Remove
-    // getNcListData() {
-    //     let userData = this.dataService.getUser().getUserData();
-    //     let request = {
-    //         loginId: userData.loginId,
-    //         suppliers: userData.suppliers,
-    //         businessUnit: userData.businessUnit,
-    //         securityGroups: userData.securityGroups,
-    //     }
-    //     return this.dataService.getNcList(request).then(result => result.data);
-    // }
-
-
+    
     //  getNcData(data) {
     //     let userData = this.dataService.getUser().getUserData();
     //     let request = {
@@ -34,82 +22,414 @@ class sfeListService {
     //     return this.dataService.getNcRecord(request).then(result => result.data);
     // }
 
-    getListGridColumns(lang){
-         let columns = [
-            {            
+    getListGridColumnsTI(lang) {
+        let columns = [
+            {
                 alignment: 'center',
-                dataField: 'ncSupplier',
-                caption: lang.SUPPLIER
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'siteCode',
-                caption: lang.SITE_CODE
-            },  
             {
                 alignment: 'center',
-                dataField: 'ncNumber',
-                caption: lang.NC_NUMBER
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'ncType',
-                caption: lang.TYPE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'ncStatus',
-                caption: lang.STATUS
+                dataField: 'priority',
+                caption: lang.PRIORITY
             },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'ncPartNumber',
+                dataField: 'prioritySequence',
+                caption: lang.PRIORITY_SEQ
+            },
+            {
+                alignment: 'center',
+                dataField: 'schCompleteDate',
+                caption: lang.DATE_COMPLETE_SCHED
+            },
+            {
+                alignment: 'center',
+                dataField: 'serialnum',
+                caption: lang.SERIAL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'operator',
+                caption: lang.OPERATOR
+            },
+            {
+                alignment: 'center',
+                dataField: 'opdatetime',
+                caption: lang.DATE_OPERATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
                 caption: lang.PART_NUMBER
             },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'ncDateCreated',
-                caption: lang.DATE_CREATED
+                dataField: 'partRevision',
+                caption: lang.PART_REVISION
             },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'ncDateClosed',
-                caption: lang.NC_DATE_CLOSED
+                dataField: 'lastOperation',
+                caption: lang.LAST_OPERATION
             },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'ncSummary',
-                caption: lang.NC_SUMMARY
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
             },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'ncPo',
-                caption: lang.NC_PO
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER
             },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'ncLn',
-                caption: lang.NC_PO_LN
+                dataField: 'nextOperation',
+                caption: lang.NEXT_OPERATION
             },
-            {            
+            {
                 alignment: 'center',
-                dataField: 'releaseNum',
-                caption: lang.RELEASE_NUM
+                dataField: 'nextOperationStepOrder',
+                caption: lang.NEXT_STEP_ORDER
             },
-            //{            
-             //   alignment: 'center',
-             //   dataField: 'ncTypeRev',
-            //    visible: false
-            //},
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'isNcViewOnly',
-            //     visible: false
-            // },
+            {
+                alignment: 'center',
+                dataField: 'nextOperationStepOrderSub',
+                caption: lang.NEXT_SUB_STEP_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'workCenter',
+                caption: lang.WORK_CENTER
+            },
+            {
+                alignment: 'center',
+                dataField: 'factoryCode',
+                caption: lang.FACTORY_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'locateCode',
+                caption: lang.LOCATION_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'passFail',
+                caption: lang.PASS_OR_FAIL
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: lang.NC_SEQUENCE
+            },
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            },
+            {
+                alignment: 'center',
+                dataField: 'storedUid',
+                caption: lang.STORED_UID
+            },
+            {
+                alignment: 'center',
+                dataField: 'concatenatedUid',
+                caption: lang.CONCAT_UID
+            },
+            {
+                alignment: 'center',
+                dataField: 'itemType',
+                caption: lang.ITEM_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'project',
+                caption: lang.WO_PROJECT
+            },
+            {
+                alignment: 'center',
+                dataField: 'templateRouterCodeUsed',
+                caption: lang.WO_ROUTE_TEMPLATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'templateRouteRevUsed',
+                caption: lang.WO_ROUTE_TEMPLATE_REV
+            },
+            {
+                alignment: 'center',
+                dataField: 'planner',
+                caption: lang.PLANNER
+            },
+            {
+                alignment: 'center',
+                dataField: 'jobdate',
+                caption: lang.WO_DATE_RELEASED
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrderStatus',
+                caption: lang.WORK_ORDER_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'lineQty',
+                caption: lang.QUANTITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'heatCode',
+                caption: lang.HEAT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateCode',
+                caption: lang.DATE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'lotCode',
+                caption: lang.LOT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'traceCode',
+                caption: lang.TRACE_CODE
+            }
         ];
+
         return columns;
     }
 
+    getListGridColumnsWO(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'partRevision',
+                caption: lang.PART_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrderStatus',
+                caption: lang.WORK_ORDER_STATUS
+            },
+            {
+                alignment: 'center',
+                dataField: 'priority',
+                caption: lang.PRIORITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'snPattern',
+                caption: lang.SN_PATTERN_FORMAT
+            },
+            {
+                alignment: 'center',
+                dataField: 'adddate',
+                caption: lang.DATE_ADDED_TO_SYSTEM
+            },
+            {
+                alignment: 'center',
+                dataField: 'jobdate',
+                caption: lang.DATE_RELEASED
+            },
+            {
+                alignment: 'center',
+                dataField: 'project',
+                caption: lang.PROJECT
+            },
+            {
+                alignment: 'center',
+                dataField: 'contract',
+                caption: lang.CONTRACT
+            },
+            {
+                alignment: 'center',
+                dataField: 'orderQty',
+                caption: lang.ORDER_QUANTITY
+            },
+            {
+                alignment: 'center',
+                dataField: 'schCompleteDate',
+                caption: lang.DATE_COMPLETE_SCHED
+            },
+            {
+                alignment: 'center',
+                dataField: 'planner',
+                caption: lang.PLANNER
+            },
+            {
+                alignment: 'center',
+                dataField: 'subjobNum',
+                caption: lang.SUBJOB_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'customerId',
+                caption: lang.CUSTOMER
+            },
+            {
+                alignment: 'center',
+                dataField: 'woOffset',
+                caption: lang.WORKORDER_OFFSET
+            },
+            {
+                alignment: 'center',
+                dataField: 'partStdCost',
+                caption: lang.PART_STANDARD_COST
+            },
+            {
+                alignment: 'center',
+                dataField: 'actualCost',
+                caption: lang.ACTUAL_COST
+            },
+            {
+                alignment: 'center',
+                dataField: 'totalIncurredCost',
+                caption: lang.TOTAL_INCUR_COST
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrderType',
+                caption: lang.WORK_ORDER_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'acctClassCode',
+                caption: lang.ACCT_CLASS_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'configEffDate',
+                caption: lang.CONF_EFFECTIVE_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'bomConfigId',
+                caption: lang.BOM_CONF_ID
+            },
+            {
+                alignment: 'center',
+                dataField: 'productGroup',
+                caption: lang.PRODUCT_GROUP
+            },
+            {
+                alignment: 'center',
+                dataField: 'productSubgroup',
+                caption: lang.PROD_SUB_GROUP
+            },
+            {
+                alignment: 'center',
+                dataField: 'fracasIdentifier',
+                caption: lang.FRACAS_IDENTIFIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'workSupervisor',
+                caption: lang.WORK_SUPERVISOR
+            },
+            {
+                alignment: 'center',
+                dataField: 'templateRouterCodeUsed',
+                caption: lang.ROUTE_TEMPLATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'templateRouteRevUsed',
+                caption: lang.ROUTE_TEMPLATE_REV
+            },
+            {
+                alignment: 'center',
+                dataField: 'templateRouteNumberUsed',
+                caption: lang.ROUTE_TEMPLATE_NUM
+            },
+            {
+                alignment: 'center',
+                dataField: 'woRoutingTemplate',
+                caption: lang.WO_TEMPLATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'woRoutingTemplateRev',
+                caption: lang.WO_TEMPLATE_REV
+            },
+            {
+                alignment: 'center',
+                dataField: 'routeRev',
+                caption: lang.ROUTE_HEADER_REV
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModifiedRouting',
+                caption: lang.ROUTE_REV_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModifiedRouting',
+                caption: lang.ROUTE_REV_DATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'routingFromHost',
+                caption: lang.ROUTE_FROM_HOST
+            },
+            {
+                alignment: 'center',
+                dataField: 'mrpRouteRev',
+                caption: lang.MRP_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'repairNumber',
+                caption: lang.REPAIR_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'hostOrganization',
+                caption: lang.ORGANIZATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'routeType',
+                caption: lang.ROUTING_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'routeReleased',
+                caption: lang.ROUTE_RELEASED
+            }
+            
+        ];
+        return columns;
+    }
     
     static factory(dataService) {
         return new sfeListService(dataService);

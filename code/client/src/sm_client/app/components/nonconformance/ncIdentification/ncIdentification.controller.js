@@ -852,7 +852,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true ){
+                    if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }
@@ -861,7 +861,7 @@ class NcIdentificationController extends NonconformanceController {
             }
             else if(this.userData.restrictSupplier){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId ){
+                    if((this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V') || this.ncRecord.ncStatus != 'NEW' || this.ncIdentificationData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)){
                         this.setScreenViewOnly();
                     }
                 }
@@ -984,7 +984,7 @@ class NcIdentificationController extends NonconformanceController {
         this.adminDrawerView = [
 
         ];
-
+        
         this.criticalView = [
             {
                 id: "ncSummary",

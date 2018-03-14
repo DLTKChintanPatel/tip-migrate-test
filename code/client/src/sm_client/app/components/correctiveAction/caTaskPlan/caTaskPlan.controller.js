@@ -160,9 +160,6 @@ class CaTaskPlanController extends CorrectiveActionController {
                     if (e.data.daysRequired && (e.data.daysRequired > 0) && (e.column.dataField == 'dateActionDue')) {
                         e.cancel = true;
                     }
-                    if (e.data.dateActionDue && (e.column.dataField == 'daysRequired')) {
-                        e.cancel = true;
-                    }
                 }
                 // if(this.caPwadmin.allowTaskPlanSequence === "F"){
                 //     e.component.columnOption("taskSequence", "allowEditing", false);
@@ -376,7 +373,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
         clickComplete() {
             let row = this.getSelectedRow();
-            if(row && row.assignTo == this.userData.loginId){
+            if(row && this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.assignTo, this.enums.MODULE_NAME.CA)){
                 row.isTaskCompleting = !row.dateVerified? true : false;
                 row.isTaskReopening = row.dateVerified? true : false;
                 this.saveTaskPlans();

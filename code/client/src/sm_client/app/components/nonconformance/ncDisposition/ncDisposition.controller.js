@@ -38,7 +38,7 @@ class ncDispositionController extends NonconformanceController {
         this.isNcViewOnly = false;
         this.isFirstLoad = false;
         this.isProcessVisible = true;
-        this.taskPlanEnable = true;
+        this.taskPlanEnable = false;
         this.isFromNcUIConfig = false;
         this.defaultContacts = [];
         this.traceGridData = [];
@@ -69,7 +69,7 @@ class ncDispositionController extends NonconformanceController {
          $scope.$on('NC_RECORD_SAVE', function(event,arg){
             self.saveData();
         });
-         
+
         if(this.ncRecord && this.ncRecord.ncStatus=='WA'){
             this.warningMessage = this.vari[0].NC_AT_WA
             angular.element('#warningMess').modal('show');
@@ -79,7 +79,7 @@ class ncDispositionController extends NonconformanceController {
             this.ncRecord = this.ncData.ncRecord;
             if(this.userData.restrictSupplier) {
                 this.getDefaultContacts();
-            }    
+            }
             this.ncType = this.ncData.ncTypeObject?this.ncData.ncTypeObject:this.domain.getNcType();
             if((this.ncRecord && this.ncRecord.ncsn) || this.domain.getIsStateFromNcUIConfig() == true){
                 this.activate();
@@ -99,10 +99,10 @@ class ncDispositionController extends NonconformanceController {
             self.ncRecord = self.ncData.ncRecord;
             if(self.userData.restrictSupplier) {
                 self.getDefaultContacts();
-            }    
+            }
             self.ncType = self.ncData.ncTypeObject?self.ncData.ncTypeObject:self.domain.getNcType();
             self.activate();
-        });    
+        });
     }
 
     activate() {
@@ -247,11 +247,8 @@ class ncDispositionController extends NonconformanceController {
     }
 
     enableDisableTaskPlanButton(){
-        this.taskPlanEnable = true;
-        if(this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'F'){
-            this.taskPlanEnable = false;
-        }else if( this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'T'){
-            this.taskPlanEnable = true;
+        if( this.ncLineItem && this.ncLineItem.detailTaskPlanReq == 'T'){
+             this.taskPlanEnable = true;
         }
 
     }
@@ -778,8 +775,8 @@ class ncDispositionController extends NonconformanceController {
                         this.domain.setNcData(this.ncData);
                         if(!this.processClick){
                             this.checkFromState();
-                        }  
-                        this.updateViews();     
+                        }
+                        this.updateViews();
                     }
                 });
         }
@@ -1399,7 +1396,7 @@ class ncDispositionController extends NonconformanceController {
             }
             else if(!this.userData.restrictSupplier ){
                 if(this.ncRecord && this.ncRecord.ncStatus){
-                    if(this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true ){
+                    if((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true ){
                         this.setScreenViewOnly();
                     }
                 }
@@ -1423,7 +1420,7 @@ class ncDispositionController extends NonconformanceController {
                     // }
 
 
-                    if(this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V' || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || this.ncRecord.ncWhoResp != this.userData.loginId ) {
+                    if((this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.menuAccessMap.PSfrmNcProcess65.accessType == 'V') || this.ncRecord.ncStatus != 'WD' || this.ncData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC) ) {
                         this.setScreenViewOnly();
                     }
                 }

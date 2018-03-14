@@ -159,6 +159,10 @@
                                             </li> -->
                                         </ul>
                                     </li>
+                                    <!-- User Preference -->
+                                    <li>
+                                        <a href="#" data-toggle="modal" ng-click="vm.userPreference()">Preference</a>
+                                    </li>
                                 </ul>
                             </li>
                             <li>
@@ -523,6 +527,27 @@
     </div>
 </div>
 
+<!--User Preference Modal-->
+<div class="modal" id="userPref" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top:165px;">
+        <div class="modal-content" style="height:250px; width:350px;">
+            <div class="modal-header text-center">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].USER_PREFERENCE}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].USER_PREFERENCE}}</div>
+                </h5>
+            </div>
+            <div class="modal-body" style="white-space:pre-line;">
+                <div><input type="checkbox" ng-model="vm.ShowDashboard" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].SHOW_DASHBOARD}}</span></div>
+                <div><input type="checkbox" ng-model="vm.ClockOffCompletingSFEOP" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].CLOCK_OFF_SFE_COMPLETE}}</span></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUserPreference()">{{vm.vari[0].SAVE}}</button>
+                <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>   
+        </div>
+    </div>
+</div>
+
 <!--warning model -->
 <div class="modal" id="buChangeFailed" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -536,3 +561,17 @@
         </div>
     </div>
 </div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>

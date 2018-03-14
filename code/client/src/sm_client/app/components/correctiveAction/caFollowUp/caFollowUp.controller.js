@@ -509,18 +509,18 @@ class CaFollowUpController extends CorrectiveActionController {
             // This was pointing to a non existent field, causing an exception.
             // Changed it to userData.restrictSupplier from restrictSupplier.restrictSupplier
             if(!this.userData.restrictSupplier){
-                if(!this.userData.menuAccessMap.CAfrmCaProcess1){
-                    // this.warningMessage = "You are not authorized to access Followup Tab";
-                    // this.$state.go('error', { data: this.warningMessage });
-                } else if( this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                if(!this.userData.menuAccessMap.CAtsFollowup336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WFL;
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if( this.userData.menuAccessMap.CAtsFollowup336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
             else if(this.userData.restrictSupplier){
-                if(!this.userData.menuAccessMap.PSfrmCaProcess1){
-                    // this.warningMessage = "You are not authorized to access Followup Tab";
-                    // this.$state.go('error', { data: this.warningMessage });
-                } else if( this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                if(!this.userData.menuAccessMap.PStsFollowup336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WFL;
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if( this.userData.menuAccessMap.PStsFollowup336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
@@ -624,7 +624,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
-                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WFL') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WFL') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
             }
@@ -808,7 +808,7 @@ class CaFollowUpController extends CorrectiveActionController {
         else if(this.caRecord.pcaEffectivityVerified === 'F'  && this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T'){
             this.warningMessage = this.vari[0].CHECK_PCA_VERIFIED_WARN;
         }
-        else if(!this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && caType.effectiveness === 'T'){
+        else if(!this.caRecord.effectivenessText && this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T'){
             this.warningMessage = this.vari[0].ENTER_EFFECTIVENESS_TEXT_WARN;
         }
         if(this.warningMessage){
