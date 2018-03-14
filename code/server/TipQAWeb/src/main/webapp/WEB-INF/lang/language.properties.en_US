@@ -1809,6 +1809,9 @@ WO_STATUS = Work Order Status
 PART_NUM_DESC = Part Number Description
 ROUTE_REVISION = Route Revision
 WO_NOTES = Work Order Notes
+LAST_OP_CODE = Last Operation Code
+NEXT_OP_CODE = Next Operation Code
+
 #SFE Work Order Status
 
 #SFE - Operations
