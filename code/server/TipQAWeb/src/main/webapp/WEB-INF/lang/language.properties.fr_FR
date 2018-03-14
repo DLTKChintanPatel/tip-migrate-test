@@ -123,7 +123,7 @@ PERCENT_OF_MAX_WEIGHTED_SCORE = \FR % of Max Weighted Score
 TOTAL_PASSED = \FR Total Passed
 TOTAL_FAILED = \FR Total Failed
 REASSIGN_AUDIT = \FR Reassign Audit
-AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = \FR Audit has been reassigned back to 
+AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = \FR Audit has been reassigned to 
 ERROR_SAVING_UI_LAYOUT = \FR Error saving.  The layout was not saved. Error:
 BROWSER_DOESNT_SUPPORT_INDEXDB = \FR Browser doesn't support a stable version of IndexedDB.
 PASS_FAIL_IS_REQUIRED = \FR Pass/Fail value must be selected.
@@ -654,7 +654,7 @@ TYPE_CLASSIFICATION = \FR Type Classification
 TYPE_STYLE = \FR Type Style
 SELECT_CA_TYPE = \FR Please Select a CA Type
 SAVE_CA_FIRST = \FR Please save corrective action first in order to reassign.
-CA_REASSIGNED_TO = \FR Corrective Action has been reassign to 
+CA_REASSIGNED_TO = \FR Corrective Action has been reassigned to 
 
 #caIdentification.html
 PART_NOT_FOUND = \FR PO number, PO line and Release Number combination is invalid.
@@ -970,7 +970,7 @@ RESULTS = \FR Results
 TASK_PLAN_RESULT_REQ = \FR Please enter in a Results Comment for Task Code
 QTY_NOT_VALID_FOR_DIS = \FR Sum of line quantities for all lines does not match Nonconforming Qty.
 ENTER_REAS_COMMENT = \FR Reassignment comment is required.
-ENTER_REASSIGNMENT_COMMENT = \FR Enter Reassignment Comment
+ENTER_REASSIGNMENT_COMMENT = \FR Comments
 MODULE_CODE = \FR Module Code
 SEQUENCE_NUMBER = \FR Sequence Number
 PLEASE_ENTER_CORRECT_INFO = \FR Please enter correct PO Line Number, PO Number and Release Number.

@@ -5,8 +5,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import java.math.BigDecimal;
@@ -19,6 +22,8 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.criterion.CriteriaQuery;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
@@ -346,7 +351,103 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
     
+    public List<SnSpecInstructions> getSpecificInstructions(SFEInstructionDataRequestDTO req, List<String> businessUnits){  
+        
+        Session session = sessionFactory.getCurrentSession();       
+        Criteria cr = session.createCriteria(SnSpecInstructions.class);
+        cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
+        cr.add(Restrictions.disjunction()
+            .add(Restrictions.eq("partNumber", req.getPartNumber()))
+            .add(Restrictions.eq("partNumber", "N/A"))
+        );
+        cr.add(Restrictions.disjunction()
+            .add(Restrictions.eq("partRevision", "A"))
+            .add(Restrictions.eq("partRevision", "N/A"))
+        );
+        cr.add(Restrictions.disjunction()
+            .add(Restrictions.eq("workOrder", req.getWorkOrder()))
+            .add(Restrictions.eq("workOrder", "N/A"))
+        );
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.disjunction()
+            .add(Restrictions.eq("stepOrder", req.getStepOrder()))
+            .add(Restrictions.eq("stepOrder", null))
+            .add(Restrictions.eq("stepOrder", 0L))
+        );
+        cr.add(Restrictions.disjunction()
+            .add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()))
+            .add(Restrictions.eq("stepOrderSub", null))
+            .add(Restrictions.eq("stepOrderSub", 0L))
+        );
+        List<SnSpecInstructions> response = cr.list();
+        
+        return response;
+    }
     
+     public List<SnTransHist> getSnIdentHist(SFEInstructionDataRequestDTO req){  
+        
+        Session session = sessionFactory.getCurrentSession();       
+        Criteria cr = session.createCriteria(SnTransHist.class);
+        cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
+        cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
+        cr.add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()));
+        cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
+        cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        List<SnTransHist> response = cr.list();
+        
+        return response;
+    }
+     
+     public List<SnSpecInstructions> getSpecificInstructionsInstRel(SnTransHist req, String businessUnit){
+        
+        List<SnSpecInstructions> response = new ArrayList<>();
+                 
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT SI.* \n"
+                + " FROM SN_TRANS_SPEC_INST_REL SREL \n"
+                + " LEFT JOIN SN_SPEC_INSTRUCTIONS SI \n"
+                + " ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN \n" 
+                + " AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV \n"
+                + " AND SI.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n"
+                + " WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n"
+                + " ORDER BY SI.SPEC_INST_ORDER \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("snSn", req.getSnsn());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("rev", req.getRevision());
+        List<Object[]> result = query.list();
+        for(Object[] temp: result){
+            SnSpecInstructions inst = new SnSpecInstructions();
+            inst.setSpecInstSn(((Number) temp[0]).longValue());
+            inst.setSpecInstRev(((Number) temp[1]).longValue());
+            inst.setPartNumber((String) temp[2]);
+            inst.setOperationCode((String) temp[3]);
+            inst.setSpecInstOrder(((Number) temp[4]).longValue());
+            inst.setSpecInstMtsn(((Number) temp[5]).longValue());
+            inst.setAttachmentGrp(((Number) temp[6]).longValue());
+            inst.setDateModified((Date) temp[7]);
+            inst.setWhoModified((String) temp[8]);
+            inst.setRStatus((String) temp[9]);
+            inst.setBusinessUnit((String) temp[10]);
+            inst.setRouteCode((String) temp[11]);
+            inst.setWorkOrder((String) temp[12]);
+            inst.setStepOrder(((Number) temp[13]).longValue());
+            inst.setAttachmentGrpViewable(((Number) temp[14]).longValue());
+            inst.setStepOrderSub(((Number) temp[15]).longValue());
+            inst.setSnSpecInstructionsPk(((Number) temp[16]).longValue());
+            inst.setPartRevision((String) temp[17]);
+            response.add(inst);
+        }
+        
+        return response;
+     }
+
+	    
     public List<SfeClock> getSfeClock(String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SfeClock.class);
