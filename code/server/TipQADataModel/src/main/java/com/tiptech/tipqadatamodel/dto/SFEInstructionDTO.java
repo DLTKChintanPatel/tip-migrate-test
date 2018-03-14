@@ -1,0 +1,51 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+/**
+ *
+ * @author rs
+ */
+public class SFEInstructionDTO {
+    
+    private long attachmentGrp;
+    private String attachmentGrpBusinessUnit;
+    private String memoText;
+    private AttachmentResponseDTO attatchment;
+
+    public String getAttachmentGrpBusinessUnit() {
+        return attachmentGrpBusinessUnit;
+    }
+
+    public void setAttachmentGrpBusinessUnit(String attachmentGrpBusinessUnit) {
+        this.attachmentGrpBusinessUnit = attachmentGrpBusinessUnit;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getMemoText() {
+        return memoText;
+    }
+
+    public void setMemoText(String memoText) {
+        this.memoText = memoText;
+    }
+
+    public AttachmentResponseDTO getAttatchment() {
+        return attatchment;
+    }
+
+    public void setAttatchment(AttachmentResponseDTO attatchment) {
+        this.attatchment = attatchment;
+    }
+
+}

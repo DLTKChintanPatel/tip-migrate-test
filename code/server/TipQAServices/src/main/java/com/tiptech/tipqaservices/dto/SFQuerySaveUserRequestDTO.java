@@ -5,10 +5,13 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.QSavedQueryDTO;
+import java.util.List;
+
 /**
  *
  * @author Paul
  */
 public class SFQuerySaveUserRequestDTO {
-
+    
 }

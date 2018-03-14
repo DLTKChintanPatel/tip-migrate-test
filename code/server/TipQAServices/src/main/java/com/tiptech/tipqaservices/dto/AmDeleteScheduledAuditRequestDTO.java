@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -63,8 +64,10 @@ public class AmDeleteScheduledAuditRequestDTO extends BaseDTO{
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null) {
-            String message = "Audit Identification request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+        if (this.getBusinessUnit() == null || this.getLoginID() == null || this.getAmsn() == 0 || isNull(this.getAmsn())) {
+            String message = "Audit Identification request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nLogin ID : " + getLoginID()
+                    + ":\nAmsn : " + getAmsn();
             throw new IllegalArgumentException(message);
         } 
         result = true;
