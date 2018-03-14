@@ -2309,6 +2309,10 @@ class DataService {
         return this.doPut('si/pwAdmin', params);
     }
 
+    getSFEPwAdmin(params){
+        return this.doPut('sf/pwAdmin', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
@@ -2323,10 +2327,18 @@ class DataService {
         return this.doPut('sf/getTraceableItemList', params);
     }
 
+    getSFEInstructionData(params) {
+        return this.doPut('sf/getInstructionData',params);
+    }
+
     // SF Query Services
     getSFQuerySetup() {
         return this.doPut('sfquery/getSetup');
     }
+
+    getSFSavedQueries() {
+        return this.doPut('sfquery/getSavedQueries');
+}
 
 }
 

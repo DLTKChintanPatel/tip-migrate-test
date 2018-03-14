@@ -6,12 +6,12 @@
                 
             </div>
             <div style='display:inline-block; margin-right:10px' class="btn; pull-right">
-                <button title="" ng-click="vm.zoomOut()"><i class="fa fa-search-minus noMargin"></i></button> 
-                <button style='margin-right:10px' title="" ng-click="vm.zoomIn()"><i class="fa fa-search-plus noMargin"></i></button>
-                <button title="Beginning"><i class="glyphicon glyphicon-step-backward noMargin"></i></button> 
-                <button title="Back"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button title="Forward"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button title="End"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>             
+                <button class="btn" title="" ng-click="vm.zoomOut()" ng-disabled="vm.zoom == 1"><i class="fa fa-search-minus noMargin"></i></button> 
+                <button class="btn" style='margin-right:10px' title="" ng-click="vm.zoomIn()"><i class="fa fa-search-plus noMargin"></i></button>
+                <button class="btn" title="Beginning" ng-click="vm.firstSpec()" ng-disabled="vm.currentIndex == 0"><i class="glyphicon glyphicon-step-backward noMargin"></i></button> 
+                <button class="btn" title="Back" ng-click="vm.prevSpec()" ng-disabled="vm.currentIndex == 0"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-click="vm.nextSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" ng-click="vm.lastSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>             
             </div>
             
         </div>
@@ -19,8 +19,8 @@
         <div style='height:500px; overflow: hidden;'>
             <div  class="row">
                 <div  id='sfeInstructionImageDiv' style='display:inline-block'> 
-                    <!-- <img ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:500px;"/> -->
-                    <img ng-src="../../../images/launch_sfs.png" id="sfeInstructionImage" style="height:80px;"></img>
+                    <img ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:500px;"/>
+                    <!-- <img ng-src="../../../images/launch_sfs.png" id="sfeInstructionImage" style="height:80px;"></img> -->
                 </div>
             </div>
         </div>
@@ -29,7 +29,7 @@
             <div class="col-xs-12  col-sm-12 col-md-12">
                 <div class="row">
                     <div class="col-sm-12" id="resultInstructionsContainer">
-                        <textarea id="instructionsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3"
+                        <textarea id="instructionsMemo" ng-bind="vm.memoText" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3"
                             ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
                     </div>
                 </div>

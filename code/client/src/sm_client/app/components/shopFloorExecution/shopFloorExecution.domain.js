@@ -8,11 +8,12 @@ class ShopFloorExecutionDomain {
 
         this.infoTI = {
             "queryType" : 'TIQuery',
-            "query" : 'getTraceableItemList',
+            "query" : 'getSFETraceableItemList',
             "recordIndex" : 0,
             "gridController" : "sfeListGridContainerTI",
             "gridConfig" : {},
-            "gridData" : []
+            "gridData" : [],
+            "gridContainer": 'gridContainerTI'
         }
     
         this.infoWO = {
@@ -21,22 +22,32 @@ class ShopFloorExecutionDomain {
             "recordIndex" : 0,
             "gridController" : "sfeListGridContainerWO",
             "gridConfig" : {},
-            "gridData" : []
+            "gridData" : [],
+            "gridContainer": 'gridContainerWO'
         }
 
         this.current = this.infoWO;
+        this.sfePwAdmin = {};
     }
 
     getQueryType() {
-        return this.currentInfo.queryType;
+        return this.current.queryType;
     }
 
     setQueryType(qt) {
         if ( qt == "WOQuery" ) {
-            this.currentInfo = this.infoWO;
+            this.current = this.infoWO;
         } else {
-            this.currentInfo = this.infoTI;
+            this.current = this.infoTI;
         }
+    }
+
+    setSfePwadmin(pwadmin){
+        this.sfePwAdmin = pwadmin;
+    }
+
+    getSfePwadmin(){
+        return this.sfePwAdmin;
     }
 
     static factory () {
