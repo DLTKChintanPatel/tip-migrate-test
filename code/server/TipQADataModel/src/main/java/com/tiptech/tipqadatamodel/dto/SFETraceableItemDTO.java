@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -16,9 +20,13 @@ public class SFETraceableItemDTO {
     private String workOrder;
     private String priority;
     private Long prioritySequence;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date schCompleteDate;
     private String serialnum;
     private String operator;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date opdatetime;
     private String partNumber;
     private String partRevision;
@@ -35,6 +43,8 @@ public class SFETraceableItemDTO {
     private Long ncsn;
     private Long revision;
     private String whoModified;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date dateModified;
     private String storedUid;
     private String concatenatedUid;
@@ -43,6 +53,8 @@ public class SFETraceableItemDTO {
     private String templateRouterCodeUsed;
     private Long templateRouteRevUsed;
     private String planner;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date jobdate;
     private String workOrderStatus;
     private Long lineQty;
@@ -51,6 +63,8 @@ public class SFETraceableItemDTO {
     private String lotCode;
     private String traceCode;
     private String partIsOnHold;
+    private String partDesc;
+    private Long workOrderNoteMtsn;
 
     public SFETraceableItemDTO () {
     }
@@ -357,6 +371,22 @@ public class SFETraceableItemDTO {
 
     public void setPartIsOnHold ( String partIsOnHold ) {
         this.partIsOnHold = partIsOnHold;
+    }
+
+    public String getPartDesc () {
+        return partDesc;
+    }
+
+    public void setPartDesc ( String partDesc ) {
+        this.partDesc = partDesc;
+    }
+
+    public Long getWorkOrderNoteMtsn () {
+        return workOrderNoteMtsn;
+    }
+
+    public void setWorkOrderNoteMtsn ( Long workOrderNoteMtsn ) {
+        this.workOrderNoteMtsn = workOrderNoteMtsn;
     }
 
 }

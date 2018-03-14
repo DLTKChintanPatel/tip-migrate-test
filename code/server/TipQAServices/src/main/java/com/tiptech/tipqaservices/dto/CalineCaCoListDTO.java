@@ -13,7 +13,8 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class CalineCaCoListDTO extends CaBaseDTO{
+public class CalineCaCoListDTO extends CaBaseDTO {
+
     private List<CalineCaCo> calineCaCoList;
 
     public List<CalineCaCo> getCalineCaCoList() {
@@ -23,5 +24,16 @@ public class CalineCaCoListDTO extends CaBaseDTO{
     public void setCalineCaCoList(List<CalineCaCo> calineCaCoList) {
         this.calineCaCoList = calineCaCoList;
     }
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "CA Line CA CO List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

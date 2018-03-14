@@ -33,16 +33,17 @@ public class UserPreferenceController {
     
     @RequestMapping(value = "/web/getUserPreferences", method = RequestMethod.PUT)
     public @ResponseBody UserPreferenceResponseDTO getUserPreferences(@RequestBody UserPreferenceRequestDTO req){
-        UserPreferenceResponseDTO response = new UserPreferenceResponseDTO();
+        
         try {    
-            response = userPreferenceService.getUserPreferences(req);
+            return userPreferenceService.getUserPreferences(req);
         } catch (Exception e) {
+            UserPreferenceResponseDTO response = new UserPreferenceResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response = new UserPreferenceResponseDTO();
             response.setMessage("Service failed due to unexpected exception.");
+            return response;
         }
-        return response;
+        
     }
     
     @RequestMapping(value = "/web/setUserPreferences", method = RequestMethod.PUT)

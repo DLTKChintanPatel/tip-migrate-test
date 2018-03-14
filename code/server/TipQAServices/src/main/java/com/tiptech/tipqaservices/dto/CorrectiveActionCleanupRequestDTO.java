@@ -588,6 +588,18 @@ public class CorrectiveActionCleanupRequestDTO {
     public void setEffectivenessText(String effectivenessText) {
         this.effectivenessText = effectivenessText;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Corrective Action Cleanup request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nLogin ID : " + getLoginId()
+                    + ":\nCasn : " + getCasn();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
     
 }

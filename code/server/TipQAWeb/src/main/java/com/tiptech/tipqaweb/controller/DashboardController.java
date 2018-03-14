@@ -7,12 +7,12 @@ package com.tiptech.tipqaweb.controller;
 
 import com.beust.jcommander.internal.Lists;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
-import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
+import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
@@ -179,7 +179,7 @@ public class DashboardController {
     }
 
     @RequestMapping(value = "/dashboard/getFieldsForQueryType", method = RequestMethod.PUT )
-    public @ResponseBody List<QField> getFieldsForQueryType(@RequestBody DashboardQueryDTO request){
+    public @ResponseBody List<QFieldDTO> getFieldsForQueryType(@RequestBody DashboardQueryDTO request){
         LOGGER.info("Sending fields for query type " + request.getQueryType());
 //        List<DashboardFieldDTO> fieldsForQueryType = dashboardService.getFieldsForQueryType(request.getQueryType());
 //        DashboardResponseDTO response = new DashboardResponseDTO();

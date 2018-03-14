@@ -16,37 +16,47 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "CriteriaController")
 public class CriteriaController {
-    
+
     final static Logger logger = LogManager.getLogger(CriteriaController.class);
-    
+
     @Autowired
     private CriteriaService criteriaService;
-    
+
     @RequestMapping(value = "/commonCriteriaLookup", method = RequestMethod.PUT)
-    public CommonCriteriaLookupResponseDTO commonCriteriaLookup(@RequestBody CommonCriteriaLookupRequestDTO request){
-        try{
-            CommonCriteriaLookupResponseDTO response = criteriaService.lookupCommonCriteria(request);
-            return response;
+    public CommonCriteriaLookupResponseDTO commonCriteriaLookup(@RequestBody CommonCriteriaLookupRequestDTO request) {
+        CommonCriteriaLookupResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                //CommonCriteriaLookupResponseDTO response = criteriaService.lookupCommonCriteria(request);
+                response = criteriaService.lookupCommonCriteria(request);
+            }
         } catch (Exception e) {
-            System.out.println(request.toString());
+            //System.out.println(request.toString());
             logger.error(e.getMessage(), e);
-            CommonCriteriaLookupResponseDTO response = new CommonCriteriaLookupResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            //CommonCriteriaLookupResponseDTO response = new CommonCriteriaLookupResponseDTO();
+            response = new CommonCriteriaLookupResponseDTO();
+            response.setMessage(e.getMessage());
             return response;
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/singleCommonCriteriaLookup", method = RequestMethod.PUT)
-    public SingleCommonCriteriaLookupResponseDTO singleCommonCriteriaLookup(@RequestBody SingleCommonCriteriaLookupRequestDTO request){
-        try{
-            SingleCommonCriteriaLookupResponseDTO response = criteriaService.lookupSingleCommonCriteria(request);
-            return response;
+    public SingleCommonCriteriaLookupResponseDTO singleCommonCriteriaLookup(@RequestBody SingleCommonCriteriaLookupRequestDTO request) {
+        SingleCommonCriteriaLookupResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                //SingleCommonCriteriaLookupResponseDTO response = criteriaService.lookupSingleCommonCriteria(request);
+                response = criteriaService.lookupSingleCommonCriteria(request);
+            }
         } catch (Exception e) {
-            System.out.println(request.toString());
+            //System.out.println(request.toString());
             logger.error(e.getMessage(), e);
-            SingleCommonCriteriaLookupResponseDTO response = new SingleCommonCriteriaLookupResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            //SingleCommonCriteriaLookupResponseDTO response = new SingleCommonCriteriaLookupResponseDTO();
+            response = new SingleCommonCriteriaLookupResponseDTO();
+            response.setMessage(e.getMessage());
             return response;
         }
+        return response;
     }
 }

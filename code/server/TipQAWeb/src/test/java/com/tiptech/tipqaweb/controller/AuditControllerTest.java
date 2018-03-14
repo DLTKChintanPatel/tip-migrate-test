@@ -74,6 +74,7 @@ public class AuditControllerTest {
 
     private String resultValue;
     private final String expValue = "request expects a value for the following";
+    private final String expHTTPCode = "500";
 
     private final String testGetAuditIdentification = "testGetAuditIdentification";
     private final String testQueryAuditList = "testQueryAuditList";
@@ -1664,288 +1665,363 @@ public class AuditControllerTest {
     }
 
     /**
-     * Test of getProcessCodeList method, of class AuditController.
-     */
-    @Ignore
-    @Test
-    public void testGetProcessCodeList_EmptyRequest() {
-        System.out.println("getProcessCodeList");
-        AuditController instance = new AuditController();
-        ProcessCodeListDTO expResult = null;
-        ProcessCodeListDTO result = instance.getProcessCodeList();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getPartGroupList method, of class AuditController.
-     */
-    @Ignore
-    @Test
-    public void testGetPartGroupList_EmptyRequest() {
-        System.out.println("getPartGroupList");
-        AuditController instance = new AuditController();
-        GetPartGroupResponseDTO expResult = null;
-        GetPartGroupResponseDTO result = instance.getPartGroupList();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
      * Test of getObjectiveComments method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testGetObjectiveComments_EmptyRequest() {
-        System.out.println("getObjectiveComments");
-        amObjectiveCommentsRequestDTO req = null;
-        AuditController instance = new AuditController();
-        amObjectiveCommentsResponseDTO expResult = null;
-        amObjectiveCommentsResponseDTO result = instance.getObjectiveComments(req);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            amObjectiveCommentsRequestDTO req = new amObjectiveCommentsRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            amObjectiveCommentsResponseDTO result = instance.getObjectiveComments(req);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testGetObjectiveComments + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testGetObjectiveComments + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of saveAmAuditToCommodity method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveAmAuditToCommodity_EmptyRequest() {
-        System.out.println("saveAmAuditToCommodity");
-        AmAuditToCommSaveOrDeleteRequestDTO request = null;
-        AuditController instance = new AuditController();
-        AmAuditToCommSaveOrDeleteRequestDTO expResult = null;
-        AmAuditToCommSaveOrDeleteRequestDTO result = instance.saveAmAuditToCommodity(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AmAuditToCommSaveOrDeleteRequestDTO request = new AmAuditToCommSaveOrDeleteRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmAuditToCommSaveOrDeleteRequestDTO result = instance.saveAmAuditToCommodity(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testSaveAmAuditToCommodity + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAmAuditToCommodity + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of deleteAmAuditToCommodity method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteAmAuditToCommodity_EmptyRequest() {
-        System.out.println("deleteAmAuditToCommodity");
-        AmAuditToCommSaveOrDeleteRequestDTO request = null;
+        try {
+            //Arrange
+            AmAuditToCommSaveOrDeleteRequestDTO request = new AmAuditToCommSaveOrDeleteRequestDTO();
         AuditController instance = new AuditController();
-        AmAuditToCommSaveOrDeleteRequestDTO expResult = null;
-        AmAuditToCommSaveOrDeleteRequestDTO result = instance.deleteAmAuditToCommodity(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+            
+            //Act
+            AmAuditToCommSaveOrDeleteRequestDTO result = instance.deleteAmAuditToCommodity(request);
+            
+            resultValue = result.getMessage();
+            
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testDeleteAmAuditToCommodity + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteAmAuditToCommodity + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of saveAmAuditToPartNumber method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveAmAuditToPartNumber_EmptyRequest() {
-        System.out.println("saveAmAuditToPartNumber");
-        AmAuditToPartNumberSaveOrDeleteRequestDTO request = null;
-        AuditController instance = new AuditController();
-        AmAuditToPartNumberSaveOrDeleteRequestDTO expResult = null;
-        AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartNumber(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AmAuditToPartNumberSaveOrDeleteRequestDTO request = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartNumber(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testSaveAmAuditToPartNumber + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAmAuditToPartNumber + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of deleteAmAuditToPartNumber method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteAmAuditToPartNumber_EmptyRequest() {
-        System.out.println("deleteAmAuditToPartNumber");
-        AmAuditToPartNumberSaveOrDeleteRequestDTO request = null;
-        AuditController instance = new AuditController();
-        AmAuditToPartNumberSaveOrDeleteRequestDTO expResult = null;
-        AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartNumber(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AmAuditToPartNumberSaveOrDeleteRequestDTO request = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmAuditToPartNumberSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartNumber(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testDeleteAmAuditToPartNumber + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteAmAuditToPartNumber + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of saveAmAuditToPartGroup method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveAmAuditToPartGroup_EmptyRequest() {
-        System.out.println("saveAmAuditToPartGroup");
-        AmAuditToPartGroupSaveOrDeleteRequestDTO request = null;
-        AuditController instance = new AuditController();
-        AmAuditToPartGroupSaveOrDeleteRequestDTO expResult = null;
-        AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartGroup(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AmAuditToPartGroupSaveOrDeleteRequestDTO request = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.saveAmAuditToPartGroup(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testSaveAmAuditToPartGroup + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAmAuditToPartGroup + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of deleteAmAuditToPartGroup method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteAmAuditToPartGroup_EmptyRequest() {
-        System.out.println("deleteAmAuditToPartGroup");
-        AmAuditToPartGroupSaveOrDeleteRequestDTO request = null;
-        AuditController instance = new AuditController();
-        AmAuditToPartGroupSaveOrDeleteRequestDTO expResult = null;
-        AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartGroup(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AmAuditToPartGroupSaveOrDeleteRequestDTO request = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmAuditToPartGroupSaveOrDeleteRequestDTO result = instance.deleteAmAuditToPartGroup(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testDeleteAmAuditToPartGroup + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteAmAuditToPartGroup + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of saveAmAuditToProcessCode method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testSaveAmAuditToProcessCode_EmptyRequest() {
-        System.out.println("saveAmAuditToProcessCode");
-        AmAuditToProcessCodeSaveOrDeleteRequestDTO request = null;
-        AuditController instance = new AuditController();
-        AmAuditToProcessCodeSaveOrDeleteRequestDTO expResult = null;
-        AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.saveAmAuditToProcessCode(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO request = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.saveAmAuditToProcessCode(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testSaveAmAuditToProcessCode + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testSaveAmAuditToProcessCode + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of deleteAmAuditToProcessCode method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteAmAuditToProcessCode_EmptyRequest() {
-        System.out.println("deleteAmAuditToProcessCode");
-        AmAuditToProcessCodeSaveOrDeleteRequestDTO request = null;
-        AuditController instance = new AuditController();
-        AmAuditToProcessCodeSaveOrDeleteRequestDTO expResult = null;
-        AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.deleteAmAuditToProcessCode(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO request = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmAuditToProcessCodeSaveOrDeleteRequestDTO result = instance.deleteAmAuditToProcessCode(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testDeleteAmAuditToProcessCode + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteAmAuditToProcessCode + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of createOrUpdateAudit method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testCreateOrUpdateAudit_EmptyRequest() {
-        System.out.println("createOrUpdateAudit");
-        CreateOrUpdateAuditRequestDTO request = null;
-        AuditController instance = new AuditController();
-        CreateOrUpdateAuditRequestDTO expResult = null;
-        CreateOrUpdateAuditRequestDTO result = instance.createOrUpdateAudit(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            CreateOrUpdateAuditRequestDTO request = new CreateOrUpdateAuditRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            CreateOrUpdateAuditRequestDTO result = instance.createOrUpdateAudit(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testCreateOrUpdateAudit + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testCreateOrUpdateAudit + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of deleteScheduledAudit method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDeleteScheduledAudit_EmptyRequest() {
-        System.out.println("deleteScheduledAudit");
-        AmDeleteScheduledAuditRequestDTO request = null;
-        AuditController instance = new AuditController();
-        AuditListResponseDTO expResult = null;
-        AuditListResponseDTO result = instance.deleteScheduledAudit(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AmDeleteScheduledAuditRequestDTO request = new AmDeleteScheduledAuditRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AuditListResponseDTO result = instance.deleteScheduledAudit(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testDeleteScheduledAudit + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDeleteScheduledAudit + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of reactivateScheduledAudit method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testReactivateScheduledAudit_EmptyRequest() {
-        System.out.println("reactivateScheduledAudit");
-        AmReactivateScheduledAuditRequestDTO request = null;
+        try {
+            //Arrange
+            AmReactivateScheduledAuditRequestDTO request = new AmReactivateScheduledAuditRequestDTO();
         AuditController instance = new AuditController();
-        AuditListResponseDTO expResult = null;
-        AuditListResponseDTO result = instance.reactivateScheduledAudit(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getAmPwadmin method, of class AuditController.
-     */
-    @Ignore
-    @Test
-    public void testGetAmPwadmin_EmptyRequest() {
-        System.out.println("getAmPwadmin");
-        AuditController instance = new AuditController();
-        AmPwadmin expResult = null;
-        AmPwadmin result = instance.getAmPwadmin();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+            
+            //Act
+            AuditListResponseDTO result = instance.reactivateScheduledAudit(request);
+            
+            resultValue = result.getMessage();
+            
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testReactivateScheduledAudit + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testReactivateScheduledAudit + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of auditInitiate method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testAuditInitiate_EmptyRequest() {
-        System.out.println("auditInitiate");
-        AuditInitiateRequestDTO request = null;
-        AuditController instance = new AuditController();
-        CreateOrUpdateAuditRequestDTO expResult = null;
-        CreateOrUpdateAuditRequestDTO result = instance.auditInitiate(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AuditInitiateRequestDTO request = new AuditInitiateRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            CreateOrUpdateAuditRequestDTO result = instance.auditInitiate(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testAuditInitiate + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testAuditInitiate + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of reverseAudit method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testReverseAudit_EmptyRequest() {
-        System.out.println("reverseAudit");
-        AmReverseAuditRequestDTO request = null;
-        AuditController instance = new AuditController();
-        AmReverseAuditResponseDTO expResult = null;
-        AmReverseAuditResponseDTO result = instance.reverseAudit(request);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AmReverseAuditRequestDTO request = new AmReverseAuditRequestDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            AmReverseAuditResponseDTO result = instance.reverseAudit(request);
+
+            resultValue = result.getMessage();
+
+            //Assert
+            assertTrue(resultValue.contains(expValue));
+            System.out.println(testReverseAudit + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testReverseAudit + emptyRequest + testFailed + e);
+        }
     }
 
     /**
      * Test of downloadReport method, of class AuditController.
      */
-    @Ignore
+    //@Ignore
     @Test
     public void testDownloadReport_EmptyRequest() {
-        System.out.println("downloadReport");
-        AmBaseDTO req = null;
-        AuditController instance = new AuditController();
-        ResponseEntity expResult = null;
-        ResponseEntity result = instance.downloadReport(req);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        try {
+            //Arrange
+            AmBaseDTO req = new AmBaseDTO();
+            AuditController instance = new AuditController();
+
+            //Act
+            ResponseEntity result = instance.downloadReport(req);
+
+            resultValue = result.getStatusCode().toString();
+
+            //Assert
+            assertTrue(resultValue.contains(expHTTPCode));
+            System.out.println(testDownloadReport + emptyRequest + testPassed);
+        } catch (AssertionError e) {
+            fail(testDownloadReport + emptyRequest + testFailed + e);
+        }
     }
 
     /**

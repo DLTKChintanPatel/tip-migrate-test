@@ -22,7 +22,9 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.criterion.CriteriaQuery;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,6 +37,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class ShopFloorDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger( ShopFloorDAO.class );
+
+    @Autowired
+    private SessionFactory sessionFactory;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
@@ -82,7 +87,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_TYPE, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_RELEASED, \n" );
-        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD \n" );
+        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
+        sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
@@ -100,6 +107,8 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( "\n" );
         }
         sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
+
+        logger.debug( sb.toString() );
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -150,11 +159,19 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setFracasIdentifier( (String) item[25] );
             dto.setWorkSupervisor( (String) item[26] );
             dto.setTemplateRouterCodeUsed( (String) item[27] );
-            dto.setTemplateRouteRevUsed( (Long) item[28] );
-            dto.setTemplateRouteNumberUsed( (Long) item[29] );
+            if ( item[28] != null ) {
+                dto.setTemplateRouteRevUsed( ( (BigDecimal) item[28] ).longValue() );
+            }
+            if ( item[29] != null ) {
+                dto.setTemplateRouteNumberUsed( ( (BigDecimal) item[29] ).longValue() );
+            }
             dto.setWoRoutingTemplate( (String) item[30] );
-            dto.setWoRoutingTemplateRev( (Long) item[31] );
-            dto.setRouteRev( (Long) item[32] );
+            if ( item[31] != null ) {
+                dto.setWoRoutingTemplateRev( ( (BigDecimal) item[31] ).longValue() );
+            }
+            if ( item[32] != null ) {
+                dto.setRouteRev( ( (BigDecimal) item[32] ).longValue() );
+            }
             dto.setWhoModifiedRouting( (String) item[33] );
             dto.setDateModifiedRouting( (Date) item[34] );
             dto.setRoutingFromHost( (String) item[35] );
@@ -165,6 +182,10 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setRouteType( (String) item[40] );
             dto.setRouteReleased( (String) item[41] );
             dto.setPartIsOnHold( (String) item[42] );
+            dto.setPartDesc( (String) item[43] );
+            if ( item[44] != null ) {
+                dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[44] ).longValue() );
+            }
 
             response.add( dto );
         }
@@ -178,7 +199,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "SELECT SN_TRANS_CURR.WORK_ORDER, \n" );
         sb.append( "SFE_PRIORITY.PRIORITY, \n" );
         sb.append( "SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE, \n" );
-        sb.append( "G_WORK_ORDER.SCH_COMPLETE_DATE, \n" );
+        sb.append( "G_WORK_ORDERS.SCH_COMPLETE_DATE, \n" );
         sb.append( "SN_TRANS_CURR.SERIALNUM, \n" );
         sb.append( "SN_TRANS_CURR.OPERATOR, \n" );
         sb.append( "SN_TRANS_CURR.OPDATETIME, \n" );
@@ -201,20 +222,22 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "SN_TRANS_CURR.STORED_UID, \n" );
         sb.append( "SN_TRANS_CURR.CONCATENATED_UID, \n" );
         sb.append( "G_ITEM_MASTER.ITEM_TYPE, \n" );
-        sb.append( "G_WORK_ORDER.PROJECT, \n" );
-        sb.append( "G_WORK_ORDER.TEMPLATE_ROUTE_CODE_USED, \n" );
-        sb.append( "G_WORK_ORDER.TEMPLATE_ROUTE_REV_USED,  \n" );
-        sb.append( "G_WORK_ORDER.PLANNER, \n" );
-        sb.append( "G_WORK_ORDER.JOBDATE, \n" );
-        sb.append( "G_WORK_ORDER.WORK_ORDER_STATUS, \n" );
+        sb.append( "G_WORK_ORDERS.PROJECT, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,  \n" );
+        sb.append( "G_WORK_ORDERS.PLANNER, \n" );
+        sb.append( "G_WORK_ORDERS.JOBDATE, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
         sb.append( "SN_TRANS_CURR.LINE_QTY, \n" );
         sb.append( "SN_TRANS_CURR.HEAT_CODE, \n" );
         sb.append( "SN_TRANS_CURR.DATE_CODE, \n" );
         sb.append( "SN_TRANS_CURR.LOT_CODE, \n" );
         sb.append( "SN_TRANS_CURR.TRACE_CODE, \n" );
-        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD \n" );
+        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
+        sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
-        sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT = SFE_PRIORITY.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
@@ -225,7 +248,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND SN_TRANS_CURR.BUSINESS_UNIT in (:buList) \n" );
         if ( StringUtils.isNotEmpty( customer ) ) {
-            sb.append( "AND G_WORK_ORDER.CUSTOMER_ID = :customerId \n" );
+            sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
         for ( String crit : qOptions.getCriteria() ) {
             sb.append( crit );
@@ -234,6 +257,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         sb.append( "ORDER BY SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE DESC, G_WORK_ORDERS.SCH_COMPLETE_DATE ASC, G_WORK_ORDERS.WORK_ORDER ASC \n" );
 
+        logger.debug( sb.toString() );
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
@@ -258,7 +282,9 @@ public class ShopFloorDAO extends BaseDAO {
 
             dto.setWorkOrder( (String) item[0] );
             dto.setPriority( (String) item[1] );
-            dto.setPrioritySequence( (Long) item[2] );
+            if ( item[2] != null ) {
+                dto.setPrioritySequence( ( (BigDecimal) item[2] ).longValue() );
+            }
             dto.setSchCompleteDate( (Date) item[3] );
             dto.setSerialnum( (String) item[4] );
             dto.setOperator( (String) item[5] );
@@ -266,17 +292,29 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartNumber( (String) item[7] );
             dto.setPartRevision( (String) item[8] );
             dto.setLastOperation( (String) item[9] );
-            dto.setStepOrder( (Long) item[10] );
-            dto.setStepOrderSub( (Long) item[11] );
+            if ( item[10] != null ) {
+                dto.setStepOrder( ( (BigDecimal) item[10] ).longValue() );
+            }
+            if ( item[11] != null ) {
+                dto.setStepOrderSub( ( (BigDecimal) item[11] ).longValue() );
+            }
             dto.setNextOperation( (String) item[12] );
-            dto.setNextOperationStepOrder( (Long) item[13] );
-            dto.setNextOperationStepOrderSub( (Long) item[14] );
+            if ( item[13] != null ) {
+                dto.setNextOperationStepOrder( ( (BigDecimal) item[13] ).longValue() );
+            }
+            if ( item[14] != null ) {
+                dto.setNextOperationStepOrderSub( ( (BigDecimal) item[14] ).longValue() );
+            }
             dto.setWorkCenter( (String) item[15] );
             dto.setFactoryCode( (String) item[16] );
             dto.setLocateCode( (String) item[17] );
             dto.setPassFail( (String) item[18] );
-            dto.setNcsn( (Long) item[19] );
-            dto.setRevision( (Long) item[20] );
+            if ( item[19] != null ) {
+                dto.setNcsn( ( (BigDecimal) item[19] ).longValue() );
+            }
+            if ( item[20] != null ) {
+                dto.setRevision( ( (BigDecimal) item[20] ).longValue() );
+            }
             dto.setWhoModified( (String) item[21] );
             dto.setDateModified( (Date) item[22] );
             dto.setStoredUid( (String) item[23] );
@@ -284,16 +322,24 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setItemType( (String) item[25] );
             dto.setProject( (String) item[26] );
             dto.setTemplateRouterCodeUsed( (String) item[27] );
-            dto.setTemplateRouteRevUsed( (Long) item[28] );
+            if ( item[28] != null ) {
+                dto.setTemplateRouteRevUsed( ( (BigDecimal) item[28] ).longValue() );
+            }
             dto.setPlanner( (String) item[29] );
             dto.setJobdate( (Date) item[30] );
             dto.setWorkOrderStatus( (String) item[31] );
-            dto.setLineQty( (Long) item[32] );
+            if ( item[32] != null ) {
+                dto.setLineQty( ( (BigDecimal) item[32] ).longValue() );
+            }
             dto.setHeatCode( (String) item[33] );
             dto.setDateCode( (String) item[34] );
             dto.setLotCode( (String) item[35] );
             dto.setTraceCode( (String) item[36] );
             dto.setPartIsOnHold( (String) item[37] );
+            dto.setPartDesc( (String) item[38] );
+            if ( item[39] != null ) {
+                dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[39] ).longValue() );
+            }
 
             response.add( dto );
         }

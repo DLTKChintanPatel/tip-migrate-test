@@ -3551,109 +3551,49 @@ public class NonconformanceService {
             }
         }
 
-
+        String approvalGroup = "";
         switch (finalStatus) {
             case SPR:
-                if("T".equals(ncTypeHistObj.getAutoAssignAuthorSpr())){
-                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
-                        response.setApprovalGroup(nonconformObj.getNcInspector());
-                    }
-                }else{
-                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerSpr())){
-                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
-                            response.setApprovalGroup(nonconformObj.getNcBuyer());
-                        }
-                    }else{
-                        if(!isNullorEmpty(ncTypeHistObj.getDfltSupvr())){
-                            response.setApprovalGroup(ncTypeHistObj.getDfltSupvr());
-                        }
-                    }
-                }
+                approvalGroup = getConditionalAssignTo(nonconformObj, ncTypeHistObj.getAutoAssignAuthorSpr(),
+                            ncTypeHistObj.getAutoAssignBuyerSpr(), ncTypeHistObj.getAutoAssignPlannerSpr(),
+                            ncTypeHistObj.getDfltSupvr());
                 break;
             case WCA:
-                if("T".equals(ncTypeHistObj.getAutoAssignAuthorWca())){
-                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
-                        response.setApprovalGroup(nonconformObj.getNcInspector());
-                    }
-                }else{
-                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerWca())){
-                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
-                            response.setApprovalGroup(nonconformObj.getNcBuyer());
-                        }
-                    }else{
-                        if(!isNullorEmpty(ncTypeHistObj.getDfltApprGrpWca())){
-                            response.setApprovalGroup(ncTypeHistObj.getDfltApprGrpWca());
-                        }
-                    }
-                }
+                approvalGroup = getConditionalAssignTo(nonconformObj, ncTypeHistObj.getAutoAssignAuthorWca(),
+                            ncTypeHistObj.getAutoAssignBuyerWca(), ncTypeHistObj.getAutoAssignPlannerWca(),
+                            ncTypeHistObj.getDfltApprGrpWca());
                 break;
             case WPD:
-                if("T".equals(ncTypeHistObj.getAutoAssignAuthorWpd())){
-                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
-                        response.setApprovalGroup(nonconformObj.getNcInspector());
-                    }
-                }else{
-                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerWpd())){
-                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
-                            response.setApprovalGroup(nonconformObj.getNcBuyer());
-                        }
-                    }else{
-                        if(!isNullorEmpty(ncTypeHistObj.getDfltApprGrpWpd())){
-                            response.setApprovalGroup(ncTypeHistObj.getDfltApprGrpWpd());
-                        }
-                    }
-                }
+                approvalGroup = getConditionalAssignTo(nonconformObj, ncTypeHistObj.getAutoAssignAuthorWpd(),
+                            ncTypeHistObj.getAutoAssignBuyerWpd(), ncTypeHistObj.getAutoAssignPlannerWpd(),
+                            ncTypeHistObj.getDfltApprGrpWpd());
                 break;
             case WD:
-                if("T".equals(ncTypeHistObj.getAutoAssignAuthorWd())){
-                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
-                        response.setApprovalGroup(nonconformObj.getNcInspector());
-                    }
-                }else{
-                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerWd())){
-                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
-                            response.setApprovalGroup(nonconformObj.getNcBuyer());
-                        }
-                    }else{
-                        if(!isNullorEmpty(ncTypeHistObj.getDfltApprGrpWd())){
-                            response.setApprovalGroup(ncTypeHistObj.getDfltApprGrpWd());
-                        }
-                    }
-                }
+                approvalGroup = getConditionalAssignTo(nonconformObj, ncTypeHistObj.getAutoAssignAuthorWd(),
+                            ncTypeHistObj.getAutoAssignBuyerWd(), ncTypeHistObj.getAutoAssignPlannerWd(),
+                            ncTypeHistObj.getDfltApprGrpWd());
                 break;
             case WA:
-                if("T".equals(ncTypeHistObj.getAutoAssignAuthorWa())){
-                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
-                        response.setApprovalGroup(nonconformObj.getNcInspector());
-                    }
-                }else{
-                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerWa())){
-                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
-                            response.setApprovalGroup(nonconformObj.getNcBuyer());
-                        }
-                    }
-                }
+                approvalGroup = getConditionalAssignTo(nonconformObj, ncTypeHistObj.getAutoAssignAuthorWa(),
+                            ncTypeHistObj.getAutoAssignBuyerWa(), ncTypeHistObj.getAutoAssignPlannerWa(),
+                            "");
                 break;
             case WCL:
-                if("T".equals(ncTypeHistObj.getAutoAssignAuthorWcl())){
-                    if(!isNullorEmpty(nonconformObj.getNcInspector())){
-                        response.setApprovalGroup(nonconformObj.getNcInspector());
-                    }
-                }else{
-                    if("T".equals(ncTypeHistObj.getAutoAssignBuyerWcl())){
-                        if(!isNullorEmpty(nonconformObj.getNcBuyer())){
-                            response.setApprovalGroup(nonconformObj.getNcBuyer());
-                        }
-                    }else{
-                        if(!isNullorEmpty(ncTypeHistObj.getDfltApprGrpWcl())){
-                            response.setApprovalGroup(ncTypeHistObj.getDfltApprGrpWcl());
-                        }
-                    }
+                if("T".equals(ncTypeHistObj.getAutoAssignTaskplanWcl())){
+                    approvalGroup = getNextTaskPlanAssignTo(nonconformObj, businessUnitList);
+                }
+                
+                if (isNullorEmpty(approvalGroup)) {                
+                    approvalGroup = getConditionalAssignTo(nonconformObj, ncTypeHistObj.getAutoAssignAuthorWcl(),
+                            ncTypeHistObj.getAutoAssignBuyerWcl(), ncTypeHistObj.getAutoAssignPlannerWcl(),
+                            ncTypeHistObj.getDfltApprGrpWcl());
                 }
                 break;
             default:
-                response.setApprovalGroup("");
+                approvalGroup = "";
         }
+
+        response.setApprovalGroup(approvalGroup);
 
         return response;
     }
@@ -3667,4 +3607,34 @@ public class NonconformanceService {
         response.setNcPwAdmin(ncPwadmin);
         return response;
     }
+    
+    public String getConditionalAssignTo(Nonconform nonconformObj, String assignAuthor, String assignBuyer, String assignPlanner, String dfltSupvr) {
+        String response = "";
+
+        if("T".equals(assignAuthor) && !isNullorEmpty(nonconformObj.getNcInspector())) {
+            response = nonconformObj.getNcInspector();
+        } else if ("T".equals(assignBuyer) && !isNullorEmpty(nonconformObj.getNcBuyer())) {
+            response = nonconformObj.getNcBuyer();
+        } else if ("T".equals(assignPlanner) && !isNullorEmpty(nonconformObj.getPlanner())) {
+            response = nonconformObj.getPlanner();
+        } else if (!isNullorEmpty(dfltSupvr)){
+            response = dfltSupvr;
+        }
+
+        return response;
+    }
+
+    public String getNextTaskPlanAssignTo(Nonconform nonconformance, List<String> businessUnits) throws Exception{
+        String response = "";
+        List<TaskPlanDataDTO> taskplanList = nonconformanceTaskDAO.getTaskPlanDataForSQM(businessUnits, nonconformance.getNcsn(), null, null, null);
+        
+        for (TaskPlanDataDTO taskPlanData : taskplanList){
+            if (isNull(taskPlanData.getDateCompleted()) && isNull(taskPlanData.getDateInspected()) && !isNull(taskPlanData.getAssignTo()) ){
+                response = taskPlanData.getAssignTo();
+                break;
+            }
+        }
+        return response;
+    }
+    
 }

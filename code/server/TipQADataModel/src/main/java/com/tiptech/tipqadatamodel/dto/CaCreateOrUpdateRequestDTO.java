@@ -17,12 +17,13 @@ import java.util.Date;
  * @author Anand
  */
 public class CaCreateOrUpdateRequestDTO {
+
     //common
     private String loginId;
     private boolean isCaCreating;
     private boolean isCaUpdating;
     private boolean isCaDeleting;
-    
+
     private long typeRev;
     private String modLinkFrom;
     private Long modLinkSn;
@@ -41,21 +42,21 @@ public class CaCreateOrUpdateRequestDTO {
     private BigDecimal caLotQty;
     private BigDecimal caQtyInsp;
     private BigDecimal caQtyNc;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateIdentified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date caDateReq;
     private String caDrawNum;
     private String caBuyer;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateResponseReceived;
     private String caDrawRev;
     private String caInspector;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date caExtension;
     private String caPartCriticality;
     private String caType;
@@ -68,31 +69,31 @@ public class CaCreateOrUpdateRequestDTO {
     private String fracasIdentifier;
     private String caProject;
     private String caProgramCode;
-    
+
     //followup request
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date caFlwActionDue;
     private String caFlwOk;
     private String caFlwWho;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date caFlwDate;
-    private BigDecimal caReinOh;    
+    private BigDecimal caReinOh;
     private BigDecimal caReinAcc;
-    private BigDecimal caReinDiscr;  
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private BigDecimal caReinDiscr;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date caDateEff;
     private BigDecimal caEffectQty;
     private String caEffectUnit;
     private String pcaVerifiedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date datePcaVerified;
     private String pcaEffectivityVerified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateEffectVerified;
     private String effectVerifiedBy;
     private String effectVerified;
@@ -105,7 +106,7 @@ public class CaCreateOrUpdateRequestDTO {
     private String isFollowupTextRevised;
     private String isFollowupAttachmentRevised;
     private String followupText;
-    private String effectivenessText; 
+    private String effectivenessText;
 
     public String getModLinkFrom() {
         return modLinkFrom;
@@ -138,7 +139,7 @@ public class CaCreateOrUpdateRequestDTO {
     public void setCaWhoResp(String caWhoResp) {
         this.caWhoResp = caWhoResp;
     }
-    
+
     public long getCasn() {
         return casn;
     }
@@ -186,7 +187,7 @@ public class CaCreateOrUpdateRequestDTO {
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
-    
+
     public String getCaRev() {
         return caRev;
     }
@@ -634,6 +635,16 @@ public class CaCreateOrUpdateRequestDTO {
     public void setCaProgramCode(String caProgramCode) {
         this.caProgramCode = caProgramCode;
     }
-  
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "CA Create or Update request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

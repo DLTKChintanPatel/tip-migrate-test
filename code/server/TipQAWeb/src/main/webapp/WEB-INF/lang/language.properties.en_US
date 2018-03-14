@@ -777,7 +777,7 @@ CHECK_VERIFIED_WARN = Please mark the Verified checkbox before processing.
 CHECK_EFFECTIVNESS_VERIFIED_WARN = Please mark the Effectiveness Verified checkbox before processing.
 ENTER_EFFECTIVITY_TEXT_WARN = Please enter Effectivity Comment before continuing.
 CHECK_PCA_VERIFIED_WARN  = Please mark the Corrective Action Effectivity Verified checkbox before processing.
-ENTER_EFFECTIVENESS_TEXT_WARN = lease enter Effectiveness Comment before continuing.
+ENTER_EFFECTIVENESS_TEXT_WARN = Please enter Effectiveness Comment before continuing.
 CA_EFFECTIVENESS_VERIFIED = CA Effectiveness Verified
 
 #caClosure.html
@@ -1722,7 +1722,11 @@ EXECUTE_BUSINESS_UNIT = Execute Business Unit
 
 ##Warning Error Text
 # CA
-YOU_ARE_NOT_AUTHORIZED_CA = You are not authorized to access Corrective Action at status 'NEW'.
+NOT_AUTHORIZED_CA_NEW = You are not authorized to access Corrective Action at status 'NEW'.
+NOT_AUTHORIZED_CA_WCA = You are not authorized to access Corrective Action at status 'Waiting Corrective Action'.
+NOT_AUTHORIZED_CA_WA = You are not authorized to access Corrective Action at status 'Waiting Approval'.
+NOT_AUTHORIZED_CA_WFL = You are not authorized to access Corrective Action at status 'Waiting Followup'.
+NOT_AUTHORIZED_CA_CLS = You are not authorized to access Corrective Action at status 'Waiting Closure' or 'Closed'.
 ERROR_SAVING_UI_LAYOUT = Error saving UI Layout. The layout was not saved. Error is:
 
 ##Data Sources
@@ -1800,7 +1804,11 @@ TOTAL_INCUR_COST = Total Incurred Cost
 CONF_EFFECTIVE_DATE = Configuration Effective Date
 BOM_CONF_ID = BOM Configuration ID
 ORGANIZATION = Organization
-
+WO_NUMBER = Work Order Number
+WO_STATUS = Work Order Status
+PART_NUM_DESC = Part Number Description
+ROUTE_REVISION = Route Revision
+WO_NOTES = Work Order Notes
 #SFE Work Order Status
 
 #SFE - Operations
@@ -1836,3 +1844,11 @@ SKILL_CURRENT = Skill Current
 OBTAINED = Obtained?
 EXPIRED = Expired?
 DATE_EXPIRED = Date Expired
+SUPERVISOR_SKILL_LEVEL_OVERRIDE = Supervisor Skill Level Override
+AUTHENTICATE = Authenticate
+OVERRIDE_COMMENTS = Override Comments
+INVALID_LOGIN_PASS = Please enter a valid Login ID and Password Combination before continuing
+CONTACT_SYSTEM_ADMIN = You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator
+SUPPERVISOR_COMMENT_WARNING = Please enter a Comment to support the  Supervisor Override
+PASSWORD = Password
+INVALID_LOGIN_FOR_OVERRIDE = The User ID entered is not allowed to perform Supervisor Override.

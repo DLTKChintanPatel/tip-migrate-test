@@ -15,6 +15,7 @@ import java.util.Date;
 public class QSavedMachine implements Serializable {
 
     private String ownerId;
+    private String name;
     private String businessUnit;
     private Date dateModified;
     private String whoModified;
@@ -33,6 +34,14 @@ public class QSavedMachine implements Serializable {
 
     public String getBusinessUnit () {
         return businessUnit;
+    }
+
+    public String getName () {
+        return name;
+    }
+
+    public void setName ( String name ) {
+        this.name = name;
     }
 
     public void setBusinessUnit ( String businessUnit ) {

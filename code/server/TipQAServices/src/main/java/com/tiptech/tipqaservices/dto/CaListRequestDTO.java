@@ -12,7 +12,7 @@ import java.util.List;
  * @author Anand
  */
 public class CaListRequestDTO {
-    
+
     private String supplier;
     private List<String> suppliers;
     private String loginId;
@@ -67,5 +67,16 @@ public class CaListRequestDTO {
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "CA List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

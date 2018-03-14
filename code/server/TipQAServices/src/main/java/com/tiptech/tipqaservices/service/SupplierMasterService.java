@@ -808,7 +808,7 @@ public class SupplierMasterService {
             // are we site code managed?
             GBusinessUnit gbu = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
             String sCode = req.getSiteCode();
-            if ("F".equals(gbu.getActivateSupplierBySiteCode())) {
+            if (gbu != null && "F".equals(gbu.getActivateSupplierBySiteCode())) {
                 sCode = gbu.getDefaultSiteCode();
                 temp = supplierMasterDAO.getSiteDetails(req.getBusinessUnit(), req.getSupplier(), sCode);
             }

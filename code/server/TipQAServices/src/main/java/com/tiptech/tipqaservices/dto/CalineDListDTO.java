@@ -22,4 +22,16 @@ public class CalineDListDTO extends CaBaseDTO{
     public void setCaLineDList(List<CalineD> caLineDList) {
         this.caLineDList = caLineDList;
     }
+    
+    @Override
+		public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "CA Line D List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 }
