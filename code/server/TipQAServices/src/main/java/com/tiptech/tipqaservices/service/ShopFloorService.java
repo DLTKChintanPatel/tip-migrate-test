@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
@@ -147,7 +148,16 @@ public class ShopFloorService {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
         
-        List<SnSpecInstructions> instructions = shopFloorDAO.getSpecificInstructions(req, buList);
+        //looks for existing history to determine memo notes at started instance
+        List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist(req);
+        List<SnSpecInstructions> instructions = new ArrayList<>();
+        if(transHist.size() > 0){
+            instructions = shopFloorDAO.getSpecificInstructionsInstRel(transHist.get(0), req.getBusinessUnit());
+        }else{
+            instructions = shopFloorDAO.getSpecificInstructions(req, buList);
+        }
+        
+        
         
         for (SnSpecInstructions temp : instructions){
             
