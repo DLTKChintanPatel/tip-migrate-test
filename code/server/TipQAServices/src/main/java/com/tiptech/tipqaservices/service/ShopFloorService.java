@@ -14,10 +14,13 @@ import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfeClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfeClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
@@ -153,8 +156,16 @@ public class ShopFloorService {
 
         return response;
     }
+    
+    public sfeClockResponseDTO getsfeClock(sfeClockRequestDTO req) throws Exception{
+        
+        List<SfeClock> sfeClockList = shopFloorDAO.getSfeClock(req.getWorkOrder(), req.getBusinessUnit());
+        sfeClockResponseDTO response = new sfeClockResponseDTO();
+        response.setSfeClockList(sfeClockList);
+        return response;
+    }
 
-	public sfePwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
+    public sfePwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
         
         SfePwadmin sfePwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), SfePwadmin.class);
         sfePwAdminResponseDTO response = new sfePwAdminResponseDTO();

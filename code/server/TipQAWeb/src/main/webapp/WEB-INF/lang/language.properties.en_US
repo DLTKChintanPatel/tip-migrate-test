@@ -1809,6 +1809,11 @@ WO_STATUS = Work Order Status
 PART_NUM_DESC = Part Number Description
 ROUTE_REVISION = Route Revision
 WO_NOTES = Work Order Notes
+VIEW_CLOCKED_TIME = View Clocked Time(Labor)
+CLOCK_IN_OUT = Clocked In / Out Time
+LABOR_TYPE = Labor Type
+REJECTION_DOC = Rejection Document
+
 #SFE Work Order Status
 
 #SFE - Operations
