@@ -688,9 +688,10 @@ public class AuditController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = null;
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new amObjectiveCommentsResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }   
         return response;
     }
@@ -738,8 +739,9 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }   
         return response;
     }
@@ -754,8 +756,9 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }   
         return response;
     }
@@ -770,8 +773,9 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }   
         return response;
     }
@@ -802,8 +806,9 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }   
         return response;
     }
@@ -818,8 +823,9 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }   
         return response;
     }
@@ -834,8 +840,9 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CreateOrUpdateAuditRequestDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }   
         return response;
     }
@@ -867,8 +874,9 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditListResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }   
         return response;
     }
@@ -895,8 +903,9 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CreateOrUpdateAuditRequestDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }   
         return response;
     }
@@ -913,8 +922,9 @@ public class AuditController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmReverseAuditResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         }   
         return response;
     }

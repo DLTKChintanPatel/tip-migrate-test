@@ -5,7 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.QField;
+import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import java.util.List;
 
@@ -15,17 +15,17 @@ import java.util.List;
  */
 public class QuerySetupDTO {
 
-    private List<QField> fields;
+    private List<QFieldDTO> fields;
     private List<QueryOperationDTO> operations;
 
     public QuerySetupDTO () {
     }
 
-    public List<QField> getFields () {
+    public List<QFieldDTO> getFields () {
         return fields;
     }
 
-    public void setFields ( List<QField> fields ) {
+    public void setFields ( List<QFieldDTO> fields ) {
         this.fields = fields;
     }
 

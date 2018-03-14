@@ -273,5 +273,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorPartStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationToSkill.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/QSavedMachine.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SfePwadmin.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

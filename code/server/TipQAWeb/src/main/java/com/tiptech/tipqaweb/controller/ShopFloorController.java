@@ -6,6 +6,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
@@ -15,6 +17,7 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -73,6 +76,19 @@ public class ShopFloorController {
             logger.error( e.getMessage(), e );
             response = new BaseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
+    public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req){
+        sfePwAdminResponseDTO response = null;
+        try {
+            response = shopFloorService.getPwAdmin(req);
+        } catch (Exception e) {
+            response = new sfePwAdminResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }

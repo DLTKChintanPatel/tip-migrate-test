@@ -1804,7 +1804,11 @@ TOTAL_INCUR_COST = Total Incurred Cost
 CONF_EFFECTIVE_DATE = Configuration Effective Date
 BOM_CONF_ID = BOM Configuration ID
 ORGANIZATION = Organization
-
+WO_NUMBER = Work Order Number
+WO_STATUS = Work Order Status
+PART_NUM_DESC = Part Number Description
+ROUTE_REVISION = Route Revision
+WO_NOTES = Work Order Notes
 #SFE Work Order Status
 
 #SFE - Operations

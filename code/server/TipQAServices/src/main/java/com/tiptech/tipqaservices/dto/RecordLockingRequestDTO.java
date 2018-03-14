@@ -3,8 +3,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class RecordLockingRequestDTO extends BaseDTO{
-    
+public class RecordLockingRequestDTO extends BaseDTO {
+
     private long lockSN;
     private String moduleCode;
     private String loginId;
@@ -40,5 +40,19 @@ public class RecordLockingRequestDTO extends BaseDTO{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Record Locking request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nLogin ID : " + getLoginId()
+                    + ":\nLock SN : " + getLockSN();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }
