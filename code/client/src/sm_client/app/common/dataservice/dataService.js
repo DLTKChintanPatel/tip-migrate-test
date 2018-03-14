@@ -2323,8 +2323,28 @@ class DataService {
         return this.doPut('sf/getWorkOrderList', params);
     }
 
+    getOperationsList(params){
+        return this.doPut('getWorkOrderOperationsList', params);
+    }
+
+    validateUserSkillLevelForOperation(params){
+        return this.doPut('validateUserSkillLevelForOperation', params);
+    }
+
+    supervisorAuthenticate(params){
+        return this.doPut('sf/supervisorValidate', params);
+    }
+
+    getAssignedSerialNumbersForWorkOrder(params){
+        return this.doPut('sf/getAssignedSerialNumbersForWO', params);
+    }
+
     getSFETraceableItemList(params) {
         return this.doPut('sf/getTraceableItemList', params);
+    }
+
+    getSFEInstructionData(params) {
+        return this.doPut('sf/getInstructionData',params);
     }
 
     // SF Query Services
@@ -2334,7 +2354,7 @@ class DataService {
 
     getSFSavedQueries() {
         return this.doPut('sfquery/getSavedQueries');
-    }
+}
 
 }
 

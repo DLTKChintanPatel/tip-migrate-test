@@ -10,6 +10,8 @@ class ShopFloorExecutionService {
     }
 
 
+
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ShopFloorExecutionService(dataService);

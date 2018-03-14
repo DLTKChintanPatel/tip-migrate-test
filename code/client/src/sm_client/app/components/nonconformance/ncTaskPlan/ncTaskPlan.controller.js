@@ -166,7 +166,7 @@ class NcTaskPlanController extends NonconformanceController {
                                 valueExpr: 'letter',
                                 displayExpr: 'letter'
                             }
-                        }
+		    }
                     }
                 });
 		    }
@@ -182,13 +182,13 @@ class NcTaskPlanController extends NonconformanceController {
                 this.updateViews();
                 if(this.ncPwadmin.allowTaskPlanSequence == "T"){
                     this.initDragging(e.element, this);
-                }
+            }
             }
             gridConfig['onRowClick'] = (e) => {
                 $log.info('onRowClick', e);
                 e.component.selectRows(e.key, true);
 
-                /*e.component.editRow(e.rowIndex);
+                /*
                 if(e.isSelected && !this.isRecordViewOnly && this.lookUpUIElementById){
                     this.lookUpUIElementById[2].isReadOnly = false;
                     this.resultAttachSettings.isViewOnly = false;
@@ -230,7 +230,7 @@ class NcTaskPlanController extends NonconformanceController {
             gridConfig['onRowUpdated'] = (e) =>{
                 $log.info('onRowUpdated', e);
                 this.saveTaskPlans(true);
-                // this.isRowUpdated = true;
+                // this.isRowUpdated = true;  
             }
             gridConfig['onRowUpdating'] = (e) =>{
                 $log.info('onRowUpdating', e);
@@ -263,13 +263,13 @@ class NcTaskPlanController extends NonconformanceController {
                     e.cancel = false;
                 }
 
+                
                 // if(this.ncType.reqTaskActionDueDate == 'T'){
                 //     if((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo && dueDateUpdated){
                 //         this.warningMessage = this.vari[0].ENTER_ACTION_DUE_DATE;
                 //         angular.element('#warningMess').modal('show');
                 //         e.component.cancelEditData();
                 //     }
-                // }
 
             }
             gridConfig['onEditorPreparing'] = (e) => {
@@ -305,7 +305,7 @@ class NcTaskPlanController extends NonconformanceController {
                     isEditable = false
                 }
 
-                //mwi 5/3/2016 #32488 - changed the handling for allowEditKeyTaskdata. It is used to allow editting when the status is not WCL.
+                       
                 if(editAccess){
                     if ((this.ncRecord.ncStatus == 'WPD' || this.ncRecord.ncStatus == 'WD' || this.ncRecord.ncStatus == 'WCL') && !this.recordIsViewOnly && isEditable) {
                         if (e.column.dataField === 'inspectComplete' && e.data.inspectCompleteIsEditable)  {
@@ -314,17 +314,17 @@ class NcTaskPlanController extends NonconformanceController {
                                 e.cancel = true;
                             }
                             else if(this.ncPwadmin.allowMarkInspectComplete == 'T' &&  this.ncPwadmin.allowRemoveTaskComplete == 'T'){
-                                if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                     e.cancel = false;
-                                }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                     e.cancel = true;
                                 }
                             }
                             else if(this.ncPwadmin.allowMarkInspectComplete == 'T' &&  this.ncPwadmin.allowRemoveTaskComplete == 'F'){
                                 if(e.data.inspectComplete == false || e.data.inspectComplete =='F'){
-                                    if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                    if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                         e.cancel = false;
-                                    }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                    }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                         e.cancel = true;
                                     }
                                 }
@@ -334,9 +334,9 @@ class NcTaskPlanController extends NonconformanceController {
                             }
                             else if(this.ncPwadmin.allowMarkInspectComplete == 'F' &&  this.ncPwadmin.allowRemoveTaskComplete == 'T'){
                                 if(e.data.inspectComplete == true || e.data.inspectComplete =='T'){
-                                    if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                    if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                         e.cancel = false;
-                                    }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                    }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                         e.cancel = true;
                                     }
                                 }
@@ -353,17 +353,17 @@ class NcTaskPlanController extends NonconformanceController {
                                 e.cancel = true;
                             }
                             else if(this.ncPwadmin.allowMarkTaskComplete == 'T' &&  this.ncPwadmin.allowRemoveTaskComplete == 'T'){
-                                if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                     e.cancel = false;
-                                }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                     e.cancel = true;
                                 }
                             }
                             else if(this.ncPwadmin.allowMarkTaskComplete == 'T' &&  this.ncPwadmin.allowRemoveTaskComplete == 'F'){
                                 if(e.data.taskComplete == false || e.data.taskComplete =='F'){
-                                    if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                    if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                         e.cancel = false;
-                                    }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                    }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                         e.cancel = true;
                                     }
                                 }
@@ -373,9 +373,9 @@ class NcTaskPlanController extends NonconformanceController {
                             }
                             else if(this.ncPwadmin.allowMarkTaskComplete == 'F' &&  this.ncPwadmin.allowRemoveTaskComplete == 'T'){
                                 if(e.data.taskComplete == true || e.data.taskComplete =='T'){
-                                    if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                    if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                         e.cancel = false;
-                                    }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                    }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                         e.cancel = true;
                                     }
                                 }
@@ -421,7 +421,7 @@ class NcTaskPlanController extends NonconformanceController {
                             e.cellElement.empty();
                         }
                     }
-                }
+            }
             }
             gridConfig['forceIsoDateParsing'] = false;
             gridConfig['onRowPrepared'] = (e) => {
@@ -579,13 +579,13 @@ class NcTaskPlanController extends NonconformanceController {
 
         }
 
+        
         // let row = this.getSelectedRow();
         // if(row != null){
         //     row.isTaskPlanTextRevised = 'F';
         //     row.isResultTextRevised = 'F';
         //     // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
         //     // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
-        // }
     }
 
     saveTaskPlans(hideLoadPanel, cleanup) {
@@ -625,7 +625,7 @@ class NcTaskPlanController extends NonconformanceController {
                     return;
                 }
             }
-            /**Check if object is date type
+            /**Check if object is date type 
                  * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
                 * So we need to convert date yyyy/mm/dd string into date object then convert that date object into mm/dd/yyyy string.
                 */
@@ -1152,7 +1152,7 @@ class NcTaskPlanController extends NonconformanceController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                // this.saveData();
+                // this.saveData();            
                 if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn > 0) {
                     super.unlockNc(this.ncRecord.ncsn);
                 }
