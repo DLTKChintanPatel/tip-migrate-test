@@ -70,7 +70,7 @@ public class ShopFloorController {
         return response;
     }
 
-    @RequestMapping( value = "/supervisorValidate", method = RequestMethod.PUT )
+    @RequestMapping( value = "sf/supervisorValidate", method = RequestMethod.PUT )
     public BaseDTO supervisorValidation( @RequestBody SupervisorAuthenticateRequestDTO req ) {
         BaseDTO response = null;
         try {
@@ -84,7 +84,7 @@ public class ShopFloorController {
         return response;
     }
     
-    @RequestMapping( value = "/getAssignedSerialNumbersForWO", method = RequestMethod.PUT )
+    @RequestMapping( value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT )
     public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody WorkOrderSerialsRequestDTO req) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
         try {

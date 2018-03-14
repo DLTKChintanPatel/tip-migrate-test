@@ -63,8 +63,10 @@ public class ShopFloorService {
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
- 
     
+    @Autowired
+    private SecurityDAO securityDAO;
+ 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
     
