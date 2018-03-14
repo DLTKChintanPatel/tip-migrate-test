@@ -44,6 +44,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private List<GridConfigAccessDTO> secGrpToGridConfig;
     private Map supplierSiteCodeMap;
     private List<SQMDashboardQueryDTO> SQMDashboardQueries;
+    private Map<String, Set<String>> approvalGroups;
 
     public List<SQMDashboardQueryDTO> getSQMDashboardQueries() {
         return SQMDashboardQueries;
@@ -324,5 +325,13 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setSupplierSiteCodeMap(Map supplierSiteCodeMap) {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
+    public Map<String, Set<String>> getApprovalGroups() {
+        return approvalGroups;
+    }
+
+    public void setApprovalGroups(Map<String, Set<String>> approvalGroups) {
+        this.approvalGroups = approvalGroups;
     }
 }
