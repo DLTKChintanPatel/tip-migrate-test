@@ -3133,13 +3133,19 @@ attachmentbar .noMargin {
 }
 
 .fa-plus-circle:before{
-  content:"\f055"
+  content:"\f055";
 }
 .fa-dollar:before,.fa-usd:before{
-  content:"\f155"
+  content:"\f155";
 }
 .fa-bookmark:before{
-  content:"\f02e"
+  content:"\f02e";
+}
+.fa-ellipsis-v:before {
+  content:"\f142";
+}
+.fa-question-circle-o:before {
+  content:"\f29c";
 }
 rotate-45deg {
   float: right;

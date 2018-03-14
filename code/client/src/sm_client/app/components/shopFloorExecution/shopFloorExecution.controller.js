@@ -10,6 +10,20 @@ class ShopFloorExecutionController extends ComponentController{
         super(name, dataService, $state, $q, $scope);
         this.domain = shopfloorexecutiondomain; 
         this.Scope = $scope.vm;       
+
+        this.QEBase = [
+            { "key": "WO",
+              "display": "WORK_ORDER"},
+            { "key": "SN",
+              "display":  "SERIAL_NUMBER"},
+            { "key": "PN",
+              "display": "PART_NUMBER"},
+            { "key": "LO",
+              "display": "LAST_OP_CODE"},
+            { "key": "NO",
+              "display": "NEXT_OP_CODE"}
+        ];
+
         // this.$stateParams = $stateParams;
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caTypeListConfigGenericName = 'catypelist';
@@ -18,20 +32,82 @@ class ShopFloorExecutionController extends ComponentController{
         this.shopfloorexecutionservice = shopfloorexecutionservice;
         this.vari = this.dataService.returnLanguage();
         this.getPwadmin();
-
+        
         if (!this.vari){
             this.initLanguage($timeout);
-        }  
+        } 
 
         let self = this;
+        if (this.vari) {
+            if ( this.domain.QEChoices.length == 0 ) {
+                this.buildQuickEntry(this.vari[0]);
+            }
+        } else {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+                if ( self.domain.QEChoices.length == 0 ) {
+                    self.buildQuickEntry(self.vari[0]);
+                }
+            });
+        } 
+
+        
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
+            self.buildQuickEntry(self.vari[0]);
         });
         
         this.headerWorkOrder = '';
         this.headerOrderQuantity = '';
         this.headerPartNumber = '';
+
+        if ( ! this.domain.QEChoice ) {
+            this.getQEChoice();
+        }
+        this.QEValue = "";
     }
+
+    qeQueryBegin() {
+        $log.info("qeQueryBegin");
+
+        // TODO what do we do when querying?
+    }
+
+    buildQuickEntry(lang) {
+        if ( this.domain.QEChoices ) {
+            this.domain.QEChoices.splice(0, this.domain.QEChoices.length); // clear array
+        } else {
+            this.domain.QEChoices = [];
+        }
+        for ( let i = 0 ; i < this.QEBase.length ; i++ ) {
+            let entry = {};
+            entry.id = this.QEBase[i].key;
+            entry.name = lang[this.QEBase[i].display];
+            this.domain.QEChoices.push(entry);
+        }
+    }
+
+    openQEMRU() {
+        $log.info("openQEMRU");
+        // TODO
+    }
+
+    openQEFind() {
+        $log.info("openQEFind");
+        // TODO
+    }
+
+    changeQEChoice() {
+        $log.info("changeQEChoice");
+        // TODO save choice
+    }
+
+    getQEChoice() {
+        $log.info("getQEChoice");
+        this.domain.QEChoice = "WO";
+        // TODO retrieve choice from DB
+    }
+
 
     setHeader(wo, qty, pn) {
         this.headerWorkOrder = wo;

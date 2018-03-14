@@ -84,7 +84,6 @@ class SfeListController extends ShopFloorExecutionController {
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
-            $log.info('gridContainer: ' + self.domain.current.gridContainer);
             var dataGrid = getGridInstance(self.domain.current.gridContainer);
             
             if(this.domain.current.gridData.length > 0){

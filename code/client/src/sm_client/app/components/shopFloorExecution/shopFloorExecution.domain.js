@@ -28,6 +28,7 @@ class ShopFloorExecutionDomain {
 
         this.current = this.infoWO;
         this.sfePwAdmin = {};
+        this.QEChoices = [];
     }
 
     getQueryType() {
