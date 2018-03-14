@@ -64,13 +64,13 @@ class ShopFloorExecutionController extends ComponentController{
             thisScope.woNumber = rowData.workOrder;
             thisScope.woStatus = rowData.workOrderStatus;
             thisScope.partNumber = rowData.partNumber;
-            thisScope.partNumberDesc = rowData; //TODO Update field
+            thisScope.partNumberDesc = rowData; //TODO Update field when query get updated.
             thisScope.partRevision = rowData.partRevision;
-            thisScope.orderQty = rowData.orderQty;// this field is only in G_WORK_ORDERS
-            thisScope.routeRevision = rowData.routeRev; // this field is only in G_WORK_ORDERS
-            thisScope.dateInSystem = rowData.adddate; // this field is only in G_WORK_ORDERS
-            thisScope.dateReleased = rowData; //TODO Update field
-            thisScope.dateCompletionScheduled = rowData; //TODO Update field
+            thisScope.orderQty = rowData.orderQty;
+            thisScope.routeRevision = rowData.routeRev; 
+            thisScope.dateInSystem = rowData.adddate;
+            thisScope.dateReleased = rowData.jobdate;
+            thisScope.dateCompletionScheduled = rowData.schCompleteDate;
         }
     }
 
