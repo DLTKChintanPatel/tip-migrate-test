@@ -32,7 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class ShopFloorDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger( ShopFloorDAO.class );
-    
+
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -82,7 +82,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_TYPE, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_RELEASED, \n" );
-        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD \n" );
+        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
+        sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
@@ -100,6 +102,8 @@ public class ShopFloorDAO extends BaseDAO {
             sb.append( "\n" );
         }
         sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
+
+        logger.debug( sb.toString() );
 
         Session session = sessionFactory.getCurrentSession();
 
@@ -173,6 +177,10 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setRouteType( (String) item[40] );
             dto.setRouteReleased( (String) item[41] );
             dto.setPartIsOnHold( (String) item[42] );
+            dto.setPartDesc( (String) item[43] );
+            if ( item[44] != null ) {
+                dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[44] ).longValue() );
+            }
 
             response.add( dto );
         }
@@ -186,7 +194,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "SELECT SN_TRANS_CURR.WORK_ORDER, \n" );
         sb.append( "SFE_PRIORITY.PRIORITY, \n" );
         sb.append( "SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE, \n" );
-        sb.append( "G_WORK_ORDER.SCH_COMPLETE_DATE, \n" );
+        sb.append( "G_WORK_ORDERS.SCH_COMPLETE_DATE, \n" );
         sb.append( "SN_TRANS_CURR.SERIALNUM, \n" );
         sb.append( "SN_TRANS_CURR.OPERATOR, \n" );
         sb.append( "SN_TRANS_CURR.OPDATETIME, \n" );
@@ -209,20 +217,22 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "SN_TRANS_CURR.STORED_UID, \n" );
         sb.append( "SN_TRANS_CURR.CONCATENATED_UID, \n" );
         sb.append( "G_ITEM_MASTER.ITEM_TYPE, \n" );
-        sb.append( "G_WORK_ORDER.PROJECT, \n" );
-        sb.append( "G_WORK_ORDER.TEMPLATE_ROUTE_CODE_USED, \n" );
-        sb.append( "G_WORK_ORDER.TEMPLATE_ROUTE_REV_USED,  \n" );
-        sb.append( "G_WORK_ORDER.PLANNER, \n" );
-        sb.append( "G_WORK_ORDER.JOBDATE, \n" );
-        sb.append( "G_WORK_ORDER.WORK_ORDER_STATUS, \n" );
+        sb.append( "G_WORK_ORDERS.PROJECT, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,  \n" );
+        sb.append( "G_WORK_ORDERS.PLANNER, \n" );
+        sb.append( "G_WORK_ORDERS.JOBDATE, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
         sb.append( "SN_TRANS_CURR.LINE_QTY, \n" );
         sb.append( "SN_TRANS_CURR.HEAT_CODE, \n" );
         sb.append( "SN_TRANS_CURR.DATE_CODE, \n" );
         sb.append( "SN_TRANS_CURR.LOT_CODE, \n" );
         sb.append( "SN_TRANS_CURR.TRACE_CODE, \n" );
-        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD \n" );
+        sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
+        sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
-        sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
+        sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT = SFE_PRIORITY.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
@@ -233,7 +243,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND SN_TRANS_CURR.BUSINESS_UNIT in (:buList) \n" );
         if ( StringUtils.isNotEmpty( customer ) ) {
-            sb.append( "AND G_WORK_ORDER.CUSTOMER_ID = :customerId \n" );
+            sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
         for ( String crit : qOptions.getCriteria() ) {
             sb.append( crit );
@@ -242,6 +252,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         sb.append( "ORDER BY SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE DESC, G_WORK_ORDERS.SCH_COMPLETE_DATE ASC, G_WORK_ORDERS.WORK_ORDER ASC \n" );
 
+        logger.debug( sb.toString() );
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
@@ -320,6 +331,10 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setLotCode( (String) item[35] );
             dto.setTraceCode( (String) item[36] );
             dto.setPartIsOnHold( (String) item[37] );
+            dto.setPartDesc( (String) item[38] );
+            if ( item[39] != null ) {
+                dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[39] ).longValue() );
+            }
 
             response.add( dto );
         }
