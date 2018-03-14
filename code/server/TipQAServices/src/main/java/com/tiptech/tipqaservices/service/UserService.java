@@ -127,6 +127,9 @@ public class UserService {
     @Autowired
     private TestInspectListService testInspectListService;
     
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
+    
     private final AtomicLong loginSession = new AtomicLong(0);
     
     final static Logger logger = LogManager.getLogger(UserService.class);
@@ -400,6 +403,10 @@ public class UserService {
         // Adding Available Document Type Map
         Map<String, List<String>> allowDenyMap = getAllowDenyMap(gBusinessUnit.getBusinessUnit(), businessUnitList, securityGroupList);
         userLoginResponseDTO.setAllowDenyMap(allowDenyMap);
+        
+        //Adding approval groups by login id
+        Map<String, Set<String>> approvalGroups = approvalGroupService.getAllApprovalGrousByLoginId(loginId, gBusinessUnit.getBusinessUnit());
+        userLoginResponseDTO.setApprovalGroups(approvalGroups);
         
         //Update the UserInfo object with UserLoginResponseDTO object
         this.updateUserInfoWithUserLoginResponseDTOInfo(userInfo, userLoginResponseDTO);

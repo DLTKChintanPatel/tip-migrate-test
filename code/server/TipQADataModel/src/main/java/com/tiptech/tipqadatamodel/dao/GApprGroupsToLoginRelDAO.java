@@ -40,4 +40,13 @@ public class GApprGroupsToLoginRelDAO {
         return recordList;
     }
     
+    public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelByLoginId(String loginId, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GApprGroupsToLoginRel.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("loginid", loginId));
+        List<GApprGroupsToLoginRel> recordList = cr.list();
+        return recordList;
+    }
+    
 }
