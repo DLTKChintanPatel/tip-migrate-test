@@ -6,111 +6,161 @@ class sfeOperationsService {
         this.dataService = dataService;
     }
 
+    getOperationsList(request){
+        return this.dataService.getOperationsList(request).then(result => result.data);
+    }
+
+    validateUserSkillLevelForOperation(request){
+        return this.dataService.validateUserSkillLevelForOperation(request).then(result => result.data);
+    }
+
     getListGridColumns(lang){
          let columns = [
             {            
                 alignment: 'center',
-                dataField: 'ncSupplier',
-                caption: lang.OPERATION_STATUS
+                dataField: 'operationStatus',
+                caption: lang.OPERATION_STATUS,
+                cellTemplate: function (container, options) {
+
+                    if((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)){
+                        container.addClass('tip-purple-background');
+                    }
+                    else if((options.data.openNcCount + options.data.closedNcCount) > 0 ){
+                        container.addClass('tip-red-background');
+                    }
+                    else if(options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )){
+                        container.addClass('tip-light-blue-background');
+                    }
+                    else if(options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )){
+                        container.addClass('tip-green-background');
+                    }
+                    else if(options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )){
+                        container.addClass('tip-yellow-background');
+                    }
+                    else if(options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )){
+                        container.addClass('tip-orange-background');
+                    }
+                    container[0].innerText = options.data.operationStatus? options.data.operationStatus : "";
+                },
             },
             {            
                 alignment: 'center',
-                dataField: 'siteCode',
+                dataField: 'stepOrder',
                 caption: lang.STEP_ORDER
             },  
             {
                 alignment: 'center',
-                dataField: 'ncNumber',
+                dataField: 'stepOrderDesc',
                 caption: lang.STEP_ORDER_DESC
             }, 
             {
                 alignment: 'center',
-                dataField: 'ncType',
+                dataField: 'operationCode',
                 caption: lang.OPERATION_CODE
             }, 
             {
                 alignment: 'center',
-                dataField: 'ncStatus',
+                dataField: 'altOperation',
                 caption: lang.OPERATION_METHOD
             },
             {
                 alignment: 'center',
-                dataField: 'ncStatus',
+                dataField: 'stepOrderSub',
                 caption: lang.SUB_STEP_ORDER
             },
             {            
                 alignment: 'center',
-                dataField: 'ncPartNumber',
+                dataField: 'qtyMfg',
                 caption: lang.MFG_COMPLETION_QTY
             },
             {            
                 alignment: 'center',
-                dataField: 'ncDateCreated',
+                dataField: 'qtyAccepted',
                 caption: lang.ACCEPTED_QTY
             },
             {            
                 alignment: 'center',
-                dataField: 'ncDateClosed',
+                dataField: 'qtyScrap',
                 caption: lang.SCRAPPED_QTY
             },
             {            
                 alignment: 'center',
-                dataField: 'ncSummary',
+                dataField: 'qtyNcr',
                 caption: lang.NCR_QTY
             },
             {            
                 alignment: 'center',
-                dataField: 'ncPo',
+                dataField: '',
                 caption: lang.TOTAL_QTY
             },
             {            
                 alignment: 'center',
-                dataField: 'ncLn',
-                caption: lang.INSPECTION
+                dataField: 'opControlInspection',
+                caption: lang.INSPECTION,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
-                dataField: 'releaseNum',
-                caption: lang.MANUFACTURING
+                dataField: 'opControlManufacturing',
+                caption: lang.MANUFACTURING,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
-                dataField: 'releaseNum',
-                caption: lang.OSP
+                dataField: 'opControlOsp',
+                caption: lang.OSP,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
-                dataField: 'releaseNum',
-                caption: lang.REWORK_STEP
+                dataField: 'reworkStep',
+                caption: lang.REWORK_STEP,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true)? true: false;
+                    return cellvalue;
+                }
             },
             {            
                 alignment: 'center',
-                dataField: 'releaseNum',
+                dataField: 'reworkType',
                 caption: lang.REWORK_TYPE
             },
             {            
                 alignment: 'center',
-                dataField: 'releaseNum',
+                dataField: 'deptCode',
                 caption: lang.DEPARTMENT_CODE
             },
             {            
                 alignment: 'center',
-                dataField: 'releaseNum',
+                dataField: 'workCenter',
                 caption: lang.WORK_CENTER
             },
             {            
                 alignment: 'center',
-                dataField: 'releaseNum',
+                dataField: 'operationHours',
                 caption: lang.OPERATION_HOURS
             },
             {            
                 alignment: 'center',
-                dataField: 'releaseNum',
+                dataField: 'altOperation',
                 caption: lang.ALTERNATE_OPERATION
             },
             {            
                 alignment: 'center',
-                dataField: 'releaseNum',
+                dataField: 'priorityOverrideType',
                 caption: lang.PRIORITY_OVERRIDE_TYPE
             }
         ];

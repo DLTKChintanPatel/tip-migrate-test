@@ -2304,6 +2304,23 @@ class DataService {
         return this.doPut('si/pwAdmin', params);
     }
 
+    //SFE Operations
+    getOperationsList(params){
+        return this.doPut('getWorkOrderOperationsList', params);
+    }
+
+    validateUserSkillLevelForOperation(params){
+        return this.doPut('validateUserSkillLevelForOperation', params);
+    }
+
+    supervisorAuthenticate(params){
+        return this.doPut('supervisorValidate', params);
+    }
+
+    getAssignedSerialNumbersForWorkOrder(params){
+        return this.doPut('getAssignedSerialNumbersForWO', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
