@@ -1029,7 +1029,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
-                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCA') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caDomainData.recordAlreadyLocked){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCA') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA)) || this.caDomainData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
             }
