@@ -5,7 +5,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import java.math.BigDecimal;
@@ -16,7 +18,10 @@ import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.criterion.CriteriaQuery;
+import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -293,6 +298,40 @@ public class ShopFloorDAO extends BaseDAO {
             response.add( dto );
         }
 
+        return response;
+    }
+    
+    public List<SnSpecInstructions> getSpecificInstructions(SFEInstructionDataRequestDTO req, List<String> businessUnits){  
+        
+        Session session = sessionFactory.getCurrentSession();       
+        Criteria cr = session.createCriteria(SnSpecInstructions.class);
+        cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
+        cr.add(Restrictions.disjunction()
+            .add(Restrictions.eq("partNumber", req.getPartNumber()))
+            .add(Restrictions.eq("partNumber", "N/A"))
+        );
+        cr.add(Restrictions.disjunction()
+            .add(Restrictions.eq("partRevision", "A"))
+            .add(Restrictions.eq("partRevision", "N/A"))
+        );
+        cr.add(Restrictions.disjunction()
+            .add(Restrictions.eq("workOrder", req.getWorkOrder()))
+            .add(Restrictions.eq("workOrder", "N/A"))
+        );
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.disjunction()
+            .add(Restrictions.eq("stepOrder", req.getStepOrder()))
+            .add(Restrictions.eq("stepOrder", null))
+            .add(Restrictions.eq("stepOrder", 0L))
+        );
+        cr.add(Restrictions.disjunction()
+            .add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()))
+            .add(Restrictions.eq("stepOrderSub", null))
+            .add(Restrictions.eq("stepOrderSub", 0L))
+        );
+        List<SnSpecInstructions> response = cr.list();
+        
         return response;
     }
 
