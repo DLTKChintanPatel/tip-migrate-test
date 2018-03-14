@@ -7,12 +7,14 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
@@ -22,6 +24,7 @@ import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,13 +53,16 @@ public class ShopFloorService {
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+ 
     
     @Autowired
-    private SecurityDAO securityDAO;
-    
+    private GSerialAssignDAO gSerialAssignDAO;
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     @Autowired
     private GSetupDAO gSetupDAO;
@@ -149,6 +155,14 @@ public class ShopFloorService {
             response.setMessage("INVALID_LOGIN_PASS");
         }
 
+        return response;
+    }
+    
+    
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(WorkOrderSerialsRequestDTO request){
+        AssignedSerialNumberForWorkOrderResponseDTO response = null;
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, request.getBusinessUnit(), request.getWoOrder());
         return response;
     }
     
