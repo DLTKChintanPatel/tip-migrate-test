@@ -279,7 +279,8 @@ class ReassigneeFindFormController{
             else{
                 this.newWhoResp = assigneeRowData.loginId;
             }
-
+            $("#newAssignee").css("border-color","");
+            this.errorShow = false
             if(fromModuleScreen == "AM_IDENTIFICATION"){
                 parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                 angular.element('#findAssigneeModel').modal('hide');

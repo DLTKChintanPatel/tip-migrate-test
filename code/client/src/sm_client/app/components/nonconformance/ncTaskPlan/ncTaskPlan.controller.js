@@ -314,17 +314,17 @@ class NcTaskPlanController extends NonconformanceController {
                                 e.cancel = true;
                             }
                             else if(this.ncPwadmin.allowMarkInspectComplete == 'T' &&  this.ncPwadmin.allowRemoveTaskComplete == 'T'){
-                                if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                     e.cancel = false;
-                                }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                     e.cancel = true;
                                 }
                             }
                             else if(this.ncPwadmin.allowMarkInspectComplete == 'T' &&  this.ncPwadmin.allowRemoveTaskComplete == 'F'){
                                 if(e.data.inspectComplete == false || e.data.inspectComplete =='F'){
-                                    if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                    if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                         e.cancel = false;
-                                    }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                    }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                         e.cancel = true;
                                     }
                                 }
@@ -334,9 +334,9 @@ class NcTaskPlanController extends NonconformanceController {
                             }
                             else if(this.ncPwadmin.allowMarkInspectComplete == 'F' &&  this.ncPwadmin.allowRemoveTaskComplete == 'T'){
                                 if(e.data.inspectComplete == true || e.data.inspectComplete =='T'){
-                                    if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                    if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                         e.cancel = false;
-                                    }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                    }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                         e.cancel = true;
                                     }
                                 }
@@ -353,17 +353,17 @@ class NcTaskPlanController extends NonconformanceController {
                                 e.cancel = true;
                             }
                             else if(this.ncPwadmin.allowMarkTaskComplete == 'T' &&  this.ncPwadmin.allowRemoveTaskComplete == 'T'){
-                                if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                     e.cancel = false;
-                                }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                     e.cancel = true;
                                 }
                             }
                             else if(this.ncPwadmin.allowMarkTaskComplete == 'T' &&  this.ncPwadmin.allowRemoveTaskComplete == 'F'){
                                 if(e.data.taskComplete == false || e.data.taskComplete =='F'){
-                                    if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                    if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                         e.cancel = false;
-                                    }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                    }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                         e.cancel = true;
                                     }
                                 }
@@ -373,9 +373,9 @@ class NcTaskPlanController extends NonconformanceController {
                             }
                             else if(this.ncPwadmin.allowMarkTaskComplete == 'F' &&  this.ncPwadmin.allowRemoveTaskComplete == 'T'){
                                 if(e.data.taskComplete == true || e.data.taskComplete =='T'){
-                                    if((this.ncType.restrictTaskComplete == 'T' && (e.data.assignTo == this.userData.loginId || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
+                                    if((this.ncType.restrictTaskComplete == 'T' && (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) || !e.data.assignTo)) || this.ncType.restrictTaskComplete == 'F'){
                                         e.cancel = false;
-                                    }else if(e.data.assignTo != this.userData.loginId && e.data.assignTo){
+                                    }else if(!this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, e.data.assignTo, this.enums.MODULE_NAME.NC) && e.data.assignTo){
                                         e.cancel = true;
                                     }
                                 }
@@ -708,11 +708,11 @@ class NcTaskPlanController extends NonconformanceController {
             let foundIncomplete = false;
             for(let i=0; i<nctaskPlans.length; i++){
                 if( !foundIncomplete){
-                    if(nctaskPlans[i].taskPlanType.toLowerCase() == 'b' &&  ((nctaskPlans[i].taskComplete == false || nctaskPlans[i].taskSequence == 'F') ||  (nctaskPlans[i].inspectComplete == false || nctaskPlans[i].inspectComplete == 'F'))){
+                    if(nctaskPlans[i].taskPlanType.toLowerCase() == 'b' &&  ((nctaskPlans[i].taskComplete == false || nctaskPlans[i].taskComplete == 'F') ||  (nctaskPlans[i].inspectComplete == false || nctaskPlans[i].inspectComplete == 'F'))){
                         foundIncomplete = true;
                         nctaskPlans[i].isEditable = true
                     }
-                    else if(nctaskPlans[i].taskPlanType.toLowerCase() == 't' &&  (nctaskPlans[i].taskComplete == false || nctaskPlans[i].taskSequence == 'F')){
+                    else if(nctaskPlans[i].taskPlanType.toLowerCase() == 't' &&  (nctaskPlans[i].taskComplete == false || nctaskPlans[i].taskComplete == 'F')){
                         foundIncomplete = true;
                         nctaskPlans[i].isEditable = true
                     }
@@ -720,7 +720,7 @@ class NcTaskPlanController extends NonconformanceController {
                         foundIncomplete = true;
                         nctaskPlans[i].isEditable = true
                     }
-                    else if(nctaskPlans[i].taskPlanType.toLowerCase() == 't' &&  (nctaskPlans[i].taskComplete == true || nctaskPlans[i].taskSequence == 'T')){
+                    else if(nctaskPlans[i].taskPlanType.toLowerCase() == 't' &&  (nctaskPlans[i].taskComplete == true || nctaskPlans[i].taskComplete == 'T')){
                         nctaskPlans[i].isEditable = true
                     }
                     else if(nctaskPlans[i].taskPlanType.toLowerCase() == 'i' &&  (nctaskPlans[i].inspectComplete == true || nctaskPlans[i].inspectComplete == 'T')){
