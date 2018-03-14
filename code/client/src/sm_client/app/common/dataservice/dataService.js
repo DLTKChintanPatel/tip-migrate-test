@@ -2323,6 +2323,22 @@ class DataService {
         return this.doPut('sf/getWorkOrderList', params);
     }
 
+    getOperationsList(params){
+        return this.doPut('getWorkOrderOperationsList', params);
+    }
+
+    validateUserSkillLevelForOperation(params){
+        return this.doPut('validateUserSkillLevelForOperation', params);
+    }
+
+    supervisorAuthenticate(params){
+        return this.doPut('sf/supervisorValidate', params);
+    }
+
+    getAssignedSerialNumbersForWorkOrder(params){
+        return this.doPut('sf/getAssignedSerialNumbersForWO', params);
+    }
+
     getSFETraceableItemList(params) {
         return this.doPut('sf/getTraceableItemList', params);
     }

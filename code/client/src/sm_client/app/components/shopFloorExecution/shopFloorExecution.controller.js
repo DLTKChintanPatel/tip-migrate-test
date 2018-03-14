@@ -342,14 +342,14 @@ class ShopFloorExecutionController extends ComponentController{
 
     getSerialNumbersGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getSerailNumbersGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getSerialNumbersGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['height'] = 300;
         return gridConfig;
     }
 
-    getSerailNumbersGridColumns(lang){
+    getSerialNumbersGridColumns(lang){
         let columns = [
             {            
                 alignment: 'center',
