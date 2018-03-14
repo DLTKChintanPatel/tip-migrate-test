@@ -8,11 +8,12 @@ class ShopFloorExecutionDomain {
 
         this.infoTI = {
             "queryType" : 'TIQuery',
-            "query" : 'getTraceableItemList',
+            "query" : 'getSFETraceableItemList',
             "recordIndex" : 0,
             "gridController" : "sfeListGridContainerTI",
             "gridConfig" : {},
-            "gridData" : []
+            "gridData" : [],
+            "gridContainer": 'gridContainerTI'
         }
     
         this.infoWO = {
@@ -21,7 +22,8 @@ class ShopFloorExecutionDomain {
             "recordIndex" : 0,
             "gridController" : "sfeListGridContainerWO",
             "gridConfig" : {},
-            "gridData" : []
+            "gridData" : [],
+            "gridContainer": 'gridContainerWO'
         }
 
         this.current = this.infoWO;

@@ -40,11 +40,11 @@ class SfeListController extends ShopFloorExecutionController {
             }
         });
 
-        let params = { "queryType": this.queryType };
-        let q = {
-            "conditions" : []
-        }
-        params.conditions = JSON.stringify(q);
+        // let params = { "queryType": this.queryType };
+        // let q = {
+        //     "conditions" : []
+        // }
+        // params.conditions = JSON.stringify(q);
         
         if (this.vari) {
             this.domain.infoWO.gridConfig = this.listGetGridConfig(this, "WOQuery");
@@ -57,7 +57,7 @@ class SfeListController extends ShopFloorExecutionController {
             });
         }
 
-        this.executeQuery(params);
+        // this.executeQuery(params);
     }
 
     listGetGridConfig(self, queryType) {
@@ -132,17 +132,18 @@ class SfeListController extends ShopFloorExecutionController {
         }
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-            self.domain.clear();
+            //self.domain.clear();
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            // if (e.key) {
-            //     var rowData = e.key;
+            
+            if (e.key) {
+                var rowData = e.key;
             //     this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(e.data);
             //     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
             //     self.domain.setSelectedListRow(rowData);
             //     self.changeSelectedRow();
-            //     super.setHeaderInfo(rowData, self.parentScope);
+                super.setHeaderInfo(rowData, self.parentScope);
             //     self.domain.setNcType({});
 
             //     let request = {
@@ -161,7 +162,7 @@ class SfeListController extends ShopFloorExecutionController {
             //             self.domain.setNcData(data.data);
             //             self.navigateToIdentificationTab(rowData);
             //         }});
-            // }
+            }
             
         }
         gridConfig['onRowRemoving'] = (e) => {
