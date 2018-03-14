@@ -5,13 +5,17 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import org.apache.logging.log4j.LogManager;
@@ -65,8 +69,8 @@ public class ShopFloorController {
         }
         return response;
     }
-    
-    @RequestMapping( value = "/supervisorValidate", method = RequestMethod.PUT )
+
+    @RequestMapping( value = "sf/supervisorValidate", method = RequestMethod.PUT )
     public BaseDTO supervisorValidation( @RequestBody SupervisorAuthenticateRequestDTO req ) {
         BaseDTO response = null;
         try {
@@ -80,6 +84,21 @@ public class ShopFloorController {
         return response;
     }
     
+    @RequestMapping( value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT )
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody WorkOrderSerialsRequestDTO req) {
+        AssignedSerialNumberForWorkOrderResponseDTO response = null;
+        try {
+            response = shopFloorService.getAssignedSerialNumberForWO(req);
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+    
     @RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
     public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req){
         sfePwAdminResponseDTO response = null;
@@ -92,5 +111,20 @@ public class ShopFloorController {
         }
         return response;
     }
-    
+
+    @RequestMapping( value = "sf/getInstructionData", method = RequestMethod.PUT )
+    public SFEInstructionDataResponseDTO getInstructionData ( @RequestBody SFEInstructionDataRequestDTO req ) {
+        SFEInstructionDataResponseDTO response;
+        try {
+            response = shopFloorService.getInstructionData( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SFEInstructionDataResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+
+        return response;
+    }
 }

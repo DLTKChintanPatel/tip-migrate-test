@@ -21,8 +21,10 @@ import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -103,8 +105,7 @@ public class ApprovalGroupService {
                 return response;
     }
     
-    public boolean validateLoginIdOrApprGrp(String loginId, String businessUnit, String responsibleForAppr, EnumTypes.MODULE_NAME moduleName, ValidateApprovedGrpResponseDTO response){
-        boolean isValid = false; 
+    private Set<String> getApprovalGroupsBySecurityGroup(String loginId, String businessUnit){
         List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp(loginId, businessUnit);
         List<String> allowedSecurityGroupList = new ArrayList<>();
         Set<String> allowedApprovalGroupsSet = new HashSet<>();
@@ -121,6 +122,12 @@ public class ApprovalGroupService {
                 });
             }
         }
+        return allowedApprovalGroupsSet;
+    }
+    
+    public boolean validateLoginIdOrApprGrp(String loginId, String businessUnit, String responsibleForAppr, EnumTypes.MODULE_NAME moduleName, ValidateApprovedGrpResponseDTO response){
+        boolean isValid = false; 
+        Set<String> allowedApprovalGroupsSet = this.getApprovalGroupsBySecurityGroup(loginId, businessUnit);
         if(allowedApprovalGroupsSet.contains(responsibleForAppr)) {
             /** Handles the case where the logged in user has authority to approve based on security group and approval group relations */
             response.setIsValid(true);
@@ -237,5 +244,37 @@ public class ApprovalGroupService {
 
         }
         return loginIdToNotify;
+    }
+    
+    public Map<String, Set<String>> getAllApprovalGrousByLoginId(String loginId, String businessUnit){
+        Map<String, Set<String>> approvalGrpByModule = new HashMap<>();
+        this.initEmptyApprGrpByModule(approvalGrpByModule);
+        //Get security group to approval group relation and add them into approvalGrpByModule
+        Set<String> allowedApprovalGroupsSet = this.getApprovalGroupsBySecurityGroup(loginId, businessUnit);
+        for(String approvalGrp : allowedApprovalGroupsSet){
+            approvalGrpByModule.keySet().forEach((moduleName) -> {
+                Set<String> approvalGrps = approvalGrpByModule.get(moduleName);
+                approvalGrps.add(approvalGrp);
+                approvalGrpByModule.put(moduleName, approvalGrps);
+            });
+        }
+        //Get login id to approval group relation and add them into approvalGrpByModule
+        List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelByLoginId(loginId, businessUnitService.getBusinessUnitList(businessUnit));
+        for(GApprGroupsToLoginRel approvalGrpToLoginIdRel : approvalGroupsToLoginIdRelation){
+            Set<String> approvalGrps = approvalGrpByModule.get(approvalGrpToLoginIdRel.getAppliesToModule());
+            approvalGrps.add(approvalGrpToLoginIdRel.getApprovalGroup());
+            approvalGrpByModule.put(approvalGrpToLoginIdRel.getAppliesToModule(), approvalGrps);
+        }
+        return approvalGrpByModule;
+    }
+    
+    private void initEmptyApprGrpByModule(Map<String, Set<String>> approvalGrpByModule){
+        approvalGrpByModule.put(EnumTypes.MODULE_NAME.AM.toString(), new HashSet<>());
+        approvalGrpByModule.put(EnumTypes.MODULE_NAME.CA.toString(), new HashSet<>());
+        approvalGrpByModule.put(EnumTypes.MODULE_NAME.CH.toString(), new HashSet<>());
+        approvalGrpByModule.put(EnumTypes.MODULE_NAME.DM.toString(), new HashSet<>());
+        approvalGrpByModule.put(EnumTypes.MODULE_NAME.NC.toString(), new HashSet<>());
+        approvalGrpByModule.put(EnumTypes.MODULE_NAME.SPR.toString(), new HashSet<>());
+        approvalGrpByModule.put(EnumTypes.MODULE_NAME.TM.toString(), new HashSet<>()); 
     }
 }
