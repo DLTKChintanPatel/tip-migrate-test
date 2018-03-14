@@ -5,6 +5,8 @@ const SFE = new WeakMap();
 class ShopFloorExecutionDomain {
     constructor(){
         SFE.set(this,{});
+        this.isOperationAccesible = true
+        this.currentOperationInfo = {}
 
         this.infoTI = {
             "queryType" : 'TIQuery',

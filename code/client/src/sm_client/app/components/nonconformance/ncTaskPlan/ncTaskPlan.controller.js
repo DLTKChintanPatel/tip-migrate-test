@@ -188,7 +188,7 @@ class NcTaskPlanController extends NonconformanceController {
                 $log.info('onRowClick', e);
                 e.component.selectRows(e.key, true);
 
-                
+                /*
                 if(e.isSelected && !this.isRecordViewOnly && this.lookUpUIElementById){
                     this.lookUpUIElementById[2].isReadOnly = false;
                     this.resultAttachSettings.isViewOnly = false;
