@@ -775,23 +775,20 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
             e.component.columnOption("qicCode", "allowEditing", false);
-            // let dataGrid = getGridInstance(this.qicWeightsGridContainer);
-            // dataGrid.saveEditData();
-            // dataGrid.refresh();
         }
         qualitativeGridConfig['onRowUpdating'] = (e) => {
-            $log.info('onRowUpdating', e);
-            self.qualitativeTotal(self.qicWeightsData);
-            this.isQicWeightsUpdating = true;
+            $log.info('onRowUpdating', e);            
         }
         qualitativeGridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
+            self.qualitativeTotal(self.qicWeightsData);
+            this.isQicWeightsUpdating = true;
         }
         qualitativeGridConfig['onRowRemoving'] = (e) => {
             //using direct calculation on removing instead of qualitativeTotal
-            //reason explained in comment block for "onRowInserting" AEF 3/13/2018
+            //reason explained in comment block for "onRowInserting" AEF 3/14/2018
             $log.info('onRowRemoving', e);
-            this.qiTotal -= e.data.qicWeight;
+            this.qiTotal = parseInt(this.qiTotal) - parseInt(e.data.qicWeight);
             this.isQicWeightsUpdating = true;
         } 
         qualitativeGridConfig['onRowRemoved'] = (e) => {
@@ -805,17 +802,17 @@ class SupplierCategoryController extends ComponentController {
         }
         qualitativeGridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
-            //there was a bug as followed: onRowInserted and onRowRemoved handler events were firing at awkward times
+            //there was a bug as follows: onRowInserted and onRowRemoved handler events were firing at awkward times
             //instead of ALL the time.
             //this code allows the total to be calculated properly regardless, since inserting and removing always fired.
-            //the actual "rowInserted" which is hidden in the grid will always "push" the data into qicWeightsData
-            //AEF 3/13/2018
-            this.qicWeightsData.push(e.data)
-            self.qualitativeTotal(self.qicWeightsData);
-            this.isQicWeightsUpdating = true;
-            if(this.qicWeightsData.length >=1){
-                this.qicWeightsData.pop();
+            //the actual "rowInserted" method which is part of the grid will always "push" the data into qicWeightsData.
+            //for RowRemoving. the item is not actually removed yet, so the total needs to be updated from there as well.
+            //AEF 3/14/2018
+            if(this.qiTotal == "" || this.qiTotal == null){
+                this.qiTotal = 0;
             }
+            this.qiTotal = parseInt(this.qiTotal) + parseInt(e.data.qicWeight);
+            this.isQicWeightsUpdating = true;     
         }
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -1019,7 +1016,7 @@ class SupplierCategoryController extends ComponentController {
         let riQualityTotal = parseInt(this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots));
         let ncTotal = parseInt(this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots));
         let poTotal = parseInt(this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots));
-
+/*
         if (this.setResetCategoryForSkipLot == 'true') {
             if (this.setOrResetFlag !== "set") {
                 this.warningMessage = this.vari[0].GENERAL_SET_RADIO_WARNING_MESSAGE;
@@ -1034,7 +1031,8 @@ class SupplierCategoryController extends ComponentController {
                 this.warningMessage = this.vari[0].GENERAL_SKIP_LOTS_FREQUENCY_WARNING_MESSAGE;
             }
         }
-        else if (this.srCategory == "") {
+        else */
+        if (this.srCategory == "") {
             this.warningMessage = this.vari[0].GENERAL_SR_CATEGORY_WARNING_MESSAGE;
         }
         else if (riTotal !== 100) {
@@ -1074,45 +1072,45 @@ class SupplierCategoryController extends ComponentController {
         switch(this.errorWindowDirector){
             case this.vari[0].GENERAL_SET_RADIO_WARNING_MESSAGE:
             this.warningMessage = "";
-            openTab(event, general);
+            openTab(event, 'general');
 			break;
             case this.vari[0].GENERAL_RATING_REQUIRED_WARNING_MESSAGE:
             this.warningMessage = "";
-            openTab(event, general);
+            openTab(event, 'general');
 			break;            
-            case this.vari[0].GENERAL_SR_CATEGORY_WARNING_MESSAGE:
+            case this.vari[0].GENERAL_SR_CATEGORY_WARNING_MESSAGE://
             this.warningMessage = "";
             openTab(event, 'general');
 			break;
-            case this.vari[0].RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE:
+            case this.vari[0].RECEIVING_DELIVERY_WEIGHTS_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'blendedRating');
+            openTab(event, 'receiving');
 			break;
-            case this.vari[0].RECEIVING_QUALITY_WEIGHTS_WARNING_MESSAGE:
+            case this.vari[0].RECEIVING_QUALITY_WEIGHTS_WARNING_MESSAGE://
             this.warningMessage = "";
-            openTab(event, 'blendedRating');
+            openTab(event, 'receiving');
 			break;
-            case this.vari[0].NONCONFORMANCE_WEIGHTS_WARNING_MESSAGE:
+            case this.vari[0].NONCONFORMANCE_WEIGHTS_WARNING_MESSAGE://
             this.warningMessage = "";
             openTab(event, 'nonconformance');
 			break;
-            case this.vari[0].BLENDING_RATING_DELIVERY_WARNING_MESSAGE:
+            case this.vari[0].BLENDING_RATING_DELIVERY_WARNING_MESSAGE://
             this.warningMessage = "";
             openTab(event, 'blendedRating');
 			break;
-            case this.vari[0].BLENDING_RATING_QUALITY_WARNING_MESSAGE:
+            case this.vari[0].BLENDING_RATING_QUALITY_WARNING_MESSAGE://
             this.warningMessage = "";
             openTab(event, 'blendedRating');
 			break;
-            case this.vari[0].BLENDING_RATING_OVERALL_WARNING_MESSAGE:
+            case this.vari[0].BLENDING_RATING_OVERALL_WARNING_MESSAGE://
             this.warningMessage = "";
             openTab(event, 'blendedRating');
 			break;
-            case this.vari[0].PO_DELIVERY_WEIGHTS_WARNING_MESSAGE:
+            case this.vari[0].PO_DELIVERY_WEIGHTS_WARNING_MESSAGE://
             this.warningMessage = "";
             openTab(event, 'po');
             break;
-            case this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE:
+            case this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE://
             this.warningMessage = "";
             openTab(event, 'qualitative');
             break;
