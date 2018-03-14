@@ -3,6 +3,12 @@ import $log from 'hlog';
 
 class Enums {
     constructor() {
+        /**Module Names*/
+        this.MODULE_NAME = {};
+        this.MODULE_NAME.AM = 'AM';
+        this.MODULE_NAME.NC = 'NC';
+        this.MODULE_NAME.CA = 'CA';
+        this.MODULE_NAME.DM = 'DM';
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'gridContainer';
         this.AUDIT_RESULT_GRID_GENERIC_NAME = 'auditresult';

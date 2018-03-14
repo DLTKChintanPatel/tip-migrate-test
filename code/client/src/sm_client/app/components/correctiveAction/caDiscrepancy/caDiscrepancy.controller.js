@@ -1042,18 +1042,18 @@ class caDiscrepancyController extends CorrectiveActionController {
           For accessType == "E" default permissions will apply*/
         if(this.isFromCaUIConfig == false){
             if(this.userData.restrictSupplier){
-                if( !this.userData.menuAccessMap.PSfrmCaProcess1){
-                    this.warningMessage = this.vari[0].YOU_ARE_NOT_AUTHORIZED_CA;
+                if( !this.userData.menuAccessMap.PStsDiscrepancy336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
                     this.$state.go('error', { data: this.warningMessage });
-                } else if( this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                } else if( this.userData.menuAccessMap.PStsDiscrepancy336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
             else if(!this.userData.restrictSupplier){
-                if( !this.userData.menuAccessMap.CAfrmCaProcess1){
-                    this.warningMessage = this.vari[0].YOU_ARE_NOT_AUTHORIZED_CA;
+                if( !this.userData.menuAccessMap.CAtsDiscrepancy336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
                     this.$state.go('error', { data: this.warningMessage });
-                } else if(this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                } else if(this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
@@ -1190,7 +1190,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord){
-                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 }
             }

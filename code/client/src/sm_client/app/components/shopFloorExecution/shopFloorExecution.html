@@ -31,16 +31,20 @@
     </div>
 </div>
 <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-<p>{{vm.vari[0].SEQUENCE_NUMBER}}: <span class="blue-text">{{vm.ncsn}}</span></p>            
-<p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span></p>
-<p>{{vm.vari[0].STATUS}}: <span class="blue-text">{{vm.ncStatus}}</span></p>
-<p>{{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span></p>
-<p>{{vm.vari[0].DATE_REVISED}}: <span class="blue-text">{{vm.dateModified}}</span></p>
-<p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.ncWhoResp}}</span></p>
-<p>{{vm.vari[0].SUPPLIER_NUMBER}}: <span class="blue-text">{{vm.ncSupplier}}</span></p>
-<p>{{vm.vari[0].SITE_CODE}}: <span class="blue-text">{{vm.siteCode}}</span></p>
-<p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span></p>
-<p>{{vm.vari[0].GENERATED_FROM}}: <span class="blue-text">{{vm.modLinkFrom}}</span></p>
+    <p>{{vm.vari[0].WO_NUMBER}}: <span class="blue-text">{{vm.woNumber}}</span></p>            
+    <p>{{vm.vari[0].WO_STATUS}}: <span class="blue-text">{{vm.woStatus}}</span></p>
+    <p>{{vm.vari[0].PART_NUMBER}}: <span class="blue-text">{{vm.partNumber}}</span></p>
+    <p>{{vm.vari[0].PART_NUM_DESC}}: <span class="blue-text">{{vm.partNumberDesc}}</span></p>
+    <p>{{vm.vari[0].PART_REVISION}}: <span class="blue-text">{{vm.partRevision}}</span></p>
+    <p>{{vm.vari[0].ORDER_QUANTITY}}: <span class="blue-text">{{vm.orderQty}}</span></p>
+    <p>{{vm.vari[0].ROUTE_REVISION}}: <span class="blue-text">{{vm.routeRevision}}</span></p>
+    <p>{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}: <span class="blue-text">{{vm.dateInSystem}}</span></p>
+    <p>{{vm.vari[0].DATE_RELEASED}}: <span class="blue-text">{{vm.dateReleased}}</span></p>
+    <p>{{vm.vari[0].DATE_COMPLETE_SCHED}}: <span class="blue-text">{{vm.dateCompletionScheduled}}</span></p>
+    <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
+        <label>{{vm.vari[0].WO_NOTES}}:</label>
+        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
+    </p>
 </div>
 <div class="Header-drawable-wrapper">
 <ul class="nav nav-tabs" role="tablist">

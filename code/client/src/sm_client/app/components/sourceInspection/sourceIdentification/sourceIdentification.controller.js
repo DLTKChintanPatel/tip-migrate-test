@@ -15,8 +15,10 @@ class SourceIdentificationController extends SourceInspectionController {
         this.fromState = $stateParams.fromState;
         this.internalUser = (this.userData.restrictSupplier == null? true:false);
         this.siIdentificationData = this.domain.getDomainData();
+        this.siConfigData = this.domain.getSiConfig();
+        this.siResultsData = this.domain.getDomainData();
         this.recordIsViewOnly = false;
-        this.numberOfSn = 0;
+        this.invalidInput = true;
         this.defaultReadOnly();
         this.sourceIdentificationService = sourceIdentificationService;
         this.activate();
@@ -26,6 +28,7 @@ class SourceIdentificationController extends SourceInspectionController {
         //this.sourceIdentificationGridConfig = this.listGetGridConfig();
         this.sourceIdentificationgridCanEdit = this.gridCanEdit;
         this.loadSIIdentificationData();
+        this.validateSetUp(); 
         $scope.$on('SI_RECORD_CHANGED', function(event,arg){
             self.$state.go(self.stateName, {}, {reload: self.stateName});
             self.activate();
@@ -464,7 +467,10 @@ class SourceIdentificationController extends SourceInspectionController {
             "serialPattern": this.serialPattern,
             "startingSerial": this.startSerialNum,
             "endingSerial": this.endSerialNum,
-            "quantity": this.siRecord.lotQty
+            "quantity": this.siRecord.lotQty,
+            "moduleType": "SI",
+            "checkDupPnSn":this.siConfigData.checkDupPnSn,
+            "businessUnit": this.siRecord.businessUnit
         };
 
         this.dataService.getSerialNumberRange(params).then(data =>{
@@ -484,23 +490,59 @@ class SourceIdentificationController extends SourceInspectionController {
                     case 3:
                         this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
                         break;
+                    case 4:
+                    this.invalidSerialRange = false;
+                        if(this.siConfigData.checkDupPnSn == "M"){
+                            this.invalidInput = false;
+                            this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                            angular.element('#infoMess').modal('show');
+                        }
+                        if(this.siConfigData.checkDupPnSn == "P"){
+                            this.invalidInput = true;
+                            this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                            angular.element('#warningMess').modal('show');
+                        }
+                        break;
                     default:
                         this.invalidSerialRangeMessage = data.data.message;
                 }
 
             } else {
                 this.serialsList = data.data.serialNumbers;
-                this.numberOfSn = this.serialsList.length;
+                this.invalidInput = false;
             }
         });
+    }
+
+    reinspectRecord(){
+        this.siIdentificationData.riRecord.reinspect = "T";
     }
 
     setCanInitiateRecord() {
         this.canInitiateRecord = (this.siRecord.inspStatus == 'W') && (!this.recordIsViewOnly);
     }
 
-    isDisableCompleteButton() {
-        return (this.invalidInput || (this.numberOfSn <= 0));
+    validateSetUp(){
+        let supplierDetail = this.siResultsData.supplierStatus;
+        if(supplierDetail != null){
+            let supplierStatus = supplierDetail.newStatus;
+            if((this.siConfigData.srStatusPrevent != null && this.siConfigData.srStatusPrevent == supplierStatus) || (this.siConfigData.srStatusPrevent2 != null && this.siConfigData.srStatusPrevent2 == supplierStatus) || (this.siConfigData.srStatusPrevent3 != null && this.siConfigData.srStatusPrevent3 == supplierStatus)){
+                this.notifyUser();
+            }
+        }else{
+            this.notifyUser();
+        }
+    }
+
+    notifyUser(){
+        this.errorMessage = this.vari[0].CONTACT_ADMINISTRATION;
+        if(this.siConfigData.dfltContact1 != ""){
+            this.errorMessage = this.siConfigData.dfltContact1;
+        }
+        if(this.siConfigData.dfltContact2 != ""){
+            this.errorMessage = this.errorMessage + this.siConfigData.dfltContact2;                   
+        }
+        angular.element("#warnMess").modal('show');
     }
 }
 

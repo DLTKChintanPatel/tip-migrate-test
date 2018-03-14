@@ -15,6 +15,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();      //Load default config from Grid Component
 
+        this.insertRowData = null; //saves row for reactivate
         //Todo: Add menu item access in AC
         /*Based on menu item access set following flag*/
         // if(!this.userData.menuAccessMap.SRfrmSrPCodeStatus){
@@ -27,6 +28,12 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         //     this.gridCanEdit = false;
         // }
         this.gridCanEdit = true;
+        let self = this;
+        if (!this.vari) {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+            });
+        }
         this.loadQICCodeList();
     }
 
@@ -113,7 +120,8 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
             }
             if(e.data.qicCode && e.data.qicDesc){
                 let defer = $.Deferred();
-                this.insertRow(e.data, defer);
+                this.insertRowData = e;
+                this.insertRow(e.data, defer, e);
                 e.cancel = defer.promise();
             }else{
                 if(!e.data.qicCode){
@@ -195,7 +203,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         });;
     }
    
-    insertRow(row, defer){
+    insertRow(row, defer, e){
         let params = {
             code : row.qicCode,
             description : row.qicDesc,
@@ -204,15 +212,42 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         }
         this.qualitativeIndicatorService.createQICCode(params).then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {  
-                    this.warningMessage = data.message;
-                    defer.reject(this.warningMessage);  
+                if (data.message) {
+                    if(data.message == "INACTIVE_QUALITY_INDICATOR_CODE_ACCESSED"){
+                        $log.info('inactive code message');
+                        angular.element('#confirmMess').modal('show');
+                        defer.reject("Attempting to reactivate");
+                        e.cancel=true;
+                    }
+                    else{  
+                        this.warningMessage = data.message;
+                        defer.reject(this.warningMessage);  
+                    }
                 }else{
                     defer.resolve();
                 }
         });;
     }
-   
+
+    reactivate(){
+        $log.info('reactivate QICCode');
+        let params ={
+            code : this.insertRowData.data.qicCode,
+            description : this.insertRowData.data.qicDesc,
+            loginId : this.userData.loginId,
+            businessUnit : this.userData.businessUnit
+        }
+        this.qualitativeIndicatorService.reactivateQICCode(params).then(data =>{
+            this.insertRowData.data.qicDesc = data.srQICCodes.qicDesc;
+            $log.info('Received: ', data);
+            this.qICCodesListGridData.splice(this.qICCodesListGridData.length-1, 0, this.insertRowData.data);
+            getGridInstance(this.gridContainer).refresh();
+        });
+    }
+    refreshPage(){
+        $log.info('reactivate cancelled');
+        getGridInstance(this.gridContainer).refresh();
+    }
 }
 
 export default QualitativeIndicatorController;

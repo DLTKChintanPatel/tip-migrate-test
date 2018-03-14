@@ -7,8 +7,50 @@ class ShopFloorExecutionDomain {
         SFE.set(this,{});
         this.isOperationAccesible = true
         this.currentOperationInfo = {}
+
+        this.infoTI = {
+            "queryType" : 'TIQuery',
+            "query" : 'getSFETraceableItemList',
+            "recordIndex" : 0,
+            "gridController" : "sfeListGridContainerTI",
+            "gridConfig" : {},
+            "gridData" : [],
+            "gridContainer": 'gridContainerTI'
+        }
+    
+        this.infoWO = {
+            "queryType" : 'WOQuery',
+            "query" : 'getSFEWorkOrderList',
+            "recordIndex" : 0,
+            "gridController" : "sfeListGridContainerWO",
+            "gridConfig" : {},
+            "gridData" : [],
+            "gridContainer": 'gridContainerWO'
+        }
+
+        this.current = this.infoWO;
+        this.sfePwAdmin = {};
     }
 
+    getQueryType() {
+        return this.current.queryType;
+    }
+
+    setQueryType(qt) {
+        if ( qt == "WOQuery" ) {
+            this.current = this.infoWO;
+        } else {
+            this.current = this.infoTI;
+        }
+    }
+
+    setSfePwadmin(pwadmin){
+        this.sfePwAdmin = pwadmin;
+    }
+
+    getSfePwadmin(){
+        return this.sfePwAdmin;
+    }
 
     static factory () {
         return new ShopFloorExecutionDomain();

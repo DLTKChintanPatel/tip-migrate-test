@@ -15,6 +15,9 @@ class SupplierTypeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();     //Load default config from Grid Component
+
+        this.insertRowData = null; //saves row data for reactivate.
+
         /*Based on menu item access set following flag*/
         if(!this.userData.menuAccessMap.SRfrmSrVendorType467){
             this.gridCanEdit = false;
@@ -113,7 +116,8 @@ class SupplierTypeController extends CodeMaintenanceController {
             }
             if(e.data.vendorType && e.data.vendorTypeDesc){
                 let defer = $.Deferred();
-                this.insertRow(e.data, defer);
+                this.insertRowData = e;
+                this.insertRow(e.data, defer, e);
                 e.cancel = defer.promise();
             }else{
                 if(!e.data.vendorType){
@@ -195,7 +199,7 @@ class SupplierTypeController extends CodeMaintenanceController {
         });;
     }
 
-    insertRow(row, defer){
+    insertRow(row, defer, e){
         let params = {
             code : row.vendorType,
             description : row.vendorTypeDesc,
@@ -204,15 +208,40 @@ class SupplierTypeController extends CodeMaintenanceController {
         }
         this.supplierTypeService.createSupplierType(params).then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {  
-                    this.warningMessage = data.message;
-                    defer.reject(this.warningMessage);  
+                if (data.message) {
+                    if(data.message == "INACTIVE_SUPPLIER_TYPE_ACCESSED"){                        
+                        $log.info('inactive supplier type message');
+                        angular.element('#confirmMess').modal('show');
+                        defer.reject("Attempting to Reactivate");
+                        e.cancel=true;                        
+                    }
+                    else{
+                        this.warningMessage = data.message;
+                        defer.reject(this.warningMessage);  
+                    }
                 }else{
                     defer.resolve();
                 }
         });;
     }
-   
+    reactivate(){
+        $log.info('reactivating Supplier Type');
+        let params = {
+            code : this.insertRowData.data.vendorType,
+            description : this.insertRowData.data.vendorTypeDesc,
+            loginId : this.userData.loginId,
+            businessUnit : this.userData.businessUnit
+        }     
+        this.supplierTypeService.reactivateSupplierType(params).then(data =>{            
+            this.insertRowData.data.vendorTypeDesc = data.srVendorType.vendorTypeDesc;
+            $log.info('Received: ', data);
+            this.supplierTypeListGridData.splice(this.supplierTypeListGridData.length-1, 0, this.insertRowData.data);
+            getGridInstance(this.gridContainer).refresh();
+        });        
+    }
+    refreshPage(){
+        getGridInstance(this.gridContainer).refresh();
+    }
 }
 
 export default SupplierTypeController;

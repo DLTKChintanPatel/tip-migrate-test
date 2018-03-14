@@ -715,6 +715,17 @@ class ComponentController {
         return false
     }
 
+    /** Return true when current loginId matches with assignedTo loginId or valid member of assigned to approval group*/
+    isSameLoginIdOrValidApprGrpMember(loginId, approvalGrpOrLoginId, moduleName){
+        //See if current loginId is same as approvalGrpLoginId
+        if(loginId == approvalGrpOrLoginId){
+            return true;
+        }else{
+            let isValid = this.userData.approvalGroups[moduleName].includes(approvalGrpOrLoginId);
+            return isValid;
+        }
+    }
+
 }
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;

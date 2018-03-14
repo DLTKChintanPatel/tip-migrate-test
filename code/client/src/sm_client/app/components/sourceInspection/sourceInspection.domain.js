@@ -19,7 +19,7 @@ class SourceInspectionDomain {
         this.psPwadmin = {};
         this.ncType = {};
         this.currentSiRecordIndex = 0;
-        this.ncSerailMasterList = {}
+        this.ncSerailMasterList = {};
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
@@ -44,7 +44,7 @@ class SourceInspectionDomain {
         AP.set(this, {});
         this.setNcData({});
         this.ncType = {};
-        this.ncSerailMasterList = {}
+        this.ncSerailMasterList = {};
         this.isNcNonTraceble = false;
         this.isNcLotControlled = false;
         this.isNcSerialized = false;

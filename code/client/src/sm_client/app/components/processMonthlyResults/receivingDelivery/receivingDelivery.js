@@ -22,7 +22,17 @@ let receivingDelivery = angular.module('receivingDelivery', [
         $stateProvider
             .state('app.processmonthlyresults.receivingdelivery', {
                 url: '/receivingdelivery',
-                template: '<receivingdelivery></receivingdelivery>'
+                template: '<receivingdelivery></receivingdelivery>',
+                params: { 
+                    ratingBySupplier: null,
+                    ratingByPartNumber: null,
+                    ratingByCommodityCode: null,
+                    supplier: null,
+                    ratingMonth: null,
+                    ratingYear: null,
+                    businessUnit: null,
+                    doNotCalculateRating: null
+                }
             });
     })
 .directive('receivingdelivery', receivingDeliveryComponent)

@@ -22,14 +22,14 @@ class ncApprovalsService {
         return this.dataService.sortNcApprovals(request).then(result => result.data);
     }
 
-    markNotApplicable(param){
+    createOrUpdateNcApproval(param){
         return this.dataService.createOrUpdateNcApproval(param).then(result => result.data);
     }
 
     validateApprovedGrp(param){
         return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
-	
+
 	processToNextNcStatus(request){
         return this.dataService.processToNextNcStatus(request).then(result => result.data);
     }
@@ -48,27 +48,27 @@ class ncApprovalsService {
 
     getApprovalsGridColumns(lang){
         let columns = [
-           {            
+           {
                alignment: 'center',
                dataField: 'revision',
                caption: lang.REVISION
            },
-           {            
+           {
                 alignment: 'center',
                 dataField: 'presp',
                 caption: lang.RESPONSIBLE_APPRO
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'datetimeAppr',
                 caption: lang.DATE_TIME_APPRO
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'approvedby',
                 caption: lang.APPROVED_BY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'na',
                 caption: lang.N_A,
@@ -82,7 +82,7 @@ class ncApprovalsService {
                     this.defaultSetCellValue(rowData, newValue);
                 }
                 },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'markNoNaAppr',
                 caption: lang.N_A_NOT_ALLOWED,
@@ -95,7 +95,7 @@ class ncApprovalsService {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue);
                 }
-            },      
+            },
             {
                 alignment: 'center',
                 dataField: 'asmntOrder',

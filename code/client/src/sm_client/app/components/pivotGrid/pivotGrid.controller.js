@@ -1,0 +1,74 @@
+'use strict';
+import $log from 'hlog';
+
+class PivotGridController{
+	constructor($stateParams, $state, $q,$scope){
+        this.name = 'pivotGrid';
+        this.pivotGridDefaultConfig = null;
+        this.pivotgridchartcontainer;
+        this.pivotgridcontainer;
+    }
+
+    getPivotGridDefaultConfig(){
+
+        var self = this;
+        this.pivotGridDefaultConfig = {
+            gridConfig: {
+                allowSortingBySummary: true,
+                allowFiltering: true,
+                showBorders: true,
+                showColumnGrandTotals: false,
+                showRowGrandTotals: false,
+                showRowTotals: false,
+                showColumnTotals: false,
+                fieldChooser: {
+                    enabled: true,
+                    height: 400
+                }, 
+            },
+            chartConfig:{
+                commonSeriesSettings: {
+                    type: "bar",
+                },
+                tooltip: {
+                    enabled: true,
+                },
+                size: {
+                    height: 320
+                },
+                adaptiveLayout: {
+                    width: 450
+                },
+                legend: {
+                    position: 'inside',
+                    horizontalAlignment: 'left',
+                    border: { visible: true }
+                },
+                title:"",
+            } 
+
+        }
+
+        var chartInstance = $("#pivotgridchartcontainer").dxChart("instance");
+        var pivotGridInstance = $("#pivotgridcontainer").dxPivotGrid("instance");
+        pivotGridInstance.bindChart(chartInstance);
+
+        return this.pivotGridDefaultConfig;
+    }
+
+}
+
+export function bindChart(thisGrid, pageScope, pivotConfig) {
+
+    //var pivotGrid = thisGrid.component; 
+    var test = {
+        aa: {
+            onInitialized: function (e) {
+                console.log("here");   
+            }
+        }
+    }
+
+}
+
+export default PivotGridController;

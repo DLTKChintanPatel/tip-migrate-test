@@ -86,32 +86,41 @@ class ProcessMonthlyResultsController extends ComponentController {
             });
     }
 
-    clickCalculate() {
-        if (this.validateRequestData()) {
+    clickCalculate(paramasFromRatingHistoryTab) {
+        if (this.validateRequestData(paramasFromRatingHistoryTab)) {
             this.fromDate = this.ratingMonth.toString() + "/1/" + this.ratingYear.toString();
             let tmpMonth = this.ratingMonth + 1;
             let tmpYear = this.ratingYear + 1;
             this.toDate = tmpMonth.toString() + "/1/" + tmpYear.toString();
             let userData = this.dataService.getUser().getUserData();
-            let params = {
-                businessUnit: userData.businessUnit,
-                ratingBySupplier: this.resultType == "bySupplier",
-                ratingByPartNumber: this.resultType == "byPartNumber",
-                ratingByCommodityCode: this.resultType == "byCommodityCode",
-                supplier: this.supplier,
-                siteCode: this.siteCode,
-                partNumber: this.partNumber,
-                commodityCode: this.commodityCode,
-                printGroup: this.distributionGroup,
-                ratingMonth: this.ratingMonth,
-                ratingYear: this.ratingYear,
-                fromDate: this.fromDate,
-                toDate: this.toDate,
-                processType: "UI",
-                debugMode: false//boolean
+            let params = {};
+            if(paramasFromRatingHistoryTab){
+                params = paramasFromRatingHistoryTab;
+                params.processType = "UI";
+                params.debugMode = false;
+            }else{
+                params = {
+                    businessUnit: userData.businessUnit,
+                    ratingBySupplier: this.resultType == "bySupplier",
+                    ratingByPartNumber: this.resultType == "byPartNumber",
+                    ratingByCommodityCode: this.resultType == "byCommodityCode",
+                    supplier: this.supplier,
+                    siteCode: this.siteCode,
+                    partNumber: this.partNumber,
+                    commodityCode: this.commodityCode,
+                    printGroup: this.distributionGroup,
+                    ratingMonth: this.ratingMonth,
+                    ratingYear: this.ratingYear,
+                    fromDate: this.fromDate,
+                    toDate: this.toDate,
+                    processType: "UI",
+                    debugMode: false//boolean
+                }
             }
-            this.processmonthlyresultsservice.getProcessMonthlyResultsData(params)
+            
+            this.dataService.getProcessMonthlyResultsData(params)
                 .then(data => {
+                    data = data.data;
                     $log.info('Received: ', data);
                     let message = data.message;
 
@@ -151,15 +160,17 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.month6Matrix.summary = data.spRatingResult.blendMonth6Summary;
                         this.domain.month12Matrix = data.spRatingResult.blendMonth12Matrix;
                         this.domain.month12Matrix.summary = data.spRatingResult.blendMonth12Summary;
-                        
                     }
 
                 });
         }
     }
 
-    validateRequestData() {
+    validateRequestData(fromRatingHistory) {
         let isValid = true;
+        if(fromRatingHistory){
+            return isValid;
+        }
         if (!this.yearValidation()) {
             isValid = isValid ? false : isValid;
             angular.element('#warningMess').modal('show');
@@ -273,6 +284,28 @@ class ProcessMonthlyResultsController extends ComponentController {
 
     validateSupplierAndGetSiteCodes(){
         $log.info("validateSupplierAndGetSiteCodes");
+    }
+
+    
+    applyMenuItemAccess(childScope) {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if(this.userData.restrictSupplier){
+            if( !this.userData.menuAccessMap.PSfrmCalcRating3){
+                this.warningMessage = "Not authorized";
+                this.$state.go('error', { data: this.warningMessage });
+            } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCalcRating3.accessType == "V"){
+                childScope.isRecordViewOnly = true;
+            }
+        }
+        else if(!this.userData.restrictSupplier){
+            if( !this.userData.menuAccessMap.SRfrmCalcRating3){
+                this.warningMessage = "Not authorized";
+                this.$state.go('error', { data: this.warningMessage });
+            } else if(this.userData.menuAccessMap.SRfrmCalcRating3.accessType == "V"){
+                childScope.isRecordViewOnly = true;
+            }
+        }
     }
 }
 

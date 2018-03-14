@@ -14,6 +14,8 @@ class CapabilityCodeController extends CodeMaintenanceController {
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();
 
+        this.insertRowData = null; //saves row data for reactivate.
+
         /*Based on menu item access set following flag*/
         if(!this.userData.menuAccessMap.SRfrmSrPCodeStatus467){
             this.gridCanEdit = false;
@@ -23,6 +25,12 @@ class CapabilityCodeController extends CodeMaintenanceController {
             this.gridCanEdit = true;
         } else if(this.userData.menuAccessMap.SRfrmSrPCodeStatus467.accessType == "V"){
             this.gridCanEdit = false;
+        }
+        let self = this;
+        if (!this.vari) {
+            $scope.$on('LANGUAGE_READY', function (event, arg) {
+                self.vari = self.dataService.returnLanguage();
+            });
         }
 
         this.loadCapabilityList();
@@ -110,14 +118,15 @@ class CapabilityCodeController extends CodeMaintenanceController {
             }
             if(e.data.statusCode && e.data.statusDesc){
                 let defer = $.Deferred();
-                this.insertRow(e.data, defer);
+                this.insertRowData = e;
+                this.insertRow(e.data, defer, e);
                 e.cancel = defer.promise();
             }else{
                 if(!e.data.statusCode){
                     this.warningMessage = 'Capability code cannot be left blank.';
                 }else{
-                    this.warningMessage = 'Description cannot be left blank.';
-                }
+                    this.warningMessage = 'Description cannot be left blank.';                    
+                }                
                 angular.element('#warningMess').modal('show'); 
                 e.cancel = true;
             }
@@ -192,7 +201,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
         });;
     }
 
-    insertRow(row, defer){
+    insertRow(row, defer, e){
         let params = {
             code : row.statusCode,
             description : row.statusDesc,
@@ -201,15 +210,42 @@ class CapabilityCodeController extends CodeMaintenanceController {
         }
         this.capabilityCodeService.createCapability(params).then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {  
-                    this.warningMessage = data.message;
-                    defer.reject(this.warningMessage);  
+                if (data.message) {
+                    if(data.message == "INACTIVE_CAPABILITY_CODE_ACCESSED"){                        
+                        $log.info('inactive code message');
+                        angular.element('#confirmMess').modal('show');
+                        defer.reject("Attempting to Reactivate");
+                        e.cancel=true;                        
+                    }
+                    else{
+                        this.warningMessage = data.message;
+                        defer.reject(this.warningMessage);  
+                    }
                 }else{
                     defer.resolve();
                 }
-        });;
+        });
     }
 
+    reactivate(){
+        $log.info('reactivating Ccode');
+        let params = {
+            code : this.insertRowData.data.statusCode,
+            description : this.insertRowData.data.statusDesc,
+            loginId : this.userData.loginId,
+            businessUnit : this.userData.businessUnit
+        }        
+        this.capabilityCodeService.reactivateCapability(params).then(data =>{            
+            this.insertRowData.data.statusDesc = data.srpCodeStatus.statusDesc;
+            $log.info('Received: ', data);
+            this.capabilityListGridData.splice(this.capabilityListGridData.length-1, 0, this.insertRowData.data);
+            getGridInstance(this.gridContainer).refresh();
+        });        
+    }
+    refreshPage(){
+        $log.info('reactivate cancelled');
+        getGridInstance(this.gridContainer).refresh();
+    }
 }
 
 export default CapabilityCodeController;

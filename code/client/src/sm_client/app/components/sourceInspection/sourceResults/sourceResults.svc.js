@@ -474,13 +474,11 @@ class sourceResultsService {
             "poNumber": params.poNumber,
             "poLine": params.lineNumber,
             "partNumber": params.partNumber,
-            //"partRevision": params.partRevision,
             "manufacturer": params.manufacturer,
             "inspStatus": params.inspStatus,
             "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
             "securityGroups": userData.securityGroups,
             "lockRecord": lockRecord
-            //"serials":  ["AK2001","AK2002"] //TODO Need to update
             
         }
         

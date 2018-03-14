@@ -23,6 +23,10 @@ class CapabilityCodeService
         return this.dataService.deleteCapability(request).then(result => result.data);
     }
 
+    reactivateCapability(request){
+        return this.dataService.reactivateCapability(request).then(result => result.data);
+    }
+
     getCapabilityCodeGridColumns() {
         let columns = [
             {

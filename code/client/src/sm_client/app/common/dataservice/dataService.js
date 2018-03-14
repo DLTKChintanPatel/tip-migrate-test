@@ -5,7 +5,6 @@ const HTTP = new WeakMap();
 const Q = new WeakMap();
 const USER = new WeakMap();
 
-
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
 import WoListRequestDto from './dataTransferObject/woListRequestDto';
 import WorkOrderSerialsRequestDTO from './dataTransferObject/workOrderSerialsRequestDTO';
@@ -107,10 +106,10 @@ class DataService {
 
     updateLanguagePreferanceToDB(language){
 
-        this.MRU.language = language
+        this.MRU.language = language;
         let lang= {
             "language" : language
-        }
+        };
         let requestObj = {loginId:this.getUser().getUserData().loginId,language: JSON.stringify(lang)};
         return this.doPut('updateLanguagePreferance',requestObj);
     }
@@ -151,7 +150,7 @@ class DataService {
             if(this.MRU.workorder.length < 8)
             {
                 if(!(this.MRU.workorder.includes(mruInfo)) && mruInfo){
-                    this.MRU.workorder.unshift(mruInfo)
+                    this.MRU.workorder.unshift(mruInfo);
                 }
 
             }
@@ -684,14 +683,8 @@ class DataService {
     //public @ResponseBody List<PortalNonconformanceResponseDTO> getPortalNonconformances(@RequestBody PortalRequestDTO req){
     nonconformancePortalNonconformances() {
         throw 'notimplemented';
-        const request = this.dto();
-        return this.doPut('url', request);
-    }
-
-    //@RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
-    //public @ResponseBody List<NcTypeResponseDTO> getAvailableNcTypes(@RequestBody NcTypeRequestDTO request) {
-    getAvailableNcTypes(request) {
-        return this.doPut('Nonconformances/getAvailableNcTypes', request);
+        //const request = this.dto();
+        //return this.doPut('url', request);
     }
 
     //@RequestMapping(value = "/Nonconformances/getAvailableNcTypes", method = RequestMethod.PUT)
@@ -1093,6 +1086,14 @@ class DataService {
          return this.doPut('uiLayout/saveLayout', params);
     }
 
+    saveUserPref(params){
+        return this.doPut('web/setUserPreferences', params);
+    }
+
+    getUserPref(params){
+        return this.doPut('web/getUserPreferences', params);
+    }
+
     // Audit Management server calls
     // TODO Remove this call
     getAuditList(params){
@@ -1315,6 +1316,10 @@ class DataService {
         return this.doPut('configuration/capability/delete', params);
     }
 
+    reactivateCapability(params){
+        return this.doPut('configuration/capability/reactivate', params);
+    }
+
     getSupplierType(params){
         return this.doPut('configuration/supplierType/list', params);
     }
@@ -1329,6 +1334,10 @@ class DataService {
 
     updateSupplierType(params){
         return this.doPut('configuration/supplierType/update', params);
+    }   
+
+    reactivateSupplierType(params){
+        return this.doPut('configuration/supplierType/reactivate', params);
     }
 
     deleteSupplierType(params){
@@ -1347,6 +1356,10 @@ class DataService {
         return this.doPut('configuration/surveyApproval/update', params);
     }
 
+    reactivateSurveyApprovalClass(params){
+        return this.doPut('configuration/surveyApproval/reactivate', params);
+    }
+
     deleteSurveyApprovalClass(params){
         return this.doPut('configuration/surveyApproval/delete', params);
     }
@@ -1363,6 +1376,10 @@ class DataService {
         return this.doPut('configuration/qicCodes/update', params);
     }
 
+    reactivateQICCode(params){
+        return this.doPut('configuration/qicCodes/reactivate', params);
+    }
+
     deleteQICCodes(params){
         return this.doPut('configuration/qicCodes/delete', params);
     }
@@ -1377,6 +1394,10 @@ class DataService {
 
     updateSupplierStatus(params){
         return this.doPut('configuration/supplierStatus/update', params);
+    }
+
+    reactivateSupplierStatus(params){
+        return this.doPut('configuration/supplierStatus/reactivate', params);
     }
 
     deleteSupplierStatus(params){
@@ -1609,11 +1630,7 @@ class DataService {
         return this.doPut('validatePn',params);
     }
 
-	saveCaDiscrepancy(params) {
-        return this.doPut('ca/saveDiscrepancy', params);
-    }
-
-    getDefectCodesBasedOnProcCodeForNc(params){
+	getDefectCodesBasedOnProcCodeForNc(params){
         return this.doPut('nc/getDefectCodesFromProcessCode', params);
     }
 
@@ -2043,9 +2060,6 @@ class DataService {
         return this.doPut('sm/getQualitativeAnanlysisData', params);
     }
 
-    saveQualitativeAnanlysisData(params){
-        return this.doPut('sm/updateSrQICRanks', params);
-    }
     getCompanyDisplayName(){
         //TODO call server to get client companies name
         //return this.doPut('/getClientCompanyName');
@@ -2215,11 +2229,6 @@ class DataService {
         return this.doPut("dashboard/assignChartToDashboard", params);
     }
 
-
-    addChartToDashboard(params) {
-        return this.doPut("dashboard/addChartToDashboard", params);
-    }
-
     refreshChart(params) {
         return this.doPut("dashboard/refreshChart", params);
     }
@@ -2234,10 +2243,6 @@ class DataService {
 
     getAllChartsForUserType(params) {
         return this.doPut("dashboard/getCharts", params);
-    }
-
-    removeChartFromDashboard(params) {
-        return this.doPut("dashboard/removeChartFromDashboard", params);
     }
 
     getAllCharts(params) {
@@ -2304,27 +2309,37 @@ class DataService {
         return this.doPut('si/pwAdmin', params);
     }
 
-    //SFE Operations
-    getOperationsList(params){
-        return this.doPut('getWorkOrderOperationsList', params);
-    }
-
-    validateUserSkillLevelForOperation(params){
-        return this.doPut('validateUserSkillLevelForOperation', params);
-    }
-
-    supervisorAuthenticate(params){
-        return this.doPut('supervisorValidate', params);
-    }
-
-    getAssignedSerialNumbersForWorkOrder(params){
-        return this.doPut('getAssignedSerialNumbersForWO', params);
+    getSFEPwAdmin(params){
+        return this.doPut('sf/pwAdmin', params);
     }
 
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
     }
+
+    // SFE services
+    getSFEWorkOrderList(params) {
+        return this.doPut('sf/getWorkOrderList', params);
+    }
+
+    getSFETraceableItemList(params) {
+        return this.doPut('sf/getTraceableItemList', params);
+    }
+
+    getSFEInstructionData(params) {
+        return this.doPut('sf/getInstructionData',params);
+    }
+
+    // SF Query Services
+    getSFQuerySetup() {
+        return this.doPut('sfquery/getSetup');
+    }
+
+    getSFSavedQueries() {
+        return this.doPut('sfquery/getSavedQueries');
+}
+
 }
 
 DataService.factory.$inject = ['$q', '$http', 'restService'];

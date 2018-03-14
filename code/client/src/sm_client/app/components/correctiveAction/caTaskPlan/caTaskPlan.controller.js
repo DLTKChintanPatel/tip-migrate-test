@@ -160,9 +160,6 @@ class CaTaskPlanController extends CorrectiveActionController {
                     if (e.data.daysRequired && (e.data.daysRequired > 0) && (e.column.dataField == 'dateActionDue')) {
                         e.cancel = true;
                     }
-                    if (e.data.dateActionDue && (e.column.dataField == 'daysRequired')) {
-                        e.cancel = true;
-                    }
                 }
                 // if(this.caPwadmin.allowTaskPlanSequence === "F"){
                 //     e.component.columnOption("taskSequence", "allowEditing", false);
@@ -196,7 +193,8 @@ class CaTaskPlanController extends CorrectiveActionController {
             }
             gridConfig['onRowUpdating'] = (e) =>{
                 $log.info('onRowUpdating', e);
-                e.cancel = true;
+                let d = $.Deferred();
+                e.cancel = d.promise();
                 if((e.oldData.assignTo != e.newData.assignTo) && e.newData.assignTo){
                     let params = {
                         loginId: e.newData.assignTo,
@@ -207,19 +205,19 @@ class CaTaskPlanController extends CorrectiveActionController {
                             if(data.message.includes("INVALID")){
                                 e.component.cancelEditData();
                                 this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
-                                angular.element('#warningMess').modal('show'); 
+                                angular.element('#warningMess').modal('show');
                             }
+                            d.reject();
                         }else{
-                            e.cancel = false;
-                            e.key.assignTo = e.newData.assignTo;
+                            e.key.assignTo = e.newData.assignTo;                            
+                            d.resolve();
                         }
                         
                     })
                 }
                 else{
-                    e.cancel = false;
+                    d.resolve();
                 }
-                
             }
 
             gridConfig['hoverStateEnabled'] = true;
@@ -269,8 +267,11 @@ class CaTaskPlanController extends CorrectiveActionController {
         }
 
         saveAndNavBack() {
-            this.saveTaskPlans().then(data => {
-                this.changeStateOnSaveOrCancel();
+            let dataGrid = getGridInstance(this.caTaskPlanGridContainer); 
+            dataGrid.saveEditData().then(data=> {
+                this.saveTaskPlans().then(data => {
+                    this.changeStateOnSaveOrCancel();
+                })
             })
         }
         
@@ -372,7 +373,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
         clickComplete() {
             let row = this.getSelectedRow();
-            if(row && row.assignTo == this.userData.loginId){
+            if(row && this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.assignTo, this.enums.MODULE_NAME.CA)){
                 row.isTaskCompleting = !row.dateVerified? true : false;
                 row.isTaskReopening = row.dateVerified? true : false;
                 this.saveTaskPlans();

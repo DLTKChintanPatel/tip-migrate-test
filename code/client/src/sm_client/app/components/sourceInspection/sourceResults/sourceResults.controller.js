@@ -12,18 +12,10 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
 class SourceResultsController extends SourceInspectionController {
     constructor(sourceResultsService, dataService, $state, sourceinspectiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sourceResults', dataService, sourceinspectiondomain, sourceResultsService, $state, $stateParams, $q, $scope, $timeout, $location);
-        this.state = $state;
-        this.stateName = $state.current.name;
+        this.stateName = this.state.current.name;
         self = this;
         this.sourceResultsService = sourceResultsService;
-        this.fromState = this.$state.previousState.url;
-        if(this.fromState == "/ncdiscrepancy"){
-            this.siRecord = sourceinspectiondomain.siCritData.riRecord;
-            this.getSIRecords();
-        }
-
-        this.userData = super.getUser().getUserData();
-        this.siResultsData = this.domain.getDomainData();
+        this.fromState = this.state.previousState.url;
         this.instructions = "";
         this.parentScope = $scope.$parent.$parent.vm;
         this.defaultContacts = [];
@@ -70,28 +62,29 @@ class SourceResultsController extends SourceInspectionController {
             viewingDoc: false
         };
 
-        // this.standardRemarkAttachSettings = {
-        //     isViewOnly: true,
-        //     moduleType: "G",
-        //     canInsertAttachment: false,
-        //     maxAttachmentSize: 0,
-        //     allowProprietary: false,
-        //     canShowProprietary: false,
-        //     businessUnit: "",
-        //     attachmentGrp: 0,
-        //     viewingDoc: false
-        // };
+        this.ncAttachSettings = {
+            isViewOnly: true,
+            moduleType: "NC",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
         this.sourceResultsService = sourceResultsService;
         this.dataService = dataService;
         this.defectCodes = [];
         this.operationStatus = [];
-
         this.isSerialized = super.getUser().getIsSerialized();
         this.recordIsViewOnly = false;
         this.recordIsLocked = false;
         this.gridCols = null;
         this.gridCanEdit = null;
         this.sourceResultsGridConfig = this.listGridConfig();
+        this.siResultsData = this.domain.getDomainData();
+        this.siConfigData = this.domain.getSiConfig();
         $log.info('GridConfiguration: ' + this.listGridConfig);
 
         if (this.vari) {
@@ -106,7 +99,6 @@ class SourceResultsController extends SourceInspectionController {
         }
 
         this.gridLayout = null;
-
         this.siCriteriaDTO = null;
         this.entryStateParameters = null;
         this.data = null;
@@ -121,7 +113,7 @@ class SourceResultsController extends SourceInspectionController {
     //     this.isCollapsed = true;  //Insert Criteria insert instructions box. 
 
         this.location = $location;
-        this.fromState = $stateParams.fromState;
+        //this.fromState = $stateParams.fromState;
 
 
         this.measurePassQty = 0;
@@ -129,11 +121,8 @@ class SourceResultsController extends SourceInspectionController {
         this.sourceResultsGridContainer = 'sourceResultsGridContainer';
 
         this.sourceResultsgridCanEdit = true;
-        this.data = this.domain.getResultData();
         this.sourceinspectiondomain = sourceinspectiondomain;
-        this.loadSICriteriaGrid();
         this.data = null;
-
     //     this.StopNav = false;
          this.criteriaErrorModalAllowsUserToContinue = false;
     //     this.selectedCritCodeDesc = '';
@@ -204,8 +193,13 @@ class SourceResultsController extends SourceInspectionController {
             self.$state.go(self.stateName, {}, {reload: self.stateName});
             self.activate();
          });
-
-        this.activate();
+        if(this.fromState == "/ncdiscrepancy"){
+            this.siRecord = sourceinspectiondomain.siCritData.riRecord;
+            this.getSIRecords();
+        }else{
+            this.loadSICriteriaGrid(); 
+            this.activate();
+        }
     }
 
     cleanup(eventType) {
@@ -289,6 +283,27 @@ class SourceResultsController extends SourceInspectionController {
         // }            
     }
 
+    ncDiscrepancyAttachments(attachmentGrp) {
+        $log.info('ncDiscrepancyAttachments');
+
+        let rows = gridGetSelectedRowsDataAll(this.sourceResultsGridContainer);
+
+        let updatedRow = rows[0];
+
+        updatedRow.ncDiscrepancyAttachmentGrp = attachmentGrp;
+
+        this.saveRow(updatedRow, true);
+
+        //Update all other rows for this criteria in memory.  No need to update the database. 
+        let critList = this.siCriteriaDTO.filter(c => {
+            return (c.critCode === updatedRow.critCode) && (c.critSN === updatedRow.critSN) && (c.critType === updatedRow.critType);
+        });
+        critList.forEach(row => {
+            row.ncDiscrepancyAttachmentGrp = attachmentGrp;
+        });
+        // }            
+    }
+
     activate() {
         super.activate();
         //Do we need to check on three parms for this.
@@ -300,10 +315,12 @@ class SourceResultsController extends SourceInspectionController {
             this.setupAttachBars(this.instructionAttachSettings);
             this.setupAttachBars(this.resultAttachSettings);
             this.setupAttachBars(this.standardTextAttachSettings);
+            this.setupAttachBars(this.ncAttachSettings);
             //this.setupAttachBars(this.standardRemarkAttachSettings);
 
             this.getGridAndData();
-            this.applyMenuItemAccess(); 
+            this.applyMenuItemAccess();
+            this.validateSetUp(); 
             this.lockInspection();
             //this.getStandardRemarkGridAndData();
             // this.getCommonCriteriaLookup();
@@ -312,7 +329,8 @@ class SourceResultsController extends SourceInspectionController {
       //  }
     }
 
-    saveButtonClick() {
+    saveButtonClick() {   
+        this.appendResultAttachments();
         if (!this.recordIsViewOnly) {
             console.log($("#resultsMemo").val());
             this.saveInspection().then(result => {
@@ -1957,6 +1975,8 @@ class SourceResultsController extends SourceInspectionController {
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
+        this.userData = super.getUser().getUserData();
+        this.data = this.domain.getResultData();
     }
 
     getGridAndData() {
@@ -2219,6 +2239,32 @@ class SourceResultsController extends SourceInspectionController {
         }
     }
 
+    validateSetUp(){
+        let supplierDetail = this.siResultsData.supplierStatus;
+        if(supplierDetail != null){
+            let supplierStatus = supplierDetail.newStatus;
+            if((this.siConfigData.srStatusPrevent != null && this.siConfigData.srStatusPrevent == supplierStatus) || (this.siConfigData.srStatusPrevent2 != null && this.siConfigData.srStatusPrevent2 == supplierStatus) || (this.siConfigData.srStatusPrevent3 != null && this.siConfigData.srStatusPrevent3 == supplierStatus)){
+                this.notifyUser();
+            }
+        }else{
+            this.notifyUser();
+        }
+
+    }
+
+    notifyUser(){
+        this.errorMessage = this.vari[0].CONTACT_ADMINISTRATION;
+        if(this.siConfigData.dfltContact1 != ""){
+            this.errorMessage = this.siConfigData.dfltContact1;
+        }
+        if(this.siConfigData.dfltContact2 != ""){
+            this.errorMessage = this.errorMessage + this.siConfigData.dfltContact2;
+                    
+        }
+        angular.element("#warnMess").modal('show');      
+        this.setScreenViewOnly();
+    }
+
     /**Set screen in view only mode */
     setScreenViewOnly() {   
         if(this.data.message){
@@ -2335,6 +2381,8 @@ class SourceResultsController extends SourceInspectionController {
                     this.domain.setDomainData(data);
                     this.siResultData = data;
                     this.domain.setResultData(this.siResultData);
+                    this.loadSICriteriaGrid(); 
+                    this.activate();
                     super.setHeaderInfo(this.siRecord, this.parentScope);
                 }
             }
@@ -2430,6 +2478,33 @@ class SourceResultsController extends SourceInspectionController {
                     this.resultAttachSettings.isAttachmentRevised = 'T';
                 });
         }
+    }
+
+    appendResultAttachments() {
+        if (this.resultAttachSettings.attachmentGrp != 0) {
+            var copyAttachmentsDTO = {
+                copyFromAttachmentDTO: {},
+                copyToAttachmentDTO: {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.resultAttachSettings.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = this.resultAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = this.resultAttachSettings.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.ncAttachSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.ncAttachSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.ncAttachSettings.attachmentGrp;
+
+            this.dataService.copyAttachments(copyAttachmentsDTO)
+                .then(result => {
+                    this.ncAttachSettings.attachmentGrp = this.ncAttachSettings.attachmentGrp = result.data;
+                    this.ncAttachSettings.isAttachmentRevised = 'T';
+                    this.ncDiscrepancyAttachments(this.ncAttachSettings.attachmentGrp);
+                });
+        }
+
     }
 
     //**Get all the data to Initiate SI and store into domain for use in another tabs*/

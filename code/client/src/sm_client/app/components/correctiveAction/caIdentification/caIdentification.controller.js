@@ -327,8 +327,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 bindValue: "caSupplier",
                 dropdownselection: "supplierList",
                 ngChangeEventName:"onSupplierChange",
-                ngClickEventName: "openCaSupplierFindForm",
-                ngBlurEventName: "lookUpPO"
+                ngClickEventName: "openCaSupplierFindForm"
             },
             {
                 id: "siteCode",
@@ -690,6 +689,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 if(this.caRecord.siteCodeList.length == 1 && !this.caRecord.siteCode){
                     this.caRecord.siteCode = this.caRecord.siteCodeList[0]
                 }
+                if(this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0){
+                    this.caRecord.siteCode = "";
+                }
             }
             else{
                 this.validateSupplierAndGetSiteCodes()
@@ -720,6 +722,9 @@ class CaIdentificationController extends CorrectiveActionController {
             }
             this.caIdentificationService.validateSupplier(params).then(data=>{
                 this.caRecord.siteCodeList = data.siteCodeList;
+                if(this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0){
+                    this.caRecord.siteCode = "";
+                }
             })
         }
 
@@ -731,13 +736,13 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         console.log('ngblur');
         let params = {
-            supplierNum: this.caRecord.caSupplier,
+            // supplierNum: this.caRecord.caSupplier,
             businessUnit: this.userData.businessUnit,
             poNumber: this.caRecord.caPo,
             poLine: this.caRecord.caLn,
             releaseNum: this.caRecord.releaseNum
         }
-        if(params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0) && params.supplierNum){
+        if(params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0)){
             this.caIdentificationService.validatePO(params)
                 .then(data => {
                     let message = data.message;
@@ -748,6 +753,10 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.warningMessage = this.vari[0][message];
                         }
                         angular.element('#warningMess').modal('show');
+                        this.caRecord.caSupplier = "";
+                        this.caRecord.siteCode = "";
+                        this.lookUpUIElementById["caSupplier"].isReadOnly = false;
+                        this.lookUpUIElementById["siteCode"].isReadOnly =  false;
                     } else {
                         this.caRecord.caPn = data.partNumber;
                         this.caRecord.mfgPartNumber = data.mfgPartNumber;
@@ -758,7 +767,12 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.caRecord.caBuyer = data.partBuyer;
                         this.caRecord.caModelNumber = data.modelNumber;
                         this.caRecord.caPartCriticality = data.partCriticalityCode;
-                        // this.domain.setCAList(this.caListGridData);
+                        this.caRecord.caSupplier = data.supplier;
+                        this.caRecord.siteCode = data.siteCode;
+                        this.updateSiteCode();
+                        // data.siteCode? this.caRecord.siteCodeList = [data.siteCode] : [];
+                        this.lookUpUIElementById["caSupplier"].isReadOnly = true;
+                        this.lookUpUIElementById["siteCode"].isReadOnly =  true;
                     }
                 });
         }
@@ -853,6 +867,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                 
                                 this.domain.setSelectedListRow(this.caRecord);
                             }
+                            this.drawRedBorders();
 
                         }
                         // this.domain.setCAList(this.caListGridData);
@@ -886,18 +901,18 @@ class CaIdentificationController extends CorrectiveActionController {
           For accessType == "E" default permissions will apply*/
         if(this.isFromCaUIConfig == false){
             if(this.userData.restrictSupplier){
-                if( !this.userData.menuAccessMap.PSfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                if( !this.userData.menuAccessMap.PStsDiscrepancy336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
                     this.$state.go('error', { data: this.warningMessage });
-                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsDiscrepancy336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
             else if(!this.userData.restrictSupplier){
-                if( !this.userData.menuAccessMap.CAfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                if( !this.userData.menuAccessMap.CAtsDiscrepancy336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
                     this.$state.go('error', { data: this.warningMessage });
-                } else if(this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                } else if(this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
@@ -943,6 +958,7 @@ class CaIdentificationController extends CorrectiveActionController {
         this.lookUpUIElementById["caLn"].drawRedBorder = this.lookUpUIElementById["caLn"].isRequired && this.isNullOrEmpty(this.caRecord.caLn) ? true : false;
         this.lookUpUIElementById["releaseNum"].drawRedBorder = (this.lookUpUIElementById["releaseNum"].isRequired && this.isNullOrEmpty(this.caRecord.releaseNum)) ? true : false;
         this.lookUpUIElementById["caSupplier"].drawRedBorder =  this.lookUpUIElementById["caSupplier"].isRequired && !this.caRecord.caSupplier ? true : false;
+        this.lookUpUIElementById["siteCode"].drawRedBorder =  this.lookUpUIElementById["siteCode"].isRequired && !this.caRecord.siteCode ? true : false;    
     }
 
     /**Draw red borders around required fields. */
@@ -1030,7 +1046,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.isFromCaUIConfig = true;
             }
             else if(this.caRecord && this.caRecord.casn){
-                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') || (this.caRecord.caWhoResp !== this.userData.loginId)) || this.caIdentificationData.recordAlreadyLocked){
+                if(((this.caRecord.caStatus && this.caRecord.caStatus !== 'NEW') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA)) || this.caIdentificationData.recordAlreadyLocked){
                     this.setScreenViewOnly();
                 } 
             }
@@ -1142,7 +1158,7 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         this.dataService.getSupplierDefaultContacts(params).then(data =>{
             if (data.data.message){
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                this.warningMessage = data.data.message
                 angular.element('#warningMess').modal('show');
             } else {
                 if ( data.data.contactList.length > 0 ) {
