@@ -2327,6 +2327,10 @@ class DataService {
         return this.doPut('sf/getTraceableItemList', params);
     }
 
+    getSFEInstructionData(params) {
+        return this.doPut('sf/getInstructionData',params);
+    }
+
     // SF Query Services
     getSFQuerySetup() {
         return this.doPut('sfquery/getSetup');
@@ -2334,7 +2338,7 @@ class DataService {
 
     getSFSavedQueries() {
         return this.doPut('sfquery/getSavedQueries');
-    }
+}
 
 }
 

@@ -2,10 +2,13 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import ComponentController from '../../components.controller';
+
 var parentScope = {};
 
-class SFEQueryPopupController {
+class SFEQueryPopupController extends ComponentController {
     constructor($stateParams, $state, $q, $scope, dataService) {
+        super('SFEQueryPopupController', dataService, $state, $q, $scope);
         this.name = 'sfeQueryPopup';
         this.dataService = dataService
         this.userData = this.dataService.getUser().getUserData();
@@ -44,6 +47,7 @@ class SFEQueryPopupController {
         this.ops = this.opsWO; // group name, then array of operations for that group
         this.opsrc = this.opsrcWO;
         this.valsrc = this.valsrcWO;
+        this.columns = this.columnsWO
 
         this.lang = this.vari[0];
         this.getSetup();
@@ -103,7 +107,7 @@ class SFEQueryPopupController {
                     }
                 }
                 //push the maps into opsrc
-                self.ops.forEach(function (val, key, map) {
+                self.opsWO.forEach(function (val, key, map) {
                     let name = "op" + key;
                     self.opsrcWO[name] = val;
                 });
@@ -151,7 +155,7 @@ class SFEQueryPopupController {
                     }
                 }
                 //push the maps into opsrc
-                self.ops.forEach(function (val, key, map) {
+                self.opsTI.forEach(function (val, key, map) {
                     let name = "op" + key;
                     self.opsrcTI[name] = val;
                 });
@@ -291,17 +295,24 @@ class SFEQueryPopupController {
         $log.info("changeQueryType: " + this.queryType);
         let qt = (this.queryType === "SFE_WO" ? "WOQuery" : "TIQuery");
         parentScope.domain.setQueryType(qt);
+        this.clearFilters();
         if (this.queryType === "SFE_WO") {
             this.colsrc = this.colsrcWO;
             this.ops = this.opsWO; // group name, then array of operations for that group
             this.opsrc = this.opsrcWO;
             this.valsrc = this.valsrcWO;
+            this.columns = this.columnsWO;
         } else {
             this.colsrc = this.colsrcTI;
             this.ops = this.opsTI; // group name, then array of operations for that group
             this.opsrc = this.opsrcTI;
             this.valsrc = this.valsrcTI;
+            this.columns = this.columnsTI;
         }
+    }
+
+    getColumnById(cid) {
+        return this.columns.find(function(o){return o.id == cid});
     }
 
     onColumnChange(bindValue, id) {
@@ -316,6 +327,60 @@ class SFEQueryPopupController {
         valField.elementType = "QBinput";
         valField.defaultValue = "";
         valField.dataSource[valField.bindValue] = "";
+    }
+
+    getOpById(oid) {
+        var iter = this.ops.values();
+        var arr;
+        while ( arr = iter.next().value ) {
+            var op = arr.find(function(o){return o.id === oid;});
+            if ( op ) {
+                return op;
+            }
+        }
+    }
+
+    onOperationChange(bindValue,id) {
+        let menu = this.lookUpUIElementById[id];
+        let oid = menu.dataSource[menu.bindValue];
+        $log.info("onOperationChange.oid = " + oid);
+        if ( oid ) {
+            let op = this.getOpById(oid);
+            var element = this.lookUpUIElementById[id+1];
+            if ( op.valAllowed == "F" ) {
+                element.isReadOnly = true;
+                element.bindValue = "";
+                element.elementType = "QBinput";
+            } else {
+                element.isReadOnly = false;
+                switch ( op.valType ) {
+                    case "date":
+                        element.elementType = "QBinputDate";
+                        break;
+                    case "number":
+                        element.elementType = "QBinputNumber";
+                        break;
+                    case "doubledate":
+                        element.elementType = "QBinputDoubledate";
+                        break;
+                    case "doublenumber":
+                        element.elementType = "QBinputDoublenumber";
+                        break;
+                    case "choice":
+                        element.elementType = "QBchoice";
+                        element.dropdownselection = "op" + oid;
+                        break;
+                    case "choicemulti":
+                        element.elementType = "QBchoicemulti";
+                        element.dropdownselection = "op" + oid;
+                        break;
+                    default:
+                        element.elementType = "QBinput";
+                        break;
+                }
+            }
+            
+        }
     }
 
     addCondition() {
@@ -480,6 +545,12 @@ class SFEQueryPopupController {
                         criteriaField.elementType = "QBchoicemulti";
                         criteriaField.dropdownselection = "op" + op.id;
                         break;
+                    case "textfind":
+                        criteriaField.elementType = "QBfindtext";
+                        break;
+                    case "textfindmru":
+                        criteriaField.elementType = "QBfindtext";
+                        break;
                     default:
                         criteriaField.elementType = "QBinput";
                         break;
@@ -528,6 +599,26 @@ class SFEQueryPopupController {
         angular.element("#queryPopupModal").modal("hide");
     }
 
+    deleteCondition(id) {
+        var index = -1;
+        var i;
+        for (i in this.queryView) {
+            if (this.queryView[i].id == id) {
+                index = i;
+                break;
+            }
+        }
+        
+        if (index !== -1) {
+            for (var j = index-2; j <= index; j++) {
+                if (this.queryView[j].dataSource && this.queryView[j].bindValue) {
+                    delete this.queryView[j].dataSource[this.queryView[j].bindValue];
+                }
+            }
+            this.queryView.splice(index-2, 3);
+        }
+    }
+
     clearFilters() {
         $log.info("clear");
         try {
@@ -550,6 +641,7 @@ class SFEQueryPopupController {
             //Add other modules with Active status here &&
             params.conditions = JSON.stringify(q);
             this.loadData(params);
+            angular.element("#queryPopupModal").modal("hide");
         }
     }
 
@@ -565,6 +657,84 @@ class SFEQueryPopupController {
     loadData(params) {
         $log.info("loadData called");
         parentScope.loadFunction.call(parentScope, params);
+    }
+
+    captureConditions() {
+        $log.info("captureConditions");
+        let conditions = [];
+        let delim = "[" + this.dataService.getListDelimiters() + "]";
+        $log.info("delim: " + delim);
+        let sreg = new RegExp(delim)
+        $log.info("sreg: " + sreg);
+
+        let self = this;
+        
+        let tempCondition = {};
+        this.queryView.forEach(function (element, index) {
+            let key = null;
+            switch ( index%3 ) {
+                case 0:
+                    key = "columnValue";
+                    if (element.dataSource && element.dataSource[element.bindValue]) {
+                        tempCondition[key] = element.dataSource[element.bindValue];
+                    }
+                    break;
+                case 1:
+                    key = "operationValue";
+                    if (element.dataSource && element.dataSource[element.bindValue]) {
+                        tempCondition[key] = element.dataSource[element.bindValue];
+                    }
+                    break;
+                case 2:
+                    key = "criteriaValue";
+                    let op = self.getOpById(tempCondition.operationValue);
+                    if ( op.valAllowed == "T" ) {
+                        switch ( op.valType ) {
+                            case "listtext":
+                                var result = [];
+                                let str = element.dataSource[element.bindValue];
+                                $log.info("str: " + str);
+                                let temp = str.split(sreg);
+                                temp.forEach(function(s){
+                                    $log.info("s: " + s);
+                                    if ( s.trim() ) {
+                                        result.push(s.trim());
+                                    }
+                                });
+                                tempCondition[key] = result;
+                                break;
+                            case "doubledate":
+                                tempCondition[key] = [self.dateToFrmtDate(element.dataSource[element.bindValue])];
+                                tempCondition[key].push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
+                                break;
+                            case "doublenumber":
+                                tempCondition[key] = [(element.dataSource[element.bindValue])];
+                                tempCondition[key].push(element.dataSource[element.bindValue2]);
+                                break;
+                            case "date":
+                                let tdate = element.dataSource[element.bindValue];
+                                let tstr = self.dateToFrmtDate(tdate);
+                                tempCondition[key] = [tstr];
+                                break;
+                            case "choicemulti":
+                                tempCondition[key] = element.dataSource[element.bindValue];
+                                break;
+                            default:
+                                tempCondition[key] = [(element.dataSource[element.bindValue])];
+                                break;
+                        }
+                    }
+                    
+                    conditions.push(tempCondition);
+                    tempCondition = {};
+                    break;
+                default:
+                    break;
+            }
+        });
+
+       $log.info("captureConditions: " + JSON.stringify(conditions) );
+       return  conditions;
     }
 
     validateQueryBuilderRequiredFields() {

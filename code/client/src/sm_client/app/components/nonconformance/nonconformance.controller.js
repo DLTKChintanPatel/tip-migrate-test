@@ -105,7 +105,7 @@ class NonconformanceController extends ComponentController {
     getNc(row) {
         if ( row ) {
             if(!row.isNcViewOnly){
-                row.isNcViewOnly = ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || (this.userData.loginId != row.ncWhoResp))? true : false;
+                row.isNcViewOnly = ((this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.ncWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
                 loginId: this.userData.loginId,
