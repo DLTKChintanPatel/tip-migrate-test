@@ -64,14 +64,31 @@ class ShopFloorExecutionController extends ComponentController{
             thisScope.woNumber = rowData.workOrder;
             thisScope.woStatus = rowData.workOrderStatus;
             thisScope.partNumber = rowData.partNumber;
-            thisScope.partNumberDesc = rowData; //TODO Update field when query get updated.
+            thisScope.partNumberDesc = rowData.partDesc;
             thisScope.partRevision = rowData.partRevision;
             thisScope.orderQty = rowData.orderQty;
             thisScope.routeRevision = rowData.routeRev; 
             thisScope.dateInSystem = rowData.adddate;
             thisScope.dateReleased = rowData.jobdate;
             thisScope.dateCompletionScheduled = rowData.schCompleteDate;
+        if(this.sfePwadmin.allowViewWorkOrderNotes == "T"){
+            this.loadMemoText(rowData, thisScope);
         }
+        }
+    }
+
+    //Memo text from G_MEMO_TEXT
+    loadMemoText(rowData, thisScope){
+        let descriptionMemoReqDto = {
+            moduleType: "G",
+            rStatus: "A",
+            mtsn: rowData.workOrderNoteMtsn? rowData.workOrderNoteMtsn : 0,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.getMemoText(descriptionMemoReqDto)
+        .then(data => {
+            thisScope.woNotes = data.data.text;
+        });
     }
 
     clearHeader() {

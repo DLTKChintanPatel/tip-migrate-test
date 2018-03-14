@@ -43,7 +43,7 @@
     <p>{{vm.vari[0].DATE_COMPLETE_SCHED}}: <span class="blue-text">{{vm.dateCompletionScheduled}}</span></p>
     <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
         <label>{{vm.vari[0].WO_NOTES}}:</label>
-        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model=""></textarea>
+        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
     </p>
 </div>
 <div class="Header-drawable-wrapper">
