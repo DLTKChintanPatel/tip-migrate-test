@@ -901,18 +901,18 @@ class CaIdentificationController extends CorrectiveActionController {
           For accessType == "E" default permissions will apply*/
         if(this.isFromCaUIConfig == false){
             if(this.userData.restrictSupplier){
-                if( !this.userData.menuAccessMap.PSfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                if( !this.userData.menuAccessMap.PStsDiscrepancy336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
                     this.$state.go('error', { data: this.warningMessage });
-                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PSfrmCaProcess1.accessType == "V"){
+                } else if(this.userData.restrictSupplier && this.userData.menuAccessMap.PStsDiscrepancy336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
             else if(!this.userData.restrictSupplier){
-                if( !this.userData.menuAccessMap.CAfrmCaProcess1){
-                    this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
+                if( !this.userData.menuAccessMap.CAtsDiscrepancy336){
+                    this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
                     this.$state.go('error', { data: this.warningMessage });
-                } else if(this.userData.menuAccessMap.CAfrmCaProcess1.accessType == "V"){
+                } else if(this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V"){
                     this.setScreenViewOnly();
                 }
             }
@@ -1158,7 +1158,7 @@ class CaIdentificationController extends CorrectiveActionController {
         }
         this.dataService.getSupplierDefaultContacts(params).then(data =>{
             if (data.data.message){
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+                this.warningMessage = data.data.message
                 angular.element('#warningMess').modal('show');
             } else {
                 if ( data.data.contactList.length > 0 ) {

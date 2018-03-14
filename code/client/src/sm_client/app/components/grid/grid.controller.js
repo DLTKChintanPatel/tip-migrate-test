@@ -187,7 +187,7 @@ export function gridAddRow(containerName) {
 };
 
 export function getGridInstance(containerName) {
-    $log.info('getGridInstance');
+    $log.info('getGridInstance: ' + containerName);
     return $('#' + containerName).dxDataGrid('instance');
 };
 

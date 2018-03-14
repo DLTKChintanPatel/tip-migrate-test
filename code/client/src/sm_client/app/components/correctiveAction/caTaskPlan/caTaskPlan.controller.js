@@ -160,9 +160,6 @@ class CaTaskPlanController extends CorrectiveActionController {
                     if (e.data.daysRequired && (e.data.daysRequired > 0) && (e.column.dataField == 'dateActionDue')) {
                         e.cancel = true;
                     }
-                    if (e.data.dateActionDue && (e.column.dataField == 'daysRequired')) {
-                        e.cancel = true;
-                    }
                 }
                 // if(this.caPwadmin.allowTaskPlanSequence === "F"){
                 //     e.component.columnOption("taskSequence", "allowEditing", false);
