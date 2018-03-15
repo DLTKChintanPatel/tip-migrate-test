@@ -15,7 +15,7 @@ class ShopFloorExecutionController extends ComponentController{
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.shopFloorExecutionService = shopfloorexecutionservice;
-        this.viewClockedTime = 'viewClockedTime';
+        this.viewClockedTimeContainer = 'viewClockedTimeContainer';
         this.getPwadmin();
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer"
         this.serialNumbersGridContainer = "serialNumbersGridContainer"
@@ -431,7 +431,6 @@ class ShopFloorExecutionController extends ComponentController{
     viewTime(){
         let params = {
             workOrder: '1.12.16.1', //TODO only for test
-            businessUnit: this.userData.businessUnit
         }
         this.dataService.getSfeClock(params)
             .then(data => {
@@ -451,10 +450,38 @@ class ShopFloorExecutionController extends ComponentController{
     }
 
     getViewClockedTimeConfig() {
+        var self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getViewClockedTimeColumns(this.vari[0]);
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
+
+            var dataGrid = getGridInstance(self.viewClockedTimeContainer);
+            var lastSelectedRow = self.domain.getSelectedClockedListRow();
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && lastSelectedRow == null ) {
+                e.component.selectRowsByIndexes(0);
+                self.timeClockedRowData = e.component.getSelectedRowsData(0)[0];
+                self.domain.setSelectedClockedListRow(self.timeClockedRowData);
+                if (self.timeClockedRowData) {
+                    this.setClockedTimeHeader(self.timeClockedRowData);
+                }
+            } else if ( lastSelectedRow ){
+                this.changeSelectedRow();
+                this.setClockedTimeHeader(lastSelectedRow);
+            } 
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            if (e.key) {
+                var rowData = e.key;
+                this.domain.currentClockedRecordIndex = this.domain.clockedGridResults.indexOf(e.data);
+                this.domain.selectedClockedListRow = this.domain.clockedGridResults[this.domain.currentClockedRecordIndex];
+                self.domain.setSelectedClockedListRow(rowData);
+                self.changeSelectedRow();
+                this.setClockedTimeHeader(rowData);
+            }
+            
         }
         gridConfig['paging'] = {
             pageSize: 5
@@ -522,6 +549,18 @@ class ShopFloorExecutionController extends ComponentController{
             }
         ];
         return columns;
+    }
+
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.viewClockedTimeContainer);
+        dataGrid.selectRows(this.domain.selectedClockedListRow, false);
+    }
+
+    setClockedTimeHeader(data){
+        this.ctWoNumber = data.workOrder;
+        this.ctStepOrder = data.stepOrder;
+        this.ctSubStepOrder = data.stepOrderSub;
+        this.ctOperationCode = data.operationCode;
     }
 
 }

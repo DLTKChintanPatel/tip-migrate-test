@@ -203,7 +203,7 @@
 <!--view Clocked Time-->
 <div class="modal fade" id="viewClockedTime" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
-        <div class="modal-content" style="height:475px">
+        <div class="modal-content">
             <div class="modal-header text-center">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].VIEW_CLOCKED_TIME}}">
                     <div class="fixed-length" style="width: 270px;"><label>{{vm.vari[0].VIEW_CLOCKED_TIME}}</label></div>
@@ -211,28 +211,40 @@
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div class="row">
-                                    <div div class="col-sm-6">
-                                        Work Order<input type="text" class="form-control" ng-model=""/>
-                                        Step Order<input type="text" class="form-control" ng-model=""/>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        Work Order<input type="text" class="form-control" ng-model=""/>
-                                        Step Order<input type="text" class="form-control" ng-model=""/>
-                                    </div>
+                    <div class="col-sm-6">
+                        <form class="form-inline">
+                                <div class="form-group">
+                                    <label>Work Order</label>
+                                    <input type="text" class="form-control" ng-model="vm.ctWoNumber"/>
                                 </div>
-                                <hr>
-                                <tipgrid gridcontainer="vm.viewClockedTime" gridconfig="vm.viewClockedTimeConfig" results="vm.sfeClockGridData"></tipgrid>
-                                <div style="display:inline-block;margin-left:65%;">
-                                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                                <div class="form-group" style="margin-top:5px;">
+                                    <label>Step Order </label>
+                                    <input type="text" class="form-control" ng-model="vm.ctStepOrder"/>
                                 </div>
+                        </form>
+                    </div>
+                    <div class="col-sm-6">
+                        <form class="form-inline">
+                            <div class="form-group">
+                                    <label>Operation Code</label>
+                                    <input type="text" class="form-control" ng-model="vm.ctOperationCode"/>
                             </div>
-                        </div>
+                            <div class="form-group" style="margin-top:5px;">
+                                    <label>Sub Step Order</label>
+                                    <input type="text" class="form-control" ng-model="vm.ctSubStepOrder"/>
+                            </div>
+                        </form>
                     </div>
                 </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.viewClockedTimeContainer" gridconfig="vm.viewClockedTimeConfig" results="vm.sfeClockGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary fixed-footer-button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
