@@ -39,7 +39,7 @@ public class DispositionCodesDAO {
 
     public List<GDispCodes> getDispositionCodes(List<String> businessUnits, String useRelation, String aTypeCode) {
         StringBuilder sql = new StringBuilder(2048);
-        
+
         if ("T".equals(useRelation)) {
             sql.append("SELECT GDC.* ");
             sql.append("FROM G_DISP_CODES GDC, NC_TYP_DIS_CD_REL NC ");
@@ -55,28 +55,28 @@ public class DispositionCodesDAO {
             sql.append("AND GDC.BUSINESS_UNIT IN :BUSINESS_UNIT ");
             sql.append("ORDER BY GDC.DIS_CODE");
         }
-        
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
+
         query.addEntity(GDispCodes.class);
-        
+
         if ("T".equals(useRelation)) {
-           query.setParameter("NCTYPE", aTypeCode);    
+           query.setParameter("NCTYPE", aTypeCode);
         }
-        
+
         query.setParameter("RSTATUS", "A");
 
         query.setParameterList("BUSINESS_UNIT", businessUnits);
-        
+
         logger.log(Level.DEBUG, "The query information is: " + sql.toString());
-        logger.log(Level.DEBUG, 
+        logger.log(Level.DEBUG,
             " BUSINESS UNITS = " + businessUnits.toString() + " NC TYPE =" + aTypeCode);
-        
+
         List gdispcodes = query.list();
         return gdispcodes;
     }
-    
+
     public List<GDispCodes> getAllDispositionCodes(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDispCodes.class);
@@ -85,21 +85,36 @@ public class DispositionCodesDAO {
         List<GDispCodes> gDispositionCodes = cr.list();
         return gDispositionCodes;
     }
-    
-    public List<GDispCodes> getAllDispositionCodesForNc(List<String> businessUnits, String ncType, String useNcToDef, List<String> securityGroups) {
+
+    public List<GDispCodes> getAllDispositionCodesForNc(List<String> businessUnits, String ncType, String useNcToDisRel, List<String> securityGroups) {
         Session session = sessionFactory.getCurrentSession();
-    
-        Criteria crit = session.createCriteria(GSecToDisCdRel.class);
-        crit.add(Restrictions.in("businessUnit", businessUnits));
-        crit.add(Restrictions.in("securityGroup", securityGroups));
-        List<GSecToDisCdRel> gSecToDisCdRelRecords = crit.list();
+        // A user can be part of multiple security's, each can have 0-N GSecToDisCdRel records
+        //  If there are 0 in the Rel table, the user can see all of them, else see a distict set of the combined values
+        // If useNcToDef then limit the result set to only those GDispCodes that are assigned to this NC Type
+        // If not useNcToDef and 0 GSecToDisCdRel records, user should see all GDispCodes
+
         Set<String> dispCodesBasedOnSecurity = new HashSet<>();
-        for(GSecToDisCdRel temp:gSecToDisCdRelRecords){
-            dispCodesBasedOnSecurity.add(temp.getDisCode());
+
+        // 1st check to be sure all security groups have records in
+        Criteria check = session.createCriteria(GSecToDisCdRel.class);
+        check.setProjection(Projections.distinct(Projections.property("securityGroup")));
+        check.add(Restrictions.in("businessUnit", businessUnits));
+        check.add(Restrictions.in("securityGroup", securityGroups));
+        List<GSecToDisCdRel> gSecToDisCdRelCheck = check.list();
+
+        if (gSecToDisCdRelCheck.size() == securityGroups.size()) {
+            Criteria crit = session.createCriteria(GSecToDisCdRel.class);
+            crit.add(Restrictions.in("businessUnit", businessUnits));
+            crit.add(Restrictions.in("securityGroup", securityGroups));
+            List<GSecToDisCdRel> gSecToDisCdRelRecords = crit.list();
+
+            gSecToDisCdRelRecords.forEach((temp) -> {
+                dispCodesBasedOnSecurity.add(temp.getDisCode());
+            });
         }
 
         Criteria cr = session.createCriteria(GDispCodes.class);
-        if(useNcToDef.equalsIgnoreCase("T")){
+        if (useNcToDisRel.equalsIgnoreCase("T")){
             DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypDisCdRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnits));
             detachedCr.add(Restrictions.eq("ncType", ncType));
@@ -108,9 +123,10 @@ public class DispositionCodesDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
-        List<GDispCodes> defectCodeForNc = cr.list(); 
-        List<GDispCodes> defectCodeForNcFinal = new ArrayList<>();
-        if(!dispCodesBasedOnSecurity.isEmpty()){
+        List<GDispCodes> defectCodeForNc = cr.list();
+
+        if (!dispCodesBasedOnSecurity.isEmpty()){
+            List<GDispCodes> defectCodeForNcFinal = new ArrayList<>();
             for(GDispCodes tempGDispCodes: defectCodeForNc){
                 if(dispCodesBasedOnSecurity.contains(tempGDispCodes.getDisCode())){
                     defectCodeForNcFinal.add(tempGDispCodes);
@@ -120,7 +136,7 @@ public class DispositionCodesDAO {
         }
         return defectCodeForNc;
     }
-    
+
     public GDispCodes getDisposition(String disCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDispCodes.class);
