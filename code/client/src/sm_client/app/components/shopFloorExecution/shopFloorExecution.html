@@ -106,26 +106,26 @@
         <li id="sfeListing" role="presentation" ui-sref-active="active" style="max-width:6em">
             <a id="sfe_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfelist"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].LISTING}}
-            </a>
+                    {{vm.vari[0].LISTING}}
+                </a>
         </li>
         <li id="sfeOperations" role="presentation" ui-sref-active="active" style="max-width:12em">
             <a id="operations" ng-attr-title="{{vm.vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeoperations"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].SFE_OPERATIONS}}
-            </a>
+                    {{vm.vari[0].SFE_OPERATIONS}}
+                </a>
         </li>
         <li id="sfeInstructions" role="presentation" ui-sref-active="active" style="max-width:12em">
             <a id="instructions" ng-attr-title="{{vm.vari[0].SFE_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeinstructions"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].SFE_INSTRUCTIONS}}
-            </a>
+                    {{vm.vari[0].SFE_INSTRUCTIONS}}
+                </a>
         </li>
         <li id="sfeOpretationNotes" role="presentation" ui-sref-active="active" style="max-width:19em">
             <a id="operationNotes" ng-attr-title="{{vm.vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeoperationnotes"
                 aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].SFE_OPERATION_NOTES}}
-            </a>
+                    {{vm.vari[0].SFE_OPERATION_NOTES}}
+                </a>
         </li>
     </ul>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
@@ -137,7 +137,7 @@
             <button class="btn btn-xs btn-default" ng-disabled="false" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
         <div class="col-md-4 col-sm-5">
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled"> {{ vm.vari[0].COMPLETIONS }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-hide="!vm.completionsVisible"> {{ vm.vari[0].COMPLETIONS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         </div>
@@ -147,7 +147,7 @@
             <!-- disabled -->
             <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive" ng-disabled="vm.clockOnDisable" > <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.viewTime()"> {{ vm.vari[0].VIEW_TIME }}</button>
-            <button class="btn btn-md btn-sm btn-default" ng-disabled="false"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+            <button class="btn btn-md btn-sm btn-default" ng-disabled="vm.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="false"> <span class="glyphicon glyphicon-list-alt"></span> </button>
         </div>
     </div>

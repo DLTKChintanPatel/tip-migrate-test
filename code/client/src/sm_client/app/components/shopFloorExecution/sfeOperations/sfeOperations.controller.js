@@ -12,7 +12,6 @@ class SfeListController extends ShopFloorExecutionController {
         this.fromState = $stateParams.fromState;
         this.sfeOperationsService = sfeOperationsService;
         this.sfeOperationsGridContainer = 'sfeOperationsGridContainer';
-        // this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         super.viewTimeEnable(this.parentScope);
@@ -53,20 +52,22 @@ class SfeListController extends ShopFloorExecutionController {
     }
 
     loadOperaionsList(){
-        let params ={
-            workOrder: "2.13.18"
+        if(this.domain.selectedWorkOrderData.workOrder){
+            let params ={
+                workOrder: this.domain.selectedWorkOrderData.workOrder
+            }
+            this.sfeOperationsService.getOperationsList(params).then(data =>{
+                if(data.message){
+                    this.warningMessage = data.message
+                    this.openWarningModel()
+                }
+                else{
+    
+                    this.workOrderOperationsList = angular.copy(data.workOrderOperationsList)
+                    this.sfeOperationsGridData = data.workOrderOperationsList
+                }
+            })
         }
-        this.sfeOperationsService.getOperationsList(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
-                this.openWarningModel()
-            }
-            else{
-
-                this.workOrderOperationsList = angular.copy(data.workOrderOperationsList)
-                this.sfeOperationsGridData = data.workOrderOperationsList
-            }
-        })
     }
 
     listGetGridConfig(self) {
@@ -184,20 +185,20 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig['stateStoring'] = initGridStateStoring(self, self.sfeOperationsGridContainer, self.sfeOperationsListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => {
             getToolBarConfig(e, self, self.sfeOperationsGridContainer, self.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-            if ( !self.internalUserOrAdmin ) {
-                let mr = {
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        hint: self.vari[0].REFRESH,
-                        icon: "refresh",
-                        onClick: function (e) {
-                            self.refreshData();
-                        }
-                    }
-                };
-                e.toolbarOptions.items.push(mr);
-            }  
+            // if ( !self.internalUserOrAdmin ) {
+            //     let mr = {
+            //         location: "after",
+            //         widget: "dxButton",
+            //         options: {
+            //             hint: self.vari[0].REFRESH,
+            //             icon: "refresh",
+            //             onClick: function (e) {
+            //                 self.refreshData();
+            //             }
+            //         }
+            //     };
+            //     e.toolbarOptions.items.push(mr);
+            // }  
         }
         return gridConfig;
     }
@@ -287,7 +288,7 @@ class SfeListController extends ShopFloorExecutionController {
                     this.warningMessage = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION //Override functionality here will be chnaged in different task
                     this.domain.currentOperationInfo.isOperationEditable = false
                     this.domain.currentOperationInfo.isOperationReadOnly = false
-                    this.domain.currentOperationInfo.operation = {}
+                    this.domain.currentOperationInfo.operation = data.operationRecord
                     super.openSkillLevelModal(data, this.parentScope);
                     this.disableSubMenu();
                 }
@@ -345,14 +346,19 @@ class SfeListController extends ShopFloorExecutionController {
             if(row.altOperation == "N" && row.operationStatus != "C"){
                 super.enableCompletion(this.parentScope);
                 super.enableShopData(this.parentScope);
+                super.enableClockOn(this.parentScope);
+                super.enableViewTime(this.parentScope)
                 
             }
             else if(row.altOperation != "N"){
                 super.disableCompletion(this.parentScope);
                 super.disableShopData(this.parentScope);
+                super.disableClockOn(this.parentScope)
+                super.disableViewTime(this.parentScope)
+                // super.enableClickOn(this.parentScope)
             }
 
-            super.enableViewTime(this.parentScope)
+            
             
         }
     }

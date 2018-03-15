@@ -18,6 +18,7 @@ class SfeListController extends ShopFloorExecutionController {
         
         this.sfeListGenericName = this.enums.SFE_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
+        super.disableSubMenu(this.parentScope);
         
         this.sfeListGridData = this.domain.current.gridData;
         
@@ -58,6 +59,7 @@ class SfeListController extends ShopFloorExecutionController {
         }
 
         // this.executeQuery(params);
+        super.subMenuDisableAll(this.parentScope);
     }
 
     listGetGridConfig(self, queryType) {
@@ -138,6 +140,7 @@ class SfeListController extends ShopFloorExecutionController {
             
             if (e.key) {
                 var rowData = e.key;
+                this.domain.selectedWorkOrderData = rowData
             //     this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(e.data);
             //     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
             //     self.domain.setSelectedListRow(rowData);
