@@ -633,11 +633,11 @@ class ShopFloorExecutionController extends ComponentController{
                 self.timeClockedRowData = e.component.getSelectedRowsData(0)[0];
                 self.domain.setSelectedClockedListRow(self.timeClockedRowData);
                 if (self.timeClockedRowData) {
-                    this.setClockedTimeHeader(self.timeClockedRowData);
+                    this.setViewTimeHeader(self.timeClockedRowData);
                 }
             } else if ( lastSelectedRow ){
                 this.changeViewTimeSelectedRow();
-                this.setClockedTimeHeader(lastSelectedRow);
+                this.setViewTimeHeader(lastSelectedRow);
             } 
         }
         gridConfig['onRowClick'] = (e) => {
@@ -648,7 +648,7 @@ class ShopFloorExecutionController extends ComponentController{
                 this.domain.selectedClockedListRow = this.domain.clockedGridResults[this.domain.currentClockedRecordIndex];
                 self.domain.setSelectedClockedListRow(rowData);
                 self.changeViewTimeSelectedRow();
-                this.setClockedTimeHeader(rowData);
+                this.setViewTimeHeader(rowData);
             }
             
         }
@@ -774,7 +774,7 @@ class ShopFloorExecutionController extends ComponentController{
         dataGrid.selectRows(this.domain.selectedClockedListRow, false);
     }
 
-    setClockedTimeHeader(data){
+    setViewTimeHeader(data){
         this.ctWoNumber = data.workOrder;
         this.ctStepOrder = data.stepOrder;
         this.ctSubStepOrder = data.stepOrderSub;
