@@ -30,10 +30,23 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-sm-3">
+            <div ng-if="vm.partIsOnHold">
+                <div class="col-sm-3" style="background-color:red">
+                    <label>{{vm.vari[0].PART_NUMBER}} :</label>
+                    <span>{{vm.partNumber}}  [{{vm.vari[0].PART_ON_HOLD}}]</span>
+                </div>
+            </div>
+            <div ng-if="!vm.partIsOnHold">
+                <div class="col-sm-3">
+                    <label>{{vm.vari[0].PART_NUMBER}} :</label>
+                    <span>{{vm.partNumber}}</span>
+                </div>
+            </div>
+<!--             <div class="col-sm-3" style="background-color:#3f4f62;">
                 <label>{{vm.vari[0].PART_NUMBER}} :</label>
                 <span>{{vm.partNumber}}</span>
             </div>
+ -->
             <div class="col-sm-3">
                 <span>
             </div>
@@ -46,7 +59,7 @@
                         <input type="text" ng-model="vm.QEValue" class="form-control" list="mruList" ng-keyup="$event.keyCode == 13 && vm.qeQueryBegin()" />
                         <datalist id="mruList">
                                 <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}">
-                        </datalist> 
+                        </datalist>
                     </div>
                     <div class="col-xs-2 col-sm-2 col-lg-2 col-md-2" style="margin-left: -20px">
                         <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-click="vm.openQEFind()"> <span class="fa fa-ellipsis-v"></button>
@@ -143,7 +156,7 @@
         </div>
         <div class=" col-md-offset-3 col-md-3 col-sm-4 ">
             <!-- enable -->
-            <button class="btn btn-md btn-sm btn-default blue-clr" ng-if="vm.clockOnActive"> <span class="glyphicon glyphicon-time"></button> 
+            <button class="btn btn-md btn-sm btn-default blue-clr" ng-if="vm.clockOnActive"> <span class="glyphicon glyphicon-time"></button>
             <!-- disabled -->
             <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive" ng-disabled="vm.clockOnDisable" > <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.viewTime()"> {{ vm.vari[0].VIEW_TIME }}</button>
@@ -167,7 +180,7 @@
             </div>
         </div>
     </div>
-    </div> 
+    </div>
 
 <!-- Skill Level Warning Modal -->
 <div class="modal" id="skillLevelModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -187,7 +200,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
 
 <!-- Skill Level Warning Modal -->
@@ -232,7 +245,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
 <!-- Assigned Serial Numbers Modal -->
 <div class="modal" id="serialNumbersModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -253,7 +266,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
 <!--view Clocked Time-->
 <div class="modal fade" id="viewClockedTime" tabindex="-1" role="dialog" data-backdrop="static">

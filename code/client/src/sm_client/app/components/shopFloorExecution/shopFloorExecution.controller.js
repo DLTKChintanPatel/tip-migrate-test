@@ -9,8 +9,8 @@ import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridSta
 class ShopFloorExecutionController extends ComponentController{
     constructor(name, dataService, shopfloorexecutiondomain,shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout){
         super(name, dataService, $state, $q, $scope);
-        this.domain = shopfloorexecutiondomain; 
-        this.Scope = $scope.vm;       
+        this.domain = shopfloorexecutiondomain;
+        this.Scope = $scope.vm;
 
         this.QEBase = [
             { "key": "WO",
@@ -38,14 +38,15 @@ class ShopFloorExecutionController extends ComponentController{
         this.serialNumbersGridData =[]
         if (!this.vari){
             this.initLanguage($timeout);
-        } 
+        }
 
         this.woNumber = ""
         this.orderQty = ""
         this.partNumber = ""
+        this.partIsOnHold = false;
 
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
-        
+
 
         let self = this;
         if (this.vari) {
@@ -59,9 +60,9 @@ class ShopFloorExecutionController extends ComponentController{
                     self.buildQuickEntry(self.vari[0]);
                 }
             });
-        } 
+        }
 
-        
+
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
             self.buildQuickEntry(self.vari[0]);
@@ -69,7 +70,7 @@ class ShopFloorExecutionController extends ComponentController{
         this.getPwadmin();
 
         this.allowQEFind = true;
-        
+
         if ( ! this.domain.QEChoice ) {
             this.getQEChoice();
         }
@@ -78,7 +79,7 @@ class ShopFloorExecutionController extends ComponentController{
         this.initAttachmentBars();
         this.serialNumbersDisabled = true
         // this.disableSubMenu();
-        
+
 
     }
 
@@ -119,7 +120,7 @@ class ShopFloorExecutionController extends ComponentController{
 
     viewTimeEnable(thisScope){
         thisScope.viewTimeDisabled = false
-        
+
         this.headerWorkOrder = '';
         this.headerOrderQuantity = '';
         this.headerPartNumber = '';
@@ -150,7 +151,7 @@ class ShopFloorExecutionController extends ComponentController{
                 break;
             default:
                 //
-                break;   
+                break;
         }
 
         // TODO what do we do when querying?
@@ -194,7 +195,7 @@ class ShopFloorExecutionController extends ComponentController{
                 break;
             default:
                 this.mruValues = [];
-                break;   
+                break;
         }
     }
 
@@ -242,7 +243,7 @@ class ShopFloorExecutionController extends ComponentController{
             });
     }
 
-    //Set the header information 
+    //Set the header information
     setHeaderInfo(rowData, thisScope) {
         if(rowData){
             thisScope.woNumber = rowData.workOrder;
@@ -251,7 +252,7 @@ class ShopFloorExecutionController extends ComponentController{
             thisScope.partNumberDesc = rowData.partDesc;
             thisScope.partRevision = rowData.partRevision;
             thisScope.orderQty = rowData.orderQty;
-            thisScope.routeRevision = rowData.routeRev; 
+            thisScope.routeRevision = rowData.routeRev;
             thisScope.dateInSystem = rowData.adddate;
             thisScope.dateReleased = rowData.jobdate;
             thisScope.dateCompletionScheduled = rowData.schCompleteDate;
@@ -261,6 +262,7 @@ class ShopFloorExecutionController extends ComponentController{
 	        if(this.sfePwadmin.allowViewWorkOrderNotes == "T"){
 	            this.loadMemoText(rowData, thisScope);
             }
+            thisScope.partIsOnHold = (rowData.partIsOnHold == "T");
         }
     }
 
@@ -351,7 +353,7 @@ class ShopFloorExecutionController extends ComponentController{
             thisScope.skillLevelInfoGridData = data.userRequiredSkillLevelAccessInfo
         }
         thisScope.skillLevelInfoGridConfig = this.getSkillLevelGridConfigs();
-        
+
     }
 
     getSkillLevelGridConfigs() {
@@ -365,11 +367,11 @@ class ShopFloorExecutionController extends ComponentController{
 
     getSkillLevelInfoGridColumns(lang){
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'skillLevel',
                 caption: lang.SKILL_LEVEL
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'skillDesc',
@@ -482,7 +484,7 @@ class ShopFloorExecutionController extends ComponentController{
                 }
                 else{
                     angular.element("#serialNumbersModal").modal("show")
-                    
+
                     if(data.data.assignedSerialNumberList){
                         this.serialNumbersGridData = data.data.assignedSerialNumberList
                     }
@@ -508,7 +510,7 @@ class ShopFloorExecutionController extends ComponentController{
 
     getSerialNumbersGridColumns(lang){
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'configCreated',
                 caption: lang.CONFIG_CREATED,
@@ -517,7 +519,7 @@ class ShopFloorExecutionController extends ComponentController{
                     let cellvalue = (data.configCreated == 'T' || data.configCreated == true)? true: false;
                     return cellvalue;
                 }
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'serialNum',
@@ -601,7 +603,7 @@ class ShopFloorExecutionController extends ComponentController{
                     this.viewClockedTimeConfig = this.getViewClockedTimeConfig();
                 }
 
-            });    
+            });
         angular.element("#viewClockedTime").modal("show");
     }
 
@@ -625,51 +627,51 @@ class ShopFloorExecutionController extends ComponentController{
 
     getViewClockedTimeColumns(lang) {
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'loginid',
                 caption: lang.LOGIN_ID
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'transactType',
                 caption: lang.TRANSACTION_TYPE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'clockInOutTime',
                 caption: lang.CLOCK_IN_OUT
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'laborType',
                 caption: lang.LABOR_TYPE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'rejectDocument',
                 caption: lang.REJECTION_DOC
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'workCenter',
                 caption: lang.WORK_CENTER
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'deptNum',
                 caption: lang.DEPARTMENT_NUMBER
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'operationCode',
                 caption: lang.OPERATION_CODE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'stepOrder',
                 caption: lang.STEP_ORDER
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'stepOrderSub',
