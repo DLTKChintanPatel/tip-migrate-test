@@ -244,7 +244,6 @@ public class ShopFloorService {
     }
 
     public sfePwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
-        
         SfePwadmin sfePwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), SfePwadmin.class);
         sfePwAdminResponseDTO response = new sfePwAdminResponseDTO();
         response.setSfePwAdmin(sfePwadmin);

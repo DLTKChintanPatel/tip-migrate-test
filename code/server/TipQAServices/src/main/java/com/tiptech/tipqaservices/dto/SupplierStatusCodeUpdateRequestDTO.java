@@ -21,6 +21,7 @@ public class SupplierStatusCodeUpdateRequestDTO {
     private boolean isAppliesToSupplierUpdating;
     private boolean isAppliesToPartUpdating;
     private boolean isAppliesToCommodityUpdating;
+    private String allowQueryLbuCodeMaint;
     
     public String getLoginId() {
         return loginId;
@@ -117,7 +118,15 @@ public class SupplierStatusCodeUpdateRequestDTO {
     public void setIsAppliesToCommodityUpdating(boolean isAppliesToCommodityUpdating) {
         this.isAppliesToCommodityUpdating = isAppliesToCommodityUpdating;
     }
-    
+
+    public String getAllowQueryLbuCodeMaint() {
+        return allowQueryLbuCodeMaint;
+    }
+
+    public void setAllowQueryLbuCodeMaint(String allowQueryLbuCodeMaint) {
+        this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

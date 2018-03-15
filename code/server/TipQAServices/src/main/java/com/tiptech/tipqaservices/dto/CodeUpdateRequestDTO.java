@@ -13,7 +13,8 @@ public class CodeUpdateRequestDTO {
     private String businessUnit;
     private boolean doDeleteCode;
     private String loginId;
-    
+    private String allowQueryLbuCodeMaint;
+
     public String getCode() {
         return code;
     }
@@ -61,7 +62,15 @@ public class CodeUpdateRequestDTO {
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
-    
+
+    public String getAllowQueryLbuCodeMaint() {
+        return allowQueryLbuCodeMaint;
+    }
+
+    public void setAllowQueryLbuCodeMaint(String AllowQueryLbuCodeMaint) {
+        this.allowQueryLbuCodeMaint = AllowQueryLbuCodeMaint;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

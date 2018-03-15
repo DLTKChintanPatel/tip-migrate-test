@@ -10,6 +10,7 @@ public class CodeRequestDTO {
     private String businessUnit;
     private String loginId;
     private STATUS_CODE_TYPE statusCodeType;
+    private String allowQueryLbuCodeMaint;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -34,7 +35,15 @@ public class CodeRequestDTO {
     public void setStatusCodeType(STATUS_CODE_TYPE statusCodeType) {
         this.statusCodeType = statusCodeType;
     }
-    
+
+    public String getAllowQueryLbuCodeMaint() {
+        return allowQueryLbuCodeMaint;
+    }
+
+    public void setAllowQueryLbuCodeMaint(String allowQueryLbuCodeMaint) {
+        this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

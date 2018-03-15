@@ -86,17 +86,14 @@ public class ConfigurationService {
     public CapabilityCodesListResponseDTO getCapabilities(CodeRequestDTO request) {
         CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
         List<SrPCodeStatus> capabilities = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        capabilities = processCapabilityDAO.getCapabilityCodesList(businessUnits, "A");
-        responseDTO.setCapabilityCodes(capabilities);
-        return responseDTO;
-    }
+        List<String> businessUnits = new ArrayList<String>();
+        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
+            businessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        }
 
-    public CapabilityCodesListResponseDTO getAllCapabilities(CodeRequestDTO request) {
-        CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
-        List<SrPCodeStatus> capabilities = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
-        capabilities = processCapabilityDAO.getCapabilityCodesList(businessUnits, null);
+        capabilities = processCapabilityDAO.getCapabilityCodesList(businessUnits, "A");
         responseDTO.setCapabilityCodes(capabilities);
         return responseDTO;
     }
@@ -187,8 +184,6 @@ public class ConfigurationService {
     }
 
     public CodeUpdateResponseDTO updateCapabilityCode(CodeUpdateRequestDTO request) throws SQLException {
-        //String currentBusinessUnit = request.getBusinessUnit();
-        //List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         SrPCodeStatus capabilityCode = processCapabilityDAO.getCapabilityCode(request.getCode(), request.getBusinessUnit());
 
@@ -222,7 +217,6 @@ public class ConfigurationService {
         List<String> businessUnitsList = new ArrayList<>();
         businessUnitsList.add(businessUnit);
         businessUnitsList.add(gBusinessUnit.getParentBu());
-
         return businessUnitsList;
     }
 
@@ -249,7 +243,13 @@ public class ConfigurationService {
     public SupplierTypeListingResponseDTO getSupplierTypes(CodeRequestDTO request) {
         SupplierTypeListingResponseDTO supplierTypeResponse = new SupplierTypeListingResponseDTO();
         List<SrVendorType> tempSrVendorTypeList = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
+            businessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        }
+
         tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, "A");
         supplierTypeResponse.setSrVendorTypeList(tempSrVendorTypeList);
 
@@ -275,41 +275,35 @@ public class ConfigurationService {
             boolean isSupplierTypeUsed = false;
             boolean wasSupplierTypeCreated = false;
             String currentBusinessUnit = request.getBusinessUnit();
-            
-            for(SrVendorType supplierType : supplierTypes)
-            {
-                if(supplierType.getVendorType().equals(request.getCode())){
-                    
-                    if(supplierType.getRStatus().equals("A"))//if code is in use, end loop
+
+            for (SrVendorType supplierType : supplierTypes) {
+                if (supplierType.getVendorType().equals(request.getCode())) {
+
+                    if (supplierType.getRStatus().equals("A"))//if code is in use, end loop
                     {
                         isSupplierTypeUsed = true;
                         break;
-                    }                
-                    if(supplierType.getBusinessUnit().equals(currentBusinessUnit)){//if code was created previously, mark true;
+                    }
+                    if (supplierType.getBusinessUnit().equals(currentBusinessUnit)) {//if code was created previously, mark true;
                         wasSupplierTypeCreated = true;
                     }
                 }
             }
-            if(isSupplierTypeUsed)
-            {
+            if (isSupplierTypeUsed) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage("Duplicate Supplier Type already exists in the database.");
                 return response;
-            }
-            else if(wasSupplierTypeCreated)
-            {
+            } else if (wasSupplierTypeCreated) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage("INACTIVE_SUPPLIER_TYPE_ACCESSED");
                 return response;
-            }
-            else
-            {
+            } else {
                 srVendorType.setBusinessUnit(request.getBusinessUnit());
                 srVendorType.setRStatus("A");
                 srVendorType.setVendorType(request.getCode());
                 srVendorType.setVendorTypeDesc(request.getDescription());
                 srVendorType.setRevisedBy(request.getLoginId());
-            }            
+            }
         }
         boolean isSuccess = supplierTypeDAO.createOrUpdateSupplierType(srVendorType);
         if (isSuccess) {
@@ -349,7 +343,8 @@ public class ConfigurationService {
         }
         return response;
     }
-        public CodeUpdateResponseDTO reactivateSupplierType(CodeUpdateRequestDTO request) throws SQLException {
+
+    public CodeUpdateResponseDTO reactivateSupplierType(CodeUpdateRequestDTO request) throws SQLException {
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         List<SrVendorType> vendorTypes = new ArrayList<>();
         vendorTypes = supplierTypeDAO.isSupplierTypeExists(businessUnits, request.getCode());
@@ -374,7 +369,12 @@ public class ConfigurationService {
     public SurveyApprovalListingResponseDTO getSurveyApprovalClasses(CodeRequestDTO request) {
         SurveyApprovalListingResponseDTO surveyApprovalResponse = new SurveyApprovalListingResponseDTO();
         List<GAppClass> tempGAppClassList = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
+            businessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        }
         tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits, "A");
         surveyApprovalResponse.setgAppClass(tempGAppClassList);
 
@@ -387,7 +387,7 @@ public class ConfigurationService {
         List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
         List<GAppClass> surveyApprovalList = new ArrayList<>();
-         surveyApprovalList = gApprovalClassDAO.isSurveyApprovalClassExists(businessUnitList, request.getCode());
+        surveyApprovalList = gApprovalClassDAO.isSurveyApprovalClassExists(businessUnitList, request.getCode());
 
         if (surveyApprovalList.isEmpty()) {
             gAppClass.setBusinessUnit(request.getBusinessUnit());
@@ -399,35 +399,28 @@ public class ConfigurationService {
             boolean isSurveyApprovalUsed = false;
             boolean wasSurveyApprovalCreated = false;
             String currentBusinessUnit = request.getBusinessUnit();
-            
-            for(GAppClass surveyApprovalClass : surveyApprovalList)
-            {
-                if(surveyApprovalClass.getAppClass().equals(request.getCode()))
-                {
-                    if(surveyApprovalClass.getRStatus().equals("A"))//if code is in use
+
+            for (GAppClass surveyApprovalClass : surveyApprovalList) {
+                if (surveyApprovalClass.getAppClass().equals(request.getCode())) {
+                    if (surveyApprovalClass.getRStatus().equals("A"))//if code is in use
                     {
                         isSurveyApprovalUsed = true;
                         break;
                     }
-                    if(surveyApprovalClass.getBusinessUnit().equals(currentBusinessUnit))
-                    {
+                    if (surveyApprovalClass.getBusinessUnit().equals(currentBusinessUnit)) {
                         wasSurveyApprovalCreated = true;
                     }
                 }
             }
-            if(isSurveyApprovalUsed)
-            {
+            if (isSurveyApprovalUsed) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage("Duplicate survey approval class already exists in the database.");
                 return response;
-            }
-            else if(wasSurveyApprovalCreated)
-            {
+            } else if (wasSurveyApprovalCreated) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage("INACTIVE_SURVEY_APPROVAL_CLASS_ACCESSED");
                 return response;
-            }
-            else//reaches if all are inactive
+            } else//reaches if all are inactive
             {
                 gAppClass.setBusinessUnit(request.getBusinessUnit());
                 gAppClass.setRStatus("A");
@@ -435,7 +428,7 @@ public class ConfigurationService {
                 gAppClass.setAppDescription(request.getDescription());
                 gAppClass.setRevisedBy(request.getLoginId());
             }
-        }        
+        }
         boolean isSuccess = gApprovalClassDAO.createOrUpdateSurveyApprovalClass(gAppClass);
         if (isSuccess) {
             response.setIsSuccess(isSuccess);
@@ -444,17 +437,15 @@ public class ConfigurationService {
         }
         return response;
     }
-    
+
     public CodeUpdateResponseDTO reactivateSurveyApprovalClass(CodeUpdateRequestDTO request) throws SQLException {
         List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         List<GAppClass> surveyApprovalList = new ArrayList<>();
         surveyApprovalList = gApprovalClassDAO.isSurveyApprovalClassExists(businessUnits, request.getCode());
         String currentBusinessUnit = request.getBusinessUnit();
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        for(GAppClass surveyClass : surveyApprovalList)
-        {
-            if(surveyClass.getBusinessUnit().equals(currentBusinessUnit))
-            {
+        for (GAppClass surveyClass : surveyApprovalList) {
+            if (surveyClass.getBusinessUnit().equals(currentBusinessUnit)) {
                 surveyClass.setRStatus("A");
                 surveyClass.setRevisedBy(request.getLoginId());
                 surveyClass.setDateRevised(dateUtils.getCurrentDBDate());
@@ -470,7 +461,6 @@ public class ConfigurationService {
 
     public CodeUpdateResponseDTO updateSurveyApprovalClass(CodeUpdateRequestDTO request) throws SQLException {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        //List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());        
         GAppClass gAppClass = gApprovalClassDAO.getSurveyApprovalClass(request.getCode(), request.getBusinessUnit());
         gAppClass.setRevisedBy(request.getLoginId());
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
@@ -497,12 +487,16 @@ public class ConfigurationService {
         }
         return response;
     }
-    
 
     public SrQICCodeListingResponseDTO getSrQICCodeList(CodeRequestDTO request) {
         SrQICCodeListingResponseDTO srQICCodeListResponse = new SrQICCodeListingResponseDTO();
         List<SrQICCodes> tempSrQICCodesList = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList();
+        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
+            businessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        }
         tempSrQICCodesList = srQICCodesDAO.getSrQICCodesList(businessUnits, "A");
         srQICCodeListResponse.setSrQICCodeList(tempSrQICCodesList);
 
@@ -514,7 +508,6 @@ public class ConfigurationService {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         List<String> businessUnitList = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<SrQICCodes> qIndicatorList = srQICCodesDAO.isSrQICCodeExists(businessUnitList, request.getCode());
-        //Boolean isAlreadyExist = srQICCodesDAO.isSrQICCodeExists(businessUnitList, request.getCode());
 
         if (qIndicatorList.isEmpty()) {//if there is no srQICCodes, simply add it.
             srQICCodes.setBusinessUnit(request.getBusinessUnit());
@@ -592,7 +585,6 @@ public class ConfigurationService {
 
     public CodeUpdateResponseDTO updateSrQICCode(CodeUpdateRequestDTO request) throws SQLException {
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         SrQICCodes srQICCode = srQICCodesDAO.getSrQICCode(request.getCode(), request.getBusinessUnit());
         srQICCode.setRevisedBy(request.getLoginId());
         /* If current BU is Master BU check code usage in MBU as well as CBU, else just check in CBU*/
@@ -629,7 +621,12 @@ public class ConfigurationService {
     public SupplierStatusCodesListResponseDTO getSupplierStatusList(CodeRequestDTO request) {
         SupplierStatusCodesListResponseDTO responseDTO = new SupplierStatusCodesListResponseDTO();
         List<SrValidStatus> supplierStatus = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList();
+        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
+                businessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        }
         supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits, request.getStatusCodeType(), "A");
         responseDTO.setSupplierStatusCodes(supplierStatus);
         return responseDTO;
@@ -661,35 +658,28 @@ public class ConfigurationService {
             boolean isSrStatusUsed = false;
             boolean wasSrStatusedCreated = false;
             String currentBusinessUnit = request.getBusinessUnit();
-            
-            for(SrValidStatus supplierCode : SupplierStatusCodes)
-            {
-                if(supplierCode.getSupplierStatus().equals(request.getSupplierStatus()))
-                {
-                    if(supplierCode.getRStatus().equals("A"))//if code is in use, end loop
+
+            for (SrValidStatus supplierCode : SupplierStatusCodes) {
+                if (supplierCode.getSupplierStatus().equals(request.getSupplierStatus())) {
+                    if (supplierCode.getRStatus().equals("A"))//if code is in use, end loop
                     {
                         isSrStatusUsed = true;
                         break;
                     }
-                    if(supplierCode.getBusinessUnit().equals(currentBusinessUnit))
-                    {
+                    if (supplierCode.getBusinessUnit().equals(currentBusinessUnit)) {
                         wasSrStatusedCreated = true;
                     }
                 }
             }
-            if(isSrStatusUsed)
-            {
+            if (isSrStatusUsed) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage("Duplicate supplier status code already exists in the database.");
                 return response;
-            }
-            else if(wasSrStatusedCreated)
-            {
+            } else if (wasSrStatusedCreated) {
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 response.setMessage("INACTIVE_SUPPLIER_STATUS_CODE_ACCESSED");
                 return response;
-            }
-            else//reaches if all are inactive, and current business unit never created the code
+            } else//reaches if all are inactive, and current business unit never created the code
             {
                 supplierStatusCode.setStatusCode(request.getStatusCode());
                 supplierStatusCode.setSupplierStatus(request.getSupplierStatus());
@@ -709,19 +699,18 @@ public class ConfigurationService {
         response.setIsSuccess(isSuccess);
         return response;
     }
-    public CodeUpdateResponseDTO reactivateSupplierStatusCode(SupplierStatusCodeUpdateRequestDTO request) throws SQLException{
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());            
-        List<SrValidStatus> SupplierStatusList = new ArrayList<>();        
+
+    public CodeUpdateResponseDTO reactivateSupplierStatusCode(SupplierStatusCodeUpdateRequestDTO request) throws SQLException {
+        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<SrValidStatus> SupplierStatusList = new ArrayList<>();
         SupplierStatusList = supplierStatusCodesDAO.isSupplierStatusCodeExists(request.getSupplierStatus(), businessUnits);
         String currentBusinessUnit = request.getBusinessUnit();
-        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();        
-        for(SrValidStatus supplierStatusCode : SupplierStatusList)
-        {
-            if(supplierStatusCode.getBusinessUnit().equals(currentBusinessUnit))
-            {
+        CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
+        for (SrValidStatus supplierStatusCode : SupplierStatusList) {
+            if (supplierStatusCode.getBusinessUnit().equals(currentBusinessUnit)) {
                 supplierStatusCode.setRStatus("A");
                 supplierStatusCode.setRevisedBy(request.getLoginId());
-                supplierStatusCode.setDateRevised(dateUtils.getCurrentDBDate()); 
+                supplierStatusCode.setDateRevised(dateUtils.getCurrentDBDate());
                 boolean isSuccess = supplierStatusCodesDAO.createOrUpdateSupplierStatusCode(supplierStatusCode);
                 response.setIsSuccess(isSuccess);
                 response.setSrValidStatus(supplierStatusCode);
@@ -734,7 +723,6 @@ public class ConfigurationService {
     }
 
     public CodeUpdateResponseDTO updateSupplierStatusCode(SupplierStatusCodeUpdateRequestDTO request) throws SQLException {
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
         CodeUpdateResponseDTO response = new CodeUpdateResponseDTO();
         SrValidStatus statusCode = supplierStatusCodesDAO.getSupplierStatusCode(request.getSupplierStatus(), request.getBusinessUnit());
 
