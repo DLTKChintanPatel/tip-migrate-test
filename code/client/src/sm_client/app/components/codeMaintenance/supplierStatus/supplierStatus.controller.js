@@ -33,7 +33,7 @@ class SupplierStatusController extends CodeMaintenanceController {
 
      getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.supplierStatusService.getSupplierStatusGridColumns();
+        gridConfig['columns'] = this.supplierStatusService.getSupplierStatusGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
         }
