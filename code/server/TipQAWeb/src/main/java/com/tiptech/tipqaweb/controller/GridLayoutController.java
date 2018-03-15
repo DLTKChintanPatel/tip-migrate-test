@@ -28,69 +28,99 @@ public class GridLayoutController {
     
     @RequestMapping(value = "/getGridLayout", method = RequestMethod.PUT)
     public GridLayoutDTO getGridLayout(@RequestBody GetGridLayoutRequestDTO req){
+        GridLayoutDTO response = null;
         try {    
-            GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
-            return gridLayoutDTO;
+            if (req != null && req.validate()) {
+            //GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
+            //return gridLayoutDTO;
+            response = gridLayoutService.getGridLayout(req);
+            return response;
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            GridLayoutDTO response = new GridLayoutDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            //GridLayoutDTO response = new GridLayoutDTO();
+            response = new GridLayoutDTO();
+            response.setMessage(e.getMessage());
+            
         }
+        return response;
     }
     
     @RequestMapping(value = "/setGridLayout", method = RequestMethod.PUT)
     public SetGridLayoutResponseDTO setGridLayout(@RequestBody GridLayoutDTO layout){
+        SetGridLayoutResponseDTO response = null;
         try {
-            SetGridLayoutResponseDTO setGridLayoutResponseDTO = gridLayoutService.setGridLayout(layout);
-            return setGridLayoutResponseDTO;
+            if (layout != null && layout.validate()) {
+                //SetGridLayoutResponseDTO setGridLayoutResponseDTO = gridLayoutService.setGridLayout(layout);
+                //return setGridLayoutResponseDTO;
+                response = gridLayoutService.setGridLayout(layout);
+                return response;
+            }
         } catch (Exception e) {
             System.out.println(layout.toString());
             logger.error(e.getMessage(), e);
-            SetGridLayoutResponseDTO response = new SetGridLayoutResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            //SetGridLayoutResponseDTO response = new SetGridLayoutResponseDTO();
+            response = new SetGridLayoutResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
     
     
     @RequestMapping(value = "/getGridConfigList", method = RequestMethod.PUT)
     public GridConfigListDTO getGridConfigList(@RequestBody GetGridLayoutRequestDTO req){
-        try {    
-            GridConfigListDTO gridConfigs = gridLayoutService.getGridConfigList(req);
-            return gridConfigs;
+        GridConfigListDTO response = null;
+        try {  
+            if (req != null && req.validate()) {
+                //GridConfigListDTO gridConfigs = gridLayoutService.getGridConfigList(req);
+                //return gridConfigs;
+                response = gridLayoutService.getGridConfigList(req);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            GridConfigListDTO response = new GridConfigListDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            //GridConfigListDTO response = new GridConfigListDTO();
+            response = new GridConfigListDTO();
+            response.setMessage(e.getMessage());
+            //return response;
         }
+        return response;
     }
     
     @RequestMapping(value = "/deleteGridConfig", method = RequestMethod.PUT)
-    public GridConfigDeleteResponseDTO deleteGridConfig(@RequestBody GridConfigDeleteRequestDTO req){
-        try {    
-            GridConfigDeleteResponseDTO response = gridLayoutService.deleteGridConfig(req);
-            return response;
+    public GridConfigDeleteResponseDTO deleteGridConfig(@RequestBody GridConfigDeleteRequestDTO req) {
+        GridConfigDeleteResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                //GridConfigDeleteResponseDTO response = gridLayoutService.deleteGridConfig(req);
+                response = gridLayoutService.deleteGridConfig(req);
+                return response;
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            GridConfigDeleteResponseDTO response = new GridConfigDeleteResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            //GridConfigDeleteResponseDTO response = new GridConfigDeleteResponseDTO();
+            response = new GridConfigDeleteResponseDTO();
+            response.setMessage(e.getMessage());
+            //return response;
         }
+        return response;
     }
     
     @RequestMapping(value = "/updateGridLayout", method = RequestMethod.PUT)
-    public GridConfigUpdateResponseDTO updateGridLayout(@RequestBody GridConfigDTO request){
+    public GridConfigUpdateResponseDTO updateGridLayout(@RequestBody GridConfigDTO request) {
+        GridConfigUpdateResponseDTO response = null;
         try {
-            GridConfigUpdateResponseDTO response = gridLayoutService.updateGridConfig(request);
-            return response;
+            if (request != null && request.validate()) {
+                //GridConfigUpdateResponseDTO response = gridLayoutService.updateGridConfig(request);
+                response = gridLayoutService.updateGridConfig(request);
+                return response;
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            GridConfigUpdateResponseDTO response = new GridConfigUpdateResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            //GridConfigUpdateResponseDTO response = new GridConfigUpdateResponseDTO();
+            response = new GridConfigUpdateResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 }

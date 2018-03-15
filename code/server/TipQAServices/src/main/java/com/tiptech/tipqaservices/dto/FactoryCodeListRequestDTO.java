@@ -11,7 +11,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  *
  * @author Dhaivat
  */
-public class FactoryCodeListRequestDTO extends BaseRequestDTO{
+public class FactoryCodeListRequestDTO extends BaseRequestDTO {
+
     private String appliesToAm;
     private String appliesToCa;
     private String appliesToIp;
@@ -66,6 +67,16 @@ public class FactoryCodeListRequestDTO extends BaseRequestDTO{
     public void setAppliesToDm(String appliesToDm) {
         this.appliesToDm = appliesToDm;
     }
-    
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Factory Code List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

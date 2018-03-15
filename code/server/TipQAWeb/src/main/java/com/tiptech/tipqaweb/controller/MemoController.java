@@ -25,52 +25,67 @@ public class MemoController {
 
     @RequestMapping(value = "/memo", method = RequestMethod.PUT)
     public @ResponseBody MemoResponseDTO receivingCorrectiveAction(@RequestBody MemoRequestDTO req) {
-        MemoResponseDTO resp = new MemoResponseDTO();
+        MemoResponseDTO resp = null;
         try {
-            resp = memoService.getMemoText(req, req.getBusinessUnit());
+            if (req != null && req.validate()) {
+                resp = memoService.getMemoText(req, req.getBusinessUnit());
+            }
         } catch (Exception e) {
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            resp.setMessage("Service failed due to unexpected exception.");
+            resp = new MemoResponseDTO();
+            resp.setMessage(e.getMessage());
         }
         return resp;
     }
     
     @RequestMapping(value = "/memoAudit", method = RequestMethod.PUT)
     public @ResponseBody MemoResponseDTO getMemoAudit(@RequestBody MemoRequestDTO req) {
-        MemoResponseDTO resp = new MemoResponseDTO();
+        MemoResponseDTO resp = null;
         try {
-            resp = memoService.getMemoTextAudit(req, req.getBusinessUnit());
+            if (req != null && req.validate()) {
+                resp = memoService.getMemoTextAudit(req, req.getBusinessUnit());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            resp.setMessage("Service failed due to unexpected exception.");
+            resp = new MemoResponseDTO();
+            resp.setMessage(e.getMessage());
         }
         return resp;
     }
     
     @RequestMapping(value = "/getMemoText", method = RequestMethod.PUT)
     public @ResponseBody MemoResponseDTO getMemoText(@RequestBody MemoRequestDTO req) {
-        MemoResponseDTO resp = new MemoResponseDTO();
+        MemoResponseDTO resp = null;
         try {
-            resp = memoService.getMemoText(req, req.getBusinessUnit(), false);
+            if (req != null && req.validate()) {
+                resp = memoService.getMemoText(req, req.getBusinessUnit(), false);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            resp.setMessage("Service failed due to unexpected exception.");
+            resp = new MemoResponseDTO();
+            resp.setMessage(e.getMessage());
         }
         return resp;
     }
 
     @RequestMapping(value = "/getMemoHistText", method = RequestMethod.PUT)
-    public @ResponseBody MemoResponseDTO getMemoHistText(@RequestBody MemoRequestDTO request){
+    public @ResponseBody MemoResponseDTO getMemoHistText(@RequestBody MemoRequestDTO request) {
+        MemoResponseDTO response = null;
         try {
-            MemoResponseDTO response = memoService.getMemoHistText(request);
-            return response;
+            if (request != null && request.validate()) {
+                //MemoResponseDTO response = memoService.getMemoHistText(request);
+                //return response;
+                response = memoService.getMemoHistText(request);
+            }
         } catch (Exception e) {
             System.out.println(request.toString());
             logger.error(e.getMessage(), e);
-            MemoResponseDTO response = new MemoResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            //MemoResponseDTO response = new MemoResponseDTO();
+            response = new MemoResponseDTO();
+            response.setMessage(e.getMessage());
+            //return response;
         }
+        return response;
     }
 }

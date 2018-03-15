@@ -18,5 +18,16 @@ public class GridConfigDeleteRequestDTO {
     public void setgUserSettingsPk(long gUserSettingsPk) {
         this.gUserSettingsPk = gUserSettingsPk;
     }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getgUserSettingsPk() == 1) {
+            String message = "Config Delete request expects a value for the following : \nReceived the values :\nUser Settings : " + getgUserSettingsPk();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 
 }
