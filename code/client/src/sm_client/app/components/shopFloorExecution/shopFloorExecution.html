@@ -159,7 +159,7 @@
             <button class="btn btn-md btn-sm btn-default blue-clr" ng-if="vm.clockOnActive" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}"> <span class="glyphicon glyphicon-time"></button> 
             <!-- disabled -->
             <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLICK_ON}}" ng-click="vm.openCLockOnModal()"> <span class="glyphicon glyphicon-time"></button>
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.viewTime()"> {{ vm.vari[0].VIEW_TIME }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="vm.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="false"> <span class="glyphicon glyphicon-list-alt"></span> </button>
         </div>
@@ -307,7 +307,7 @@
                 <hr>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.viewClockedTimeContainer" gridconfig="vm.viewClockedTimeConfig" results="vm.sfeClockGridData"></tipgrid>
+                        <tipgrid gridcontainer="vm.viewTimeGridContainer" gridconfig="vm.viewTimeGridConfig" results="vm.viewTimeGridData"></tipgrid>
                     </div>
                 </div>
             </div>

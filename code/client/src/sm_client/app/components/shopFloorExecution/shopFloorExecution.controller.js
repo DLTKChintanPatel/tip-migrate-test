@@ -30,9 +30,9 @@ class ShopFloorExecutionController extends ComponentController{
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.shopFloorExecutionService = shopfloorexecutionservice;
-        this.viewClockedTimeContainer = 'viewClockedTimeContainer';
         this.getPwadmin();
         this.completionsVisible = false
+        this.viewTimeGridContainer = 'viewTimeGridContainer';
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer"
         this.serialNumbersGridContainer = "serialNumbersGridContainer"
         this.viewTimeGridContainer = 'viewTimeGridContainer';
@@ -590,8 +590,7 @@ class ShopFloorExecutionController extends ComponentController{
     }
 
     //Show View Clocked Time model
-    viewTime(){
-
+    getViewTimeData(){
         if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder){
             let params = {
                 workOrder: this.domain.selectedWorkOrderData.workOrder, 
@@ -637,7 +636,7 @@ class ShopFloorExecutionController extends ComponentController{
                     this.setClockedTimeHeader(self.timeClockedRowData);
                 }
             } else if ( lastSelectedRow ){
-                this.changeSelectedRow();
+                this.changeViewTimeSelectedRow();
                 this.setClockedTimeHeader(lastSelectedRow);
             } 
         }
@@ -648,7 +647,7 @@ class ShopFloorExecutionController extends ComponentController{
                 this.domain.currentClockedRecordIndex = this.domain.clockedGridResults.indexOf(e.data);
                 this.domain.selectedClockedListRow = this.domain.clockedGridResults[this.domain.currentClockedRecordIndex];
                 self.domain.setSelectedClockedListRow(rowData);
-                self.changeSelectedRow();
+                self.changeViewTimeSelectedRow();
                 this.setClockedTimeHeader(rowData);
             }
             
@@ -770,8 +769,8 @@ class ShopFloorExecutionController extends ComponentController{
 
     }
 
-    changeSelectedRow(){
-        let dataGrid = getGridInstance(this.viewClockedTimeContainer);
+    changeViewTimeSelectedRow(){
+        let dataGrid = getGridInstance(this.viewTimeGridContainer);
         dataGrid.selectRows(this.domain.selectedClockedListRow, false);
     }
 
