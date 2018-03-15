@@ -6,7 +6,8 @@ class ShopFloorExecutionDomain {
     constructor(){
         SFE.set(this,{});
         this.isOperationAccesible = true
-        this.currentOperationInfo = {}
+        this.currentOperationInfo = {};
+		this.selectedWorkOrderData = {};
         this.selectedClockedListRow = null;
         this.clockedGridResults = [];
 
@@ -32,7 +33,15 @@ class ShopFloorExecutionDomain {
 
         this.current = this.infoWO;
         this.sfePwAdmin = {};
+        this.QEChoices = [];
         this.sfeInstructionData = null;
+
+        this.mruMap = new Map();
+        this.mruMap.set("WO", []);
+        this.mruMap.set("SN", []);
+        this.mruMap.set("PN", []);
+        this.mruMap.set("LO", []);
+        this.mruMap.set("NO", []);
     }
 
     clearDomain(){

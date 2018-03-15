@@ -93,7 +93,7 @@
                                     </div>
                                     <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
                                     <div class="col-sm-8 has-feedback" ng-if="vm.internalUser">
-                                        <input type="text" ng-model="vm.supplier" class="form-control" ng-change="vm.updateSiteCode()" />
+                                        <input type="text" ng-model="vm.supplier" class="form-control" ng-disabled="vm.disableSupplierField" ng-change="vm.updateSiteCode()" />
                                         <span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
                                         <br/>
                                     </div>
@@ -107,17 +107,17 @@
                                     </div>
                                     <div class="col-sm-8" ng-if="!vm.internalUser">
                                         <div ng-if="vm.supplierLength == 1">
-                                            <input type="text" class="form-control" ng-model="vm.siteCode">
+                                            <input type="text" class="form-control" ng-model="vm.siteCode" ng-disabled="vm.disableSupplierField">
                                             <br/>
                                         </div>
                                         <div ng-if="vm.supplierLength > 1">
-                                            <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]"
+                                            <select class="form-control" ng-model="vm.siteCode" ng-disabled="vm.disableSupplierField" ng-options="siteCode for siteCode in vm.userData.supplierSiteCodeMap[vm.supplier]"
                                                 ng-change="vm.getDefaultContacts()"></select>
                                             <br/>
                                         </div>
                                     </div>
                                     <div class="col-sm-8" ng-if="vm.internalUser">
-                                        <select class="form-control" ng-model="vm.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList" ng-change="vm.getDefaultContacts()"></select>
+                                        <select class="form-control" ng-model="vm.siteCode" ng-disabled="vm.disableSupplierField" ng-options="siteCode for siteCode in vm.siteCodeList" ng-change="vm.getDefaultContacts()"></select>
                                         <!-- <input type="text"  ng-value="vm.userData.restrictSupplierSite" class="form-control" disabled> -->
                                         <br/>
                                     </div>
