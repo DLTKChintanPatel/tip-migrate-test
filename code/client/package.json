@@ -27,6 +27,7 @@
     "dateformat": "^1.0.12",
     "debug": "^2.2.0",
     "del": "^2.2.0",
+    "eslint": "^4.18.1",
     "eslint-config-angular": "^0.4.0",
     "eslint-plugin-angular": "^0.15.0",
     "eslint-plugin-es6-recommended": "^0.1.2",

@@ -2313,11 +2313,6 @@ class DataService {
         return this.doPut('sf/pwAdmin', params);
     }
 
-    static factory($q, $http, restService) {
-        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new DataService($q, $http, restService);
-    }
-
     // SFE services
     getSFEWorkOrderList(params) {
         return this.doPut('sf/getWorkOrderList', params);
@@ -2357,6 +2352,11 @@ class DataService {
     }
     getSfeClock(params) {
         return this.doPut('sf/getSfeClock',params);
+    }
+
+    static factory($q, $http, restService) {
+        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
+        return new DataService($q, $http, restService);
     }
 
 }
