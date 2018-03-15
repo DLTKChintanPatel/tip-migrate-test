@@ -15,7 +15,7 @@ class ShopFloorExecutionController extends ComponentController{
         this.userData = this.dataService.getUser().getUserData();
         this.shopfloorexecutionservice = shopfloorexecutionservice;
         this.vari = this.dataService.returnLanguage();
-        this.getPwadmin();
+        this.completionsVisible = false
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer"
         this.serialNumbersGridContainer = "serialNumbersGridContainer"
         this.skillLevelInfoGridData = [];
@@ -28,12 +28,12 @@ class ShopFloorExecutionController extends ComponentController{
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
         });
-
+        this.getPwadmin();
 
         this.initAttachmentBars();
         this.serialNumbersDisabled = true
         // this.disableSubMenu();
-
+        
 
     }
 
@@ -62,6 +62,16 @@ class ShopFloorExecutionController extends ComponentController{
         thisScope.clockOnDisable = true
     }
 
+    subMenuDisableAll(thisScope){
+        thisScope.completionDisabled = true
+        thisScope.shopDataDisabled = true
+        thisScope.clockOnActive = false
+        thisScope.clockOnDisable = true
+        thisScope.viewTimeDisabled = true
+        thisScope.serialNumbersDisabled = true
+        thisScope.fullScreenDisable = true
+    }
+
     viewTimeEnable(thisScope){
         thisScope.viewTimeDisabled = false
         
@@ -84,12 +94,16 @@ class ShopFloorExecutionController extends ComponentController{
         }
         this.dataService.getSFEPwAdmin(params)
             .then(data => {
-                $log.info('get sfepwadmin: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                $log.info('get sfepwadmin: ', data.data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message
+                    angular.element("#warningModalParent").modal("show");
                 } else {
                     this.domain.setSfePwadmin(data.data.sfePwAdmin);
                     this.sfePwadmin = data.data.sfePwAdmin;
+                    if(this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T"){
+                        this.completionsVisible = true;
+                    }
                 }
 
             });
@@ -108,6 +122,9 @@ class ShopFloorExecutionController extends ComponentController{
             thisScope.dateInSystem = rowData.adddate;
             thisScope.dateReleased = rowData.jobdate;
             thisScope.dateCompletionScheduled = rowData.schCompleteDate;
+            thisScope.headerWorkOrder =  rowData.workOrder;
+            thisScope.headerOrderQuantity = rowData.orderQty;
+            thisScope.headerPartNumber = rowData.partNumber;
 	        if(this.sfePwadmin.allowViewWorkOrderNotes == "T"){
 	            this.loadMemoText(rowData, thisScope);
 	        }
@@ -320,24 +337,31 @@ class ShopFloorExecutionController extends ComponentController{
 
     openSerialNumbersModal(){
         //DDD: TODO check for Workorder is not null
-        let params ={
-            workOrder:"2.27.18",
-            businessUnit: this.userData.businessUnit
-        }
-        this.dataService.getAssignedSerialNumbersForWorkOrder(params).then(data =>{
-            if(data.data.message){
-                this.warningMessage = data.data.message
-                angular.element("#warningModalParent").modal("show")
+        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder){
+            let params ={
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
+                businessUnit: this.userData.businessUnit
             }
-            else{
-                angular.element("#serialNumbersModal").modal("show")
-                this.serialNumbersGridData = []
-                if(data.data.assignedSerialNumberList){
-                    this.serialNumbersGridData = data.data.assignedSerialNumberList
+            this.dataService.getAssignedSerialNumbersForWorkOrder(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message
+                    angular.element("#warningModalParent").modal("show")
                 }
-                this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
-            }
-        })
+                else{
+                    angular.element("#serialNumbersModal").modal("show")
+                    
+                    if(data.data.assignedSerialNumberList){
+                        this.serialNumbersGridData = data.data.assignedSerialNumberList
+                    }
+                    this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
+                }
+            })
+        }
+        else{
+            angular.element("#serialNumbersModal").modal("show")
+            this.serialNumbersGridData = []
+            this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
+        }
     }
 
     getSerialNumbersGridConfigs() {

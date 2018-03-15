@@ -7,6 +7,7 @@ class ShopFloorExecutionDomain {
         SFE.set(this,{});
         this.isOperationAccesible = true
         this.currentOperationInfo = {}
+        this.selectedWorkOrderData = {}
 
         this.infoTI = {
             "queryType" : 'TIQuery',
