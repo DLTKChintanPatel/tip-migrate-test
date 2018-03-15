@@ -523,6 +523,12 @@ SHOW_DASHBOARD = Show Dashboard
 CLOCK_OFF_SFE_COMPLETE = Clock off when completing a SFE operation
 LOGIN_EXPIRED_RELOGIN = Your login session has expired.
 
+#Code Maintenance
+APPLIES_TO_COMMODITY = Applies To Commodity
+APPLIES_TO_PART = Applies To Part
+APPLIES_TO_SUPPLIER = Applies To Supplier
+REACTIVATE_CONFIRM = This code is currently inactive. Would you like to reactivate?
+
 #SRCAT General screen
 INVALID_LOGINID = Invalid Login id
 INVALID_APPR_GROUP = Invalid Approval Group
@@ -1218,9 +1224,6 @@ HOST_ID = Host Id
 CAPABILITY_CODE = Capability Code
 PARENT_SUPPLIER = Parent Supplier
 SUPPLIER_SUBTIER_TYPE_WARNING = is currently associated as a sub-tier to other suppliers. The Assoication(s) must be removed before making this change.
-
-#Capability Code Maintenance
-REACTIVATE_CONFIRM = This code is currently inactive, would you like to reactivate?
 
 #smReportSetup.html
 REPORT_SETUP_HINT =
