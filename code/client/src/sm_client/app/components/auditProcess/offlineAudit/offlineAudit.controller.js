@@ -4,12 +4,12 @@ import AuditProcessController from '../auditProcess.controller';
 
 class OfflineAuditController extends AuditProcessController {
     constructor(offlineAuditService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
-        super('offlineAudit', dataService, auditprocessdomain, $state, $stateParams, $q, $scope, $timeout);
+        super('offlineAudit', dataService, auditprocessdomain, offlineAuditService, $state, $stateParams, $q, $scope, $timeout);
         this.offlineAuditService = offlineAuditService;
         this.isRecordViewOnly = false;
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
-        this.amsn = this.domain.getAuditIdentificationParams().amSn;
+        this.amsn = this.domain.getAuditIdentificationParams().amsn;
         $log.info("amsn: " + this.amsn);    
         
         $scope.$on('tip:logout', (event) => {
