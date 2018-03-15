@@ -1,5 +1,6 @@
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
@@ -39,6 +40,13 @@ class ShopFloorExecutionController extends ComponentController{
             this.initLanguage($timeout);
         } 
 
+        this.woNumber = ""
+        this.orderQty = ""
+        this.partNumber = ""
+
+        this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
+        
+
         let self = this;
         if (this.vari) {
             if ( this.domain.QEChoices.length == 0 ) {
@@ -59,11 +67,16 @@ class ShopFloorExecutionController extends ComponentController{
             self.buildQuickEntry(self.vari[0]);
         });
 
+        this.allowQEFind = true;
+        
+        if ( ! this.domain.QEChoice ) {
+            this.getQEChoice();
+        }
+        this.QEValue = "";
 
         this.initAttachmentBars();
         this.serialNumbersDisabled = true
         // this.disableSubMenu();
-
 
     }
 
@@ -98,17 +111,41 @@ class ShopFloorExecutionController extends ComponentController{
         this.headerWorkOrder = '';
         this.headerOrderQuantity = '';
         this.headerPartNumber = '';
-
-        if ( ! this.domain.QEChoice ) {
-            this.getQEChoice();
-        }
-        this.QEValue = "";
     }
 
     qeQueryBegin() {
         $log.info("qeQueryBegin");
+        let idx = lodash.indexOf(this.mruValues, this.QEValue);
+        if ( idx >= 0 ) {
+            this.mruValues.splice(idx,1);
+        }
+        this.mruValues.unshift(this.QEValue);
+        switch ( this.domain.QEChoice ) {
+            case "SN":
+                //
+                break;
+            case "PN":
+                //
+                break;
+            case "LO":
+                //
+                break;
+            case "NO":
+                //
+                break;
+            case "WO":
+                //
+                break;
+            default:
+                //
+                break;   
+        }
 
         // TODO what do we do when querying?
+    }
+
+    setQEValue(item) {
+        this.QEValue = item;
     }
 
     buildQuickEntry(lang) {
@@ -127,7 +164,26 @@ class ShopFloorExecutionController extends ComponentController{
 
     openQEMRU() {
         $log.info("openQEMRU");
-        // TODO
+        switch ( this.domain.QEChoice ) {
+            case "SN":
+                this.mruValues = this.domain.mruMap.get("SN");
+                break;
+            case "PN":
+                this.mruValues = this.domain.mruMap.get("PN");
+                break;
+            case "LO":
+                this.mruValues = this.domain.mruMap.get("LO");
+                break;
+            case "NO":
+                this.mruValues = this.domain.mruMap.get("NO");
+                break;
+            case "WO":
+                this.mruValues = this.domain.mruMap.get("WO");
+                break;
+            default:
+                this.mruValues = [];
+                break;   
+        }
     }
 
     openQEFind() {
@@ -137,6 +193,9 @@ class ShopFloorExecutionController extends ComponentController{
 
     changeQEChoice() {
         $log.info("changeQEChoice");
+        this.QEValue = "";
+        this.mruValues = this.domain.mruMap.get(this.domain.QEChoice);
+
         // TODO save choice
     }
 
@@ -144,13 +203,8 @@ class ShopFloorExecutionController extends ComponentController{
         $log.info("getQEChoice");
         this.domain.QEChoice = "WO";
         // TODO retrieve choice from DB
-    }
-
-
-    setHeader(wo, qty, pn) {
-        this.headerWorkOrder = wo;
-        this.headerOrderQuantity = qty;
-        this.headerPartNumber = pn;
+        //
+        this.mruValues = this.domain.mruMap.get(this.domain.QEChoice);
     }
 
     //get SFE PwAdmin Data
@@ -188,7 +242,7 @@ class ShopFloorExecutionController extends ComponentController{
             thisScope.dateCompletionScheduled = rowData.schCompleteDate;
 	        if(this.sfePwadmin.allowViewWorkOrderNotes == "T"){
 	            this.loadMemoText(rowData, thisScope);
-	        }
+            }
         }
     }
 

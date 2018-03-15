@@ -608,6 +608,48 @@ input[type="button"].btn-block {
   .modal-lg {
     width: 900px; } }
 
+.modal2 {
+  display: none;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1070;
+  -webkit-overflow-scrolling: touch;
+  outline: 0; }
+
+.modal2-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1060;
+  background-color: #000000; }
+  
+.modal3 {
+  display: none;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1090;
+  -webkit-overflow-scrolling: touch;
+  outline: 0; }
+
+.modal3-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1080;
+  background-color: #000000; }
+  
 // header.html ----------------------------------------------------------------------------------------------
 .collapse {
   position: relative;
