@@ -756,7 +756,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.caRecord.caSupplier = "";
                         this.caRecord.siteCode = "";
                         this.lookUpUIElementById["caSupplier"].isReadOnly = false;
-                        this.lookUpUIElementById["siteCode"].isReadOnly =  false;
+                        this.lookUpUIElementById["siteCode"].isReadOnly =  false; 
                     } else {
                         this.caRecord.caPn = data.partNumber;
                         this.caRecord.mfgPartNumber = data.mfgPartNumber;
