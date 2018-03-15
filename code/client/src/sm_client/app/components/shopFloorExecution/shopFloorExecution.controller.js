@@ -15,12 +15,14 @@ class ShopFloorExecutionController extends ComponentController{
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.shopFloorExecutionService = shopfloorexecutionservice;
-        this.viewClockedTime = 'viewClockedTime';
         this.completionsVisible = false
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer"
         this.serialNumbersGridContainer = "serialNumbersGridContainer"
+        this.viewTimeGridContainer = 'viewTimeGridContainer';
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData =[]
+        this.viewTimeGridData = []
+        this.laborType = "REG"
         if (!this.vari){
             this.initLanguage($timeout);
         }  
@@ -33,6 +35,7 @@ class ShopFloorExecutionController extends ComponentController{
 
         this.initAttachmentBars();
         this.serialNumbersDisabled = true
+        this.isNcNumberDisabled = true
         // this.disableSubMenu();
         
 
@@ -452,30 +455,37 @@ class ShopFloorExecutionController extends ComponentController{
 
     //Show View Clocked Time model
     viewTime(){
-        let params = {
-            workOrder: '1.12.16.1', //TODO only for test
-            businessUnit: this.userData.businessUnit
-        }
-        this.dataService.getSfeClock(params)
-            .then(data => {
-                $log.info('get sfepwadmin: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message
-                    angular.element("#warningModalParent").modal("show")
-                } else {
-                    if(data.data.sfeClockList){
-                        this.sfeClockGridData = data.data.sfeClockList;
-                    }
-                    this.viewClockedTimeConfig = this.getViewClockedTimeConfig();
-                }
 
-            });    
-        angular.element("#viewClockedTime").modal("show");
+        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder){
+            let params = {
+                workOrder: this.domain.selectedWorkOrderData.workOrder, 
+                businessUnit: this.userData.businessUnit
+            }
+            this.dataService.getSfeClock(params)
+                .then(data => {
+                    $log.info('get sfepwadmin: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message
+                        angular.element("#warningModalParent").modal("show")
+                    } else {
+                        angular.element("#viewClockedTime").modal("show")
+                        if(data.data.sfeClockList){
+                            this.viewTimeGridData = data.data.sfeClockList;
+                        }
+                        this.viewTimeGridConfig = this.getViewTimeGridConfig();
+                    }
+                });    
+        }
+        else{
+            angular.element("#viewClockedTime").modal("show")
+            this.viewTimeGridData =[];
+            this.viewTimeGridConfig = this.getViewTimeGridConfig();
+        }
     }
 
-    getViewClockedTimeConfig() {
+    getViewTimeGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getViewClockedTimeColumns(this.vari[0]);
+        gridConfig['columns'] = this.getViewTimeGridColumns(this.vari[0]);
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
         }
@@ -545,6 +555,55 @@ class ShopFloorExecutionController extends ComponentController{
             }
         ];
         return columns;
+    }
+
+    clockOnOrClockOff(clockOn){
+        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder && this.domain.currentOperationInfo && this.domain.currentOperationInfo.operationCode){
+            let params ={
+                clockSn: 0,
+                loginId: this.userData.loginId,
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
+                operationCode: this.domain.currentOperationInfo.operationCode,
+                transactType: clockOn == true ? "I":"O",
+                stepOrder: this.domain.currentOperationInfo.stepOrder ? this.domain.currentOperationInfo.stepOrder : 0,
+                stepOrderSub: this.domain.currentOperationInfo.stepOrderSub ? this.domain.currentOperationInfo.stepOrderSub:0,
+                workCenter: this.domain.currentOperationInfo.workCenter,
+                clockInOutTime: null,
+                businessUnit: this.userData.businessUnit,
+                laborType: this.laborType,
+                rejectDocument: this.ncNumber,
+                deptNum: this.domain.currentOperationInfo.deptCode
+            }
+
+            this.dataService.saveClockOnClockOffData(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message
+                    if(clockOn){
+                        angular.element("#clockOnModal").modal("hide")
+                    }
+                    // else
+                    angular.element("#warningModalParent").modal("show")
+                }
+                else{
+                    if(clockOn){
+                        $log.info("cloked on");
+                        this.clockOnActive = true;
+                        angular.element("#clockOnModal").modal("hide")
+                    }
+                    else{
+                        $log.info("cloked off");
+                        this.clockOnActive = false;
+                    }
+
+                    
+                }
+            })
+        }
+
+    }
+
+    openNcNumberFindForm(){
+
     }
 
 }
