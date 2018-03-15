@@ -465,7 +465,7 @@ class NonconformanceController extends ComponentController {
         
         if(selectedRows.length > 0){
             if(this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn){
-                super.unlockNc(this.domain.getNcData().ncRecord.ncsn);
+                this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
             }
             if (this.domain.getPwadmin().allowViewWdPriorToWcl == 'F') {
                 $('#ncDisposition').hide();

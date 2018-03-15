@@ -15,13 +15,13 @@ class SfeListController extends ShopFloorExecutionController {
         this.sfeListService = sfeListService;
 
         this.sfeListGridContainer = this.domain.current.gridContainer;
-        
+
         this.sfeListGenericName = this.enums.SFE_LIST_GENERIC_NAME;
         this.parentScope = $scope.$parent.$parent.vm;
         super.disableSubMenu(this.parentScope);
-        
+
         this.sfeListGridData = this.domain.current.gridData;
-        
+
         this.sfeListgridCanEdit = false;
 
         this.loadFunction = this.executeQuery;
@@ -46,7 +46,7 @@ class SfeListController extends ShopFloorExecutionController {
         //     "conditions" : []
         // }
         // params.conditions = JSON.stringify(q);
-        
+
         if (this.vari) {
             this.domain.infoWO.gridConfig = this.listGetGridConfig(this, "WOQuery");
             this.domain.infoTI.gridConfig = this.listGetGridConfig(this, "TIQuery");
@@ -86,9 +86,8 @@ class SfeListController extends ShopFloorExecutionController {
         }
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
-            $log.info('gridContainer: ' + self.domain.current.gridContainer);
             var dataGrid = getGridInstance(self.domain.current.gridContainer);
-            
+
             if(this.domain.current.gridData.length > 0){
 
                 let filter =  dataGrid.getCombinedFilter();
@@ -107,7 +106,7 @@ class SfeListController extends ShopFloorExecutionController {
                 } else if ( lastSelectedRow ){
                     this.changeSelectedRow();
                     super.setHeaderInfo(lastSelectedRow, self.parentScope);
-                } 
+                }
 
                 self.mapSource.filter(filter ? filter: null);
                 self.mapSource.sort(sortOptions ? sortOptions:null);
@@ -129,7 +128,7 @@ class SfeListController extends ShopFloorExecutionController {
                             self_.firstLoad = false;
                         }
                         });
-                } 
+                }
             }
         }
         gridConfig['onSelectionChanged'] = (e) => {
@@ -138,7 +137,7 @@ class SfeListController extends ShopFloorExecutionController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            
+
             if (e.key) {
                 var rowData = e.key;
                 this.domain.selectedWorkOrderData = rowData
@@ -166,7 +165,7 @@ class SfeListController extends ShopFloorExecutionController {
             //             self.navigateToIdentificationTab(rowData);
             //         }});
             }
-            
+
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
@@ -190,7 +189,17 @@ class SfeListController extends ShopFloorExecutionController {
                     }
                 };
                 e.toolbarOptions.items.unshift(mr);
-            }  
+            }
+        }
+        gridConfig['onRowPrepared'] = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == 'data') {
+                if (e.data.partIsOnHold == 'T') {
+                   $log.info('partIsOnHold', e);
+                   e.rowElement.css('background', 'red');
+                }
+
+            }
         }
         return gridConfig;
     }
@@ -212,7 +221,7 @@ class SfeListController extends ShopFloorExecutionController {
                     self.mapSource = new DevExpress.data.DataSource({
                         store: self.domain.current.gridData,
                         paginate: false
-                    }); 
+                    });
                     self.domain.current.recordIndex = 0;
                 }
             });
@@ -225,9 +234,9 @@ class SfeListController extends ShopFloorExecutionController {
     }
 
     navigateToIdentificationTab(rowData) {
-        let params = { 
-            ncDTO: rowData, 
-            fromState: this.fromState 
+        let params = {
+            ncDTO: rowData,
+            fromState: this.fromState
         };
         $log.info('navigateToOperations', params);
         this.navigateToIdentification(params);

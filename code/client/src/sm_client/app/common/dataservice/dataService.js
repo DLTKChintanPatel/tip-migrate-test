@@ -1334,7 +1334,7 @@ class DataService {
 
     updateSupplierType(params){
         return this.doPut('configuration/supplierType/update', params);
-    }   
+    }
 
     reactivateSupplierType(params){
         return this.doPut('configuration/supplierType/reactivate', params);
@@ -2352,6 +2352,10 @@ class DataService {
     }
     getSfeClock(params) {
         return this.doPut('sf/getSfeClock',params);
+    }
+
+    getItemMasterOnHold(params) {
+
     }
 
     static factory($q, $http, restService) {

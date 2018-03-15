@@ -535,7 +535,17 @@ class NcIdentificationController extends NonconformanceController {
     /**Draw red borders around required fields. */
     drawRedBorders() {
         let ncType = this.ncIdentificationData.ncTypeObject? this.ncIdentificationData.ncTypeObject: this.domain.getNcType();
-        this.lookUpUIElementById["ncSupplier"].drawRedBorder = true;
+
+        if(this.lookUpUIElementById["ncSupplier"].isRequired && !this.ncRecord.ncSupplier){
+            this.lookUpUIElementById["ncSupplier"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["ncSupplier"].drawRedBorder = false;
+        }
+        if(this.lookUpUIElementById["siteCode"].isRequired && !this.ncRecord.siteCode){
+            this.lookUpUIElementById["siteCode"].drawRedBorder = true;
+        }else{
+            this.lookUpUIElementById["siteCode"].drawRedBorder = false;
+        }
         if(this.lookUpUIElementById["ncSummary"].isRequired && !this.ncRecord.ncSummary){
             this.lookUpUIElementById["ncSummary"].drawRedBorder = true;
         }else{
@@ -580,6 +590,7 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById["ncQtyNc"].drawRedBorder = false;
         this.lookUpUIElementById["ncQtyInsp"].drawRedBorder = false;
         this.lookUpUIElementById["ncSupplier"].drawRedBorder = false;
+        this.lookUpUIElementById["siteCode"].drawRedBorder = false;
     }
 
     popUpTracebilityModal(){
@@ -1094,8 +1105,7 @@ class NcIdentificationController extends NonconformanceController {
                 bindValue: "ncSupplier",
                 dropdownselection: "supplierList",
                 ngChangeEventName: "updateSiteCode",
-                ngClickEventName: "openNcSupplierFindForm",
-                ngBlurEventName: "lookUpPO"
+                ngClickEventName: "openNcSupplierFindForm"
             },
             {
                 id: "releaseNum",
@@ -1348,13 +1358,12 @@ class NcIdentificationController extends NonconformanceController {
     lookUpPO() {
         console.log('ngblur');
 
-        if ((!this.isNcCreating && !this.isNcUpdating) || event.relatedTarget == null || (["ncPo", "ncLn", "releaseNum", "ncSupplier", "cancel"].indexOf(event.relatedTarget.id) != -1)) {
+        if ((!this.isNcCreating && !this.isNcUpdating) || event.relatedTarget == null || (["ncPo", "ncLn", "releaseNum", "cancel"].indexOf(event.relatedTarget.id) != -1)) {
             return;
         }
 
-        if(this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn &&  (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && this.ncRecord.ncSupplier){
+        if(this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn &&  (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)){
             let params = {
-                supplierNum: this.ncRecord.ncSupplier,
                 businessUnit: this.userData.businessUnit,
                 poNumber: (this.ncRecord.ncPo).toUpperCase(),
                 poLine: this.ncRecord.ncLn,
@@ -1389,6 +1398,11 @@ class NcIdentificationController extends NonconformanceController {
                         this.isTraceByLotDateHeat = false;
                         this.isTraceBySerial = false
                         // $("#releaseNum").focus();
+                        this.ncRecord.ncSupplier = "";
+                        this.ncRecord.siteCode = "";
+                        this.lookUpUIElementById["ncSupplier"].isReadOnly = this.ncType.lockSupplierFld === 'T'? true : false;;
+                        this.lookUpUIElementById["siteCode"].isReadOnly =  this.lookUpUIElementById["ncSupplier"].isReadOnly == true? true : false;
+                        
                     } else {
                         this.isSaveDisable = false;
                         this.ncRecord.ncPn = data.partNumber;
@@ -1406,6 +1420,12 @@ class NcIdentificationController extends NonconformanceController {
                         if(this.isTraceByLotDateHeatDisabled || this.isTraceBySerialDisabled){
                             this.isTraceByNoneDisabled = true
                         }
+                        
+                        this.ncRecord.ncSupplier = data.supplier;
+                        this.ncRecord.siteCode = data.siteCode;
+                        this.updateSiteCode();
+                        this.lookUpUIElementById["ncSupplier"].isReadOnly = this.lookUpUIElementById["ncSupplier"].isVisible == true? true : this.lookUpUIElementById["ncSupplier"].isReadOnly;
+                        this.lookUpUIElementById["siteCode"].isReadOnly =  this.lookUpUIElementById["siteCode"].isVisible == true? true : this.lookUpUIElementById["siteCode"].isReadOnly;
                     }
                 });
         }
@@ -1654,6 +1674,9 @@ class NcIdentificationController extends NonconformanceController {
             }
             this.ncIdentificationService.validateSupplier(params).then(data=>{
                 this.ncRecord.siteCodeList = data.siteCodeList;
+                if(this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0){
+                    this.ncRecord.siteCode = "";
+                }
             })
         }
 
