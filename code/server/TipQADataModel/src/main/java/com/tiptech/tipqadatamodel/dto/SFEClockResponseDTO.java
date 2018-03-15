@@ -7,7 +7,7 @@ import java.util.List;
  *
  * @author Anand
  */
-public class sfeClockResponseDTO extends BaseDTO {
+public class SFEClockResponseDTO extends BaseDTO {
     private List<SfeClock> sfeClockList;
 
     public List<SfeClock> getSfeClockList() {

@@ -29,8 +29,8 @@ import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.sfeClockRequestDTO;
-import com.tiptech.tipqadatamodel.dto.sfeClockResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
@@ -239,10 +239,10 @@ public class ShopFloorService {
         return response;
     }
     
-    public sfeClockResponseDTO getsfeClock(sfeClockRequestDTO req) throws Exception{
-        
-        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock(req.getWorkOrder(), req.getBusinessUnit());
-        sfeClockResponseDTO response = new sfeClockResponseDTO();
+    public SFEClockResponseDTO getViewTime(SFEClockRequestDTO req) throws Exception{
+        SfePwadmin sfePwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class);
+        List<SfeClock> sfeClockList = shopFloorDAO.getSfeClock(userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime());
+        SFEClockResponseDTO response = new SFEClockResponseDTO();
         response.setSfeClockList(sfeClockList);
         return response;
     }
@@ -258,7 +258,7 @@ public class ShopFloorService {
     }
 
     public sfePwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
-        SfePwadmin sfePwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), SfePwadmin.class);
+        SfePwadmin sfePwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class);
         sfePwAdminResponseDTO response = new sfePwAdminResponseDTO();
         response.setSfePwAdmin(sfePwadmin);
         return response;

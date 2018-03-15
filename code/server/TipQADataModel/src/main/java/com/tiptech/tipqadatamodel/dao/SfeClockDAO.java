@@ -34,11 +34,14 @@ public class SfeClockDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     
-    public List<SfeClock> getSfeClock(String workOrder, String businessUnit) {
+    public List<SfeClock> getSfeClock(String loginid, String workOrder, String businessUnit, String allTimeCharges) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SfeClock.class);
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if("F".equals(allTimeCharges)){
+            cr.add(Restrictions.eq("loginid", loginid));
+        }
         cr.addOrder(Order.asc("clockInOutTime"));
         List<SfeClock>  sfeClockList = cr.list();
         return sfeClockList;
