@@ -18,14 +18,18 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfeClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfeClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
@@ -66,7 +70,7 @@ public class ShopFloorService {
     
     @Autowired
     private SecurityDAO securityDAO;
- 
+    
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
     
@@ -150,14 +154,23 @@ public class ShopFloorService {
 
     public SFEInstructionDataResponseDTO getInstructionData(SFEInstructionDataRequestDTO req) throws SQLException{
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
-        
+    
         List<String> buList = new ArrayList<>();
         buList.add( userInfo.getBusinessUnit() );
         if ( userInfo.getMasterBusinessUnit() != null ) {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
         
-        List<SnSpecInstructions> instructions = shopFloorDAO.getSpecificInstructions(req, buList);
+        //looks for existing history to determine memo notes at started instance
+        List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist(req);
+        List<SnSpecInstructions> instructions = new ArrayList<>();
+        if(transHist.size() > 0){
+            instructions = shopFloorDAO.getSpecificInstructionsInstRel(transHist.get(0), req.getBusinessUnit());
+        }else{
+            instructions = shopFloorDAO.getSpecificInstructions(req, buList);
+        }
+        
+        
         
         for (SnSpecInstructions temp : instructions){
             
@@ -219,6 +232,14 @@ public class ShopFloorService {
             response.setMessage("INVALID_LOGIN_PASS");
         }
 
+        return response;
+    }
+    
+    public sfeClockResponseDTO getsfeClock(sfeClockRequestDTO req) throws Exception{
+        
+        List<SfeClock> sfeClockList = shopFloorDAO.getSfeClock(req.getWorkOrder(), req.getBusinessUnit());
+        sfeClockResponseDTO response = new sfeClockResponseDTO();
+        response.setSfeClockList(sfeClockList);
         return response;
     }
 

@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  * @author Dhaivat
  */
 public class FindPartNumberRequestDTO {
-    
+
     private String businessUnit;
     private String partNumber;
     private String partGroup;
@@ -24,7 +24,7 @@ public class FindPartNumberRequestDTO {
     private String inspRequired;
     private String riPlanningRequired;
     private String itemType;
-    
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -128,8 +128,16 @@ public class FindPartNumberRequestDTO {
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
     }
-    
-    
-    
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Find Part Number request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

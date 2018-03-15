@@ -71,13 +71,15 @@ public class LookupController {
     @RequestMapping(value = "/find/partNumberList", method = RequestMethod.PUT)
     public @ResponseBody FindPartNumberResponseDTO findPartNumbers(@RequestBody FindPartNumberRequestDTO req) throws Exception{
         FindPartNumberResponseDTO response = null;
-        try {    
-            response = lookupService.findPartNumberList(req);
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.findPartNumberList(req);
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new FindPartNumberResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -85,41 +87,47 @@ public class LookupController {
     @RequestMapping(value = "/find/supplierList", method = RequestMethod.PUT)
     public @ResponseBody FindSupplierResponseDTO findSupplierList(@RequestBody FindSupplierRequestDTO req) throws Exception{
         FindSupplierResponseDTO response = null;
-        try {    
-            response = lookupService.findSupplierList(req);
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.findSupplierList(req);
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new FindSupplierResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
 
     @RequestMapping(value = "/find/Assignee", method = RequestMethod.PUT)
-    public @ResponseBody FindAssigneeResponseDTO findAssigneeList(@RequestBody FindAssigneeRequestDTO req) throws Exception{
+    public @ResponseBody FindAssigneeResponseDTO findAssigneeList(@RequestBody FindAssigneeRequestDTO req) throws Exception {
         FindAssigneeResponseDTO response = null;
-        try {    
-            response = lookupService.findAssignee(req);
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.findAssignee(req);
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new FindAssigneeResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
 
     @RequestMapping(value = "/find/contract", method = RequestMethod.PUT)
-    public @ResponseBody GetContractListRequestDTO findContractList(@RequestBody GetContractRequestDTO req) throws Exception{
+    public @ResponseBody GetContractListRequestDTO findContractList(@RequestBody GetContractRequestDTO req) throws Exception {
         GetContractListRequestDTO response = null;
-        try {    
-            response = lookupService.getContractList(req);
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getContractList(req);
+            }
         } catch (Exception e) {
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new GetContractListRequestDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -128,11 +136,13 @@ public class LookupController {
     public FindFormCustomerListResponseDTO findCustomerList(@RequestBody FindFormCustomerRequestDTO req) {
         FindFormCustomerListResponseDTO response = null;
         try {
-            response = lookupService.getCustomerList(req);
+            if (req != null && req.validate()) {
+                response = lookupService.getCustomerList(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormCustomerListResponseDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -141,11 +151,13 @@ public class LookupController {
     public LocationCodeResponseListDTO getLocationCodesListBasedOnModule(@RequestBody LocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = null;
         try {
-             response = locationCodeService.getLocationCodesBasedOnModule(req);
+            if (req != null && req.validate()) {
+                response = locationCodeService.getLocationCodesBasedOnModule(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new LocationCodeResponseListDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -155,11 +167,13 @@ public class LookupController {
     public FactoryCodeListResponseDTO getFactoryCodesListBasedOnModule(@RequestBody FactoryCodeListRequestDTO req) {
         FactoryCodeListResponseDTO response = null;
         try {
-             response = factoryService.getFactoryCodesBasedOnModule(req);
+            if (req != null && req.validate()) {
+                response = factoryService.getFactoryCodesBasedOnModule(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FactoryCodeListResponseDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -169,11 +183,13 @@ public class LookupController {
     public FracasIdentifierListResponseDTO getActiveorDeactiveFracasIdentifiers(@RequestBody BaseRequestDTO req) {
         FracasIdentifierListResponseDTO response = null;
         try {
-             response = fracasIdentifierService.getActiveorDeactiveFracasIdentifiersList(req);
+            if (req != null && req.validate()) {
+                response = fracasIdentifierService.getActiveorDeactiveFracasIdentifiersList(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FracasIdentifierListResponseDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -183,11 +199,13 @@ public class LookupController {
     public LocationCodeResponseListDTO getLocationCodesListBasedOnModule(@RequestBody FindFormLocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = null;
         try {
-             response = locationCodeService.getLocationCodesPerModule(req);
+            if (req != null && req.validate()) {
+                response = locationCodeService.getLocationCodesPerModule(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new LocationCodeResponseListDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -197,11 +215,13 @@ public class LookupController {
     public FactoryCodeListResponseDTO getFactoryCodesListPerModule(@RequestBody FindFormFactoryCodeRequestDTO req) {
         FactoryCodeListResponseDTO response = null;
         try {
-             response = factoryService.getFactoryCodesPerModule(req);
+            if (req != null && req.validate()) {
+                response = factoryService.getFactoryCodesPerModule(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FactoryCodeListResponseDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -211,11 +231,13 @@ public class LookupController {
     public ProgramCodeListResponseDTO getProgramCodesPerModule(@RequestBody FindFormProgramListRequestDTO req) {
         ProgramCodeListResponseDTO response = null;
         try {
-             response = lookupService.getProgramCodesPerModule(req);
+            if (req != null && req.validate()) {
+                response = lookupService.getProgramCodesPerModule(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new ProgramCodeListResponseDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -225,11 +247,13 @@ public class LookupController {
     public FindFormProjectListResponseDTO getProjectCodesPerModule(@RequestBody FindFormProjectListRequestDTO req) {
         FindFormProjectListResponseDTO response = null;
         try {
-             response = lookupService.getProjectCodesPerModule(req);
+            if (req != null && req.validate()) {
+                response = lookupService.getProjectCodesPerModule(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormProjectListResponseDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -239,11 +263,13 @@ public class LookupController {
     public FindFormPoListResponseDTO getPoNumberPerModule(@RequestBody FindFormPoListRequestDTO req) {
         FindFormPoListResponseDTO response = null;
         try {
-             response = lookupService.getPoNumberPerModule(req);
+            if (req != null && req.validate()) {
+                response = lookupService.getPoNumberPerModule(req);
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormPoListResponseDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

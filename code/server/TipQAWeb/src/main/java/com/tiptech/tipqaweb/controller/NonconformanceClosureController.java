@@ -24,96 +24,114 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "NonconformanceClosureController")
 public class NonconformanceClosureController {
-    
-    
+
     final static Logger logger = LogManager.getLogger(NonconformanceClosureController.class);
 
     @Autowired
     private NonconformanceClosureService nonconformanceClosureService;
-    
+
     @Autowired
-    private UserService userService;    
-    
+    private UserService userService;
+
     @Autowired
     private ServletContext context;
-    
+
     @Autowired
-    private RecordLockingService recordLockingService;    
-      
+    private RecordLockingService recordLockingService;
+
     @RequestMapping(value = "/getNonconformanceClosureInfo", method = RequestMethod.PUT)
-    public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request){
-        try{
-            NonconformCloseResponseDTO response = nonconformanceClosureService.getNonconformanceClosureInfo(request);
-            return response;
+    public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request) {
+        NonconformCloseResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = nonconformanceClosureService.getNonconformanceClosureInfo(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            NonconformCloseResponseDTO response = new NonconformCloseResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new NonconformCloseResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-        
+
     @RequestMapping(value = "/nonconformanceClosureSave", method = RequestMethod.PUT)
-    public NonconformCloseSaveResponseDTO nonconformanceClosureSave(@RequestBody NonconformCloseSaveRequestDTO request){
-        try{
-            NonconformCloseSaveResponseDTO response = nonconformanceClosureService.nonconformanceClosureSave(request);
-            return response;
+    public NonconformCloseSaveResponseDTO nonconformanceClosureSave(@RequestBody NonconformCloseSaveRequestDTO request) {
+        NonconformCloseSaveResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = nonconformanceClosureService.nonconformanceClosureSave(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            NonconformCloseSaveResponseDTO response = new NonconformCloseSaveResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new NonconformCloseSaveResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/nonconformanceClosureCleanup", method = RequestMethod.PUT)
-    public NonconformCloseSaveResponseDTO nonconformanceClosureCleanup(@RequestBody NonconformCloseSaveRequestDTO aRequest, HttpServletRequest request){
-        NonconformCloseSaveResponseDTO response = new NonconformCloseSaveResponseDTO();
+    public NonconformCloseSaveResponseDTO nonconformanceClosureCleanup(@RequestBody NonconformCloseSaveRequestDTO aRequest, HttpServletRequest request) {
+        NonconformCloseSaveResponseDTO response = null;
         try {
-            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+            if (aRequest != null && aRequest.validate()) {
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        } 
-        try{
-            response = nonconformanceClosureService.nonconformanceClosureSave(aRequest);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new NonconformCloseSaveResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         try {
-            recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceClosureService.nonconformanceClosureSave(aRequest);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new NonconformCloseSaveResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }          
+        }
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformCloseSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
-        
+
     @RequestMapping(value = "/processToClose", method = RequestMethod.PUT)
-    public NonconformProcessToCloseResponseDTO processToClose(@RequestBody NonconformProcessToCloseRequestDTO request){
-        try{
-            NonconformProcessToCloseResponseDTO response = nonconformanceClosureService.processToClose(request);
-            return response;
+    public NonconformProcessToCloseResponseDTO processToClose(@RequestBody NonconformProcessToCloseRequestDTO request) {
+        NonconformProcessToCloseResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                //NonconformProcessToCloseResponseDTO response = nonconformanceClosureService.processToClose(request);
+                response = nonconformanceClosureService.processToClose(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            NonconformProcessToCloseResponseDTO response = new NonconformProcessToCloseResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            //NonconformProcessToCloseResponseDTO response = new NonconformProcessToCloseResponseDTO();
+            response = new NonconformProcessToCloseResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/nonconformanceCheckTaskIsComplete", method = RequestMethod.PUT)
-    public boolean nonconformanceCheckTaskIsComplete(@RequestBody NonconformProcessToCloseRequestDTO params){
+    public boolean nonconformanceCheckTaskIsComplete(@RequestBody NonconformProcessToCloseRequestDTO params) {
         boolean response = false;
-        try{
-            response = nonconformanceClosureService.nonconformanceCheckTaskIsComplete(params);
+        try {
+            if (params != null && params.validate()) {
+                response = nonconformanceClosureService.nonconformanceCheckTaskIsComplete(params);
+            }
         } catch (Exception e) {
             e.printStackTrace();
             logger.error(e.getMessage(), e);

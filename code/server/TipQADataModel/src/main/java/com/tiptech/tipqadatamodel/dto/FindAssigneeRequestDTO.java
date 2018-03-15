@@ -10,10 +10,11 @@ package com.tiptech.tipqadatamodel.dto;
  * @author Dhaivat
  */
 public class FindAssigneeRequestDTO {
+
     private boolean isSearchByPerson;
     private boolean isSearchByCommCode;
     private boolean isSearchByEndUsePartModelNumber;
-    
+
     private String businessUnit;
     private String loginId;
     private String apprGrp;
@@ -22,9 +23,9 @@ public class FindAssigneeRequestDTO {
     private String lastName;
     private String email;
     private String departmentNumber;
-    
+
     private String commodityCode;
-    
+
     private String endUsePartNum;
     private String title;
 
@@ -139,6 +140,16 @@ public class FindAssigneeRequestDTO {
     public void setTitle(String title) {
         this.title = title;
     }
-    
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Find Assignee request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

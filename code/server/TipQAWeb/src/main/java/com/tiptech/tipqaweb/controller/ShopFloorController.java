@@ -8,6 +8,8 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfeClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfeClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
@@ -94,6 +96,20 @@ public class ShopFloorController {
             logger.error( e.getMessage(), e );
             response = new AssignedSerialNumberForWorkOrderResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+        return response;
+    }
+    
+	
+    @RequestMapping(value = "sf/getSfeClock", method = RequestMethod.PUT)
+    public sfeClockResponseDTO getPwAdmin(@RequestBody sfeClockRequestDTO req){
+        sfeClockResponseDTO response = null;
+        try {
+            response = shopFloorService.getsfeClock(req);
+        } catch (Exception e) {
+            response = new sfeClockResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }

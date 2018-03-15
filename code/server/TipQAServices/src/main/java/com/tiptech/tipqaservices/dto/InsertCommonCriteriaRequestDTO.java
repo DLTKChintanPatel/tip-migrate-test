@@ -2,6 +2,7 @@ package com.tiptech.tipqaservices.dto;
 
 import java.math.BigDecimal;
 import java.util.List;
+import static java.util.Objects.isNull;
 
 public class InsertCommonCriteriaRequestDTO {
     private long ipsn;
@@ -80,4 +81,14 @@ public class InsertCommonCriteriaRequestDTO {
             return strBu.toString(); 
     }
 
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getIpsn() == 0 || isNull(this.getIpsn())) {
+            String message = "Insert Common Criteria request expects a value for the following : \nReceived the values :\nIPSN : " + getIpsn();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 }
