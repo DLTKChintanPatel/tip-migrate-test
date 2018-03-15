@@ -5,6 +5,9 @@ const SFE = new WeakMap();
 class ShopFloorExecutionDomain {
     constructor(){
         SFE.set(this,{});
+        this.isOperationAccesible = true
+        this.currentOperationInfo = {}
+        this.selectedWorkOrderData = {}
 
         this.infoTI = {
             "queryType" : 'TIQuery',
@@ -28,6 +31,19 @@ class ShopFloorExecutionDomain {
 
         this.current = this.infoWO;
         this.sfePwAdmin = {};
+        this.QEChoices = [];
+        this.sfeInstructionData = null;
+
+        this.mruMap = new Map();
+        this.mruMap.set("WO", []);
+        this.mruMap.set("SN", []);
+        this.mruMap.set("PN", []);
+        this.mruMap.set("LO", []);
+        this.mruMap.set("NO", []);
+    }
+
+    clearDomain(){
+        this.sfeInstructionData = null;
     }
 
     getQueryType() {
@@ -48,6 +64,14 @@ class ShopFloorExecutionDomain {
 
     getSfePwadmin(){
         return this.sfePwAdmin;
+    }
+
+    setSfeInstructionData(data){
+        this.sfeInstructionData = data;
+    }
+
+    getSfeInstructionData(){
+        return this.sfeInstructionData;
     }
 
     static factory () {

@@ -18,7 +18,7 @@ class ncDiscrepancyController extends NonconformanceController {
         }else{
             this.siState = this.$state.previousState.name;
         }
-        
+
         if ( this.fromState == "/nclist" ) {
             this.directLoad = true;
             this.loadData(this);
@@ -48,17 +48,17 @@ class ncDiscrepancyController extends NonconformanceController {
         this.traceGridData = [];
         this.assignGridData = [];
         if(this.siState == "app.sourceinspection.sourcenccriteriaselect"){
-            this.domain.setNcData(this.dataService.getNcData());    
+            this.domain.setNcData(this.dataService.getNcData());
             this.domain.setSiStateData(this.siState);
             this.domain.setSelectedListRow(this.dataService.getNcData().ncRecord);
-            this.domain.selectedListRow.isNcViewOnly = false;  
+            this.domain.selectedListRow.isNcViewOnly = false;
         }
         if ( !this.directLoad) {
             this.ncIdentificationData = this.domain.getNcData();
             this.ncRecord = this.ncIdentificationData.ncRecord;
         if(this.userData.restrictSupplier) {
             this.getDefaultContacts();
-            }    
+            }
             this.ncType = this.ncIdentificationData.ncTypeObject?this.ncIdentificationData.ncTypeObject:this.domain.getNcType();
         }
         $scope.$on('tip:logout', (event) => {
@@ -101,7 +101,7 @@ class ncDiscrepancyController extends NonconformanceController {
             self.ncRecord = self.ncIdentificationData.ncRecord;
             if(self.userData.restrictSupplier) {
                 self.getDefaultContacts();
-            }    
+            }
             self.ncType = self.ncIdentificationData.ncTypeObject?self.ncIdentificationData.ncTypeObject:self.domain.getNcType();
             if((self.ncRecord && self.ncRecord.ncsn) || self.domain.getIsStateFromNcUIConfig() == true){
                 self.activate();
@@ -110,7 +110,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST
             angular.element('#warningMess').modal('show');
         }
-        });    
+        });
     }
 
     clickOkWarnModal(){
@@ -243,7 +243,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 dropdownselection: "ncDefectCodes",
                 bindValue: "defectCode",
                 inputBindValue: "defectCodeDescription",
-                ngChangeEventName: "updateDefectCodeDescription",
+                ngChangeEventName: "changeDefectCodeDescription",
                 drawRedBorder:false
             },
             {
@@ -513,6 +513,15 @@ class ncDiscrepancyController extends NonconformanceController {
             for(let i=0; i < this.ncDiscrepancyData.ncDefectLocation.length; i++){
                 this.ncLineItem.ncDefectLocations.push(this.ncDiscrepancyData.ncDefectLocation[i].defectLocation);
             }
+        }
+    }
+
+    changeDefectCodeDescription() {
+        this.updateDefectCodeDescription();
+
+        if(this.ncType.ncShowDefDesc == 'T' && this.ncLineItem.defectCodeDescription) {
+            this.ncLineItem.ncDesc = (this.ncLineItem.ncDesc || '') + '\n' + (this.ncLineItem.defectCodeDescription || '');
+            this.ncLineItem.isTextRevised = 'T';
         }
     }
 
@@ -1072,7 +1081,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             this.updateViews();
                             if(!this.processClick){
                                 this.checkFromState();
-                            }       
+                            }
                         }
                     });
             }
@@ -2072,7 +2081,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     insertPartNumber(){
         angular.element('#partNumberQuery').modal('show');
-        openPartNumberFindForm(this, true); 
+        openPartNumberFindForm(this, true);
     }
 
     partNumberFindFormGridClickOK(selectedRow){

@@ -2309,18 +2309,29 @@ class DataService {
         return this.doPut('si/pwAdmin', params);
     }
 
-    getSFEPwAdmin(params){
+   getSFEPwAdmin(params){
         return this.doPut('sf/pwAdmin', params);
-    }
-
-    static factory($q, $http, restService) {
-        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new DataService($q, $http, restService);
     }
 
     // SFE services
     getSFEWorkOrderList(params) {
         return this.doPut('sf/getWorkOrderList', params);
+    }
+
+    getOperationsList(params){
+        return this.doPut('getWorkOrderOperationsList', params);
+    }
+
+    validateUserSkillLevelForOperation(params){
+        return this.doPut('validateUserSkillLevelForOperation', params);
+    }
+
+    supervisorAuthenticate(params){
+        return this.doPut('sf/supervisorValidate', params);
+    }
+
+    getAssignedSerialNumbersForWorkOrder(params){
+        return this.doPut('sf/getAssignedSerialNumbersForWO', params);
     }
 
     getSFETraceableItemList(params) {
@@ -2338,7 +2349,15 @@ class DataService {
 
     getSFSavedQueries() {
         return this.doPut('sfquery/getSavedQueries');
-}
+    }
+    getSfeClock(params) {
+        return this.doPut('sf/getSfeClock',params);
+    }
+
+    static factory($q, $http, restService) {
+        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
+        return new DataService($q, $http, restService);
+    }
 
 }
 

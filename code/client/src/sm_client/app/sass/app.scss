@@ -13,6 +13,12 @@ $tipweb-normal-clr:#ffffff;
 $tipweb-normal-bg-clr:#305496;
 $tipweb-attach-enabled-clr: steelblue;
 $tipweb-attach-light-clr: gray;
+$tipweb-light-blue-clr: #4dffff;
+$tipweb-red-clr: #ff3333;
+$tipweb-green-clr: #66ff66;
+$tipweb-yellow-clr: #ffff00;
+$tip-purple-clr: #6600ff;
+$tip-orange-clr: #ff6600;
 
 body{
   display: block;
@@ -602,6 +608,48 @@ input[type="button"].btn-block {
   .modal-lg {
     width: 900px; } }
 
+.modal2 {
+  display: none;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1070;
+  -webkit-overflow-scrolling: touch;
+  outline: 0; }
+
+.modal2-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1060;
+  background-color: #000000; }
+  
+.modal3 {
+  display: none;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1090;
+  -webkit-overflow-scrolling: touch;
+  outline: 0; }
+
+.modal3-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1080;
+  background-color: #000000; }
+  
 // header.html ----------------------------------------------------------------------------------------------
 .collapse {
   position: relative;
@@ -3133,13 +3181,19 @@ attachmentbar .noMargin {
 }
 
 .fa-plus-circle:before{
-  content:"\f055"
+  content:"\f055";
 }
 .fa-dollar:before,.fa-usd:before{
-  content:"\f155"
+  content:"\f155";
 }
 .fa-bookmark:before{
-  content:"\f02e"
+  content:"\f02e";
+}
+.fa-ellipsis-v:before {
+  content:"\f142";
+}
+.fa-question-circle-o:before {
+  content:"\f29c";
 }
 rotate-45deg {
   float: right;
@@ -3514,3 +3568,43 @@ div[dx-chart] {
   pointer-events: none;
   cursor: pointer;
  }
+
+ .tip-light-blue-background{
+  background-color: $tipweb-light-blue-clr !important;
+  border-bottom: 1px solid $tipweb-light-blue-clr !important;
+  border-top: 1px solid $tipweb-light-blue-clr !important;    
+} 
+
+.tip-red-background{
+  background-color: $tipweb-red-clr !important;
+  border-bottom: 1px solid $tipweb-red-clr !important;
+  border-top: 1px solid $tipweb-red-clr !important;    
+} 
+
+.tip-green-background{
+  background-color: $tipweb-green-clr !important;
+  border-bottom: 1px solid $tipweb-green-clr !important;
+  border-top: 1px solid $tipweb-green-clr !important;    
+} 
+
+.tip-yellow-background{
+  background-color: $tipweb-yellow-clr !important;
+  border-bottom: 1px solid $tipweb-yellow-clr !important;
+  border-top: 1px solid $tipweb-yellow-clr !important;    
+}
+
+.tip-purple-background{
+  background-color: $tipweb-purple-clr !important;
+  border-bottom: 1px solid $tipweb-purple-clr !important;
+  border-top: 1px solid $tipweb-purple-clr !important;    
+}
+
+.tip-orange-background{
+  background-color: $tipweb-orange-clr !important;
+  border-bottom: 1px solid $tipweb-orange-clr !important;
+  border-top: 1px solid $tipweb-orange-clr !important;    
+}
+
+.blue-clr{
+  color:#2051C1
+}
