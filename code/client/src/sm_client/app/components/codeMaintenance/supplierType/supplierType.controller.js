@@ -147,7 +147,8 @@ class SupplierTypeController extends CodeMaintenanceController {
     loadSupplierTypeList(){
         let params = {
             loginId : this.userData.loginId,
-            businessUnit : this.userData.businessUnit
+            businessUnit : this.userData.businessUnit,
+            allowQueryLbuCodeMaint : this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         }
         this.supplierTypeService.getSupplierType(params)
             .then(data => {

@@ -33,7 +33,7 @@ class SupplierStatusController extends CodeMaintenanceController {
 
      getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.supplierStatusService.getSupplierStatusGridColumns();
+        gridConfig['columns'] = this.supplierStatusService.getSupplierStatusGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -162,7 +162,8 @@ class SupplierStatusController extends CodeMaintenanceController {
         let params = {
             loginId : this.userData.loginId,
             businessUnit : this.userData.businessUnit,
-            statusCodeType : 'ALL'
+            statusCodeType : 'ALL',
+            allowQueryLbuCodeMaint : this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         }
         this.supplierStatusService.getSupplierStatusList(params)
             .then(data => {
@@ -230,7 +231,7 @@ class SupplierStatusController extends CodeMaintenanceController {
             appliesToSupplier: row.appliesToSupplier == true? "T":"F",
             appliesToCommodity: row.appliesToCommodity == true? "T":"F",
             loginId : this.userData.loginId,
-            businessUnit : this.userData.businessUnit
+            businessUnit : this.userData.businessUnit,
         }
         this.supplierStatusService.createSupplierStatus(params).then(data => {
             $log.info('Received: ', data);
