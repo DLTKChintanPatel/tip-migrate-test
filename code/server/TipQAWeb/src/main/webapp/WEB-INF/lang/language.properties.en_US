@@ -1869,3 +1869,6 @@ ASSET_ID = Asset ID
 CONTRACT = Contract
 CONTRACT_LINE = Contract Line
 WORK_ORDER_ASSIGNED_TRACEABILITY = Work Order Assigned Traceability
+PART_ON_HOLD = Part On Hold
+OP_PART_HOLD_PREVENT = Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
+USE_PART_HOLD_WARNING = The Part Number (%1) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details? 
