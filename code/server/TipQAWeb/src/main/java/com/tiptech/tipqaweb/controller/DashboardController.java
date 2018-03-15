@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
@@ -173,9 +174,23 @@ public class DashboardController {
 
     @RequestMapping (value = "/dashboard/queryTypes", method = RequestMethod.PUT)
     public @ResponseBody DashboardResponseDTO getQueryTypes(@RequestBody DashboardQueryDTO request) {
-        DashboardResponseDTO response = new DashboardResponseDTO();
-        response.setQueryTypes(QueryProcess.getQueryTypes());
+        DashboardResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = new DashboardResponseDTO();
+                response.setQueryTypes(QueryProcess.getQueryTypes());
+            }
+        } catch (Exception e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
+        
+        //DashboardResponseDTO response = new DashboardResponseDTO();
+        //response.setQueryTypes(QueryProcess.getQueryTypes());
+        //return response;
     }
 
     @RequestMapping(value = "/dashboard/getFieldsForQueryType", method = RequestMethod.PUT )
@@ -194,24 +209,41 @@ public class DashboardController {
 
     @RequestMapping(value = "/dashboard/getFieldOperators", method = RequestMethod.PUT)
     public @ResponseBody DashboardResponseDTO getFieldsOperators() {
-        DashboardResponseDTO response = new DashboardResponseDTO();
-        Map<String, List<FieldOperatorDTO>> fields= dashboardService.getFieldOperators();
-        response.setFieldOperators(fields);
-
+        DashboardResponseDTO response = null;
+        try {
+            response = new DashboardResponseDTO();
+            Map<String, List<FieldOperatorDTO>> fields = dashboardService.getFieldOperators();
+            response.setFieldOperators(fields);
+        } catch (Exception e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
+
+        //DashboardResponseDTO response = new DashboardResponseDTO();
+        //Map<String, List<FieldOperatorDTO>> fields= dashboardService.getFieldOperators();
+        //response.setFieldOperators(fields);
+        //return response;
     }
     
     @RequestMapping(value = "/dashboard/getSupplierRatingSummary", method = RequestMethod.PUT)
     public @ResponseBody SupplierDashboardReponseDTO getSupplierRatingSummary(@RequestBody SupplierDashboardRequestDTO request) throws Exception {
+        SupplierDashboardReponseDTO response = null;
         try{
-            SupplierDashboardReponseDTO response= dashboardService.getDashboardSummary(request);
-            return response;
+            if (request != null && request.validate()) {
+                //SupplierDashboardReponseDTO 
+                response = dashboardService.getDashboardSummary(request);
+                return response;
+            }
         } catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
-            SupplierDashboardReponseDTO response= dashboardService.getDashboardSummary(request);
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            //SupplierDashboardReponseDTO 
+            response = new SupplierDashboardReponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
 

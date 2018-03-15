@@ -22,6 +22,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import javax.json.JsonArray;
 import javax.json.JsonObject;
 import org.apache.logging.log4j.LogManager;
@@ -39,15 +40,15 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController(value = "LanguageController")
 public class LanguageController {
-    
+
     final static Logger logger = LogManager.getLogger(com.tiptech.tipqaweb.controller.LanguageController.class);
-    
+
     @Autowired
     private LanguageService langService;
-    
+
     //Get all languages from java.util.Locale
     @RequestMapping(value = "/getLanguages", method = RequestMethod.PUT)
-    public LanguageResponseDTO getLanguages(){
+    public LanguageResponseDTO getLanguages() {
         LanguageResponseDTO response = null;
         try {
             response = langService.getAllLanguages();
@@ -57,63 +58,73 @@ public class LanguageController {
             response.setMessage("Service failed due to unexpected exception.");
             logger.error(e.getMessage(), e);
         }
-        return response; 
+        return response;
     }
 
     @RequestMapping(value = "/updateLanguagePreferance", method = RequestMethod.PUT)
-    public UpdateLanguagePreferanceResponseDTO updateLanguage(@RequestBody UpdateLanguagePreferanceRequestDTO req){
-        UpdateLanguagePreferanceResponseDTO response  = new UpdateLanguagePreferanceResponseDTO();
-        try {    
-            boolean result = langService.setLanguagePreference(req);
-            if (result == true) {
-                response.setMessageUpdate("The Language Update was successfull");
-                response.setIsSuccess("true");
+    public UpdateLanguagePreferanceResponseDTO updateLanguage(@RequestBody UpdateLanguagePreferanceRequestDTO req) {
+        UpdateLanguagePreferanceResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                boolean result = langService.setLanguagePreference(req);
+                if (result == true) {
+                    response = new UpdateLanguagePreferanceResponseDTO();
+                    response.setMessageUpdate("The Language Update was successfull");
+                    response.setIsSuccess("true");
+                }
             }
         } catch (Exception e) {
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
+            response = new UpdateLanguagePreferanceResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessageUpdate("Service failed due to unexpected exception.");
+            response.setMessageUpdate(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/getLanguagePreferance", method = RequestMethod.PUT)
-    public LanguageResponseDTO getLanguagePreferance(@RequestBody GetLanguagePreferanceRequestDTO req){
+    public LanguageResponseDTO getLanguagePreferance(@RequestBody GetLanguagePreferanceRequestDTO req) {
         LanguageResponseDTO response = null;
-    try {    
-            response = langService.getLanguagePreference(req);
+        try {
+            if (req != null && req.validate()) {
+                response = langService.getLanguagePreference(req);
+            }
         } catch (Exception e) {
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new LanguageResponseDTO();
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage("Service failed due to unexpected exception.");
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
+            //response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/setAvailableLanguages", method = RequestMethod.PUT)
-    public UpdateLanguagePreferanceResponseDTO setAvailableLanguages(@RequestBody UpdateLanguagePreferanceRequestDTO req){
-        UpdateLanguagePreferanceResponseDTO response  = new UpdateLanguagePreferanceResponseDTO();
-        try {    
-            boolean result = langService.setAvailableLanguage(req);
-            if (result == true) {
-                response.setMessageUpdate("Available languages saved.");
-                response.setIsSuccess("true");
+    public UpdateLanguagePreferanceResponseDTO setAvailableLanguages(@RequestBody UpdateLanguagePreferanceRequestDTO req) {
+        UpdateLanguagePreferanceResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                boolean result = langService.setAvailableLanguage(req);
+                if (result == true) {
+                    response = new UpdateLanguagePreferanceResponseDTO();
+                    response.setMessageUpdate("Available languages saved.");
+                    response.setIsSuccess("true");
+                }
             }
         } catch (Exception e) {
-            System.out.println(req.toString());
+            response = new UpdateLanguagePreferanceResponseDTO();
+            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            response.setMessageUpdate("Service failed due to unexpected exception.");
+            response.setMessageUpdate(e.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/getAvailableLanguages", method = RequestMethod.PUT)
-    public GetLanguagePreferanceResponseDTO getAvailableLanguages(){
-        GetLanguagePreferanceResponseDTO response  = null;
-    try {    
+    public GetLanguagePreferanceResponseDTO getAvailableLanguages() {
+        GetLanguagePreferanceResponseDTO response = null;
+        try {
             response = langService.getAvailableLanguage();
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
