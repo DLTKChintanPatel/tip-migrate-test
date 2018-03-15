@@ -86,7 +86,13 @@ public class ConfigurationService {
     public CapabilityCodesListResponseDTO getCapabilities(CodeRequestDTO request) {
         CapabilityCodesListResponseDTO responseDTO = new CapabilityCodesListResponseDTO();
         List<SrPCodeStatus> capabilities = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<String>();
+        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
+            businessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        }
+
         capabilities = processCapabilityDAO.getCapabilityCodesList(businessUnits, "A");
         responseDTO.setCapabilityCodes(capabilities);
         return responseDTO;
@@ -211,7 +217,6 @@ public class ConfigurationService {
         List<String> businessUnitsList = new ArrayList<>();
         businessUnitsList.add(businessUnit);
         businessUnitsList.add(gBusinessUnit.getParentBu());
-
         return businessUnitsList;
     }
 
@@ -238,7 +243,13 @@ public class ConfigurationService {
     public SupplierTypeListingResponseDTO getSupplierTypes(CodeRequestDTO request) {
         SupplierTypeListingResponseDTO supplierTypeResponse = new SupplierTypeListingResponseDTO();
         List<SrVendorType> tempSrVendorTypeList = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
+            businessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        }
+
         tempSrVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, "A");
         supplierTypeResponse.setSrVendorTypeList(tempSrVendorTypeList);
 
@@ -358,7 +369,12 @@ public class ConfigurationService {
     public SurveyApprovalListingResponseDTO getSurveyApprovalClasses(CodeRequestDTO request) {
         SurveyApprovalListingResponseDTO surveyApprovalResponse = new SurveyApprovalListingResponseDTO();
         List<GAppClass> tempGAppClassList = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
+            businessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        }
         tempGAppClassList = gApprovalClassDAO.getSurveyApprovalClasses(businessUnits, "A");
         surveyApprovalResponse.setgAppClass(tempGAppClassList);
 
@@ -475,7 +491,12 @@ public class ConfigurationService {
     public SrQICCodeListingResponseDTO getSrQICCodeList(CodeRequestDTO request) {
         SrQICCodeListingResponseDTO srQICCodeListResponse = new SrQICCodeListingResponseDTO();
         List<SrQICCodes> tempSrQICCodesList = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList();
+        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
+            businessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        }
         tempSrQICCodesList = srQICCodesDAO.getSrQICCodesList(businessUnits, "A");
         srQICCodeListResponse.setSrQICCodeList(tempSrQICCodesList);
 
@@ -600,7 +621,12 @@ public class ConfigurationService {
     public SupplierStatusCodesListResponseDTO getSupplierStatusList(CodeRequestDTO request) {
         SupplierStatusCodesListResponseDTO responseDTO = new SupplierStatusCodesListResponseDTO();
         List<SrValidStatus> supplierStatus = new ArrayList<>();
-        List<String> businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList();
+        if(request.getAllowQueryLbuCodeMaint() != null && request.getAllowQueryLbuCodeMaint().compareTo("T") == 0){
+                businessUnits = getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = getBusinessUnitsList(request.getBusinessUnit());
+        }
         supplierStatus = supplierStatusCodesDAO.getSupplierStatusCodesList(businessUnits, request.getStatusCodeType(), "A");
         responseDTO.setSupplierStatusCodes(supplierStatus);
         return responseDTO;
