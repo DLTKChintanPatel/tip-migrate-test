@@ -10,7 +10,7 @@ package com.tiptech.tipqaservices.dto;
  * @author Anand
  */
 public class PartNumberRequestDTO {
-    
+
     private String supplierNum;
     private String businessUnit;
     private String poNumber;
@@ -55,5 +55,16 @@ public class PartNumberRequestDTO {
 
     public void setReleaseNum(Long releaseNum) {
         this.releaseNum = releaseNum;
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Part Number request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

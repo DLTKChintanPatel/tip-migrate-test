@@ -72,6 +72,7 @@ public class BaseNonconformanceDTO extends BaseDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date ncDateCreat;
     private String ncInspector;
+    private String manufacturer;
 
     public long getNcsn() {
         return ncsn;
@@ -506,5 +507,11 @@ public class BaseNonconformanceDTO extends BaseDTO {
         return strBuff.toString(); //To change body of generated methods, choose Tools | Templates.
     }
     
-    
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }    
 }

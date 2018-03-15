@@ -123,7 +123,7 @@ PERCENT_OF_MAX_WEIGHTED_SCORE = \FR % of Max Weighted Score
 TOTAL_PASSED = \FR Total Passed
 TOTAL_FAILED = \FR Total Failed
 REASSIGN_AUDIT = \FR Reassign Audit
-AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = \FR Audit has been reassigned back to 
+AUDIT_HAS_BEEN_REASSIGNED_BACK_TO = \FR Audit has been reassigned to 
 ERROR_SAVING_UI_LAYOUT = \FR Error saving.  The layout was not saved. Error:
 BROWSER_DOESNT_SUPPORT_INDEXDB = \FR Browser doesn't support a stable version of IndexedDB.
 PASS_FAIL_IS_REQUIRED = \FR Pass/Fail value must be selected.
@@ -468,9 +468,9 @@ NEW_PASSWORD_DID_NOT_MATCH_CONFIRM_PASSWORD = \FR New password did not match con
 SO_MANY_WORK_ORDER_WARNING = \FR There are more than 1000 records. Please refine your search criteria.
 AM_COMMODITY_TO_COMMON_CRITERIA = \FR Commodity to Common Criteria
 AUDIT_ADMINISTRATION = \FR  Audit Administration
-
-
-LOGIN_EXPIRED_RELOGIN= \FR Your login session has expired.
+SHOW_DASHBOARD = \FR Show Dashboard
+CLOCK_OFF_SFE_COMPLETE = \FR Clock off when completing a SFE operation
+LOGIN_EXPIRED_RELOGIN = \FR Your login session has expired.
 
 #SRCAT General screen
 ACTIVE = \FR Active
@@ -654,7 +654,7 @@ TYPE_CLASSIFICATION = \FR Type Classification
 TYPE_STYLE = \FR Type Style
 SELECT_CA_TYPE = \FR Please Select a CA Type
 SAVE_CA_FIRST = \FR Please save corrective action first in order to reassign.
-CA_REASSIGNED_TO = \FR Corrective Action has been reassign to 
+CA_REASSIGNED_TO = \FR Corrective Action has been reassigned to 
 
 #caIdentification.html
 PART_NOT_FOUND = \FR PO number, PO line and Release Number combination is invalid.
@@ -897,7 +897,8 @@ INSTRUCTIONS = \FR Instructions
 DATE_SCHEDULING = \FR Inspection Due Date
 NON_SERIALIZED_WARN_MSG = \FR The Traceability Method being used requires Serial Numbers for the lot quantity.\n Do you wish to continue?
 DUPLICATE_SERIAL_P = \FR A duplicate Serial Number already exists in the database. Please re-enter.
-DUPLICATE_SERIAL_M = \FR 
+DUPLICATE_SERIAL_M = \FR A duplicate Part Number / Serial Number Combination exists on another receiver. Do you wish to mark this receiver as a reinspection?
+CONTACT_ADMINISTRATION = \FR Please contact your system Administration.
 
 
 #SOURCE_INSPECTION_SERIAL
@@ -969,7 +970,7 @@ RESULTS = \FR Results
 TASK_PLAN_RESULT_REQ = \FR Please enter in a Results Comment for Task Code
 QTY_NOT_VALID_FOR_DIS = \FR Sum of line quantities for all lines does not match Nonconforming Qty.
 ENTER_REAS_COMMENT = \FR Reassignment comment is required.
-ENTER_REASSIGNMENT_COMMENT = \FR Enter Reassignment Comment
+ENTER_REASSIGNMENT_COMMENT = \FR Comments
 MODULE_CODE = \FR Module Code
 SEQUENCE_NUMBER = \FR Sequence Number
 PLEASE_ENTER_CORRECT_INFO = \FR Please enter correct PO Line Number, PO Number and Release Number.
@@ -1589,7 +1590,11 @@ AGGREGATE_AVG = \FR Average
 
 ##Warning Error Text
 # CA
-YOU_ARE_NOT_AUTHORIZED_CA = \FR You are not authorized to access Corrective Action at status 'NEW'.
+NOT_AUTHORIZED_CA_NEW = \FR You are not authorized to access Corrective Action at status 'NEW'.
+NOT_AUTHORIZED_CA_WCA = \FR You are not authorized to access Corrective Action at status 'Waiting Corrective Action'.
+NOT_AUTHORIZED_CA_WA = \FR You are not authorized to access Corrective Action at status 'Waiting Approval'.
+NOT_AUTHORIZED_CA_WFL = \FR You are not authorized to access Corrective Action at status 'Waiting Followup'.
+NOT_AUTHORIZED_CA_CLS = \FR You are not authorized to access Corrective Action at status 'Waiting Closure' or 'Closed'.
 ERROR_SAVING_UI_LAYOUT = \FR Error saving UI Layout. The layout was not saved. Error is: 
 
 ## Serial Number Range

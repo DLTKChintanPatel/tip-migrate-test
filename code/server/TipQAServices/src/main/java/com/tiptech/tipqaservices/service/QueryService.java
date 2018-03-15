@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.Query;
@@ -19,6 +20,7 @@ import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.QuerySaveRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySaveResponseDTO;
+import com.tiptech.tipqaservices.dto.QuerySetupDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
@@ -63,12 +65,31 @@ public class QueryService {
     @Autowired
     private BusinessUnitService businessUnitService;
     
+    public QuerySetupDTO getQuerySetup(String qType) throws Exception {
+        QuerySetupDTO response = new QuerySetupDTO();
+        Set<String> opNeeded = new HashSet<>();
+        List<QFieldDTO> temp = queryDAO.getQueryFields(qType);
+        response.setFields(temp);
+        for ( QFieldDTO qf : temp ) {
+            opNeeded.add(qf.getqOpGroupName());
+        }
+        List<String> buList = new ArrayList<>();
+        buList.add(userInfo.getBusinessUnit());
+        if ( userInfo.getMasterBusinessUnit() != null ) {
+            buList.add(userInfo.getMasterBusinessUnit());
+        }
+        List<QueryOperationDTO> top = queryDAO.getQueryOperations(opNeeded, buList);
+        response.setOperations(top);
+        
+        return response;
+    }
+    
     public QuerySetupResponseDTO getQuerySetup(QuerySetupRequestDTO req) throws Exception {
         QuerySetupResponseDTO response = new QuerySetupResponseDTO();
         Set<String> opNeeded = new HashSet<>();
-        List<QField> temp = queryDAO.getQueryFields(req.getQueryType());
+        List<QFieldDTO> temp = queryDAO.getQueryFields(req.getQueryType());
         response.setFields(temp);
-        for ( QField qf : temp ) {
+        for ( QFieldDTO qf : temp ) {
             opNeeded.add(qf.getqOpGroupName());
         }
         List<String> buList = new ArrayList<>();

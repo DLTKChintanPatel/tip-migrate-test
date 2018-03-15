@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkDays;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -20,17 +21,17 @@ public class WorkDayCalendarDAO {
     
     public List<GWorkDays> getWorkDayCalendarDates(Date startDate, int offset, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        
+        Date truncatedStartDate = DateUtils.truncate(startDate);
         Criteria cr = session.createCriteria(GWorkDays.class);
         
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workDay", "T"));
         if (offset > 0) {
-            cr.add(Restrictions.gt("calendarDate", startDate));
+            cr.add(Restrictions.gt("calendarDate", truncatedStartDate));
             cr.addOrder(Order.asc("calendarDate"));
             cr.setMaxResults(offset);
         } else {           
-            cr.add(Restrictions.lt("calendarDate", startDate));
+            cr.add(Restrictions.lt("calendarDate", truncatedStartDate));
             cr.addOrder(Order.desc("calendarDate"));
             cr.setMaxResults(Math.abs(offset));
         }

@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -20,11 +24,17 @@ public class SFEWorkOrderDTO {
     private String workOrderStatus;
     private String priority;
     private String snPattern;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date adddate;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date jobdate;
     private String project;
     private String contract;
     private BigDecimal orderQty;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date schCompleteDate;
     private String planner;
     private String subjobNum;
@@ -35,6 +45,8 @@ public class SFEWorkOrderDTO {
     private BigDecimal totalIncurredCost;
     private String workOrderType;
     private String acctClassCode;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date configEffDate;
     private String bomConfigId;
     private String productGroup;
@@ -48,6 +60,8 @@ public class SFEWorkOrderDTO {
     private Long woRoutingTemplateRev;
     private Long routeRev;
     private String whoModifiedRouting;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date dateModifiedRouting;
     private String routingFromHost;
     private String mrpRouteRev;
@@ -57,6 +71,8 @@ public class SFEWorkOrderDTO {
     private String routeType;
     private String routeReleased;
     private String partIsOnHold;
+    private String partDesc;
+    private Long workOrderNoteMtsn;
 
     public SFEWorkOrderDTO () {
     }
@@ -403,6 +419,22 @@ public class SFEWorkOrderDTO {
 
     public void setPartIsOnHold ( String partIsOnHold ) {
         this.partIsOnHold = partIsOnHold;
+    }
+
+    public String getPartDesc () {
+        return partDesc;
+    }
+
+    public void setPartDesc ( String partDesc ) {
+        this.partDesc = partDesc;
+    }
+
+    public Long getWorkOrderNoteMtsn () {
+        return workOrderNoteMtsn;
+    }
+
+    public void setWorkOrderNoteMtsn ( Long workOrderNoteMtsn ) {
+        this.workOrderNoteMtsn = workOrderNoteMtsn;
     }
 
 }
