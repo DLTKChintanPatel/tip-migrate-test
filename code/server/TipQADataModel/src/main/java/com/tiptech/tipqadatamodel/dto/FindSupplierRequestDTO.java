@@ -16,6 +16,7 @@ import java.util.Date;
  * @author Dhaivat
  */
 public class FindSupplierRequestDTO {
+
     private String supplier;
     private String siteCode;
     private String supplierName;
@@ -26,11 +27,11 @@ public class FindSupplierRequestDTO {
     private String purchasingContact;
     private String qualityContact;
     private String supplierType;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateLastSurvayedFrom;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateLastSurvayedTo;
     private String certified;
     private String mrpStatus;
@@ -182,6 +183,16 @@ public class FindSupplierRequestDTO {
     public void setSubtierType(String subtierType) {
         this.subtierType = subtierType;
     }
-    
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Find Supplier request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

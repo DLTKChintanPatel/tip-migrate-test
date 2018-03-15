@@ -9,7 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author rs
  */
-public class FindFormPoListRequestDTO extends BaseRequestDTO{
+public class FindFormPoListRequestDTO extends BaseRequestDTO {
+
     private String poNumber;
     private long releaseNumber;
     private long poLineNumber;
@@ -90,5 +91,17 @@ public class FindFormPoListRequestDTO extends BaseRequestDTO{
     public void setMessage(String message) {
         this.message = message;
     }
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Find Form PO List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

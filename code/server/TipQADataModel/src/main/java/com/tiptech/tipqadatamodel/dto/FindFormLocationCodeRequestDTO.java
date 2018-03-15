@@ -9,8 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author rs
  */
-public class FindFormLocationCodeRequestDTO extends BaseRequestDTO{
-    
+public class FindFormLocationCodeRequestDTO extends BaseRequestDTO {
+
     private String description;
     private String locationCode;
     private String moduleType;
@@ -37,5 +37,17 @@ public class FindFormLocationCodeRequestDTO extends BaseRequestDTO{
 
     public void setModuleType(String moduleType) {
         this.moduleType = moduleType;
-    } 
+    }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Find Form Location Code request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

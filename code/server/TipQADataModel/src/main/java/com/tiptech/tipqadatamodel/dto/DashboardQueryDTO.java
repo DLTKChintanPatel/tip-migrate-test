@@ -341,5 +341,17 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     public String toString() {
         return "DashboardQueryDTO{" + "active=" + active + ", displayType=" + displayType + ", sqlQuery=" + sqlQuery + ", frequency=" + frequency + ", lastRunTime=" + lastRunTime + ", nextStartTime=" + nextStartTime + ", threshold=" + threshold + ", highAlert=" + highAlert + ", lowAlert=" + lowAlert + ", emailOnHighAlert=" + emailOnHighAlert + ", emailOnLowAlert=" + emailOnLowAlert + ", highAlarm=" + highAlarm + ", lowAlarm=" + lowAlarm + ", businessUnit=" + businessUnit + ", lastModifiedBy=" + lastModifiedBy + ", lastModifiedDate=" + lastModifiedDate + ", chartId=" + chartId + ", chartName=" + chartName + ", queryId=" + queryId + ", itemId=" + itemId + ", chartType=" + chartType + ", gDashboardConfigWebPk=" + gDashboardConfigWebPk + ", userType=" + userType + ", queryType=" + queryType + ", rStatus=" + rStatus + ", gDashboardChartPK=" + gDashboardChartPK + ", scheduleType=" + scheduleType + ", scheduleInterval=" + scheduleInterval + ", scheduleIntervalTime=" + scheduleIntervalTime + ", columnList=" + columnList + ", description=" + description + ", conditions=" + conditions + '}';
     }
+    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Dashboard Query request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 
 }
