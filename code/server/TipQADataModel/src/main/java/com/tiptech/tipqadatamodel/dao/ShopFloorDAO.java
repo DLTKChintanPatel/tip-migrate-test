@@ -446,16 +446,5 @@ public class ShopFloorDAO extends BaseDAO {
         
         return response;
      }
-
-	    
-    public List<SfeClock> getSfeClock(String workOrder, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SfeClock.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.asc("clockInOutTime"));
-        List<SfeClock>  sfeClockList = cr.list();
-        return sfeClockList;
-    }
-
+    
 }

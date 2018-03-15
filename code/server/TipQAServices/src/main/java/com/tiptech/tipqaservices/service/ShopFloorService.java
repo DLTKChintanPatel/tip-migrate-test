@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -67,6 +68,9 @@ public class ShopFloorService {
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
+    
+    @Autowired
+    private SfeClockDAO sfeClockDAO;
     
     @Autowired
     private SecurityDAO securityDAO;
@@ -237,9 +241,19 @@ public class ShopFloorService {
     
     public sfeClockResponseDTO getsfeClock(sfeClockRequestDTO req) throws Exception{
         
-        List<SfeClock> sfeClockList = shopFloorDAO.getSfeClock(req.getWorkOrder(), req.getBusinessUnit());
+        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock(req.getWorkOrder(), req.getBusinessUnit());
         sfeClockResponseDTO response = new sfeClockResponseDTO();
         response.setSfeClockList(sfeClockList);
+        return response;
+    }
+    
+    public BaseDTO saveSfeClockOnClockOffRecord(SfeClock sfeClock) throws Exception{
+        BaseDTO response = new BaseDTO();
+        boolean isSuccess = true;
+        isSuccess = sfeClockDAO.saveSfeClockRecord(sfeClock);
+        if(!isSuccess){
+            response.setMessage("SAVE_FAILED");
+        }
         return response;
     }
 

@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
@@ -102,12 +103,25 @@ public class ShopFloorController {
     
 	
     @RequestMapping(value = "sf/getSfeClock", method = RequestMethod.PUT)
-    public sfeClockResponseDTO getPwAdmin(@RequestBody sfeClockRequestDTO req){
+    public sfeClockResponseDTO getViewTimeList(@RequestBody sfeClockRequestDTO req){
         sfeClockResponseDTO response = null;
         try {
             response = shopFloorService.getsfeClock(req);
         } catch (Exception e) {
             response = new sfeClockResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveClockOnClockOffRecord", method = RequestMethod.PUT)
+    public BaseDTO getViewTimeList(@RequestBody SfeClock req){
+        BaseDTO response = null;
+        try {
+            response = shopFloorService.saveSfeClockOnClockOffRecord(req);
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage("Service failed due to unexpected exception.");
         }
@@ -139,8 +153,6 @@ public class ShopFloorController {
             response = new SFEInstructionDataResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
-
-
         return response;
     }
 }
