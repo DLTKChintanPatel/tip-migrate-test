@@ -12,9 +12,10 @@ class ShopFloorExecutionController extends ComponentController{
         this.Scope = $scope.vm;       
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.shopfloorexecutionservice = shopfloorexecutionservice;
         this.vari = this.dataService.returnLanguage();
+        this.userData = this.dataService.getUser().getUserData();
+        this.shopFloorExecutionService = shopfloorexecutionservice;
+        this.viewClockedTime = 'viewClockedTime';
         this.completionsVisible = false
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer"
         this.serialNumbersGridContainer = "serialNumbersGridContainer"
@@ -445,6 +446,103 @@ class ShopFloorExecutionController extends ComponentController{
                 dataField: 'locationCode',
                 caption: lang.LOCATION_CODE
             },
+        ];
+        return columns;
+    }
+
+    //Show View Clocked Time model
+    viewTime(){
+        let params = {
+            workOrder: '1.12.16.1', //TODO only for test
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getSfeClock(params)
+            .then(data => {
+                $log.info('get sfepwadmin: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message
+                    angular.element("#warningModalParent").modal("show")
+                } else {
+                    if(data.data.sfeClockList){
+                        this.sfeClockGridData = data.data.sfeClockList;
+                    }
+                    this.viewClockedTimeConfig = this.getViewClockedTimeConfig();
+                }
+
+            });    
+        angular.element("#viewClockedTime").modal("show");
+    }
+
+    getViewClockedTimeConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getViewClockedTimeColumns(this.vari[0]);
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+        }
+        gridConfig['paging'] = {
+            pageSize: 5
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+        }
+        gridConfig['export'] = {
+            enabled: false
+        }
+        return gridConfig;
+    }
+
+    getViewClockedTimeColumns(lang) {
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'loginid',
+                caption: lang.LOGIN_ID
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'transactType',
+                caption: lang.TRANSACTION_TYPE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'clockInOutTime',
+                caption: lang.CLOCK_IN_OUT
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'laborType',
+                caption: lang.LABOR_TYPE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'rejectDocument',
+                caption: lang.REJECTION_DOC
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'workCenter',
+                caption: lang.WORK_CENTER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'deptNum',
+                caption: lang.DEPARTMENT_NUMBER
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'operationCode',
+                caption: lang.OPERATION_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER
+            }
         ];
         return columns;
     }

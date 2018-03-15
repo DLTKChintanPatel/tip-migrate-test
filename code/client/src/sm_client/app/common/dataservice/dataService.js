@@ -2309,7 +2309,7 @@ class DataService {
         return this.doPut('si/pwAdmin', params);
     }
 
-    getSFEPwAdmin(params){
+   getSFEPwAdmin(params){
         return this.doPut('sf/pwAdmin', params);
     }
 
@@ -2349,6 +2349,9 @@ class DataService {
 
     getSFSavedQueries() {
         return this.doPut('sfquery/getSavedQueries');
+    }
+    getSfeClock(params) {
+        return this.doPut('sf/getSfeClock',params);
     }
 
     static factory($q, $http, restService) {

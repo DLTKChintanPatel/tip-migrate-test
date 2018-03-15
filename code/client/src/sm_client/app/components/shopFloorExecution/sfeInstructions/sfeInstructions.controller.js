@@ -39,7 +39,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     activate(){
-        this.getSpecificInstructions();
+
+        if(this.domain.getSfeInstructionData()){
+            this.instructionData = this.domain.getSfeInstructionData();
+            this.setSpecificInstructions();
+        }else{
+            this.getSpecificInstructions();
+        }
+        
     }
 
     getSpecificInstructions(){
@@ -50,7 +57,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             partNumber: "UWA13357-001",
             workOrder: "2.13.18",
             stepOrder: 20,
-            subStepOrder: 1
+            subStepOrder: 1,
+            businessUnit: this.userData.businessUnit
         }
 
         this.instructionService.getSFEInstructionData(request)
@@ -61,6 +69,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 } 
                 else{
                     this.instructionData = data;
+                    this.domain.setSfeInstructionData(data);
                     this.setSpecificInstructions();
                 }
             });

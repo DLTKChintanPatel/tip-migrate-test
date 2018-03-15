@@ -9,7 +9,7 @@
                 <div  class="col-xs-3"></div>
                 <div  class="col-xs-2">
                     <b>Supplier Audit Report</b>
-                    <select class="form-control" id="amsn">
+                    <select class="form-control update-view" id="amsn">
                         <option id="selectamsn">Select Sequence Number</option>
                     </select>
                     </div>
@@ -253,7 +253,7 @@
                     
                 }
 
-                    $('.form-control').on('change', function(){
+                    $('.form-control.update-view').on('change', function(){
                     var selected = $(this).find("option:selected").val();
                     if(tableRow != null){
                         saveCriteriaRow(tableRow);
@@ -453,7 +453,7 @@
                                     '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].weight) +
                                     '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.score) +
                                     '</td><td>'+ ' ' +
-                                    '</td><td>'+ '<select id="passFail'+i+'" class="form-control"></select>' +
+                                    '</td><td>'+ '<select id="passFail'+i+'" class="form-control update-view"></select>' +
                                     '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.caRequired) +
                                     '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.operationStatus) +
                                     '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.caNumber) +

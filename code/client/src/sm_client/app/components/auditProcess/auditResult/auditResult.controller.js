@@ -904,10 +904,10 @@ class AuditResultController extends AuditProcessController {
             var db = e.target.result;
             var tx = db.transaction("offlineAudit", "readwrite");
             var store = tx.objectStore("offlineAudit");
-            if (params && params.amSn) {
-                var getStatus = store.get(params.amSn);
+            if (params && params.amsn) {
+                var getStatus = store.get(params.amsn);
                 getStatus.onsuccess = function () {
-                    if (getStatus.result == params.amSn) {
+                    if (getStatus.result == params.amsn) {
                         $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
                     }
                     else {
@@ -934,7 +934,7 @@ class AuditResultController extends AuditProcessController {
 
     loadCriteriaIndexeddb(params) {
         let request = {
-            amSn: params.amSn,
+            amSn: params.amsn,
             loginId: this.userData.loginId,
             businessUnit: params.businessUnit,
             auditTypeCode: params.auditType,
@@ -1035,7 +1035,7 @@ class AuditResultController extends AuditProcessController {
     loadAuditIdentificationDataIndexeddb(auditParams) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            amSn: auditParams.amSn,
+            amSn: auditParams.amsn,
             auditTypeRev: auditParams.auditTypeRev,
             loginId: userData.loginId,
             businessUnit: auditParams.businessUnit,
@@ -1138,19 +1138,19 @@ class AuditResultController extends AuditProcessController {
         if (!window.indexedDB) {
             window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB)
         }
-        var open = indexedDB.open(params.amSn, 1);
+        var open = indexedDB.open(params.amsn, 1);
 
         open.onupgradeneeded = function () {
             var db = event.target.result;
-            var store = db.createObjectStore(params.amSn, { keypath: "dataType" });
+            var store = db.createObjectStore(params.amsn, { keypath: "dataType" });
 
         };
 
         open.onsuccess = function (e) {
 
             var db = e.target.result;
-            var tx = db.transaction(params.amSn, "readwrite");
-            var store = tx.objectStore(params.amSn);
+            var tx = db.transaction(params.amsn, "readwrite");
+            var store = tx.objectStore(params.amsn);
 
             var addremarks = store.add(remarks, "auditRemarks");
 
@@ -1221,7 +1221,7 @@ class AuditResultController extends AuditProcessController {
             var tx = db.transaction("offlineAudit", "readwrite");
             var store = tx.objectStore("offlineAudit");
 
-            var addName = store.add(params.amSn, params.amSn);
+            var addName = store.add(params.amsn, params.amsn);
             $log.info('storedbNames - params: ', params);
             //downloadlink
             addName.onsuccess = function () {
@@ -1236,7 +1236,7 @@ class AuditResultController extends AuditProcessController {
 
                 hiddenElement.href = 'data:attachment/text,' + encodeURI(test);
                 hiddenElement.target = '_blank';
-                hiddenElement.download = 'offlineaudit_' + params.amSn + '.URL';
+                hiddenElement.download = 'offlineaudit_' + params.amsn + '.URL';
                 hiddenElement.click();
             }
         }
