@@ -696,7 +696,7 @@ class ComponentController {
 
     /** Convert date object into mm/dd/yyyy format */
     dateToFrmtDate(dateObj) {
-        if ( dateOjb ) {
+        if ( dateObj ) {
             let date = new Date(dateObj);
             let str = "" + (date.getMonth() + 1);
             let pad = "00";
