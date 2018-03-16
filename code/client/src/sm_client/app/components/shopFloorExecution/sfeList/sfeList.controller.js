@@ -201,6 +201,16 @@ class SfeListController extends ShopFloorExecutionController {
 
             }
         }
+        gridConfig['onRowPrepared'] = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == 'data') {
+                if (e.data.partIsOnHold == 'T') {
+                   $log.info('partIsOnHold', e);
+                   e.rowElement.css('background', 'red');
+                }
+
+            }
+        }
         return gridConfig;
     }
 

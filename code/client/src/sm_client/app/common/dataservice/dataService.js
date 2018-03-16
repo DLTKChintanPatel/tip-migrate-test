@@ -2363,8 +2363,8 @@ class DataService {
         return this.doPut('sf/getSfeClock',params);
     }
 
-    getItemMasterOnHold(params) {
-
+    getItemMasterHold(params) {
+        return this.doPut('/getItemMasterOnHold', params);
     }
 
     // Find Forms

@@ -4,6 +4,8 @@ import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
+import ItemMasterControlFormController from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { openItemMasterControlForm } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller' 
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller' 
 
@@ -278,7 +280,7 @@ class ShopFloorExecutionController extends ComponentController{
                 break;
             default:
                 this.allowQEFind = false;
-                break;   
+                break;
         }
     }
 
@@ -571,6 +573,10 @@ class ShopFloorExecutionController extends ComponentController{
         }
     }
 
+    viewItemMasterControlForm() {
+        openItemMasterControlForm(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION);
+    }
+
     getSerialNumbersGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getSerialNumbersGridColumns(this.vari[0]);
@@ -660,7 +666,7 @@ class ShopFloorExecutionController extends ComponentController{
     getViewTimeData(){
         if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder){
             let params = {
-                workOrder: this.domain.selectedWorkOrderData.workOrder, 
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
                 businessUnit: this.userData.businessUnit
             }
             this.dataService.getSfeClock(params)
@@ -676,7 +682,7 @@ class ShopFloorExecutionController extends ComponentController{
                         }
                         this.viewTimeGridConfig = this.getViewTimeGridConfig();
                     }
-                });    
+                });
         }
         else{
             angular.element("#viewClockedTime").modal("show")
@@ -705,7 +711,7 @@ class ShopFloorExecutionController extends ComponentController{
             } else if ( lastSelectedRow ){
                 this.changeViewTimeSelectedRow();
                 this.setClockedTimeHeader(lastSelectedRow);
-            } 
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -717,7 +723,7 @@ class ShopFloorExecutionController extends ComponentController{
                 self.changeViewTimeSelectedRow();
                 this.setClockedTimeHeader(rowData);
             }
-            
+
         }
         gridConfig['paging'] = {
             pageSize: 5
@@ -825,7 +831,7 @@ class ShopFloorExecutionController extends ComponentController{
                         this.clockOnActive = false;
                     }
 
-                    
+
                 }
             })
         }

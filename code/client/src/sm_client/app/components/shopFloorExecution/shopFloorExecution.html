@@ -33,7 +33,7 @@
             <div ng-if="vm.partIsOnHold">
                 <div class="col-sm-3" style="background-color:red">
                     <label>{{vm.vari[0].PART_NUMBER}} :</label>
-                    <span>{{vm.partNumber}}  [{{vm.vari[0].PART_ON_HOLD}}]</span>
+                    <span>{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
                 </div>
             </div>
             <div ng-if="!vm.partIsOnHold">
@@ -42,14 +42,15 @@
                     <span>{{vm.partNumber}}</span>
                 </div>
             </div>
-<!--             <div class="col-sm-3" style="background-color:#3f4f62;">
-                <label>{{vm.vari[0].PART_NUMBER}} :</label>
-                <span>{{vm.partNumber}}</span>
-            </div>
- -->
+
             <div class="col-sm-3">
+                <!-- Remove: Added button for testing only -->
+                <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControlForm()">
+                    <i class="glyphicon glyphicon-search noMargin"></i>
+                </button>
                 <span>
             </div>
+
             <div class="col-sm-6">
                 <div class="row">
                     <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -30px">
@@ -153,7 +154,7 @@
         </div>
         <div class=" col-md-offset-3 col-md-3 col-sm-4 ">
             <!-- enable -->
-            <button class="btn btn-md btn-sm btn-default blue-clr" ng-if="vm.clockOnActive" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}"> <span class="glyphicon glyphicon-time"></button> 
+            <button class="btn btn-md btn-sm btn-default blue-clr" ng-if="vm.clockOnActive" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}"> <span class="glyphicon glyphicon-time"></button>
             <!-- disabled -->
             <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLICK_ON}}" ng-click="vm.openCLockOnModal()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
@@ -164,6 +165,7 @@
     <ui-view></ui-view>
 </div>
 
+<tipitemmastercontrolform lang='vm.vari[0]' pagescope='vm'></tipitemmastercontrolform>
 
 <!-- Warning Modal -->
 <div class="modal" id="warningModalParent" tabindex="-1" role="dialog" data-backdrop="static">
@@ -355,7 +357,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
 <!-- Work Order Find Form -->
 <tipworkorderfindform lang='vm.vari[0]' pagescope='vm' ></tipworkorderfindform>
