@@ -6,8 +6,10 @@ class ShopFloorExecutionDomain {
     constructor(){
         SFE.set(this,{});
         this.isOperationAccesible = true
-        this.currentOperationInfo = {}
-        this.selectedWorkOrderData = {}
+        this.currentOperationInfo = {};
+		this.selectedWorkOrderData = {};
+        this.selectedClockedListRow = null;
+        this.clockedGridResults = [];
 
         this.infoTI = {
             "queryType" : 'TIQuery',
@@ -72,6 +74,22 @@ class ShopFloorExecutionDomain {
 
     getSfeInstructionData(){
         return this.sfeInstructionData;
+    }
+
+    getSelectedClockedListRow(){
+        return this.selectedClockedListRow;
+    }
+    
+    setSelectedClockedListRow(selectedClockedListRow){
+        this.selectedClockedListRow = selectedClockedListRow;
+    }
+
+    setClockedGridResults(results){
+        this.clockedGridResults = results;
+    }
+
+    getClockedGridResults(){
+        return this.clockedGridResults;
     }
 
     static factory () {

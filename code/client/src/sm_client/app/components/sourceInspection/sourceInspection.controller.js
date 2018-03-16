@@ -117,7 +117,6 @@ class SourceInspectionController extends ComponentController{
                     if (this.supplierLength == 1) {
                         this.supplier = this.userData.suppliers[0];
                         this.updateSiteCode();
-                        this.siteCode = this.siteCodeList[0];
                     }
                     this.siConfigData = data.riSetup;
                     this.domain.setSiConfig(this.siConfigData);
@@ -192,8 +191,6 @@ class SourceInspectionController extends ComponentController{
         this.siConfigData = this.domain.getSiConfig();
         this.poLineReq = this.siConfigData.reqPoLineNumSi;
         let requestData = {
-            supplier: this.supplier,
-            siteCode: this.siteCode,
             poNumber: angular.uppercase(this.poNumber),
             poLineNumber: this.poLineNumber,
             releaseNum: this.releaseNum,
@@ -202,6 +199,7 @@ class SourceInspectionController extends ComponentController{
         this.siPoRecord = this.sourceInspectionService.getSIRecordData(requestData)
             .then(data => {
                 $log.info('Received: ', data);
+                this.disableSupplierField = false;
                 if (data.message) {
                     this.invalidPO = true;
                     this.invalidInput = true;
@@ -215,9 +213,7 @@ class SourceInspectionController extends ComponentController{
                     this.domain.setPORecord(this.siPoRecord);
                     this.siPartRecord = data.siPartRecord;
                     this.domain.setPartRecord(this.siPartRecord);
-                    this.setSerialization();
-                    this.vendorDetail = data.vendorDetails;
-                    this.domain.setVendorDetail(this.vendorDetail);
+                    this.setSerialization();               
                     this.siPoPartNumber = this.siPoRecord.partNumber;
                     this.shipmentList = data.shipmentList;
                     this.createdQty = data.createdQty;
@@ -234,6 +230,12 @@ class SourceInspectionController extends ComponentController{
                     this.invalidInput = false;
                     this.invalidPO = false;
                     this.countAvailableQty();
+                    //Auto populate supplier and sitecode associated to po line and disable the input field.
+                    this.supplier = this.siPoRecord.supplier;
+                    this.siteCode = this.siPoRecord.siteCode;
+                    if(this.supplier){
+                        this.disableSupplierField = true;
+                    }
                 }
                 $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord, this.vendorDetail);
             });
@@ -390,6 +392,7 @@ class SourceInspectionController extends ComponentController{
         this.invalidInput = false;
         this.manufactureReq = false;
         this.requiredInspQty = false;
+        this.disableSupplierField = false;
     }
 
     cancelSI() {
@@ -402,6 +405,13 @@ class SourceInspectionController extends ComponentController{
             this.defaultContacts = [];
             for (var i in this.userData.supplierSiteCodeMap[this.supplier]) {
                 this.siteCodeList.push(this.userData.supplierSiteCodeMap[this.supplier][i]);
+            }
+            if(!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0){
+                this.siteCode = this.siteCodeList[0];
+            }
+            //Remove the site code if it doesn't exist in populated list
+            if(this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0){
+                this.siteCode = "";
             }
             this.invalidSupplier = false;
         }
@@ -418,6 +428,13 @@ class SourceInspectionController extends ComponentController{
             }
             this.sourceInspectionService.validateSupplier(params).then(data => {
                 this.siteCodeList = data.siteCodeList;
+                if(!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0){
+                    this.siteCode = this.siteCodeList[0];
+                }
+                //Remove the site code if it doesn't exist in populated list
+                if(this.siteCodeList && this.siteCode && this.siteCodeList.indexOf(this.siteCode) < 0){
+                    this.siteCode = "";
+                }
             })
         }
 

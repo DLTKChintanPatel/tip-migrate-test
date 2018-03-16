@@ -27,13 +27,13 @@ class SupplierStatusService
       return this.dataService.deleteSupplierStatus(request).then(result => result.data);
   }
 
-  getSupplierStatusGridColumns() {
+  getSupplierStatusGridColumns(lang) {
         let columns = [
             {
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'statusCode',
-                caption: 'MRP Status',
+                caption: lang.MRP_STATUS,
                 cellTemplate: function (container, options) {
                         container.addClass('tip-blue-background');
                         container[0].innerText = options.data.statusCode? options.data.statusCode : '';
@@ -43,17 +43,17 @@ class SupplierStatusService
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'supplierStatus',
-                caption: 'Status'
+                caption: lang.STATUS
             }, 
             {
                 alignment: 'center',
                 dataField: 'statusDesc',
-                caption: 'Description'
+                caption: lang.DESCRIPTION
             }, 
             {
                 alignment: 'center',
                 dataField: 'appliesToSupplier',
-                caption: 'Applies To Supplier',
+                caption: lang.APPLIES_TO_SUPPLIER,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToSupplier == 'T' || data.appliesToSupplier == true)? true: false;
@@ -63,7 +63,7 @@ class SupplierStatusService
             {
                 alignment: 'center',
                 dataField: 'appliesToPart',
-                caption: 'Applies To Part',
+                caption: lang.APPLIES_TO_PART,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
                         let cellvalue = (data.appliesToPart == 'T' || data.appliesToPart == true)? true: false;
@@ -73,7 +73,7 @@ class SupplierStatusService
             {
                 alignment: 'center',
                 dataField: 'appliesToCommodity',
-                caption: 'Applies To Commodity',
+                caption: lang.APPLIES_TO_COMMODITY,
                 dataType: 'boolean',
                     calculateCellValue: function (data) {
                         let cellvalue = (data.appliesToCommodity == 'T' || data.appliesToCommodity == true)? true: false;

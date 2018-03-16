@@ -30,10 +30,23 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-sm-3">
+            <div ng-if="vm.partIsOnHold">
+                <div class="col-sm-3" style="background-color:red">
+                    <label>{{vm.vari[0].PART_NUMBER}} :</label>
+                    <span>{{vm.partNumber}}  [{{vm.vari[0].PART_ON_HOLD}}]</span>
+                </div>
+            </div>
+            <div ng-if="!vm.partIsOnHold">
+                <div class="col-sm-3">
+                    <label>{{vm.vari[0].PART_NUMBER}} :</label>
+                    <span>{{vm.partNumber}}</span>
+                </div>
+            </div>
+<!--             <div class="col-sm-3" style="background-color:#3f4f62;">
                 <label>{{vm.vari[0].PART_NUMBER}} :</label>
                 <span>{{vm.partNumber}}</span>
             </div>
+ -->
             <div class="col-sm-3">
                 <span>
             </div>
@@ -46,7 +59,7 @@
                         <input type="text" ng-model="vm.QEValue" class="form-control" list="mruList" ng-keyup="$event.keyCode == 13 && vm.qeQueryBegin()" />
                         <datalist id="mruList">
                                 <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}">
-                        </datalist> 
+                        </datalist>
                     </div>
                     <div class="col-xs-2 col-sm-2 col-lg-2 col-md-2" style="margin-left: -20px">
                         <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-click="vm.openQEFind()"> <span class="fa fa-ellipsis-v"></button>
@@ -143,10 +156,10 @@
         </div>
         <div class=" col-md-offset-3 col-md-3 col-sm-4 ">
             <!-- enable -->
-            <button class="btn btn-md btn-sm btn-default blue-clr" ng-if="vm.clockOnActive"> <span class="glyphicon glyphicon-time"></button> 
+            <button class="btn btn-md btn-sm btn-default blue-clr" ng-if="vm.clockOnActive" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}"> <span class="glyphicon glyphicon-time"></button> 
             <!-- disabled -->
-            <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive" ng-disabled="vm.clockOnDisable" > <span class="glyphicon glyphicon-time"></button>
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.viewTime()"> {{ vm.vari[0].VIEW_TIME }}</button>
+            <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLICK_ON}}" ng-click="vm.openCLockOnModal()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="vm.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="false"> <span class="glyphicon glyphicon-list-alt"></span> </button>
         </div>
@@ -167,7 +180,7 @@
             </div>
         </div>
     </div>
-    </div> 
+    </div>
 
 <!-- Skill Level Warning Modal -->
 <div class="modal" id="skillLevelModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -187,7 +200,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
 
 <!-- Skill Level Warning Modal -->
@@ -232,7 +245,7 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
 <!-- Assigned Serial Numbers Modal -->
 <div class="modal" id="serialNumbersModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -253,12 +266,12 @@
             </div>
         </div>
     </div>
-</div> 
+</div>
 
-<!--view Clocked Time-->
+<!--View Time Modal-->
 <div class="modal fade" id="viewClockedTime" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
-        <div class="modal-content" style="height:475px">
+        <div class="modal-content">
             <div class="modal-header text-center">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].VIEW_CLOCKED_TIME}}">
                     <div class="fixed-length" style="width: 270px;"><label>{{vm.vari[0].VIEW_CLOCKED_TIME}}</label></div>
@@ -266,29 +279,83 @@
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div class="row">
-                                    <div div class="col-sm-6">
-                                        Work Order<input type="text" class="form-control" ng-model=""/>
-                                        Step Order<input type="text" class="form-control" ng-model=""/>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        Work Order<input type="text" class="form-control" ng-model=""/>
-                                        Step Order<input type="text" class="form-control" ng-model=""/>
-                                    </div>
+                    <div class="col-sm-6">
+                        <form class="form-inline">
+                                <div class="form-group">
+                                    <label>Work Order</label>
+                                    <input type="text" class="form-control" ng-model="vm.ctWoNumber"/>
                                 </div>
-                                <hr>
-                                <tipgrid gridcontainer="vm.viewClockedTime" gridconfig="vm.viewClockedTimeConfig" results="vm.sfeClockGridData"></tipgrid>
-                                <div style="display:inline-block;margin-left:65%;">
-                                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                                <div class="form-group" style="margin-top:5px;">
+                                    <label>Step Order </label>
+                                    <input type="text" class="form-control" ng-model="vm.ctStepOrder"/>
                                 </div>
+                        </form>
+                    </div>
+                    <div class="col-sm-6">
+                        <form class="form-inline">
+                            <div class="form-group">
+                                    <label>Operation Code</label>
+                                    <input type="text" class="form-control" ng-model="vm.ctOperationCode"/>
                             </div>
-                        </div>
+                            <div class="form-group" style="margin-top:5px;">
+                                    <label>Sub Step Order</label>
+                                    <input type="text" class="form-control" ng-model="vm.ctSubStepOrder"/>
+                            </div>
+                        </form>
                     </div>
                 </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.viewTimeGridContainer" gridconfig="vm.viewTimeGridConfig" results="vm.viewTimeGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary fixed-footer-button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Clock On Modal -->
+<div class="modal" id="clockOnModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].TIME_LABOR_COLLECTION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <span><b>{{vm.vari[0].BEGIN_CHARGING_TIME_TO_THIS_OPERATION}}</b></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        {{vm.vari[0].LABOR_TYPE}}:
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" value="SET">{{vm.vari[0].SETUP}}
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" value="REG"> {{vm.vari[0].REGULAR}}
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = false" value="REW">{{vm.vari[0].REWORK}}
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12 has-feedback">
+                        <label>{{vm.vari[0].NC_NUMBER}}</label>
+                        <input type="text" ng-model="vm.ncNumber" class="form-control" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.clockOnOrClockOff(true)">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div> 
