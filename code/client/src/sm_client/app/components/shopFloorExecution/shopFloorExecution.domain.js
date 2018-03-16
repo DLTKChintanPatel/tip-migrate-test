@@ -8,8 +8,8 @@ class ShopFloorExecutionDomain {
         this.isOperationAccesible = true
         this.currentOperationInfo = {};
 		this.selectedWorkOrderData = {};
-        this.selectedClockedListRow = null;
-        this.clockedGridResults = [];
+        // this.selectedClockedListRow = null;
+        // this.clockedGridResults = [];
 
         this.infoTI = {
             "queryType" : 'TIQuery',
@@ -76,21 +76,21 @@ class ShopFloorExecutionDomain {
         return this.sfeInstructionData;
     }
 
-    getSelectedClockedListRow(){
-        return this.selectedClockedListRow;
-    }
+    // getSelectedClockedListRow(){
+    //     return this.selectedClockedListRow;
+    // }
     
-    setSelectedClockedListRow(selectedClockedListRow){
-        this.selectedClockedListRow = selectedClockedListRow;
-    }
+    // setSelectedClockedListRow(selectedClockedListRow){
+    //     this.selectedClockedListRow = selectedClockedListRow;
+    // }
 
-    setClockedGridResults(results){
-        this.clockedGridResults = results;
-    }
+    // setClockedGridResults(results){
+    //     this.clockedGridResults = results;
+    // }
 
-    getClockedGridResults(){
-        return this.clockedGridResults;
-    }
+    // getClockedGridResults(){
+    //     return this.clockedGridResults;
+    // }
 
     static factory () {
         return new ShopFloorExecutionDomain();

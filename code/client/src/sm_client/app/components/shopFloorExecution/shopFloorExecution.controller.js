@@ -340,14 +340,6 @@ class ShopFloorExecutionController extends ComponentController{
         thisScope.viewTimeDisabled = true
     }
 
-    // enableMaximizeScreen(){
-    //     this.maximizeScreenDisabled = false
-    // }
-
-    // disableMaximizeScreen(){
-    //     this.maximizeScreenDisabled = true
-    // }
-
     openSkillLevelModal(data , thisScope){
 
         thisScope.skillLevelWarning = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION
@@ -624,30 +616,26 @@ class ShopFloorExecutionController extends ComponentController{
         gridConfig['columns'] = this.getViewTimeGridColumns(this.vari[0]);
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
-
             var dataGrid = getGridInstance(self.viewClockedTimeContainer);
-            var lastSelectedRow = self.domain.getSelectedClockedListRow();
+            // var lastSelectedRow = self.domain.getSelectedClockedListRow();
             var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && lastSelectedRow == null ) {
+            if ( keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                self.timeClockedRowData = e.component.getSelectedRowsData(0)[0];
-                self.domain.setSelectedClockedListRow(self.timeClockedRowData);
+                this.timeClockedRowData = e.component.getSelectedRowsData(0)[0];
+                // this.domain.setSelectedClockedListRow(self.timeClockedRowData);
                 if (self.timeClockedRowData) {
                     this.setViewTimeHeader(self.timeClockedRowData);
                 }
-            } else if ( lastSelectedRow ){
-                this.changeViewTimeSelectedRow();
-                this.setViewTimeHeader(lastSelectedRow);
             } 
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (e.key) {
                 var rowData = e.key;
-                this.domain.currentClockedRecordIndex = this.domain.clockedGridResults.indexOf(e.data);
-                this.domain.selectedClockedListRow = this.domain.clockedGridResults[this.domain.currentClockedRecordIndex];
-                self.domain.setSelectedClockedListRow(rowData);
-                self.changeViewTimeSelectedRow();
+                // this.domain.currentClockedRecordIndex = this.domain.clockedGridResults.indexOf(e.data);
+                // this.domain.selectedClockedListRow = this.domain.clockedGridResults[this.domain.currentClockedRecordIndex];
+                // this.domain.setSelectedClockedListRow(rowData);
+                this.changeViewTimeSelectedRow();
                 this.setViewTimeHeader(rowData);
             }
             
