@@ -33,8 +33,13 @@ class ShopFloorExecutionDomain {
 
         this.current = this.infoWO;
         this.sfePwAdmin = {};
-        this.QEChoices = [];
+        this.sfeList = null;
+        this.operationList = null;
+        this.operationRowData = null;
         this.sfeInstructionData = null;
+		this.sfeOperationNotesData = null;
+
+        this.QEChoices = [];
 
         this.mruMap = new Map();
         this.mruMap.set("WO", []);
@@ -45,7 +50,10 @@ class ShopFloorExecutionDomain {
     }
 
     clearDomain(){
+        this.operationList = null;
+        this.operationRowData = null;
         this.sfeInstructionData = null;
+        this.sfeOperationNotesData = null;
     }
 
     getQueryType() {
@@ -91,6 +99,14 @@ class ShopFloorExecutionDomain {
     // getClockedGridResults(){
     //     return this.clockedGridResults;
     // }
+
+    setSfeOperationNotesData(data){
+        this.sfeOperationNotesData = data;
+    }
+
+    getSfeOperationNotesData(){
+        return this.sfeOperationNotesData;
+    }
 
     static factory () {
         return new ShopFloorExecutionDomain();
