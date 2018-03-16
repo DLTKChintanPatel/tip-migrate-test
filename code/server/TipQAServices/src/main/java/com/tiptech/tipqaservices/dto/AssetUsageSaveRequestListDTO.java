@@ -28,10 +28,6 @@ public class AssetUsageSaveRequestListDTO extends BaseDTO {
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
-//        if (this.getBusinessUnit() == null) {
-//            String message = "Work Order Operation request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
-//            throw new IllegalArgumentException(message);            
-//        }
         if (this.getAssetUsages() == null) {
             String message = "Asset Usage Save request expects a value for the following : \nReceived the values :\nAsset Usages : " + getAssetUsages();
             throw new IllegalArgumentException(message);              

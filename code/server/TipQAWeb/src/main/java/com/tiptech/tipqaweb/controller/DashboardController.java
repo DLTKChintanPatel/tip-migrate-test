@@ -176,7 +176,7 @@ public class DashboardController {
     public @ResponseBody DashboardResponseDTO getQueryTypes(@RequestBody DashboardQueryDTO request) {
         DashboardResponseDTO response = null;
         try {
-            if (request != null && request.validate()) {
+            if (request != null) {
                 response = new DashboardResponseDTO();
                 response.setQueryTypes(QueryProcess.getQueryTypes());
             }

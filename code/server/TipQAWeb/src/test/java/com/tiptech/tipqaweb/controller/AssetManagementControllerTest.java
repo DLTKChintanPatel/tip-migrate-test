@@ -17,6 +17,8 @@ import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
+import java.util.HashSet;
+import java.util.Set;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -35,6 +37,7 @@ import org.junit.rules.ExpectedException;
 //@Ignore
 public class AssetManagementControllerTest {
     
+    // <editor-fold defaultstate="collapsed" desc="My variables">
     private String resultValue;
     private final String expValue = "request expects a value for the following";
     
@@ -56,6 +59,7 @@ public class AssetManagementControllerTest {
     
     private final String testPassed = " Test Passed!";
     private final String testFailed = " Test Failed! Message: ";
+    // </editor-fold>
     
     @Rule
     public ExpectedException thrown = ExpectedException.none();
@@ -363,7 +367,7 @@ public class AssetManagementControllerTest {
         AssetResponseDTO result = instance.getAsset(req);
         
         resultValue = result.getMessage();
-        
+                
         try {
             assertTrue(resultValue.contains(expValue));
             System.out.println(testGetAsset + emptyRequest + testPassed);

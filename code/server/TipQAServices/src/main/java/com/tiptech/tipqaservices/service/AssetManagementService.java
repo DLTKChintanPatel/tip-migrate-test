@@ -675,7 +675,7 @@ public class AssetManagementService {
 
         List<AssetUsageIpSnResponseDTO> usageIpSns = new ArrayList<>();
         Map<Long, AssetUsageIpCriteriaResponseListDTO> criteriaMap = new HashMap<>();
-
+        
         List<Long> inspections = inspectionDAO.getIpSnList(req.getBusinessUnit(), req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getSubStepOrder());
 
         for (Long ipsn : inspections) {

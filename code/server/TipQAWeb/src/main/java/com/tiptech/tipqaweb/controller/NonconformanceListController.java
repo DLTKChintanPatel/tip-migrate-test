@@ -28,7 +28,7 @@ public class NonconformanceListController {
     public NonconformanceListResponseDTO getNonconformanceList(@RequestBody NonconformanceListRequestDTO request) {
         NonconformanceListResponseDTO response = null;
         try {
-            if (request.validate()) {
+            if (request != null && request.validate()) {
                 response = nonconformanceListService.getNonconformanceList(request);
             }
         } catch (Exception e) {
@@ -44,7 +44,9 @@ public class NonconformanceListController {
     public NonconformanceListResponseDTO getOpenNcData(@RequestBody NonconformanceListRequestDTO request) {
         NonconformanceListResponseDTO response = null;
         try {
-            response = nonconformanceListService.getOpenNcData(request);
+            if (request != null && request.validate()) {
+                response = nonconformanceListService.getOpenNcData(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new NonconformanceListResponseDTO();
@@ -58,7 +60,9 @@ public class NonconformanceListController {
     public NcSQMListResponseDTO queryListNc(@RequestBody QueryRequestDTO request) {
         NcSQMListResponseDTO response = null;
         try {
-            response = nonconformanceListService.queryListNc(request);
+            if (request != null && request.validate()) {
+                response = nonconformanceListService.queryListNc(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new NcSQMListResponseDTO();

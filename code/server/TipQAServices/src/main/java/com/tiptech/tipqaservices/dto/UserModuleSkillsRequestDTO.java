@@ -24,4 +24,15 @@ public class UserModuleSkillsRequestDTO {
         this.module = module;
     }
     
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getModule() == null) {
+            String message = "User Module Skills request expects a value for the following : \nReceived the values :\nModule : " + getModule();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
+    
 }

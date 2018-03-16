@@ -3,8 +3,8 @@ package com.tiptech.tipqaservices.dto;
 
 import java.util.List;
 
-public class TestInspectListRequestDTO{
-    
+public class TestInspectListRequestDTO {
+
     private String workOrder;
     private String operationCode;
     private String stepOrder;
@@ -77,5 +77,15 @@ public class TestInspectListRequestDTO{
     public void setLoginid(String loginid) {
         this.loginid = loginid;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Test Inspection List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }
