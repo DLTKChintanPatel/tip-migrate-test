@@ -1822,6 +1822,7 @@ REJECTION_DOC = Rejection Document
 MFG_COMPLETE = Mfg Complete
 SCRAP_QTY = Scrap Qty
 ROUTE_SEQ_ID = Routing Sequence ID
+OPERATION_NOTES_MODIFIED = The Operation Notes have been modified. Do you want to save?
 
 #SFE Work Order Status
 
