@@ -386,8 +386,7 @@ public class ShopFloorService {
         
         return response;
     }
-
-}
+    
     public SFEOperationNotesResponseDTO getOperationNotes(SFEOperationNotesRequestDTO req){
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
         GWorkOrderOperationSteps operationSteps = shopFloorDAO.getOperationSteps(req.getStepSn(), req.getBusinessUnit());
