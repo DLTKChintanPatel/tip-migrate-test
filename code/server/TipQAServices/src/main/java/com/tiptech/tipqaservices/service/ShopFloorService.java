@@ -6,20 +6,17 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.domain.SfeClock;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -31,9 +28,9 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfeClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfeClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
@@ -41,7 +38,10 @@ import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsRequestDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -67,31 +67,31 @@ public class ShopFloorService {
 
     @Autowired
     private ShopFloorDAO shopFloorDAO;
-    
+
     @Autowired
     private SecurityDAO securityDAO;
-    
+
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
-    
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     @Autowired
     private UserService userService;
 
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private MemoService memoService;
-    
+
     @Autowired
     private AttachmentsService attachmentsService;
 
@@ -116,7 +116,6 @@ public class ShopFloorService {
         }
 
         // TODO handle project control here??
-        
         // Done, send the result
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
         response.setList( pass );
@@ -132,7 +131,7 @@ public class ShopFloorService {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
-        
+
         List<SFETraceableItemDTO> res = shopFloorDAO.getTraceableItemList( buList, customer, qOptions );
 
         List<SFETraceableItemDTO> pass = new ArrayList<>();
@@ -144,7 +143,6 @@ public class ShopFloorService {
         }
 
         // TODO handle project control here??
-        
         // Done, send the result
         SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
         response.setList( pass );
@@ -152,111 +150,222 @@ public class ShopFloorService {
         return response;
     }
 
-    public SFEInstructionDataResponseDTO getInstructionData(SFEInstructionDataRequestDTO req) throws SQLException{
+    public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req ) throws SQLException {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
-    
+
         List<String> buList = new ArrayList<>();
         buList.add( userInfo.getBusinessUnit() );
         if ( userInfo.getMasterBusinessUnit() != null ) {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
-        
+
         //looks for existing history to determine memo notes at started instance
-        List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist(req);
+        List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( req );
         List<SnSpecInstructions> instructions = new ArrayList<>();
-        if(transHist.size() > 0){
-            instructions = shopFloorDAO.getSpecificInstructionsInstRel(transHist.get(0), req.getBusinessUnit());
-        }else{
-            instructions = shopFloorDAO.getSpecificInstructions(req, buList);
+        if ( transHist.size() > 0 ) {
+            instructions = shopFloorDAO.getSpecificInstructionsInstRel( transHist.get( 0 ), req.getBusinessUnit() );
+        } else {
+            instructions = shopFloorDAO.getSpecificInstructions( req, buList );
         }
-        
-        
-        
-        for (SnSpecInstructions temp : instructions){
-            
+
+        for ( SnSpecInstructions temp : instructions ) {
+
             SFEInstructionDTO inst = new SFEInstructionDTO();
-            inst.setAttachmentGrp(temp.getAttachmentGrp());
-            inst.setAttachmentGrpBusinessUnit(temp.getBusinessUnit());
-            
-            
-            if(temp.getAttachmentGrpViewable() != 0){
+            inst.setAttachmentGrp( temp.getAttachmentGrp() );
+            inst.setAttachmentGrpBusinessUnit( temp.getBusinessUnit() );
+
+            if ( temp.getAttachmentGrpViewable() != 0 ) {
                 AttachmentRequestDTO attReq = new AttachmentRequestDTO();
-                attReq.setAtRev(0);
-                attReq.setAtSn(0);
-                attReq.setAttachmentGrp(temp.getAttachmentGrpViewable());
-                attReq.setBusinessUnit(userInfo.getBusinessUnit());
-                attReq.setModuleType("SN");
-                attReq.setrStatus("A");
-                inst.setAttatchment(attachmentsService.getAttachment(attReq));
+                attReq.setAtRev( 0 );
+                attReq.setAtSn( 0 );
+                attReq.setAttachmentGrp( temp.getAttachmentGrpViewable() );
+                attReq.setBusinessUnit( userInfo.getBusinessUnit() );
+                attReq.setModuleType( "SN" );
+                attReq.setrStatus( "A" );
+                inst.setAttatchment( attachmentsService.getAttachment( attReq ) );
             }
-            
-            if(temp.getSpecInstMtsn() != null && temp.getSpecInstMtsn() > 0){
+
+            if ( temp.getSpecInstMtsn() != null && temp.getSpecInstMtsn() > 0 ) {
                 MemoRequestDTO memoReq = new MemoRequestDTO();
-                memoReq.setModuleType("SN");
-                memoReq.setMtsn(temp.getSpecInstMtsn());
-                memoReq.setrStatus("A");
-                memoReq.setBusinessUnit(userInfo.getBusinessUnit());
-                inst.setMemoText(memoService.getMemoText(memoReq , temp.getBusinessUnit()).getText());
+                memoReq.setModuleType( "SN" );
+                memoReq.setMtsn( temp.getSpecInstMtsn() );
+                memoReq.setrStatus( "A" );
+                memoReq.setBusinessUnit( userInfo.getBusinessUnit() );
+                inst.setMemoText( memoService.getMemoText( memoReq, temp.getBusinessUnit() ).getText() );
             }
-            
-            response.setInstructionData(inst);
+
+            response.setInstructionData( inst );
         }
-        
-        
+
         return response;
     }
 
-    public BaseDTO validateSupervisor(SupervisorAuthenticateRequestDTO req) throws SQLException, Exception{
+    public BaseDTO validateSupervisor ( SupervisorAuthenticateRequestDTO req ) throws SQLException, Exception {
         BaseDTO response = new BaseDTO();
-        AcIds acIds = businessUnitDAO.getAcIds(req.getLoginId());
-        if(!isNull(acIds)){
-            if(!"A".equals(acIds.getRStatus()) || !userService.validate(req.getLoginId(), req.getPassword(), acIds)){
-                response.setMessage("INVALID_LOGIN_PASS");
-                businessUnitDAO.setLoginSuccess(req.getLoginId(), false);
+        AcIds acIds = businessUnitDAO.getAcIds( req.getLoginId() );
+        if ( !isNull( acIds ) ) {
+            if ( !"A".equals( acIds.getRStatus() ) || !userService.validate( req.getLoginId(), req.getPassword(), acIds ) ) {
+                response.setMessage( "INVALID_LOGIN_PASS" );
+                businessUnitDAO.setLoginSuccess( req.getLoginId(), false );
                 return response;
             }
-
 
             GSetup gSetup = gSetupDAO.getGSetup();
-            if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
-                response.setMessage("CONTACT_SYSTEM_ADMIN");
+            if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
+                response.setMessage( "CONTACT_SYSTEM_ADMIN" );
                 return response;
-            } 
+            }
 
-    //        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
-    //        AcSecurityGroup consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class);
+            //        List<AcSecurityGroup> securityGroups = securityDAO.getSecurityGroups(req.getLoginId(), userInfo.getBusinessUnit());
+            //        AcSecurityGroup consolidatedSecurityGroup = PropertyHelper.consolidateSecurityProperties(securityGroups, AcSecurityGroup.class);
             // Check here "Allow user to perform Supervisor Override" parameter (this paramter needs to be added in later web scrum: 3/12/2018) 
-            businessUnitDAO.setLoginSuccess(req.getLoginId(), true); // need to update table on successful login
-        }
-        else{
-            response.setMessage("INVALID_LOGIN_PASS");
+            businessUnitDAO.setLoginSuccess( req.getLoginId(), true ); // need to update table on successful login
+        } else {
+            response.setMessage( "INVALID_LOGIN_PASS" );
         }
 
         return response;
     }
-    
-    public sfeClockResponseDTO getsfeClock(sfeClockRequestDTO req) throws Exception{
-        
-        List<SfeClock> sfeClockList = shopFloorDAO.getSfeClock(req.getWorkOrder(), req.getBusinessUnit());
+
+    public sfeClockResponseDTO getsfeClock ( sfeClockRequestDTO req ) throws Exception {
+
+        List<SfeClock> sfeClockList = shopFloorDAO.getSfeClock( req.getWorkOrder(), req.getBusinessUnit() );
         sfeClockResponseDTO response = new sfeClockResponseDTO();
-        response.setSfeClockList(sfeClockList);
+        response.setSfeClockList( sfeClockList );
         return response;
     }
 
-    public sfePwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
-        
-        SfePwadmin sfePwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(), SfePwadmin.class);
+    public sfePwAdminResponseDTO getPwAdmin ( pwAdminRequestDTO req ) throws Exception {
+
+        SfePwadmin sfePwadmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), req.getBusinessUnit(), SfePwadmin.class );
         sfePwAdminResponseDTO response = new sfePwAdminResponseDTO();
-        response.setSfePwAdmin(sfePwadmin);
+        response.setSfePwAdmin( sfePwadmin );
         return response;
     }
-    
-    
-    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(WorkOrderSerialsRequestDTO request){
+
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO ( WorkOrderSerialsRequestDTO request ) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, request.getBusinessUnit(), request.getWoOrder());
+        List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+        response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWoOrder() );
         return response;
     }
-    
+
+    public SFEWorkOrderListResponseDTO findWorkOrderList ( SFEFindWorkOrderRequestDTO req ) {
+        
+        SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
+        
+        String bu = userInfo.getBusinessUnit();
+        List<String> criteria = new ArrayList<>();
+        List<String> joins = new ArrayList<>();
+        Map<String, Date> dates = new HashMap<>();
+
+        if ( req.getWorkOrder() != null ) {
+            String str = "G_WORK_ORDERS.WORK_ORDER LIKE '" + req.getWorkOrder() + "'";
+            criteria.add( str );
+        }
+        if ( req.getPartNumber() != null ) {
+            String str = "G_WORK_ORDERS.PART_NUMBER LIKE '" + req.getPartNumber() + "'";
+            criteria.add( str );
+        }
+        if ( req.getSerialnum() != null ) {
+            String str = "G_SERIAL_ASSIGN.SERIALNUM LIKE '" + req.getSerialnum() + "'";
+            criteria.add( str );
+            joins.add( "INNER JOIN G_SERIAL_ASSIGN ON G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT" );
+        }
+        if ( req.getPartRevision() != null ) {
+            String str = "G_WORK_ORDERS.PART_REVISION LIKE '" + req.getPartRevision() + "'";
+            criteria.add( str );
+        }
+        if ( req.getAdddate() != null ) {
+            String str = "G_WORK_ORDERS.ADDDATE = :adate";
+            criteria.add( str );
+            dates.put( "adate", req.getAdddate() );
+        }
+        if ( req.getJobdate() != null ) {
+            String str = "G_WORK_ORDERS.JOBDATE = :jdate";
+            criteria.add( str );
+            dates.put( "jdate", req.getJobdate() );
+        }
+        if ( req.getProject() != null ) {
+            String str = "G_WORK_ORDERS.PROJECT LIKE '" + req.getProject() + "'";
+            criteria.add( str );
+        }
+        if ( req.getContract() != null ) {
+            String str = "G_WORK_ORDERS.CONTRACT LIKE '" + req.getContract() + "'";
+            criteria.add( str );
+        }
+        if ( req.getPriority() != null ) {
+            String str = "SFE_PRIORITY.PRIORITY LIKE '" + req.getPriority() + "'";
+            criteria.add( str );
+            joins.add( "INNER JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT" );
+        }
+        if ( req.getSchCompleteDate() != null ) {
+            String str = "G_WORK_ORDERS.SCH_COMPLETE_DATE = :schDate";
+            criteria.add( str );
+            dates.put( "schDate", req.getSchCompleteDate() );
+        }
+        if ( req.getWorkOrderType() != null ) {
+            String str = "G_WORK_ORDERS.WORK_ORDER_TYPE LIKE '" + req.getWorkOrderType() + "'";
+            criteria.add( str );
+        }
+        if ( req.getAcctClassCode() != null ) {
+            String str = "G_WORK_ORDERS.ACCT_CLASS_CODE LIKE '" + req.getAcctClassCode() + "'";
+            criteria.add( str );
+        }
+        if ( req.getOrderQty() != null ) {
+            String str = "G_WORK_ORDERS.ORDER_QTY = " + req.getOrderQty().toString();
+            criteria.add( str );
+        }
+        if ( req.getRouteReleased() != null ) {
+            String str = "G_WORK_ORDERS.ROUTE_RELEASED LIKE '" + req.getRouteReleased() + "'";
+            criteria.add( str );
+        }
+        if ( req.getWorkOrderStatus() != null ) {
+            String str = "G_WORK_ORDERS.WORK_ORDER_STATUS LIKE '" + req.getWorkOrderStatus() + "'";
+            criteria.add( str );
+        }
+        if ( req.getPlanner() != null ) {
+            String str = "G_WORK_ORDERS.PLANNER LIKE '" + req.getPlanner() + "'";
+            criteria.add( str );
+        }
+        if ( req.getSubjobNum() != null ) {
+            String str = "G_WORK_ORDERS.SUBJOB_NUM LIKE '" + req.getSubjobNum() + "'";
+            criteria.add( str );
+        }
+        if ( req.getCustomerId() != null ) {
+            String str = "G_WORK_ORDERS.CUSTOMER_ID LIKE '" + req.getCustomerId() + "'";
+            criteria.add( str );
+        }
+        if ( req.getWoPriority() != null ) {
+            String str = "G_WORK_ORDERS.WO_PRIORITY = " + req.getWoPriority().toString();
+            criteria.add( str );
+        }
+        if ( req.getWoOffset() != null ) {
+            String str = "G_WORK_ORDERS.WO_OFFSET = " + req.getWoOffset().toString();
+            criteria.add( str );
+        }
+        if ( req.getWorkSupervisor() != null ) {
+            String str = "G_WORK_ORDERS.WORK_SUPERVISOR LIKE '" + req.getWorkSupervisor() + "'";
+            criteria.add( str );
+        }
+        if ( req.getTemplateRouteCodeUsed() != null ) {
+            String str = "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED LIKE '" + req.getTemplateRouteCodeUsed() + "'";
+            criteria.add( str );
+        }
+        if ( req.getTemplateRouteRevUsed() != null ) {
+            String str = "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED = " + req.getTemplateRouteRevUsed().toString();
+            criteria.add( str );
+        }
+        if ( req.getRouteType() != null ) {
+            String str = "G_WORK_ORDERS.ROUTE_TYPE LIKE '" + req.getRouteType() + "'";
+            criteria.add( str );
+        }
+        
+        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, criteria, joins, dates );
+        
+        response.setList( temp );
+        
+        return response;
+    }
+
 }

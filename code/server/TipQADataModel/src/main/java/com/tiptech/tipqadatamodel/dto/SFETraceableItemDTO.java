@@ -65,6 +65,7 @@ public class SFETraceableItemDTO {
     private String partIsOnHold;
     private String partDesc;
     private Long workOrderNoteMtsn;
+    private Long templateRoutingSeqIdUsed;
 
     public SFETraceableItemDTO () {
     }
@@ -387,6 +388,14 @@ public class SFETraceableItemDTO {
 
     public void setWorkOrderNoteMtsn ( Long workOrderNoteMtsn ) {
         this.workOrderNoteMtsn = workOrderNoteMtsn;
+    }
+
+    public Long getTemplateRoutingSeqIdUsed () {
+        return templateRoutingSeqIdUsed;
+    }
+
+    public void setTemplateRoutingSeqIdUsed ( Long templateRoutingSeqIdUsed ) {
+        this.templateRoutingSeqIdUsed = templateRoutingSeqIdUsed;
     }
 
 }

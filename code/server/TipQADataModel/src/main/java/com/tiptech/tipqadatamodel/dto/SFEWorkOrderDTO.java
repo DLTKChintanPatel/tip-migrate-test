@@ -73,6 +73,8 @@ public class SFEWorkOrderDTO {
     private String partIsOnHold;
     private String partDesc;
     private Long workOrderNoteMtsn;
+    private Long templateRoutingSeqIdUsed;
+    private Long woPriority;
 
     public SFEWorkOrderDTO () {
     }
@@ -435,6 +437,22 @@ public class SFEWorkOrderDTO {
 
     public void setWorkOrderNoteMtsn ( Long workOrderNoteMtsn ) {
         this.workOrderNoteMtsn = workOrderNoteMtsn;
+    }
+
+    public Long getTemplateRoutingSeqIdUsed () {
+        return templateRoutingSeqIdUsed;
+    }
+
+    public void setTemplateRoutingSeqIdUsed ( Long templateRoutingSeqIdUsed ) {
+        this.templateRoutingSeqIdUsed = templateRoutingSeqIdUsed;
+    }
+
+    public Long getWoPriority () {
+        return woPriority;
+    }
+
+    public void setWoPriority ( Long woPriority ) {
+        this.woPriority = woPriority;
     }
 
 }

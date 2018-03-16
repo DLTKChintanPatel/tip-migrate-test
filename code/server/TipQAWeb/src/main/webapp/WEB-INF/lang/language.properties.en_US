@@ -1670,6 +1670,7 @@ FIND_FACTORY_CODE = Find Factory Code
 FIND_LOCATION_CODE = Find Location Code
 FIND_PO_NUMBER = Find PO Number
 FIND_Project_CODE = Find Project
+FIND_WORK_ORDER = Find Work Order
 
 #Dashboard
 DASHBOARD = Dashboard
@@ -1815,6 +1816,7 @@ VIEW_CLOCKED_TIME = View Clocked Time(Labor)
 CLOCK_IN_OUT = Clocked In / Out Time
 LABOR_TYPE = Labor Type
 REJECTION_DOC = Rejection Document
+ROUTE_SEQ_ID = Routing Sequence ID
 
 #SFE Work Order Status
 
