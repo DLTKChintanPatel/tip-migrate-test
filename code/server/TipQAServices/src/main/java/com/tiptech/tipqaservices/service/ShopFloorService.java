@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -25,7 +26,10 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
+import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfeClockRequestDTO;
@@ -256,6 +260,33 @@ public class ShopFloorService {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, request.getBusinessUnit(), request.getWoOrder());
+        return response;
+    }
+    
+    public SFEOperationNotesResponseDTO getOperationNotes(SFEOperationNotesRequestDTO req){
+        SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
+        GWorkOrderOperationSteps operationSteps = shopFloorDAO.getOperationSteps(req.getStepSn(), req.getBusinessUnit());
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setModuleType("G");
+        memoReq.setMtsn(operationSteps.getStepOrderMtsn());
+        memoReq.setrStatus("A");
+        memoReq.setBusinessUnit(userInfo.getBusinessUnit());
+        response.setText(memoService.getMemoText(memoReq , req.getBusinessUnit()).getText());
+        
+        return response;
+    }
+    
+    public SFEOperationNotesResponseDTO updateOperationNotes(SFEUpdateOperationNotesRequestDTO req){
+        
+        SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
+        GWorkOrderOperationSteps operationSteps = shopFloorDAO.getOperationSteps(req.getStepSn(), req.getBusinessUnit());
+        long stepOrderSn = memoService.saveMemo("G", userInfo.getBusinessUnit(), req.getText(), operationSteps.getStepOrderMtsn());
+        shopFloorDAO.updateOperationStepsStepSN(req.getStepSn(), stepOrderSn, req.getBusinessUnit());
+        SFEOperationNotesRequestDTO ret = new SFEOperationNotesRequestDTO();
+        ret.setStepSn(req.getStepSn());
+        ret.setBusinessUnit(req.getBusinessUnit());
+        response = getOperationNotes(ret);
+
         return response;
     }
     

@@ -1815,6 +1815,8 @@ VIEW_CLOCKED_TIME = View Clocked Time(Labor)
 CLOCK_IN_OUT = Clocked In / Out Time
 LABOR_TYPE = Labor Type
 REJECTION_DOC = Rejection Document
+MFG_COMPLETE = Mfg Complete
+SCRAP_QTY = Scrap Qty
 
 #SFE Work Order Status
 

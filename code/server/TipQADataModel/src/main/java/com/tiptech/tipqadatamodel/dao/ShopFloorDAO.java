@@ -5,11 +5,13 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import java.math.BigDecimal;
@@ -457,5 +459,30 @@ public class ShopFloorDAO extends BaseDAO {
         List<SfeClock>  sfeClockList = cr.list();
         return sfeClockList;
     }
-
+    
+    public GWorkOrderOperationSteps getOperationSteps(long mtsn, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
+        cr.add(Restrictions.eq("stepSn", mtsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Object  temp = cr.uniqueResult();
+        GWorkOrderOperationSteps sfeOperationSteps = (GWorkOrderOperationSteps) temp;
+        return sfeOperationSteps;
+    }
+    
+    public void updateOperationStepsStepSN(Long stepSn, Long stepOrderSn, String businessUnit){
+         StringBuilder sql = new StringBuilder(512);
+        sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS \n"
+                + " SET STEP_ORDER_MTSN = :orderSn \n"
+                + " WHERE STEP_SN = :stepSn AND BUSINESS_UNIT = :businessUnit");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("orderSn", stepOrderSn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("stepSn", stepSn);
+        query.executeUpdate();
+        
+    }
+    
 }
