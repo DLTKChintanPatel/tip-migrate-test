@@ -2354,6 +2354,11 @@ class DataService {
         return this.doPut('sf/getSfeClock',params);
     }
 
+    // Find Forms
+    findWorkOrderList() {
+        return this.doPut('sf/findWorkOrderList',params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

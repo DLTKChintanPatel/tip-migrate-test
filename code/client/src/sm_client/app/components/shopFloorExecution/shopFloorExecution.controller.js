@@ -134,22 +134,26 @@ class ShopFloorExecutionController extends ComponentController{
         this.mruValues.unshift(this.QEValue);
         switch ( this.domain.QEChoice ) {
             case "SN":
-                //
+                this.allowQEFind = false;
                 break;
             case "PN":
-                //
+                if ( this.allowQEPartFind ) {
+                    this.allowQEFind = true;
+                } else {
+                    this.allowQEFind = false;
+                }
                 break;
             case "LO":
-                //
+                this.allowQEFind = true;
                 break;
             case "NO":
-                //
+                this.allowQEFind = true;
                 break;
             case "WO":
-                //
+                this.allowQEFind = true;
                 break;
             default:
-                //
+                this.allowQEFind = false;
                 break;   
         }
 
@@ -206,15 +210,47 @@ class ShopFloorExecutionController extends ComponentController{
     changeQEChoice() {
         $log.info("changeQEChoice");
         this.QEValue = "";
+        //
+        this.updateQEFindPerm();
+        //
         this.mruValues = this.domain.mruMap.get(this.domain.QEChoice);
 
         // TODO save choice
+    }
+
+    updateQEFindPerm() {
+        switch ( this.domain.QEChoice ) {
+            case "SN":
+                this.allowQEFind = false;
+                break;
+            case "PN":
+                if ( this.allowQEPartFind ) {
+                    this.allowQEFind = true;
+                } else {
+                    this.allowQEFind = false;
+                }
+                break;
+            case "LO":
+                this.allowQEFind = true;
+                break;
+            case "NO":
+                this.allowQEFind = true;
+                break;
+            case "WO":
+                this.allowQEFind = true;
+                break;
+            default:
+                this.allowQEFind = false;
+                break;   
+        }
     }
 
     getQEChoice() {
         $log.info("getQEChoice");
         this.domain.QEChoice = "WO";
         // TODO retrieve choice from DB
+        //
+        this.updateQEFindPerm();
         //
         this.mruValues = this.domain.mruMap.get(this.domain.QEChoice);
     }
