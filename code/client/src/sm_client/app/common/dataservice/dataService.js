@@ -2318,6 +2318,14 @@ class DataService {
         return this.doPut('sf/getWorkOrderList', params);
     }
 
+    getOperationNotes(params){
+        return this.doPut('sf/getOperationNotes', params);
+    }
+
+    updateOperationNotes(params){
+        return this.doPut('sf/updateOperationNotes', params)
+    }
+
     getOperationsList(params){
         return this.doPut('getWorkOrderOperationsList', params);
     }
