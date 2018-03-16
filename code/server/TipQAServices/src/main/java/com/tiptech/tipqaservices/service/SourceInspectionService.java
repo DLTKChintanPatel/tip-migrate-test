@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.SiCreateBeginRequestDTO;
 import com.tiptech.tipqaservices.dto.SiCreateBeginResponseDTO;
@@ -385,9 +386,14 @@ public class SourceInspectionService {
 
     public SiRecordsResponseDTO getSIRecord(SiRecordsRequestDTO request) throws Exception {
         SiRecordsResponseDTO response = new SiRecordsResponseDTO();
-        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(), request.getSupplier(), request.getPoNumber(),
+        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(), request.getPoNumber(),
                 request.getPoLine(), request.getReqPoLineNumSi(), request.getReleaseNum());
-
+        
+        if(siRecord == null){
+            response.setMessage("PART_NOT_FOUND");
+            return response;
+        }
+        
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         if (siRecord != null && siRecord.getPartNumber() != null) {
@@ -401,9 +407,7 @@ public class SourceInspectionService {
             createdQty = createdQty + (siRecordList.getLotQty().intValue());
         }
         List<RiPoLineShipment> shipments = riPoLineShipmentDAO.getSiShipmentsForPO(request.getBusinessUnit(), request.getPoNumber(), request.getPoLine(), request.getReleaseNum());
-                
-        GVendorSites vendorDetails = gVendorSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getSiteCode(), request.getSupplier());
-        response.setVendorDetails(vendorDetails);
+
         response.setSiRecord(siRecord);
         response.setShipmentList(shipments);
         response.setCreatedQty(createdQty);

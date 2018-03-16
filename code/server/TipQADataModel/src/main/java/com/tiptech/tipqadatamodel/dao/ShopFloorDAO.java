@@ -352,112 +352,195 @@ public class ShopFloorDAO extends BaseDAO {
 
         return response;
     }
-    
-    public List<SnSpecInstructions> getSpecificInstructions(SFEInstructionDataRequestDTO req, List<String> businessUnits){  
-        
-        Session session = sessionFactory.getCurrentSession();       
-        Criteria cr = session.createCriteria(SnSpecInstructions.class);
-        cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
-        cr.add(Restrictions.disjunction()
-            .add(Restrictions.eq("partNumber", req.getPartNumber()))
-            .add(Restrictions.eq("partNumber", "N/A"))
+
+    public List<SnSpecInstructions> getSpecificInstructions ( SFEInstructionDataRequestDTO req, List<String> businessUnits ) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+        cr.add( Restrictions.eq( "operationCode", req.getOperationCode() ) );
+        cr.add( Restrictions.disjunction()
+                .add( Restrictions.eq( "partNumber", req.getPartNumber() ) )
+                .add( Restrictions.eq( "partNumber", "N/A" ) )
         );
-        cr.add(Restrictions.disjunction()
-            .add(Restrictions.eq("partRevision", "A"))
-            .add(Restrictions.eq("partRevision", "N/A"))
+        cr.add( Restrictions.disjunction()
+                .add( Restrictions.eq( "partRevision", "A" ) )
+                .add( Restrictions.eq( "partRevision", "N/A" ) )
         );
-        cr.add(Restrictions.disjunction()
-            .add(Restrictions.eq("workOrder", req.getWorkOrder()))
-            .add(Restrictions.eq("workOrder", "N/A"))
+        cr.add( Restrictions.disjunction()
+                .add( Restrictions.eq( "workOrder", req.getWorkOrder() ) )
+                .add( Restrictions.eq( "workOrder", "N/A" ) )
         );
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.disjunction()
-            .add(Restrictions.eq("stepOrder", req.getStepOrder()))
-            .add(Restrictions.eq("stepOrder", null))
-            .add(Restrictions.eq("stepOrder", 0L))
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
+        cr.add( Restrictions.disjunction()
+                .add( Restrictions.eq( "stepOrder", req.getStepOrder() ) )
+                .add( Restrictions.eq( "stepOrder", null ) )
+                .add( Restrictions.eq( "stepOrder", 0L ) )
         );
-        cr.add(Restrictions.disjunction()
-            .add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()))
-            .add(Restrictions.eq("stepOrderSub", null))
-            .add(Restrictions.eq("stepOrderSub", 0L))
+        cr.add( Restrictions.disjunction()
+                .add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) )
+                .add( Restrictions.eq( "stepOrderSub", null ) )
+                .add( Restrictions.eq( "stepOrderSub", 0L ) )
         );
         List<SnSpecInstructions> response = cr.list();
-        
+
         return response;
     }
-    
-     public List<SnTransHist> getSnIdentHist(SFEInstructionDataRequestDTO req){  
-        
-        Session session = sessionFactory.getCurrentSession();       
-        Criteria cr = session.createCriteria(SnTransHist.class);
-        cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
-        cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
-        cr.add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()));
-        cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
-        cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
+
+    public List<SnTransHist> getSnIdentHist ( SFEInstructionDataRequestDTO req ) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnTransHist.class );
+        cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
+        cr.add( Restrictions.eq( "stepOrder", req.getStepOrder() ) );
+        cr.add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) );
+        cr.add( Restrictions.eq( "workOrder", req.getWorkOrder() ) );
+        cr.add( Restrictions.eq( "businessUnit", req.getBusinessUnit() ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+
         List<SnTransHist> response = cr.list();
-        
+
         return response;
     }
-     
-     public List<SnSpecInstructions> getSpecificInstructionsInstRel(SnTransHist req, String businessUnit){
-        
+
+    public List<SnSpecInstructions> getSpecificInstructionsInstRel ( SnTransHist req, String businessUnit ) {
+
         List<SnSpecInstructions> response = new ArrayList<>();
-                 
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT SI.* \n"
+
+        StringBuilder sql = new StringBuilder( 512 );
+        sql.append( "SELECT SI.* \n"
                 + " FROM SN_TRANS_SPEC_INST_REL SREL \n"
                 + " LEFT JOIN SN_SPEC_INSTRUCTIONS SI \n"
-                + " ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN \n" 
+                + " ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN \n"
                 + " AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV \n"
                 + " AND SI.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n"
                 + " WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n"
-                + " ORDER BY SI.SPEC_INST_ORDER \n");
-        
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("snSn", req.getSnsn());
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("rev", req.getRevision());
-        List<Object[]> result = query.list();
-        for(Object[] temp: result){
-            SnSpecInstructions inst = new SnSpecInstructions();
-            inst.setSpecInstSn(((Number) temp[0]).longValue());
-            inst.setSpecInstRev(((Number) temp[1]).longValue());
-            inst.setPartNumber((String) temp[2]);
-            inst.setOperationCode((String) temp[3]);
-            inst.setSpecInstOrder(((Number) temp[4]).longValue());
-            inst.setSpecInstMtsn(((Number) temp[5]).longValue());
-            inst.setAttachmentGrp(((Number) temp[6]).longValue());
-            inst.setDateModified((Date) temp[7]);
-            inst.setWhoModified((String) temp[8]);
-            inst.setRStatus((String) temp[9]);
-            inst.setBusinessUnit((String) temp[10]);
-            inst.setRouteCode((String) temp[11]);
-            inst.setWorkOrder((String) temp[12]);
-            inst.setStepOrder(((Number) temp[13]).longValue());
-            inst.setAttachmentGrpViewable(((Number) temp[14]).longValue());
-            inst.setStepOrderSub(((Number) temp[15]).longValue());
-            inst.setSnSpecInstructionsPk(((Number) temp[16]).longValue());
-            inst.setPartRevision((String) temp[17]);
-            response.add(inst);
-        }
-        
-        return response;
-     }
+                + " ORDER BY SI.SPEC_INST_ORDER \n" );
 
-	    
-    public List<SfeClock> getSfeClock(String workOrder, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SfeClock.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.addOrder(Order.asc("clockInOutTime"));
-        List<SfeClock>  sfeClockList = cr.list();
-        return sfeClockList;
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.setParameter( "snSn", req.getSnsn() );
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "rev", req.getRevision() );
+        List<Object[]> result = query.list();
+        for ( Object[] temp : result ) {
+            SnSpecInstructions inst = new SnSpecInstructions();
+            inst.setSpecInstSn( ( (Number) temp[0] ).longValue() );
+            inst.setSpecInstRev( ( (Number) temp[1] ).longValue() );
+            inst.setPartNumber( (String) temp[2] );
+            inst.setOperationCode( (String) temp[3] );
+            inst.setSpecInstOrder( ( (Number) temp[4] ).longValue() );
+            inst.setSpecInstMtsn( ( (Number) temp[5] ).longValue() );
+            inst.setAttachmentGrp( ( (Number) temp[6] ).longValue() );
+            inst.setDateModified( (Date) temp[7] );
+            inst.setWhoModified( (String) temp[8] );
+            inst.setRStatus( (String) temp[9] );
+            inst.setBusinessUnit( (String) temp[10] );
+            inst.setRouteCode( (String) temp[11] );
+            inst.setWorkOrder( (String) temp[12] );
+            inst.setStepOrder( ( (Number) temp[13] ).longValue() );
+            inst.setAttachmentGrpViewable( ( (Number) temp[14] ).longValue() );
+            inst.setStepOrderSub( ( (Number) temp[15] ).longValue() );
+            inst.setSnSpecInstructionsPk( ( (Number) temp[16] ).longValue() );
+            inst.setPartRevision( (String) temp[17] );
+            response.add( inst );
+        }
+
+        return response;
+    }
+    
+    public List<SFEWorkOrderDTO> findWorkOrderList ( String bu, List<String> criteria, List<String> joins, Map<String, Date> dates ) {
+        List<SFEWorkOrderDTO> response = new ArrayList<>();
+
+        StringBuilder sb = new StringBuilder( 4092 );
+        if ( joins.size() > 0 ) {
+            sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
+        } else {
+            sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
+        }
+        sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
+        sb.append( "G_WORK_ORDERS.ADDDATE, \n" );
+        sb.append( "G_WORK_ORDERS.SUBJOB_NUM, \n" );
+        sb.append( "G_WORK_ORDERS.JOBDATE, \n" );
+        sb.append( "G_WORK_ORDERS.PROJECT, \n" );
+        sb.append( "G_WORK_ORDERS.ORDER_QTY, \n" );
+        sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.PLANNER, \n" );
+        sb.append( "G_WORK_ORDERS.SCH_COMPLETE_DATE, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED, \n" );
+        sb.append( "G_WORK_ORDERS.CUSTOMER_ID, \n" );
+        sb.append( "G_WORK_ORDERS.WO_PRIORITY, \n" );
+        sb.append( "G_WORK_ORDERS.WO_OFFSET, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_TYPE, \n" );
+        sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_SUPERVISOR, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_TYPE, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_RELEASED, \n" );
+        sb.append( "G_WORK_ORDERS.ACCT_CLASS_CODE, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED \n" );
+        sb.append( "FROM G_WORK_ORDERS \n" );
+        for ( String join : joins ) {
+            sb.append( join );
+            sb.append( " \n" );
+        }
+        sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
+        sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n" );
+        for ( String line : criteria ) {
+            sb.append( "AND " );
+            sb.append( line );
+            sb.append( " \n" );
+        }
+        sb.append( "ORDER BY G_WORK_ORDERS.WORK_ORDER \n" );
+
+        logger.debug( sb.toString() );
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameter( "businessUnit", bu );
+        for ( String key : dates.keySet() ) {
+            query.setParameter( key, dates.get( key ) );
+        }
+
+        List<Object[]> qlist = query.list();
+
+        for ( Object item[] : qlist ) {
+            SFEWorkOrderDTO dto = new SFEWorkOrderDTO();
+            dto.setWorkOrder( (String) item[0] );
+            dto.setPartNumber( (String) item[1] );
+            dto.setAdddate( (Date) item[2] );
+            dto.setSubjobNum( (String) item[3] );
+            dto.setJobdate( (Date) item[4] );
+            dto.setProject( (String) item[5] );
+            dto.setOrderQty( (BigDecimal) item[6] );
+            dto.setPartRevision( (String) item[7] );
+            dto.setPlanner( (String) item[8] );
+            dto.setSchCompleteDate( (Date) item[9] );
+            dto.setTemplateRouterCodeUsed( (String) item[10] );
+            if ( item[11] != null ) {
+                dto.setTemplateRouteRevUsed( ( (BigDecimal) item[11] ).longValue() );
+            }
+            dto.setCustomerId( (String) item[12] );
+            if ( item[13] != null ) {
+                dto.setWoPriority( ( (BigDecimal) item[13] ).longValue() );
+            }
+            dto.setWoOffset( (BigDecimal) item[14] );
+            dto.setWorkOrderType( (String) item[15] );
+            dto.setBusinessUnit( (String) item[16] );
+            dto.setWorkSupervisor( (String) item[17] );
+            dto.setRouteType( (String) item[18] );
+            dto.setRouteReleased( (String) item[19] );
+            dto.setAcctClassCode( (String)item[20]);
+            if ( item[21] != null ) {
+                dto.setTemplateRoutingSeqIdUsed(( (BigDecimal) item[21] ).longValue() );
+            }
+
+            response.add( dto );
+        }
+
+        return response;
     }
     
     public GWorkOrderOperationSteps getOperationSteps(long mtsn, String businessUnit){

@@ -8,8 +8,8 @@
                      filePattern="logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
             <Policies>
-               <TimeBasedTriggeringPolicy />
-               <SizeBasedTriggeringPolicy size="20 MB"/> 
+                <TimeBasedTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="20 MB"/>
             </Policies>
             <DefaultRolloverStrategy max="20"/>
         </RollingFile>
@@ -17,8 +17,8 @@
                      filePattern="logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
             <Policies>
-               <TimeBasedTriggeringPolicy />
-               <SizeBasedTriggeringPolicy size="5 MB"/> 
+                <TimeBasedTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="5 MB"/>
             </Policies>
             <DefaultRolloverStrategy max="15"/>
         </RollingFile>
@@ -38,7 +38,7 @@
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
         <Root level="ALL">
-            <AppenderRef ref="Console" level="INFO"/>
+            <AppenderRef ref="Console" level="DEBUG"/>
             <AppenderRef ref="RollingFile" level="ERROR"/>
             <AppenderRef ref="HibernateRollingFile" level="ERROR"/>
         </Root>

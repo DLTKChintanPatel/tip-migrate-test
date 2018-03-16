@@ -98,5 +98,16 @@ public class HandHeldToolUsageUpdateWORequestDTO {
     public String toString() {
         return "HandHeldToolUsageUpdateWORequestDTO{" + "workOrder=" + workOrder + ", operation=" + operation + ", stepOrder=" + stepOrder + ", stepOrderSub=" + stepOrderSub + ", businessUnit=" + businessUnit + ", whoModified=" + whoModified + ", loginId=" + loginId + ", requestingEmployee=" + requestingEmployee + ", toolNumbers=" + toolNumbers + '}';
     }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Hand Held Tool Usage Work Order request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 
 }

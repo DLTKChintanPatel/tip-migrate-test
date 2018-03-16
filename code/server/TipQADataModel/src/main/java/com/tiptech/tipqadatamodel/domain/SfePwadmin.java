@@ -21,11 +21,12 @@ public class SfePwadmin  implements java.io.Serializable {
      private String shopFloorInspection;
      private String shopFloorManufacturing;
      private String shopFloorOther;
+     private String allowViewAllWorkOrderTime;
 
     public SfePwadmin() {
     }
 
-    public SfePwadmin(long sfePwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String allowViewWorkOrderNotes, String allowViewNonconformTab, String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection, String shopFloorManufacturing, String shopFloorOther) {
+    public SfePwadmin(long sfePwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String allowViewWorkOrderNotes, String allowViewNonconformTab, String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection, String shopFloorManufacturing, String shopFloorOther, String allowViewAllWorkOrderTime) {
        this.sfePwadminPk = sfePwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;
@@ -38,6 +39,7 @@ public class SfePwadmin  implements java.io.Serializable {
        this.shopFloorInspection = shopFloorInspection;
        this.shopFloorManufacturing = shopFloorManufacturing;
        this.shopFloorOther = shopFloorOther;
+       this.allowViewAllWorkOrderTime = allowViewAllWorkOrderTime;
     }
    
     public long getSfePwadminPk() {
@@ -125,8 +127,14 @@ public class SfePwadmin  implements java.io.Serializable {
         this.shopFloorOther = shopFloorOther;
     }
 
+    public String getAllowViewAllWorkOrderTime() {
+        return allowViewAllWorkOrderTime;
+    }
 
-
+    public void setAllowViewAllWorkOrderTime(String allowViewAllWorkOrderTime) {
+        this.allowViewAllWorkOrderTime = allowViewAllWorkOrderTime;
+    }
+    
 
 }
 

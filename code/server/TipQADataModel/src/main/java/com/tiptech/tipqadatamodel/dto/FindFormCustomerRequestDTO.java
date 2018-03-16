@@ -10,6 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  * @author Dhaivat
  */
 public class FindFormCustomerRequestDTO {
+
     private String customer;
     private String customerName;
     private String customerName2;
@@ -91,7 +92,16 @@ public class FindFormCustomerRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Find Form Customer request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

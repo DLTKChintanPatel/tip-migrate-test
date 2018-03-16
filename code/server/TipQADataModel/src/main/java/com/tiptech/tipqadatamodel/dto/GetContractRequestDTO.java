@@ -10,16 +10,17 @@ package com.tiptech.tipqadatamodel.dto;
  * @author Dhaivat
  */
 public class GetContractRequestDTO {
+
     private String loginId;
-     private String project;
-     private String contract;
-     private String priorityRating;
-     private String RStatus;
-     private String useProjMrbAppr;
-     private String businessUnit;
-     private String appliesToFracas;
-     private String projectDesc;
-     private String contractType;
+    private String project;
+    private String contract;
+    private String priorityRating;
+    private String RStatus;
+    private String useProjMrbAppr;
+    private String businessUnit;
+    private String appliesToFracas;
+    private String projectDesc;
+    private String contractType;
 
     public String getProject() {
         return project;
@@ -99,5 +100,16 @@ public class GetContractRequestDTO {
 
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Get Contract request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

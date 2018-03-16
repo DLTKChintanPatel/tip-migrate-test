@@ -32,195 +32,214 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 
-
-
 @RestController(value = "IPInspectionController")
 public class IPInspectionController {
 
     @Autowired
     private ServletContext context;
-    
+
     final static Logger logger = LogManager.getLogger(IPInspectionController.class);
-    
+
     @Autowired
     InspectionService inspectionService;
 
     @Autowired
     private RecordLockingService recordLockingService;
-    
+
     @Autowired
     private UserService userService;
-    
+
     @Autowired
     private IpToolUsageService ipToolUsageService;
-    
+
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
-    public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req){
+    public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req) {
         InspectionResponseDTO inspectionResponseDTO = null;
         try {
-            if(req.validate()) {
+            if (req != null && req.validate()) {
                 inspectionResponseDTO = inspectionService.getInspectionDTO(req);
             }
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error("Exception Occured : " + th.getMessage(), th);
             inspectionResponseDTO = new InspectionResponseDTO();
-            inspectionResponseDTO.setMessage("Exception Occured: " + th.getMessage());
+            inspectionResponseDTO.setMessage(th.getMessage());
             inspectionResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             /**
-            if (th.getMessage() != null && th.getMessage().startsWith("USETHISMESSAGE:")) {
-                String message = th.getMessage().replaceAll("USETHISMESSAGE:", "");
-                inspectionResponseDTO.setMessage(message);
-            } else {
-                inspectionResponseDTO.setMessage("Service failed due to unexpected exception.");
-            }
-            */
+             * if (th.getMessage() != null &&
+             * th.getMessage().startsWith("USETHISMESSAGE:")) { String message =
+             * th.getMessage().replaceAll("USETHISMESSAGE:", "");
+             * inspectionResponseDTO.setMessage(message); } else {
+             * inspectionResponseDTO.setMessage("Service failed due to
+             * unexpected exception."); }
+             */
         }
         return inspectionResponseDTO;
     }
 
     @RequestMapping(value = "/IPInspection/memotext", method = RequestMethod.PUT)
-    public MemoResponseDTO ipInspectionMemoText(@RequestBody InspectionMemoRequestDTO req){
+    public MemoResponseDTO ipInspectionMemoText(@RequestBody InspectionMemoRequestDTO req) {
         MemoResponseDTO memoResponseDTO = null;
         try {
-            memoResponseDTO = inspectionService.getMemoText(req);
-            
+            if (req != null && req.validate()) {
+                memoResponseDTO = inspectionService.getMemoText(req);
+            }
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             memoResponseDTO = new MemoResponseDTO();
-            memoResponseDTO.setMessage("Service failed due to unexpected exception.");
+            memoResponseDTO.setMessage(th.getMessage());
             memoResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return memoResponseDTO;
     }
-    
+
     @RequestMapping(value = "/IPInspection/instructionslist", method = RequestMethod.PUT)
-    public IPInstructionsListResponseDTO ipInspectionInstructionsList(@RequestBody IPInstructionsListRequestDTO req){
+    public IPInstructionsListResponseDTO ipInspectionInstructionsList(@RequestBody IPInstructionsListRequestDTO req) {
         IPInstructionsListResponseDTO response = null;
         try {
-            response = inspectionService.getMemoTextlist(req);            
+            if (req != null && req.validate()) {
+                response = inspectionService.getMemoTextlist(req);
+            }
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             response = new IPInstructionsListResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/IPInspection/delete", method = RequestMethod.PUT)
-    public DeleteInspectionRowRequestDTO ipInspectionDelete(@RequestBody DeleteInspectionRowRequestDTO req){
+    public DeleteInspectionRowRequestDTO ipInspectionDelete(@RequestBody DeleteInspectionRowRequestDTO req) {
         try {
-            inspectionService.deleteInspectionRow(req);
+            if (req != null && req.validate()) {
+                inspectionService.deleteInspectionRow(req);
+            }
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error(th.getMessage(), th);
-            req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessage(th.getMessage());
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return req;
     }
 
     @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
-    public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req){
+    public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req) {
         try {
-            inspectionService.saveInspectionRow(req);
+            if (req != null && req.validate()) {
+                inspectionService.saveInspectionRow(req);
+            }
         } catch (Throwable th) {
-            logger.error("Service failed due to unexpected exception: "+th.getMessage(), th);
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             th.printStackTrace();
-            req.setMessage("Service failed due to unexpected exception: "+th.getMessage()); 
+            req.setMessage(th.getMessage());
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return req;
     }
-    
+
     @RequestMapping(value = "/IPInspection/cleanup", method = RequestMethod.PUT)
-    public SaveInspectionRowRequestDTO ipInspectionCleanup(@RequestBody SaveInspectionRowRequestDTO req, HttpServletRequest request){
-        logger.debug("ipInspectionCleanup");
+    public SaveInspectionRowRequestDTO ipInspectionCleanup(@RequestBody SaveInspectionRowRequestDTO req, HttpServletRequest request) {
+        //logger.debug("ipInspectionCleanup");
         try {
-            logger.debug("try logout");
-            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-            userLoginRequestDTO.setLoginId(req.getLoginId());
-            userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""),EnumTypes.APPLICATION_ID.SFS.toString());
+            if (req != null && req.validate()) {
+                //logger.debug("try logout");
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(req.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+            }
         } catch (Throwable th) {
-            System.out.println(req.toString());
+            //System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             th.printStackTrace();
-            req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessage(th.getMessage());
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         try {
-            logger.debug("try saveInspectionRow");
-            inspectionService.saveInspectionRow(req);
+            if (req != null && req.validate()) {
+                //logger.debug("try saveInspectionRow");
+                inspectionService.saveInspectionRow(req);
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             th.printStackTrace();
-            req.setMessage("Service failed due to unexpected exception."); 
+            req.setMessage(th.getMessage());
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return req;
     }
-    
+
     @RequestMapping(value = "/Inspection/Unlock", method = RequestMethod.PUT)
-    public @ResponseBody RecordLockingResponseDTO unlockInspection(@RequestBody SaveInspectionRowRequestDTO aRequest) {
+    public @ResponseBody
+    RecordLockingResponseDTO unlockInspection(@RequestBody SaveInspectionRowRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
         try {
-            logger.debug("Lock has been removed succesfully on closing the Browser."); 
-            return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
-             
+            if (aRequest != null && aRequest.validate()) {
+                //logger.debug("Lock has been removed succesfully on closing the Browser.");
+                //return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
         } catch (Exception th) {
             System.out.println(aRequest.toString());
             logger.error(th.getMessage(), th);
-            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
-            response.setMessage("Service failed due to unexpected exception : \n"+ th.getMessage());
+            //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response = new RecordLockingResponseDTO();
+            response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
-        }        
+        }
+        return response;
     }
 
-
     @RequestMapping(value = "/IPInspection/insertcommoncriteria", method = RequestMethod.PUT)
-    public InsertCommonCriteriaResponseDTO ipInspectionInsertCommonCriteria(@RequestBody InsertCommonCriteriaRequestDTO req){
-        InsertCommonCriteriaResponseDTO resp;
+    public InsertCommonCriteriaResponseDTO ipInspectionInsertCommonCriteria(@RequestBody InsertCommonCriteriaRequestDTO req) {
+        InsertCommonCriteriaResponseDTO resp = null;
         try {
-            resp = inspectionService.insertCommonCriteria(req);
+            if (req != null && req.validate()) {
+                resp = inspectionService.insertCommonCriteria(req);
+            }
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error(th.getMessage(), th);
             resp = new InsertCommonCriteriaResponseDTO();
-            resp.setMessage("Service failed due to unexpected exception."); 
+            resp.setMessage("Service failed due to unexpected exception.");
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return resp;
     }
 
     @RequestMapping(value = "/IPInspection/saveTool", method = RequestMethod.PUT)
-    public IpToolUsageSaveResponseDTO ipSaveTool(@RequestBody IpToolUsageDTO req){
-        IpToolUsageSaveResponseDTO resp;
+    public IpToolUsageSaveResponseDTO ipSaveTool(@RequestBody IpToolUsageDTO req) {
+        IpToolUsageSaveResponseDTO resp = null;
         try {
-            resp = ipToolUsageService.saveTool(req);
+            if (req != null && req.validate()) {
+                resp = ipToolUsageService.saveTool(req);
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new IpToolUsageSaveResponseDTO();
-            resp.setMessage("Service failed due to unexpected exception."); 
+            resp.setMessage(th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        return resp;   
+        return resp;
     }
-    
+
     @RequestMapping(value = "/IPInspection/deleteTool", method = RequestMethod.PUT)
-    public BaseDTO ipDeleteTool(@RequestBody IpToolUsageDTO req){
-        BaseDTO resp = new BaseDTO();
+    public BaseDTO ipDeleteTool(@RequestBody IpToolUsageDTO req) {
+        BaseDTO resp = null;
         try {
-            ipToolUsageService.deleteTool(req);
+            if (req != null && req.validate()) {
+                ipToolUsageService.deleteTool(req);
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new BaseDTO();
-            resp.setMessage("Service failed due to unexpected exception."); 
+            resp.setMessage(th.getMessage());
             resp.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        return resp;   
+        return resp;
     }
 }

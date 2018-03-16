@@ -35,34 +35,39 @@ public class MRUController {
     
     @RequestMapping(value = "/getMRUList", method = RequestMethod.PUT)
     public MRUResponseDTO getMRUList(@RequestBody MRURequestDTO req){
-        System.out.println(req);
-        MRUResponseDTO response = new MRUResponseDTO();
-        try {    
-            response = mruService.getMRUList(req);
+        //System.out.println(req);
+        //MRUResponseDTO response = new MRUResponseDTO();
+        MRUResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = mruService.getMRUList(req);
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new MRUResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
         return response;
     }
     
      @RequestMapping(value = "/setMRUList", method = RequestMethod.PUT)
     public BaseDTO setMRUList(@RequestBody SetMRURequestDTO req){
-         System.out.println(req);
-        BaseDTO response = new BaseDTO();
-        try {    
-            boolean result = mruService.setMRUList(req);
-            if (result == false) {
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setMessage("The MRU Update was not successfull");
-            }
-        } catch (Exception e) {
-            System.out.println(req.toString());
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
-        }
-        return response;
+        //System.out.println(req);
+         BaseDTO response = new BaseDTO();
+         try {
+             if (req != null && req.validate()) {
+                 boolean result = mruService.setMRUList(req);
+                 if (result == false) {
+                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                     response.setMessage("The MRU Update was not successfull");
+                 }
+             }
+         } catch (Exception e) {
+             System.out.println(req.toString());
+             logger.error(e.getMessage(), e);
+             response.setMessage(e.getMessage());
+         }
+         return response;
     }
 }
