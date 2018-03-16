@@ -60,15 +60,14 @@ public class ItemMasterHoldService {
                     break;
                 case GIVEWARNING: isOnHold = "T".equalsIgnoreCase(holdRecord.getPartIsOnHold());
                     break;
-    /*          case COMPLETESFEOPERATION: isOnHold = "T".equalsIgnoreCase(holdRecord.getHoldCompleteSFEOperation());
+              case COMPLETESFEOPERATION: isOnHold = "T".equalsIgnoreCase(holdRecord.getHoldCompleteSfeOperation());
                     break;
                 case BEGINIPINSPECTION: isOnHold = "T".equalsIgnoreCase(holdRecord.getHoldBeginInspect());
                     break;
                 case BEGINRIINSPECTION: isOnHold = "T".equalsIgnoreCase(holdRecord.getHoldBeginRiInspect());
                     break;
                 case BEGINSFEOPERATION: isOnHold = "T".equalsIgnoreCase(holdRecord.getHoldBeginSfeOperation());
-                    break;                
-    */                
+                    break;                    
                 default:  
                     String err = "Unknown Hold Type was passed into getItemMasterOnHold(). Type = " + req.getHoldCheck().toString();
                     logger.error(err);
