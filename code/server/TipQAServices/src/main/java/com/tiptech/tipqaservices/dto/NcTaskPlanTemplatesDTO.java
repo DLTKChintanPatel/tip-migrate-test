@@ -5,13 +5,14 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 /**
  *
  * @author Dhaivat
  */
-public class NcTaskPlanTemplatesDTO {
+public class NcTaskPlanTemplatesDTO extends BaseDTO{
     List<NcTaskPlanTemplateResponseDTO> taskPlanTemplates;
 
     public List<NcTaskPlanTemplateResponseDTO> getTaskPlanTemplates() {

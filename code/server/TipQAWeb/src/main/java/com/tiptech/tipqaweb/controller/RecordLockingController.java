@@ -14,43 +14,48 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "RecordLockingController")
 public class RecordLockingController {
-    
+
     final static Logger logger = LogManager.getLogger(RecordLockingController.class);
-    
+
     @Autowired
     RecordLockingService recordLockingService;
-    
+
     @RequestMapping(value = "/lockRecord", method = RequestMethod.PUT)
-    public RecordLockingResponseDTO lockRecord(@RequestBody RecordLockingRequestDTO req){
+    public RecordLockingResponseDTO lockRecord(@RequestBody RecordLockingRequestDTO req) {
+        RecordLockingResponseDTO response = null;
         try {
-            Long lockSN = req.getLockSN();
-            String moduleCode = req.getModuleCode();
-            String loginId = req.getLoginId();
-            String businessUnit = req.getBusinessUnit();
-            RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit);
-            return recordLockingResponseDTO;
+            if (req != null && req.validate()) {
+                Long lockSN = req.getLockSN();
+                String moduleCode = req.getModuleCode();
+                String loginId = req.getLoginId();
+                String businessUnit = req.getBusinessUnit();
+                response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/unLockRecord", method = RequestMethod.PUT)
-    public RecordLockingResponseDTO unLockRecord(@RequestBody RecordLockingRequestDTO req){
+    public RecordLockingResponseDTO unLockRecord(@RequestBody RecordLockingRequestDTO req) {
+        RecordLockingResponseDTO response = null;
         try {
-            Long lockSN = req.getLockSN();
-            String moduleCode = req.getModuleCode();
-            String loginId = req.getLoginId();
-            String businessUnit = req.getBusinessUnit();
-            RecordLockingResponseDTO recordLockingResponseDTO = recordLockingService.unLockRecord(lockSN, moduleCode, loginId, businessUnit);
-            return recordLockingResponseDTO;
+            if (req != null && req.validate()) {
+                Long lockSN = req.getLockSN();
+                String moduleCode = req.getModuleCode();
+                String loginId = req.getLoginId();
+                String businessUnit = req.getBusinessUnit();
+                response = recordLockingService.unLockRecord(lockSN, moduleCode, loginId, businessUnit);
+
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            RecordLockingResponseDTO response = new RecordLockingResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 }

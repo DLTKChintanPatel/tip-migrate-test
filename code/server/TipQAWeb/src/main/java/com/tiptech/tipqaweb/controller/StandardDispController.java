@@ -20,14 +20,16 @@ public class StandardDispController {
     StandardDispService standardDispService;
     
     @RequestMapping(value = "/getStandardDisp", method = RequestMethod.PUT)
-    public StandardDispResponseDTO getStandardDisp(@RequestBody StandardDispRequestDTO request){
-        StandardDispResponseDTO response;
+    public StandardDispResponseDTO getStandardDisp(@RequestBody StandardDispRequestDTO request) {
+        StandardDispResponseDTO response = null;
         try {
-            response = standardDispService.getStandardDisp(request);
+            if (request != null && request.validate()) {
+                response = standardDispService.getStandardDisp(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new StandardDispResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

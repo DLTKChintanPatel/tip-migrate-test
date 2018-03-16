@@ -25,15 +25,18 @@ public class SerialNumberRangeController {
 
     @RequestMapping(value = "/getSerialNumberRange", method = RequestMethod.PUT)
     public @ResponseBody SerialNumberRangeResponseDTO getSerialNumberRange(@RequestBody SerialNumberRangeRequestDTO req){
+        SerialNumberRangeResponseDTO response = null;
         try {
-            return serialNumberRangeService.getSerialNumberRange(req);
+            if (req != null && req.validate()) {
+                response = serialNumberRangeService.getSerialNumberRange(req);
+            }
         } catch (Exception e) {
-            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            SerialNumberRangeResponseDTO response = new SerialNumberRangeResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response = new SerialNumberRangeResponseDTO();
+            response.setMessage(e.getMessage());
             return response;
         }
+        return response;
     }
 
 }

@@ -3,7 +3,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class StandardRemarkRequestDTO extends BaseDTO{
+public class StandardRemarkRequestDTO extends BaseDTO {
 
     private String businessUnit;
     private String masterBusinessUnit;
@@ -32,9 +32,9 @@ public class StandardRemarkRequestDTO extends BaseDTO{
     public void setModule(String module) {
         this.module = module;
     }
-    
+
     @Override
-    public String toString(){
+    public String toString() {
         StringBuilder strBu = new StringBuilder(100)
                 .append("Class : ")
                 .append(getClass().getCanonicalName())
@@ -42,7 +42,19 @@ public class StandardRemarkRequestDTO extends BaseDTO{
                 .append(this.businessUnit)
                 .append("/n masterBusinessUnit : ")
                 .append(this.masterBusinessUnit);
-               
-            return strBu.toString(); 
+
+        return strBu.toString();
+    }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Standard Remark request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

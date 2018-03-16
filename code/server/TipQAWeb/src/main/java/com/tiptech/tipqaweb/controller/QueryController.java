@@ -42,27 +42,29 @@ public class QueryController {
     public QuerySetupResponseDTO getQuerySetup(@RequestBody QuerySetupRequestDTO req) {
         QuerySetupResponseDTO response = null;
         try {
-            response = queryService.getQuerySetup(req);
-        } catch (Exception e){
-            System.out.println(req.toString());
+            if (req != null && req.validate()) {
+                response = queryService.getQuerySetup(req);
+            }
+        } catch (Exception e) {
             logger.error(e.getMessage(),e);
             response = new QuerySetupResponseDTO();
-            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessage(e.getMessage());
         }
         return response;
     }
     
     @RequestMapping(value = "query/getUserSavedQueries", method = RequestMethod.PUT)
     public QueryUserSavedResponseDTO getUserSavedQueries(@RequestBody QueryUserSavedRequestDTO req) {
-        logger.debug("getUserSavedQueries/ queryType: " + req.getQueryType());
+        //logger.debug("getUserSavedQueries/ queryType: " + req.getQueryType());
         QueryUserSavedResponseDTO response = null;
         try {
-            response = queryService.getUserSavedQueries(req);
-        } catch (Exception e){
-            System.out.println(req.toString());
-            logger.error(e.getMessage(),e);
+            if (req != null && req.validate()) {
+                response = queryService.getUserSavedQueries(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
             response = new QueryUserSavedResponseDTO();
-            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -71,12 +73,13 @@ public class QueryController {
     public QuerySaveResponseDTO saveUserQuery(@RequestBody QuerySaveRequestDTO req) {
         QuerySaveResponseDTO response = null;
         try {
-            response = queryService.saveUserQuery(req);
+            if (req != null && req.validate()) {
+                response = queryService.saveUserQuery(req);
+            }
         } catch (Exception e){
-            System.out.println(req.toString());
             logger.error(e.getMessage(),e);
             response = new QuerySaveResponseDTO();
-            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -85,12 +88,13 @@ public class QueryController {
     public QueryDeleteResponseDTO deleteUserQuery(@RequestBody QueryDeleteRequestDTO req) {
         QueryDeleteResponseDTO response = null;
         try {
-            response = queryService.deleteUserQuery(req);
-        } catch (Exception e){
-            System.out.println(req.toString());
+            if (req != null && req.validate()) {
+                response = queryService.deleteUserQuery(req);
+            }
+        } catch (Exception e) {
             logger.error(e.getMessage(),e);
             response = new QueryDeleteResponseDTO();
-            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessage(e.getMessage());
         }
         return response;
     }
