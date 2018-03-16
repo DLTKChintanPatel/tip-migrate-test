@@ -9,8 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author rs
  */
-public class FindFormProjectListRequestDTO extends BaseRequestDTO{
-    
+public class FindFormProjectListRequestDTO extends BaseRequestDTO {
+
     private String project;
     private String description;
     private String contract;
@@ -56,6 +56,16 @@ public class FindFormProjectListRequestDTO extends BaseRequestDTO{
     public void setAppliesToFracas(String appliesToFracas) {
         this.appliesToFracas = appliesToFracas;
     }
-    
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Find Form Project List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

@@ -5,11 +5,12 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.sfeClockRequestDTO;
-import com.tiptech.tipqadatamodel.dto.sfeClockResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
@@ -99,22 +100,37 @@ public class ShopFloorController {
         }
         return response;
     }
-
-    @RequestMapping( value = "sf/getSfeClock", method = RequestMethod.PUT )
-    public sfeClockResponseDTO getPwAdmin ( @RequestBody sfeClockRequestDTO req ) {
-        sfeClockResponseDTO response = null;
+    
+	
+    @RequestMapping(value = "sf/getClockedTime", method = RequestMethod.PUT)
+    public SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req){
+        SFEClockResponseDTO response = null;
         try {
-            response = shopFloorService.getsfeClock( req );
-        } catch ( Exception e ) {
-            response = new sfeClockResponseDTO();
+            response = shopFloorService.getViewTime(req);
+        } catch (Exception e) {
+            response = new SFEClockResponseDTO();
             logger.error( e.getMessage(), e );
             response.setMessage( "Service failed due to unexpected exception." );
         }
         return response;
     }
 
-    @RequestMapping( value = "sf/pwAdmin", method = RequestMethod.PUT )
-    public sfePwAdminResponseDTO getPwAdmin ( @RequestBody pwAdminRequestDTO req ) {
+    @RequestMapping(value = "sf/saveClockOnClockOffRecord", method = RequestMethod.PUT)
+    public BaseDTO getViewTimeList(@RequestBody SfeClock req){
+        BaseDTO response = null;
+        try {
+            response = shopFloorService.saveSfeClockOnClockOffRecord(req);
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception.");
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
+    public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req){
         sfePwAdminResponseDTO response = null;
         try {
             response = shopFloorService.getPwAdmin( req );

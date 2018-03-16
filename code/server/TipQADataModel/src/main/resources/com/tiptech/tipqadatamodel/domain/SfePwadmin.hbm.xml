@@ -42,5 +42,8 @@
     <property name="shopFloorOther" type="string">
       <column length="1" name="SHOP_FLOOR_OTHER" not-null="true"/>
     </property>
+     <property name="allowViewAllWorkOrderTime" type="string">
+      <column length="1" name="ALLOW_VIEW_ALL_WORK_ORDER_TIME" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

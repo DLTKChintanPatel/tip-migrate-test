@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -25,8 +26,8 @@ import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.sfeClockRequestDTO;
-import com.tiptech.tipqadatamodel.dto.sfeClockResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -68,6 +69,9 @@ public class ShopFloorService {
     @Autowired
     private ShopFloorDAO shopFloorDAO;
 
+    @Autowired
+    private SfeClockDAO sfeClockDAO;
+    
     @Autowired
     private SecurityDAO securityDAO;
 
@@ -227,11 +231,22 @@ public class ShopFloorService {
         return response;
     }
 
-    public sfeClockResponseDTO getsfeClock ( sfeClockRequestDTO req ) throws Exception {
-
-        List<SfeClock> sfeClockList = shopFloorDAO.getSfeClock( req.getWorkOrder(), req.getBusinessUnit() );
-        sfeClockResponseDTO response = new sfeClockResponseDTO();
+   
+    public SFEClockResponseDTO getViewTime(SFEClockRequestDTO req) throws Exception{
+        SfePwadmin sfePwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class);
+        List<SfeClock> sfeClockList = shopFloorDAO.getSfeClock(userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime());
+        SFEClockResponseDTO response = new SFEClockResponseDTO();
         response.setSfeClockList( sfeClockList );
+        return response;
+    }
+    
+    public BaseDTO saveSfeClockOnClockOffRecord(SfeClock sfeClock) throws Exception{
+        BaseDTO response = new BaseDTO();
+        boolean isSuccess = true;
+        isSuccess = sfeClockDAO.saveSfeClockRecord(sfeClock);
+        if(!isSuccess){
+            response.setMessage("SAVE_FAILED");
+        }
         return response;
     }
 
