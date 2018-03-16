@@ -22,11 +22,27 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
             viewingDoc: false
         };
 
+        this.tabSaved = true;
+
         this.activate();
+
+        $scope.$on('tip:logout', (event) => {
+            $log.info("sfe opNotes tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     activate(){
-        this.domain.get
+        super.activate();
         if(this.domain.getSfeOperationNotesData() != null){
            this.operationNotes = this.domain.getSfeOperationNotesData();
         }else{
@@ -78,6 +94,41 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                 }
             });
 
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (this.operationNotes) {
+            switch(eventType) {
+                case "stateChange":
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
+                    if (!this.tabSaved) {
+                        this.warningMessage = this.vari[0].OPERATION_NOTES_MODIFIED
+                        angular.element("#warningModalParent").modal("show");
+                        event.preventDefault();
+                    }
+                    
+                    doLogout = false;
+                    break;
+                case "tip:download":
+                    doLogout = false;
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    $log.info("unloadHandler");
+                    super.cleanup();
+                    if(!this.tabSaved){
+                        this.warningMessage = this.vari[0].OPERATION_NOTES_MODIFIED
+                        angular.element("#warningModalParent").modal("show");
+                        event.preventDefault();
+                    }
+                    doLogout = false;
+                    break;
+            }
+        }
+        return doLogout;
     }
 
 }
