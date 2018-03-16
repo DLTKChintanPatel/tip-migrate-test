@@ -30,11 +30,18 @@ class ShopFloorExecutionDomain {
 
         this.current = this.infoWO;
         this.sfePwAdmin = {};
+        this.sfeList = null;
+        this.operationList = null;
+        this.operationRowData = null;
         this.sfeInstructionData = null;
+        this.sfeOperationNotesData = null;
     }
 
     clearDomain(){
+        this.operationList = null;
+        this.operationRowData = null;
         this.sfeInstructionData = null;
+        this.sfeOperationNotesData = null;
     }
 
     getQueryType() {
@@ -63,6 +70,14 @@ class ShopFloorExecutionDomain {
 
     getSfeInstructionData(){
         return this.sfeInstructionData;
+    }
+
+    setSfeOperationNotesData(data){
+        this.sfeOperationNotesData = data;
+    }
+
+    getSfeOperationNotesData(){
+        return this.sfeOperationNotesData;
     }
 
     static factory () {

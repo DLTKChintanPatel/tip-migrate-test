@@ -12,7 +12,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         this.instructionImage = TRANSPARENT_IMAGE;
         this.memoText = null;
-
+        
         this.zoom = 1;
 
         this.currentIndex = 0;
@@ -39,6 +39,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     activate(){
+
+        this.setHeader();
 
         if(this.domain.getSfeInstructionData()){
             this.instructionData = this.domain.getSfeInstructionData();
@@ -80,6 +82,19 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.memoText = this.instructionData.instructionData[this.currentIndex].memoText;
         this.instructionAttachSettings.attachmentGrp = this.instructionData.instructionData[this.currentIndex].attachmentGrp;
         this.instructionAttachSettings.businessUnit = this.instructionData.instructionData[this.currentIndex].attachmentGrpBusinessUnit;
+    }
+
+    setHeader(){
+
+        //****** Currently Hard Coded *******//
+
+        this.operationCode = "Build 2";
+        this.stepCode = "0030";
+        this.subStepCode = "1";
+        this.mfgComplete = "0";
+        this.acceptedQty = "0";
+        this.ncrQty = "0";
+        this.scrapQty = "0";
     }
 
     firstSpec(){
