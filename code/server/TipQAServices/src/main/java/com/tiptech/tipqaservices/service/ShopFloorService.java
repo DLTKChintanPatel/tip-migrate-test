@@ -234,7 +234,7 @@ public class ShopFloorService {
    
     public SFEClockResponseDTO getViewTime(SFEClockRequestDTO req) throws Exception{
         SfePwadmin sfePwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class);
-        List<SfeClock> sfeClockList = shopFloorDAO.getSfeClock(userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime());
+        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock(userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime());
         SFEClockResponseDTO response = new SFEClockResponseDTO();
         response.setSfeClockList( sfeClockList );
         return response;
