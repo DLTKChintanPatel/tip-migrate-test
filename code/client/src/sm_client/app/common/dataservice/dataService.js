@@ -830,11 +830,12 @@ class DataService {
         return this.doPut('setGridLayout', params, true).then(result => result.data);
     }
 
-    getGridLayoutCofigList(user, gridName) {
+    getGridLayoutConfigList(user, gridName) {
         let d = $.Deferred();
         let state = {};
         const params = {
             loginId: user.getLoginId(),
+            moduleId: 'WEB',
             screenName: gridName,
             businessUnit: user.getUserData().businessUnit
         }
