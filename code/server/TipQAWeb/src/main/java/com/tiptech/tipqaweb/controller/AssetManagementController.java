@@ -98,7 +98,7 @@ public class AssetManagementController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetResponseDTO();
-            response.setMessage("Exception Occured: " + e.getMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

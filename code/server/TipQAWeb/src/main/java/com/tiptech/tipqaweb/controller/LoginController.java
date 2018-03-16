@@ -448,75 +448,77 @@ public class LoginController {
 
     @RequestMapping(value = "/iframe/logout", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogout(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
+        UserLoginResponseDTO response = null;
         try {
-            UserLoginResponseDTO resp = userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.IFRAME.toString());
-            return resp;
+            if (userLoginRequestDTO != null && userLoginRequestDTO.validate()) {
+                response = userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.IFRAME.toString());
+            }
         } catch (Throwable e) {
-            System.out.println(userLoginRequestDTO.toString());
-            e.printStackTrace();
             logger.error(e.getMessage(), e);
-            UserLoginResponseDTO response = new UserLoginResponseDTO();
-            response.setMessage("Service failed due to unexpected exception: " + e.getMessage());
-            return response;
+            response = new UserLoginResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
     @RequestMapping(value = "/changePassword", method = RequestMethod.PUT)
     public UserChangePasswordResponseDTO changePassword(@RequestBody UserChangePasswordRequestDTO userChangePasswordRequestDTO) {
+        UserChangePasswordResponseDTO response = null;
         try {
-            UserChangePasswordResponseDTO resp = userService.changepassword(userChangePasswordRequestDTO, true);
-            return resp;
+            if (userChangePasswordRequestDTO != null && userChangePasswordRequestDTO.validate()) {
+                response = userService.changepassword(userChangePasswordRequestDTO, true);
+            }
         } catch (Exception e) {
-            System.out.println(userChangePasswordRequestDTO.toString());
             logger.error(e.getMessage(), e);
-            UserChangePasswordResponseDTO response = new UserChangePasswordResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new UserChangePasswordResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
     
     @RequestMapping(value = "/changeBU", method = RequestMethod.PUT)
     public ChangeBUResponseDTO changeBU(@RequestBody ChangeBURequestDTO changeBURequestDTO) {
+        ChangeBUResponseDTO response = null;
         try {
-            ChangeBUResponseDTO resp = userService.getBU(changeBURequestDTO);
-            return resp;
+            if (changeBURequestDTO != null && changeBURequestDTO.validate()) {
+                response = userService.getBU(changeBURequestDTO);
+            }
         } catch (Exception e) {
             System.out.println(changeBURequestDTO.toString());
             logger.error(e.getMessage(), e);
-            ChangeBUResponseDTO response = new ChangeBUResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new ChangeBUResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/setDefaultBU", method = RequestMethod.PUT)
     public setDefaultBUResponseDTO setDefaultBU(@RequestBody setDefaultBURequestDTO defaultBURequestDTO) {
+        setDefaultBUResponseDTO response = null;
         try {
-            setDefaultBUResponseDTO resp = userService.setDefaultBU(defaultBURequestDTO);
-            return resp;
+            if (defaultBURequestDTO != null && defaultBURequestDTO.validate()) {
+                response = userService.setDefaultBU(defaultBURequestDTO);
+            }
         } catch (Exception e) {
-            System.out.println(defaultBURequestDTO.toString());
             logger.error(e.getMessage(), e);
-            setDefaultBUResponseDTO response = new setDefaultBUResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new setDefaultBUResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
     
     @RequestMapping(value = "/getSkillsForModule", method = RequestMethod.PUT)
     public UserModuleSkillsResponseDTO getSkillsForModule(@RequestBody UserModuleSkillsRequestDTO req) {
         UserModuleSkillsResponseDTO response = null;
         try {
-            response = userService.getSkillsForModule(req);
-            
+            if (req != null && req.validate()) {
+                response = userService.getSkillsForModule(req);
+            }
         } catch (Exception e) {
-            System.out.println(req.toString());
             logger.error(e.getMessage(), e);
-            e.printStackTrace();
             response = new UserModuleSkillsResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
         }
-        
         return response;
     }
     
@@ -527,7 +529,7 @@ public class LoginController {
             resp = userService.getBUObj(getBUObjectRequest);
             
         } catch (Exception e) {
-            System.out.println(getBUObjectRequest.toString());
+            //System.out.println(getBUObjectRequest.toString());
             logger.error(e.getMessage(), e);
             e.printStackTrace();
         }
@@ -556,16 +558,18 @@ public class LoginController {
     
     @RequestMapping(value = "/validateUserSkillLevelForOperation", method = RequestMethod.PUT)
     public ValidateUserSkillsResponseDTO ifUserHasValidSkillLevelForOperation(@RequestBody TestInspectListRequestDTO request) {
+        ValidateUserSkillsResponseDTO response = null;
         try {
-            ValidateUserSkillsResponseDTO resp = userService.ifUserHasSkills(request);
-            return resp;
+            if (request != null && request.validate()){
+                response = userService.ifUserHasSkills(request);
+            }
         } catch (Exception e) {
-            System.out.println(request.toString());
             logger.error(e.getMessage(), e);
-            ValidateUserSkillsResponseDTO response = new ValidateUserSkillsResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response = new ValidateUserSkillsResponseDTO();
+            response.setMessage(e.getMessage());
             return response;
         }
+        return response;
     }
 }
 

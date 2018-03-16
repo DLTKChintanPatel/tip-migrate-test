@@ -28,105 +28,125 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "NonconformanceTaskController")
 public class NonconformanceTaskController {
-    
+
     final static Logger logger = LogManager.getLogger(NonconformanceTaskController.class);
-    
+
     @Autowired
     NonconformanceTaskService nonconformanceTaskService;
-        
+
     @Autowired
-    private UserService userService; 
-    
+    private UserService userService;
+
     @Autowired
     private ServletContext context;
-    
+
     @Autowired
-    private RecordLockingService recordLockingService;        
-  
+    private RecordLockingService recordLockingService;
+
     @RequestMapping(value = "/loadNonconformanceTask", method = RequestMethod.PUT)
-    public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request){
-        try{
-            NonconformanceTaskLoadResponseDTO response = nonconformanceTaskService.loadNonconformanceTask(request);
-            return response;
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            NonconformanceTaskLoadResponseDTO response = new NonconformanceTaskLoadResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
-        }
-    }
-    
-    @RequestMapping(value = "/saveNonconformanceTask", method = RequestMethod.PUT)
-    public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(@RequestBody NonconformanceTaskSaveRequestDTO request){
-        try{
-            NonconformanceTaskSaveResponseDTO response = nonconformanceTaskService.saveNonconformanceTask(request);
-            return response;
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            NonconformanceTaskSaveResponseDTO response = new NonconformanceTaskSaveResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
-        }
-    }
-    
-    @RequestMapping(value = "/nonconformanceTaskCleanup", method = RequestMethod.PUT)
-    public NonconformanceTaskSaveResponseDTO nonconformanceTaskCleanup(@RequestBody NonconformanceTaskSaveRequestDTO aRequest, HttpServletRequest request){
-        NonconformanceTaskSaveResponseDTO response = new NonconformanceTaskSaveResponseDTO();
+    public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request) {
+        NonconformanceTaskLoadResponseDTO response = null;
         try {
-            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-            userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-            userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-            userService.logout(userLoginRequestDTO, request.getRemoteHost(),context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+            if (request != null && request.validate()) {
+                response = nonconformanceTaskService.loadNonconformanceTask(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response = new NonconformanceTaskLoadResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }         
-        try{
-            response = nonconformanceTaskService.saveNonconformanceTask(aRequest);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+
         }
-        try {
-            recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }          
         return response;
     }
-    
+
+    @RequestMapping(value = "/saveNonconformanceTask", method = RequestMethod.PUT)
+    public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(@RequestBody NonconformanceTaskSaveRequestDTO request) {
+        NonconformanceTaskSaveResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = nonconformanceTaskService.saveNonconformanceTask(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformanceTaskSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/nonconformanceTaskCleanup", method = RequestMethod.PUT)
+    public NonconformanceTaskSaveResponseDTO nonconformanceTaskCleanup(@RequestBody NonconformanceTaskSaveRequestDTO aRequest, HttpServletRequest request) {
+        NonconformanceTaskSaveResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformanceTaskSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceTaskService.saveNonconformanceTask(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformanceTaskSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                recordLockingService.unLockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformanceTaskSaveResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/nc/saveNcTaskPlans", method = RequestMethod.PUT)
-    public NcTaskPlanListDTO saveNcTaskPlans(@RequestBody NcTaskPlanUpdateDTO request){
+    public NcTaskPlanListDTO saveNcTaskPlans(@RequestBody NcTaskPlanUpdateDTO request) {
         NcTaskPlanListDTO response = null;
-        try{
-             response = nonconformanceTaskService.insertOrUpdateNcTaskPlan(request);
-            return response;
+        try {
+            if (request != null && request.validate()) {
+                response = nonconformanceTaskService.insertOrUpdateNcTaskPlan(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new NcTaskPlanListDTO();
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
         }
+        return response;
     }
-    
+
     @RequestMapping(value = "/nc/getNcTaskPlanTemplate", method = RequestMethod.PUT)
-    public NcTaskPlanTemplatesDTO getCaTaskPlanTemplate(@RequestBody NcBaseDTO req){
-        NcTaskPlanTemplatesDTO response = new NcTaskPlanTemplatesDTO();
+    public NcTaskPlanTemplatesDTO getCaTaskPlanTemplate(@RequestBody NcBaseDTO req) {
+        NcTaskPlanTemplatesDTO response = null;
         List<NcTaskPlanTemplateResponseDTO> taskPlanTemplates = null;
         try {
-            taskPlanTemplates = nonconformanceTaskService.getTaskPlanTemplate(req);
-            response.setTaskPlanTemplates(taskPlanTemplates);
+            if (req != null && req.validate()) {
+                response = new NcTaskPlanTemplatesDTO();
+                taskPlanTemplates = nonconformanceTaskService.getTaskPlanTemplate(req);
+                response.setTaskPlanTemplates(taskPlanTemplates);
+            }
         } catch (Exception e) {
             response = new NcTaskPlanTemplatesDTO();
-            System.out.println(req.toString());
-            logger.error(e.getMessage(),e);
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

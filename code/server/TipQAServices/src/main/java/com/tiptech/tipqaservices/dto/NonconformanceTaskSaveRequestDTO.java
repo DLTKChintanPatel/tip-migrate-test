@@ -3,8 +3,8 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
-    
+public class NonconformanceTaskSaveRequestDTO extends BaseDTO {
+
     private Long tpsn;
     private Long ncsn;
     private Long ncTaskPlanPk;
@@ -29,7 +29,7 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     public void setTpsn(Long tpsn) {
         this.tpsn = tpsn;
     }
-    
+
     public Long getNcsn() {
         return ncsn;
     }
@@ -45,7 +45,7 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     public void setNcTaskPlanPk(Long ncTaskPlanPk) {
         this.ncTaskPlanPk = ncTaskPlanPk;
     }
-    
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -61,7 +61,7 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     public void setResultsText(String resultsText) {
         this.resultsText = resultsText;
     }
-    
+
     public Boolean getUpdateDateCompleted() {
         return updateDateCompleted;
     }
@@ -69,6 +69,7 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     public void setUpdateDateCompleted(Boolean updateDateCompleted) {
         this.updateDateCompleted = updateDateCompleted;
     }
+
     public Boolean getModifyDateCompleted() {
         return modifyDateCompleted;
     }
@@ -76,6 +77,7 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     public void setModifyDateCompleted(Boolean modifyDateCompleted) {
         this.modifyDateCompleted = modifyDateCompleted;
     }
+
     public Boolean getUpdateDateInspected() {
         return updateDateInspected;
     }
@@ -83,6 +85,7 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     public void setUpdateDateInspected(Boolean updateDateInspected) {
         this.updateDateInspected = updateDateInspected;
     }
+
     public Boolean getModifyDateInspected() {
         return modifyDateInspected;
     }
@@ -90,13 +93,13 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     public void setModifyDateInspected(Boolean modifyDateInspected) {
         this.modifyDateInspected = modifyDateInspected;
     }
+
     public String getIsResultTextRevised() {
         return isResultTextRevised;
     }
 
     public void setIsResultTextRevised(String isResultTextRevised) {
         this.isResultTextRevised = isResultTextRevised;
-
 
     }
 
@@ -135,13 +138,29 @@ public class NonconformanceTaskSaveRequestDTO extends BaseDTO{
     public Long getAttachGrpResult() {
         return attachGrpResult;
     }
+
     public void setAttachGrpResult(Long attachGrpResult) {
         this.attachGrpResult = attachGrpResult;
     }
+
     public String getLoginId() {
         return loginId;
     }
+
     public void setLoginId(String loginId) {
         this.loginId = loginId;
+    }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getLoginId() == null) {
+            String message = "Nonconformance Task Save Request request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nLogin ID : " + getLoginId();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

@@ -70,8 +70,10 @@ public class GetGridLayoutRequestDTO extends BaseDTO{
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null) {
-            String message = "Grid Layout request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+        if (this.getLoginId() == null || this.getModuleId() == null || this.getScreenName() == null) {
+            String message = "Grid Layout request expects a value for the following : \nReceived the values :\nLogin ID : " + getLoginId()
+                    + ":\nModule ID : " + getModuleId()
+                    + ":\nScreen Name : " + getScreenName();
             throw new IllegalArgumentException(message);
         } 
         result = true;

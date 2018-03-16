@@ -48,7 +48,8 @@ public class RecordLockingRequestDTO extends BaseDTO {
         if (this.getBusinessUnit() == null) {
             String message = "Record Locking request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
                     + ":\nLogin ID : " + getLoginId()
-                    + ":\nLock SN : " + getLockSN();
+                    + ":\nLock SN : " + getLockSN()
+                    + ":\nModule Code : " + getModuleCode();
             throw new IllegalArgumentException(message);
         }
         result = true;
