@@ -18,7 +18,7 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-//@Ignore
+@Ignore
 public class PartReplacementControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
