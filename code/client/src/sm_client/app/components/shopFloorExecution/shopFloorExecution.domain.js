@@ -42,11 +42,6 @@ class ShopFloorExecutionDomain {
         this.QEChoices = [];
 
         this.mruMap = new Map();
-        this.mruMap.set("WO", []);
-        this.mruMap.set("SN", []);
-        this.mruMap.set("PN", []);
-        this.mruMap.set("LO", []);
-        this.mruMap.set("NO", []);
     }
 
     clearDomain(){
@@ -58,6 +53,17 @@ class ShopFloorExecutionDomain {
 
     getQueryType() {
         return this.current.queryType;
+    }
+
+    getMRUMap(mapname) {
+        if ( mapname ) {
+        let rmap = this.mruMap.get(mapname);
+        if ( ! rmap ) {
+            rmap = [];
+            this.mruMap.set(mapname, rmap);
+        }
+        return rmap;
+        }
     }
 
     setQueryType(qt) {

@@ -5,6 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
+var myScope = {};
 
 
 class WorkOrderFindFormController  extends ComponentController {
@@ -16,14 +17,35 @@ class WorkOrderFindFormController  extends ComponentController {
         this.workOrderListGridContainer = 'workOrderListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        myScope = this;
+        // if (!this.vari){
+        //     this.initLanguage($timeout);
+        // }
+        let self = this;
+        // if (this.vari) {
+        //     this.lang = this.vari[0];
+        //     $log.info(vm.lang.WORK_ORDER);
+        // } else {
+        //     $scope.$on('LANGUAGE_READY', function (event, arg) {
+        //         self.vari = self.dataService.returnLanguage();
+        //         self.lang = self.vari[0];
+        //         $log.info(vm.lang.WORK_ORDER);
+        //     });
+        // }
         this.initialize();
     }
     
     initialize(){
-        this.workOrderListGridConfig = this.getworkOrderListGridConfig();
+        $log.info("workOrderFindForm initialize");
+        $log.info("vari: " + this.vari);
+        $log.info("lang: " + this.lang);
+        
+        this.workOrderListGridConfig = this.getWorkOrderListGridConfig();
         this.workOrderListGridData = [];
-        this.findForm ={}
-        this.isOKDisabled = false
+        this.findForm ={};
+        this.isOKDisabled = false;
+        // this.woMRU = parentScope.domain.getMRUMap("workOrderMRU");
+        // this.pnMRU = parentScope.domain.getMRUMap("partNumberMRU");
     }
 
     isNullOrEmpty(field){
@@ -33,9 +55,18 @@ class WorkOrderFindFormController  extends ComponentController {
         return false
     }
 
-    findWorkOrder(){
-        openTab(event, 'findWorkOrderQueryResult')
+    findWorkOrder() {
+        $log.info("findWorkOrder");
+
+        openTab(event, 'findWorkOrderQueryResult');
         this.workOrderListGridData = [];
+
+        if ( this.findForm.workOrder ) {
+            this.addToArray(this.woMRU, this.findForm.workOrder, 10);
+        }
+        if ( this.findForm.partNumber ) {
+            this.addToArray(this.pnMRU, this.findForm.partNumber, 10);
+        }
         let params ={
             "workOrder": this.findForm.workOrder,
             "partNumber": this.findForm.partNumber,
@@ -80,7 +111,7 @@ class WorkOrderFindFormController  extends ComponentController {
 
     getWorkOrderListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getwWorkOrderListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getWorkOrderListGridColumns(this.lang);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -223,7 +254,7 @@ class WorkOrderFindFormController  extends ComponentController {
     clickWorkOrderOkFunction(){
         let dataGrid = getGridInstance(this.workOrderListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.workOrderFindFormGridClickOK(selectedRows);
+        parentScope.workOrderFindSelect(selectedRows);
         
     }
 
@@ -232,16 +263,21 @@ class WorkOrderFindFormController  extends ComponentController {
     }
 
     clearFields(){
+        $log.info("clearFields");
         this.findForm ={}
         this.workOrderRowData = {}
     }
 
 }
 
-export function openWorkOrderFindForm(pageScope, type){
-    
-    openTab(event, 'findWorkOrderQuery')
+export function openWorkOrderFindForm(pageScope){
+    $log.info("openWorkOrderFindForm");
+    // openTab(event, 'findWorkOrderQuery')
     parentScope = pageScope;
+    myScope.woMRU = parentScope.domain.getMRUMap("workOrderMRU");
+    myScope.pnMRU = parentScope.domain.getMRUMap("partNumberMRU");
+    myScope.lang = parentScope.vari[0];
+    // angular.element('#fwoQueryTab').trigger('click');
     
 }
 

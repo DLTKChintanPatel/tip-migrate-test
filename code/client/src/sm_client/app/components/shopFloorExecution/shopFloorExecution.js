@@ -13,6 +13,9 @@ import sfeOperations from './sfeOperations/sfeOperations';
 import sfeOperationNotes from './sfeOperationNotes/sfeOperationNotes';
 import sfeInstructions from './sfeInstructions/sfeInstructions';
 import shopFloorExecutionDomain from './shopFloorExecution.domain';
+import WorkOrderFindForm from '../common/workOrderFindForm/workOrderFindForm';
+import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
+
 import 'angular-ui-sortable';
 
 let shopFloorExecution = angular.module('app.shopfloorexecution', [
@@ -21,14 +24,16 @@ let shopFloorExecution = angular.module('app.shopfloorexecution', [
     sfeList.name,
     sfeOperations.name,
     sfeOperationNotes.name,
-    sfeInstructions.name
+    sfeInstructions.name,
+    'workorderfindform',
+    'partnumberfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.shopfloorexecution', {
-                abstract: true,
+                // abstract: true,
                 url: '/shopfloorexecution',
                 template: '<shopfloorexecution></shopfloorexecution>'
             });

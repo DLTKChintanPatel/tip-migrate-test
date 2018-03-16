@@ -4,7 +4,8 @@ import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
-
+import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller' 
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller' 
 
 class ShopFloorExecutionController extends ComponentController{
     constructor(name, dataService, shopfloorexecutiondomain,shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout){
@@ -77,6 +78,8 @@ class ShopFloorExecutionController extends ComponentController{
 
         if ( ! this.domain.QEChoice ) {
             this.getQEChoice();
+        } else {
+            this.openQEMRU();
         }
         this.QEValue = "";
 
@@ -133,11 +136,9 @@ class ShopFloorExecutionController extends ComponentController{
 
     qeQueryBegin() {
         $log.info("qeQueryBegin");
-        let idx = lodash.indexOf(this.mruValues, this.QEValue);
-        if ( idx >= 0 ) {
-            this.mruValues.splice(idx,1);
-    }
-        this.mruValues.unshift(this.QEValue);
+        // add item to the MRU list
+        this.addToArray(this.mruValues, this.QEValue, 10);
+        // show/hide the find control
         switch ( this.domain.QEChoice ) {
             case "SN":
                 this.allowQEFind = false;
@@ -188,29 +189,59 @@ class ShopFloorExecutionController extends ComponentController{
         $log.info("openQEMRU");
         switch ( this.domain.QEChoice ) {
             case "SN":
-                this.mruValues = this.domain.mruMap.get("SN");
+                this.mruValues = this.domain.getMRUMap("serialNumberMRU");
                 break;
             case "PN":
-                this.mruValues = this.domain.mruMap.get("PN");
+                this.mruValues = this.domain.getMRUMap("partNumberMRU");
                 break;
             case "LO":
-                this.mruValues = this.domain.mruMap.get("LO");
+                this.mruValues = this.domain.getMRUMap("lastOperationMRU");
                 break;
             case "NO":
-                this.mruValues = this.domain.mruMap.get("NO");
+                this.mruValues = this.domain.getMRUMap("nextOperationMRU");
                 break;
             case "WO":
-                this.mruValues = this.domain.mruMap.get("WO");
+                this.mruValues = this.domain.getMRUMap("workOrderMRU");
                 break;
             default:
+                // should never get here.
                 this.mruValues = [];
                 break;
+        }
+    }
+
+    workOrderFindSelect(selectedRows) {
+        if ( selectedRows ) {
+            this.QEValue = selectedRows.workOrder;
         }
     }
 
     openQEFind() {
         $log.info("openQEFind");
         // TODO
+        switch ( this.domain.QEChoice ) {
+            case "SN":
+                //
+                break;
+            case "PN":
+                angular.element('#partNumberQuery').modal('show');
+                openPartNumberFindForm(this);
+                break;
+            case "LO":
+                //
+                break;
+            case "NO":
+                //
+                break;
+            case "WO":
+                angular.element('#workOrderFind').modal('show');
+                openWorkOrderFindForm(this);
+                break;
+            default:
+                // should never get here.
+                break;
+        }
+        
     }
 
     changeQEChoice() {
@@ -219,7 +250,7 @@ class ShopFloorExecutionController extends ComponentController{
         //
         this.updateQEFindPerm();
         //
-        this.mruValues = this.domain.mruMap.get(this.domain.QEChoice);
+        this.openQEMRU();
 
         // TODO save choice
     }
@@ -258,7 +289,7 @@ class ShopFloorExecutionController extends ComponentController{
         //
         this.updateQEFindPerm();
         //
-        this.mruValues = this.domain.mruMap.get(this.domain.QEChoice);
+        this.openQEMRU();
     }
 
     //get SFE PwAdmin Data
