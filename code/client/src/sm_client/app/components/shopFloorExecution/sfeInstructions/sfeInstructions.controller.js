@@ -2,15 +2,13 @@
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 
-const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
-
 class SfeInstructionsController extends ShopFloorExecutionController {
     constructor(sfeInstructionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sfeInstructions', dataService, shopfloorexecutiondomain, sfeInstructionsService, $state, $stateParams, $q, $scope, $timeout, $location);
         
         this.instructionService = sfeInstructionsService;
 
-        this.instructionImage = TRANSPARENT_IMAGE;
+        this.instructionImage = null;
         this.memoText = null;
         
         this.zoom = 1;
@@ -18,6 +16,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.currentIndex = 0;
 
         this.instructionData = null;
+        
         
         $( "#sfeInstructionImageDiv" ).draggable({
             handle: 'img',
@@ -78,10 +77,26 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     setSpecificInstructions(){
-        this.instructionImage = this.instructionData.instructionData[this.currentIndex].attatchment.attachment;
-        this.memoText = this.instructionData.instructionData[this.currentIndex].memoText;
-        this.instructionAttachSettings.attachmentGrp = this.instructionData.instructionData[this.currentIndex].attachmentGrp;
-        this.instructionAttachSettings.businessUnit = this.instructionData.instructionData[this.currentIndex].attachmentGrpBusinessUnit;
+        if(this.instructionData.instructionData.length > 0){
+            this.instructionImage = this.instructionData.instructionData[this.currentIndex].attatchment.attachment;
+            this.memoText = this.instructionData.instructionData[this.currentIndex].memoText;
+            this.instructionAttachSettings.attachmentGrp = this.instructionData.instructionData[this.currentIndex].attachmentGrp;
+            this.instructionAttachSettings.businessUnit = this.instructionData.instructionData[this.currentIndex].attachmentGrpBusinessUnit;
+        }
+        if(this.instructionImage == null){
+            angular.element("#sfeImageDiv").hide();
+        }
+    }
+
+    toggleImage(){
+        if(this.instructionImage != null){
+            angular.element("#sfeImageDiv").toggle();
+            if(angular.element("#sfeImageDiv").is(":visible")){
+                angular.element("#instructionsMemo").css('height','150px');
+            }else{
+                angular.element("#instructionsMemo").css('height','600px');
+            }
+        }
     }
 
     setHeader(){

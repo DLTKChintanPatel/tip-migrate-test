@@ -536,7 +536,7 @@ class ComponentController {
     onInitializedGridConfigList(gridContainer, genericConfigName, configList, instance) {
         this.gridConfigList[gridContainer] = configList;
         this.configListMap[gridContainer] = {};
-        this.dataService.getGridLayoutCofigList(this.getUser(), genericConfigName).then(data => {
+        this.dataService.getGridLayoutConfigList(this.getUser(), genericConfigName).then(data => {
             if (data) {
                 this.userData = this.dataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
