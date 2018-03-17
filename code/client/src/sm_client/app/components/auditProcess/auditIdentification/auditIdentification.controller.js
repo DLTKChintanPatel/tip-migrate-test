@@ -314,6 +314,8 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     validateSupplierAndGetSiteCodes(){
+        //Some how siteCode was getting cleared on this server request
+        let siteCode = this.auditIdentificationData.amRecord.siteCode;
         if(this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.supplier){
             let params ={ 
                 businessUnit: this.userData.businessUnit,
@@ -322,6 +324,8 @@ class AuditIdentificationController extends AuditProcessController {
             this.auditIdentificationService.validateSupplier(params).then(data=>{
                 this.auditIdentificationData.amRecord.siteCodeList = data.siteCodeList;
                 this.auditIdentificationData.amRecord.vname = data.supplierName
+                //assign back privious site code
+                this.auditIdentificationData.amRecord.siteCode = siteCode;
             })
         }
 
@@ -1101,7 +1105,7 @@ class AuditIdentificationController extends AuditProcessController {
                 amAuditToPartGrp: amAuditToPartGrp,
                 amAuditToProcessCode: amAuditToProcessCode
             }
-
+            //Only scheduledDate is editable in the screen so we will not worry about other dates
             this.auditIdentificationService.createOrUpdateAudit(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
