@@ -1935,6 +1935,7 @@ public class AuditService {
         else{
             amResultCriteriaList = removeDuplicatesCriterias(amResultCriteriaList);
             for(AmResult amResult: amResultCriteriaList){
+                this.processDMTemplatesAndUpdateAmResultDTO(amResult, userInfo.getMasterBusinessUnit());
                 auditDAO.updateAmResult(amResult, true);
             }
             AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
@@ -1999,7 +2000,7 @@ public class AuditService {
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
            amResult.setIsTextRevised("F");
-           amResult.setResultAttachmentGrp(commonCrit.getAttachmentGrpTemplate());
+           amResult.setAttachmentGrpTemplate(commonCrit.getAttachmentGrpTemplate());
 //           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(commonCrit.getBusinessUnit());
@@ -2033,18 +2034,17 @@ public class AuditService {
            amResult.setBusinessUnit(request.getBusinessUnit());
            amResult.setRevision(1);
            amResult.setIsTextRevised("F");
-           amResult.setResultAttachmentGrp(specificCrit.getAttachmentGrpTemplate());
 //           amResult.setBlankCritDesc("");
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(specificCrit.getBusinessUnit());
            amResult.setInstAttachmentGrp(specificCrit.getAttachmentGrp());
-           this.processDMTemplatesAndUpdateAmResultDTO(specificCrit, amResult, userInfo.getMasterBusinessUnit());
+           amResult.setAttachmentGrpTemplate(specificCrit.getAttachmentGrpTemplate());
            response.add(amResult);
        }
         return response;
     }
     
-    private void processDMTemplatesAndUpdateAmResultDTO(AmCriteria specificCriteria, AmResult amResultDTO, String mbu) throws Exception {
+    private void processDMTemplatesAndUpdateAmResultDTO(AmResult amResultDTO, String mbu) throws Exception {
            
         AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
         AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
@@ -2052,10 +2052,10 @@ public class AuditService {
         copyFromRequestDTO.setModuleType("AM");
         copyFromRequestDTO.setrStatus("A");
 
-        if (specificCriteria.getAttachmentGrpTemplate() > 0) {
+        if (amResultDTO.getAttachmentGrpTemplate()> 0) {
 
-            copyFromRequestDTO.setBusinessUnit(specificCriteria.getBusinessUnit());
-            copyFromRequestDTO.setAttachmentGrp(specificCriteria.getAttachmentGrpTemplate());
+            copyFromRequestDTO.setBusinessUnit(amResultDTO.getBusinessUnit());
+            copyFromRequestDTO.setAttachmentGrp(amResultDTO.getAttachmentGrpTemplate());
 
             attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
             attachmentCopyRequestDTO.setCopyFromAttachmentDTO(copyFromRequestDTO);
@@ -2065,7 +2065,6 @@ public class AuditService {
             attachmentCopyRequestDTO.setCopyToAttachmentDTO(copyToRequestDTO);
 
             long attachmentGrp = this.copyDMTemplatesToAm(attachmentCopyRequestDTO, mbu,amResultDTO.getWhoModified());
-//            long attachmentGrp = attachmentsService.copyAttachments(attachmentCopyRequestDTO);
 
             if (attachmentGrp > 0) {
                 amResultDTO.setResultAttachmentGrp(attachmentGrp);

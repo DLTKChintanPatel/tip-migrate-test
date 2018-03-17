@@ -42,6 +42,7 @@ public class AmResult  implements java.io.Serializable {
      private Long blankInstMtsn;
      private String origBusinessUnit;
      private long instAttachmentGrp;
+     private long attachmentGrpTemplate;
 
     public AmResult() {
     }
@@ -290,6 +291,14 @@ public class AmResult  implements java.io.Serializable {
     
     public void setInstAttachmentGrp(long instAttachmentGrp) {
         this.instAttachmentGrp = instAttachmentGrp;
+    }
+
+    public long getAttachmentGrpTemplate() {
+        return attachmentGrpTemplate;
+    }
+
+    public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
     }
 
     @Override
