@@ -1,0 +1,211 @@
+'use strict';
+import $log from 'hlog';
+import ComponentController from '../../components.controller';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+
+var parentScope = {};
+var ffo;
+
+
+class OperationFindFormController extends ComponentController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
+        super('OperationFindFormController', dataService, $state, $q, $scope);
+        this.name = 'operationFindForm';
+        this.dataService = dataService
+        this.scope = $scope;
+        this.operationListGridContainer = 'operationListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.methodTypes = [];
+        this.setupDone = false;
+        this.isOKDisabled = true;
+        ffo = this;
+    }
+
+    setup() {
+        this.findForm = {};
+        this.operationListGridData = [];
+        if (!this.setupDone) {
+            this.operationListGridConfig = this.getOperationListGridConfig();
+            
+            this.isOKDisabled = true;
+            this.ocMRU = parentScope.domain.getMRUMap("operationMRU");
+
+            let item = {
+                "id": "I",
+                "name": this.lang.IP_INSPECTION
+            }
+            this.methodTypes.push(item);
+            item = {
+                "id": "S",
+                "name": this.lang.SIMPLE_PF_INSPECT
+            }
+            this.methodTypes.push(item);
+            item = {
+                "id": "N",
+                "name": this.lang.NORMAL_MANUFACTURING
+            }
+            this.methodTypes.push(item);
+
+            this.setupDone = true;
+        }
+    }
+
+    findOperation() {
+        $log.info("findOperation");
+
+        openTab(event, 'findOperationQueryResult');
+        this.operationListGridData = [];
+
+        if (this.findForm.operationCode) {
+            this.addToArray(this.ocMRU, this.findForm.operationCode, 10);
+        }
+        let params = {
+            "operationCode": this.findForm.operationCode,
+            "operationDesc": this.findForm.operationDesc,
+            "launchExternalType": this.findForm.launchExternalType,
+            "reworkStep": this.findForm.reworkStep,
+            "opControlInspection": this.findForm.opControlInspection,
+            "opControlManufacturing": this.findForm.opControlManufacturing,
+            "opControlOsp": this.findForm.opControlOsp
+        }
+        this.dataService.findOperationList(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#operationQuery').modal('hide');
+                angular.element('#warningMess').modal('show');
+            }
+            else {
+                this.operationListGridData = data.data.list;
+                if (!this.operationListGridData || !(this.operationListGridData.length > 0)) {
+                    this.isOKDisabled = true
+                }
+            }
+        });
+    }
+
+    getOperationListGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getOperationListGridColumns(this.lang);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] = {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+            var dataGrid = getGridInstance(this.operationListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.operationRowData = e.component.getSelectedRowsData(0)[0];
+                this.isOKDisabled = false;
+            }
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.operationRowData = e.data;
+            this.isOKDisabled = false;
+        }
+        return gridConfig;
+    }
+
+    getOperationListGridColumns(lang) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'operationCode',
+                caption: lang.OPERATION_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'operationDesc',
+                caption: lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'launchExternalType',
+                caption: lang.OPERATION_METHOD
+            },
+            {
+                alignment: 'center',
+                dataField: 'reworkStep',
+                caption: lang.REWORK_STEP
+            },
+            {
+                alignment: 'center',
+                dataField: 'opControlInspection',
+                caption: lang.INSPECTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'opControlManufacturing',
+                caption: lang.MANUFACTURING
+            },
+            {
+                alignment: 'center',
+                dataField: 'opControlOsp',
+                caption: lang.OSP
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption: lang.APPLIES_TO_IP
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToRouting',
+                caption: lang.APPLIES_TO_SN
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToSpc',
+                caption: lang.APPLIES_TO_SPC
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNc',
+                caption: lang.APPLIES_TO_NC
+            },
+            {
+                alignment: 'center',
+                dataField: 'useAsDevhistRec',
+                caption: lang.USE_AS_HIST_FOR_IPSN
+            }
+        ];
+        return columns;
+    }
+
+    clickOperationOkFunction() {
+        $log.info("clickOperationOkFunction");
+        let dataGrid = getGridInstance(this.operationListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if (selectedRows && selectedRows.length > 0) {
+            parentScope.selectOperationFind(selectedRows[0]);
+        }
+    }
+
+    operationGridClickCancel() {
+        this.clearFields();
+    }
+
+    clearFields() {
+        $log.info("clearFields");
+        this.findForm = {}
+        this.operationRowData = {}
+    }
+
+}
+
+export function openOperationFindForm(pageScope) {
+    $log.info("openOperationFindForm");
+    parentScope = pageScope;
+    ffo.lang = parentScope.vari[0];
+    ffo.setup();
+    angular.element('#ffoQueryTab').trigger('click');
+}
+
+export default OperationFindFormController;
+

@@ -8,6 +8,7 @@ import ItemMasterControlFormController from '../common/itemMasterControlForm/ite
 import { openItemMasterControlForm } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller' 
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller' 
+import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller' 
 
 class ShopFloorExecutionController extends ComponentController{
     constructor(name, dataService, shopfloorexecutiondomain,shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout){
@@ -197,10 +198,10 @@ class ShopFloorExecutionController extends ComponentController{
                 this.mruValues = this.domain.getMRUMap("partNumberMRU");
                 break;
             case "LO":
-                this.mruValues = this.domain.getMRUMap("lastOperationMRU");
+                this.mruValues = this.domain.getMRUMap("operationMRU");
                 break;
             case "NO":
-                this.mruValues = this.domain.getMRUMap("nextOperationMRU");
+                this.mruValues = this.domain.getMRUMap("operationMRU");
                 break;
             case "WO":
                 this.mruValues = this.domain.getMRUMap("workOrderMRU");
@@ -212,10 +213,20 @@ class ShopFloorExecutionController extends ComponentController{
         }
     }
 
-    workOrderFindSelect(selectedRows) {
-        if ( selectedRows ) {
-            this.QEValue = selectedRows.workOrder;
+    selectWorkOrderFind(selectedRow) {
+        $log.info("selectWorkOrderFind");
+        if ( selectedRow  ) {
+            this.QEValue = selectedRow.workOrder;
         }
+        angular.element('#WorkOrderFind').modal('hide');
+    }
+
+    selectOperationFind(selectedRow) {
+        $log.info("selectOperationFind");
+        if ( selectedRow  ) {
+            this.QEValue = selectedRow.operationCode;
+        }
+        angular.element('#OperationFind').modal('hide');
     }
 
     openQEFind() {
@@ -230,13 +241,15 @@ class ShopFloorExecutionController extends ComponentController{
                 openPartNumberFindForm(this);
                 break;
             case "LO":
-                //
+                angular.element('#OperationFind').modal('show');
+                openOperationFindForm(this);
                 break;
             case "NO":
-                //
+                angular.element('#OperationFind').modal('show');
+                openOperationFindForm(this);
                 break;
             case "WO":
-                angular.element('#workOrderFind').modal('show');
+                angular.element('#WorkOrderFind').modal('show');
                 openWorkOrderFindForm(this);
                 break;
             default:

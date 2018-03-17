@@ -2368,8 +2368,12 @@ class DataService {
     }
 
     // Find Forms
-    findWorkOrderList() {
-        return this.doPut('sf/findWorkOrderList',params);
+    findWorkOrderList( params ) {
+        return this.doPut( 'sf/findWorkOrderList', params );
+    }
+
+    findOperationList( params ) {
+        return this.doPut( 'sf/findOperationList', params );
     }
 
     static factory($q, $http, restService) {

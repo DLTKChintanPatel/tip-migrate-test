@@ -4,6 +4,8 @@ import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import SFEQueryPopupController from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
+import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import { openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
 
 class SfeListController extends ShopFloorExecutionController {

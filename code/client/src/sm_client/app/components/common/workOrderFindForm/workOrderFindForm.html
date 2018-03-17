@@ -1,20 +1,22 @@
 <!-- workOrder Find Form -->
-<div class="modal" id="workOrderFind" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 40px;">
+<div class="modal" id="WorkOrderFind" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-find" role="document" style="margin-top: 40px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center"><span ng-if="false">vm.lang.FIND_WORK_ORDER</span>Find Work Order</h5>
+                <h5 class="modal-title text-center">
+                    <span>{{vm.lang.FIND_WORK_ORDER}}</span>
+                </h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findWorkOrderQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findWorkOrderQuery')">
                         <a id="fwoQueryTab" ng-attr-title="{{vm.lang.QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
-                            <span ng-if="false">{{vm.lang.QUERY}}</span>Query
+                            <span>{{vm.lang.QUERY}}</span>
                         </a>
                     </li>
                     <li id="findWorkOrderQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findWorkOrderQueryResult')">
                         <a id="fwoResultTab" ng-attr-title="{{vm.lang.LIST}}" class="inner_tab wrap-lablel " aria-controls="">
-                            <span ng-if="false">{{vm.lang.LIST}}</span>List
+                            <span>{{vm.lang.LIST}}</span>
                         </a>
                     </li>
                 </ul>
@@ -28,201 +30,217 @@
                     </div>
                     </br>
                     <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.WORK_ORDER}}</label><label>Work Order</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.workOrder" list="woList" />
-                            <datalist id="woList">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.WORK_ORDER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.workOrder" list="woList" />
+                                <datalist id="woList">
                                     <option ng-repeat="woData in vm.woMRU" value="{{woData}}">
-                            </datalist>
+                                </datalist>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.PART_NUMBER}}</label><label>Part Number</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" list="pnList" />
+                                <datalist id="pnList">
+                                    <option ng-repeat="pnData in vm.pnMRU" value="{{pnData}}">
+                                </datalist>
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" list="pnList" />
-                            <datalist id="pnList">
-                                <option ng-repeat="pnData in vm.pnMRU" value="{{pnData}}">
-                            </datalist>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.SERIAL_NUMBER}}</label><label>Serial Number</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.PART_REVISION}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.serialnum" />
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.DATE_ADDED_TO_SYSTEM}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.adddate" />
+
+                            </div>
+                            <div class="col-sm-1" align="center">---</div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.adddate2" />
+                            </div>
+                            </span>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.PART_REVISION}}</label><label>Part Revision</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.DATE_RELEASED}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate" />
+                            </div>
+                            <div class="col-sm-1" align="center">---</div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate2" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partRevision" />
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.PROJECT}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.project" />
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.DATE_ADDED_TO_SYSTEM}}</label><label>Date Added to System</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.CONTRACT}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.contract" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.adddate" />
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.PRIORITY}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.priority" />
+                            </div>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.DATE_RELEASED}}</label><label>Date Released</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.DATE_COMPLETE_SCHED}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.schCompleteDate" />
+                            </div>
+                            <div class="col-sm-1" align="center">---</div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.schCompleteDate2" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.jobdate" />
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.WORK_ORDER_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.workOrderType" />
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.PROJECT}}</label><label>Project</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.ACCT_CLASS_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.acctClassCode" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.project" />
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.ORDER_QUANTITY}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="number" class="form-control input-sm " ng-model="vm.findForm.orderQty" />
+                            </div>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.CONTRACT}}</label><label>Contract</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.ROUTE_RELEASED}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="checkbox"  ng-model="vm.findForm.routeReleased" ng-true-value="'T'" ng-false-value="'F'"/>
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.contract" />
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.WORK_ORDER_STATUS}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.workOrderStatus" />           
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.PRIORITY}}</label><label>Priority</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.PLANNER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.planner" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.priority" />
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.SUBJOB_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.subjobNum" />
+                            </div>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.DATE_COMPLETE_SCHED}}</label><label>Date Completion Scheduled</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.CUSTOMER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.customerId" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.schCompleteDate" />
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.WORKORDER_PRIORITY}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="number" class="form-control input-sm " ng-model="vm.findForm.woPriority" />
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.WORK_ORDER_TYPE}}</label><label>Work Order Type</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.WORKORDER_OFFSET}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="number" class="form-control input-sm " ng-model="vm.findForm.woOffset" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.workOrderType" />
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.WORK_SUPERVISOR}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.workSupervisor" />
+                            </div>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.ACCT_CLASS_CODE}}</label><label>Acct Class Code</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.ROUTE_TEMPLATE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.templateRouteCodeUsed" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.acctClassCode" />
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.ROUTE_TEMPLATE_REV}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="number" class="form-control input-sm " ng-model="vm.findForm.templateRouteRevUsed" />
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.ORDER_QUANTITY}}</label><label>Order Quantity</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="number" class="form-control input-sm " ng-model="vm.findForm.orderQty" />
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.ROUTE_RELEASED}}</label><label>Routing Released</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.routeReleased" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.WORK_ORDER_STATUS}}</label><label>Work Order Status</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.workOrderStatus" />
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.PLANNER}}</label><label>Planner</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.planner" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.SUBJOB_NUMBER}}</label><label>Subjob Number</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.subjobNum" />
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.CUSTOMER}}</label><label>Customer</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.customerId" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.WORKORDER_PRIORITY}}</label><label>Work Order Priority</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="number" class="form-control input-sm " ng-model="vm.findForm.woPriority" />
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.WORKORDER_OFFSET}}</label><label>Work Order Offset</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="number" class="form-control input-sm " ng-model="vm.findForm.woOffset" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.WORK_SUPERVISOR}}</label><label>Work Supervisor</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.workSupervisor" />
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.ROUTE_TEMPLATE}}</label><label>Routing Template used</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.templateRouteCodeUsed" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.ROUTE_TEMPLATE_REV}}</label><label>Routing Template Revision</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="number" class="form-control input-sm " ng-model="vm.findForm.templateRouteRevUsed" />
-                        </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-sm-5">
-                            <label ng-if="false">{{vm.lang.ROUTING_TYPE}}</label><label>Routing Type</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.routeType" />
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.ROUTING_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <select ng-model="vm.findForm.routeType" class="form-control" ng-options="temp.id as temp.name for temp in vm.routeTypes"></select>
+                            </div>
                         </div>
                     </div>
                 </div>
