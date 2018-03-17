@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEFindOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.SFEFindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
@@ -172,6 +174,22 @@ public class ShopFloorController {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
             response = new SFEWorkOrderListResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+        return response;
+    }
+    
+    @RequestMapping( value = "sf/findOperationList", method = RequestMethod.PUT )
+    public SFEFindOperationResponseDTO findOperationList( @RequestBody SFEFindOperationRequestDTO req ) {
+        SFEFindOperationResponseDTO response;
+        
+         try {
+            response = shopFloorService.findOperationList( req );
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new SFEFindOperationResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
 
