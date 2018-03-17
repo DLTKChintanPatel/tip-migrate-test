@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.CriteriaRowOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -42,18 +43,20 @@ import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
-import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditListResultDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
@@ -67,6 +70,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -74,7 +78,6 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
@@ -88,6 +91,7 @@ import com.tiptech.tipqaservices.dto.AmReverseAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AmTypeDTO;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditInitiateRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
@@ -97,7 +101,6 @@ import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
-import com.tiptech.tipqaservices.dto.GSkillsToEmpDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAmPartGroupToCommonCritListRequestDTO;
@@ -124,6 +127,7 @@ import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
+import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
@@ -239,6 +243,12 @@ public class AuditService {
     
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
+    
+    @Autowired
+    private AttachmentsService attachmentsService;
     
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -441,7 +451,7 @@ public class AuditService {
         MemoResponseDTO memoResponse = new MemoResponseDTO();
         if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
             memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), false); 
-            if(memoResponse.getMtsn() == 0){
+            if(memoResponse.getMtsn() == 0 || StringHelper.isNullorEmpty(memoResponse.getText().trim()) || StringHelper.isNullorEmpty(memoResponse.getText().trim())){
                 memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), true); 
             }
             memoResponse.setText(memoResponse.getText());
@@ -1999,7 +2009,7 @@ public class AuditService {
        return response;
     }
     
-    private List<AmResult> transformSpecificCriteriasInAmResultCriterias(List<AmCriteria> specificCritList, String critType, AuditInitiateRequestDTO request, AmType amType, String criteriaAssociationType) throws SQLException{
+    private List<AmResult> transformSpecificCriteriasInAmResultCriterias(List<AmCriteria> specificCritList, String critType, AuditInitiateRequestDTO request, AmType amType, String criteriaAssociationType) throws SQLException, Exception{
        List<AmResult> response = new ArrayList<>();
        Long criteriaGroupOrd = getCriteriaGroupOrder(amType, criteriaAssociationType);
        for(AmCriteria specificCrit: specificCritList){
@@ -2028,9 +2038,95 @@ public class AuditService {
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(specificCrit.getBusinessUnit());
            amResult.setInstAttachmentGrp(specificCrit.getAttachmentGrp());
+           this.processDMTemplatesAndUpdateAmResultDTO(specificCrit, amResult, userInfo.getMasterBusinessUnit());
            response.add(amResult);
        }
-       return response;
+        return response;
+    }
+    
+    private void processDMTemplatesAndUpdateAmResultDTO(AmCriteria specificCriteria, AmResult amResultDTO, String mbu) throws Exception {
+           
+        AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
+        AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
+        AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
+        copyFromRequestDTO.setModuleType("AM");
+        copyFromRequestDTO.setrStatus("A");
+
+        if (specificCriteria.getAttachmentGrpTemplate() > 0) {
+
+            copyFromRequestDTO.setBusinessUnit(specificCriteria.getBusinessUnit());
+            copyFromRequestDTO.setAttachmentGrp(specificCriteria.getAttachmentGrpTemplate());
+
+            attachmentCopyRequestDTO = new AttachmentCopyRequestDTO();
+            attachmentCopyRequestDTO.setCopyFromAttachmentDTO(copyFromRequestDTO);
+
+            org.apache.commons.beanutils.BeanUtils.copyProperties(copyToRequestDTO, copyFromRequestDTO);
+            copyToRequestDTO.setBusinessUnit(amResultDTO.getBusinessUnit());
+            attachmentCopyRequestDTO.setCopyToAttachmentDTO(copyToRequestDTO);
+
+            long attachmentGrp = this.copyDMTemplatesToAm(attachmentCopyRequestDTO, mbu,amResultDTO.getWhoModified());
+//            long attachmentGrp = attachmentsService.copyAttachments(attachmentCopyRequestDTO);
+
+            if (attachmentGrp > 0) {
+                amResultDTO.setResultAttachmentGrp(attachmentGrp);
+            }
+        }
+    }
+       
+    public long copyDMTemplatesToAm(
+            AttachmentCopyRequestDTO request,
+            String masterBusinessUnit,
+            String loginID) throws Exception {
+        if (isNull(request)){
+            throw new IllegalArgumentException(DebugUtility.objToString(request, AttachmentCopyRequestDTO.class));
+        }
+        long attachGrp = 0L; //Long.MIN_VALUE;
+        try {
+            AttachmentRequestDTO attachmentTo = request.getCopyToAttachmentDTO();
+            AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
+            PropertyHelper.copyProperties(attachmentTo, updateRequest, PropertyHelper.getNullPropertyNames(attachmentTo));
+            /**
+             * Moving the existing DM template attachments to a new attachment
+             * group in DM_GRP_TO_ATTACH table
+             */
+
+            AttachmentRequestDTO fromCopy = request.getCopyFromAttachmentDTO();
+            List<AttachmentResponseDTO> attachmentsFrom = attachmentsDAO.getAttachmentList(fromCopy);
+            DMAttachmentRequestDTO dto = null;
+            for (AttachmentResponseDTO attachmentFrom : attachmentsFrom) {
+
+                dto = new DMAttachmentRequestDTO();
+                PropertyHelper.copyProperties(attachmentFrom, dto, PropertyHelper.getNullPropertyNames(attachmentFrom));
+                dto.setModuleType(fromCopy.getModuleType());
+                dto.setrStatus(fromCopy.getrStatus());
+                dto.setMasterBusinessUnit(masterBusinessUnit);
+                dto.setLoginId(loginID);
+                //dto.setDm(attachmentFrom.getDmsn());
+                AttachmentResponseDTO attachment = attachmentsDAO.getDMAttachment(dto);
+                PropertyHelper.copyProperties(dto, updateRequest, PropertyHelper.getNullPropertyNames(dto));
+                updateRequest.setAttachment(attachment.getAttachment());
+                updateRequest.setUpdateKind(UpdateKind.Insert);
+                updateRequest.setModuleType(attachmentTo.getModuleType());
+
+                updateRequest.setAttachmentGrp(0);
+                updateRequest.setStoreDoc("F");
+                updateRequest.setDmsn(0L);
+                updateRequest.setStoreFile("T");
+                updateRequest.setProprietary("F");
+                updateRequest.setDmsnBusinessUnit("");
+                updateRequest.setDocRev("");
+                updateRequest.setDocViewed("F");
+        
+                AttachmentResponseDTO newInserted = attachmentsDAO.updateAttachment(updateRequest, attachGrp);
+                attachGrp = newInserted.getAttachmentGrp();  //First call to updateAttachment will get the new group and we will reuse that group for the next dm template. 
+            }
+        } catch (Exception ex) {
+            logger.error("Error occured while copying DM Templates to IP", ex);
+            ex.printStackTrace();
+            throw ex;
+        }
+
+        return attachGrp;
     }
     
     private Long getCriteriaGroupOrder(AmType amType, String criteriaAssociationType){
