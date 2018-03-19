@@ -139,35 +139,65 @@ class ShopFloorExecutionController extends ComponentController{
 
     qeQueryBegin() {
         $log.info("qeQueryBegin");
-        // add item to the MRU list
-        this.addToArray(this.mruValues, this.QEValue, 10);
-        // show/hide the find control
-        switch ( this.domain.QEChoice ) {
-            case "SN":
-                this.allowQEFind = false;
-                break;
-            case "PN":
-                if ( this.allowQEPartFind ) {
-                    this.allowQEFind = true;
-                } else {
-                    this.allowQEFind = false;
-                }
-                break;
-            case "LO":
-                this.allowQEFind = true;
-                break;
-            case "NO":
-                this.allowQEFind = true;
-                break;
-            case "WO":
-                this.allowQEFind = true;
-                break;
-            default:
-                this.allowQEFind = false;
-                break;
-        }
+        this.QEValue = this.QEValue.trim();
 
-        // TODO what do we do when querying?
+        if ( this.QEValue ) {
+            // add item to the MRU list
+            this.addToArray(this.mruValues, this.QEValue, 10);
+
+            // TODO what do we do when querying?
+            let params = {};
+            let tempCondition = {};
+            let crit = [ tempCondition ];
+            let op = "2";
+            switch ( this.domain.QEChoice ) {
+                case "SN":
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = "178";
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    this.domain.setQueryType("WOQuery");
+                    break;
+                case "PN":
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = "166";
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    this.domain.setQueryType("WOQuery");
+                    break;
+                case "LO":
+                    params.queryType = "SFE_TI";
+                    tempCondition.columnValue = "195";
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    this.domain.setQueryType("TIQuery");
+                    break;
+                case "NO":
+                    params.queryType = "SFE_TI";
+                    tempCondition.columnValue = "198";
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    this.domain.setQueryType("TIQuery");
+                    break;
+                case "WO":
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = "165";
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    this.domain.setQueryType("WOQuery");
+                    break;
+                default:
+                    return;
+                    break;
+            }
+            let q = {
+                "conditions": crit
+            }
+            //Add other modules with Active status here &&
+            params.conditions = JSON.stringify(q);
+            this.domain.listQuery.loadFunction.call(this.domain.listQuery.context, params);
+            angular.element('#sfe_list').trigger('click');
+        }
     }
 
     setQEValue(item) {
@@ -192,19 +222,19 @@ class ShopFloorExecutionController extends ComponentController{
         $log.info("openQEMRU");
         switch ( this.domain.QEChoice ) {
             case "SN":
-                this.mruValues = this.domain.getMRUMap("serialNumberMRU");
+                this.mruValues = this.dataService.getMRUList("serialNumberMRU");
                 break;
             case "PN":
-                this.mruValues = this.domain.getMRUMap("partNumberMRU");
+                this.mruValues = this.dataService.getMRUList("partNumberMRU");
                 break;
             case "LO":
-                this.mruValues = this.domain.getMRUMap("operationMRU");
+                this.mruValues = this.dataService.getMRUList("operationMRU");
                 break;
             case "NO":
-                this.mruValues = this.domain.getMRUMap("operationMRU");
+                this.mruValues = this.dataService.getMRUList("operationMRU");
                 break;
             case "WO":
-                this.mruValues = this.domain.getMRUMap("workOrderMRU");
+                this.mruValues = this.dataService.getMRUList("workOrderMRU");
                 break;
             default:
                 // should never get here.
@@ -217,16 +247,31 @@ class ShopFloorExecutionController extends ComponentController{
         $log.info("selectWorkOrderFind");
         if ( selectedRow  ) {
             this.QEValue = selectedRow.workOrder;
+            this.addToArray(this.mruValues, this.QEValue, 10);
         }
         angular.element('#WorkOrderFind').modal('hide');
+    }
+    
+    clearQEValue() {
+        this.QEValue = "";
     }
 
     selectOperationFind(selectedRow) {
         $log.info("selectOperationFind");
         if ( selectedRow  ) {
             this.QEValue = selectedRow.operationCode;
+            this.addToArray(this.mruValues, this.QEValue, 10);
         }
         angular.element('#OperationFind').modal('hide');
+    }
+
+    partNumberFindFormGridClickOK(selectedRows) {
+        $log.info("partNumberFindFormGridClickOK");
+        if ( selectedRows && selectedRows.length > 0 ) {
+            this.QEValue = selectedRows[0].partNumber;
+            this.addToArray(this.mruValues, this.QEValue, 10);
+        }
+        angular.element('#partNumberQuery').modal('hide');
     }
 
     openQEFind() {
@@ -242,11 +287,11 @@ class ShopFloorExecutionController extends ComponentController{
                 break;
             case "LO":
                 angular.element('#OperationFind').modal('show');
-                openOperationFindForm(this);
+                openOperationFindForm(this, ["APPLIES_TO_ROUTING","APPLIES_TO_IP"]);
                 break;
             case "NO":
                 angular.element('#OperationFind').modal('show');
-                openOperationFindForm(this);
+                openOperationFindForm(this, ["APPLIES_TO_ROUTING","APPLIES_TO_IP"]);
                 break;
             case "WO":
                 angular.element('#WorkOrderFind').modal('show');
@@ -365,12 +410,6 @@ class ShopFloorExecutionController extends ComponentController{
         .then(data => {
             thisScope.woNotes = data.data.text;
         });
-    }
-
-    clearHeader() {
-        this.headerWorkOrder = '';
-        this.headerOrderQuantity = '';
-        this.headerPartNumber = '';
     }
 
     enableCompletion(thisScope){

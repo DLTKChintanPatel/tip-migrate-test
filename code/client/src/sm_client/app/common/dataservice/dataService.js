@@ -4,6 +4,7 @@ import $log from 'hlog';
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 const USER = new WeakMap();
+const MruMap = new Map();
 
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
 import WoListRequestDto from './dataTransferObject/woListRequestDto';
@@ -55,6 +56,17 @@ class DataService {
             this.systemDelimiter = ",";
         }
         return this.systemDelimiter;
+    }
+
+    getMRUList(mapname) {
+        if ( mapname ) {
+            let rmap = MruMap.get(mapname);
+            if ( ! rmap ) {
+                rmap = [];
+                MruMap.set(mapname, rmap);
+            }
+            return rmap;
+        }
     }
 
     getListDelimiters() {

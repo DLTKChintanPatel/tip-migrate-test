@@ -33,8 +33,8 @@ class WorkOrderFindFormController extends ComponentController {
             this.workOrderListGridData = [];
             this.findForm = {};
             this.isOKDisabled = true;
-            this.woMRU = parentScope.domain.getMRUMap("workOrderMRU");
-            this.pnMRU = parentScope.domain.getMRUMap("partNumberMRU");
+            this.woMRU = this.dataService.getMRUList("workOrderMRU");
+            this.pnMRU = this.dataService.getMRUList("partNumberMRU");
         
 
             let item = {

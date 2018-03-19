@@ -40,8 +40,6 @@ class ShopFloorExecutionDomain {
 		this.sfeOperationNotesData = null;
 
         this.QEChoices = [];
-
-        this.mruMap = new Map();
     }
 
     clearDomain(){
@@ -53,17 +51,6 @@ class ShopFloorExecutionDomain {
 
     getQueryType() {
         return this.current.queryType;
-    }
-
-    getMRUMap(mapname) {
-        if ( mapname ) {
-        let rmap = this.mruMap.get(mapname);
-        if ( ! rmap ) {
-            rmap = [];
-            this.mruMap.set(mapname, rmap);
-        }
-        return rmap;
-        }
     }
 
     setQueryType(qt) {

@@ -646,7 +646,7 @@ class SFEQueryPopupController extends ComponentController {
     }
 
     runQuery(query) {
-        var params = { "queryType": this.qbContext.queryType };
+        var params = { "queryType": this.queryType };
         let q = {
             "conditions": query.conditions
         }
