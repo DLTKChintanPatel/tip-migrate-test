@@ -26,6 +26,22 @@ class PurchasingDetailService {
         this.resetPurchaseDataFilters();
     }
 
+    AStatusToBoolean(val){
+        if(val == "A"){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    BooleanToAStatus(val){
+        if (val){
+            return "A";
+        } else{
+            return "I";
+        }
+    }
+
     TFtoBoolean(val) {
         if ( val == "T" || val == "Y") {
             return true;
@@ -118,6 +134,7 @@ class PurchasingDetailService {
         this.currentPOLine = rowData;
         this.newRouteCode = rowData.routeCode;
         this.newInspRequired = this.TFtoBoolean(rowData.inspRequired);
+        this.currentPoActiveStatus = this.AStatusToBoolean(rowData.rStatus);
         $log.info('currentPOLine params', params);
         this.dataService.getPurchasingDetail(params).then(data => {
             let message = data.message;
@@ -660,6 +677,8 @@ class PurchasingDetailService {
                     this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.purchaseNotesMtsn;
                     this.currentPOLine.routeCode = this.newRouteCode;
                     this.currentPOLine.inspRequired = this.BooleanToTF(this.newInspRequired);
+                    this.currentPOLine.activeStatus = this.BooleanToAStatus(this.currentPoActiveStatus);
+                    this.currentPOLine.rStatus = this.BooleanToAStatus(this.currentPoActiveStatus);
                     this.origPoLineNotes = this.currentPOLine.poLineNotes;
                 }
             });

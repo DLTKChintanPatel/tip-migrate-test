@@ -159,13 +159,16 @@ class PurchasingDetailController extends SupplierManagementController{
         var self = this;
         $log.info("savePO");
         // is a save actually needed?
+        var test = self.pdService;
         if   ( self.pdService.currentPOLine.routeCode !== self.pdService.newRouteCode ||
                self.pdService.TFtoBoolean(self.pdService.currentPOLine.inspRequired) !== self.pdService.newInspRequired ||
-               self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes) {
+               self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes ||
+               self.pdService.AStatusToBoolean(self.pdService.currentPOLine.rStatus) !== self.pdService.currentPoActiveStatus) {
             var params = this.pdService.getParamBase();
             $log.info("loginId: " + params.loginId);
             var updateRecord = 
             {
+                "rStatus": self.pdService.BooleanToAStatus(self.pdService.currentPoActiveStatus),
                 "poNumber": self.pdService.currentPOLine.poNumber, 
                 "poLine": self.pdService.currentPOLine.poLine,
                 "releaseNumber": self.pdService.currentPOLine.releaseNumber,
@@ -187,7 +190,17 @@ class PurchasingDetailController extends SupplierManagementController{
                     inspectionRequiredString = "F"
                 }
             }
+            var activeStatusFlag = "";
+           /*if(!(self.pdService.currentPoActiveStatus == null)){
+                if (self.pdService.currentPoActiveStatus){
+                    activeStatusFlag = "A";
+                } else {
+                    activeStatusFlag = "I";
+                }
+            }*/            
             params.newInspRequired = inspectionRequiredString;
+            params.rStatusNeedsUpdate = (self.pdService.AStatusToBoolean(self.pdService.currentPOLine.rStatus) !== self.pdService.currentPoActiveStatus);//maybe not needed
+            $log.info("activeStatusFlag = " + params.activeStatusValue);
             params.purchaseNotesMtsn = self.pdService.currentPOLine.purchaseNotesMtsn;
             $log.info("PurchaseNoteMtsn: " + params.purchaseNotesMtsn);
             params.purchaseNotes = self.pdService.currentPOLine.poLineNotes;
@@ -195,6 +208,12 @@ class PurchasingDetailController extends SupplierManagementController{
             params.purchaseNotesChanged = (self.pdService.currentPOLine.poLineNotes !== self.pdService.origPoLineNotes);
             $log.info("purchaseNotesChanged: " + params.purchaseNotesChanged);
             this.pdService.updatePD(params);
+            //need some logic to hide reactivated from the inactive list in the other grid view...starting here
+            if(params.rStatusNeedsUpdate)
+            {
+                //this.pdService
+                getGridInstance('gridViewContainer').refresh();
+            }
 
         }   
         self.pdService.canSave = false;     
