@@ -3,11 +3,10 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.tiptech.tipqaservices.dto;
 
 public class PartReplacementPartNumberRequestDTO {
-    
+
     private String serialNumber;
     private String businessUnit;
 
@@ -26,5 +25,15 @@ public class PartReplacementPartNumberRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-      
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Part Replacement Part Number request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

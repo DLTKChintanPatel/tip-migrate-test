@@ -10,6 +10,7 @@ package com.tiptech.tipqaservices.dto;
  * @author Anand
  */
 public class SiRecordsRequestDTO {
+
     private String supplier;
     private String businessUnit;
     private String siteCode;
@@ -82,5 +83,16 @@ public class SiRecordsRequestDTO {
     public void setReleaseNum(long releaseNum) {
         this.releaseNum = releaseNum;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "SI Records request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

@@ -9,7 +9,8 @@ package com.tiptech.tipqaservices.dto;
  *
  * @author Anand
  */
-public class ReassignSiRequestDTO  extends SiBaseDTO{
+public class ReassignSiRequestDTO extends SiBaseDTO {
+
     private String supplierNumber;
     private String newSiWhoResp;
     private boolean isSupplier;
@@ -29,7 +30,7 @@ public class ReassignSiRequestDTO  extends SiBaseDTO{
     public void setNewSiWhoResp(String newSiWhoResp) {
         this.newSiWhoResp = newSiWhoResp;
     }
-    
+
     public boolean isIsSupplier() {
         return isSupplier;
     }
@@ -37,5 +38,16 @@ public class ReassignSiRequestDTO  extends SiBaseDTO{
     public void setIsSupplier(boolean isSupplier) {
         this.isSupplier = isSupplier;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Reassign SI request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

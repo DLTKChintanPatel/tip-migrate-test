@@ -18,7 +18,7 @@ import org.junit.Ignore;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-@Ignore
+//@Ignore
 public class PartReplacementControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
@@ -126,7 +126,7 @@ public class PartReplacementControllerTest {
     public void testValidateUlSn_EmptyRequest() throws Exception {
         try {
             //Arrange
-            PartReplacementPartNumberRequestDTO requestDTO = null;
+            PartReplacementPartNumberRequestDTO requestDTO = new PartReplacementPartNumberRequestDTO();
             PartReplacementController instance = new PartReplacementController();
 
             //Act
@@ -157,7 +157,6 @@ public class PartReplacementControllerTest {
             PartReplacementPartNumberResponseDTO result = instance.validateLlSn(requestDTO);
 
             //Assert
-            assertTrue(resultValue.contains(expValue));
             assertEquals(expResult, result);
             System.out.println(testValidateLlSn + emptyRequest + testPassed);
         } catch (AssertionError e) {

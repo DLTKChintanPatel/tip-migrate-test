@@ -10,7 +10,7 @@ package com.tiptech.tipqaservices.dto;
  * @author Anand
  */
 public class SiCreateBeginRequestDTO {
-    
+
     private String supplier;
     private String businessUnit;
     private String siteCode;
@@ -38,5 +38,16 @@ public class SiCreateBeginRequestDTO {
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
     }
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "SI Create Begin request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }
