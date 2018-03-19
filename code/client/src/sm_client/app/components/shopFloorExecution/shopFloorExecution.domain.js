@@ -12,23 +12,25 @@ class ShopFloorExecutionDomain {
         this.clockedGridResults = [];
 
         this.infoTI = {
-            "queryType" : 'TIQuery',
+            "queryType" : 'SFE_TI',
             "query" : 'getSFETraceableItemList',
             "recordIndex" : 0,
             "gridController" : "sfeListGridContainerTI",
             "gridConfig" : {},
             "gridData" : [],
-            "gridContainer": 'gridContainerTI'
+            "gridContainer": 'gridContainerTI',
+            "gridResults": {}
         }
     
         this.infoWO = {
-            "queryType" : 'WOQuery',
+            "queryType" : 'SFE_WO',
             "query" : 'getSFEWorkOrderList',
             "recordIndex" : 0,
             "gridController" : "sfeListGridContainerWO",
             "gridConfig" : {},
             "gridData" : [],
-            "gridContainer": 'gridContainerWO'
+            "gridContainer": 'gridContainerWO',
+            "gridResults": {}
         }
 
         this.current = this.infoWO;
@@ -40,8 +42,6 @@ class ShopFloorExecutionDomain {
 		this.sfeOperationNotesData = null;
 
         this.QEChoices = [];
-
-        this.mruMap = new Map();
     }
 
     clearDomain(){
@@ -51,25 +51,31 @@ class ShopFloorExecutionDomain {
         this.sfeOperationNotesData = null;
     }
 
+    setCurrentGridResults(results){
+        this.current.gridResults = results;
+    }
+
+    getCurrentGridResults(){
+        return this.current.gridResults;
+    }
+
+    getSelectedListRow(){
+        return this.current.selectedListRow;
+    }
+
+    setSelectedListRow(selectedListRow){
+        this.current.selectedListRow = selectedListRow;
+    }
+
     getQueryType() {
         return this.current.queryType;
     }
 
-    getMRUMap(mapname) {
-        if ( mapname ) {
-        let rmap = this.mruMap.get(mapname);
-        if ( ! rmap ) {
-            rmap = [];
-            this.mruMap.set(mapname, rmap);
-        }
-        return rmap;
-        }
-    }
-
     setQueryType(qt) {
-        if ( qt == "WOQuery" ) {
+        if ( qt == "SFE_WO" && this.current != this.infoWO ) {
             this.current = this.infoWO;
-        } else {
+        }
+        if ( qt == "SFE_TI" && this.current != this.infoTI ) {
             this.current = this.infoTI;
         }
     }
