@@ -16,7 +16,8 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
+public class NcCreateAndUpdateRequestDTO extends NcBaseDTO {
+
     private boolean isNcCreating;
     private boolean isNcUpdating;
     private boolean isNcDeleting;
@@ -116,5 +117,18 @@ public class NcCreateAndUpdateRequestDTO extends NcBaseDTO{
     public void setDefects(List<DefectDTO> defects) {
         this.defects = defects;
     }
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getNonconformance() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nNonconformance : " + getNonconformance();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

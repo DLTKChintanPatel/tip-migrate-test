@@ -12,9 +12,10 @@ import java.util.List;
  * @author lgh
  */
 public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO {
+
     private long parentSN;
     private List<TraceableElementDTO> traceableElements;
-    private List<DefectDTO> defects;    
+    private List<DefectDTO> defects;
 
     public long getParentSN() {
         return parentSN;
@@ -38,5 +39,18 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
 
     public void setDefects(List<DefectDTO> defects) {
         this.defects = defects;
+    }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getNcnumber() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nNC Number : " + getNcnumber();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

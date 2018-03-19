@@ -23,4 +23,16 @@ public class NclineClsListDTO extends NcBaseDTO{
         this.ncLineClsList = ncLineClsList;
     }
     
+    @Override
+		public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getNcLineClsList() == null) {
+            String message = "Nc Lince Close List request expects a value for the following : \nReceived the values :\nNC Line Cls List : " + getNcLineClsList();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
+    
 }

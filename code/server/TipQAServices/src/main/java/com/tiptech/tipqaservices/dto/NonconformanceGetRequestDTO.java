@@ -7,14 +7,16 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
+import static java.util.Objects.isNull;
 
 /**
  *
  * @author lgh
  */
 public class NonconformanceGetRequestDTO extends BaseDTO {
+
     private long ncsn;
-    private String ncnumber; 
+    private String ncnumber;
     private Long ncTypeRev;
     private String loginId;
     private String businessUnit;
@@ -46,7 +48,7 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     public void setNcsn(long ncsn) {
         this.ncsn = ncsn;
     }
-    
+
     public String getncnumber() {
         return ncnumber;
     }
@@ -71,7 +73,6 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
         this.isNcViewOnly = isNcViewOnly;
     }
 
-
     public List<String> getSecurityGroups() {
         return securityGroups;
     }
@@ -95,7 +96,19 @@ public class NonconformanceGetRequestDTO extends BaseDTO {
     public void setSupplierNumber(String supplierNumber) {
         this.supplierNumber = supplierNumber;
     }
-    
-    
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getLoginId() == null || this.getNcsn() == 0 || isNull(this.getNcsn())) {
+            String message = "Nonconformance Get request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nNcsn : " + getNcsn()
+                    + ":\nLogin ID : " + getLoginId();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

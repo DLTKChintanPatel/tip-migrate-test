@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Dhaivat
@@ -135,6 +137,20 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
 
     public String getMarkNoNaAppr() {
         return markNoNaAppr;
+    }
+    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getNcType() == null || this.getNcsn() == 0 || isNull(this.getNcsn())) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nLogin ID : " + getLoginId()
+                    + ":\nNC SN : " + getNcsn();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
    
 }

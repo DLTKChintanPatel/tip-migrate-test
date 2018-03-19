@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  * @author lgh
  */
 public class SimpleCodeRequestDTO extends BaseDTO {
+
     private String loginid;
     private String businessUnit;
     private String useRelation;
@@ -48,5 +49,17 @@ public class SimpleCodeRequestDTO extends BaseDTO {
     public void setTypeCode(String typeCode) {
         this.typeCode = typeCode;
     }
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Simple Code request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

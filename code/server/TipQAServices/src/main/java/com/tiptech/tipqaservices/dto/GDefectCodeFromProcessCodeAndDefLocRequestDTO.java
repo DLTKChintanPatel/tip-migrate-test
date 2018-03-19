@@ -10,6 +10,7 @@ package com.tiptech.tipqaservices.dto;
  * @author Dhaivat
  */
 public class GDefectCodeFromProcessCodeAndDefLocRequestDTO {
+
     private String processCode;
     private String defectLocation;
     private String businessUnit;
@@ -37,6 +38,17 @@ public class GDefectCodeFromProcessCodeAndDefLocRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getDefectLocation() == null) {
+            String message = "G Defect Code From Process Code and Defect Location request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nDefect Location : " + getDefectLocation();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }
