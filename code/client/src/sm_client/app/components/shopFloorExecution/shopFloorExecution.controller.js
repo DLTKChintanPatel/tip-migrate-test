@@ -156,35 +156,35 @@ class ShopFloorExecutionController extends ComponentController{
                     tempCondition.columnValue = "178";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
-                    this.domain.setQueryType("WOQuery");
+                    this.domain.setQueryType("SFE_WO");
                     break;
                 case "PN":
                     params.queryType = "SFE_WO";
                     tempCondition.columnValue = "166";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
-                    this.domain.setQueryType("WOQuery");
+                    this.domain.setQueryType("SFE_WO");
                     break;
                 case "LO":
                     params.queryType = "SFE_TI";
                     tempCondition.columnValue = "195";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
-                    this.domain.setQueryType("TIQuery");
+                    this.domain.setQueryType("SFE_TI");
                     break;
                 case "NO":
                     params.queryType = "SFE_TI";
                     tempCondition.columnValue = "198";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
-                    this.domain.setQueryType("TIQuery");
+                    this.domain.setQueryType("SFE_TI");
                     break;
                 case "WO":
                     params.queryType = "SFE_WO";
                     tempCondition.columnValue = "165";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
-                    this.domain.setQueryType("WOQuery");
+                    this.domain.setQueryType("SFE_WO");
                     break;
                 default:
                     return;
@@ -197,6 +197,12 @@ class ShopFloorExecutionController extends ComponentController{
             params.conditions = JSON.stringify(q);
             this.domain.listQuery.loadFunction.call(this.domain.listQuery.context, params);
             angular.element('#sfe_list').trigger('click');
+        } else {
+            if ( this.domain.current.lastQuery ) {
+                // sfeList.refreshData
+                this.domain.listQuery.refreshFunction.call(this.domain.listQuery.context);
+                angular.element('#sfe_list').trigger('click');
+            }
         }
     }
 
