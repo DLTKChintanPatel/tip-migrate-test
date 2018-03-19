@@ -1593,6 +1593,7 @@ SHIPMENT_NUMBER = Shipment Number
 ALT_PART_NUMBER = Alternate Part Number
 PART_FAMILY = Part Family
 ROUTE_CODE = Route Code
+ACTIVE_STATUS = Active Status
 
 INSPECTION_REQUIRED = Inspection Required
 RECORD_STATUS = Record Status

@@ -19,6 +19,7 @@ public class PurchasingDetailUpdatePo {
     private String inspRequired;
     private String poLineStatus;
     private String hostOrganization;
+    private String rStatus;
     private long revision;
     
 
@@ -84,6 +85,14 @@ public class PurchasingDetailUpdatePo {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     public long getRevision() {
