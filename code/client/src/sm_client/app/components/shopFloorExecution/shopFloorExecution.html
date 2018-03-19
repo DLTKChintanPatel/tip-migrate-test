@@ -149,7 +149,7 @@
         </div>
         <div class="col-md-4 col-sm-5">
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-hide="!vm.completionsVisible"> {{ vm.vari[0].COMPLETIONS }}</button>
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled"> {{ vm.vari[0].SHOP_DATA }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         </div>
         <div class=" col-md-offset-3 col-md-3 col-sm-4 ">
@@ -354,6 +354,48 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.clockOnOrClockOff(true)">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Shop Data Modal -->
+<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Shop Data Collection</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <h5 class="modal-title text-left">Tool Usage Entry</h5>
+                    </div>   
+                    <div class="col-sm-7"> 
+                        <button type="button" class="btn-sm" ng-click="vm.deleteTool()" ng-disabled="vm.recordIsViewOnly">Delete Selected Tools</button>
+                        <button type="button" class="btn-sm" data-dismiss="modal" >Save</button>
+                    </div>
+                </div> 
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label for="txtToolNumber">Tool Number:</label>
+                        <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly">
+                        <button type="button" class="btn-sm" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly">Add</button>
+                    </div>
+                </div>    
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12" style="height: 300px">
+                                <tipgrid gridcontainer="vm.shopDataCollectionGridContainer" gridconfig="vm.shopDataCollectionGridConfig" results="vm.viewTimeGridData"></tipgrid>
+                                <!-- <div id="ipToolUsageGridContainer" style="height: 300px" dx-data-grid="vm.ipToolUsageGridConfiguration"></div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

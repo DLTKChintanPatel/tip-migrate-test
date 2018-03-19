@@ -2376,6 +2376,10 @@ class DataService {
         return this.doPut( 'sf/findOperationList', params );
     }
 
+    getShopRecordToolsData(){
+        return this.doPut( 'sf/shopRecordTools', params );       
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

@@ -36,10 +36,10 @@ class ShopFloorExecutionController extends ComponentController{
         this.shopFloorExecutionService = shopfloorexecutionservice;
         this.getPwadmin();
         this.completionsVisible = false
-        this.viewTimeGridContainer = 'viewTimeGridContainer';
-        this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer"
-        this.serialNumbersGridContainer = "serialNumbersGridContainer"
-        this.viewTimeGridContainer = 'viewTimeGridContainer';
+        this.viewTimeGridContainer = "viewTimeGridContainer";
+        this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer";
+        this.serialNumbersGridContainer = "serialNumbersGridContainer";
+        this.shopDataCollectionGridContainer = "shopDataCollectionGridContainer";
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData =[]
         this.viewTimeGridData = []
@@ -865,6 +865,38 @@ class ShopFloorExecutionController extends ComponentController{
         this.ctStepOrder = data.stepOrder;
         this.ctSubStepOrder = data.stepOrderSub;
         this.ctOperationCode = data.operationCode;
+    }
+
+    shopData(){
+        
+        this.shopDataCollectionGridConfig = this.getShopDataCollectionGridConfigs();
+        angular.element("#shopDataModal").modal("show")
+        
+    }
+
+    getShopDataCollectionGridConfigs() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getShopDataCollectionGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['height'] = 300;
+        return gridConfig;
+    }
+
+    getShopDataCollectionGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'skillLevel',
+                caption: lang.TOOL_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'skillDesc',
+                caption: lang.DESCRIPTION
+            },
+        ];
+        return columns;
     }
 
 }
