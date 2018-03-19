@@ -4,11 +4,11 @@ import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
-import ItemMasterControlFormController from '../common/itemMasterControlForm/itemMasterControlForm.controller';
-import { openItemMasterControlForm } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
-import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller' 
-import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller' 
-import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller' 
+// import ItemMasterControlFormController from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller'
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller'
+import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller'
 
 class ShopFloorExecutionController extends ComponentController{
     constructor(name, dataService, shopfloorexecutiondomain,shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout){
@@ -307,7 +307,7 @@ class ShopFloorExecutionController extends ComponentController{
                 // should never get here.
                 break;
         }
-        
+
     }
 
     changeQEChoice() {
@@ -631,8 +631,30 @@ class ShopFloorExecutionController extends ComponentController{
         }
     }
 
-    viewItemMasterControlForm() {
-        openItemMasterControlForm(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION);
+    // Allow user to click & view current Part Hold details
+    viewItemMasterControl() {
+        checkItemMasterControl(this, this.partNumber, null);
+    }
+
+    // Perform check to see if user is allowed to continue processing
+    checkItemMasterControl() {
+        // TODO rjw - get this working correctly
+
+        // checkItemMasterControl(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION)
+        //     .then(result => {
+        //         // if (result) then {
+        //         //     $log.info("checkItemMasterControl = True");
+        //         // } else {
+        //         //     $log.info("checkItemMasterControl = False");
+        //         // }
+        //         return result;
+        //     });
+
+        if (checkItemMasterControl(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION)) {
+            $log.info("checkItemMasterControl = True");
+        } else {
+            $log.info("checkItemMasterControl = False");
+        }
     }
 
     getSerialNumbersGridConfigs() {
