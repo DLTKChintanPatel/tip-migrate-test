@@ -9,6 +9,7 @@ class Enums {
         this.MODULE_NAME.NC = 'NC';
         this.MODULE_NAME.CA = 'CA';
         this.MODULE_NAME.DM = 'DM';
+
         /**auditProcess*/
         this.AUDIT_RESULT_GRID_CONTAINER = 'gridContainer';
         this.AUDIT_RESULT_GRID_GENERIC_NAME = 'auditresult';
@@ -94,8 +95,8 @@ class Enums {
             MRP_STATUS_BLANK:18,
             MRP_STATUS_A:19,
             MRP_STATUS_D:20,
-            MRP_STATUS_U:21, 
-            TEXT_EQUALS:22, 
+            MRP_STATUS_U:21,
+            TEXT_EQUALS:22,
             CONTAINED_IN_LIST:23
         };
 
@@ -120,6 +121,25 @@ class Enums {
             G_VENDOR_SITES_SITE_CODE:18,
             G_VENDOR_SITES_HOST_SITE_ID:19,
             SR_P_CODES_STATUS:20
+        };
+
+        /**Module Names*/
+        this.ITEM_MASTER_HOLD = {
+            CLOSEWORKORDER:0,
+            ASSIGNSERIALS:1,
+            COMPLETECONFIGURATION:2,
+            DEVICEAPPROVAL:3,
+            ADDLOWERCONFIGURATION:4,
+            INTERNALSERIALS:5,
+            SCANTOSTOCK:6,
+            TESTINSPECTION:7,
+            COMPLETEIPINSPECTION:8,
+            COMPLETERIINSPECTION:9,
+            GIVEWARNING:10,
+            COMPLETESFEOPERATION:11,
+            BEGINIPINSPECTION:12,
+            BEGINRIINSPECTION:13,
+            BEGINSFEOPERATION:14
         };
     }
 }

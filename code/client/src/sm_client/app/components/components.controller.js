@@ -3,6 +3,7 @@
  */
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
 import Enums from './common/enums'
 
@@ -535,7 +536,7 @@ class ComponentController {
     onInitializedGridConfigList(gridContainer, genericConfigName, configList, instance) {
         this.gridConfigList[gridContainer] = configList;
         this.configListMap[gridContainer] = {};
-        this.dataService.getGridLayoutCofigList(this.getUser(), genericConfigName).then(data => {
+        this.dataService.getGridLayoutConfigList(this.getUser(), genericConfigName).then(data => {
             if (data) {
                 this.userData = this.dataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
@@ -696,9 +697,17 @@ class ComponentController {
 
     /** Convert date object into mm/dd/yyyy format */
     dateToFrmtDate(dateObj) {
-        if (dateObj) {
+        if ( dateObj ) {
             let date = new Date(dateObj);
-            let frmtDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (month + '/' + day + '/' +  year);
             return frmtDate;
         } else {
             return null;
@@ -723,6 +732,19 @@ class ComponentController {
         }else{
             let isValid = this.userData.approvalGroups[moduleName].includes(approvalGrpOrLoginId);
             return isValid;
+        }
+    }
+
+    addToArray(arr, val, limit) {
+        let idx = lodash.indexOf(arr, val);
+        if ( idx >= 0 ) {
+            arr.splice(idx,1);
+        }
+        arr.unshift(val);
+        if ( limit && limit > 0 ) {
+            while ( arr.length > limit ) {
+                arr.pop();
+            }
         }
     }
 

@@ -830,11 +830,12 @@ class DataService {
         return this.doPut('setGridLayout', params, true).then(result => result.data);
     }
 
-    getGridLayoutCofigList(user, gridName) {
+    getGridLayoutConfigList(user, gridName) {
         let d = $.Deferred();
         let state = {};
         const params = {
             loginId: user.getLoginId(),
+            moduleId: 'WEB',
             screenName: gridName,
             businessUnit: user.getUserData().businessUnit
         }
@@ -2318,6 +2319,14 @@ class DataService {
         return this.doPut('sf/getWorkOrderList', params);
     }
 
+    getOperationNotes(params){
+        return this.doPut('sf/getOperationNotes', params);
+    }
+
+    updateOperationNotes(params){
+        return this.doPut('sf/updateOperationNotes', params)
+    }
+
     getOperationsList(params){
         return this.doPut('getWorkOrderOperationsList', params);
     }
@@ -2354,8 +2363,17 @@ class DataService {
         return this.doPut('sf/getClockedTime',params);
     }
 
-    getItemMasterOnHold(params) {
+    getItemMasterHold(params) {
+        return this.doPut('/getItemMasterOnHold', params);
+    }
 
+    // Find Forms
+    findWorkOrderList( params ) {
+        return this.doPut( 'sf/findWorkOrderList', params );
+    }
+
+    findOperationList( params ) {
+        return this.doPut( 'sf/findOperationList', params );
     }
 
     static factory($q, $http, restService) {

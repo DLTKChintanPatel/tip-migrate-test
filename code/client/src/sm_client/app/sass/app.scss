@@ -17,8 +17,8 @@ $tipweb-light-blue-clr: #4dffff;
 $tipweb-red-clr: #ff3333;
 $tipweb-green-clr: #66ff66;
 $tipweb-yellow-clr: #ffff00;
-$tip-purple-clr: #6600ff;
-$tip-orange-clr: #ff6600;
+$tipweb-purple-clr: #6600ff;
+$tipweb-orange-clr: #ff6600;
 
 body{
   display: block;
@@ -521,6 +521,14 @@ input[type="button"].btn-block {
 .modal-dialog {
   position: relative;
   width: auto;
+  margin: 10px; }
+
+.modal-find {
+  -webkit-transform: translate(0, -10%);
+  -ms-transform: translate(0, -10%);
+  transform: translate(0, -10%);
+  position: relative;
+  width: 80%;
   margin: 10px; }
 
 .modal-content {

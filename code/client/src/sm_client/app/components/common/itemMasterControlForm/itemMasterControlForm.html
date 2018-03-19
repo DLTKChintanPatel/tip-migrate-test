@@ -1,0 +1,118 @@
+<!-- Item Master Control Form -->
+<div class="modal" id="itemMasterControlModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content" ng-disabled="vm.getDisabled()">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.ITEM_MASTER_CONTROL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdWoClose">{{vm.lang.HOLD_CLOSING_WO}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdSnAssign">{{vm.lang.HOLD_SN_ASSIGN}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdCompleteConfig">{{vm.lang.HOLD_COMPLETE_CONFIG}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdDeviceApproval">{{vm.lang.HOLD_DEVICE_APPROVAL}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdConfigLower">{{vm.lang.HOLD_CONFIG_LOWER}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdInternalSn">{{vm.lang.HOLD_INTERNAL_SN}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdScanStock">{{vm.lang.HOLD_SCAN_STOCK}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdTestInspect">{{vm.lang.HOLD_TEST_INSPECT}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdCompleteInspect">{{vm.lang.HOLD_COMPLETE_INSPECT}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdRiInspect">{{vm.lang.HOLD_RI_INSPECT}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdCompleteSfeOperation">{{vm.lang.HOLD_COMPLETE_SFE_OPERATION}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdBeginInspect">{{vm.lang.HOLD_BEGIN_INSPECT}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdBeginRiInspect">{{vm.lang.HOLD_BEGIN_RI_INSPECT}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-11">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdBeginSfeOperation">{{vm.lang.HOLD_BEGIN_SFE_OPERATION}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col-sm-11">
+                        <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.lang.OK}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

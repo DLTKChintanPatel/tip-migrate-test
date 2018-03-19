@@ -4,7 +4,11 @@ import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
-
+import ItemMasterControlFormController from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { openItemMasterControlForm } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
+import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller' 
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller' 
+import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller' 
 
 class ShopFloorExecutionController extends ComponentController{
     constructor(name, dataService, shopfloorexecutiondomain,shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout){
@@ -30,13 +34,16 @@ class ShopFloorExecutionController extends ComponentController{
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.shopFloorExecutionService = shopfloorexecutionservice;
-        this.viewClockedTimeContainer = 'viewClockedTimeContainer';
         this.getPwadmin();
         this.completionsVisible = false
+        this.viewTimeGridContainer = 'viewTimeGridContainer';
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer"
         this.serialNumbersGridContainer = "serialNumbersGridContainer"
+        this.viewTimeGridContainer = 'viewTimeGridContainer';
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData =[]
+        this.viewTimeGridData = []
+        this.laborType = "REG"
         if (!this.vari){
             this.initLanguage($timeout);
         }
@@ -74,11 +81,14 @@ class ShopFloorExecutionController extends ComponentController{
 
         if ( ! this.domain.QEChoice ) {
             this.getQEChoice();
+        } else {
+            this.openQEMRU();
         }
         this.QEValue = "";
 
         this.initAttachmentBars();
         this.serialNumbersDisabled = true
+        this.isNcNumberDisabled = true
         // this.disableSubMenu();
 
 
@@ -129,29 +139,31 @@ class ShopFloorExecutionController extends ComponentController{
 
     qeQueryBegin() {
         $log.info("qeQueryBegin");
-        let idx = lodash.indexOf(this.mruValues, this.QEValue);
-        if ( idx >= 0 ) {
-            this.mruValues.splice(idx,1);
-    }
-        this.mruValues.unshift(this.QEValue);
+        // add item to the MRU list
+        this.addToArray(this.mruValues, this.QEValue, 10);
+        // show/hide the find control
         switch ( this.domain.QEChoice ) {
             case "SN":
-                //
+                this.allowQEFind = false;
                 break;
             case "PN":
-                //
+                if ( this.allowQEPartFind ) {
+                    this.allowQEFind = true;
+                } else {
+                    this.allowQEFind = false;
+                }
                 break;
             case "LO":
-                //
+                this.allowQEFind = true;
                 break;
             case "NO":
-                //
+                this.allowQEFind = true;
                 break;
             case "WO":
-                //
+                this.allowQEFind = true;
                 break;
             default:
-                //
+                this.allowQEFind = false;
                 break;
         }
 
@@ -180,37 +192,109 @@ class ShopFloorExecutionController extends ComponentController{
         $log.info("openQEMRU");
         switch ( this.domain.QEChoice ) {
             case "SN":
-                this.mruValues = this.domain.mruMap.get("SN");
+                this.mruValues = this.domain.getMRUMap("serialNumberMRU");
                 break;
             case "PN":
-                this.mruValues = this.domain.mruMap.get("PN");
+                this.mruValues = this.domain.getMRUMap("partNumberMRU");
                 break;
             case "LO":
-                this.mruValues = this.domain.mruMap.get("LO");
+                this.mruValues = this.domain.getMRUMap("operationMRU");
                 break;
             case "NO":
-                this.mruValues = this.domain.mruMap.get("NO");
+                this.mruValues = this.domain.getMRUMap("operationMRU");
                 break;
             case "WO":
-                this.mruValues = this.domain.mruMap.get("WO");
+                this.mruValues = this.domain.getMRUMap("workOrderMRU");
                 break;
             default:
+                // should never get here.
                 this.mruValues = [];
                 break;
         }
     }
 
+    selectWorkOrderFind(selectedRow) {
+        $log.info("selectWorkOrderFind");
+        if ( selectedRow  ) {
+            this.QEValue = selectedRow.workOrder;
+        }
+        angular.element('#WorkOrderFind').modal('hide');
+    }
+
+    selectOperationFind(selectedRow) {
+        $log.info("selectOperationFind");
+        if ( selectedRow  ) {
+            this.QEValue = selectedRow.operationCode;
+        }
+        angular.element('#OperationFind').modal('hide');
+    }
+
     openQEFind() {
         $log.info("openQEFind");
         // TODO
+        switch ( this.domain.QEChoice ) {
+            case "SN":
+                //
+                break;
+            case "PN":
+                angular.element('#partNumberQuery').modal('show');
+                openPartNumberFindForm(this);
+                break;
+            case "LO":
+                angular.element('#OperationFind').modal('show');
+                openOperationFindForm(this);
+                break;
+            case "NO":
+                angular.element('#OperationFind').modal('show');
+                openOperationFindForm(this);
+                break;
+            case "WO":
+                angular.element('#WorkOrderFind').modal('show');
+                openWorkOrderFindForm(this);
+                break;
+            default:
+                // should never get here.
+                break;
+        }
+        
     }
 
     changeQEChoice() {
         $log.info("changeQEChoice");
         this.QEValue = "";
-        this.mruValues = this.domain.mruMap.get(this.domain.QEChoice);
+        //
+        this.updateQEFindPerm();
+        //
+        this.openQEMRU();
 
         // TODO save choice
+    }
+
+    updateQEFindPerm() {
+        switch ( this.domain.QEChoice ) {
+            case "SN":
+                this.allowQEFind = false;
+                break;
+            case "PN":
+                if ( this.allowQEPartFind ) {
+                    this.allowQEFind = true;
+                } else {
+                    this.allowQEFind = false;
+                }
+                break;
+            case "LO":
+                this.allowQEFind = true;
+                break;
+            case "NO":
+                this.allowQEFind = true;
+                break;
+            case "WO":
+                this.allowQEFind = true;
+                break;
+            default:
+                this.allowQEFind = false;
+                break;
+        }
     }
 
     getQEChoice() {
@@ -218,7 +302,9 @@ class ShopFloorExecutionController extends ComponentController{
         this.domain.QEChoice = "WO";
         // TODO retrieve choice from DB
         //
-        this.mruValues = this.domain.mruMap.get(this.domain.QEChoice);
+        this.updateQEFindPerm();
+        //
+        this.openQEMRU();
     }
 
     //get SFE PwAdmin Data
@@ -500,6 +586,10 @@ class ShopFloorExecutionController extends ComponentController{
         }
     }
 
+    viewItemMasterControlForm() {
+        openItemMasterControlForm(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION);
+    }
+
     getSerialNumbersGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getSerialNumbersGridColumns(this.vari[0]);
@@ -586,31 +676,38 @@ class ShopFloorExecutionController extends ComponentController{
     }
 
     //Show View Clocked Time model
-    viewTime(){
-        let params = {
-            workOrder: '1.12.16.1', //TODO only for test
-        }
-        this.dataService.getSfeClock(params)
-            .then(data => {
-                $log.info('get sfepwadmin: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message
-                    angular.element("#warningModalParent").modal("show")
-                } else {
-                    if(data.data.sfeClockList){
-                        this.sfeClockGridData = data.data.sfeClockList;
+    getViewTimeData(){
+        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder){
+            let params = {
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
+                businessUnit: this.userData.businessUnit
+            }
+            this.dataService.getSfeClock(params)
+                .then(data => {
+                    $log.info('get sfepwadmin: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message
+                        angular.element("#warningModalParent").modal("show")
+                    } else {
+                        angular.element("#viewClockedTime").modal("show")
+                        if(data.data.sfeClockList){
+                            this.viewTimeGridData = data.data.sfeClockList;
+                        }
+                        this.viewTimeGridConfig = this.getViewTimeGridConfig();
                     }
-                    this.viewClockedTimeConfig = this.getViewClockedTimeConfig();
-                }
-
-            });
-        angular.element("#viewClockedTime").modal("show");
+                });
+        }
+        else{
+            angular.element("#viewClockedTime").modal("show")
+            this.viewTimeGridData =[];
+            this.viewTimeGridConfig = this.getViewTimeGridConfig();
+        }
     }
 
-    getViewClockedTimeConfig() {
+    getViewTimeGridConfig() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getViewClockedTimeColumns(this.vari[0]);
+        gridConfig['columns'] = this.getViewTimeGridColumns(this.vari[0]);
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
 
@@ -625,9 +722,9 @@ class ShopFloorExecutionController extends ComponentController{
                     this.setClockedTimeHeader(self.timeClockedRowData);
                 }
             } else if ( lastSelectedRow ){
-                this.changeSelectedRow();
+                this.changeViewTimeSelectedRow();
                 this.setClockedTimeHeader(lastSelectedRow);
-            } 
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -636,10 +733,10 @@ class ShopFloorExecutionController extends ComponentController{
                 this.domain.currentClockedRecordIndex = this.domain.clockedGridResults.indexOf(e.data);
                 this.domain.selectedClockedListRow = this.domain.clockedGridResults[this.domain.currentClockedRecordIndex];
                 self.domain.setSelectedClockedListRow(rowData);
-                self.changeSelectedRow();
+                self.changeViewTimeSelectedRow();
                 this.setClockedTimeHeader(rowData);
             }
-            
+
         }
         gridConfig['paging'] = {
             pageSize: 5
@@ -709,8 +806,57 @@ class ShopFloorExecutionController extends ComponentController{
         return columns;
     }
 
-    changeSelectedRow(){
-        let dataGrid = getGridInstance(this.viewClockedTimeContainer);
+    clockOnOrClockOff(clockOn){
+        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder && this.domain.currentOperationInfo && this.domain.currentOperationInfo.operationCode){
+            let params ={
+                clockSn: 0,
+                loginId: this.userData.loginId,
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
+                operationCode: this.domain.currentOperationInfo.operationCode,
+                transactType: clockOn == true ? "I":"O",
+                stepOrder: this.domain.currentOperationInfo.stepOrder ? this.domain.currentOperationInfo.stepOrder : 0,
+                stepOrderSub: this.domain.currentOperationInfo.stepOrderSub ? this.domain.currentOperationInfo.stepOrderSub:0,
+                workCenter: this.domain.currentOperationInfo.workCenter,
+                clockInOutTime: null,
+                businessUnit: this.userData.businessUnit,
+                laborType: this.laborType,
+                rejectDocument: this.ncNumber,
+                deptNum: this.domain.currentOperationInfo.deptCode
+            }
+
+            this.dataService.saveClockOnClockOffData(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message
+                    if(clockOn){
+                        angular.element("#clockOnModal").modal("hide")
+                    }
+                    // else
+                    angular.element("#warningModalParent").modal("show")
+                }
+                else{
+                    if(clockOn){
+                        $log.info("cloked on");
+                        this.clockOnActive = true;
+                        angular.element("#clockOnModal").modal("hide")
+                    }
+                    else{
+                        $log.info("cloked off");
+                        this.clockOnActive = false;
+                    }
+
+
+                }
+            })
+        }
+
+    }
+
+    openNcNumberFindForm(){
+
+    }
+
+    changeViewTimeSelectedRow(){
+        let dataGrid = getGridInstance(this.viewTimeGridContainer);
         dataGrid.selectRows(this.domain.selectedClockedListRow, false);
     }
 
