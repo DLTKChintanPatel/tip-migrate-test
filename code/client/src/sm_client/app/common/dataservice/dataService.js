@@ -2351,7 +2351,7 @@ class DataService {
         return this.doPut('sfquery/getSavedQueries');
     }
     getSfeClock(params) {
-        return this.doPut('sf/getSfeClock',params);
+        return this.doPut('sf/getClockedTime',params);
     }
 
     getItemMasterOnHold(params) {
