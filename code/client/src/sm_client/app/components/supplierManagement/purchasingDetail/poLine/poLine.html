@@ -3,6 +3,14 @@
         <div class="row" id='PO_LINE_DETAILS-COL1'>
             <div class="col-sm-12">&nbsp;</div>
             <div class="col-sm-6" style="min-width:460px">
+                <div class="col-sm-5">
+                    <label for="activeStatus" ng-hide="vm.poLineService.currentPoActiveStatus" style="float:right">{{vm.vari[0].ACTIVE_STATUS}}</label>
+                </div>
+                <div class="col-sm-7">
+                    <label>
+                        <input type="checkbox" ng-hide="vm.poLineService.currentPoActiveStatus" ng-disabled="!vm.poLineService.userCanEdit" id="activeStatusValue" ng-change="vm.needUpdate()" ng-model="vm.poLineService.activeStatusToggle">
+                    </label>
+                </div>
                 <div class="col-sm-5" style="min-width:178px">
                     <label for="poNumber" style="float:right">{{vm.vari[0].PO_NUMBER}}</label>
                 </div>
@@ -133,12 +141,6 @@
                 </div>
                 <div class="col-sm-5">
                     <label for="planningStatus" style="float:right">{{vm.vari[0].PLANNING_STATUS}}</label>
-                </div>
-                <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="planningStatus" ng-model="vm.poLineService.currentPOLine.planningStatus">
-                </div>
-                <div class="col-sm-5">
-                    <label for="planningStatus" style="float:right">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
                 </div>
                 <div class="col-sm-7">
                     <label>

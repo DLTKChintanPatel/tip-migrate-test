@@ -19,11 +19,9 @@ class ItemMasterControlFormController extends ComponentController {
     }
 
     clearData() {
-        // parentScope = {};
         itemMasterHoldData = {};
         this.itemMasterHoldData = {};
         this.holdComments = '';
-        // this.itemHoldAttachSettings = {};
         this.itemHoldAttachSettings.businessUnit = "";
         this.itemHoldAttachSettings.attachmentGrp = 0;
     }
@@ -32,7 +30,7 @@ class ItemMasterControlFormController extends ComponentController {
         if (Object.keys(itemMasterHoldData).length == 0) {
             return true;
         } else {
-            $log.info("getDisabled");
+            // $log.info("getDisabled");
             if (Object.keys(this.itemMasterHoldData).length == 0) {
                 this.updateViews();
             }
@@ -50,7 +48,6 @@ class ItemMasterControlFormController extends ComponentController {
 
     btnYesClick() {
         angular.element("#itemMasterControlModal").modal("show");
-//        this.clearData();
     }
 
     updateViews() {
@@ -162,27 +159,26 @@ export function checkItemMasterControl(pageScope, partNumber, holdCheckEnum){
         partNumber: partNumber
     }
 
-    pageScope.dataService.getItemMasterHold(params).then(data =>{
+    return pageScope.dataService.getItemMasterHold(params).then(data =>{
+        result = false;
         if(data.data.message){
             // angular.element('#programQuery').modal('hide');
             pageScope.warningMessage = data.data.message;
             angular.element('#warningMessage').modal('show');
-            return false;
+            return result;
         }
         else{
             itemMasterHoldData = data.data.gItemMasterHold;
-            // itemMasterHoldData.dateModified = pageScope.dateToFrmtDate(itemMasterHoldData.dateModified);
-            // itemMasterHoldData.dateHeld =  pageScope.dateToFrmtDate(itemMasterHoldData.dateHeld);
-            // itemMasterHoldData.dateReleased = pageScope.dateToFrmtDate(itemMasterHoldData.dateReleased);
 
             if (itemMasterHoldData.partIsOnHold == 'T' && holdCheckEnum != null) {
                 isHoldError = isHoldCheckError(holdCheckEnum);
                 angular.element("#showControlMessage").modal("show");
-                return isHoldError;
             } else {
                 angular.element("#itemMasterControlModal").modal("show");
-                return true;
+                isHoldError = true;
             }
+            result = isHoldError;
+            return result;
         }
     });
 
