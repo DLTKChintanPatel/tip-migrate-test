@@ -255,7 +255,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "SN_TRANS_CURR.TRACE_CODE, \n" );
         sb.append( "G_ITEM_MASTER.PART_IS_ON_HOLD, \n" );
         sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
-        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
+        sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_REV \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
@@ -367,6 +369,12 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartDesc( (String) item[38] );
             if ( item[39] != null ) {
                 dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[39] ).longValue() );
+            }
+            if ( item[40] != null ) {
+                dto.setTemplateRoutingSeqIdUsed(( (BigDecimal) item[40] ).longValue() );
+            }
+            if ( item[41] != null ) {
+                dto.setRouteRev(( (BigDecimal) item[41] ).longValue() );
             }
 
             response.add( dto );
