@@ -57,5 +57,16 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     public void setSubStepOrder(Long subStepOrder) {
         this.subStepOrder = subStepOrder;
     }
+    
+     public boolean validate() throws Exception {
+        boolean result;
+        if (this.getOperationCode() == null && this.getBusinessUnit() == null && this.getPartNumber() == null && this.getStepOrder() == null && this.getSubStepOrder() == null && this.getWorkOrder() == null) {
+            String message = "Query request expects a value for the following : \nReceived the values :\nConditions : ";
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 
 }

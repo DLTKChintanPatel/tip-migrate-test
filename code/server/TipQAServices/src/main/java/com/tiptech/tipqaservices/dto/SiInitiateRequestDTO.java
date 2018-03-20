@@ -10,7 +10,7 @@ package com.tiptech.tipqaservices.dto;
  * @author Anand
  */
 public class SiInitiateRequestDTO {
-    
+
     private Long risn;
     private String businessUnit;
     private String masterBusinessUnit;
@@ -50,7 +50,7 @@ public class SiInitiateRequestDTO {
     public void setInspectionType(String inspectionType) {
         this.inspectionType = inspectionType;
     }
-    
+
     public Integer getSubStepOrder() {
         return subStepOrder;
     }
@@ -66,7 +66,7 @@ public class SiInitiateRequestDTO {
     public void setStepOrder(Integer stepOrder) {
         this.stepOrder = stepOrder;
     }
-     
+
     public Integer getLotQty() {
         return lotQty;
     }
@@ -74,7 +74,7 @@ public class SiInitiateRequestDTO {
     public void setLotQty(Integer lotQty) {
         this.lotQty = lotQty;
     }
-    
+
     public String[] getSerials() {
         return serials;
     }
@@ -82,7 +82,7 @@ public class SiInitiateRequestDTO {
     public void setSerials(String[] serials) {
         this.serials = serials;
     }
-   
+
     public String getBeginningSn() {
         return beginningSn;
     }
@@ -106,7 +106,7 @@ public class SiInitiateRequestDTO {
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
-    
+
     public String getInspStatus() {
         return inspStatus;
     }
@@ -114,7 +114,7 @@ public class SiInitiateRequestDTO {
     public void setInspStatus(String inspStatus) {
         this.inspStatus = inspStatus;
     }
-    
+
     public Long getRisn() {
         return risn;
     }
@@ -122,6 +122,7 @@ public class SiInitiateRequestDTO {
     public void setRisn(Long risn) {
         this.risn = risn;
     }
+
     public String getIsCriteriaCert() {
         return isCriteriaCert;
     }
@@ -130,7 +131,6 @@ public class SiInitiateRequestDTO {
         this.isCriteriaCert = isCriteriaCert;
     }
 
-    
     public String getPartRevision() {
         return partRevision;
     }
@@ -171,7 +171,6 @@ public class SiInitiateRequestDTO {
         this.poLine = poLine;
     }
 
-    
     public String getPartNumber() {
         return partNumber;
     }
@@ -179,7 +178,7 @@ public class SiInitiateRequestDTO {
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
     }
-    
+
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -218,5 +217,16 @@ public class SiInitiateRequestDTO {
 
     public void setReinspect(String reinspect) {
         this.reinspect = reinspect;
+    }
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "SI Initiate request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

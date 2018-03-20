@@ -2,7 +2,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
-public class StandardDispRequestDTO extends BaseDTO{
+public class StandardDispRequestDTO extends BaseDTO {
 
     private String businessUnit;
     private String masterBusinessUnit;
@@ -23,7 +23,7 @@ public class StandardDispRequestDTO extends BaseDTO{
 
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
-    }    
+    }
 
     public boolean isUseNcFactoryRelationship() {
         return useNcFactoryRelationship;
@@ -32,12 +32,24 @@ public class StandardDispRequestDTO extends BaseDTO{
     public void setUseNcFactoryRelationship(boolean useNcFactoryRelationship) {
         this.useNcFactoryRelationship = useNcFactoryRelationship;
     }
-    
+
     public String getFactoryCode() {
         return factoryCode;
     }
 
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
+    }
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Standard Disposition request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

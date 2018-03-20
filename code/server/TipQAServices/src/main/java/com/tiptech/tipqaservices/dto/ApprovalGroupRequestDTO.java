@@ -9,7 +9,8 @@ package com.tiptech.tipqaservices.dto;
  *
  * @author Dhaivat
  */
-public class ApprovalGroupRequestDTO extends NcBaseDTO{
+public class ApprovalGroupRequestDTO extends NcBaseDTO {
+
     private String approvalGroup;
 
     public String getApprovalGroup() {
@@ -19,6 +20,18 @@ public class ApprovalGroupRequestDTO extends NcBaseDTO{
     public void setApprovalGroup(String approvalGroup) {
         this.approvalGroup = approvalGroup;
     }
-    
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getApprovalGroup() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nApproval Group : " + getApprovalGroup();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

@@ -47,5 +47,20 @@ public class AssetUsageIpSnRequestDTO extends WorkOrderOperationRequestDTO {
     public void setInspStatus(String inspStatus) {
         this.inspStatus = inspStatus;
     }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getWorkOrder() == null || this.getOperationCode() == null || this.getStepOrder() == null || this.getSubStepOrder() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nStock : " + getWorkOrder()
+                    + ":\nStock : " + getOperationCode()
+                    + ":\nStock : " + getStepOrder()
+                    + ":\nStock : " + getSubStepOrder();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 
 }

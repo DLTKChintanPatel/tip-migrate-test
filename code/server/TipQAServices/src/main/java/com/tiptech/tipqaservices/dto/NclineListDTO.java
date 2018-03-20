@@ -8,12 +8,14 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import java.util.List;
+import static java.util.Objects.isNull;
 
 /**
  *
  * @author Dhaivat
  */
-public class NclineListDTO extends NcBaseDTO{
+public class NclineListDTO extends NcBaseDTO {
+
     private List<Ncline> ncLineList;
     private List<NcSerialCreateDTO> serialCreate;
 
@@ -32,6 +34,19 @@ public class NclineListDTO extends NcBaseDTO{
     public void setSerialCreate(List<NcSerialCreateDTO> serialCreate) {
         this.serialCreate = serialCreate;
     }
-    
-    
+
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getNcsn() == 0 || isNull(this.getNcsn()) || this.getNcLineList() == null) {
+            String message = "NC Line List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nNcsn : " + getNcsn()
+                    + ":\nNc Line List : " + getNcLineList();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

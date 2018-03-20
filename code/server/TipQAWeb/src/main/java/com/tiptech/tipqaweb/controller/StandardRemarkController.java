@@ -21,16 +21,17 @@ public class StandardRemarkController {
     StandardRemarkService standardRemarkService;
     
     @RequestMapping(value = "/getStandardRemarks", method = RequestMethod.PUT)
-    public StandardRemarkResponseDTO findPersonOrApprGrp(@RequestBody StandardRemarkRequestDTO request){
-        try{
-            StandardRemarkResponseDTO response = standardRemarkService.getStandardRemarks(request);
-            return response;
+    public StandardRemarkResponseDTO findPersonOrApprGrp(@RequestBody StandardRemarkRequestDTO request) {
+        StandardRemarkResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = standardRemarkService.getStandardRemarks(request);
+            }
         } catch (Exception e) {
-            System.out.println(request.toString());
             logger.error(e.getMessage(), e);
-            StandardRemarkResponseDTO response = new StandardRemarkResponseDTO();
-            response.setMessage("Service failed due to unexpected exception.");
-            return response;
+            response = new StandardRemarkResponseDTO();
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 }

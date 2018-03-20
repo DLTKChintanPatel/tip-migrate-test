@@ -48,8 +48,9 @@ public class QueryRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getConditions() == null) {//if (this.getBusinessUnit() == null) {
-            String message = "Query request expects a value for the following : \nReceived the values :\nConditions : " + getConditions();
+        if (this.getConditions() == null || this.getQueryType() == null) {//if (this.getBusinessUnit() == null) {
+            String message = "Query request expects a value for the following : \nReceived the values :\nConditions : " + getConditions()
+                    + ":\nQuery Type : " + getQueryType();
             throw new IllegalArgumentException(message);
         } 
         result = true;

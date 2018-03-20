@@ -93,5 +93,17 @@
     <property name="GItemMasterHoldPk" type="java.lang.Long">
       <column name="G_ITEM_MASTER_HOLD_PK" precision="10" scale="0"/>
     </property>
+    <property name="holdCompleteSfeOperation" type="string">
+      <column length="1" name="HOLD_COMPLETE_SFE_OPERATION" not-null="true"/>
+    </property>
+    <property name="holdBeginInspect" type="string">
+      <column length="1" name="HOLD_BEGIN_INSPECT" not-null="true"/>
+    </property>
+    <property name="holdBeginRiInspect" type="string">
+      <column length="1" name="HOLD_BEGIN_RI_INSPECT" not-null="true"/>
+    </property>
+    <property name="holdBeginSfeOperation" type="string">
+      <column length="1" name="HOLD_BEGIN_SFE_OPERATION" not-null="true"/>
+    </property>    
   </class>
 </hibernate-mapping>

@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
+import java.util.HashSet;
 import java.util.List;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
@@ -236,6 +237,7 @@ public class AttachmentControllerTest {
         try {
             //Arrange
             AttachmentRequestDTO req = new AttachmentRequestDTO();
+            
             AttachmentController instance = new AttachmentController();
             //Act
             List<AttachmentResponseDTO> result = instance.getAttachmentList(req);
