@@ -349,7 +349,7 @@ class AuditProcessController extends ComponentController {
         this.setHeaderInfo(header, this.Scope);
         this.domain.isFromUIConfiguration = false;
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.$state.go('app.auditprocess.auditidentification', newAuditParams, { reload: true });
+        this.$state.go('app.auditprocess.auditidentification', newAuditParams);
         // this.$state.go('app.auditprocess.auditidentification', newAuditParams);
 
     }
