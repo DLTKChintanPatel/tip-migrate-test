@@ -3,7 +3,6 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.PartChangeRequestDTO;
@@ -27,74 +26,83 @@ import org.springframework.web.bind.annotation.RestController;
 public class PartReplacementController {
 
     final static Logger logger = LogManager.getLogger(PartReplacementController.class);
-    
+
     @Autowired
     PartReplacementService partReplacementService;
-    
+
     @RequestMapping(value = "/partReplacement/getSNParameter", method = RequestMethod.PUT)
     public PartReplacementSnParameterResponseDTO validateSnPrameter(@RequestBody PartReplacementSnParameterRequestDTO requestDTO) throws Exception {
         PartReplacementSnParameterResponseDTO responseDTO = null;
         try {
-            responseDTO = partReplacementService.getSNParameter(requestDTO);
+            if (requestDTO != null && requestDTO.validate()) {
+                responseDTO = partReplacementService.getSNParameter(requestDTO);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new PartReplacementSnParameterResponseDTO();
-            responseDTO.setMessage("Service failed due to unexpected exception.");
+            responseDTO.setMessage(e.getMessage());
         }
         return responseDTO;
     }
-    
-     @RequestMapping(value = "/partReplacement/getPartNumberBySn", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "/partReplacement/getPartNumberBySn", method = RequestMethod.PUT)
     public PartReplacementPartNumberResponseDTO validateUlSn(@RequestBody PartReplacementPartNumberRequestDTO requestDTO) throws Exception {
         PartReplacementPartNumberResponseDTO responseDTO = null;
         try {
-            responseDTO = partReplacementService.getSNParameter(requestDTO);
+            if (requestDTO != null && requestDTO.validate()) {
+                responseDTO = partReplacementService.getSNParameter(requestDTO);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new PartReplacementPartNumberResponseDTO();
-            responseDTO.setMessage("Service failed due to unexpected exception.");
+            responseDTO.setMessage(e.getMessage());
         }
         return responseDTO;
     }
-    
+
     @RequestMapping(value = "/partReplacement/getllPartNumberByllSn", method = RequestMethod.PUT)
     public PartReplacementPartNumberResponseDTO validateLlSn(@RequestBody PartReplacementPartNumberRequestDTO requestDTO) throws Exception {
         PartReplacementPartNumberResponseDTO responseDTO = null;
         try {
-            responseDTO = partReplacementService.getLlSNParameter(requestDTO);
+            if (requestDTO != null && requestDTO.validate()) {
+                responseDTO = partReplacementService.getLlSNParameter(requestDTO);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new PartReplacementPartNumberResponseDTO();
-            responseDTO.setMessage("Service failed due to unexpected exception.");
+            responseDTO.setMessage(e.getMessage());
         }
         return responseDTO;
     }
-    
+
     @RequestMapping(value = "/partReplacement/getRrecordToChangePart", method = RequestMethod.PUT)
     public PartChangeResponseDTO getRecord(@RequestBody PartChangeRequestDTO requestDTO) throws Exception {
         PartChangeResponseDTO responseDTO = null;
         try {
-            responseDTO = partReplacementService.getRecordsToChangePart(requestDTO);
+            if (requestDTO != null && requestDTO.validate()) {
+                responseDTO = partReplacementService.getRecordsToChangePart(requestDTO);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new PartChangeResponseDTO();
-            responseDTO.setMessage("Service failed due to unexpected exception.");
+            responseDTO.setMessage(e.getMessage());
         }
         return responseDTO;
     }
-    
+
     @RequestMapping(value = "/partReplacement/updateRrecordToChangePart", method = RequestMethod.PUT)
     public UpdatePartChangeResponseDTO updateRecord(@RequestBody UpdatePartChangeRequestDTO requestDTO) throws Exception {
         UpdatePartChangeResponseDTO responseDTO = null;
         try {
-            responseDTO = partReplacementService.updateRecordsToChangePart(requestDTO);
+            if (requestDTO != null && requestDTO.validate()) {
+                responseDTO = partReplacementService.updateRecordsToChangePart(requestDTO);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new UpdatePartChangeResponseDTO();
-            responseDTO.setMessage("Service failed due to unexpected exception.");
+            responseDTO.setMessage(e.getMessage());
         }
         return responseDTO;
     }
-    
-    
+
 }

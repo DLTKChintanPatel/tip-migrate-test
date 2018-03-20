@@ -12,6 +12,7 @@ import java.math.BigDecimal;
  * @author lgh
  */
 public class NcSerialCreateDTO {
+
     private long ncsn;
     private String ncLetter;
     private String businessUnit;
@@ -20,7 +21,7 @@ public class NcSerialCreateDTO {
     private String serialNumber;
     private long lineNumber;
     private String lotCode;
-	
+
     public long getNcsn() {
         return ncsn;
     }
@@ -76,13 +77,24 @@ public class NcSerialCreateDTO {
     public void setLineNumber(long lineNumber) {
         this.lineNumber = lineNumber;
     }
-    
-     public String getLotCode() {
+
+    public String getLotCode() {
         return lotCode;
     }
 
     public void setLotCode(String lotCode) {
         this.lotCode = lotCode;
     }
-       
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "NC Serial Create request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

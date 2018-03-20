@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author Dhaivat
@@ -12,9 +14,9 @@ package com.tiptech.tipqaservices.dto;
 public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private String nextState;
     private String currentState;
-    private Boolean isCreateApprovalGroup;
+    private boolean isCreateApprovalGroup;
     private String locateCode;
-    private Boolean enableApprovalByLocateCode;
+    private boolean enableApprovalByLocateCode;
     private String groupId;
     private String NA;
     private Long asmntOrder;
@@ -41,24 +43,24 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
         this.currentState = currentState;
     }
 
-    public Boolean getIsCreateApprovalGroup() {
+    public boolean isIsCreateApprovalGroup() {
         return isCreateApprovalGroup;
     }
 
-    public void setIsCreateApprovalGroup(Boolean isCreateApprovalGroup) {
+    public void setIsCreateApprovalGroup(boolean isCreateApprovalGroup) {
         this.isCreateApprovalGroup = isCreateApprovalGroup;
+    }
+
+    public boolean isEnableApprovalByLocateCode() {
+        return enableApprovalByLocateCode;
+    }
+
+    public void setEnableApprovalByLocateCode(boolean enableApprovalByLocateCode) {
+        this.enableApprovalByLocateCode = enableApprovalByLocateCode;
     }
 
     public String getLocateCode() {
         return locateCode;
-    }
-
-    public void setLocateCode(String locateCode) {
-        this.locateCode = locateCode;
-    }
-
-    public Boolean getEnableApprovalByLocateCode() {
-        return enableApprovalByLocateCode;
     }
 
     public void setEnableApprovalByLocateCode(Boolean enableApprovalByLocateCode) {
@@ -135,6 +137,20 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
 
     public String getMarkNoNaAppr() {
         return markNoNaAppr;
+    }
+    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null || this.getNcsn() == 0 || isNull(this.getNcsn())) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
+                    + ":\nLogin ID : " + getLoginId()
+                    + ":\nNC SN : " + getNcsn();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
    
 }

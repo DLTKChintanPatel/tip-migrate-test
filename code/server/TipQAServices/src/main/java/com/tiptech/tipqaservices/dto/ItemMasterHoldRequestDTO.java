@@ -21,6 +21,10 @@ public class ItemMasterHoldRequestDTO extends UserLoginResponseDTO{
     public void setHoldCheck(ItemMasterHoldCheck holdCheck) {
         this.holdCheck = holdCheck;
     }
+
+    public void setHoldCheck(int value) {
+        this.holdCheck = ItemMasterHoldCheck.forValue(value);
+    }
     
     @Override
     public String toString(){

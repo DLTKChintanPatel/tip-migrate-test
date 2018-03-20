@@ -8,12 +8,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -24,10 +24,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.CriteriaQuery;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,8 +44,14 @@ public class ShopFloorDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<SFEWorkOrderDTO> getWorkOrderList ( List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+    @Autowired
+    private ProjectAccess projectAccess;
+
+    public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
+
+        String busUnit = businessUnitList.get( 0 );
+        String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
         sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
@@ -108,6 +111,10 @@ public class ShopFloorDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            sb.append( projectsql );
+            sb.append( " \n" );
+        }
         for ( String crit : qOptions.getCriteria() ) {
             sb.append( crit );
             sb.append( "\n" );
@@ -123,6 +130,10 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameterList( "buList", businessUnitList );
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
+        }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            query.setParameter( "loginId", loginId );
+            query.setParameter( "businessUnit", busUnit );
         }
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
@@ -198,8 +209,11 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SFETraceableItemDTO> getTraceableItemList ( List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
+    public List<SFETraceableItemDTO> getTraceableItemList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions ) {
         List<SFETraceableItemDTO> response = new ArrayList<>();
+
+        String busUnit = businessUnitList.get( 0 );
+        String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
         sb.append( "SELECT SN_TRANS_CURR.WORK_ORDER, \n" );
@@ -256,6 +270,10 @@ public class ShopFloorDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            sb.append( projectsql );
+            sb.append( " \n" );
+        }
         for ( String crit : qOptions.getCriteria() ) {
             sb.append( crit );
             sb.append( "\n" );
@@ -271,6 +289,10 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameterList( "buList", businessUnitList );
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
+        }
+        if ( StringUtils.isNotEmpty( projectsql ) ) {
+            query.setParameter( "loginId", loginId );
+            query.setParameter( "businessUnit", busUnit );
         }
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
@@ -448,8 +470,8 @@ public class ShopFloorDAO extends BaseDAO {
 
         return response;
     }
-    
-    public List<SFEWorkOrderDTO> findWorkOrderList ( String bu, List<String> criteria, List<String> joins, Map<String, Date> dates ) {
+
+    public List<SFEWorkOrderDTO> findWorkOrderList ( String bu, String customer, List<String> criteria, List<String> joins, Map<String, Date> dates ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
@@ -486,6 +508,9 @@ public class ShopFloorDAO extends BaseDAO {
         }
         sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n" );
+        if ( StringUtils.isNotEmpty( customer ) ) {
+            sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
+        }
         for ( String line : criteria ) {
             sb.append( "AND " );
             sb.append( line );
@@ -500,6 +525,9 @@ public class ShopFloorDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sb.toString() );
 
         query.setParameter( "businessUnit", bu );
+        if ( StringUtils.isNotEmpty( customer ) ) {
+            query.setParameter( "customerId", customer );
+        }
         for ( String key : dates.keySet() ) {
             query.setParameter( key, dates.get( key ) );
         }
@@ -532,9 +560,9 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setWorkSupervisor( (String) item[17] );
             dto.setRouteType( (String) item[18] );
             dto.setRouteReleased( (String) item[19] );
-            dto.setAcctClassCode( (String)item[20]);
+            dto.setAcctClassCode( (String) item[20] );
             if ( item[21] != null ) {
-                dto.setTemplateRoutingSeqIdUsed(( (BigDecimal) item[21] ).longValue() );
+                dto.setTemplateRoutingSeqIdUsed( ( (BigDecimal) item[21] ).longValue() );
             }
 
             response.add( dto );
@@ -542,30 +570,88 @@ public class ShopFloorDAO extends BaseDAO {
 
         return response;
     }
-    
-    public GWorkOrderOperationSteps getOperationSteps(long mtsn, String businessUnit){
+
+    public List<SFEOperationDTO> findOperationList ( List<String> buList, List<String> criteria ) {
+        List<SFEOperationDTO> response = new ArrayList<>();
+
+        StringBuilder sb = new StringBuilder( 4092 );
+
+        sb.append( "SELECT G_OPERATION.OPERATION_CODE, \n" );
+        sb.append( "G_OPERATION.OPERATION_DESC, \n" );
+        sb.append( "G_OPERATION.LAUNCH_EXTERNAL_TYPE, \n" );
+        sb.append( "G_OPERATION.REWORK_STEP, \n" );
+        sb.append( "G_OPERATION.OP_CONTROL_INSPECTION, \n" );
+        sb.append( "G_OPERATION.OP_CONTROL_MANUFACTURING, \n" );
+        sb.append( "G_OPERATION.OP_CONTROL_OSP, \n" );
+        sb.append( "G_OPERATION.APPLIES_TO_IP, \n" );
+        sb.append( "G_OPERATION.APPLIES_TO_ROUTING, \n" );
+        sb.append( "G_OPERATION.APPLIES_TO_SPC, \n" );
+        sb.append( "G_OPERATION.APPLIES_TO_NC, \n" );
+        sb.append( "G_OPERATION.USE_AS_DEVHIST_REC \n" );
+        sb.append( "FROM G_OPERATION \n" );
+        sb.append( "WHERE G_OPERATION.R_STATUS = 'A' \n" );
+        sb.append( "AND G_OPERATION.BUSINESS_UNIT IN (:bulist) \n" );
+        for ( String line : criteria ) {
+            sb.append( "AND " );
+            sb.append( line );
+            sb.append( " \n" );
+        }
+        sb.append( "ORDER BY G_OPERATION.OPERATION_ORDER, G_OPERATION.OPERATION_CODE \n" );
+
+        logger.debug( sb.toString() );
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
-        cr.add(Restrictions.eq("stepSn", mtsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        Object  temp = cr.uniqueResult();
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameterList( "bulist", buList );
+
+        List<Object[]> qlist = query.list();
+
+        for ( Object item[] : qlist ) {
+            SFEOperationDTO dto = new SFEOperationDTO();
+            dto.setOperationCode( (String) item[0] );
+            dto.setOperationDesc( (String) item[1] );
+            dto.setLaunchExternalType( (String) item[2] );
+            dto.setReworkStep( (String) item[3] );
+            dto.setOpControlInspection( (String) item[4] );
+            dto.setOpControlManufacturing( (String) item[5] );
+            dto.setOpControlOsp( (String) item[6] );
+            dto.setAppliesToIp( (String) item[7] );
+            dto.setAppliesToRouting( (String) item[8] );
+            dto.setAppliesToSpc( (String) item[9] );
+            dto.setAppliesToNc( (String) item[10] );
+            dto.setUseAsDevhistRec( (String) item[11] );
+
+            response.add( dto );
+        }
+
+        return response;
+    }
+
+    public GWorkOrderOperationSteps getOperationSteps ( long mtsn, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GWorkOrderOperationSteps.class );
+        cr.add( Restrictions.eq( "stepSn", mtsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        Object temp = cr.uniqueResult();
         GWorkOrderOperationSteps sfeOperationSteps = (GWorkOrderOperationSteps) temp;
         return sfeOperationSteps;
     }
-    
-    public void updateOperationStepsStepSN(Long stepSn, Long stepOrderSn, String businessUnit){
-         StringBuilder sql = new StringBuilder(512);
-        sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS \n"
+
+    public void updateOperationStepsStepSN ( Long stepSn, Long stepOrderSn, String businessUnit ) {
+        StringBuilder sql = new StringBuilder( 512 );
+        sql.append( "UPDATE G_WORK_ORDER_OPERATION_STEPS \n"
                 + " SET STEP_ORDER_MTSN = :orderSn \n"
-                + " WHERE STEP_SN = :stepSn AND BUSINESS_UNIT = :businessUnit");
-        
+                + " WHERE STEP_SN = :stepSn AND BUSINESS_UNIT = :businessUnit" );
+
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("orderSn", stepOrderSn);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("stepSn", stepSn);
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.setParameter( "orderSn", stepOrderSn );
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "stepSn", stepSn );
         query.executeUpdate();
-        
+
     }
-    
+
 }

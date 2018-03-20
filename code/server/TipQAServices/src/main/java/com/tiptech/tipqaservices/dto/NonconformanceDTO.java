@@ -29,10 +29,11 @@ import java.util.List;
  * @author lgh
  */
 public class NonconformanceDTO extends BaseNonconformanceDTO {
+
     private List<TraceableElementDTO> serialMaster;
     private List<NcLineDTO> ncline;
     private List<NcSerialCreateDTO> serialCreate;
-    private NcType ncTypeObject; 
+    private NcType ncTypeObject;
     private NcPwadmin ncPwadminObject;
     private Nonconform ncRecord;
     private List<GProcessCodes> processCodes;
@@ -122,7 +123,6 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
         this.nclinesD = nclinesD;
     }
 
-
     public List<NclineC> getNclinesCaCo() {
         return nclinesCaCo;
     }
@@ -130,7 +130,7 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     public void setNclinesCaCo(List<NclineC> nclinesCaCo) {
         this.nclinesCaCo = nclinesCaCo;
     }
-    
+
     public List<NcTaskPlan> getNcTaskPlan() {
         return ncTaskPlan;
     }
@@ -174,8 +174,6 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     public void setNclines(List<Ncline> nclines) {
         this.nclines = nclines;
     }
-    
-    
 
     public void setNcPreDispCodes(List<GDispCodes> ncPreDispCodes) {
         this.ncPreDispCodes = ncPreDispCodes;
@@ -212,16 +210,22 @@ public class NonconformanceDTO extends BaseNonconformanceDTO {
     public void setRecordAlreadyLocked(boolean recordAlreadyLocked) {
         this.recordAlreadyLocked = recordAlreadyLocked;
     }
-    
-    
 
-    
-    
-    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Nonconformance request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
     @Override
     public String toString() {
         return super.toString(); //To change body of generated methods, choose Tools | Templates.
     }
-    
-    
+
 }

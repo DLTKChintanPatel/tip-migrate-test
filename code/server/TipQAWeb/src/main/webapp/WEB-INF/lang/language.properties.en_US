@@ -1675,6 +1675,7 @@ FIND_LOCATION_CODE = Find Location Code
 FIND_PO_NUMBER = Find PO Number
 FIND_Project_CODE = Find Project
 FIND_WORK_ORDER = Find Work Order
+FIND_OPERATION = Find Operation
 
 #Dashboard
 DASHBOARD = Dashboard
@@ -1823,6 +1824,12 @@ REJECTION_DOC = Rejection Document
 MFG_COMPLETE = Mfg Complete
 SCRAP_QTY = Scrap Qty
 ROUTE_SEQ_ID = Routing Sequence ID
+OPERATION_NOTES_MODIFIED = The Operation Notes have been modified. Do you want to save?
+PRIMARY = Primary
+STANDARD = Standard
+OTHER = Other
+SIMPLE_PF_INSPECT = Simple Pass/Fail Inspection
+NORMAL_MANUFACTURING = Normal Manufacturing
 
 #SFE Work Order Status
 
@@ -1881,8 +1888,36 @@ CLOCK_ON = Clock On
 CLOCK_OFF = Clock Off
 TIME_LABOR_COLLECTION = Time(Labor) Collection
 BEGIN_CHARGING_TIME_TO_THIS_OPERATION = Begin charging time (labor) to this  operation
-SETUP = Setop
+SETUP = Setup
 REGULAR = Regular
-REWORK = ReworkPART_ON_HOLD = Part On Hold
-OP_PART_HOLD_PREVENT = Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
-USE_PART_HOLD_WARNING = The Part Number (%1) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details? 
+REWORK = Rework
+APPLIES_TO_IP = Applies to IP
+APPLIES_TO_SN = Applies to SN
+APPLIES_TO_SPC = Applies to SPC
+APPLIES_TO_NC = Applies to NC Identification
+USE_AS_HIST_FOR_IPSN = Use as Device History Record for IP and SN
+
+# Item Master Control (Hold)
+ITEM_MASTER_CONTROL = Item Master Control
+PART_ON_HOLD = [Part On Hold]
+HOLD_OP_PART_PREVENT = Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
+HOLD_USE_PART_WARNING = The Part Number (%1%) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details?
+HOLD_IS_ACTIVE = Hold is Active
+HOLD_CLOSING_WO = Prevent Closing an Existing Work Order associated to a Held Part
+HOLD_SN_ASSIGN = Prevent Assigning Serial Numbers to a Work Order associated to a Held Part
+HOLD_COMPLETE_CONFIG = Prevent Completing a Traceable Configuration associated to a Held Part
+HOLD_DEVICE_APPROVAL = Prevent Device Approval on a Traceable Configuration associated to a Held Part
+HOLD_CONFIG_LOWER = Prevent adding a lower level Part to a Traceable Configuration if it is a Held Part
+HOLD_INTERNAL_SN = Prevent Internal / Customer Serial Number relations for a Held Part
+HOLD_SCAN_STOCK = Prevent Scanning Serial Numbers to Stock for a Held Part
+HOLD_TEST_INSPECT = Prevent Test / Inspections for a Held Part
+HOLD_COMPLETE_INSPECT = Prevent Completing IP Inspections for a Held Part
+HOLD_RI_INSPECT = Prevent Completing Receiving Inspections for a Held Part
+HOLD_COMPLETE_SFE_OPERATION = Prevent Completing SFE Operations for a Held Part
+HOLD_BEGIN_INSPECT = Prevent Initiating IP Inspections for a Held Part
+HOLD_BEGIN_RI_INSPECT = Prevent Initiating RI Inspections for a Held Part
+HOLD_BEGIN_SFE_OPERATION = Prevent Initiating SFE Operations for a Held Part
+HOLD_REASON = Reason for Hold
+HELD_BY = Held By
+DATE_HELD = Date Held
+RELEASED_BY = Released By

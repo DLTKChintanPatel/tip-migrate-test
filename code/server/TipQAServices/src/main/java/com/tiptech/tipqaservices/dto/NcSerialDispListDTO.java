@@ -22,5 +22,16 @@ public class NcSerialDispListDTO {
     public void setNcSerialDispList(List<NcSerialDisp> ncSerialDispList) {
         this.ncSerialDispList = ncSerialDispList;
     }
+    
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getNcSerialDispList()== null) {
+            String message = "Nc Serial Disp List request expects a value for the following : \nReceived the values :\nNc Serial Disp List : " + getNcSerialDispList();
+            throw new IllegalArgumentException(message);
+        } 
+        result = true;
+        
+        return result;
+    }
 
 }

@@ -13,6 +13,7 @@ import java.util.Map;
  * @author lgh
  */
 public class NcTypeRequestDTO extends BaseDTO {
+
     private String typeCode;
     private String defectLocation;
     private Long typeRev;
@@ -22,7 +23,6 @@ public class NcTypeRequestDTO extends BaseDTO {
     private Map allowDenyMap;
     private String useDefToTypRel;
     private String useDefectLocRel;
-
 
     public String getTypeCode() {
         return typeCode;
@@ -55,7 +55,7 @@ public class NcTypeRequestDTO extends BaseDTO {
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
-    
+
     public Long getNcQty() {
         return ncQty;
     }
@@ -70,7 +70,7 @@ public class NcTypeRequestDTO extends BaseDTO {
 
     public void setAllowDenyMap(Map allowDenyMap) {
         this.allowDenyMap = allowDenyMap;
-    } 
+    }
 
     public String getUseDefToTypRel() {
         return useDefToTypRel;
@@ -96,5 +96,15 @@ public class NcTypeRequestDTO extends BaseDTO {
         this.defectLocation = defectLocation;
     }
 
-    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
 }

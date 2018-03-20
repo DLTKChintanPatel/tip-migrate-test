@@ -5,12 +5,9 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -22,18 +19,12 @@ public class SFEFindWorkOrderRequestDTO {
     private String partNumber;
     private String serialnum;
     private String partRevision;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
-    private Date adddate;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
-    private Date jobdate;
+    private List<String> adddate;
+    private List<String> jobdate;
     private String project;
     private String contract;
     private String priority;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
-    private Date schCompleteDate;
+    private List<String> schCompleteDate;
     private String workOrderType;
     private String acctClassCode;
     private BigDecimal orderQty;
@@ -84,19 +75,19 @@ public class SFEFindWorkOrderRequestDTO {
         this.partRevision = partRevision;
     }
 
-    public Date getAdddate () {
+    public List<String> getAdddate () {
         return adddate;
     }
 
-    public void setAdddate ( Date adddate ) {
+    public void setAdddate ( List<String> adddate ) {
         this.adddate = adddate;
     }
 
-    public Date getJobdate () {
+    public List<String> getJobdate () {
         return jobdate;
     }
 
-    public void setJobdate ( Date jobdate ) {
+    public void setJobdate ( List<String> jobdate ) {
         this.jobdate = jobdate;
     }
 
@@ -124,11 +115,11 @@ public class SFEFindWorkOrderRequestDTO {
         this.priority = priority;
     }
 
-    public Date getSchCompleteDate () {
+    public List<String> getSchCompleteDate () {
         return schCompleteDate;
     }
 
-    public void setSchCompleteDate ( Date schCompleteDate ) {
+    public void setSchCompleteDate ( List<String> schCompleteDate ) {
         this.schCompleteDate = schCompleteDate;
     }
 

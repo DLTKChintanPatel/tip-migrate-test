@@ -10,6 +10,7 @@ package com.tiptech.tipqaservices.dto;
  * @author Dhaivat
  */
 public class UpdatePartChangeRequestDTO {
+
     private String ulSerialNumber;
     private String ulPartNumber;
     private String llSerialNumber;
@@ -82,7 +83,16 @@ public class UpdatePartChangeRequestDTO {
     public void setNewLLPartNumber(String newLLPartNumber) {
         this.newLLPartNumber = newLLPartNumber;
     }
-    
-    
-   
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Update Part Change request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

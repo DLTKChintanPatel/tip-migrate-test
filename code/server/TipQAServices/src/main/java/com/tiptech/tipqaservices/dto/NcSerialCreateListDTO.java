@@ -12,7 +12,8 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class NcSerialCreateListDTO{
+public class NcSerialCreateListDTO {
+
     private List<NcSerialCreateDTO> ncSerailCreateList;
     private String deleteLetter;
 
@@ -31,7 +32,16 @@ public class NcSerialCreateListDTO{
     public void setDeleteLetter(String deleteLetter) {
         this.deleteLetter = deleteLetter;
     }
-    
-    
-    
+
+    public boolean validate() throws Exception {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getNcSerailCreateList() == null) {
+            String message = "Nc Serial Create List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getNcSerailCreateList();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
+    }
+
 }

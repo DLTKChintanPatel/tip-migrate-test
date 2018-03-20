@@ -92,5 +92,17 @@
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
+    <property name="holdCompleteSfeOperation" type="string">
+      <column length="1" name="HOLD_COMPLETE_SFE_OPERATION" not-null="true"/>
+    </property>
+    <property name="holdBeginInspect" type="string">
+      <column length="1" name="HOLD_BEGIN_INSPECT" not-null="true"/>
+    </property>
+    <property name="holdBeginRiInspect" type="string">
+      <column length="1" name="HOLD_BEGIN_RI_INSPECT" not-null="true"/>
+    </property>
+    <property name="holdBeginSfeOperation" type="string">
+      <column length="1" name="HOLD_BEGIN_SFE_OPERATION" not-null="true"/>
+    </property>    
   </class>
 </hibernate-mapping>
