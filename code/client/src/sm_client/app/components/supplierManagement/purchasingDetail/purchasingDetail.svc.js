@@ -135,6 +135,7 @@ class PurchasingDetailService {
         this.newRouteCode = rowData.routeCode;
         this.newInspRequired = this.TFtoBoolean(rowData.inspRequired);
         this.currentPoActiveStatus = this.AStatusToBoolean(rowData.rStatus);
+        this.activeStatusToggle = (this.currentPoActiveStatus);
         $log.info('currentPOLine params', params);
         this.dataService.getPurchasingDetail(params).then(data => {
             let message = data.message;
@@ -677,8 +678,8 @@ class PurchasingDetailService {
                     this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.purchaseNotesMtsn;
                     this.currentPOLine.routeCode = this.newRouteCode;
                     this.currentPOLine.inspRequired = this.BooleanToTF(this.newInspRequired);
-                    this.currentPOLine.activeStatus = this.BooleanToAStatus(this.currentPoActiveStatus);
-                    this.currentPOLine.rStatus = this.BooleanToAStatus(this.currentPoActiveStatus);
+                    this.currentPOLine.activeStatus = this.BooleanToAStatus(this.activeStatusToggle);
+                    this.currentPOLine.rStatus = this.BooleanToAStatus(this.activeStatusToggle);
                     this.origPoLineNotes = this.currentPOLine.poLineNotes;
                 }
             });
