@@ -2380,7 +2380,7 @@ public class NonconformanceService {
                 break;
             case WA:
                 response = checkForApprovalGrp(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
-                if(response.getApprovalGroups() != null || req.getIsCreateApprovalGroup()){
+                if(response.getApprovalGroups() != null || req.isIsCreateApprovalGroup()){
                     nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, response.getApprovalGroups(), req);
                 }
                 break;
@@ -2558,10 +2558,10 @@ public class NonconformanceService {
         }
         List<NcApprovals> approvalGroups = null;
         if(!isNull(dispositionList) && !dispositionList.isEmpty()){
-            approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList, aNonconformance.getNcType(), dispositionList, req.getLocateCode(), req.getEnableApprovalByLocateCode());
+            approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList, aNonconformance.getNcType(), dispositionList, req.getLocateCode(), req.isEnableApprovalByLocateCode());
         }
 
-        if(ncTypeHistObj.getBypassStatusWa().equals("F") && (isNull(approvalGroups)|| approvalGroups.isEmpty()) && !req.getIsCreateApprovalGroup()){
+        if(ncTypeHistObj.getBypassStatusWa().equals("F") && (isNull(approvalGroups)|| approvalGroups.isEmpty()) && !req.isIsCreateApprovalGroup()){
               ncProcessToNextStatusResponseDTO.setIsCreateApprovalGroup(true);
         }else{
             ncProcessToNextStatusResponseDTO.setApprovalGroups(approvalGroups);
@@ -2600,7 +2600,7 @@ public class NonconformanceService {
                         if(approvalGroups.isEmpty()){
                             NcAppr ncAppr = new NcAppr();
                             ncAppr.setNcsn(req.getNcsn());
-                            if(req.getIsCreateApprovalGroup()){
+                            if(req.isIsCreateApprovalGroup()){
                                 ncAppr.setPresp(req.getGroupId());
                             }else{
                                 ncAppr.setPresp(aNonconformance.getNcInspector());
