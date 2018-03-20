@@ -1,114 +1,195 @@
 <!-- Item Master Control Form -->
 <div class="modal" id="itemMasterControlModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+    <!-- <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px; margin-left: 15%; margin-right: 15%;"> -->
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
         <div class="modal-content" ng-disabled="vm.getDisabled()">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.lang.ITEM_MASTER_CONTROL}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-11">
+                    <div class="col-sm-2">
+                        <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" class="form-control input-sm" size="20"  id="partNumber" readonly ng-model="vm.itemMasterHoldData.partNumber">
+                    </div>
+                    <div class="col-sm-4">
                         <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdWoClose">{{vm.lang.HOLD_CLOSING_WO}}</label>
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.activeHold == 'T'">{{vm.lang.HOLD_IS_ACTIVE}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-11">
-                        <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdSnAssign">{{vm.lang.HOLD_SN_ASSIGN}}</label>
+                    <div class="form-horizontal">
+                        <div class="col-sm-6">
+                            <div class="checkbox">
+                                <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdWoClose == 'T'">{{vm.lang.HOLD_CLOSING_WO}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="checkbox">
+                                <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdSnAssign == 'T'">{{vm.lang.HOLD_SN_ASSIGN}}</label>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-11">
-                        <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdCompleteConfig">{{vm.lang.HOLD_COMPLETE_CONFIG}}</label>
+                    <div class="form-horizontal">
+                        <div class="col-sm-6">
+                            <div class="checkbox">
+                                <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdCompleteConfig == 'T'">{{vm.lang.HOLD_COMPLETE_CONFIG}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="checkbox">
+                                <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdDeviceApproval == 'T'">{{vm.lang.HOLD_DEVICE_APPROVAL}}</label>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-11">
+                    <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdDeviceApproval">{{vm.lang.HOLD_DEVICE_APPROVAL}}</label>
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdConfigLower == 'T'">{{vm.lang.HOLD_CONFIG_LOWER}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdInternalSn == 'T'">{{vm.lang.HOLD_INTERNAL_SN}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-11">
+                    <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdConfigLower">{{vm.lang.HOLD_CONFIG_LOWER}}</label>
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdScanStock == 'T'">{{vm.lang.HOLD_SCAN_STOCK}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdTestInspect == 'T'">{{vm.lang.HOLD_TEST_INSPECT}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-11">
+                    <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdInternalSn">{{vm.lang.HOLD_INTERNAL_SN}}</label>
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdCompleteInspect == 'T'">{{vm.lang.HOLD_COMPLETE_INSPECT}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdRiInspect == 'T'">{{vm.lang.HOLD_RI_INSPECT}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-11">
+                    <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdScanStock">{{vm.lang.HOLD_SCAN_STOCK}}</label>
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdCompleteSfeOperation == 'T'">{{vm.lang.HOLD_COMPLETE_SFE_OPERATION}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdBeginInspect == 'T'">{{vm.lang.HOLD_BEGIN_INSPECT}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-11">
+                    <div class="col-sm-6">
                         <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdTestInspect">{{vm.lang.HOLD_TEST_INSPECT}}</label>
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdBeginRiInspect == 'T'">{{vm.lang.HOLD_BEGIN_RI_INSPECT}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdBeginSfeOperation == 'T'">{{vm.lang.HOLD_BEGIN_SFE_OPERATION}}</label>
                         </div>
                     </div>
                 </div>
+
                 <div class="row">
-                    <div class="col-sm-11">
-                        <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdCompleteInspect">{{vm.lang.HOLD_COMPLETE_INSPECT}}</label>
-                        </div>
+                    <div class="col-sm-2">
+                        <label for="revision">{{vm.lang.REVISION}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control input-sm" size="10" id="revision" readonly ng-model="vm.itemMasterHoldData.revision">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="whoModified">{{vm.lang.REVISED_BY}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control input-sm" size="10" id="whoModified" readonly ng-model="vm.itemMasterHoldData.whoModified">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="dateModified">{{vm.lang.DATE_REVISED}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control input-sm" size="10" id="dateModified" readonly ng-model="vm.itemMasterHoldData.dateModified">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label for="businessUnit">{{vm.lang.BUSINESS_UNIT}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control input-sm" size="10" id="businessUnit" readonly ng-model="vm.itemMasterHoldData.businessUnit">
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="whoHeld">{{vm.lang.HELD_BY}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control input-sm" size="10" id="whoHeld" readonly ng-model="vm.itemMasterHoldData.whoHeld">
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="dateHeld">{{vm.lang.DATE_HELD}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control input-sm" size="10" id="dateHeld" readonly ng-model="vm.itemMasterHoldData.dateHeld">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span></span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span></span>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="whoReleased">{{vm.lang.RELEASED_BY}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control input-sm" size="10" id="whoReleased" readonly ng-model="vm.itemMasterHoldData.whoReleased">
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="dateReleased">{{vm.lang.DATE_RELEASED}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" class="form-control input-sm" size="10" id="dateReleased" readonly ng-model="vm.itemMasterHoldData.dateReleased">
+                    </div>
+                </div>
+
+                <!-- Hold Comments -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label for="holdComments">{{vm.lang.HOLD_REASON}}</label>
+                        <textarea id="holdComments" class="form-control textarea-smaller" rows="4"  readonly ng-model="vm.holdComments"> </textarea>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-11">
-                        <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdRiInspect">{{vm.lang.HOLD_RI_INSPECT}}</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-11">
-                        <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdCompleteSfeOperation">{{vm.lang.HOLD_COMPLETE_SFE_OPERATION}}</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-11">
-                        <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdBeginInspect">{{vm.lang.HOLD_BEGIN_INSPECT}}</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-11">
-                        <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdBeginRiInspect">{{vm.lang.HOLD_BEGIN_RI_INSPECT}}</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-11">
-                        <div class="checkbox">
-                            <label><input type="checkbox" ng-disabled="true" ng-checked="vm.itemMasterHoldData.holdBeginSfeOperation">{{vm.lang.HOLD_BEGIN_SFE_OPERATION}}</label>
-                        </div>
+                    <div class="col-sm-12">
+                        <attachmentbar  settings="vm.itemHoldAttachSettings"></attachmentbar>
                     </div>
                 </div>
             </div>
+
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-11">
-                        <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.lang.OK}}</button>
+                        <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" ng-click="vm.btnOkClick()" ng-attr-title="{{vm.lang.OK}}">{{vm.lang.OK}}</button>
                     </div>
                 </div>
             </div>
@@ -116,3 +197,39 @@
     </div>
 </div>
 
+<!-- General warning model -->
+<div class="modal" id="warningMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.lang.OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Show Control form model -->
+<div class="modal" id="showControlMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content" ng-disabled="vm.getDisabled()">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.ITEM_MASTER_CONTROL}}</h5>
+            </div>
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.YES}}" ng-click="vm.btnYesClick()"  >
+                    <div class="fixed-length" style="width: 30px;">{{vm.lang.YES}}</div>
+                </button>
+
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.NO}}" ng-click="vm.btnNoClick()" >
+                    <div class="fixed-length" style="width: 30px;">{{vm.lang.NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

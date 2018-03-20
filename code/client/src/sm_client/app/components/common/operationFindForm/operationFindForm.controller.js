@@ -30,7 +30,7 @@ class OperationFindFormController extends ComponentController {
             this.operationListGridConfig = this.getOperationListGridConfig();
             
             this.isOKDisabled = true;
-            this.ocMRU = parentScope.domain.getMRUMap("operationMRU");
+            this.ocMRU = this.dataService.getMRUList("operationMRU");
 
             let item = {
                 "id": "I",
@@ -68,7 +68,8 @@ class OperationFindFormController extends ComponentController {
             "reworkStep": this.findForm.reworkStep,
             "opControlInspection": this.findForm.opControlInspection,
             "opControlManufacturing": this.findForm.opControlManufacturing,
-            "opControlOsp": this.findForm.opControlOsp
+            "opControlOsp": this.findForm.opControlOsp,
+            "appliesTo": this.appliesTo
         }
         this.dataService.findOperationList(params).then(data => {
             if (data.data.message) {
@@ -199,11 +200,12 @@ class OperationFindFormController extends ComponentController {
 
 }
 
-export function openOperationFindForm(pageScope) {
+export function openOperationFindForm(pageScope, applyModules) {
     $log.info("openOperationFindForm");
     parentScope = pageScope;
     ffo.lang = parentScope.vari[0];
     ffo.setup();
+    ffo.appliesTo = applyModules;
     angular.element('#ffoQueryTab').trigger('click');
 }
 

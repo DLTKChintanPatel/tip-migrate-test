@@ -4,6 +4,7 @@ import $log from 'hlog';
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 const USER = new WeakMap();
+const MruMap = new Map();
 
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
 import WoListRequestDto from './dataTransferObject/woListRequestDto';
@@ -55,6 +56,17 @@ class DataService {
             this.systemDelimiter = ",";
         }
         return this.systemDelimiter;
+    }
+
+    getMRUList(mapname) {
+        if ( mapname ) {
+            let rmap = MruMap.get(mapname);
+            if ( ! rmap ) {
+                rmap = [];
+                MruMap.set(mapname, rmap);
+            }
+            return rmap;
+        }
     }
 
     getListDelimiters() {
@@ -2360,7 +2372,7 @@ class DataService {
         return this.doPut('sfquery/getSavedQueries');
     }
     getSfeClock(params) {
-        return this.doPut('sf/getSfeClock',params);
+        return this.doPut('sf/getClockedTime',params);
     }
 
     getItemMasterHold(params) {
@@ -2374,6 +2386,10 @@ class DataService {
 
     findOperationList( params ) {
         return this.doPut( 'sf/findOperationList', params );
+    }
+
+    getShopRecordToolsData(){
+        return this.doPut( 'sf/shopRecordTools', params );       
     }
 
     static factory($q, $http, restService) {

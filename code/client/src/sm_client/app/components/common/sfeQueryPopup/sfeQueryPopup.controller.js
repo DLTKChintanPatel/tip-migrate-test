@@ -5,6 +5,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 import ComponentController from '../../components.controller';
 
 var parentScope = {};
+var qpc;
 
 class SFEQueryPopupController extends ComponentController {
     constructor($stateParams, $state, $q, $scope, dataService) {
@@ -47,10 +48,28 @@ class SFEQueryPopupController extends ComponentController {
         this.ops = this.opsWO; // group name, then array of operations for that group
         this.opsrc = this.opsrcWO;
         this.valsrc = this.valsrcWO;
-        this.columns = this.columnsWO
+        this.columns = this.columnsWO;
 
         this.lang = this.vari[0];
         this.getSetup();
+
+        qpc = this;
+    }
+
+    setLocalType() {
+        if ( this.queryType == "SFE_WO" ) {
+            this.colsrc = this.colsrcWO;
+            this.ops = this.opsWO; // group name, then array of operations for that group
+            this.opsrc = this.opsrcWO;
+            this.valsrc = this.valsrcWO;
+            this.columns = this.columnsWO;
+        } else {
+            this.colsrc = this.colsrcTI;
+            this.ops = this.opsTI; // group name, then array of operations for that group
+            this.opsrc = this.opsrcTI;
+            this.valsrc = this.valsrcTI;
+            this.columns = this.columnsTI;
+        }
     }
 
     getSetup() {
@@ -293,8 +312,7 @@ class SFEQueryPopupController extends ComponentController {
 
     changeQueryType() {
         $log.info("changeQueryType: " + this.queryType);
-        let qt = (this.queryType === "SFE_WO" ? "WOQuery" : "TIQuery");
-        parentScope.domain.setQueryType(qt);
+        parentScope.domain.setQueryType(this.queryType);
         this.clearFilters();
         if (this.queryType === "SFE_WO") {
             this.colsrc = this.colsrcWO;
@@ -646,7 +664,7 @@ class SFEQueryPopupController extends ComponentController {
     }
 
     runQuery(query) {
-        var params = { "queryType": this.qbContext.queryType };
+        var params = { "queryType": this.queryType };
         let q = {
             "conditions": query.conditions
         }
@@ -876,6 +894,8 @@ export function openSFEQueryPopup(pageScope) {
     $log.info("openSFEQueryPopup");
     parentScope = pageScope;
     angular.element("#queryPopupModal").modal("show");
+    qpc.queryType = parentScope.domain.getQueryType();
+    qpc.setLocalType();
 }
 
 export default SFEQueryPopupController;
