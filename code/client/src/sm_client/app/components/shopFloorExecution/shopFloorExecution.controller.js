@@ -259,7 +259,7 @@ class ShopFloorExecutionController extends ComponentController{
         }
         angular.element('#WorkOrderFind').modal('hide');
     }
-    
+
     clearQEValue() {
         this.QEValue = "";
     }
@@ -346,7 +346,7 @@ class ShopFloorExecutionController extends ComponentController{
                 break;
             default:
                 this.allowQEFind = false;
-                break;   
+                break;
         }
     }
 
@@ -639,24 +639,20 @@ class ShopFloorExecutionController extends ComponentController{
     }
 
     // Perform check to see if user is allowed to continue processing
+    //  The enum will need to change and be passed in from caller, there are 2 that apply
+    //  to SFE - BEGINSFEOPERATION & COMPLETESFEOPERATION
     checkItemMasterControl() {
-        // TODO rjw - get this working correctly
+        let deferred = checkItemMasterControl(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION);
 
-        // checkItemMasterControl(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION)
-        //     .then(result => {
-        //         // if (result) then {
-        //         //     $log.info("checkItemMasterControl = True");
-        //         // } else {
-        //         //     $log.info("checkItemMasterControl = False");
-        //         // }
-        //         return result;
-        //     });
-
-        if (checkItemMasterControl(this, this.partNumber, this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION)) {
-            $log.info("checkItemMasterControl = True");
-        } else {
-            $log.info("checkItemMasterControl = False");
-        }
+        deferred.then( function (result) {
+                // $log.info("checkItemMasterControl");
+                // if (result) {
+                //     $log.info("checkItemMasterControl = True");
+                // } else {
+                //     $log.info("checkItemMasterControl = False");
+                // }
+                return result;
+            });
     }
 
     getSerialNumbersGridConfigs() {
@@ -748,7 +744,7 @@ class ShopFloorExecutionController extends ComponentController{
     getViewTimeData(){
         if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder){
             let params = {
-                workOrder: this.domain.selectedWorkOrderData.workOrder, 
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
                 businessUnit: this.userData.businessUnit
             }
             this.dataService.getSfeClock(params)
@@ -764,7 +760,7 @@ class ShopFloorExecutionController extends ComponentController{
                         }
                         this.viewTimeGridConfig = this.getViewTimeGridConfig();
                     }
-                });    
+                });
         }
         else{
             angular.element("#viewClockedTime").modal("show")
@@ -793,7 +789,7 @@ class ShopFloorExecutionController extends ComponentController{
             } else if ( lastSelectedRow ){
                 this.changeViewTimeSelectedRow();
                 this.setClockedTimeHeader(lastSelectedRow);
-            } 
+            }
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -805,7 +801,7 @@ class ShopFloorExecutionController extends ComponentController{
                 self.changeViewTimeSelectedRow();
                 this.setClockedTimeHeader(rowData);
             }
-            
+
         }
         gridConfig['paging'] = {
             pageSize: 5
@@ -913,7 +909,7 @@ class ShopFloorExecutionController extends ComponentController{
                         this.clockOnActive = false;
                     }
 
-                    
+
                 }
             })
         }
@@ -937,11 +933,11 @@ class ShopFloorExecutionController extends ComponentController{
     }
 
     shopData(){
-        
+
         this.shopDataCollectionGridConfig = this.getShopDataCollectionGridConfigs();
         angular.element("#shopDataModal").modal("show")
 }
-        
+
     fullScreenModal(){
         this.scope.$broadcast('sfeFullScreenModal');
     }
@@ -978,17 +974,17 @@ class ShopFloorExecutionController extends ComponentController{
 
         if(document.getElementById("operationQuickView").style.width == "0px"){
             document.getElementById("operationQuickView").style.width = "250px";
-            document.getElementById("shopFloorUi").style.marginLeft = "250px"; 
+            document.getElementById("shopFloorUi").style.marginLeft = "250px";
         }
         else{
             this.hideSideBar();
         }
-        
+
     }
 
     hideSideBar(){
         document.getElementById("operationQuickView").style.width = "0px";
-        document.getElementById("shopFloorUi").style.marginLeft = "0px"; 
+        document.getElementById("shopFloorUi").style.marginLeft = "0px";
     }
 
     OperationQuickGetGridConfig(self) {
@@ -1016,7 +1012,7 @@ class ShopFloorExecutionController extends ComponentController{
             $log.info('onSelectionChanged', e);
         }
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);            
+            $log.info('onRowClick', e);
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
@@ -1033,12 +1029,12 @@ class ShopFloorExecutionController extends ComponentController{
 
     getOperationQuickGridColumns(lang){
         let columns = [
-            {            
+            {
                 alignment: 'center',
                 dataField: 'stepOrder',
                 caption: lang.STEP_ORDER
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'operationStatus',
                 caption: lang.OPERATION_STATUS,
@@ -1070,21 +1066,21 @@ class ShopFloorExecutionController extends ComponentController{
                 dataField: 'stepOrderSub',
                 caption: lang.SUB_STEP_ORDER,
                 visible: false
-            },  
+            },
             {
                 alignment: 'center',
                 dataField: 'stepOrderDesc',
                 caption: lang.STEP_ORDER_DESC,
                 visible: false
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'operationCode',
                 caption: lang.OPERATION_CODE,
                 visible: false
-            }, 
+            },
 
-            
+
         ];
        return columns;
    }
