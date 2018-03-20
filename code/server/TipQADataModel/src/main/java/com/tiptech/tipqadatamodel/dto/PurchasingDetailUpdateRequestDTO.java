@@ -20,6 +20,7 @@ public class PurchasingDetailUpdateRequestDTO {
     private String activateOutboundPoRouting;
     private String newRouteCode;
     private String newInspRequired;
+    private String rStatusNeedsUpdate;
     private long purchaseNotesMtsn;
     private String purchaseNotes;
     private boolean purchaseNotesChanged;
@@ -79,6 +80,14 @@ public class PurchasingDetailUpdateRequestDTO {
 
     public void setNewInspRequired(String newInspRequired) {
         this.newInspRequired = newInspRequired;
+    }
+
+    public String getrStatusNeedsUpdate() {
+        return rStatusNeedsUpdate;
+    }
+
+    public void setrStatusNeedsUpdate(String rStatusNeedsUpdate) {
+        this.rStatusNeedsUpdate = rStatusNeedsUpdate;
     }
 
     public String getPurchaseNotes() {

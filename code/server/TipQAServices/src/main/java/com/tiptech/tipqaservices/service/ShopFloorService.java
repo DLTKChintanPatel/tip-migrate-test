@@ -120,7 +120,7 @@ public class ShopFloorService {
         }
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
 
-        List<SFEWorkOrderDTO> res = shopFloorDAO.getWorkOrderList( buList, customer, qOptions );
+        List<SFEWorkOrderDTO> res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions );
 
         List<SFEWorkOrderDTO> pass = new ArrayList<>();
 
@@ -147,7 +147,7 @@ public class ShopFloorService {
         }
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
 
-        List<SFETraceableItemDTO> res = shopFloorDAO.getTraceableItemList( buList, customer, qOptions );
+        List<SFETraceableItemDTO> res = shopFloorDAO.getTraceableItemList( userInfo.getLoginId(), buList, customer, qOptions );
 
         List<SFETraceableItemDTO> pass = new ArrayList<>();
 
