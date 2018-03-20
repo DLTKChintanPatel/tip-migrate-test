@@ -523,6 +523,14 @@ input[type="button"].btn-block {
   width: auto;
   margin: 10px; }
 
+.modal-find {
+  -webkit-transform: translate(0, -10%);
+  -ms-transform: translate(0, -10%);
+  transform: translate(0, -10%);
+  position: relative;
+  width: 80%;
+  margin: 10px; }
+
 .modal-content {
   position: relative;
   background-color: #ffffff;
@@ -3194,6 +3202,9 @@ attachmentbar .noMargin {
 }
 .fa-question-circle-o:before {
   content:"\f29c";
+}
+.fa-eraser:before {
+  content:"\f12d";
 }
 rotate-45deg {
   float: right;

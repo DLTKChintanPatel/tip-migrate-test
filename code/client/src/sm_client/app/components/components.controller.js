@@ -3,6 +3,7 @@
  */
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
 import Enums from './common/enums'
 
@@ -535,7 +536,7 @@ class ComponentController {
     onInitializedGridConfigList(gridContainer, genericConfigName, configList, instance) {
         this.gridConfigList[gridContainer] = configList;
         this.configListMap[gridContainer] = {};
-        this.dataService.getGridLayoutCofigList(this.getUser(), genericConfigName).then(data => {
+        this.dataService.getGridLayoutConfigList(this.getUser(), genericConfigName).then(data => {
             if (data) {
                 this.userData = this.dataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
@@ -731,6 +732,19 @@ class ComponentController {
         }else{
             let isValid = this.userData.approvalGroups[moduleName].includes(approvalGrpOrLoginId);
             return isValid;
+        }
+    }
+
+    addToArray(arr, val, limit) {
+        let idx = lodash.indexOf(arr, val);
+        if ( idx >= 0 ) {
+            arr.splice(idx,1);
+        }
+        arr.unshift(val);
+        if ( limit && limit > 0 ) {
+            while ( arr.length > limit ) {
+                arr.pop();
+            }
         }
     }
 

@@ -252,14 +252,14 @@ class AuditResultController extends AuditProcessController {
 
         this.gridConfig['onCellClick'] = (e) =>{
             $log.info('onCellClick ', e);
+            this.selectedRows = e.key;
             e.component.selectRows(e.key, false);
         }
 
         this.gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
-            //e.component.selectRows(e.key, false);
-            //e.component.selectRowsByIndexes(e.component.getRowIndexByKey(e.key));
-            if(this.gridInstance){
+            //Need to check this.selectedRows == e.data because onEditingStart start called every row if boolean column exist in grid
+            if(this.gridInstance && (this.selectedRows == e.data)){
                 let rowData = e.data;
                 this.hasRequiredSkill = true;
                 if (rowData.amResult.skillLevel) {
@@ -272,12 +272,17 @@ class AuditResultController extends AuditProcessController {
                             self1.warningMessage = tmsg.replace("%1%", rowData.amResult.skillLevel);
                             angular.element('#warningMess').modal('show');
                         }
-                        // var dataGrid = getGridInstance(this.gridContainer);
                         self1.hasRequiredSkill = false;
                         e.cancel = true;
                     }
                 }
                 self1.isFirstLoad = false;
+            }else{
+                //If we don't cancel this editing and if we click on any boolean cell, then onCellClick won't called. 
+                //Hence selected row data would be different then actual selected data in grid
+                if(e.column.dataField == 'amResult.caRequired'){
+                    e.cancel = true;
+                }
             }
         }
         this.gridConfig['onRowUpdated'] = (e) => {

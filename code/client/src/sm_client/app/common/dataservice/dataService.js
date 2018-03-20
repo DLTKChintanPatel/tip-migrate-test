@@ -4,6 +4,7 @@ import $log from 'hlog';
 const HTTP = new WeakMap();
 const Q = new WeakMap();
 const USER = new WeakMap();
+const MruMap = new Map();
 
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
 import WoListRequestDto from './dataTransferObject/woListRequestDto';
@@ -55,6 +56,17 @@ class DataService {
             this.systemDelimiter = ",";
         }
         return this.systemDelimiter;
+    }
+
+    getMRUList(mapname) {
+        if ( mapname ) {
+            let rmap = MruMap.get(mapname);
+            if ( ! rmap ) {
+                rmap = [];
+                MruMap.set(mapname, rmap);
+            }
+            return rmap;
+        }
     }
 
     getListDelimiters() {
@@ -830,11 +842,12 @@ class DataService {
         return this.doPut('setGridLayout', params, true).then(result => result.data);
     }
 
-    getGridLayoutCofigList(user, gridName) {
+    getGridLayoutConfigList(user, gridName) {
         let d = $.Deferred();
         let state = {};
         const params = {
             loginId: user.getLoginId(),
+            moduleId: 'WEB',
             screenName: gridName,
             businessUnit: user.getUserData().businessUnit
         }
@@ -2367,13 +2380,29 @@ class DataService {
         return this.doPut('sfquery/getSavedQueries');
     }
 
-    getItemMasterOnHold(params) {
-
+    getItemMasterHold(params) {
+        return this.doPut('/getItemMasterOnHold', params);
     }
 
     // Find Forms
-    findWorkOrderList() {
-        return this.doPut('sf/findWorkOrderList',params);
+    findWorkOrderList( params ) {
+        return this.doPut( 'sf/findWorkOrderList', params );
+    }
+
+    findOperationList( params ) {
+        return this.doPut( 'sf/findOperationList', params );
+    }
+
+    getShopRecordToolsData(){
+        return this.doPut( 'sf/shopRecordTools', params );
+    }
+
+    saveSFSessionVars(params){
+        return this.doPut('sf/setSessionVars', params);
+    }
+
+    getSFSessionVars(params){
+        return this.doPut('sf/getSessionVars', params);
     }
 
     static factory($q, $http, restService) {
