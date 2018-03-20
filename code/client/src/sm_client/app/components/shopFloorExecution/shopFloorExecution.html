@@ -1,3 +1,21 @@
+<div id="operationQuickView" style="margin-left:-10px;height:100%;width: 0;position: fixed;z-index: 1;overflow-x: hidden;transition: 0.5s;">
+    <div class="col-sm-12" style="top:15%; padding-right: 0px; padding-left: 0px">
+        <tipgrid 
+            gridcontainer="vm.sfeOperationQuickGridContainer" 
+            gridconfig="vm.sfeOperationQuickGridConfig" 
+            results="vm.sfeOperationQuickGridData" 
+            gridcanedit="vm.sfeOperationQuickgridCanEdit"
+            stategenericname="vm.sfeOperationQuickGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sfeOperationQuickGridContainer]"
+            lang="vm.vari[0]"
+            securitygroups= "vm.securityGroups"
+            savestate="vm.saveGridConfigOkClick"
+            deletestate="vm.onGridConfigDeleteClick"
+            pagescope="vm">
+        </tipgrid> 
+    </div>
+</div>
+<div id="shopFloorUi" style="margin: 0px; transition: 0.5s;">
 <div class="header-contents row white-bk" style="margin: 0px;">
     <div class="col-sm-12">
         <div class="row">
@@ -142,6 +160,9 @@
         </li>
     </ul>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+        <div class="col-md-1 col-sm-1">
+                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="" ng-hide=""><i class="glyphicon glyphicon-time noMargin"></i> </button>
+        </div>
         <div class="col-md-2 col-sm-3">
             <i class="tasks"></i>
             <button class="btn btn-xs btn-default" ng-disabled="false" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -149,22 +170,23 @@
             <button class="btn btn-xs btn-default" ng-disabled="false" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn btn-xs btn-default" ng-disabled="false" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
-        <div class="col-md-4 col-sm-5">
+        <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-hide="!vm.completionsVisible"> {{ vm.vari[0].COMPLETIONS }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         </div>
-        <div class=" col-md-offset-3 col-md-3 col-sm-4 ">
+        <div class=" col-md-offset-2 col-md-3 col-sm-4 ">
             <!-- enable -->
             <button class="btn btn-md btn-sm btn-default blue-clr" ng-if="vm.clockOnActive" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}"> <span class="glyphicon glyphicon-time"></button> 
             <!-- disabled -->
             <button class="btn btn-md btn-sm btn-default " ng-if="!vm.clockOnActive" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLICK_ON}}" ng-click="vm.openCLockOnModal()"> <span class="glyphicon glyphicon-time"></button>
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
-            <button class="btn btn-md btn-sm btn-default" ng-disabled="vm.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+            <button class="btn btn-md btn-sm btn-primary" ng-click="" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
+            <button class="btn btn-md btn-sm btn-default" ng-click="vm.fullScreenModal()" ng-disabled="vm.fullScreenDisable"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="false"> <span class="glyphicon glyphicon-list-alt"></span> </button>
         </div>
     </div>
     <ui-view></ui-view>
+</div>
 </div>
 
 

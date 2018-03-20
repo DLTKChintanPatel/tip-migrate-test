@@ -85,6 +85,8 @@ class ShopFloorExecutionController extends ComponentController{
         this.isNcNumberDisabled = true
         // this.disableSubMenu();
 
+        this.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig(this);
+        this.sfeOperationQuickGridData = [];
 
     }
 
@@ -817,6 +819,127 @@ class ShopFloorExecutionController extends ComponentController{
         this.ctOperationCode = data.operationCode;
     }
 
+    fullScreenModal(){
+        this.scope.$broadcast('sfeFullScreenModal');
+    }
+
+    sideBar(){
+
+        $('body').addClass("page-sidebar-closed");
+        $('#sideBarMenu').addClass("page-sidebar-menu-closed");
+
+        if(document.getElementById("operationQuickView").style.width == "0px"){
+            document.getElementById("operationQuickView").style.width = "250px";
+            document.getElementById("shopFloorUi").style.marginLeft = "250px"; 
+        }
+        else{
+            this.hideSideBar();
+        }
+        
+    }
+
+    hideSideBar(){
+        document.getElementById("operationQuickView").style.width = "0px";
+        document.getElementById("shopFloorUi").style.marginLeft = "0px"; 
+    }
+
+    OperationQuickGetGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getOperationQuickGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['editing'] = {
+            mode: 'row'
+        }
+        gridConfig['export'] = {
+            enabled: true
+        }
+        gridConfig['paging'] = {
+            pageSize: 10
+        }
+        gridConfig['height'] = 500
+        gridConfig['bindingOptions'] = {
+            dataSource: 'vm.results',
+        }
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+        }
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);            
+        }
+        gridConfig['onRowRemoving'] = (e) => {
+            $log.info('onRowRemoving', e);
+        }
+        gridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);
+        }
+        // gridConfig['stateStoring'] = initGridStateStoring(self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName);
+        // gridConfig['onToolbarPreparing'] = (e) => {
+        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        // }
+        return gridConfig;
+    }
+
+    getOperationQuickGridColumns(lang){
+        let columns = [
+            {            
+                alignment: 'center',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'operationStatus',
+                caption: lang.OPERATION_STATUS,
+                cellTemplate: function (container, options) {
+
+                    if((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)){
+                        container.addClass('tip-purple-background');
+                    }
+                    else if((options.data.openNcCount + options.data.closedNcCount) > 0 ){
+                        container.addClass('tip-red-background');
+                    }
+                    else if(options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )){
+                        container.addClass('tip-light-blue-background');
+                    }
+                    else if(options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )){
+                        container.addClass('tip-green-background');
+                    }
+                    else if(options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )){
+                        container.addClass('tip-yellow-background');
+                    }
+                    else if(options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )){
+                        container.addClass('tip-orange-background');
+                    }
+                    container[0].innerText = options.data.operationStatus? options.data.operationStatus : "";
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER,
+                visible: false
+            },  
+            {
+                alignment: 'center',
+                dataField: 'stepOrderDesc',
+                caption: lang.STEP_ORDER_DESC,
+                visible: false
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'operationCode',
+                caption: lang.OPERATION_CODE,
+                visible: false
+            }, 
+
+            
+        ];
+       return columns;
+   }
 }
 
 export default ShopFloorExecutionController;

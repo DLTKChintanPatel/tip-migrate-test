@@ -17,11 +17,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         this.instructionData = null;
         
-        
-        $( "#sfeInstructionImageDiv" ).draggable({
-            handle: 'img',
-        });
-
         this.instructionAttachSettings = {
             isViewOnly: true,
             moduleType: "SN",
@@ -35,9 +30,17 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         };
 
         this.activate();
+
+        $scope.$on('sfeFullScreenModal', function(event,arg){
+            angular.element("#instructionPopup").modal("show");
+        });
     }
 
     activate(){
+
+        $( "#sfeInstructionImageDiv" ).draggable({
+            handle: 'img',
+        });
 
         this.setHeader();
 

@@ -9,7 +9,7 @@ import { openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.cont
 class SfeListController extends ShopFloorExecutionController {
     constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout) {
         super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, $location);
-
+        this.hideSideBar();
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.sfeListService = sfeListService;
