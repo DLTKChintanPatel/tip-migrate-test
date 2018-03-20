@@ -83,6 +83,7 @@ class ShopFloorExecutionController extends ComponentController{
         this.initAttachmentBars();
         this.serialNumbersDisabled = true
         this.isNcNumberDisabled = true
+        this.laborTypeDisable = false
         // this.disableSubMenu();
 
 
@@ -353,11 +354,11 @@ class ShopFloorExecutionController extends ComponentController{
     }
 
     activeClockOn(thisScope){
-        thisScope.clockOnActive = false
+        thisScope.clockOnActive = true
     }
 
     deactiveClockOn(thisScope){
-        thisScope.clockOnActive = true
+        thisScope.clockOnActive = false
     }
 
     enableClockOn(thisScope){
@@ -483,7 +484,7 @@ class ShopFloorExecutionController extends ComponentController{
             this.domain.currentOperationInfo.isOperationReadOnly = false
             this.domain.currentOperationInfo.hasBeenOverridden = true
             this.domain.currentOperationInfo.overrideComments = this.overrideComments
-            this.domain.currentOperationInfo.overrideAttachmentGrp = this.discrepancyAttachSettings.attachmentGrp
+            this.domain.currentOperationInfo.overrideAttachmentGrp = this.resultsAttachSettings.attachmentGrp
             this.drawRedBorder = false
             angular.element("#supervisorOverride").modal("hide");
         }
@@ -503,11 +504,11 @@ class ShopFloorExecutionController extends ComponentController{
         }
     }
 
+
     openSerialNumbersModal(){
-        //DDD: TODO check for Workorder is not null
         if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder){
         let params ={
-                workOrder: this.domain.selectedWorkOrderData.workOrder,
+            workOrder: this.domain.selectedWorkOrderData.workOrder,
             businessUnit: this.userData.businessUnit
         }
         this.dataService.getAssignedSerialNumbersForWorkOrder(params).then(data =>{
@@ -635,6 +636,9 @@ class ShopFloorExecutionController extends ComponentController{
                         if(data.data.sfeClockList){
                             this.viewTimeGridData = data.data.sfeClockList;
                         }
+                        else{
+                            this.viewTimeGridData = []
+                        }
                         this.viewTimeGridConfig = this.getViewTimeGridConfig();
                     }
                 });    
@@ -676,9 +680,7 @@ class ShopFloorExecutionController extends ComponentController{
             }
             
         }
-        gridConfig['paging'] = {
-            pageSize: 5
-        }
+
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
         }
@@ -688,7 +690,7 @@ class ShopFloorExecutionController extends ComponentController{
         return gridConfig;
     }
 
-    getViewClockedTimeColumns(lang) {
+    getViewTimeGridColumns(lang) {
         let columns = [
             {
                 alignment: 'center',
@@ -744,22 +746,109 @@ class ShopFloorExecutionController extends ComponentController{
         return columns;
     }
 
+    openClockOnModal(){
+        this.laborType = "REG";
+        this.isNcNumberDisabled = true
+        this.laborTypeDisable = false
+        if(this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.reworkStep == "T"){
+            this.laborType = "REW";
+            this.laborTypeDisable = true
+        }
+        angular.element("#clockOnModal").modal("show")
+    }
+
+    clockOnClickOk(){
+        console.log("Clock On")
+        if(this.domain.currentOperationInfo.woOperationStepRecord && this.domain.selectedWorkOrderData){
+            if(this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)){
+                this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC
+                angular.element("#clockOnModal").modal("hide")
+                angular.element("#openNcWarningModal").modal("show")
+            }
+            else if(this.domain.currentOperationInfo.operation.allowProWOpennc == "F" && (this.domain.currentOperationInfo.woOperationStepRecord.openNcCount > 0)){
+                this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG
+                angular.element("#clockOnModal").modal("hide")
+                angular.element("#openNcWarningModal").modal("show")
+            }
+            // else if(this.domain.currentOperationInfo.operation && this.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && this.priorStepOrdersIncomplete(this.domain.selectedWorkOrderData, this.domain.originalOerationGridData)){
+
+            // }
+            else{
+                this.clockOnOrClockOff(true);
+            }
+        }
+
+    }
+
+    openNcWarningModalClickYes(){
+        angular.element("#openNcWarningModal").modal("hide")
+        if(this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC || this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG){
+            this.clockOnOrClockOff(true);
+            this.domain.currentOperationInfo.isOperationEditable = true
+            this.domain.currentOperationInfo.isOperationReadOnly = false
+        }
+        else if(this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace("%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode)){
+            this.clockOnOrClockOff(false);
+        }
+    }
+
+    openNcWarningModalClickNo(){
+        angular.element("#openNcWarningModal").modal("hide")
+        this.domain.currentOperationInfo.isOperationEditable = false
+        this.domain.currentOperationInfo.isOperationReadOnly = false
+        // if(this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC || this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG){   
+        // }
+    }
+
+    priorStepOrdersIncomplete(row, gridData){
+        if(row && gridData && gridData.length > 1){
+            let selectedRowIndex = gridData.indexOf(row)
+            for(let i=0;i<selectedRowIndex;i++){
+                if(gridData[i].operationStatus != "C"){
+                    break
+                }
+            }
+            return true
+        }
+        return false
+    }
+
+    clockOff(){
+        let warningMesssage = this.vari[0].CLOCK_OFF_WARNING_MSG
+        this.warningMessage = warningMesssage.replace("%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode);
+        angular.element("#openNcWarningModal").modal("show")
+    }
+    
+
     clockOnOrClockOff(clockOn){
-        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder && this.domain.currentOperationInfo && this.domain.currentOperationInfo.operationCode){
-            let params ={
+        if(this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.operationCode){
+            let sfeClock ={
                 clockSn: 0,
-                loginId: this.userData.loginId,
+                loginid: this.userData.loginId,
                 workOrder: this.domain.selectedWorkOrderData.workOrder,
-                operationCode: this.domain.currentOperationInfo.operationCode,
+                operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 transactType: clockOn == true ? "I":"O",
-                stepOrder: this.domain.currentOperationInfo.stepOrder ? this.domain.currentOperationInfo.stepOrder : 0,
-                stepOrderSub: this.domain.currentOperationInfo.stepOrderSub ? this.domain.currentOperationInfo.stepOrderSub:0,
-                workCenter: this.domain.currentOperationInfo.workCenter,
+                stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub:0,
+                workCenter: this.domain.currentOperationInfo.woOperationStepRecord.workCenter,
                 clockInOutTime: null,
                 businessUnit: this.userData.businessUnit,
                 laborType: this.laborType,
                 rejectDocument: this.ncNumber,
-                deptNum: this.domain.currentOperationInfo.deptCode
+                deptNum: this.domain.currentOperationInfo.woOperationStepRecord.deptCode
+            }
+            let gWorkOrderStep ={
+                workOrder: this.domain.selectedWorkOrderData.workOrder,
+                operationStatus:  this.domain.currentOperationInfo.woOperationStepRecord.operationStatus,
+                whoModifiedStep: this.userData.loginId,
+                stepOrder:  this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+                stepOrderSub: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub:0,
+                businessUnit: this.userData.businessUnit,
+                routeRev: this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev:0
+            }
+            let params ={
+                sfeClock: sfeClock,
+                gWorkOrderStep: gWorkOrderStep
             }
 
             this.dataService.saveClockOnClockOffData(params).then(data =>{
@@ -781,8 +870,7 @@ class ShopFloorExecutionController extends ComponentController{
                         $log.info("cloked off");
                         this.clockOnActive = false;
                     }
-
-                    
+                    this.scope.$broadcast('LOAD_OPERATIONS');
                 }
             })
         }

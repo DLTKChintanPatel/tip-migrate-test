@@ -7,7 +7,8 @@ class ShopFloorExecutionDomain {
         SFE.set(this,{});
         this.isOperationAccesible = true
         this.currentOperationInfo = {};
-		this.selectedWorkOrderData = {};
+        this.selectedWorkOrderData = {};
+        this.originalOerationGridData = [] // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
         // this.selectedClockedListRow = null;
         // this.clockedGridResults = [];
 

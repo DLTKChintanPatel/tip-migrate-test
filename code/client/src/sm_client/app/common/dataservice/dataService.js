@@ -2350,6 +2350,14 @@ class DataService {
         return this.doPut('sf/getInstructionData',params);
     }
 
+    saveClockOnClockOffData(params){
+        return this.doPut('sf/saveClockOnClockOffRecord',params);
+    }
+
+    getSfeClock(params) {
+        return this.doPut('sf/getClockedTime',params);
+    }
+
     // SF Query Services
     getSFQuerySetup() {
         return this.doPut('sfquery/getSetup');
@@ -2357,9 +2365,6 @@ class DataService {
 
     getSFSavedQueries() {
         return this.doPut('sfquery/getSavedQueries');
-    }
-    getSfeClock(params) {
-        return this.doPut('sf/getSfeClock',params);
     }
 
     getItemMasterOnHold(params) {
