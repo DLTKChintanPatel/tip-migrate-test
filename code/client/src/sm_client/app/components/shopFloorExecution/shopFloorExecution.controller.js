@@ -79,7 +79,7 @@ class ShopFloorExecutionController extends ComponentController{
         this.allowQEFind = true;
 
         if ( ! this.domain.QEChoice ) {
-            this.getQEChoice();
+            this.getSessionVars();
         } else {
             this.openQEMRU();
         }
@@ -307,8 +307,7 @@ class ShopFloorExecutionController extends ComponentController{
             default:
                 // should never get here.
                 break;
-    }
-
+        }
     }
 
     changeQEChoice() {
@@ -319,7 +318,57 @@ class ShopFloorExecutionController extends ComponentController{
         //
         this.openQEMRU();
 
-        // TODO save choice
+        this.saveSessionVars();
+    }
+
+    saveSessionVars() {
+        let QEChoice = this.domain.QEChoice;
+        let userPref = {QEChoice: QEChoice};
+        let userPreference = angular.toJson(userPref);  //Angular toJson strips out any $$ properties.
+
+        let params = {
+            loginId : this.userData.loginId,
+            lData: userPreference
+        }
+        $log.info("SessionVars save obj:", params);
+        this.dataService.saveSFSessionVars(params).then(result =>{
+            if(result.message){
+                this.warningMessage = result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
+    }
+
+    getSessionVars() {
+        $log.info("getSessionVars");
+
+        let params = {
+            loginId: this.userData.loginId
+        }
+        this.dataService.getSFSessionVars(params)
+            .then(data => {
+                $log.info('get SFSessionVars: ', data.data);
+
+                this.domain.QEChoice = 'WO';
+
+                if (data.data.message) {
+                    this.warningMessage = data.data.message
+                    angular.element("#warningModalParent").modal("show");
+                } else if(data.data.ldata){
+                    let userPref = JSON.parse(data.data.ldata);
+                    this.domain.QEChoice = userPref.QEChoice;
+                }
+
+                this.updateQEFindPerm();
+                this.openQEMRU();
+            });
+
+        // this.domain.QEChoice = "WO";
+        // // TODO retrieve choice from DB
+        // //
+        // this.updateQEFindPerm();
+        // //
+        // this.openQEMRU();
     }
 
     updateQEFindPerm() {
@@ -347,16 +396,6 @@ class ShopFloorExecutionController extends ComponentController{
                 this.allowQEFind = false;
                 break;
         }
-    }
-
-    getQEChoice() {
-        $log.info("getQEChoice");
-        this.domain.QEChoice = "WO";
-        // TODO retrieve choice from DB
-        //
-        this.updateQEFindPerm();
-        //
-        this.openQEMRU();
     }
 
     //get SFE PwAdmin Data

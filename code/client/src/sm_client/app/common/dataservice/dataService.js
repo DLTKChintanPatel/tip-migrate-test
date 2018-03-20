@@ -2389,7 +2389,15 @@ class DataService {
     }
 
     getShopRecordToolsData(){
-        return this.doPut( 'sf/shopRecordTools', params );       
+        return this.doPut( 'sf/shopRecordTools', params );
+    }
+
+    saveSFSessionVars(params){
+        return this.doPut('sf/setSessionVars', params);
+    }
+
+    getSFSessionVars(params){
+        return this.doPut('sf/getSessionVars', params);
     }
 
     static factory($q, $http, restService) {
