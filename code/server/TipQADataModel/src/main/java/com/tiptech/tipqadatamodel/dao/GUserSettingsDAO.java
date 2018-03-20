@@ -22,9 +22,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GUserSettingsDAO")
 @Transactional
 public class GUserSettingsDAO extends BaseDAO{
-//    final String SETTING_TYPE = "4";
-//    final long VERSION = 3L;
-    
     
     public GUserSettings getGUserSettings(String loginId, String settingType, String genericName, String specificName){
         final String MODULE = "WEB";

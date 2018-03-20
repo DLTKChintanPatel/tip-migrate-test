@@ -4,7 +4,7 @@ package com.tiptech.tipqaservices.dto;
  *
  * @author Anand
  */
-public class UserPreferenceRequestDTO {
+public class UserSettingsRequestDTO {
     private String loginId;
     private String lData;
 
@@ -23,5 +23,5 @@ public class UserPreferenceRequestDTO {
     public void setlData(String lData) {
         this.lData = lData;
     }
-    
+
 }

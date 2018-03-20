@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  *
  * @author Anand
  */
-public class UserPreferenceResponseDTO extends BaseDTO {
+public class UserSettingsResponseDTO extends BaseDTO {
     private String LData;
 
     public String getLData() {
