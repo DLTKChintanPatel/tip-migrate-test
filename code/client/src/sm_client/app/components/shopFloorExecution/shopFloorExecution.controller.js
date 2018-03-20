@@ -15,7 +15,6 @@ class ShopFloorExecutionController extends ComponentController{
         super(name, dataService, $state, $q, $scope);
         this.domain = shopfloorexecutiondomain;
         this.Scope = $scope.vm;
-
         this.QEBase = [
             { "key": "WO",
               "display": "WORK_ORDER"},
@@ -904,12 +903,12 @@ class ShopFloorExecutionController extends ComponentController{
                 }
                 else{
                     if(clockOn){
-                        $log.info("cloked on");
+                        $log.info("clocked on");
                         this.clockOnActive = true;
                         angular.element("#clockOnModal").modal("hide")
                     }
                     else{
-                        $log.info("cloked off");
+                        $log.info("clocked off");
                         this.clockOnActive = false;
                     }
 
@@ -1087,6 +1086,11 @@ class ShopFloorExecutionController extends ComponentController{
             
         ];
        return columns;
+   }
+
+   clockOffWarning(){
+    this.warningMessage = this.vari[0].CLOCKED_ON_WARNING + " " + "operationCode" + " " + this.vari[0].WISH_TO_CLOCK_OFF;
+    angular.element('#clockedOnModal').modal('show');
    }
 }
 

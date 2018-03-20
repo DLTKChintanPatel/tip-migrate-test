@@ -30,9 +30,17 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         };
 
         this.activate();
-
+        var self = this;
         $scope.$on('sfeFullScreenModal', function(event,arg){
+            $( "#sfeModalInstructionImageDiv" ).draggable({
+                handle: 'img',
+            });
+            if(self.instructionImage != null){
+                angular.element("#sfeMemotext").hide();
+                angular.element("#sfeModalImage").show();
+            }
             angular.element("#instructionPopup").modal("show");
+
         });
     }
 
@@ -85,9 +93,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.memoText = this.instructionData.instructionData[this.currentIndex].memoText;
             this.instructionAttachSettings.attachmentGrp = this.instructionData.instructionData[this.currentIndex].attachmentGrp;
             this.instructionAttachSettings.businessUnit = this.instructionData.instructionData[this.currentIndex].attachmentGrpBusinessUnit;
+            this.zoom = 1;
+            $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
         }
         if(this.instructionImage == null){
             angular.element("#sfeImageDiv").hide();
+            angular.element("#instructionsMemo").css('height','600px');
         }
     }
 
@@ -144,14 +155,24 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     zoomIn(){
         this.zoom++;
-        $('#sfeInstructionImageDiv img').css('transform', 'scale(' + this.zoom + ')');
+        $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
     }
     zoomOut(){
         if(this.zoom > 0){
             this.zoom--;
-            $('#sfeInstructionImageDiv img').css('transform', 'scale(' + this.zoom + ')');
+            $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
         }
         
+    }
+
+    modalShowImage(){
+        angular.element("#sfeMemotext").hide();
+        angular.element("#sfeModalImage").show();
+    }
+
+    modalShowText(){
+        angular.element("#sfeModalImage").hide();
+        angular.element("#sfeMemotext").show();
     }
     
 
