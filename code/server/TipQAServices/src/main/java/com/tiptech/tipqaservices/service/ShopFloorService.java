@@ -460,16 +460,16 @@ public class ShopFloorService {
 
         return response;
     }
-    
-    public SFEFindOperationResponseDTO findOperationList( SFEFindOperationRequestDTO req ) {
-        
+
+    public SFEFindOperationResponseDTO findOperationList ( SFEFindOperationRequestDTO req ) {
+
         List<String> buList = new ArrayList<>();
         buList.add( userInfo.getBusinessUnit() );
         if ( userInfo.getMasterBusinessUnit() != null ) {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
         List<String> criteria = new ArrayList<>();
-        
+
         if ( req.getOperationCode() != null ) {
             String str = "G_OPERATION.OPERATION_CODE LIKE '" + req.getOperationCode() + "'";
             criteria.add( str );
@@ -498,13 +498,28 @@ public class ShopFloorService {
             String str = "G_OPERATION.OP_CONTROL_OSP = '" + req.getOpControlOsp() + "'";
             criteria.add( str );
         }
-        
+        List<String> appliesTo = req.getAppliesTo();
+        if ( appliesTo != null && appliesTo.size() > 0 ) {
+            StringBuilder sb = new StringBuilder( 1024 );
+            sb.append( "(" );
+            for ( String apto : appliesTo ) {
+                if ( sb.length() > 4 ) {
+                    sb.append( " OR " );
+                }
+                sb.append( "G_OPERATION." );
+                sb.append( apto.toUpperCase() );
+                sb.append( " = 'T'" );
+            }
+            sb.append( ")" );
+            criteria.add( sb.toString() );
+        }
+
         List<SFEOperationDTO> temp = shopFloorDAO.findOperationList( buList, criteria );
 
         SFEFindOperationResponseDTO response = new SFEFindOperationResponseDTO();
-        
+
         response.setList( temp );
-        
+
         return response;
     }
 

@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import java.util.List;
+
 /**
  *
  * @author Paul
@@ -18,6 +20,7 @@ public class SFEFindOperationRequestDTO {
     private String opControlInspection;
     private String opControlManufacturing;
     private String opControlOsp;
+    private List<String> appliesTo;
 
     public SFEFindOperationRequestDTO () {
     }
@@ -76,6 +79,14 @@ public class SFEFindOperationRequestDTO {
 
     public void setOpControlOsp ( String opControlOsp ) {
         this.opControlOsp = opControlOsp;
+    }
+
+    public List<String> getAppliesTo () {
+        return appliesTo;
+    }
+
+    public void setAppliesTo ( List<String> appliesTo ) {
+        this.appliesTo = appliesTo;
     }
 
 }
