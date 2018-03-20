@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -120,6 +121,9 @@ public class UserService {
     
     @Autowired
     private OperationDAO operationDAO;
+    
+    @Autowired
+    private SfeClockDAO sfeClockDao;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -955,7 +959,9 @@ public class UserService {
         ValidateUserSkillsResponseDTO response = new ValidateUserSkillsResponseDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         boolean hasSkill = true;
+        boolean clockOn = false;
         hasSkill = testInspectListService.doesUserHaveSkillLevel(req);
+        clockOn = sfeClockDao.getClockOnOrOffStateForOperation(req.getWorkOrder(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getBusinessUnit(), req.getLoginid());
         if(!hasSkill){
             List<UserSkillLevelAccessInfo> userSkillLevelAccessInfoList = userDAO.getRequriedSkillLevelList(req.getOperationCode(), req.getBusinessUnit(), req.getLoginid());
             response.setUserRequiredSkillLevelAccessInfo(userSkillLevelAccessInfoList);
@@ -963,6 +969,7 @@ public class UserService {
         GOperation operationRecord = operationDAO.getOperation(req.getOperationCode(), businessUnitList);
         response.setOperationRecord(operationRecord);
         response.setHasSkills(hasSkill);
+        response.setClockOn(clockOn);
         return response;
     }
 }

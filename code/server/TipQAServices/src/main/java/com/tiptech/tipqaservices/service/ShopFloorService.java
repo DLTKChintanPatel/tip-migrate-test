@@ -12,10 +12,13 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -31,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.QueryRequestDTO;
@@ -73,6 +77,9 @@ public class ShopFloorService {
     private SfeClockDAO sfeClockDAO;
     
     @Autowired
+    private WOStatusDAO woStatusDAO;
+    
+    @Autowired
     private SecurityDAO securityDAO;
     
     @Autowired
@@ -86,6 +93,9 @@ public class ShopFloorService {
     
     @Autowired
     private GSetupDAO gSetupDAO;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
     
     @Autowired
     private UserService userService;
@@ -236,23 +246,37 @@ public class ShopFloorService {
             response.setMessage("INVALID_LOGIN_PASS");
         }
 
-        return response;
+        return response; 
     }
     
     public SFEClockResponseDTO getViewTime(SFEClockRequestDTO req) throws Exception{
         SfePwadmin sfePwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SfePwadmin.class);
-        List<SfeClock> sfeClockList = shopFloorDAO.getSfeClock(userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime());
+        List<SfeClock> sfeClockList = sfeClockDAO.getSfeClock(userInfo.getLoginId(), req.getWorkOrder(), userInfo.getBusinessUnit(), sfePwadmin.getAllowViewAllWorkOrderTime());
         SFEClockResponseDTO response = new SFEClockResponseDTO();
         response.setSfeClockList(sfeClockList);
         return response;
     }
     
-    public BaseDTO saveSfeClockOnClockOffRecord(SfeClock sfeClock) throws Exception{
+    public BaseDTO saveDataWhenClockOnClockOffRecord(SaveDataClockOnClockOffRequestDTO request) throws Exception{
         BaseDTO response = new BaseDTO();
-        boolean isSuccess = true;
-        isSuccess = sfeClockDAO.saveSfeClockRecord(sfeClock);
-        if(!isSuccess){
-            response.setMessage("SAVE_FAILED");
+        boolean isSuccessClock = false;
+        boolean isSuccessWoSteps = false;
+        isSuccessClock = sfeClockDAO.saveSfeClockRecord(request.getSfeClock());
+        if(request.getSfeClock().getTransactType().equals("I") && request.getgWorkOrderStep().getOperationStatus().equals("W")){
+            if(isSuccessClock){
+                request.getgWorkOrderStep().setOperationStatus("S");
+                isSuccessWoSteps = workOrderDAO.updateWorkOrderOperationStepRecord(request.getgWorkOrderStep());
+            }
+            if(!isSuccessClock && !isSuccessWoSteps){
+                response.setMessage("SAVE_FAILED");
+            }
+            else{
+                GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(request.getgWorkOrderStep().getWorkOrder(), request.getgWorkOrderStep().getBusinessUnit());
+                if(!isNull(record) && record.getWorkOrderStatus().equals("REL")){
+                    record.setWorkOrderStatus("WIP");
+                    woStatusDAO.updateWorkOrderStatusRecord(record);
+                }
+            }
         }
         return response;
     }

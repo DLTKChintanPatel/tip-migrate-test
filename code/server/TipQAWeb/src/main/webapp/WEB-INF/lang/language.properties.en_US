@@ -1878,6 +1878,10 @@ TIME_LABOR_COLLECTION = Time(Labor) Collection
 BEGIN_CHARGING_TIME_TO_THIS_OPERATION = Begin charging time (labor) to this  operation
 SETUP = Setop
 REGULAR = Regular
-REWORK = ReworkPART_ON_HOLD = Part On Hold
+REWORK = Rework
+PART_ON_HOLD = Part On Hold
 OP_PART_HOLD_PREVENT = Cannot initiate an SFE Operation where the Part Number is on Hold.  Do you wish to view Held Part details?
 USE_PART_HOLD_WARNING = The Part Number (%1) associated with this Work Order is on hold and may not be usable on certain tabs based on the Part Hold parameters. Do you wish to view Held Part details? 
+WARN_MSG_WHEN_OPEN_NC = One or more open Nonconformance exist for one or more Serial Numbers associated with this Work Order that may require review. Do you wish to Continue?
+ALLOW_PROCESS_WHEN_OPEN_NC_MSG = One or more open Nonconformance exist for one or more Serial Numbers associated with this Work Order. Serial Number transactions are not allowed on Nonconforming Serial Numbers
+CLOCK_OFF_WARNING_MSG = You are currently Clocked On to Operation (%1%). Do you wish to Clock Off?

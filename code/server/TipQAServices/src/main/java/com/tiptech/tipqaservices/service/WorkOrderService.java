@@ -67,7 +67,7 @@ public class WorkOrderService {
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request){
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        response = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList);
+        response = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev());
         return response;
         
     }

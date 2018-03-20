@@ -1,6 +1,7 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.WOIPRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WOTCRecordsDTO;
@@ -11,8 +12,11 @@ import java.util.List;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -372,5 +376,36 @@ public class WOStatusDAO extends BaseDAO {
             response.add(woTIRecordsDTO);
         }
         return response;
+    }
+    
+    public boolean updateWorkOrderStatusRecord(GWorkOrders gWorkOrders){
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.update(gWorkOrders);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+    
+    public GWorkOrders getWorkOrderStatusRecord(String workOrder, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrders.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GWorkOrders gWorkOrderRecord = (GWorkOrders) cr.uniqueResult();
+        return gWorkOrderRecord;
     }
 }
